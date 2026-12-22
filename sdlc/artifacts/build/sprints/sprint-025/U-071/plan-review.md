@@ -6,11 +6,11 @@ gate_id: "plan-review"
 checkpoint: plan-gate
 verdict: PASS
 iteration: 3
-amendment: "A2 (re-check, ruling 65)"
+amendment: "A3 correction (re-check, 2026-12-22)"
 agent: "Solution Architect (separate instance, plan-review)"
-timestamp: "2026-11-21T16:50:58Z"
+timestamp: "2026-12-22T23:29:27Z"
 artifact_reviewed: "sdlc/artifacts/build/sprints/sprint-025/U-071/plan.md"
-base_commit: "fd70325ac851febe8447e428ed0192a10710a89d"
+base_commit: "e38da7202abb72a1f569a3d92b28769cfb7f035c"
 blockers: 0
 observations: 1
 ---
@@ -19,7 +19,165 @@ observations: 1
 
 ## Gate: plan-review @ plan-gate
 
-## Verdict: PASS (iteration 3, Amendment A2 re-check)
+## Verdict: PASS (iteration 3, A3 correction re-check)
+
+## Summary (A3 correction)
+
+I reviewed what changed between the plan I failed (`506ed97442b832c1`) and the corrected one (SHA-256 prefix `0fea3a24ceceb931`, uncommitted; HEAD `e38da720`). Scope is ruling 73.
+
+**Result.** B-9 is resolved, O-26 to O-29 are taken, and nothing the correction touched is broken. No blocker is open. One low observation is new (O-30).
+
+### Checks
+
+**1. B-9 resolved.** I took both commands from the plan text (`plan.md:868`, `:870`) and ran them in one sequence without cleaning up in between:
+
+| Input | `in-jar-exit` | `section-equals-jar-exit` |
+|-------|---------------|---------------------------|
+| cached `dagger-2.59.2.jar` | 0 | 0 |
+| a path that does not exist | 2 | 1 |
+| a jar without the entry | 1 | 1 |
+| the real jar again | 0 | 0 |
+| one word changed | 0 | 1 |
+
+**2. The same defect class elsewhere.** Changed places I ran, with the commands taken from the plan:
+- **Blank-line fallback (`:874`):** extra blank lines `0` (raw comparison `1`), a changed word `1`, both inputs missing `2`.
+- **I7 step 6 (`:2215`):** the cached `monitor-1.8.0.aar` gives metadata `1` with `entries-read=0` and manifest `0`; a missing AAR after it gives `1` and `1` and leaves no file; the real one again gives `1` and `0`.
+
+I read, but did not run, the `rm -f` lines of EV-T (`:1744`) and EV-B (`:1759`). They cover every file those blocks write by path, except `entry.bin`, which is hashed only after a successful read. I agree with the planner that `entry.bin`, VMP step 3, I14 step 4 and files written with `>` are safe. One remaining place is O-30.
+
+**3. My observations.**
+- **O-26:** `gstate` prints `jps-failed stop (row D52)` and returns 1, both with `jps` missing and with a `jps` that prints a line and exits 3. The normal states are unchanged on my simulated list.
+- **O-27:** the comment names SDK 24, 29 and 35 (`:981`) and is still three lines.
+- **O-28:** D104 names D33 for a mismatch, at I1 too, and D25 only for a missing entry.
+- **O-29:** SC-P7 and SC-P8 are marked ruled, H-11 is settled, and the Verdict says no scope concern is open.
+- **Blob:** the tool I extract has blob `dd7f88787e3694f22d730f37f4d41f72e4d26a8b`, equal to the value stated in 4.0 and I0 step 2.
+
+**4. Breakage.** Every two- and three-digit decision row that is referenced is defined. The run counts are unchanged (71 and 76). Self-test rows 18, 20, 21, 24 and the simulated half of 25 were re-run and match the table.
+
+### Observation (non-blocking)
+
+**O-30 (low): `sanitize.py` keeps an older output when it refuses or cannot read its input.**
+- **What:** it writes by path and exits 1 without touching the old file. I confirmed this for a refused line and for a missing input. EV-T and EV-B are now protected; the single calls elsewhere are not, for example `I<k>-kotlinc.txt`, `-vm-proof.txt`, `-writer.txt`, `-probe.txt` and the mutation files.
+- **Where it would matter most:** I5 step 3 counts `coroutineContext` in the sanitised `I5-kotlinc.txt`, so a stale file could supply the `0`.
+- **Why it is not a blocker:** the step must be repeated for the same increment after a complete first run, and the tool must then refuse a log of the same shape that it accepted before. It prints `REFUSED`, or a Python error, when that happens. I found no path in the plan that leads there.
+- **Fix:** one sentence in 4.0: "Before every single `sanitize.py` call, `rm -f` its output; a call that does not print `written <n> lines` stops the step."
+
+### Not reached
+
+- The EV-B block on synthetic APKs (row 22), and `gstate` on this machine's own process list.
+- A writer pass with the forced refresh, which needs Gradle and the network.
+
+## Phase Completion Report (A3 correction)
+---
+story_id: "U-071"
+phase: "plan-gate/plan-review"
+verdict: "PASS"
+artifact_path: "sdlc/artifacts/build/sprints/sprint-025/U-071/plan-review.md"
+story_status: "in-progress"
+current_build_phase: "planning"
+errors: []
+---
+
+---
+
+# Amendment A3 record (superseded by the A3 correction re-check above)
+
+## Verdict: FAIL (iteration 3, Amendment A3 delta re-check, superseded)
+
+## Summary (Amendment A3)
+
+I reviewed what Amendment A3 changed (`plan.md:231-301` and every hunk of `git diff HEAD -- plan.md`) and what those changes touch. The plan is uncommitted, SHA-256 prefix `506ed97442b832c1`; HEAD is `e38da720`. Scope is ruling 73: a finding that can only cause a false stop is an observation; a possible false pass is a blocker.
+
+**Result.** The facts and rulings are carried correctly. There is one blocker, B-9: the new jar proof can print `0` twice without having read the jar. It takes a wrong jar path after an earlier successful proof, so it is unlikely and noisy, but it is a false pass that the `unzip` form did not have. The fix is one `rm -f`.
+
+### Blocker
+
+**B-9: the jar proof of 2.10 reads files left over from an earlier proof.**
+- **Where:** `plan.md:833` (`zip-list … $WORK/jar-list.txt; grep …; echo "in-jar-exit=$?"`) and `:835` (`zip-read … $WORK/jar.raw; tr … < $WORK/jar.raw > $WORK/jar.txt; git diff …; echo "section-equals-jar-exit=$?"`).
+- **What:** when the archive cannot be opened, both modes fail before they write their output. The commands are joined with `;` and use fixed file names, so `grep`, `tr` and `git diff` then read the previous proof's files. The exit codes of `zip-list` and `zip-read` are not printed.
+- **Reproduced:** a correct proof on `dagger-2.59.2.jar`, then the same commands with a path that does not exist: `in-jar-exit=0` and `section-equals-jar-exit=0`. The only sign is a Python traceback on the terminal.
+- **Half of it is already caught:** with an existing jar that lacks the entry, `section-equals-jar-exit` is also a stale `0`, but `in-jar-exit=1` stops the developer.
+- **Effect:** a rule section could be recorded as shown inside the raised component's jar when that jar was never read. Under ruling SC-P1 that is the evidence for accepting the section.
+- **New in A3:** the old `unzip -p … | tr … > $WORK/jar.txt` emptied the file on failure and so gave `1`.
+- **Fix:** begin `:833` with `rm -f $WORK/jar-list.txt;` and put `rm -f $WORK/sec.txt $WORK/jar.raw $WORK/jar.txt;` before the `section` call in `:835`. I tested the removal of the three jar files: a real jar gives `0` and `0`, a missing jar `2` and `1`, a jar without the entry `1` and `1`.
+
+### Observations
+
+**O-26 (medium): `gstate` prints only `gstate-end` when `jps` cannot run.**
+- With `JDKBIN` pointing nowhere, the output looks like "no build in progress". The error goes to stderr, and D52 (a vanished tool) covers it, so I do not count it as a false "go". The earlier process listing had the same weakness.
+- **Fix:** test first: `[ -x "$JDKBIN/jps.exe" ] || { echo "gradle-daemon unknown"; echo gstate-end; return; }`.
+
+**O-27 (low): E7.2's comment omits SDK 35.** `plan.md:944` will write "runs this suite at SDK 24 and 29 on JDK 25". U-075 added tests at SDK 35 (`sdk = [35]` twice at HEAD). The sentence is true but incomplete. Fix: "at SDK 24, 29 and 35".
+
+**O-28 (low): D104's list of stops names D25.** D25 handles a missing entry at I1 by a writer pass; it is not a stop. A mismatch there is D33. Fix: remove "D25 at I1" from "is always a stop", or write "a missing entry at I1 is D25".
+
+**O-29 (info): SC-P7 and SC-P8 are now ruled.** Mark `:2605` "Ruled: targets stay as resolved on 2026-11-21; newer releases belong to a later refresh story" and `:2606` "Confirmed". H-11 and the Verdict's "SC-P7 is open" follow.
+
+### Checks
+
+**1. Archive modes.**
+- I extracted `r8_check.py` from the first fenced block after its marker, with LF. Its blob is `dd7f88787e3694f22d730f37f4d41f72e4d26a8b`. The plan states no blob for it, so there was nothing to compare with. Against the A2 version the change is 21 added lines and none removed.
+- B-8 reproduction, U-068's `I5-configuration.txt` against the cached `dagger-2.59.2.jar`:
+
+  | Case | Result |
+  |------|--------|
+  | identical text | `0`, with 0 CR in both files |
+  | one changed word | `1` |
+  | jar entry with CRLF | `0` |
+  | trailing blank lines | `1`, as the plan says before its fallback |
+
+- No operative step calls `unzip`, `zipinfo`, `diff` or `cmp`. The remaining mentions are in the history sections, which A3 declares superseded, or say that the tools are not used.
+
+**2. Dependency verification.**
+- Baseline at HEAD: 808 components, 1,468 artifacts, 3 `<trust`, 0 `<also-trust`. Only `6739a619` changed the file since U-068's start (`34 0`), and `vm-since-base-exit=0`.
+- The `also-trust` check is correct and needed:
+
+  | Synthetic file | `proof-exit` | `also-trust` |
+  |----------------|--------------|--------------|
+  | one entry added | 0 | 0 |
+  | a second value nested under an existing checksum | 1 (nothing added) | 1 |
+  | both | **0** | 1 |
+  | a checksum replaced, one entry added | 1 | 0 |
+
+- The proof script alone does not see a nested second value, so my iteration-1 statement that the set comparison proves "no trust added" was too wide. With `also-trust=0` and `trust=3` the additions-only proof is sound. D103 and I14 step 4 carry it.
+- That Gradle nests the element under a forced refresh was not tested here either; it needs Gradle.
+
+**3. `gstate`.** Run on a simulated `jps` list with CRLF line ends:
+- an idle daemon gives `idle`; a daemon last marked busy gives `busy`; a daemon with no marking gives `unknown`;
+- a wrapper client, a wrapper jar in a path with a space, and a Gradle worker each give `build`; a Kotlin daemon is `recorded`;
+- a reused process id with an old idle log and a newer busy log gives `busy`.
+
+No listed build was read as idle. See O-26 for the case where `jps` itself is missing.
+
+**4. Start state.** I ran the plan's `oldtext_check.py` on `e38da720`'s production files and HEAD's build files, workflow and `code-location.md`: all 46 entries `OK`. The anchors are at `BackupWorker.kt:343` and `RestoreWorker.kt:311`, `:399`, as A3 says for this stage. A mismatch at I0 stops through D6. I did not re-derive the predicted texts after U-074 and U-079.
+
+**5. Breakage.**
+- The run counts add up: 6+5+4+4+6+13+5+6+12+4+2+4 = 71, plus five resumptions = 76.
+- Every two- and three-digit decision row that is referenced is defined, D102 to D104 included.
+- The start-state drift is as I0 expects: `2 2 app/build.gradle` and `34 0 gradle/verification-metadata.xml`.
+- Self-test rows re-run: 1, 3, 4, 10 and 14 in full, and the counts of 12. All match the table.
+
+### Not reached
+
+- The EV-B lines on real APKs, `dexdump`, and I7 step 6 on the cached AAR (rows 6 to 9 and 11).
+- A writer pass with the forced refresh, which needs Gradle and the network.
+
+## Phase Completion Report (Amendment A3, superseded)
+---
+story_id: "U-071"
+phase: "plan-gate/plan-review"
+verdict: "FAIL"
+artifact_path: "sdlc/artifacts/build/sprints/sprint-025/U-071/plan-review.md"
+story_status: "in-progress"
+current_build_phase: "planning"
+errors: []
+---
+
+---
+
+# Amendment A2 record (superseded by the Amendment A3 re-check above)
+
+## Verdict: PASS (iteration 3, Amendment A2 re-check, superseded)
 
 ## Summary (Amendment A2)
 
@@ -64,7 +222,7 @@ Ruling 65 sets the scope: B-8 and the self-test table only. The plan is uncommit
 
 None.
 
-## Phase Completion Report (Amendment A2)
+## Phase Completion Report (Amendment A2, superseded)
 ---
 story_id: "U-071"
 phase: "plan-gate/plan-review"

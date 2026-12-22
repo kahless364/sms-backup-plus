@@ -377,6 +377,15 @@ Risks (design Risks 3, 5, 6, 7, 8, 9, 10, 12, 13): (1) the Gradle/AGP/Kotlin set
 - **Start condition:** story U-075 reads `done`. The start commit and the start count are recorded at I0; no fixed test total applies.
 - **Vendor statements** Q-1 to Q-17 are in `sdlc/artifacts/build/research/2026-11-21-u071-quote-supplement.md`; nothing is fetched during the build.
 
+**Amendment A3 (2026-12-22) and its re-checks: plan review FAIL on one point (B-9: a proof could read a file left by an earlier proof), corrected the same day, then PASS; contract verification PASS. The depth check was not repeated: A3 changes commands and the start state, not the design.** Decision appendix, Records 25 to 31. What A3 carries, and what binds the developer and QA in addition to the plan's text:
+
+- **Why A3:** the work was paused from 2026-11-21 to 2026-12-22. Since then `unzip` and `zipinfo` are gone from this machine (ruling 100; the plan reads archives with Python), the dependency cache expired and exposed eight missing metadata entries that commit `6739a619` added (ruling 80), writer passes use `--refresh-dependencies` (ruling 84), an idle Gradle daemon is not a build in progress (ruling 96), and four stories now come before this one (U-075, U-080, U-074, U-079).
+- **Two sentences of this story are overtaken and are read as ruled (the plan's SC-P8):** SC-2's "no change to the verification file since U-068's start" is read as "story U-068 changed nothing there"; the one maintenance commit `6739a619` belongs to no story. AC-17 (b)'s writer command is read with `--refresh-dependencies`. QA judges both by this note. The design text of D5 is corrected with the next change record.
+- **Version targets (the plan's SC-P7): unchanged.** They are the newest stable versions on the planning date, 2026-11-21, as REQ-MODERNIZATION-015, this story's AC-2 and design D1a word it. Newer releases seen since then are not checked and are for a later refresh story.
+- **IC-6:** not reached (not run: the product owner decided on 2026-12-22 not to open a pull request yet).
+- **Start:** the commit that closes story U-079. The plan's I0 checks must match; a mismatch is a stop for a re-anchoring amendment.
+- **Binding from the last re-check (observation O-30):** before every call of `sanitize.py` the developer removes the output file, and treats the step as failed unless the tool prints `written <n> lines`.
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
 

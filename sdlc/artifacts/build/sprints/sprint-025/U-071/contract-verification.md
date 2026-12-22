@@ -7,9 +7,10 @@ story_id: "U-071"
 verdict: PASS
 iteration: 3
 agent: "Solution Architect (separate instance)"
-timestamp: "2026-11-21T16:27:07Z"
+amendment_reviewed: "A3 (2026-12-22)"
+timestamp: "2026-12-22T23:19:52Z"
 artifact_reviewed: "sdlc/artifacts/build/sprints/sprint-025/U-071/plan.md"
-base_commit: "d70afb525e1b26111000f873850e67f29e033ef7"
+base_commit: "e38da7202abb72a1f569a3d92b28769cfb7f035c"
 contracts_checked:
   - CNTR-MODERNIZATION-005 (BACKUP broadcast: exported, no permission, action string; Validation Rules 1 to 3)
   - CNTR-MODERNIZATION-004 (v3: persisted work, tags, INV-4 test at SDK 24; Breaking change policy; DES-008 hand-off row)
@@ -22,6 +23,55 @@ contracts_checked:
 # Gate Report: gate-result — U-071
 
 ## Gate: contract-verification @ plan-gate
+
+## Amendment A3 delta review (2026-12-22): PASS, no open blocker
+
+Scope: the "Amendment A3" table and self-test (`plan.md:231-301`), WP and VMP (`:1665`, `:1815-1828`), I14 end proof (`:2247-2250`), D30, D94, D103, R23, SC-P7, SC-P8, 10.3; the story's SC-2, AC-2, AC-17, AC-22, IC-6; REQ-MODERNIZATION-015 in full from its Description on; DES-MODERNIZATION-014 D1a and D5; decision Records 26 to 30; commit `6739a619`. Not reviewed: Amendments A1 and A2 (written after my iteration-3 verdict and outside this request). I ran no program of the plan; the self-test results are the planner's.
+
+### 1. AC-17 and design D5 with `--refresh-dependencies`
+
+Satisfied in substance, with one departure from the letter that the ruling covers.
+
+| Condition (AC-17, D5, REQ AC-11) | As amended | Result |
+|----------------------------------|------------|--------|
+| Every addition is Gradle writer's own; no hand edit | Same writer command plus one flag (`:1665`); nothing hand-edited (VMP, "Stale entries are kept") | Met |
+| Additions only; configuration block unchanged | U-060 proof unchanged at each increment and at the end (VMP step 3; I14 step 4 `:2247-2250`) | Met |
+| No `<trust>` added, verification stays enforced | `trust=3` required; new `also-trust=0` (D103) closes a second accepted checksum, which the proof script does not see; ENF and the gates run without writer mode | Met, and stricter |
+| Each added component reviewed | VMP step 4 lists and attributes every addition; cold-cache `.pom`/`.module` entries are attributed to the library that names them; a code artifact outside the group is still flagged | Met (O-17) |
+| Baseline | `6739a619` adds only entries (1,460 to 1,468 by its message), adds no `<trust>`, `<trusted>` or `<also-trust>` line (checked on its diff), and is not a story's commit (ruling 80) | Consistent with SC-2's purpose |
+
+- AC-17 (b) and D5 step 3 quote the command without the flag, and D5 calls it "the U-060 command, unchanged". The amended command is a superset: it resolves the same configurations and only makes the writer see more. Ruling 84 orders it and says the design text is corrected with the next change record that touches it.
+- Nothing in REQ-MODERNIZATION-015 is contradicted: AC-11 asks that metadata cover "every new or changed artifact" by Gradle's writer with no new exception, and the refresh serves that. No sentence of the requirement speaks of caches or of offline builds. D5's "owner's machine and trusted network" covers the re-download, and INT-001's "a checksum mismatch on an unchanged artifact is a stop" is kept by D103.
+- SC-P8: confirmed. SC-2 read literally ("`git diff <U-068 start>..<start> -- gradle/verification-metadata.xml` is empty") would now stop; its stated purpose, "S1 must not change it", still holds (O-18).
+
+### 2. IC-6 recorded "not run: the product owner decided not to open a pull request yet"
+
+Allowed. IC-6 is conditional ("Given the owner allows a pull request ...") and provides that "Without the decision, this criterion is recorded 'not reached', and what stands instead is stated". "Not yet" (Record 26) is not the permission the condition needs, so the fallback applies. Section 10.3 states what stands instead (YAML parse, local parity run), what is not proven, and that REQ-015 AC-18 is "**not met** until run". Only the words differ: IC-6 says "not reached", the Record 17 ruling and the plan say "not run" (O-19).
+
+### 3. SC-P7: targets stay as resolved on 2026-11-21
+
+The requirement and the story both mean the planning date, not build time. No blocker for the ruling.
+- REQ-015, "Latest stable, re-resolved at planning time": "\"Latest stable\" means the newest non-pre-release version on Maven Central, Google Maven, or the Gradle plugin portal **on the date the implementing story is planned**."
+- Story AC-2: "the newest non-pre-release version **on the planning date**, the date read and the source URL". AC-22 refers back to that record ("equals its recorded latest stable").
+- DES-014 D1a (1): "Each story re-resolves only its own rows, from the same sources, **on its planning date**".
+
+The story was planned on 2026-11-21; A3 is an amendment for facts and rulings, not a new planning. The newer versions listed in SC-P7 come from cache folder names only and were not checked (O-20).
+
+### 4. Does A3 weaken any criterion's evidence?
+
+No. `zip-list` and `zip-read` replace `unzip` for the same entries, and every compared file, the I0 baseline included, is produced by the same tool; the planner's self-test compares the entry list with `jar tf` and the extracted bytes with the entry. The R8 comparisons are unaffected by the refresh: it is on WP only, G(k) runs `clean` with the caches off after it (D94), and a library that resolves differently after a refresh shows in the resolved-version and comparison checks (R23, D31). The wider F-1 grep (I5 step 3) covers U-075's and U-074's new files, which closes my O-14. The `gstate` rule for idle daemons touches no evidence.
+
+### Blockers
+None.
+
+### Observations (A3)
+- **O-17** (Low): D30 and VMP step 4 call cold-cache metadata "recorded, not flagged", while AC-17 (d) says anything outside the increment's closure "is flagged"; keep the label but list these entries under the log's flagged additions.
+- **O-18** (Low): record ruling 80 and SC-P8 in the story's Implementation Notes, so QA does not read SC-2 as failed.
+- **O-19** (Info): write IC-6 as "not reached (not run: the product owner decided not to open a pull request yet)", matching the story's words.
+- **O-20** (Info): carry the newer versions of SC-P7 as a follow-up, unchecked; D1a (6) has that form for moved components.
+- **O-21** (Info): that the writer records a differing download as `<also-trust>` is untested (the plan says so); the proof's "removed or altered = 0" plus `also-trust=0` covers both likely writer behaviours.
+
+---
 
 ## Iteration 3 (delta review): PASS, no open blocker
 
@@ -223,7 +273,7 @@ DES-003 `:101`, `:120` (one workflow, required status check) and INT-005 (`:1765
 
 Iteration 1 phase report (superseded): verdict FAIL, blockers B-1 and B-2; both resolved in iteration 2.
 
-Iteration 2 phase report (superseded by iteration 3): verdict PASS.
+Iteration 2 phase report (superseded by iteration 3): verdict PASS. The report below is current as of the Amendment A3 review (2026-12-22): verdict PASS, no blocker.
 
 ## Phase Completion Report
 ---
