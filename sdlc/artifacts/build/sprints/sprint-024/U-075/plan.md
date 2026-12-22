@@ -5,8 +5,9 @@ gate_id: "planning"
 checkpoint: "planning"
 verdict: "PASS"
 agent: "Solution Architect"
-timestamp: "2026-11-21T18:01:03Z"
+timestamp: "2026-12-22T22:25:43Z"
 iteration: 2
+amendment: "A1"
 base_commit: "acc50c94c1c635685164518731ab1b217dca76f2"   # PLAN_HEAD of iteration 2 (documents only since fd70325a; iteration 1: 3770b9a4); code read at fd70325a and the two post-U-070 blobs; the start commit is read at I0 (the commit that closes U-070)
 contracts_verified:
   - CNTR-MODERNIZATION-004
@@ -41,8 +42,8 @@ new: `service/WorkerForeground.kt` (65 lines, one `internal suspend` function an
 test files are new: `BackupWorkerForegroundTest.kt` (13 tests in two classes) and `RestoreWorkerForegroundTest.kt` (5
 tests): **18 tests**. No build, manifest, scheduler, contract or design file changes. **12 mutation runs**: the story's
 M-F1a to M-F6, one more of this plan's (M-F7, the restore asks for nothing), one informational class-loading probe (M-X1)
-and the three U-070 re-runs (M-L11, M-L20, M-L22). **16 Gradle runs**: two full gates (I0 and I6, the two AC-9 asks for)
-and 14 targeted runs (I2 1, I3 1, I5 12) whose `--tests` lists leave out U-070's 5.5-minute `SmsBackupRecordSizeTest`.
+and the three U-070 re-runs (M-L11, M-L20, M-L22). **18 Gradle runs** (Amendment A1; 16 before it): two full gates (I0 and I6, the two AC-9 asks for)
+and 16 targeted runs (I2 1, I3 1, I3a 2, I5 12) whose `--tests` lists leave out U-070's 5.5-minute `SmsBackupRecordSizeTest`.
 **One developer session** is enough (section 4.10 gives the safe stopping points). The developer commits nothing.
 
 **Coordinator's facts of 2026-11-21 (U-070's first build session), taken in.** (1) After U-070 a full gate takes about 9
@@ -85,7 +86,7 @@ facts and all twelve failing sets stand as plan-review verified them. Nothing is
 | plan-review **B-6** (rows missing) | New rows D32 (final-check hashes or porcelain differ after G-F: G-F void, restore, report), D33 (tracked tests changed, `@Ignore`, counts), D34 (JDK, a running Gradle JVM, the Daemon JVM line), D35 (I1/I4 porcelain, `main-clean-exit`, `oldtext_check.py fixed` at I4); each cited in its step's **Rows:** line |
 | plan-review O-1 (cut-off run inside I5) | D29: inside an I5 entry, protocol steps 5 and 6 (restore, clean check, `restored` line) come first, then the stop |
 | plan-review O-2 (no clean check before G-F) | New I6 step 0: the 4.8 clean check and no open `APPLYING` entry |
-| plan-review O-3 (AC-2 privacy for the restore) | R2 also asserts that no log entry carries `SmsFixture.OWNER`. T2's blob changes to `e69175c6…` (174 lines); recompiled against the stubs (exit 0); red/green split and every failing set unchanged (no injection writes the account name) |
+| plan-review O-3 (AC-2 privacy for the restore) | R2 also asserts that no log entry carries `SmsFixture.OWNER`. T2's blob changes to `e69175c6…` (174 lines; superseded by Amendment A1); recompiled against the stubs (exit 0); red/green split and every failing set unchanged (no injection writes the account name) |
 | plan-review O-4 (file count) | 4.9 recounted from the list: 53 with the three new tools |
 | plan-review O-5 (`grep -A14`) | I0 step 3 reads whole entries with `awk` up to the next `### ` and translates U-070's B/S ids through its plan's table 4.8 (tested on U-069's committed log, 14.10) |
 | plan-review O-6 (button label in capitals) | `ui_bounds.py` compares the label without regard to case and handles unreadable XML (14.2) |
@@ -104,9 +105,30 @@ facts and all twelve failing sets stand as plan-review verified them. Nothing is
 | depth-check "could" items | Taken: the F13 sentence (2.1 (b)), "not reached: <reason line>" in (ii), the default-SMS role note (2.6 item 11). Declined: a retry case in F1 and a cancellation-on-the-pending-future variant of F12. Reason: the order "helper before the backoff check" is fixed by the edit text and the hunk check of I3, and the pending-future cancel branch is WorkManager's own code read in L5 that ends in line 48's rethrow; adding tests now would reopen the twelve failing sets plan-review verified, for no criterion |
 | Ruling 69 | New section 14: every command and tool that can run without Gradle, a device or `app/` was run on input written in scratch, with the real log lines of today's observation where formats matter. Found and fixed while testing: on today's **unfixed** build a refused INCOMING run writes no start line, so (i) and (ii) now count `defect` above 0 as a fail before any "held by quota" outcome; `ls` on this machine is aliased to `ls -F` and appends `/` to directory names, so the cache listing uses `command ls -1`; `sha256sum` marks paths with `*`, so paths are cut with `sed -E 's/^[0-9a-f]{64} \*?//'`; Python writes CRLF to a redirected stdout, so tool output is read field-wise and `\r` is stripped where a value is passed on |
 
-Totals after iteration 2: **18 tests**, **12 mutation runs** (8 counted), **16 Gradle runs**, one session; six evidence
+Totals after iteration 2: **18 tests**, **12 mutation runs** (8 counted), **16 Gradle runs** (18 with Amendment A1), one session; six evidence
 tools in 3.5 (`oldtext_check.py` and `dex_refs.py` for the developer; `ui_bounds.py`, `notif_check.py`, `dt_secs.py` and
 `ac12_run.py` for the orchestrator), all written by the developer at I0 so that they are committed with the story.
+
+## Amendment A1 (during implementation, 2026-12-22)
+
+The developer stopped at I3 step 4 on row D14 (`START` `806b0f99`; C0 = T0 = 827, S0 = 2, `C_s/T_s` = 1041/1203; I0 to I2
+as planned). The fix is in the tree with this plan's blobs (`BackupWorker.kt` `3f2f0c76…`, `RestoreWorker.kt`
+`9be01b15…`, `WorkerForeground.kt` `0782f85f…`), but the green run was 14 pass, 4 fail: F1, F3, F6 and R2, each at "the
+starting line … expected to be true". The production text, the helper, the tools and `iteration: 2` do not change; two
+lines of test text do. No criterion is weakened.
+
+| Finding | Change, and where |
+|---------|-------------------|
+| **The defect is in this plan's test text.** The tests expect `attempt=0`; neither builder set the run attempt, and `TestListenableWorkerBuilder`'s constructor stores 1 in `mRunAttemptCount` (`iconst_1`, `putfield`; read again for this amendment with `javap -c`). The Kotlin function the tests call, `TestListenableWorkerBuilder<W>(context)`, has its own parameter default 1 and passes it on; the added call comes after it and wins (14.22). So the workers logged `attempt=1`. The scratch compile against stubs could not show it, and in the red run the four tests failed earlier | `.setRunAttemptCount(0)` in `foregroundTestBackupWorker` (T1) and in `restoreWorker` (T2), 3.4, one line each. New blobs: T1 `4eddf9226a10d3b311334e430eea5a08dbdb0fe0`, T2 `9dfebdfcbd6b79c4ef2d79863dbe1507593b9537` (F-34: `9d1bd53b…`, `a4a90814…`); updated in 3.4, I1, D10, 14.1. L7 now names the builder's defaults |
+| **Is 0 right?** Yes. The story's AC-2, AC-3 (a) and AC-6 name the `attempt=0` line, and WorkManager's first run of a work has attempt 0 (today's real logs: `attempt=0`). Changing the expected text to `attempt=1` would describe a retry | Nothing else. No test relied on attempt 1: with 1 the backoff check computes `30 shl 1` = 60 s, below the 300 s cap, and falls through; with 0 the block is skipped (`BackupWorker.kt:128-137`, `RestoreWorker.kt:151-158`). The run attempt is read nowhere else in the two workers, and no test asserts a retry count |
+| **Other builder and harness defaults** | Read again, none leads to another wrong expectation: 5.4 |
+| **Assertions that have not yet run on the fix** (those after "the starting line") | Read again one by one against the fixed workers and U-070's built code: all expected to pass, 5.4 |
+| **The red evidence must belong to the committed test text** (orchestrator's ruling) | New step I3a: save the fix by blob, back to the start state, red run, restore, proofs, green run. Rows D36 to D40. The first runs' evidence stays as the record of the stop |
+| **Failing sets of 4.8** | None changes; each was derived for tests that pass on the fix, which is only true with attempt 0 (with 1, F1, F3, F6 and R2 would have failed under every injection). 4.8's table and 5.1's "Detected by" column checked against each other by script (14.24) |
+| **Counts** | 18 tests, 12 mutation runs unchanged. Gradle runs 16 → **18** (red and green repeated). 4.9: five more evidence files, `I3-green-messages.txt` of the stopped run among them |
+| **Self-tests** (ruling 73) | 14.21 to 14.24 |
+
+**Where the developer resumes:** I3a step 1. I0, I1 and I3 steps 1 to 3 are not repeated.
 
 ## 0. Binding Inputs
 
@@ -133,7 +155,7 @@ tools in 3.5 (`oldtext_check.py` and `dex_refs.py` for the developer; `ui_bounds
 | L4 | `createBackupForegroundInfo()` (`:516-539`): `App.CHANNEL_ID`, id `BACKUP_NOTIFICATION_ID` = 1 (`:545`), `FOREGROUND_SERVICE_TYPE_DATA_SYNC` from API 29; `createRestoreForegroundInfo()` (`RestoreWorker.kt:689-712`), id `RESTORE_NOTIFICATION_ID` = 2 (`:718`). `App.CHANNEL_ID = "sms_backup_plus"` (`App.java:95`). Title text `R.string.status_backup` = "Backing up" (`strings.xml:24`), not "Backup" as the story says (section 8.2, SC-8) | verified | files read |
 | L5 | WorkManager 2.9.1 `ListenableWorker.setForegroundAsync(ForegroundInfo)` calls `getForegroundUpdater().setForegroundAsync(ctx, id, info)` directly (offsets 0-21, no handler). `CoroutineWorker.setForeground`: if the future `isDone`, `get()`, and an `ExecutionException` is unwrapped to its cause (exception table `25-35 → 35 ExecutionException`); otherwise `ListenableFutureKt$await$2$1` resumes the continuation with `getCause()`, and cancels it when the throwable is a `java.util.concurrent.CancellationException`. An exception thrown by the updater itself leaves `setForeground` at offset 2, outside the table: unchanged | verified | `javap -c -p` on `work-runtime-2.9.1.aar` classes (local Gradle cache) |
 | L6 | Production updater `WorkForegroundUpdater`: returns a `SettableFuture`, runs its task on the task thread (`executeOnTaskThread`); the task throws `IllegalStateException("Calls to setForegroundAsync() must complete before a ListenableWorker signals completion of work by returning an instance of Result.")` for finished work, calls `ForegroundProcessor.startForeground` (offset 70) and then posts the notification by `startService` (offset 96); any `Throwable` (`0-109 → 112`) goes to `setException` (offset 118). So the refusal reaches `doWork` as `ForegroundServiceStartNotAllowedException` itself, normally through the pending-future branch of L5, and no notification is posted when the start is refused | verified | `javap -c -p -constants` on `WorkForegroundUpdater` and `$1` |
-| L7 | work-testing 2.9.1: `TestListenableWorkerBuilder` has public `setForegroundUpdater(ForegroundUpdater)`, `setTags(List<String>)`, `setRunAttemptCount(int)`; `build()` passes the updater into `WorkerParameters`; the default `TestForegroundUpdater` (public) returns a `SettableFuture` set to `null` at once. `ForegroundUpdater` has one method, `ListenableFuture<Void> setForegroundAsync(Context, UUID, ForegroundInfo)` | verified | `javap -p`, `-c` on `work-testing-2.9.1.aar` and `work-runtime-2.9.1.aar` |
+| L7 | work-testing 2.9.1: `TestListenableWorkerBuilder` has public `setForegroundUpdater(ForegroundUpdater)`, `setTags(List<String>)`, `setRunAttemptCount(int)`; `build()` passes the updater into `WorkerParameters`; the default `TestForegroundUpdater` (public) returns a `SettableFuture` set to `null` at once. The constructor's other defaults (Amendment A1): run attempt **1**, a random id, `Data.EMPTY`, no tags, new `RuntimeExtras`, the default worker factory, `InstantWorkTaskExecutor` and its serial executor, `TestProgressUpdater`. `ForegroundUpdater` has one method, `ListenableFuture<Void> setForegroundAsync(Context, UUID, ForegroundInfo)` | verified | `javap -p`, `-c` on `work-testing-2.9.1.aar` and `work-runtime-2.9.1.aar` |
 | L8 | `ListenableWorker.Result.Retry.equals` compares classes; `Success` carries output data | verified | `javap -c` |
 | L9 | `ListenableWorker.setProgressAsync` goes to `getProgressUpdater().updateProgress(…)`, which is independent of the foreground updater | verified | `javap -c` |
 | L10 | `Processor` 2.9.1: `cleanUpWorkerUnsafe(id)` removes the work from `mForegroundWorkMap`, `mEnqueuedWorkMap` and `mWorkRuns` and calls `stopForegroundService()` when the foreground map is empty; `onExecuted` calls it when the worker ends. `stopWork` logs "Ignored stopWork. WorkerWrapper … is in foreground" for foreground-mapped work (BUG-029 L4) | verified | `javap -c -p -constants` on `Processor` |
@@ -528,8 +550,8 @@ the foreground (ForegroundServiceStartNotAllowedException)`, and the same with `
 
 ### 3.4 New test files (Write tool, I1 step 1)
 
-**T1** `$TS/service/BackupWorkerForegroundTest.kt` — blob `3e3ea62b56e25158bb73f993f8a5f2f44b3825b6` (517 lines, 13 lines
-containing `@Test`, LF); under F-34 (row D10) blob `0145ee38147424dd78928d1722955fec245e1911`.
+**T1** `$TS/service/BackupWorkerForegroundTest.kt` — blob `4eddf9226a10d3b311334e430eea5a08dbdb0fe0` (518 lines, 13 lines
+containing `@Test`, LF; Amendment A1); under F-34 (row D10) blob `9d1bd53b4bbae48fff2842f465a2a613a389e28a`.
 
 ```kotlin
 package com.zegoggles.smssync.service
@@ -690,6 +712,7 @@ internal fun foregroundTestBackupWorker(
     val builder = TestListenableWorkerBuilder<BackupWorker>(context)
         .setWorkerFactory(factory)
         .setTags(tags)
+        .setRunAttemptCount(0) // a first run, as WorkManager starts it; the builder's default is 1
     if (updater != null) builder.setForegroundUpdater(updater)
     return builder.build()
 }
@@ -1051,9 +1074,9 @@ internal fun assertForegroundErrorPropagates(
 }
 ```
 
-**T2** `$TS/service/RestoreWorkerForegroundTest.kt` — blob `e69175c646a728c0e4e4cf9bc3b7f08239ff4e31` (174 lines, 5 lines
-containing `@Test`, LF; iteration 2: R2's account-name check, plan-review O-3); under F-34 blob
-`9207950d18c7be23f0c178e001640b503aaa04e0`.
+**T2** `$TS/service/RestoreWorkerForegroundTest.kt` — blob `9dfebdfcbd6b79c4ef2d79863dbe1507593b9537` (175 lines, 5 lines
+containing `@Test`, LF; iteration 2: R2's account-name check, plan-review O-3; Amendment A1); under F-34 blob
+`a4a90814c9e8debe6a93f5b3fee734dedd386d9a`.
 
 ```kotlin
 package com.zegoggles.smssync.service
@@ -1227,6 +1250,7 @@ class RestoreWorkerForegroundTest {
         return TestListenableWorkerBuilder<RestoreWorker>(context)
             .setWorkerFactory(factory)
             .setForegroundUpdater(updater)
+            .setRunAttemptCount(0) // a first run, as WorkManager starts it; the builder's default is 1
             .build()
     }
 }
@@ -1647,7 +1671,8 @@ At I6 also `python -I -X utf8 $T/junit_cases.py $R BackupWorkerForeground Restor
 
 1. Write `$BFTF` and `$RFTF` (3.4) with the Write tool.
 2. Checks into `$WORK/logs/I1-checks.log`, sanitised to `$E/I1-checks.txt`: `git hash-object $BFTF $RFTF` →
-   `3e3ea62b56e25158bb73f993f8a5f2f44b3825b6`, `e69175c646a728c0e4e4cf9bc3b7f08239ff4e31`; `grep -c "@Test" $BFTF $RFTF` → 13, 5;
+   `4eddf9226a10d3b311334e430eea5a08dbdb0fe0`, `9dfebdfcbd6b79c4ef2d79863dbe1507593b9537` (Amendment A1; the I1 already done
+   wrote the iteration-2 texts, see I3a); `grep -c "@Test" $BFTF $RFTF` → 13, 5;
    `git status --porcelain --untracked-files=all -- app` → exactly `?? $BFTF` and `?? $RFTF`;
    `git diff --quiet HEAD -- app/src/main; echo "main-clean-exit=$?"` → 0. **Rows:** D13, D35.
 
@@ -1688,6 +1713,72 @@ At I6 also `python -I -X utf8 $T/junit_cases.py $R BackupWorkerForeground Restor
    `RestoreWorker.kt:148`, `WorkerForeground.kt:39` (IC-1); the CR count of `$WF` recorded (0 expected; the recovery note
    uses it). **Rows:** D15, D30.
 4. TR(`I3-green`, FG3). Expected `exit=0`; `junit_cases.py` (into `$E/I3-green-cases.txt`) `cases=18 pass=18`. Row D14.
+   (Done once with the iteration-2 test text: 14 pass, 4 fail, stopped. Its files stay; the repeat is I3a step 6.)
+
+### I3a — Amended tests, the red run again, then the green run (Amendment A1)
+
+Each block is one call from the repository root with the variables of 4.0; `A1=$WORK/a1`. Output of the checks goes to
+`$WORK/logs/A1-checks.log` (append), sanitised to `$E/A1-checks.txt` after step 6. **From step 3 until step 5 has proven
+the restore the tree does not hold the fix**: no gate, injection, review or commit, and no end of session. Before step 3
+write into the implementation log: `I3a RED-RERUN APPLYING <date -u>`, the three blobs and the recovery line "restore =
+I3a step 5"; after step 5 `I3a restored: <date -u> sha256-ok blob-ok`.
+
+1. **State and save.**
+   ```bash
+   mkdir -p "$A1/moved"
+   git diff --quiet $START HEAD -- app; echo "app-start-head-exit=$?"
+   git status --porcelain --untracked-files=all -- app
+   sha256sum $BW $RW $WF | tee "$A1/fixed.sha256"
+   git hash-object -w $BW $RW $WF
+   cp $BW $RW $WF "$A1/"
+   ```
+   Expected: `app-start-head-exit=0`; the five paths of I6 step 5; `sha256sum` values `af36208f…`, `e79f58ab…`,
+   `6b652403…` (the implementation log's table); blobs `3f2f0c7678fab5a7ddf5d36581f2df32cd19a643`,
+   `9be01b15210508393e750136ff127cc7eed3a968`, `0782f85f1b3815790ac21c87b454fe1f972a34c1`. **Row:** D36.
+2. **Amend the two test files** with the Edit tool, one Edit each (or rewrite them from 3.4):
+   - `$BFTF`: `old_string` `        .setTags(tags)` → `new_string` the same line followed by the line
+     `        .setRunAttemptCount(0) // a first run, as WorkManager starts it; the builder's default is 1`;
+   - `$RFTF`: `old_string` `            .setForegroundUpdater(updater)` → `new_string` the same line followed by the line
+     `            .setRunAttemptCount(0) // a first run, as WorkManager starts it; the builder's default is 1`.
+
+   `git hash-object $BFTF $RFTF` → `4eddf9226a10d3b311334e430eea5a08dbdb0fe0`, `9dfebdfcbd6b79c4ef2d79863dbe1507593b9537`;
+   `grep -c "@Test" $BFTF $RFTF` → 13, 5. **Row:** D37.
+3. **Back to the start state.** `git cat-file --filters` applies the checkout conversion, so the workers keep their CRLF;
+   `git show` would write LF. The helper is moved aside, not deleted.
+   ```bash
+   git cat-file --filters "$START:$BW" > $BW; git cat-file --filters "$START:$RW" > $RW
+   mv $WF "$A1/moved/"
+   git hash-object $BW $RW; [ -e $WF ] && echo helper-present || echo helper-absent
+   git diff --quiet $START -- app/src/main; echo "main-is-start-exit=$?"
+   git status --porcelain --untracked-files=all -- app
+   python -I -X utf8 $TL/oldtext_check.py start | tail -1
+   ```
+   Expected: `ba667c4365993121fa91520a813ba84cdc5ae8d5`, `dc84c4f50f9c49740ddf49cad2f4ac4a39f5f281`; `helper-absent`;
+   `main-is-start-exit=0`; exactly `?? $BFTF` and `?? $RFTF`; `RESULT mode=start mismatches=0`. **Row:** D38.
+4. **Red run.** TR(`I2-red-a1`, FG3), then as I2 step 2 with the new names:
+   `python -I -X utf8 $T/junit_cases.py $R BackupWorkerForeground RestoreWorkerForeground > $E/I2-red-a1-cases.txt`;
+   `for c in $BFT $B24 $RFT; do grep -o 'message="[^"]*"' $R/TEST-$c.xml; done > $WORK/logs/I2-red-a1-msg.log; python -I -X utf8 $T/sanitize.py $WORK/logs/I2-red-a1-msg.log $E/I2-red-a1-messages.txt`;
+   `git diff --no-index --quiet $E/I2-red-cases.txt $E/I2-red-a1-cases.txt; echo "red-cases-equal-exit=$?"`;
+   `git diff --no-index --quiet $E/I2-red-messages.txt $E/I2-red-a1-messages.txt; echo "red-messages-equal-exit=$?"`.
+   Expected: `exit=1`, `cases=18 pass=11 fail=7 error=0`, both comparisons 0: the same seven tests with the same first
+   failure as 5.2. The attempt changes nothing here: the unchanged workers ask for the foreground before they read it, so
+   F1, F3 to F5, F7 and R2 throw first, and F6 fails at its first assertion. **Row:** D39 (recorded; step 5 is done
+   whatever this run shows, a cut-off run included).
+5. **Restore the fix from the blobs and prove it.** The helper is LF, hence `blob` without `--filters`.
+   ```bash
+   git cat-file --filters --path=$BW 3f2f0c7678fab5a7ddf5d36581f2df32cd19a643 > $BW
+   git cat-file --filters --path=$RW 9be01b15210508393e750136ff127cc7eed3a968 > $RW
+   git cat-file blob 0782f85f1b3815790ac21c87b454fe1f972a34c1 > $WF
+   sha256sum -c "$A1/fixed.sha256"; echo "sha-check-exit=$?"
+   git hash-object $BW $RW $WF $BFTF $RFTF
+   python -I -X utf8 $TL/oldtext_check.py fixed | tail -1
+   git diff --numstat $START -- app/src/main
+   git status --porcelain --untracked-files=all -- app
+   ```
+   Expected: three `OK`, `sha-check-exit=0`; the three blobs of step 1 and the two of step 2; `RESULT mode=fixed
+   mismatches=0`; `10 6` and `5 5`; the five paths. **Row:** D40.
+6. **Green run.** TR(`I3-green-a1`, FG3), `junit_cases.py` into `$E/I3-green-a1-cases.txt`. Expected `exit=0`,
+   `cases=18 pass=18 fail=0 error=0` (5.4). **Row:** D14. Then I4.
 
 ### I4 — Pristine copies (no Gradle)
 
@@ -1843,22 +1934,24 @@ M-F7 `        if (false) setForegroundOrContinue(createRestoreForegroundInfo(), 
   `$TS/service/BackupWorkerForegroundTest.kt`, `$TS/service/RestoreWorkerForegroundTest.kt`.
 - Log: `$W/implementation-log.md`. Tools: `$W/evidence/tools/{oldtext_check.py,dex_refs.py,ui_bounds.py,notif_check.py,dt_secs.py,ac12_run.py}`.
 - I0: `$W/evidence/I0-{start.txt,u070-mutations.txt,gradle-version.txt,gates.txt,junit-totals.txt,jacoco-packages.txt,service-classes.txt}`.
-- I1: `$W/evidence/I1-checks.txt`. I2: `$W/evidence/I2-{red-cases.txt,red-messages.txt}`. I3: `$W/evidence/I3-{checks.txt,green-cases.txt}`.
+- I1: `$W/evidence/I1-checks.txt`. I2: `$W/evidence/I2-{red-cases.txt,red-messages.txt}`. I3: `$W/evidence/I3-{checks.txt,green-cases.txt,green-messages.txt}`
+  (the stopped run of the iteration-2 test text). I3a (Amendment A1): `$W/evidence/A1-checks.txt`,
+  `$W/evidence/I2-red-a1-{cases.txt,messages.txt}`, `$W/evidence/I3-green-a1-cases.txt`.
 - I4: `$W/evidence/I4-pristine.txt`.
 - I5: `$W/evidence/mutation-log.md`; `$W/evidence/mutations/<id>-{cases,message}.txt` for the twelve ids (24 files).
 - I6: `$W/evidence/I6-{gates.txt,junit-totals.txt,cases.txt,jacoco-packages.txt,service-classes.txt,release.txt,final-checks.txt}`.
 - I7: `$W/evidence/I7-scan.txt`.
 - AC-12 (orchestrator, section 9): `$W/evidence/AC12-emulator.txt` and `$W/evidence/AC12-{iii,i,ii}-log.txt`.
 
-5 code files and 53 workspace files from the developer (1 log, 6 tools, 7 + 1 + 2 + 2 + 1 + 25 + 7 + 1 = 46 evidence files,
+5 code files and 58 workspace files from the developer (1 log, 6 tools, 7 + 1 + 2 + 3 + 4 + 1 + 25 + 7 + 1 = 51 evidence files,
 the mutation log counted in the 25; plan-review O-4 recounted). Never staged for this story: the story file, the sprint plan, other stories' workspaces
 (U-070's, U-071's), `compiled-pipeline.json`, `sdlc/.skill-context.json`, any design, contract or change record (CR-017 is
 the orchestrator's own work in progress).
 
 ### 4.10 Sessions and hand-over
 
-**One session** is planned (16 Gradle runs: two full gates of about 10 minutes each, likely in the background, and 14
-targeted runs; U-069 ran 18 in one session). Safe stopping points, each followed in the next session by the resume checks
+**One session** was planned; Amendment A1 resumes in a new one at I3a (18 Gradle runs in all, 15 of them left: G-F, likely
+in the background, and 14 targeted runs; U-069 ran 18 in one session). Safe stopping points, each followed in the next session by the resume checks
 below (never while a Gradle run is in flight):
 - after I0 (baseline frozen; next step I1);
 - after I2 (red evidence frozen; no production edit; next step I3);
@@ -1916,11 +2009,37 @@ SDK 35 are P-1's probe: the sandbox, U-070's fixtures (F2, F8) and the type exce
 - Gradle: `tests = T0 + 18`; failures 0; errors 0; skipped not above `S0` (and not above 2). Tests from another change
   after `<start>` are listed by name with their commit and not counted (row D22).
 
+### 5.4 Amendment A1: defaults read again, and what each stopped test does next
+
+**Defaults of the builder (L7) and the harness, and who depends on them.**
+
+| Default | Read by the workers? | Asserted? | Result |
+|---------|----------------------|-----------|--------|
+| Run attempt 1 | `BackupWorker.kt:128`, `RestoreWorker.kt:151` | F1, F3, F6, R2 (`attempt=0`) | the defect; now set to 0 in both builders, which also build the INCOMING, REGULAR, BROADCAST_INTENT and untagged workers of F6 and F7 |
+| Tags empty | `BackupWorker.kt:517` | types in F1, F3, F6 | always set by `foregroundTestTags`; "no type tag" carries the class name only, as in production, and falls back to `BROADCAST_INTENT`. `RestoreWorker` reads no tag |
+| Input data `Data.EMPTY` | `RestoreWorker.kt:229` only (unique work name) | no | not reached: `create()` throws first |
+| Foreground updater | `setForeground` | F2 and F3's allowed half use the default on purpose | completes at once; every other test sets its own |
+| Progress updater | `setProgress` | no | completes at once (F2, F4, F5 passed on the fix) |
+| Id, runtime extras, executors | not read (`doWork()` is called directly, not `startWork()`) | no | none |
+| Harness: enabled types, look-back record, IMAP user, contacts | yes | watermark, one append, no fixture value | F2, F4 and F5 passed on the fix with them |
+
+**The four stopped tests.** Everything before "the starting line" has passed on the fix already. The line itself is
+written at `BackupWorker.kt:148` and `RestoreWorker.kt:163` with the attempt the builder now sets.
+
+| Test | Assertions not yet run on the fix | Expected | Why |
+|------|-----------------------------------|----------|-----|
+| F1 | the starting line; no fixture value logged | pass | F2 passed the same check over the same run; F1's log adds only the refusal warning, whose text F1 has already asserted and which names a class only |
+| F3 | the starting line; no fixture value logged | pass | The log is cleared before the refused Skip, so it holds only that run: the warning, the starting line, "SKIP backup — marking max synced dates without IMAP", "look-back seeded %d SMS already on the phone (skip)" (`BackupItemsFetcher.java:156-157`, a count) and "SKIP complete". No address, body, folder or account is formatted into any of them |
+| F6 | the starting line and the Result for INCOMING; all four assertions for REGULAR, the `BROADCAST_INTENT` tag and no type tag | pass | F7 passed on the fix for the same four cases with the same factory: `Result.retry()` and no foreground request. `create()` runs once per run (no refresh path); the logged type is `inferBackupType()`'s, `BROADCAST_INTENT` for the last two |
+| R2 | the starting line; the warning once with level, tag, text, no throwable, no ERROR entry; no entry with the account name | pass | The warning comes from the helper F1, F4 and F5 have already checked, with site `RestoreWorker` and the same tag; the `MailException` branch logs at WARN with another text (`RestoreWorker.kt:196`); `setImapUser` runs after the clear in F2 too, and F2 found no entry with that name |
+
+This is reading, not a run; I3a step 6 is the proof, and a failure there is row D14.
+
 ## 6. Criterion-to-Step Map
 
 | Criterion | Where it is met | Evidence |
 |-----------|-----------------|----------|
-| AC-1 | F1, F3 (and F4, F5); I2 red, I3 green; M-F1a, M-F5 | `I2-red-cases.txt`, `I3-green-cases.txt`, mutation log |
+| AC-1 | F1, F3 (and F4, F5); I2 red, I3 green; M-F1a, M-F5 | `I2-red-a1-cases.txt`, `I3-green-a1-cases.txt` (Amendment A1), mutation log |
 | AC-2 | F1, F3, F4, F5, R2 (warning once, level, tag, text, no throwable, no ERROR; F1, F2, F3 privacy over all entries); M-F6; I0/I6 `assumenosideeffects` | same; `I0-start.txt`, `I6-final-checks.txt` |
 | AC-3 | F6, F7 (four cases each); M-F4 | same |
 | AC-4 | F8; I3 hunks show no line of `createBackupForegroundInfo()` changed; M-F5 | `I3-checks.txt` |
@@ -1952,11 +2071,11 @@ SDK 35 are P-1's probe: the sandbox, U-070's fixtures (F2, F8) and the type exce
 | D7 | G0 fails, or failures or errors above 0 | Stop and report (start condition 2) |
 | D8 | `S0` above 2 | Record as pre-existing; AC-9 compares with `S0` |
 | D9 | The cache listing lacks the 35, 34 or 24 i7 jar | Without 24: stop (F13 cannot run offline). Without 35 but with 34: apply F-34 at I1 and say so. Without both: stop and report (no level of 31 or more offline, P-1) |
-| D10 | I2: the SDK 35 classes do not run as 5.2 says | (a) A message names a missing SDK jar, a download ("Failed to fetch maven artifact", a URL), or the cache listing changed: stop and report; never allow a download. (b) Every case of `$BFT` and `$RFT` errors with the same exception from the sandbox or the application's start-up (not from the test body) while `$B24` passes, or only F2 and F8 fail inside U-070's fixtures: apply F-34 (two Edits; blobs `0145ee38…`, `9207950d…`), run I2 once more. If SDK 34 shows the same: stop and report (31 to 33 are not cached; the orchestrator decides, the story's last P-1 rule) |
+| D10 | I2: the SDK 35 classes do not run as 5.2 says | (a) A message names a missing SDK jar, a download ("Failed to fetch maven artifact", a URL), or the cache listing changed: stop and report; never allow a download. (b) Every case of `$BFT` and `$RFT` errors with the same exception from the sandbox or the application's start-up (not from the test body) while `$B24` passes, or only F2 and F8 fail inside U-070's fixtures: apply F-34 (two Edits; blobs `9d1bd53b…`, `a4a90814…`), run I2 once more. If SDK 34 shows the same: stop and report (31 to 33 are not cached; the orchestrator decides, the story's last P-1 rule) |
 | D11 | The red run differs from 5.2 in another way | (a) A listed FAIL passes: stop (the test does not detect the defect). (b) A listed PASS fails: stop and report with the message. If it is F2 failing at "a log entry with tag … carries a fixture value", an existing line writes a fixture value: report its tag and which value class (body, address, account, folder) without copying the value; the orchestrator rules (ruling 39 precedent). (c) F13 errors with `NoClassDefFoundError` or `VerifyError` at class load: stop and report (N3). (d) A failure of another type (for example `ContactsProviderDouble: unexpected query`): stop and report |
 | D12 | A test file does not compile | Stop and report the compiler message (the files were compiled against stubs only); the developer does not change the test |
 | D13 | A tool or test blob differs from the plan after the Write | Compare with 3.4/3.5 and correct until the blob matches; never run a variant |
-| D14 | The green run (I3) has a failure | Stop and report; never change an assertion to fit |
+| D14 | The green run (I3; repeated in I3a step 6) has a failure | Stop and report; never change an assertion to fit |
 | D15 | `oldtext_check.py fixed` mismatch, numstat or hunks differ, or the porcelain is not the three paths | Re-read E-B1, E-B2, E-R1 and the helper against the file and correct until they match; if the plan's text is the cause, stop and report |
 | D16 | JaCoCo at I6 | (a) `WorkerForegroundKt` or `ForegroundRefusal` with `missed` above 0, or `service` below `C_s/T_s`, or any floor failing: stop and report (AC-9; no floor is changed). (b) Totals other than 10 and 2 with `missed=0`: record (a different line table); not a stop |
 | D17 | A mutation clean check fails | Stop; apply the recovery note; never run a mutation on a dirty tree |
@@ -1978,6 +2097,11 @@ SDK 35 are P-1's probe: the sandbox, U-070's fixtures (F2, F8) and the type exce
 | D33 | I6 step 5: `test-tracked-unchanged-exit` is not 0 (an existing test changed), `ignore-exit` is not 1 (`@Ignore` or `Assume` in a new test), or the `@Test` counts are not 13 and 5 | Stop and report (AC-8, AC-9); do not edit to fit |
 | D34 | I0: `toolchainVersion` is not 25, `./gradlew --version` does not name the criteria file and Java 25, a Gradle JVM is listed before `jps-gradle-end`, or the `@Ignore` lines differ from the two of `fd70325a` | Stop before any Gradle call and report. A running Gradle JVM: start nothing (another build may run in this checkout; D29's rule). A wrong JDK: AC-9's start condition. Other `@Ignore` lines: record them as pre-existing and report (not this story's) |
 | D35 | I1 step 2 or I4 step 1: the porcelain is not the stated paths, `main-clean-exit` is not 0, or `oldtext_check.py fixed` is not `mismatches=0` at I4 | Stop and report; do not edit (a change by someone else, or a step not applied as written) |
+| D36 | I3a step 1: `app-start-head-exit` is not 0, a path is missing or extra, or a hash is not the stated one | Stop before any change and report: the tree is not the one this amendment was written for |
+| D37 | I3a step 2: a test blob or `@Test` count differs | Compare the file with 3.4 and correct it until the blob matches; never run a variant. The fix is still in place |
+| D38 | I3a step 3: a worker's blob is not the start blob, `helper-present`, `main-is-start-exit` is not 0, another porcelain path, or a text mismatch | No red run. Do step 5 (restore and proof), then stop and report |
+| D39 | I3a step 4: the split is not 11/7, a comparison exit is not 0, the class does not compile, or the log has no `exit=` line | Do step 5 first. Then: only the order of lines or a line-number difference in a message: record and go on to step 6. Anything else: stop and report |
+| D40 | I3a step 5: a `sha256sum` line is not `OK`, a blob, the numstat, the text check or the porcelain differs | Copy the file concerned from `$A1/` (saved in step 1) and repeat the proofs of step 5 once. If one still differs: stop and report; no green run, no I4 |
 
 ## 8. Contracts, Standards, Risks, Scope Concerns
 
@@ -2348,7 +2472,7 @@ of sections 4 and 9.
 
 | # | Command as it stands in the plan | Input | Expected | Observed |
 |---|----------------------------------|-------|----------|----------|
-| 14.1 | Blob of every embedded file: the first fenced block after its marker line, lines joined with LF plus a final LF, `git hash-object --no-filters` (and SHA-1 of `blob <n>\0<data>`) | `plan.md` as written | 3.3 `0782f85f…`; T1 `3e3ea62b…` (517 lines, 13 `@Test`); T2 `e69175c6…` (174, 5); `oldtext_check.py` `8d1158ec…`; `dex_refs.py` `4f72cc2f…`; `ui_bounds.py` `d034222c…`; `notif_check.py` `0a7a889c…`; `dt_secs.py` `75b37f0d…`; `ac12_run.py` `6dc06eee…`; F-34 variants `0145ee38…`, `9207950d…` (one line changed each) | All equal; the two hash methods agree; a second extraction after the last edit is byte-equal (`git diff --no-index --quiet` exit 0 for all nine). Iteration 1's `c7f765f0…` (B-1) came from a scratch copy that differed from the printed text |
+| 14.1 | Blob of every embedded file: the first fenced block after its marker line, lines joined with LF plus a final LF, `git hash-object --no-filters` (and SHA-1 of `blob <n>\0<data>`) | `plan.md` as written | 3.3 `0782f85f…`; T1 `4eddf922…` (518 lines, 13 `@Test`) and T2 `9dfebdfc…` (175, 5) since Amendment A1 (iteration 2: `3e3ea62b…`, `e69175c6…`); `oldtext_check.py` `8d1158ec…`; `dex_refs.py` `4f72cc2f…`; `ui_bounds.py` `d034222c…`; `notif_check.py` `0a7a889c…`; `dt_secs.py` `75b37f0d…`; `ac12_run.py` `6dc06eee…`; F-34 variants `9d1bd53b…`, `a4a90814…` (one line changed each; iteration 2: `0145ee38…`, `9207950d…`) | All equal; the two hash methods agree; a second extraction after the last edit is byte-equal (`git diff --no-index --quiet` exit 0 for all nine). Iteration 1's `c7f765f0…` (B-1) came from a scratch copy that differed from the printed text |
 | 14.1b | Scratch compile of the extracted helper and both test files (Kotlin 2.3.21, stubs of the app classes) | extracted files | exit 0 | exit 0 (T2's new assertion compiles) |
 | 14.2 | `python -I -X utf8 $TL/ui_bounds.py "$OW/u075-ui.xml" > "$OW/ui.txt"; echo "exit=$?"; read -r X Y REST < "$OW/ui.txt"; …; grep -c 'enabled=true label-is-backup=True' "$OW/ui.txt"` | constructed dumps: label `Backup` with a second node holding an address; `BACKUP`; no button; two buttons; empty file; XML followed by uiautomator's `/dev/tty` status line | `290 965 enabled=true label-is-backup=True` exit 0 (twice: case-insensitive); `nodes=0`, `nodes=2`, `xml=unreadable`, `xml=unreadable` exit 1; no dump text printed | As expected; `read -r` gives `X=290 Y=965` despite CRLF; the grep count is 1; the address is not printed |
 | 14.3 | `python -I -X utf8 $TL/notif_check.py "$OW/i-notification.txt"` | constructed dumps: app record id 1 plus another package's id-1 record with the same title; another package only; empty; `Can't find service: notification`; the app record with CRLF; `pkg=com.zegoggles.smssync.other` | `records=1 id1=1 id1-channel=True id1-title-backing-up=True`; `records=0 id1=0`; `dump=unreadable` exit 1 (twice); as the first with CRLF; `records=0` (the prefix does not count) | As expected; a missing file also gives `dump=unreadable` exit 1. The other package's record is not counted |
@@ -2371,6 +2495,10 @@ of sections 4 and 9.
 | 14.18 | `"$ADB" devices \| grep -E '^emulator-[0-9]+[[:space:]]+device$' \| cut -f1` | constructed CRLF listing with two emulators, an offline one and a physical device | `emulator-5554`, `emulator-5556` | As expected (no CR in the serials) |
 | 14.19 | `grep -E "android\.permission\.POST_NOTIFICATIONS: granted="`; `grep -E "SystemForegroundService\|isForeground=\|foregroundId="`; `grep -E "topResumedActivity\|mResumedActivity" … \| grep -c com.zegoggles.smssync`; `grep -c WITHIN_QUOTA`; `grep -E "com\.zegoggles\.smssync"` on the scheduler dump | constructed (CRLF) package, service, activity and scheduler dumps in the recalled formats | the granted line; the service record and `isForeground=true foregroundId=1`; `0`; `1`; the job line | As expected; the formats themselves are not verified (R15) |
 | 14.20 | The two refusal greps of section 9 | **real** log; constructed lines | real log: warning 0, defect 4 (two lines per refusal), bare class name 4; constructed: warnings counted, defect 0 | As expected |
+| 14.21 | (Amendment A1) Blobs of T1 and T2 as 14.1, and their F-34 variants | `plan.md` as amended | one inserted line each against the files on disk; 518 and 175 lines, 13 and 5 `@Test` | T1 `4eddf9226a10d3b311334e430eea5a08dbdb0fe0`, T2 `9dfebdfcbd6b79c4ef2d79863dbe1507593b9537`; F-34 `9d1bd53b4bbae48fff2842f465a2a613a389e28a`, `a4a90814c9e8debe6a93f5b3fee734dedd386d9a`. The two Edits of I3a step 2 applied to copies of the files on disk give the same two blobs |
+| 14.22 | (A1) Scratch compile of the extracted T1 and T2 (as 14.1b); `setRunAttemptCount(int)` in the bytecode | extracted files, the same stubs | exit 0; it stores its argument in `mRunAttemptCount` | exit 0; `iload_1`, `putfield mRunAttemptCount`. In both compiled test classes the inlined Kotlin function calls `setRunAttemptCount(1)` first and the added line calls it with `iconst_0` after it, before `build()`. A stub compile cannot show a wrong default: that is why 5.4 reads them |
+| 14.23 | (A1) I3a steps 1, 3 and 5 as written | a scratch repository (`core.autocrlf true`): the workers at `806b0f99` with CRLF working files committed as start, then copies of the five files on disk | start state: blobs `ba667c43…`, `dc84c4f5…`, `main-is-start-exit=0`, text check 0, raw bytes equal to the checkout form; restored: three `OK`, blobs, `10 6`, `5 5`, five paths | As expected. The restored workers have exactly the `sha256sum` of the developer's log. Negative: `git show` instead of `cat-file --filters` gives other bytes (LF); the helper restored with `--filters` keeps its blob but fails `sha256sum -c` (CRLF), so the raw hash is the deciding proof; a wrong path writes an empty file, caught by the hashes |
+| 14.24 | (A1) Failing sets: 4.8's "Complete failing set" column transposed against 5.1's "Detected by" | the plan's two tables | equal for M-F1a to M-F7 and for every test | Equal, and every row's stated count is its set's size: 4, 1, 7, 2, 2, 10, 5, 5; only F2 (the control) is detected by none |
 
 Not testable here, and why: every Gradle step (build, tests, JaCoCo, the APK dex and mapping of the real build), every
 `adb` and emulator step against a device, and the real formats of `dumpsys notification`, `dumpsys activity processes`
@@ -2398,7 +2526,10 @@ can only cause a false stop is handled by the stop-and-amend route.
   declined with its reason), and adds section 14: every command that can run without Gradle, a device or `app/` was run
   on the plan's own text and on sample or real input; three defects in commands and one gap in a pass rule were found that
   way and fixed.
-- 18 tests (7 red at Start, all green after), 12 mutation runs with complete failing sets (8 counted), 16 Gradle runs (two
+- **Amendment A1** sets the run attempt to 0 in the two test builders (the builder's default is 1), repeats the red run
+  on the unchanged workers with the amended text and then the green run (I3a), and changes no production text, criterion
+  or failing set.
+- 18 tests (7 red at Start, all green after), 12 mutation runs with complete failing sets (8 counted), 18 Gradle runs (two
   full gates), one session.
 
 Nothing is open for the orchestrator before the build (SC-1 to SC-9 ruled). Not verified: the real test compile (N1),
@@ -2415,5 +2546,5 @@ artifact_path: "sdlc/artifacts/build/sprints/sprint-024/U-075/plan.md"
 story_status: "in-progress"
 current_build_phase: "planning"
 errors: []
-notes: "Iteration 2. plan-review B-1 (every embedded blob re-derived from the plan text; ui_bounds.py now d034222c after the O-6 change; T2 e69175c6 after O-3), B-2 (section 9 rewritten to the SC rulings of Record 23: no screenshot or UI dump, notification evidence by notif_check.py over dumpsys, (i) passes on the watermark and backup-complete lines, (v) not run, (vi) on Pixel_API_24 selected by emu avd name with install-time verification and 'not run: needs the owner to enter the app password'), B-3 ((iv) only over observed off-screen runs), B-4 (MSYS_NO_PATHCONV=1 on the three /sdcard commands, tested), B-5 (no timeout above 540 s; 450 s anchored double waits), B-6 (rows D32 to D35) fixed; O-1 to O-9 taken up. Contract: DES-014 row 16-1 correction recorded (X-3 for the orchestrator); D23 per the orchestrator's ruling (others' uncommitted document paths recorded by sha256 at I0, compared at I6). Depth check: release dex through mapping.txt; 2.6 items 3, 8, 10, 11; process, service and job state at the INCOMING start; 'stopped by the system' outcome; scheduler identification partly declined (WorkManager logs from INFO, App.java:162-165). New tools notif_check.py, dt_secs.py, ac12_run.py. Ruling 69: section 14, 20 self-tests on the plan's own text, real logs and constructed samples; found and fixed: the refused-run-without-start rule, the ls -F alias in the cache listing, the APPLYING/restored count, a backslash loss in an edit. 18 tests, 12 mutation runs (8 counted), 16 Gradle runs, one session; design, edits, T1 and the failing sets unchanged."
+notes: "Amendment A1 (row D14): TestListenableWorkerBuilder defaults the run attempt to 1; .setRunAttemptCount(0) added to both test builders; new blobs T1 4eddf922, T2 9dfebdfc; production text unchanged; new step I3a (fix saved by blob, start state proven, red run repeated, fix restored and proven, green run repeated), rows D36 to D40; failing sets unchanged; 18 Gradle runs; self-tests 14.21 to 14.24; the developer resumes at I3a step 1. Iteration 2. plan-review B-1 (every embedded blob re-derived from the plan text; ui_bounds.py now d034222c after the O-6 change; T2 e69175c6 after O-3), B-2 (section 9 rewritten to the SC rulings of Record 23: no screenshot or UI dump, notification evidence by notif_check.py over dumpsys, (i) passes on the watermark and backup-complete lines, (v) not run, (vi) on Pixel_API_24 selected by emu avd name with install-time verification and 'not run: needs the owner to enter the app password'), B-3 ((iv) only over observed off-screen runs), B-4 (MSYS_NO_PATHCONV=1 on the three /sdcard commands, tested), B-5 (no timeout above 540 s; 450 s anchored double waits), B-6 (rows D32 to D35) fixed; O-1 to O-9 taken up. Contract: DES-014 row 16-1 correction recorded (X-3 for the orchestrator); D23 per the orchestrator's ruling (others' uncommitted document paths recorded by sha256 at I0, compared at I6). Depth check: release dex through mapping.txt; 2.6 items 3, 8, 10, 11; process, service and job state at the INCOMING start; 'stopped by the system' outcome; scheduler identification partly declined (WorkManager logs from INFO, App.java:162-165). New tools notif_check.py, dt_secs.py, ac12_run.py. Ruling 69: section 14, 20 self-tests on the plan's own text, real logs and constructed samples; found and fixed: the refused-run-without-start rule, the ls -F alias in the cache listing, the APPLYING/restored count, a backslash loss in an edit. 18 tests, 12 mutation runs (8 counted), 16 Gradle runs before Amendment A1, one session; design, edits, T1 and the failing sets unchanged."
 ---

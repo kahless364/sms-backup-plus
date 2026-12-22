@@ -6,13 +6,21 @@ gate_id: "plan-review"
 checkpoint: plan-gate
 verdict: PASS
 iteration: 2
+amendment: "A1"
 agent: "Solution Architect (separate instance, plan-review)"
-timestamp: "2026-11-21T18:25:52Z"
+timestamp: "2026-12-22T22:32:16Z"
 artifact_reviewed: "sdlc/artifacts/build/sprints/sprint-024/U-075/plan.md"
-base_commit: "f731e70cc676094de5afa83fe6d7bfd24be10583"
+base_commit: "e1123ecbfecf18938e65326791f67ba5fd8ff336"
 blockers: 0
-observations: 5
+observations: 4
 superseded_iterations:
+  - iteration: 2
+    amendment: null
+    verdict: PASS
+    timestamp: "2026-11-21T18:25:52Z"
+    base_commit: "f731e70cc676094de5afa83fe6d7bfd24be10583"
+    blockers: 0
+    observations: 5
   - iteration: 1
     verdict: FAIL
     timestamp: "2026-11-21T17:41:58Z"
@@ -25,7 +33,141 @@ superseded_iterations:
 
 ## Gate: plan-review @ plan-gate
 
-Verdict: PASS (iteration 2)
+Verdict: PASS (iteration 2 with Amendment A1, delta re-check)
+
+## Amendment A1 — Summary
+
+**Scope.** I re-checked only what Amendment A1 changed and anything it could break: the A1 table, section 5.4, step I3a, rows D36 to D40, self-tests 14.21 to 14.24, and the test blobs and counts. The rules were as before. The coordinator allowed me to read the three production files under `app/src/main` and the two test files under `app/src/test` in the working tree (the developer has stopped). I read nothing under `app/build`. I ran no Gradle, build, test, device or network command and did not call `diff` or `cmp`. Scratch work stayed outside the repository.
+
+`HEAD` is `e1123ecb`, and the start commit is `806b0f99`. In the working tree, the three production files hash to the fix blobs (`3f2f0c76…`, `9be01b15…`, `0782f85f…`). The two test files hash to the iteration-2 blobs (`3e3ea62b…`, `e69175c6…`), which is the state at the stop.
+
+**Result: the amendment is correct and complete, and I found no blocker.** Four observations follow; each can only cause a false stop or is a matter of wording.
+
+## Amendment A1 — Checks
+
+**1. The cause and the fix are confirmed in the cached artifact.** The cached `work-testing-2.9.1.aar` is still present. `unzip` is missing today, so I used the `classes.jar` I extracted from that artifact in the first review and read it with `javap -c -p`:
+- The constructor `TestListenableWorkerBuilder(Context, Class)` stores `iconst_1` into `mRunAttemptCount`. Its other defaults are a random `UUID` id, `Data.EMPTY`, `emptyList()` tags, new `RuntimeExtras`, the default worker factory, `InstantWorkTaskExecutor` with its serial executor, `TestProgressUpdater` and `TestForegroundUpdater`. That is exactly section 5.4 and ledger row L7.
+- The Kotlin factory `TestListenableWorkerBuilderKt.TestListenableWorkerBuilder$default` also defaults the attempt to 1 (`iconst_1`, `istore_3`) and passes it to `setRunAttemptCount`.
+- `setRunAttemptCount(int)` only stores its argument (`iload_1`, `putfield mRunAttemptCount`).
+
+So a `.setRunAttemptCount(0)` chained after the factory and before `build()` wins. That is where both amended builders place it: after `.setTags(tags)` in `foregroundTestBackupWorker`, and after `.setForegroundUpdater(updater)` in `restoreWorker`.
+
+**0 is right.** AC-2, AC-3 (a) and AC-6 name the `attempt=0` starting line, and a first run in WorkManager has attempt 0.
+
+**No outcome depends on 0 against 1.** Both fixed workers read `runAttemptCount` only at the top of `doWork` (`BackupWorker.kt:133-148`, `RestoreWorker.kt:151-163`). `BACKOFF_INITIAL_SECS = 30L` and `BACKOFF_MAX_SECS = 300L` (`WorkManagerScheduler.kt:102`, `:110`). With 1, `30 shl 1` = 60 ≤ 300, so the cap check falls through. With 0, it is skipped. Either way the run goes on to the starting line and the `try`, and only the logged attempt differs. No test asserts a retry count or a backoff line.
+
+**2. The new blobs match, and each file differs by exactly the inserted line.** I extracted the first fenced block after each marker, written LF:
+
+| File | Blob | Lines | F-34 variant |
+|------|------|-------|--------------|
+| T1 | `4eddf9226a10d3b311334e430eea5a08dbdb0fe0` | 518, 13 `@Test` | `9d1bd53b4bbae48fff2842f465a2a613a389e28a` |
+| T2 | `9dfebdfcbd6b79c4ef2d79863dbe1507593b9537` | 175, 5 `@Test` | `a4a90814c9e8debe6a93f5b3fee734dedd386d9a` |
+
+All four equal the plan's values. Against my iteration-2 extractions, `git diff --no-index --numstat` gives `1 0` for each file. The only hunks are `@@ -158,0 +159 @@` (T1, after `.setTags(tags)`) and `@@ -171,0 +172 @@` (T2, after `.setForegroundUpdater(updater)`). Each inserted line is `.setRunAttemptCount(0) // a first run, as WorkManager starts it; the builder's default is 1`.
+
+I also applied I3a step 2's two Edits to copies of the on-disk test files (LF, 0 CR). Each `old_string` occurs once, as a whole line, and the results are the same two blobs (14.21 reproduced).
+
+The other seven embedded files still hash as in iteration 2. `3e3ea62b` and `e69175c6` remain in three places, all records, none an expected value:
+- `:89`, the iteration-2 table, marked "superseded by Amendment A1";
+- `:2475`, row 14.1, "(iteration 2: …)";
+- the plan's own Phase Completion Report notes.
+
+I1 step 2, I3a step 2 and 3.4 carry the new blobs.
+
+**3. Section 5.4's reading of the other defaults is right, and I found no other assertion that depends on an unset default.** In the fixed workers and the helper, the only reads of worker parameters are:
+- `runAttemptCount` (now set);
+- `tags` (`BackupWorker.kt:521`, always set by `foregroundTestTags`; the untagged case carries the class name only and resolves to `BROADCAST_INTENT`);
+- `inputData` (`RestoreWorker.kt:229`, inside `executeRestore`, after `create()`, which throws in every restore test, so it is never reached).
+
+The id is passed to the updaters, which ignore it. The progress updater completes at once. Runtime extras and executors are not used, because the tests call `doWork()` directly. `applicationContext` is the builder's context. The test texts set the worker factory, the tags, the updater where needed and now the attempt. Each `attempt=0` assertion (F1, F3, F6, R2 by `hasDebugLine`) now matches what the workers write.
+
+Section 5.4 cites some lines in start-commit numbering and some in post-fix numbering (O-1).
+
+**4. I expect all four stopped tests to pass after their starting-line assertion.** I read them against the fixed workers in the working tree, the committed U-070 code at `HEAD`, and the extracted T1 and T2:
+- **F1** `manual_foregroundRefused_continuesAndBacksUp`: **pass**. Its remaining check, `assertNoFixtureValueLogged`, runs over the same run as F2, which passed it on the fix in the stopped run. The only extra entry is the helper's warning, which carries a class name only.
+- **F3** `skip_foregroundRefused_sameOutcomeAsAllowed`: **pass**. No passing test has yet covered the Skip path's logs under the privacy check, so I read them at `HEAD`. After the clear before the refused Skip, the run logs the warning and the starting line `type=SKIP, attempt=0`. It then logs "SKIP backup — marking max synced dates without IMAP", `BackupItemsFetcher: look-back seeded %d SMS already on the phone (skip)` (`BackupItemsFetcher.java:156-157`, a count), possibly "error querying DB" for an unregistered provider (no fixture value in its text), and "SKIP complete". `DataTypePreferences`, `SmsBackupWindow` and `LateVisibleSmsCursor` log nothing. No body, address, folder or account name is formatted into any of these.
+- **F6** `automaticTypes_doNotRequestForeground`: **pass**. For each of the four cases: 0 foreground requests (the fix), one `create()` (the failing factory throws `MailException` once; no refresh path), the starting line with `type=INCOMING|REGULAR|BROADCAST_INTENT|BROADCAST_INTENT, attempt=0`, and `Result.retry()`. F7 passed the same four cases with the same factory in the stopped run.
+- **R2** `restore_foregroundRefused_continues`: **pass**.
+  - The run is `FOREGROUND`, then `CREATE` (`MailException`, `Result.retry()`), and then the starting line `RestoreWorker.doWork: starting restore, attempt=0` (`RestoreWorker.kt:163`).
+  - The warning appears once: WARN, tag `SMSBackup+`, text `RestoreWorker: foreground start not allowed; continuing without the foreground (ForegroundServiceStartNotAllowedException)`, no throwable.
+  - No `SMSBackup+` ERROR entry: the `MailException` branch logs at WARN.
+  - No message contains `backup-owner`. `setImapUser` writes no log (F2 passed the same check after the same call), and the `MailException`'s own text is in the throwable, which this check does not read.
+
+**5. Step I3a is sound, and I reproduced self-test 14.23 in a scratch repository of my own.**
+- **Order.**
+  - Step 1 proves the state (`app-start-head-exit`, porcelain, `sha256sum` saved, blobs written with `-w`, copies in `$A1/`).
+  - Step 2 amends the tests while the fix is still in place.
+  - Step 3 reaches the start state and proves it.
+  - Step 4 is the red run, and D39 says "Do step 5 first".
+  - Step 5 restores from the blobs and proves it with `sha256sum -c`, the blobs, the text check, the numstat and the porcelain.
+  - Step 6 is the green run.
+- **The window.** The APPLYING marker with its recovery line is written into the implementation log before step 3, and the `restored` line after step 5. Every failure row between them (D38, D39) restores first. D40 retries from `$A1/` once and then stops without a green run or I4. So no session can end with the workers in the start state and only the log's word for where the fix is: the log records it, and the blobs are in the object store. The resume checks do not yet name the marker (O-2).
+- **Line endings.**
+  - `git cat-file --filters "$START:<path>"` and `--filters --path=<path> <blob>` write CRLF for the workers under `core.autocrlf true`.
+  - `git cat-file blob` writes the helper LF.
+  - `sha256sum -c` decides on the raw bytes.
+- **14.23 re-run.** My scratch repository had `core.autocrlf true`, and its start was the two start blobs written as CRLF working files and committed. I copied the five working-tree files in.
+  - Step 1: porcelain is the five paths; the `sha256sum` prefixes are `af36208f`, `e79f58ab`, `6b652403` (the developer's values); the blobs are the fix's.
+  - Step 3: `ba667c43…` and `dc84c4f5…`, `helper-absent`, `main-is-start-exit=0`, porcelain exactly the two `??` test files.
+  - Step 5: three `OK`, `sha-check-exit=0`, the fix blobs, `10 6` and `5 5`, the five paths.
+  - Negative: restoring the helper with `--filters` gives other bytes (`011ec7cc…` against `6b652403…`), which `sha256sum -c` catches.
+
+  My first scratch repository committed LF working files. It showed ` M` for content-identical CRLF workers in step 3 ("needs update": the index recorded the LF size). That is an artifact of that setup, not of the real checkout (O-3).
+- **Rows D36 to D40** cover every expected value of steps 1 to 5, and each is cited in its step. In D39 and D40 the restore comes before any stop. D37 keeps the fix in place. D38 has no red run.
+
+**6. Failing sets and counts.**
+- **Unchanged tables.** The rows of the mutation table hash to the same value as in iterations 1 and 2 (`471ef318…`), and so do the rows of test table 5.1 (`3e4a09d0…`).
+- **Spot-checks.** All three sets are unchanged with attempt 0:
+  - M-F2 {F9, F10, F12, F13, R3, R4, R5}. F1, F3 and R2 now reach `attempt=0` and pass, because the refusal is still caught and logged with the same text. F6 is unaffected.
+  - M-F4 {F6, F7}. F6 fails at its first assertion, "INCOMING: foreground requests", before the starting line. F1, F3 and R2 are user-started or restore and are unaffected.
+  - M-F5, 10 tests {F1, F3, F4, F5, F8, F9, F10, F11, F12, F13}. F6, F7 and R1 to R5 pass with attempt 0. F1 and F3 fail at the warning, before or regardless of the starting line.
+
+  This confirms the planner's point: with attempt 1, F1, F3, F6 and R2 would have failed under every injection, so the sets as derived hold only with attempt 0.
+- **Counts.** 18 tests, 12 injections, and 16 + 2 = 18 Gradle runs (I3a steps 4 and 6; 15 left at resume). Section 4.9 lists `A1-checks.txt`, `I2-red-a1-{cases,messages}.txt`, `I3-green-a1-cases.txt` and the stopped run's `I3-green-messages.txt`: 7 + 1 + 2 + 3 + 4 + 1 + 25 + 7 + 1 = 51 evidence files, plus 1 log and 6 tools, makes **58**, as stated.
+
+## Amendment A1 — Observations (ruling 73: false stops or wording only)
+
+**O-1. Mixed line numbering.** The A1 table's `BackupWorker.kt:128-137` and 5.4's `BackupWorker.kt:128` and `:517` are start-commit lines. In the fixed file the same text is at `:133-141`, `:133` and `:521`. 5.4's `:148` and `RestoreWorker.kt:163` are post-fix. The text is unambiguous, so this is wording only.
+
+**O-2. The resume checks do not name I3a's marker, and `$A1/` is session scratch.** The 4.10 resume checks look for open `APPLYING` entries in `mutation-log.md` only. I3a's `I3a RED-RERUN APPLYING` line is in the implementation log, and `$A1/fixed.sha256` and the `$A1/` copies live in the session's work folder.
+
+If a session is lost between steps 3 and 5, the next session's porcelain check (two paths instead of five) and I4's D35 stop it: a false stop, not a false pass. The recovery is fully possible from the blobs (written with `-w`) and the `sha256sum` values in the implementation log.
+
+Suggested line for 4.10: "an `I3a RED-RERUN APPLYING` line without `I3a restored` → run I3a step 5 first, checking the `sha256sum` values against the implementation log's table".
+
+**O-3. Step 3's porcelain depends on the index stat.** The expected porcelain of exactly two `??` files depends on the index recording the CRLF size of the start files. That holds in this checkout: the entries were last refreshed from the CRLF start files, and editing does not refresh them. If it ever did not hold, git would show ` M` on content-identical files, which leads to D38, then step 5, then a stop. That is a false stop only. `main-is-start-exit` and the two blob checks are the content proofs.
+
+**O-4. Step 4's byte comparisons.** Step 4 compares the I2 and I2-a1 cases and messages files byte for byte with `git diff --no-index --quiet`. Both sides are written by the same tools in the same way (redirected Python stdout and `sanitize.py`), so the line endings match. Any message difference outside order or line numbers is a D39 stop after the restore. That is a false stop at worst.
+
+## Amendment A1 — Archive-tool uses in the plan (`unzip` and `zipinfo` are missing today)
+
+I did not run or propose a replacement. Only one **step** calls an archive tool:
+
+| Where | Command | What it needs from the archive |
+|-------|---------|--------------------------------|
+| I6 step 4 (`plan.md:1819`, inside the release and dex checks; rows D24, D25) | `unzip -o -q app/build/outputs/apk/$v/*.apk 'classes*.dex' -d "$WORK/dex-$v"`, for `v` in `debug` and `release` | The bytes of **every** `classes*.dex` entry (`classes.dex`, `classes2.dex`, … for multidex) of each of the two APKs, written as separate files under their entry names into `$WORK/dex-debug/` and `$WORK/dex-release/`. They are read by the two `dexdump -d` loops that follow: the debug loop names each file (`basename`); the release loop concatenates the listings into `release-refs.txt`. No file list or other entry is needed. The `*.apk` glob assumes one APK per folder; the preceding `ls` line records the names. |
+
+The other two mentions are **records of planning-time reads, not steps**: `:162` (L11, "`unzip -l` of the 34, 35, 24 and 29 jars") and `:2454` (Artifacts Consulted, "`javap`, `unzip -l`, `sha512sum`"). None of the six Python tools opens an archive (no `zipfile`). Neither does any section 9 command: `adb install` takes the APK itself. Self-tests 14.9 and 14.15 used D8 output, not an APK, so they did not depend on `unzip`. I did not check whether build-tools' `dexdump` accepts an APK as input.
+
+## Amendment A1 — What I ran
+
+- **The builder.** `javap -c -p` (JDK 25) on the `classes.jar` I had extracted from the cached `work-testing-2.9.1.aar` (artifact confirmed present by `Glob`): the builder's constructor, `setRunAttemptCount`, and `TestListenableWorkerBuilderKt`.
+- **Hashes.** `git hash-object` of the three working-tree production files and the two test files. A marker-based extraction of all embedded files from the amended plan, with the F-34 variants; `git diff --no-index --numstat` and `-U0` against my iteration-2 extractions. The two I3a Edits simulated on copies of the on-disk tests.
+- **Readings.** `grep` of the fixed workers for parameter reads. `git show HEAD:` of the Skip-path classes (log calls). `git rev-parse 806b0f99:` of the two workers.
+- **14.23.** I3a steps 1, 3 and 5 in two scratch repositories (`core.autocrlf true`), plus the `--filters` negative for the helper.
+- **Comparisons and the archive search.** SHA-256 of the two tables against my earlier values, and `grep` of the plan for archive tools.
+
+## Amendment A1 — What I could not check
+
+- The real green run (I3a step 6 is the proof; a failure there is D14).
+- The real red re-run.
+- Whether this checkout's index stat for the two workers is the CRLF size (O-3).
+
+The rest is as in iteration 2.
+
+---
+
+## Iteration 2 (superseded in part by Amendment A1 above; kept as the record)
 
 ## Iteration 2 — Summary
 
