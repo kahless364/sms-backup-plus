@@ -7,6 +7,7 @@ verdict: "PASS"
 agent: "Solution Architect"
 timestamp: "2026-12-22T22:36:26Z"
 iteration: 1
+amendment: "A1, 2026-12-22T22:48:07Z (text and evidence commands; no pinned blob changed)"
 base_commit: "e1123ecbfecf18938e65326791f67ba5fd8ff336"   # documents only since U-070; app/ last changed by 9d33d826; the start commit is read at I0
 contracts_verified: []
 risks_identified: 7
@@ -26,6 +27,27 @@ device or network was run.
 document of record changes. No test is added or removed. **Six Gradle runs**, one developer session, no commit by the
 developer.
 
+## Amendment A1 (after the plan gates of iteration 1)
+
+Reports: `plan-review.md` (PASS), `contract-verification.md` (PASS), `expert-depth-check.md` (FAIL on form, warning severity).
+The two Kotlin files, the two tools, E1 and both injections are unchanged, blobs included.
+
+| Finding | Change, and where |
+|---------|-------------------|
+| Depth 1, 2, 4 (ruling 104) | New paragraph "Patterns, smells and sources" in section 2. One correction to the report's text: only the messages inside the loop name the backup |
+| Depth 8: JVM start-up inside the 60 s | "How the 60 s is judged" in 4.0; the start-up bound in I1 step 4 (`I1-time.txt`, no extra Gradle run); row D6; R3; 4.9 |
+| Depth could 1: assert that no older entry remains | **Declined.** AC-3 asks for counts and lengths; B22 and W3 assert the dates and fail if pruning keeps the wrong entries; both run in every gate. It would change a blob that three reviews recomputed |
+| Depth could 2: what the measurement does not split | Added to 3.3 |
+| Depth could 3: two more alternatives | Added to the table in section 2 |
+| Plan-review O-1 | `case_time.py` is no longer piped to `tee`; its exit code is printed as `case-exit=` (I0, I1, I2, I4) |
+| Plan-review O-2 | I1 step 6: the projection is probably too low, and is recorded only |
+| Plan-review O-3 | I4 step 4: the log describes the scan in words |
+| Plan-review O-4 | L4 says which line reference will move |
+| Plan-review O-5 | New procedure RST in 4.0 (copies taken in I0 step 2), used by rows D4 to D7. D5 and D7 are included because they leave the same edits behind |
+| Contract O-1 | No change: reading the record back in a new process was not tested before and is out of scope |
+| Contract O-2 | Ruling 100 is cited in Record 30 (sections 0 and 12) |
+| Ruling 73 | Rows 14.19 to 14.22 |
+
 ## 0. Binding Inputs
 
 | Source | What binds this plan |
@@ -36,7 +58,8 @@ developer.
 | Record 18 | No step calls the external `diff` or `cmp`; modest shell activity; a vanished tool or killed process is a stop |
 | Rulings 81, 96 | A dependency download that verification accepts is not a stop, a verification failure always is; an idle Gradle daemon is not a build in progress |
 | Ruling 97 | The story runs after U-075 closes and before U-074 starts |
-| Ruling 100 | `unzip` is absent from this machine because Git was replaced; archives are read with Python's `zipfile`. This story opens no archive |
+| Ruling 100 (Record 30) | `unzip` is absent from this machine because Git was replaced; archives are read with Python's `zipfile`. This story opens no archive |
+| Ruling 104 (Record 30) | The plan names its patterns, anti-patterns and sources (section 2) |
 
 ## 1. Assumption Ledger
 
@@ -47,7 +70,7 @@ Paths: `$TS` = `app/src/test/java/com/zegoggles/smssync`, `$S` = `app/src/main/j
 | L1 | `backup(transport, skip, sharedPreferences, engine)` gives the worker `Preferences(appContext, sharedPreferences)` when one is passed | verified | `LateVisibleSmsFixtures.kt:430-431`, `:436` |
 | L2 | `h.dataTypePreferences` is built on `Preferences(context)`, the real default file: the trap | verified | `LateVisibleSmsFixtures.kt:401-402`; `Preferences.java:65-68` |
 | L3 | `Preferences(Context, SharedPreferences)` is public; `getDataTypePreferences()` returns one object that reads through to the given preferences on every call and caches nothing | verified | `Preferences.java:70-74`, `:115`; `DataTypePreferences.java:28-31`, `:89-91` |
-| L4 | In a backup, the worker, its `BackupQueryBuilder` and its `MessageConverter` all use that injected object, so the record, the watermark, the marker and the reference id land in it | verified | `BackupWorker.kt` `fetchAndBackupItems`, `appendBatchAndUpdateWatermark` (`:438`); `WorkerEngineFactory.kt` `createMessageConverter`; `MessageConverter.java:80-84` |
+| L4 | In a backup, the worker, its `BackupQueryBuilder` and its `MessageConverter` all use that injected object, so the record, the watermark, the marker and the reference id land in it | verified | `BackupWorker.kt` `fetchAndBackupItems`, `appendBatchAndUpdateWatermark` (`:438` at HEAD; it moves when U-075 closes, and no step uses the number); `WorkerEngineFactory.kt` `createMessageConverter`; `MessageConverter.java:80-84` |
 | L5 | The upload write commits once per SMS | verified | `DataTypePreferences.java:111-129` |
 | L6 | `InMemorySharedPreferences` occurs in one file only; `SmsBackupRecordSizeTest` is named by no other source file. Scope verified via grep | verified | `git grep -l` at HEAD: `LateVisibleSmsOverlapAndGuardsTest.kt` (`:188`, `:302`) and `SmsBackupRecordSizeTest.kt` |
 | L7 | The record holds exactly 50 entries and 1,549 characters after every backup (50 x 30 + 49 commas) | verified (run in scratch) | The real `SmsBackupWindow`, `DataTypePreferences` and `DataType` compiled against small stubs, driven with the test's dates: one distinct value, `50/1549`, over 200 backups |
@@ -79,6 +102,20 @@ One `InMemorySharedPreferences` is created per test, passed to all 200 backups, 
 | Gradle fork settings | Excluded by the story; hides the cost, does not remove it |
 | Moving the double into `LateVisibleSmsFixtures.kt` | Later stories' plans anchor on that file; it must stay byte-identical |
 | Making the harness in-memory by default | Changes every U-070 test and drops their cover of the real file |
+| A temporary folder on a RAM disk | Needs set-up on each machine; it does not travel with the repository |
+| One worker shared by all backups | No longer 200 separate backups, as AC-23 words it |
+
+**Patterns, smells and sources** (chapters recalled, not re-read).
+- **Fake Object** (Meszaros, *xUnit Test Patterns*, ch. 11 and 23): `InMemorySharedPreferences` is a working, lighter
+  implementation, not a stub or a mock, so the production code's reads and commits keep their meaning. It enters by
+  constructor injection, at a seam production already has (`Preferences(Context, SharedPreferences)`).
+- **Decorator** (Gamma and others, *Design Patterns*, ch. 4): `TimedSharedPreferences`, temporary. Its editor returns itself, or
+  chained calls would leave the decorator.
+- **Mutation analysis** (DeMillo, Lipton and Sayward, 1978): M-L13a and M-U80 show that the faster test still detects the fault.
+- **Smell removed: Slow Tests** (Meszaros, ch. 16), caused by a slow component this test does not need, the preferences file.
+- **Anti-patterns avoided:** a test that passes on nothing (reading the wrong store; "exactly 50" prevents it); **Assertion
+  Roulette** (Meszaros, ch. 16; every message inside the loop names the backup); optimising before measuring (I1 precedes I2).
+- **None in production code:** it does not change, so no architectural pattern applies.
 
 ## 3. Exact Changes
 
@@ -174,6 +211,8 @@ class SmsBackupRecordSizeTest {
 
 - **How `commit()` is timed:** a wrapper around each `SharedPreferences`, passed to the worker by the harness parameter. Its
   editor returns itself from every `put`, so chained calls stay inside it (run in scratch: 14.4). No production change.
+- **What it does not split:** sync, rename, XML writing and the security scanner are all inside `commit()`. The in-memory store
+  removes all of them, so the decision does not need the split.
 - **Order:** warm-up of 5 backups a side, then real 10, memory 10, memory 10, real 10, so steady drift falls on both sides.
 - **How the plan knows the clock is real:** L9 from the bytecode, and in the run itself: the test fails unless `nanoTime`
   advanced by more than 100 ms and agrees with `java.time.Instant` (a JDK class Robolectric does not load itself) within
@@ -414,6 +453,25 @@ grep -cE '^> Task :app:testDebugUnitTest (UP-TO-DATE|FROM-CACHE|SKIPPED|NO-SOURC
 ```
 The last command must print `0`; the gate's duration is the `BUILD SUCCESSFUL in ...` line of `<k>-gate.txt`.
 
+**How the 60 s is judged.** By the test case's own `time` in the JUnit XML (the `case=` line of `case_time.py`), as AC-7 says.
+- That time can include Robolectric's start-up when the case is the first of its JVM. The class has one case, so in I2 it
+  probably does. U-070 recorded 31.2 s for a small first case (`evidence/I4-new-times.txt`), part of it perhaps Mockito, so the room for
+  the 200 backups may be nearer 30 s.
+- **No wrong pass is possible:** start-up only adds time, so a case time of 60 s or less means the backups took less.
+- **Over 60 s is always the story's stop,** start-up or not. The developer subtracts nothing to pass; row D6 says what to
+  report so that the orchestrator can see which of the two took the time.
+
+**RST: return the two test files to the start state** (rows D4 to D7; evidence under `$E` stays):
+```bash
+rm -f $TMP; cp $WORK/pristine/$(basename $OV) $OV; cp $WORK/pristine/$(basename $SZ) $SZ
+sha256sum -c $WORK/pristine/test-files.sha256; echo "restore-exit=$?"
+for f in $OV $SZ; do echo "$(git hash-object $f) $(git rev-parse $START:$f)"; done
+git status --porcelain --untracked-files=all -- app; echo "porcelain-end"
+```
+Expected: two `OK` lines, `restore-exit=0`; the two hashes of each line equal; nothing before `porcelain-end`. Record it in the
+implementation log. If a pristine copy is lost: `git cat-file --filters --path=<path> $START:<path> > <path>`, then the same checks. U-074 can then
+start on a clean `app/`; the new texts are not lost, they are in this plan.
+
 ### I0 — Start state and baseline (Gradle run 1)
 
 1. Create `$WORK/logs`, `$WORK/pristine`, `$TL`. Write the two tools (3.4) and check their blobs with
@@ -430,8 +488,10 @@ The last command must print `0`; the gate's duration is the `BUILD SUCCESSFUL in
    Expected: U-075 `status: done`; nothing before `porcelain-end`; both hashes of each line equal, and in order `47035739…`,
    `41b8141b…`, `e00ce4bb…`, `c48dcc5b0d386c5d803e3a7a2f1bb30077032f6a`, `38de99619791a23222c6db1b26f6e49a6a8ae2bb`;
    `RESULT checks=6 mismatches=0`, `anchor-exit=0`; the count `C0` recorded (expected 845 = 827 + U-075's 18; another number
-   is recorded with its commit, not a stop). Record `START`. **Rows:** D1, D2.
-3. GATE(`I0`), EV(`I0`), then `python -I -X utf8 $TL/case_time.py $R $SIZE | tee $E/I0-time.txt`. Expected `exit=0`,
+   is recorded with its commit, not a stop). Record `START`. Then keep the start copies for RST:
+   `cp $OV $SZ $WORK/pristine/; sha256sum $OV $SZ > $WORK/pristine/test-files.sha256`. **Rows:** D1, D2.
+3. GATE(`I0`), EV(`I0`), then
+   `python -I -X utf8 $TL/case_time.py $R $SIZE > $E/I0-time.txt; echo "case-exit=$?"; cat $E/I0-time.txt`. Expected `exit=0`, `case-exit=0`,
    `failures=0 errors=0`, `result=ok`. Record tests `T0`, skipped `S0`, the case time and the gate's duration. **Row:** D3.
 
 ### I1 — Measure the cause (Gradle run 2)
@@ -441,18 +501,23 @@ The last command must print `0`; the gate's duration is the `BUILD SUCCESSFUL in
 3. TR(`I1-measure`, `com.zegoggles.smssync.service.TemporaryRecordWriteCostTest`). Expected `exit=0`.
 4. `grep -hoE 'U080-MEASURE [^]<]*' $R/TEST-com.zegoggles.smssync.service.TemporaryRecordWriteCostTest.xml > $WORK/logs/I1-measure.txt; python -I -X utf8 $T/sanitize.py $WORK/logs/I1-measure.txt $E/I1-measure.txt; cat $E/I1-measure.txt; grep -c . $E/I1-measure.txt`
    Expected: 4 lines, two `side=` lines with `backups=20 appended=1000 commits=1000` (more commits are recorded, not a stop).
+   Then the start-up bound, before the next run deletes the XML:
+   `python -I -X utf8 $TL/case_time.py $R com.zegoggles.smssync.service.TemporaryRecordWriteCostTest > $E/I1-time.txt; echo "case-exit=$?"; cat $E/I1-time.txt`
+   Expected `case-exit=0`. **Case time minus `nano_ms`** (of the `clocks` line, in seconds) is start-up and warm-up together: an
+   upper bound for the start-up. Record it beside `memory_200_backups_ms`.
 5. `rm $TMP; git status --porcelain --untracked-files=all -- app; git grep -l --untracked TemporaryRecordWriteCost -- app; echo "temporary-grep-exit=$?"`
    Expected: one line ` M $OV`, then `temporary-grep-exit=1`. Do this whatever the measurement says.
 6. **Decision.** `cause=confirmed` means both: at least half of the real side's time is inside `commit()`, and the memory
    side takes at most half the real side's time. Then go on to I2. Otherwise **stop and report** (row D4). The projected
-   time of 200 backups in memory (`memory_200_backups_ms`) is recorded only; AC-7 is judged on the test itself.
+   time of 200 backups in memory (`memory_200_backups_ms`) is recorded only. It is probably too low: here the provider never holds
+   more than 500 rows, in the test it grows to 10,000, and start-up is not in it. AC-7 is judged on the test itself.
 
 ### I2 — Change the test (Gradle run 3)
 
 1. Write `$SZ` (3.2); `git hash-object $SZ` gives the "after" blob.
 2. TR(`I2-changed`, `$SIZE`, `com.zegoggles.smssync.service.LateVisibleSmsOverlapAndGuardsTest`): the changed test and the other user of the
-   double. Then `python -I -X utf8 $T/junit_cases.py $R > $E/I2-cases.txt; tail -1 $E/I2-cases.txt; python -I -X utf8 $TL/case_time.py $R $SIZE 60 | tee $E/I2-time.txt`
-   Expected: `exit=0`; `files=2 cases=7 pass=7 fail=0 error=0 skip=0`; `result=ok`. `OVER-LIMIT` is the story's stop (row D6).
+   double. Then `python -I -X utf8 $T/junit_cases.py $R > $E/I2-cases.txt; tail -1 $E/I2-cases.txt; python -I -X utf8 $TL/case_time.py $R $SIZE 60 > $E/I2-time.txt; echo "case-exit=$?"; cat $E/I2-time.txt`
+   Expected: `exit=0`, `case-exit=0`; `files=2 cases=7 pass=7 fail=0 error=0 skip=0`; `result=ok`. `OVER-LIMIT` is the story's stop (row D6).
 
 ### I3 — Two failure injections (Gradle runs 4 and 5)
 
@@ -506,7 +571,7 @@ Expected blobs while applied: M-L13a `5b2aca90587b2c1abb38ee48d8a714c168979938`,
 ### I4 — Final gate and final checks (Gradle run 6)
 
 1. Clean check of I3, and `grep -cE '^### [^ ]+ APPLYING ' $E/mutation-log.md` equals `grep -cE '^(- )?restored: ' $E/mutation-log.md` (2 and 2).
-2. GATE(`I4`), EV(`I4`), then `python -I -X utf8 $TL/case_time.py $R $SIZE 60 | tee $E/I4-time.txt`. Expected `exit=0`; tests `T0`,
+2. GATE(`I4`), EV(`I4`), then `python -I -X utf8 $TL/case_time.py $R $SIZE 60 > $E/I4-time.txt; echo "case-exit=$?"; cat $E/I4-time.txt`. Expected `exit=0`, `case-exit=0`; tests `T0`,
    failures 0, errors 0, skipped not above `S0`; `result=ok`. Record the case time and the gate's duration beside I0's.
    Rows D3, D6.
 3. Into `$WORK/logs/I4-final.log`, sanitised to `$E/I4-final.txt`:
@@ -523,14 +588,15 @@ Expected blobs while applied: M-L13a `5b2aca90587b2c1abb38ee48d8a714c168979938`,
    blobs, then `$FX`, `$SW`, `$DT` with their START blobs; the count `C0`; three lines naming the double (`$OV:188`,
    `$OV:302`, `$SZ:34`); `temporary-grep-exit=1`. **Row:** D8.
 4. Write `$W/implementation-log.md` with a block for the story's Implementation Notes: `START`, `C0`, `T0`/`S0`, the four
-   measurement lines, the case time and gate duration before and after, both failing sets.
+   measurement lines, the start-up bound, the case time and gate duration before and after, both failing sets. Describe the
+   hygiene scan of step 5 in words; do not copy its command into the log or the evidence, or the scan finds its own pattern.
 5. Hygiene, last: `grep -rnE '[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[A-Za-z]{2,}|Users[/\\]|AppData' $W/implementation-log.md $E; echo "scan-exit=$?"` prints only
    `scan-exit=1`.
 
 ### 4.9 Files for the orchestrator's commit
 
 Code: `$OV`, `$SZ`. Workspace, under `$W`: `plan.md`, `implementation-log.md`, and `evidence/` with `tools/{anchor_check.py,case_time.py}`,
-`I0-{start,gate,totals,time}.txt`, `I1-measure.txt`, `I2-{cases,time}.txt`, `mutation-log.md`,
+`I0-{start,gate,totals,time}.txt`, `I1-{measure,time}.txt`, `I2-{cases,time}.txt`, `mutation-log.md`,
 `{M-L13a,M-U80}-{cases,messages}.txt`, `I4-{gate,totals,time,final}.txt`.
 
 ### 4.10 One session; safe stopping points
@@ -563,10 +629,10 @@ failing at backup 2. The double's other user, the record-lock test, runs unedite
 | D1 | U-075 is not `done`, or `app/` or a build file has uncommitted changes | Stop before any edit |
 | D2 | A blob differs or an anchor does not match at the start | Stop; the planner amends the anchors |
 | D3 | A log has no `exit=` line; the test task did not run; or a gate fails | Cut-off run: stop and report. Baseline failing: stop. Final gate failing: record the failing tests, stop. A dependency verification failure is always a stop; an accepted download is not |
-| D4 | `cause=NOT-confirmed`, or the measurement fails (a clock or commit assertion included) | Do I1 step 5 (delete the class), leave E1 in place, stop and report the figures |
-| D5 | A new text does not compile | Stop and report the compiler's lines; no improvised fix |
-| D6 | A case time over 60 s, in I2 or I4 | The story's stop condition: report before anything else is tried |
-| D7 | A failing set differs, or this test does not fail at backup 2 | Restore first, record, stop. If the START blob does not come back, stop at once |
+| D4 | `cause=NOT-confirmed`, or the measurement fails (a clock or commit assertion included) | Do I1 step 5 (delete the class), then RST. Stop and report the figures; `I1-measure.txt` and `I1-time.txt` stay |
+| D5 | A new text does not compile | Record the compiler's lines, RST, stop and report; no improvised fix |
+| D6 | A case time over 60 s, in I2 or I4 | The story's stop condition. Record the case time, the start-up bound and `memory_200_backups_ms` from I1, and whether the case ran alone (I2) or in the full gate (I4). RST. Report before anything else is tried |
+| D7 | A failing set differs, or this test does not fail at backup 2 | Restore the production file first and record. If its START blob does not come back, stop at once. Otherwise RST, then stop and report |
 | D8 | A final check differs | Stop and report; no clean-up by `git checkout` |
 | D9 | A tool disappears or a process is killed without a visible reason | Stop and report; no workaround |
 
@@ -578,7 +644,7 @@ failing at backup 2. The double's other user, the record-lock test, runs unedite
 |---|------|------------|
 | R1 | The test reads the wrong object and passes on an empty record | "Exactly 50" after every backup; both injections |
 | R2 | The writes are not the main cost | Measured first; D4 |
-| R3 | Still over 60 s (the provider double's rows grow to 10,000) | D6 |
+| R3 | Still over 60 s: the provider double's rows grow to 10,000, and the 60 s include Robolectric's start-up when this test is the first of its JVM (up to about 31 s in U-070) | The start-up bound of I1; D6 |
 | R4 | A fake clock makes the measurement worthless | L9; the in-run comparison of two clocks |
 | R5 | An injection is left in place | Write-ahead log, pristine copy, blob and porcelain checks, I4 step 1 |
 | R6 | The temporary class survives | Deleted and checked in I1; checked again in I4; the count check would show it |
@@ -621,7 +687,7 @@ failing at backup 2. The double's other user, the record-lock test, runs unedite
 | U-080 story | see top | In full |
 | REQ-MODERNIZATION-020 (approved) | `sdlc/artifacts/requirements/modernization/REQ-MODERNIZATION-020-backup-completeness-for-late-visible-messages.md` | AC-22 to AC-24 |
 | REQ-MODERNIZATION-015 (approved) | `sdlc/artifacts/requirements/modernization/REQ-MODERNIZATION-015-toolchain-and-test-tooling-latest-stable-minsdk-23.md` | AC-13 only |
-| Decision appendix | `sdlc/artifacts/build/feasibility/U-062/thunderbird-mail-libraries-feasibility-analysis.md` | Records 18, 26, 29; ruling 100 from the orchestrator's message |
+| Decision appendix | `sdlc/artifacts/build/feasibility/U-062/thunderbird-mail-libraries-feasibility-analysis.md` | Records 18, 26, 29; Record 30, rulings 100 and 104 |
 | U-075 plan | `sdlc/artifacts/build/sprints/sprint-024/U-075/plan.md` | Form; 3.6, 4.0, 4.8, 4.9 (again after Amendment A1), 14 |
 | U-070 evidence | `sdlc/artifacts/build/sprints/sprint-024/U-070/evidence/mutation-log.md`, `mutations/M-L13a-*.txt`, `I4-new-times.txt`; `qa-results.md` | Recorded sets; times |
 | Tests at HEAD | `$SZ`, `$OV`, `$FX`, `$TS/service/LateVisibleSmsBackupTest.kt`, `$TS/preferences/SmsBackupWindowTest.kt` | In full |
@@ -632,6 +698,8 @@ failing at backup 2. The double's other user, the record-lock test, runs unedite
 No other approved requirement or design of the domain was read: the story lists no design, and no production behaviour changes.
 
 ## 13. Not Verified
+
+How much of the 60 s is start-up, and whether this test is the first of its JVM (measured as a bound in I1).
 
 The real compile (N3), that the writes are the main cost (N1), the 60 s limit (N2), and that Gradle's XML holds the
 test's standard output and escapes messages as assumed (constructed input in section 14; if the four lines are missing
@@ -663,6 +731,10 @@ plan. `\|` stands for `|`.
 | 14.16 | EV's filter and the "test task ran" check | constructed gate log with CRLF; an `UP-TO-DATE` line | 4 lines kept, `0`; `1` | As expected |
 | 14.17 | The two entry counts of I4 step 1 | constructed log with one open entry and the header's text | `2` and `1` (unequal) | As expected |
 | 14.18 | The hygiene scan | clean files; a file with a profile path and an address | `scan-exit=1`; found | As expected; this plan matches only on the scan command itself |
+| 14.19 | (A1) `case_time.py $R <fqcn> > <file>; echo "case-exit=$?"; cat <file>` | constructed XML: the temporary class without a limit; 281.3 s with limit 60; the old `\| tee` form | `case-exit=0`, `ok`; `case-exit=1`, `STOP`; 0 with `tee` | As expected: the old form did hide the exit code |
+| 14.20 | (A1) I0's copies, then RST with both edits and the temporary class in place | new scratch repository, one CRLF and one LF file | before: two ` M`, one `??`, the check fails; after: two `OK`, `restore-exit=0`, equal hashes, empty status | As expected |
+| 14.21 | (A1) RST's recovery with `git cat-file --filters` | the CRLF file, damaged | the recorded sum again | As expected |
+| 14.22 | (A1) The hygiene scan on a log that quotes its command, and on one that describes it | two constructed logs | found; not found | As expected |
 
 Not testable here: the Gradle runs and the real XML and log files they write.
 
@@ -681,5 +753,5 @@ artifact_path: "sdlc/artifacts/build/sprints/sprint-024/U-080/plan.md"
 story_status: "in-progress"
 current_build_phase: "planning"
 errors: []
-notes: "Two test files; six Gradle runs; one session. Not verified: real compile, cause of the cost, the 60 s limit."
+notes: "Amendment A1: text and evidence commands only, no pinned blob changed. Two test files; six Gradle runs; one session. Not verified: real compile, cause of the cost, the 60 s limit."
 ---

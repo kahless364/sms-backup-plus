@@ -7,9 +7,9 @@ story_id: "U-080"
 verdict: PASS
 iteration: 1
 agent: "Solution Architect (separate instance)"
-timestamp: "2026-12-22T22:42:25Z"
-artifact_reviewed: "sdlc/artifacts/build/sprints/sprint-024/U-080/plan.md (iteration 1, blob 4734be56fb613d612bf1752e5f1f3ae045178ac2)"
-base_commit: "c41e97fe"
+timestamp: "2026-12-22T22:49:53Z"
+artifact_reviewed: "sdlc/artifacts/build/sprints/sprint-024/U-080/plan.md (iteration 1 with Amendment A1, blob f7d4aca1529cfc62ede9b97a3376c75251ba59f0; first record: blob 4734be56fb613d612bf1752e5f1f3ae045178ac2)"
+base_commit: "9d2e8273"
 contracts_checked:
   - CNTR-MODERNIZATION-001 to -008 (searched; none concerns this test, the record or the preferences file)
 requirements_checked:
@@ -18,6 +18,35 @@ requirements_checked:
 ---
 
 # Gate Report: contract-verification — U-080
+
+## Re-check of Amendment A1 (2026-12-22)
+
+Verdict: PASS
+
+No blockers and no open observations. The first record below stands.
+
+| Checked | Result |
+|---------|--------|
+| The changed test, extracted from the amended plan | Blob `29fc6f0b0e293f9aad90c71d98f6dd15f84b260c`, as before. The assertions and the AC-23 table below are therefore unchanged |
+| The other three embedded files | Blobs unchanged: `e437f4af…`, `df3acec3…`, `4299dfaf…` |
+| The plan's changes, read line by line | Text and evidence commands. No figure of the requirement, no contract and no production file is touched; `app/` at HEAD is unchanged since `e1123ecb` |
+| The 60 s stop | Still the story's AC-7: the case's own `time`, nothing subtracted, report before anything else is tried. The change-record boundary is unchanged |
+| The restore procedure (rows D4 to D7) | It only returns the two test files to the start commit and removes the temporary class after a stop. No story criterion is bypassed |
+| O-1 | Answered: no change, out of scope |
+| O-2 | Answered: ruling 100 is cited from Record 30, in sections 0 and 12 |
+
+### Phase Completion Report (re-check)
+---
+story_id: "U-080"
+phase: "plan-gate/contract-verification"
+verdict: "PASS"
+artifact_path: "sdlc/artifacts/build/sprints/sprint-024/U-080/contract-verification.md"
+story_status: "in-progress"
+current_build_phase: "planning"
+errors: []
+---
+
+## First record (iteration 1, plan blob `4734be56…`)
 
 Verdict: PASS
 

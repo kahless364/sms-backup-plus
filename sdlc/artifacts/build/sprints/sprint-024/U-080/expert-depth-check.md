@@ -8,28 +8,28 @@ story_id: "U-080"
 artifact_under_review: sdlc/artifacts/build/sprints/sprint-024/U-080/plan.md
 artifact_reviewed: sdlc/artifacts/build/sprints/sprint-024/U-080/plan.md
 producing_agent: amp/agents/solution-architect
-verdict: FAIL
+verdict: PASS
 severity: warning
 agent: "Solution Architect"
 reviewer_agent: amp/agents/solution-architect
 reviewer_mode: separate_instance
-iteration: 1
-timestamp: "2026-12-22T22:42:25Z"
-produced_at: 2026-12-22T22:42:25Z
+iteration: 2
+timestamp: "2026-12-22T22:49:53Z"
+produced_at: 2026-12-22T22:49:53Z
 recommendations_count: 0
 criterion_results:
   - criterion: "Pattern grounding"
-    verdict: deficient
-    deficit_present: true
+    verdict: satisfied
+    deficit_present: false
   - criterion: "Anti-pattern recognition"
-    verdict: deficient
-    deficit_present: true
+    verdict: satisfied
+    deficit_present: false
   - criterion: "Trade-off articulation"
     verdict: satisfied
     deficit_present: false
   - criterion: "Citation depth"
-    verdict: deficient
-    deficit_present: true
+    verdict: satisfied
+    deficit_present: false
   - criterion: "NFR and quality-attribute coverage"
     verdict: satisfied
     deficit_present: false
@@ -40,11 +40,65 @@ criterion_results:
     verdict: satisfied
     deficit_present: false
   - criterion: "Anti-AI-slop check"
-    verdict: satisfied_with_recommendation
+    verdict: satisfied
     deficit_present: false
 ---
 
 # Gate Report: expert-depth-check — U-080
+
+## Re-check of Amendment A1 (evaluation 2, 2026-12-22)
+
+## Verdict: PASS (severity warning, observe-only), 0 recommendations
+
+The three deficits are cleared and the start-up recommendation is taken. All eight criteria are satisfied. The frontmatter
+above gives this verdict; the first record (FAIL on form) is unchanged below.
+
+**Checked:** the plan in the working tree (blob `f7d4aca1`), its changes against `4734be56` line by line, and the four embedded
+files, whose blobs are unchanged. Nothing was built or run.
+
+| Item | Result | Reason |
+|------|--------|--------|
+| Should, criteria 1, 2 and 4: "Patterns, smells and sources" | **Cleared** | Fake Object, Decorator and mutation analysis, each tied to a named class or injection; Slow Tests, Assertion Roulette and two more anti-patterns; chapters given and marked as recalled; "none in production code" stated. The planner's correction is right: the last two assertions, after the loop, name no backup |
+| Should, criterion 8: start-up inside the 60 s | **Cleared; sound** | See below |
+| Could 1: no older entry remains | **Declined; agreed** | AC-3 does not ask for it, B22 and W3 assert the dates in every gate, and a pinned blob would change |
+| Could 2 and 3: the split; two alternatives | **Taken; correct** | - |
+
+### The 60 s rule
+
+- **It cannot pass wrongly.** Start-up only adds to the case time, so 60 s or less means that the backups took less.
+- **It can stop wrongly, and that is the safe side.** The developer subtracts nothing, so AC-7 is applied as written. The
+  orchestrator gets the figures to judge the stop.
+- **The bound is right for the run it comes from.** Case time minus `nano_ms` leaves start-up, harness set-up and the ten warm-up
+  backups, five of them on the real file, so it is above the true start-up.
+- **It is only a guide for I2 and I4.** Those are other JVMs, and in I4 other forks compete for the machine. Row D6 records which of the
+  two runs it was, which is enough.
+
+### Plan-review's observations as taken (quick look)
+
+**Nothing contradicts the story or opens a false pass.**
+- **Exit code:** without `tee`, `case-exit=` is the script's own result. The results folder is deleted before each run, so an old
+  XML cannot be judged. `I1-time.txt` is written before the next run deletes the XML.
+- **Projection:** recorded only, with the two reasons why it is too low. No decision uses it.
+- **Hygiene scan:** describing the command in words avoids a false finding; the scan itself is unchanged.
+- **Restore procedure:** the copies are taken in I0 after the start hashes are checked. It proves the result three ways: sums,
+  blobs against the start commit, and an empty status of `app/`. In D7 the production file is restored first, and a failed
+  restore still stops at once. The restore is a clean-up, not another attempt, so it does not break AC-7's "before anything
+  else is tried". The evidence and the pinned texts survive it.
+
+### Remaining
+
+- **Recommendations:** none.
+- **Not verified:** the cause of the cost, the new time and the start-up share, until I1, I2 and I4 run; the book chapters.
+
+### Phase Completion Report (re-check)
+---
+artifact_id: "U-080"
+phase: "plan-gate/expert-depth-check"
+verdict: "PASS"
+artifact_path: "sdlc/artifacts/build/sprints/sprint-024/U-080/expert-depth-check.md"
+---
+
+## First record (evaluation 1, plan blob `4734be56…`)
 
 ## Verdict: FAIL on form (severity warning, observe-only)
 

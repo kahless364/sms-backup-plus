@@ -119,6 +119,13 @@ None.
 ## Implementation Notes
 <!-- Added by agents during build -->
 
+**Plan gates (2026-12-22): plan review PASS and contract verification PASS at iteration 1; the depth check failed on form at iteration 1 and passed after Amendment A1 (text and evidence commands only; no embedded file changed).** Decision appendix, Records 29 and 30 (rulings 97, 100). Binding on the developer in addition to the plan's text:
+
+- **Start:** the commit that closes story U-075. The plan's hash and anchor check at its first step must match; a mismatch is a stop.
+- **The 60-second limit** is judged by the test case's own time in the JUnit XML. That time probably includes the test JVM's start-up, because the size test is the only case of its class; nothing is subtracted; over 60 seconds is a stop, reported with the start-up bound recorded at the measurement step.
+- **After any stop** (the measurement does not confirm the cause; the limit is exceeded; an injection is not detected): the developer returns both test files to the start state and proves it by hash, leaves the measurement record, and reports. Story U-074 must be able to start on a clean tree.
+- **`unzip` and `zipinfo` are not on this machine** (ruling 100); no step of the plan needs them.
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
 
