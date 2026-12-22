@@ -5,11 +5,12 @@ gate_id: "planning"
 checkpoint: "planning"
 verdict: "PASS"
 agent: "Solution Architect"
-timestamp: "2026-12-22T22:32:31Z"
+timestamp: "2026-12-22T22:43:00Z"
 iteration: 1
+amendment: "A1"
 base_commit: "9f59dd16"   # PLAN_HEAD; its app/ equals 806b0f99 (after U-070 and its follow-up tests). The start commit is read at I0
 contracts_verified: []
-risks_identified: 6
+risks_identified: 7
 ---
 
 # Implementation Plan: U-079 — A Binary Value in the Address or Body of an SMS Row No Longer Stops Every Backup (BUG-031, item 1)
@@ -22,7 +23,32 @@ Rulings: decision appendix Records 18, 26 (81), 28 (92, 94), 29 (96 to 99). Form
 
 **Planning state.** All code was read with `git show HEAD:<path>` at `9f59dd16` (`git diff --stat 806b0f99 HEAD -- app`
 is empty). The working tree under `app/` and `app/build` was not read. Nothing was built or run with Gradle.
-Line numbers are HEAD's; the developer locates every place by its text.
+Line numbers are HEAD's; the developer locates every place by its text. Amendment A1 was written at `4e2fde75`, which
+differs from `9f59dd16` in documents only (`git diff --stat 9f59dd16 4e2fde75 -- app` is empty).
+
+## Amendment A1 (to iteration 1, 2026-12-22, after the plan gates)
+
+Gates on iteration 1: plan-review PASS, contract-verification PASS, expert-depth-check FAIL (warning, form only). The fix,
+its blob and the seven injections did not change. The changes below are already worked into the sections; the text there
+governs. SC-1 to SC-3 are accepted (Record 30, ruling 103).
+
+| Finding | Change, and where |
+|---------|-------------------|
+| Depth, criteria 1, 2, 4; ruling 104: no pattern, anti-pattern or source named | New section 1a, the report's text with small additions; marked as recalled |
+| Depth, criterion 3; contract O-1: R6 is half the case and gives no alternative | R6 replaced: exact condition, both columns, the per-run limit, the rejected `getBlob` key, and what the acceptance rests on (section 8) |
+| Depth, criterion 8; contract O-2; plan-review O-4: the date column | "The date column" (section 1) corrected: Skip reads the date with `getLong` and fails; BUG-031 item 9. Section 8 says "binary address or body". SQLite's ordering, which the gates recalled, was checked on desktop SQLite (S17) |
+| Depth, criterion 8: oversized row; recovery; vendor providers | P-1, last bullet; "Recovery of a stuck phone" (section 1) and section 11; "Not tested" in section 10 |
+| Plan-review O-1, O-2: an MMS problem shows only in the green run | D6 and D7, R2, I1 and I5 step 4 (the log must not say the red run settles R2) |
+| Plan-review O-3: the Edit tool after a `cp` restore | 4.8 step (3) and row D2 |
+| Contract O-3: at most 2 skipped tests | I0 step 3, I5 step 2, row D5 |
+| Depth, could 1 (ruled: take): a real BLOB | New test `p1_realBlobInADatabase_…`; P-1 says what it proves and does not prove; row D14. F2 and F3 changed |
+| Depth, could 4 (ruled: take): `getLong` in the fixture's comment | F1, comment of `UnreadableCellCursor`; no code change |
+| Depth, could 2: a per-run limit of 1 | **Declined.** The limit adds no reader and no new way to a key: both loops over the window (`BackupItemsFetcher.java:91`, `:110`) call the reader that `ac1` and `ac3d` test, and the limit's own counting is covered by U-070 (`ac2a`, `ac2b`, `ac21`). No injection would be caught by this test alone. A wrong key is caught by eight end-to-end tests under M-B2 |
+| Depth, could 3: address and body both binary | **Declined.** The reader is called once per column and keeps no state between the calls, so a row with both is the two tested cases one after the other. The collision it adds is stated in R6 |
+| Ruling 100: `unzip`, `zipinfo` | No line of this plan calls them, or the external `diff` or `cmp`; section 9 says so to the developer |
+
+Totals after A1: **17 tests** (13 red, 4 guards; were 16, 12, 4), 7 injections, 11 Gradle runs (unchanged). New blobs:
+F1, F2, F3 (section 3). Changed failing sets: M-B1 13, M-B2 10, M-B4 10; the others are as before.
 
 ## 1. What Was Established
 
@@ -41,15 +67,24 @@ Line numbers are HEAD's; the developer locates every place by its text.
   `getString` calls `CursorWindow.getString`, whose documentation says for `FIELD_TYPE_BLOB`: "a `SQLiteException` is
   thrown". Read in the SDK sources of API 34 and 36.1 (`AbstractWindowedCursor.java:52-55`, `CursorWindow.java:453-454`
   and `:488-489`). The throw itself is native code, which the SDK sources do not contain: not read.
-- Robolectric 4.15.1's legacy `CursorWindow` shadow constructs exactly `android.database.sqlite.SQLiteException`
-  ("Getting string when column is blob …"); read in its bytecode.
+- **Proved in the test environment by `p1_realBlobInADatabase_…` (A1).** It stores a byte array in a TEXT column of an
+  in-memory table and reads it through the platform's own `SQLiteCursor` and `CursorWindow`: type BLOB, not null,
+  `SQLiteException` from `getString`, and from the fixed reader the key of a row with `[BLOB]`.
+  - *What runs:* Robolectric 4.15.1's SQLite in its default mode, `NATIVE` (`SQLiteModeConfigurer`, read; the project sets
+    no other). Its Windows library is in the cached jar, so nothing is downloaded (S18). The library holds the message
+    "Unable to convert BLOB to string"; the legacy mode's shadow would throw the same type with "Getting string when
+    column is blob". The message in `I1-red.txt` shows which mode ran.
+  - *What it does not prove:* the behaviour of a phone, of a cursor that crosses a process boundary, of an API level
+    other than 29, or of a vendor's SMS provider. That this test behaves as derived is itself not run yet (row D14).
 - So the type the converter has caught since 2013 is right, and the story's stop condition for P-1 is not met. No phone
   with such a row was observed.
-- The tests' provider double returns a `MatrixCursor`, whose `getString` is `value.toString()`: it never throws.
+- The provider double of the other tests returns a `MatrixCursor`, whose `getString` is `value.toString()`: it never throws.
   Hence the new fixture.
 - The guard surrounds only the read of one cell. Moving the cursor (`moveToPosition`, `moveToNext`) stays outside it in
   the callers, so a database error while a window is filled is not absorbed. Subclasses of `SQLiteException` thrown by
-  the read are absorbed, as in the converter.
+  the read are absorbed, as in the converter. So a row too big for a cursor window does not become `[BLOB]`, and such rows
+  do not share a key: the error comes from the move (`BulkCursorToCursorAdaptor.onMove` asks the provider for a window),
+  in the fetch and in the converter's loop alike. It still ends the run, as before this story.
 
 ### P-2: `getType()` instead of the `catch`? No; the `catch` is confirmed
 
@@ -75,8 +110,46 @@ has id 0, is in no group, and the row is rejected; a received row is already exc
 
 ### The date column
 
-The code reads it through the same reader. A binary date becomes `[BLOB]`, which is not a number, and `Window:85-89`
-returns null: no key, not recorded. Nothing further is needed (AC-6).
+**The key** reads it through the same reader. A binary date becomes `[BLOB]`, which is not a number, and `Window:85-89`
+returns null: no key, not recorded. Nothing further is needed for the key (AC-6). Two older effects of a binary date stay,
+both out of scope:
+- the row is uploaded again by every backup (BUG-031, "Observations outside this bug");
+- **Skip fails.** `BackupItemsFetcher.java:193` reads the newest date with `getLong(0)`, which is documented to throw
+  `SQLiteException` for a BLOB, too, and is not guarded. SQLite sorts a BLOB above every number (S17), so such a row is
+  the newest. Older than U-070; item 9 of BUG-031.
+
+### Recovery of a stuck phone (derived from the code)
+
+No reset is needed in any state:
+
+| State of the binary row | Next run with the fix |
+|-------------------------|-----------------------|
+| Uploaded, entry stored, inside the window | The key equals the stored entry; not uploaded again |
+| Upgrade: the seeding threw before the marker was written | The seeding succeeds; the row counts as backed up |
+| Rejected by the converter, with or without a watermark | Recorded as examined; the rows after it are uploaded |
+| Above the watermark while the record holds an entry above it | Not in the record; uploaded once |
+| Any of these with a per-run limit | A recorded row does not use up the limit (`BackupItemsFetcher.java:91-94`) |
+
+## 1a. Patterns, Anti-Patterns and Sources
+
+Chapters and items are recalled as commonly given; the books were not opened for this plan.
+
+**Patterns**
+- **Idempotent Receiver** (Hohpe and Woolf, *Enterprise Integration Patterns*, ch. 10). The look-back record is a list of
+  keys already handled. It works only if the key made before the upload equals the key stored after it. That is why the
+  reader must return the converter's text, and not merely avoid the exception.
+- **Decorator** (Gamma et al., *Design Patterns*, ch. 4). `BinaryCellProvider` wraps `ProviderDouble` and adds only the
+  failing cells. Subclassing is not possible, because the class is final.
+- **Test Stub, variation Saboteur** (Meszaros, *xUnit Test Patterns*, ch. 23). `UnreadableCellCursor` injects the exception
+  at the cell. `p1` checks the stub's behaviour against a real database cursor.
+
+**Anti-patterns**
+- **Duplicated Code** (Fowler, *Refactoring*, ch. 3). This is the cause of the defect: a second reader of the same columns
+  was written without the first one's guard. The fix leaves a small duplicate, the literal `[BLOB]` in two classes. A
+  shared constant would remove it, but AC-13 allows no edit to the converter. The comment at the `catch`, M-B7 and SC-3
+  cover the gap.
+- **Ignored exception** (Bloch, *Effective Java*, Item 77). The `catch` is limited to one type around one cell and returns
+  a defined value. `ac7` and M-B5 show that nothing wider is absorbed.
 
 ## 2. The Fix (one file, two edits)
 
@@ -125,7 +198,7 @@ the expression is the old one, so keys of normal rows do not change (pinned by `
 
 `$TS` = `app/src/test/java/com/zegoggles/smssync/service`; `$TL` = the story's `evidence/tools`.
 
-### 3.1 File F1: `$TS/SmsBinaryColumnFixtures.kt` (blob `7d317db88aac0cc481c8309b8ae8efab9d33da41`)
+### 3.1 File F1: `$TS/SmsBinaryColumnFixtures.kt` (blob `a9c0c6285883d30a8ae4c8f24753bf7dea496225`)
 
 How it works: `BinaryCellProvider` wraps the harness's `ProviderDouble` and is registered over it for `sms`. It finds the
 row of each cursor position by `ProviderQuery.returnedIds`, so it also works for the seed query, which returns no `_id`.
@@ -147,6 +220,9 @@ import android.net.Uri
  * does for a binary (BLOB) value (a plain MatrixCursor would turn a byte array into a text). For a
  * marked cell isNull is false and getType is FIELD_TYPE_BLOB. [failures] is keyed by position and
  * column index and makes the exception to throw.
+ *
+ * Not modelled: a numeric read of a marked cell. On Android getLong throws for a BLOB too; here it
+ * returns the stored value, so this cursor cannot show what a binary date does to Skip's newest-date query.
  */
 internal class UnreadableCellCursor(
     columns: Array<String>,
@@ -263,11 +339,15 @@ internal class MmsWithAddressAndText(private val rows: ProviderDouble, private v
 }
 ```
 
-### 3.2 File F2: `$TS/SmsBinaryColumnTest.kt` (blob `f1918a554f7e8462d7b92a502d0e94e26d88229b`, 16 tests)
+### 3.2 File F2: `$TS/SmsBinaryColumnTest.kt` (blob `df8de29494084c704277d3b04e1dc00729a604c4`, 17 tests)
 
 ```kotlin
 package com.zegoggles.smssync.service
 
+import android.content.ContentValues
+import android.database.Cursor
+import android.database.sqlite.SQLiteDatabase
+import android.database.sqlite.SQLiteException
 import android.provider.CallLog
 import androidx.preference.PreferenceManager
 import androidx.work.ListenableWorker
@@ -289,7 +369,7 @@ import org.robolectric.annotation.Config
 /**
  * U-079 (BUG-031, item 1): an SMS whose address or body is a binary value does not stop a backup;
  * it is uploaded once, with "[BLOB]" in place of the value. Driven through BackupWorker.doWork,
- * except the key tests (AC-5 to AC-7), which call SmsBackupWindow.entryOf(Cursor).
+ * except the key tests (AC-5 to AC-7, P-1), which call SmsBackupWindow.entryOf(Cursor).
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [29])
@@ -533,6 +613,31 @@ class SmsBinaryColumnTest {
         assertThrows(IllegalStateException::class.java) { SmsBackupWindow.entryOf(row) }
     }
 
+    // ---- P-1: a real BLOB ----------------------------------------------------------------------------
+
+    /**
+     * P-1: a BLOB in a TEXT column of an in-memory SQLite table, read through the platform's own
+     * SQLiteCursor and CursorWindow: it behaves as [UnreadableCellCursor] does (type BLOB, not null,
+     * SQLiteException from getString), and the key is the one of a row with the text "[BLOB]".
+     * The database is Robolectric's; no phone and no vendor's SMS provider is involved.
+     */
+    @Test
+    fun p1_realBlobInADatabase_throwsTheCaughtType_andGivesTheBlobKey() {
+        SQLiteDatabase.create(null).use { db ->
+            db.execSQL("CREATE TABLE sms (date INTEGER, address TEXT, body TEXT)")
+            db.insertOrThrow("sms", null, ContentValues().apply {
+                put("date", D); put("address", "+15550100001"); put("body", byteArrayOf(1, 2, 3))
+            })
+            db.query("sms", arrayOf("date", "address", "body"), null, null, null, null, null).use { row ->
+                assertThat(row.moveToFirst()).isTrue()
+                assertThat(row.getType(2)).isEqualTo(Cursor.FIELD_TYPE_BLOB)
+                assertThat(row.isNull(2)).isFalse()
+                assertThrows(SQLiteException::class.java) { row.getString(2) }
+                assertThat(SmsBackupWindow.entryOf(row)).isEqualTo("1700000000000:34fff912efb1ceac")
+            }
+        }
+    }
+
     private companion object {
         const val MINUTE = 60_000L
         const val FRIEND = "+15550200001"
@@ -543,11 +648,11 @@ class SmsBinaryColumnTest {
 }
 ```
 
-### 3.3 File F3: `$TL/u079_check.py` (blob `a348beeab2e2cd352a473a0cf895ccbca37978b1`)
+### 3.3 File F3: `$TL/u079_check.py` (blob `e204e6f2d3c9ad43f3e4c9d7dc0aeb4557977ee2`)
 
 Two checks: `text` counts every anchor (this plan's, the fixture names it uses, and the three lines of AC-12); `cases`
 compares a run's failing set with table 4.8 and, for the red run and M-B1, M-B3 and M-B4, checks that every failure is
-the fixture's own `SQLiteException`.
+the `SQLiteException`: the fixture's own, or for `p1` the database's, thrown out of `entryOf`.
 
 ```python
 """U-079 checks. From the repository root:
@@ -599,17 +704,19 @@ TWICE = {'ac3c_entryAboveTheWatermark_binaryRowsUploadedOnce', 'ac3d_binaryRowsV
 A4 = {'ac4_firstRun_binaryBody_uploadedWithTheBlobText', 'ac4_firstRun_binaryAddress_uploadedWithTheBlobText'}
 K5A, K5B = {'ac5a_normalRows_keysUnchanged'}, {'ac5b_binaryCells_sameKeyAsTheConvertedRow'}
 K6, K7 = {'ac6_binaryDate_noKey'}, {'ac7_anotherException_isNotAbsorbed'}
-ALL = A1 | A2B | A2A | SEEDS | TWICE | A4 | K5A | K5B | K6 | K7
-RED = A1 | A2B | A2A | SEEDS | TWICE | K5B | K6
+REAL = {'p1_realBlobInADatabase_throwsTheCaughtType_andGivesTheBlobKey'}
+ALL = A1 | A2B | A2A | SEEDS | TWICE | A4 | K5A | K5B | K6 | K7 | REAL
+RED = A1 | A2B | A2A | SEEDS | TWICE | K5B | K6 | REAL
 body = lambda names: {n for n in names if 'binaryBody' in n}
 SETS = {
     'RED': RED, 'GREEN': set(), 'M-B1': RED,
-    'M-B2': A1 | A2B | A2A | TWICE | K5B,
+    'M-B2': A1 | A2B | A2A | TWICE | K5B | REAL,
     'M-B3': (A1 - body(A1)) | A2A | SEEDS | TWICE | K5B | K6,
-    'M-B4': body(A1) | A2B | SEEDS | TWICE | K5B | K6,
+    'M-B4': body(A1) | A2B | SEEDS | TWICE | K5B | K6 | REAL,
     'M-B5': K7, 'M-B6': K5A, 'M-B7': A1 | TWICE | A4,
 }
-REASON = 'fixture: BLOB read as text'   # every failure of these runs must be the fixture's SQLiteException
+REASON = 'fixture: BLOB read as text'   # every failure of these runs must be the SQLiteException: the fixture's,
+REAL_REASON = 'android.database.sqlite.SQLiteException: '   # or, thrown out of entryOf in REAL, the database's own
 REASON_RUNS = {'RED', 'M-B1', 'M-B3', 'M-B4'}
 
 
@@ -639,7 +746,7 @@ def cases(run, results):
         if el is not None:
             failed.add(name)
             message = ' / '.join((el.get('message') or '').split('\n'))[:200]
-            if run in REASON_RUNS and REASON not in message:
+            if run in REASON_RUNS and not (message.startswith(REAL_REASON) if name in REAL else REASON in message):
                 wrong.append(name)
             print(f"FAIL {name} [{el.get('type')}] {message}")
     ok = seen == ALL and failed == SETS[run] and not wrong
@@ -714,7 +821,7 @@ Shell state does not persist; each call sets what it needs.
 3. GATE(`I0-gate`). SAN to `$E/I0-gate.txt`;
    `python -I -X utf8 $T/junit_totals.py $R > $E/I0-junit-totals.txt; python -I -X utf8 $T/jacoco_pkgs.py $JX > $E/I0-jacoco-packages.txt`.
    Expected `exit=0`, `failures=0 errors=0`; `tests=T0`, `skipped=S0` and the `com.zegoggles.smssync.preferences` line
-   recorded. Row D5.
+   recorded. `S0` must be 2 or less (REQ-MODERNIZATION-015 AC-13). Row D5.
 4. Start `$W/implementation-log.md` with `START`, `C0`, `T0`, `S0` and the coverage line.
 
 ### I1 — Tests first
@@ -725,8 +832,9 @@ Write F1 and F2. `git hash-object $TS/SmsBinaryColumnFixtures.kt $TS/SmsBinaryCo
 ```bash
 python -I -X utf8 $TL/u079_check.py cases RED $R > $WORK/logs/I1-cases.log; echo "cases-exit=$?" >> $WORK/logs/I1-cases.log
 ```
-SAN to `$E/I1-red.txt`. Expected `RESULT run=RED cases=16 failed=12 expected=12 matches`, `cases-exit=0`: 12 red, 4
-guards passing (5.1). Row D6. No production file has been edited.
+SAN to `$E/I1-red.txt`. Expected `RESULT run=RED cases=17 failed=13 expected=13 matches`, `cases-exit=0`: 13 red, 4
+guards passing (5.1). Row D6; for `p1`, row D14. No MMS is converted in this run: `ac1` and `ac2` fail before that point,
+so a clean red run does **not** settle risk R2, and the log must not say it does. No production file has been edited.
 
 ### I2 — The fix and the green run
 
@@ -738,8 +846,8 @@ guards passing (5.1). Row D6. No production file has been edited.
    ```
    Expected: `mismatches=0`; the blob, numstat and hunks of section 2; ` M $WIN` and the two `??` lines. Row D4.
 2. TR(`I2-green`, `$NEW $REG`), expected `exit=0`. `u079_check.py cases GREEN $R` (into `$E/I2-green.txt` like above):
-   `failed=0 … matches`; `python -I -X utf8 $T/junit_totals.py $R >> $E/I2-green.txt`: `files=8 tests=72 failures=0
-   errors=0 skipped=0` (16 new, U-070's 50, the six follow-up tests). Row D7.
+   `failed=0 … matches`; `python -I -X utf8 $T/junit_totals.py $R >> $E/I2-green.txt`: `files=8 tests=73 failures=0
+   errors=0 skipped=0` (17 new, U-070's 50, the six follow-up tests). The first MMS conversion happens here (R2). Row D7.
 
 ### I3 — Pristine copies
 
@@ -755,7 +863,7 @@ The two hashes and `HW` go into the header of `$E/mutation-log.md`.
 1. Clean check (4.8), and `grep -cE '^### [^ ]+ APPLYING ' $E/mutation-log.md` equals `grep -cE '^(- )?restored: ' $E/mutation-log.md` (7 and 7). Row D8.
 2. GATE(`I5-gate`), evidence as at I0 (`I5-…`), plus
    `python -I -X utf8 $U69T/jacoco_classes.py $JX com/zegoggles/smssync/preferences | grep SmsBackupWindow > $E/I5-window-classes.txt`.
-   Expected `exit=0`; `tests=T0 + 16`; failures 0; skipped not above `S0`; the `preferences` ratio not below I0's; the
+   Expected `exit=0`; `tests=T0 + 17`; failures 0; skipped not above `S0`, so not above 2; the `preferences` ratio not below I0's; the
    class `SmsBackupWindow$3` with `missed=0`. Row D5.
 3. Final checks into `$WORK/logs/I5-final.log`, SAN to `$E/I5-final-checks.txt`:
    ```bash
@@ -774,10 +882,11 @@ The two hashes and `HW` go into the header of `$E/mutation-log.md`.
    ```
    Expected: `mismatches=0`; `sha-exit=0`; the three blobs; ` M $WIN` and two `??`; only `$WIN`;
    `tests-unchanged-exit=0`; `new-log-exit=1`; no build, design or requirement file; no code commit;
-   `worker-unchanged-exit=0` (so the three counts of I0 still hold; the tool counts them again, AC-12); `C0 + 16`; the seven
+   `worker-unchanged-exit=0` (so the three counts of I0 still hold; the tool counts them again, AC-12); `C0 + 17`; the seven
    lines of I0. These are the working-tree forms; section 9 gives the forms on the commit. Row D8.
-4. Finish the implementation log: the 16 tests with their red or guard label; the counts; P-1 to P-3 (section 1); AC-16's
-   line "not run: not reachable without another app"; the red output for the story's notes.
+4. Finish the implementation log: the 17 tests with their red or guard label; the counts; P-1 to P-3 (section 1); AC-16's
+   line "not run: not reachable without another app"; the red output for the story's notes, with
+   `p1`'s message (P-1). R2 is reported as settled by the green run, not by the red run.
 5. Hygiene scan, last: `grep -rnE '[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[A-Za-z]{2,}|Users[/\\]|AppData' $W/implementation-log.md $E; echo "scan-exit=$?"` → `scan-exit=1`.
 
 ### 4.8 Injection protocol and table
@@ -791,7 +900,8 @@ copy; if that copy is lost, `git cat-file blob <HW> > $WIN` (`git cat-file --fil
 `git status --porcelain -- app/src/main` prints exactly ` M $WIN`.
 
 **Each entry:** (1) clean check; (2) write `### <id> APPLYING <time>` with file, its `sha256sum`, the edit and the expected
-failing set; (3) one Edit, then `git hash-object <file>` equals the table's blob (this proves the edit is the planned one);
+failing set; (3) one Edit (after a `cp` restore the Edit tool may ask for the file to be read again: read it and repeat the
+same edit), then `git hash-object <file>` equals the table's blob (this proves the edit is the planned one);
 (4) TR(`<id>`, `$NEW`), then `u079_check.py cases <id> $R` into `$WORK/logs/<id>-cases.log`; (5) restore at once with
 `cp $WORK/pristine/<file name> <path>`, whatever the result; (6) clean check, then the line `restored: <time> sha-exit=0`,
 the run's `exit=` value, the RESULT line and the verdict; SAN the cases log to `$M/<id>.txt`. No injection is present at a
@@ -801,10 +911,10 @@ In the table `B` is the line `                    return "[BLOB]";` (20 spaces) 
 
 | Id | File | Old text → new text | Blob while applied | Failing set (exact; all others pass) |
 |----|------|---------------------|--------------------|--------------------------------------|
-| M-B1 | `$WIN` | `B` → `                    throw e;` | `1d60f319…` | 12: the red tests |
-| M-B2 | `$WIN` | `B` → `                    return null;` | `fd64e924…` | 9: `ac1` ×2, `ac2` ×4, `ac3c`, `ac3d`, `ac5b` |
+| M-B1 | `$WIN` | `B` → `                    throw e;` | `1d60f319…` | 13: the red tests |
+| M-B2 | `$WIN` | `B` → `                    return null;` | `fd64e924…` | 10: `ac1` ×2, `ac2` ×4, `ac3c`, `ac3d`, `ac5b`, `p1` |
 | M-B3 | `$WIN` | `B` → `                    if (!"body".equals(column)) throw e;` + newline + `B` | `7b19f23e…` | 9: `ac1_binaryAddress`, `ac2_binaryAddress` ×2, `ac3a` to `ac3d`, `ac5b`, `ac6` |
-| M-B4 | `$WIN` | `B` → `                    if (!"address".equals(column)) throw e;` + newline + `B` | `296c4d86…` | 9: `ac1_binaryBody`, `ac2_binaryBody` ×2, `ac3a` to `ac3d`, `ac5b`, `ac6` |
+| M-B4 | `$WIN` | `B` → `                    if (!"address".equals(column)) throw e;` + newline + `B` | `296c4d86…` | 10: `ac1_binaryBody`, `ac2_binaryBody` ×2, `ac3a` to `ac3d`, `ac5b`, `ac6`, `p1` |
 | M-B5 | `$WIN` | `                } catch (SQLiteException e) {` → `                } catch (RuntimeException e) {` | `1df3536d…` | 1: `ac7` |
 | M-B6 | `$WIN` | `                    return index < 0 \|\| row.isNull(index) ? null : row.getString(index);` → `                    return index < 0 ? null : row.isNull(index) ? "[BLOB]" : row.getString(index);` | `27e994be…` | 1: `ac5a` |
 | M-B7 | `$MC` | `                value = "[BLOB]";` → `                value = "[BINARY]";` | `a2acb8f9…` | 6: `ac1` ×2, `ac3c`, `ac3d`, `ac4` ×2 |
@@ -813,12 +923,13 @@ In the table `B` is the line `                    return "[BLOB]";` (20 spaces) 
 - **M-B2** leaves `ac3a`, `ac3b` and `ac6` passing: rows that are only seeded get the same wrong key at the seeding and at
   the look-up, and a null date gives no key either. The `ac2` tests fail at the assertion on the record's entry.
 - **M-B7** leaves `ac2`, `ac3a` and `ac3b` passing: no binary row is uploaded there.
-- Every one of the 16 tests fails under at least one injection: the red ones under M-B1, `ac7` under M-B5, `ac5a` under
+- **M-B3** leaves `p1` passing: its binary value is in the body.
+- Every one of the 17 tests fails under at least one injection: the red ones under M-B1, `ac7` under M-B5, `ac5a` under
   M-B6, `ac4` ×2 under M-B7 (AC-10).
 
 ## 5. Tests
 
-### 5.1 The 16 tests
+### 5.1 The 17 tests
 
 | Test (short) | Criterion | At `<start>` | Where it throws at `<start>` |
 |--------------|-----------|--------------|------------------------------|
@@ -833,8 +944,9 @@ In the table `B` is the line `                    return "[BLOB]";` (20 spaces) 
 | `ac5b_binaryCells` | AC-5 (b) | red | the exception leaves `entryOf` |
 | `ac6_binaryDate` | AC-6 | red | the same |
 | `ac7_anotherException` | AC-7 | guard | - |
+| `p1_realBlobInADatabase` | P-1 (added by A1) | red | its last assertion: the database's exception leaves `entryOf`; the assertions before it pass |
 
-12 red, 4 guards. My reading agrees with the story's label of every criterion.
+13 red, 4 guards. The labels agree with the story's for every criterion; `p1` is additional.
 
 **The pinned keys** cannot be pinned wrongly by the developer: they are constants of F2, whose blob is checked. They were
 computed for this plan without the app's code, as the first 16 hex digits of SHA-256 over the UTF-16 big-endian form of
@@ -844,7 +956,7 @@ are the story's values.
 
 ### 5.2 Counts (REQ-MODERNIZATION-015 AC-13 as amended by CR-016)
 
-`C0` and `T0` at `<start>`; `C0 + 16` and `T0 + 16` at the end. No test is changed, deleted or ignored.
+`C0` and `T0` at `<start>`; `C0 + 17` and `T0 + 17` at the end. At most 2 skipped tests. No test is changed, deleted or ignored.
 
 ### 5.3 Gradle runs: 11
 
@@ -865,7 +977,7 @@ Two full gates (I0, I5) and nine targeted runs (red, green, seven injections), p
 | AC-14, AC-15 | I0, I5 |
 | AC-16 | I5 step 4 |
 | IC-2 | Section 2; `:app:assembleDebug` |
-| P-1 to P-4 | Section 1; P-4 by `u079_check.py text start` |
+| P-1 to P-4 | Section 1; P-1 also by `p1`; P-4 by `u079_check.py text start` |
 
 **Device: none.** The story records "not run: not reachable without another app" (AC-16).
 
@@ -874,37 +986,46 @@ Two full gates (I0, I5) and nine targeted runs (red, green, seven injections), p
 | Row | Observation | What the developer does |
 |-----|-------------|-------------------------|
 | D1 | U-074 or U-080 not `done`; HEAD not a descendant of `9f59dd16`; an uncommitted change under the checked paths | Stop and report. Never stash or restore someone else's change |
-| D2 | `text start` reports a mismatch, or the Edit tool does not find an old text exactly once | Stop and report with the tool output: the planner writes a re-anchoring amendment. The developer never adapts an anchor or a test |
+| D2 | `text start` reports a mismatch, or the Edit tool does not find an old text exactly once | Stop and report with the tool output: the planner writes a re-anchoring amendment. The developer never adapts an anchor or a test. Not this row: the Edit tool asking for a file to be read again after a `cp` restore |
 | D3 | A daemon is `BUSY`; or `$WIN`'s or `$MC`'s start blob differs although the text check passes | `BUSY`: start nothing and report. Another blob: record it; the blobs of section 2 and 4.8 for that file are then not predicted, the text, numstat and hunk checks still apply |
 | D4 | A written file's blob, or a check of I2 step 1, differs | Correct the file until it matches this plan. If the plan's text is the cause, stop and report |
-| D5 | A gate fails, failures above 0, a count other than `T0 + 16`, more skipped tests, or lower `preferences` coverage at the end | Stop and report. No floor is lowered |
-| D6 | The red run does not match | A red test passes, a guard fails, or another reason: stop and report. For `ac4_firstRun_binaryAddress` the statement that such a row was backed up before U-070 would be wrong (story P-3). A compile error: stop and report the message. A failure only around MMS (`MMS 1` missing): stop and report, the fixture needs an amendment |
-| D7 | The green run fails | Stop and report. Never change an assertion |
+| D5 | A gate fails, failures above 0, `S0` above 2, a count other than `T0 + 17`, more skipped tests than `S0`, or lower `preferences` coverage at the end | Stop and report. No floor is lowered |
+| D6 | The red run does not match | A red test passes, a guard fails, or another reason: stop and report. For `ac4_firstRun_binaryAddress` the statement that such a row was backed up before U-070 would be wrong (story P-3). A compile error: stop and report the message. |
+| D7 | The green run fails | Stop and report. Never change an assertion. A failure only around MMS (`MMS 1` missing) can first show here: the fixture needs an amendment by the planner; the fix stays in place |
 | D8 | A clean check, a hash, the porcelain or a final check differs | Stop; restore by the recovery note; a gate that ran on that tree is void; report |
 | D9 | A log without `exit=`; a killed process; a missing tool | Inside an injection first restore and do the clean check. Then stop and report. No rerun on a guess, no workaround |
 | D10 | An injection's failing set does not match, or it does not compile | Restore first. Then stop and report with the output |
 | D11 | Gradle downloads a dependency | Not a stop if its verification accepts it. A verification failure is always a stop (ruling 81) |
 | D12 | A code or build commit after `START` | Stop and report |
 | D13 | The scan finds a line | Fix the file through `sanitize.py` and scan again |
+| D14 | `p1` does not behave as derived | In the red run: (a) it cannot open the database (`UnsatisfiedLinkError`, a missing library, a download): stop and report; the planner takes the test out, and P-1 rests on the sources again. (b) `getType` or `isNull` differs, `getString` does not throw or throws another type: stop and report at once; this is the story's stop condition for P-1. In all cases no fix is written and the test is not changed. A failure in the green run is row D7 |
 
 ## 8. Contracts, Standards, Risks, Scope Concerns
 
 **Contracts and design.** The story crosses no component boundary: no port, preference key, stored format or signature
 changes, so no contract applies (`integration_contracts: []` is right). A search of the approved designs and contracts for
 the look-back record finds only DES-MODERNIZATION-014 (measurement D14), which this story does not touch.
-**REQ-MODERNIZATION-020** AC-7 (nothing twice), AC-13 (Skip) and AC-18 (upgrade) are kept and now also hold for a binary
-row (`ac1`, `ac3a`, `ac3b`). **REQ-MODERNIZATION-015** AC-13 with CR-016: 5.2. No requirement has `type: standard`.
+**REQ-MODERNIZATION-020** AC-7 (nothing twice), AC-13 (Skip) and AC-18 (upgrade) are kept and now also hold for a row
+with a binary address or body (`ac1`, `ac3a`, `ac3b`), except for the collision of R6. A binary date is not covered. **REQ-MODERNIZATION-015** AC-13 with CR-016: 5.2. No requirement has `type: standard`.
 
 | # | Risk | Likelihood / impact | Mitigation |
 |---|------|---------------------|------------|
 | R1 | The text drifts from the converter's | Low / high (an upload every run) | Comment at the `catch`; M-B7 shows `ac1`, `ac3c` and `ac3d` detect it |
-| R2 | The app's unit tests have never converted a whole MMS; F1's MMS does it for the first time | Medium / low | Path read (`MessageGenerator.java:122-188`, `MmsSupport.java:91-186`); D6 stops |
+| R2 | The app's unit tests have never converted a whole MMS; F1's MMS does it for the first time, in the green run | Medium / low | Path read (`MessageGenerator.java:122-188`, `MmsSupport.java:91-186`); D7 stops. A clean red run says nothing about it |
 | R3 | F1 or F2 does not compile on the real classpath | Low / low | Compiled in scratch against the real Android, WorkManager, Robolectric and Truth classes; the app's own classes were stubs |
 | R4 | A phone's cursor throws another type | Very low / medium | P-1; the converter would fail on it too |
 | R5 | A failing set is derived wrongly | Low / low | Derived twice (section 10); D10 stops |
-| R6 | Two SMS with equal date and address and both bodies binary share one key | Very rare / one of them not uploaded | Accepted by the story |
+| R6 | Two different SMS with the same millisecond share one key when their address and body are equal after each binary value is replaced by `[BLOB]`: same address and both bodies binary, or same body and both addresses binary, or both cells binary in both. If one is recorded before the other is first looked up, the other is **not uploaded**. That happens when the other becomes visible late, when the per-run limit leaves it for the next run, or while the record holds an entry above the watermark. When both are new in one unlimited run, both normally are uploaded | Very rare / one SMS lost to the backup | Accepted: see "The shared key" below |
+| R7 | `p1` depends on Robolectric's own SQLite library | Low / low | WorkManager's test database already uses SQLite in the U-070 tests (recalled, not read); D14 |
 
-**Scope concerns**
+**The shared key (R6).** Alternative rejected: a length or digest from `getBlob` in the key. The entry stored after the
+upload is made from the converter's map, which holds only `[BLOB]` (`DataTypePreferences.java:117`). A richer key would
+never match it, so the row would be uploaded on every run. Changing both sides means editing the converter, which AC-13
+forbids, and a phone that is already stuck would not recognise its stored entry. **REQ-MODERNIZATION-020 does not list this
+loss.** It rests on the story's "Accepted limitation", which extends U-070's accepted case (same millisecond, address and
+text). The story names the binary body; the orchestrator adds the binary address.
+
+**Scope concerns** (all three accepted: Record 30, ruling 103)
 
 | # | Concern | Recommended ruling |
 |---|---------|--------------------|
@@ -926,7 +1047,7 @@ Not part of it: the story file, sprint plan, other workspaces, `compiled-pipelin
 ```bash
 git diff --name-status $START $END -- app/src/test        # two lines, both A
 git diff --name-only $START $END -- app/src/main          # only SmsBackupWindow.java
-git grep -h "@Test" $END -- 'app/src/test/**/*.java' 'app/src/test/**/*.kt' | grep -c "@Test"     # C0 + 16
+git grep -h "@Test" $END -- 'app/src/test/**/*.java' 'app/src/test/**/*.kt' | grep -c "@Test"     # C0 + 17
 for l in '        val confirmedMaxDate: Long = transport.appendMessages(folder, result)' '                    if (cursor.type == DataType.SMS) {' '                if (type == DataType.SMS) {'; do git show $END:$BW | grep -c -x -F -- "$l"; done   # 1 1 1
 ```
 
@@ -936,14 +1057,16 @@ I3; between two injections (the last entry has its `restored` line); before I5. 
 `HEAD:$MC` and compare with the recorded hashes), no `APPLYING` entry is open.
 
 **Constraints for the developer.** Gradle in the foreground with the full timeout, never two at once; no adb or device; no
-external `diff` or `cmp`; edits only with Write and Edit (restores with `cp`); no commit, stash, reset or checkout; no
+external `diff` or `cmp`, although both are on the machine again; no `unzip` or `zipinfo`, which are not (ruling 100; no
+step needs an archive); an idle Gradle daemon is not a build in progress (ruling 96); edits only with Write and Edit (restores with `cp`); no commit, stash, reset or checkout; no
 change to an existing test, a build file, the verification file or a floor; no `@Ignore`; no e-mail address, host name,
 user name or profile path in a repository file; stop and report when a tool disappears or a process is killed.
 
 ## 10. Self-Test of the Plan's Commands (ruling 73)
 
 Run in the planner's scratch folder, outside the repository, on files from `git show HEAD:` in a small Git repository with
-`core.autocrlf=true` and the same line endings as the real working tree. F1 to F3 were extracted from this file.
+`core.autocrlf=true` and the same line endings as the real working tree. F1 to F3 were extracted from this file. For
+Amendment A1, S1 to S8, S15 and S16 were run again on the amended file, and S17 and S18 were added.
 
 | # | Command as it stands in the plan | Input | Expected | Observed |
 |---|----------------------------------|-------|----------|----------|
@@ -951,21 +1074,24 @@ Run in the planner's scratch folder, outside the repository, on files from `git 
 | S2 | E-1, E-2 | `SmsBackupWindow.java` at HEAD | each old text once; blob `5b2679bf…`; numstat `9	1`; the two hunks | as expected |
 | S3 | `u079_check.py text start`, `text fixed` | HEAD's files; the fixed tree; `text start` on the fixed tree | `mismatches=0` exit 0, twice; exit 1 | as expected |
 | S4 | Table 4.8, each row read from this file, applied alone and restored with `cp`; `sha256sum -c --quiet` after each | the fixed tree (`$MC` with CRLF) | old text once; the listed blob; restore exit 0 | as expected, seven times. M-B1 to M-B6 compile; M-B7 changes only a string and was not compiled |
-| S5 | Failing sets, second derivation: a model of fetch, converter, record, pruning, seeding and Skip runs the 16 tests' steps under each injection and on the unfixed reader | the sets in F3 | equal; every test hit | red run 12, fixed 0, M-B1 to M-B7: 12, 9, 9, 9, 1, 1, 6; all equal; 16 of 16 hit |
-| S6 | `u079_check.py cases <id> <results>` | constructed XML: right set; wrong reason; one extra failure; no failure for RED; one test missing; no file | exit 0; then exit 1 five times | as expected |
+| S5 | Failing sets, second derivation: a model of fetch, converter, record, pruning, seeding and Skip runs the 17 tests' steps under each injection and on the unfixed reader | the sets in F3 | equal; every test hit | (A1) red run 13, fixed 0, M-B1 to M-B7: 13, 10, 9, 10, 1, 1, 6; all equal; 17 of 17 hit |
+| S6 | `u079_check.py cases <id> <results>` | constructed XML: right set; wrong reason; `p1` failing with an assertion that only names `SQLiteException`; one extra failure; no failure for RED; one test missing; no file | exit 0; then exit 1 six times | as expected (A1) |
 | S7 | The AC-12 loop with `grep -c -x -F` | HEAD's `BackupWorker.kt`; a line with the wrong indentation | `1` `1` `1`; `0` | as expected |
-| S8 | The final checks of I5 step 3 and the commands of section 9 | scratch repository before and after a commit | as stated in the plan; count 6 → 22 with one existing test file | as expected; Git prints its LF/CRLF warning |
+| S8 | The final checks of I5 step 3 and the commands of section 9 | scratch repository before and after a commit | as stated in the plan; count 6 → 23 with one existing test file | as expected; Git prints its LF/CRLF warning |
 | S9 | Recovery: `git cat-file blob <HW> > $WIN`, `git cat-file --filters --path=$WIN <HW> > $WIN` (on a CRLF copy), `git cat-file --filters HEAD:$MC > $MC` | both files deleted, or `$MC` damaged | `sha256sum -c` fails while damaged, exits 0 afterwards | as expected |
 | S10 | The `APPLYING` and `restored:` counts | a log with one open entry and both words in prose | 3 and 2 | 3 and 2 |
 | S11 | SAN with the gate filter; SAN on a `cases` log with its `cases-exit=` line | constructed logs, one line with CRLF | the 4 relevant of 5 lines; the exit line last | as expected |
 | S12 | The hygiene scan | a clean folder; a folder with a profile path | exit 1; a line and exit 0 | as expected |
 | S13 | `$NEW $REG` unquoted | `printf '[%s]'` with short names | separate arguments | as expected |
 | S14 | `jacoco_classes.py … \| grep SmsBackupWindow` | constructed report | the class line | as expected |
-| S15 | Compile of the fix (`javac`, target 17) and of F1 and F2 (Kotlin 2.3.21) | real: Android 36, WorkManager 2.9.1, Preference 1.1.0, Robolectric 4.15.1, Truth 1.4.4, JUnit 4.13.2, the fixed `SmsBackupWindow`; copied from HEAD: the provider doubles and `AppendedMessage`; stubs: harness, transport, `DataType`, `BackupWorker`'s constant, `registerProvider` | no error | no error |
-| S16 | The key vectors, by a script that does not use the app's code | the four rows of `ac5a`, `ac5b` | the four constants in F2 | equal |
+| S15 | Compile of the fix (`javac`, target 17) and of F1 and F2 (Kotlin 2.3.21) | real: Android 36, WorkManager 2.9.1, Preference 1.1.0, Robolectric 4.15.1, Truth 1.4.4, JUnit 4.13.2, the fixed `SmsBackupWindow`; copied from HEAD: the provider doubles and `AppendedMessage`; stubs: harness, transport, `DataType`, `BackupWorker`'s constant, `registerProvider` | no error | no error (A1: repeated on the changed F1 and F2) |
+| S16 | The key vectors, by a script that does not use the app's code | the four rows of `ac5a`, `ac5b`; `p1` uses the third | the four constants in F2 | equal |
+| S17 | (A1) SQLite's treatment of a BLOB, by Python's `sqlite3` (SQLite 3.50.4, not Android's) | table with an INTEGER date and a TEXT body; one BLOB date; one BLOB body | the BLOB date is first in `ORDER BY date DESC LIMIT 1`, passes `date > ?` and fails `date <= ?`; the BLOB body stays a BLOB | as expected |
+| S18 | (A1) What `p1` needs offline, read with `javap` and Python's `zipfile` | the cached Robolectric 4.15.1 jars | SQLite mode default; the Windows library; the exception class and message | default `NATIVE`; the library is in the cached jar and holds `Unable to convert BLOB to string` and `android/database/sqlite/SQLiteException` |
 
 **Not tested:** every Gradle command (including `--status`); the tests' behaviour on Robolectric; `jacoco_classes.py` on the
-new report (its class name `SmsBackupWindow$3` comes from the scratch compile).
+new report (its class name `SmsBackupWindow$3` comes from the scratch compile); whether `p1` opens its database here; the
+cursor of a vendor's SMS provider.
 
 ## 11. Quality Attribute Coverage (ISO/IEC 25010)
 
@@ -973,7 +1099,7 @@ new report (its class name `SmsBackupWindow$3` comes from the scratch compile).
 |----------------|---------|
 | Functional Suitability | One damaged row no longer stops SMS, MMS and calls; it is uploaded once. All five cursor paths are tested |
 | Performance Efficiency | No added query, commit or allocation on the normal path; an exception only per binary cell |
-| Compatibility | The stored record's format and all existing keys are unchanged. A phone that is already stuck recovers at its next backup: the entry stored by its upload matches |
+| Compatibility | The stored record's format and all existing keys are unchanged. A phone that is already stuck recovers at its next run without a reset, in each of the five states listed in section 1 |
 | Usability | No visible change; the row reads `[BLOB]` in the mailbox, as before U-070 |
 | Reliability | Fault tolerance for exactly one exception type at one cell; every other read failure still ends the run (`ac7`) |
 | Security | No log line, no message content in an exception; the record still holds only a date and a digest |
@@ -986,7 +1112,8 @@ new report (its class name `SmsBackupWindow$3` comes from the scratch compile).
 |----------|------|---------|
 | Story U-079 | `sdlc/artifacts/build/sprints/sprint-025/U-079-binary-value-in-an-sms-row-no-longer-stops-backups.md` | In full |
 | BUG-031 | `sdlc/artifacts/stories/BUG-031-late-visible-sms-robustness-findings-of-the-u-070-reviews.md` | In full; item 1 applies |
-| Decision appendix | `sdlc/artifacts/build/feasibility/U-062/thunderbird-mail-libraries-feasibility-analysis.md` | Records 18, 26 to 29 |
+| Decision appendix | `sdlc/artifacts/build/feasibility/U-062/thunderbird-mail-libraries-feasibility-analysis.md` | Records 18, 26 to 30 |
+| Gate reports on iteration 1 | `sdlc/artifacts/build/sprints/sprint-025/U-079/plan-review.md`, `contract-verification.md`, `expert-depth-check.md` | Amendment A1 (the depth report in full; the observations of the other two) |
 | U-075 plan | `sdlc/artifacts/build/sprints/sprint-024/U-075/plan.md` | Form; sections 4 to 8, 11 to 14; file list 4.9 |
 | U-074 plan | `sdlc/artifacts/build/sprints/sprint-025/U-074/plan.md` | File list 4.9, I0, I8, rows M-L11, M-L20, M-L22 |
 | U-080 story | `sdlc/artifacts/build/sprints/sprint-024/U-080-record-size-test-runs-on-in-memory-preferences.md` | AC-6 to AC-9 (its files) |
@@ -997,13 +1124,14 @@ new report (its class name `SmsBackupWindow$3` comes from the scratch compile).
 | Tests at HEAD | `LateVisibleSmsFixtures.kt`, `LateVisibleSmsOverlapAndGuardsTest.kt`, `SmsBackupWindowTest.kt` (full); `LateVisibleSmsBackupTest.kt`, `LateVisibleSmsSkipResetRestoreTest.kt` (parts) | Fixtures and patterns |
 | Build file at HEAD | `app/build.gradle` | Floors, versions |
 | SDK sources, API 34 and 36.1 | `AbstractWindowedCursor.java`, `CursorWindow.java`; API 36.1 also `MatrixCursor.java`, `MergeCursor.java`, `AbstractCursor.java`, `BulkCursorToCursorAdaptor.java` | P-1, P-2 |
-| Robolectric 4.15.1 (cached) | `ShadowLegacyCursorWindow`, `ShadowContentResolver` (bytecode) | P-1; a later registration of an authority replaces the earlier one |
+| Robolectric 4.15.1 (cached) | `ShadowLegacyCursorWindow`, `ShadowContentResolver`, `SQLiteModeConfigurer`, `SQLiteShadowPicker` (bytecode); the native runtime's Windows library (text search) | P-1; a later registration of an authority replaces the earlier one |
 
 ## Verdict
 
 **PASS.** P-1 to P-3 are answered from sources; the fix is one `catch` that every cursor path passes through (L3); the
 red and guard labels, and the failing sets of the seven injections, follow from the code and were derived in two ways; all
-16 criteria and both integration criteria have a step. Open until the build: the tests have not been run (rows D6, D7).
+16 criteria and both integration criteria have a step. Amendment A1 answers every gate finding; two optional tests are
+declined with reasons. Open until the build: the tests have not been run (rows D6, D7, D14).
 
 ## Phase Completion Report
 ---
@@ -1014,5 +1142,5 @@ artifact_path: "sdlc/artifacts/build/sprints/sprint-025/U-079/plan.md"
 story_status: "in-progress"
 current_build_phase: "planning"
 errors: []
-notes: "One production file (one catch, one import), one fixture file, 16 tests (12 red, 4 guards), 7 injections, 11 Gradle runs, one session. Scope concerns SC-1 to SC-3. Nothing was run with Gradle."
+notes: "One production file (one catch, one import), one fixture file, 17 tests (13 red, 4 guards), 7 injections, 11 Gradle runs, one session. Amendment A1 after the plan gates; SC-1 to SC-3 accepted (ruling 103). Nothing was run with Gradle."
 ---
