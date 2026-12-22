@@ -8,28 +8,29 @@ story_id: "U-076"
 artifact_under_review: sdlc/artifacts/build/sprints/sprint-025/U-076/plan.md
 artifact_reviewed: sdlc/artifacts/build/sprints/sprint-025/U-076/plan.md
 producing_agent: amp/agents/solution-architect
-verdict: FAIL
+verdict: PASS
 severity: warning
 agent: "Solution Architect"
 reviewer_agent: amp/agents/solution-architect
 reviewer_mode: separate_instance
 iteration: 1
-timestamp: "2026-12-22T21:15:42Z"
-produced_at: 2026-12-22T21:15:42Z
+re_check: "Amendment A1; the first record (FAIL, 2026-12-22T21:15:42Z) is kept below"
+timestamp: "2026-12-22T21:33:50Z"
+produced_at: 2026-12-22T21:33:50Z
 recommendations_count: 0
 criterion_results:
   - criterion: "Pattern grounding"
-    verdict: deficient
-    deficit_present: true
+    verdict: satisfied
+    deficit_present: false
   - criterion: "Anti-pattern recognition"
-    verdict: deficient
-    deficit_present: true
+    verdict: satisfied
+    deficit_present: false
   - criterion: "Trade-off articulation"
     verdict: satisfied
     deficit_present: false
   - criterion: "Citation depth"
-    verdict: deficient
-    deficit_present: true
+    verdict: satisfied
+    deficit_present: false
   - criterion: "NFR and quality-attribute coverage"
     verdict: satisfied
     deficit_present: false
@@ -40,9 +41,102 @@ criterion_results:
     verdict: satisfied
     deficit_present: false
   - criterion: "Anti-AI-slop check"
-    verdict: satisfied_with_recommendation
+    verdict: satisfied
     deficit_present: false
 ---
+
+# Gate Report: expert-depth-check — U-076, re-check of Amendment A1
+
+## Verdict: PASS
+
+**This section supersedes the first record below** (FAIL, 2026-12-22T21:15:42Z), which is kept unchanged. The frontmatter
+above states the re-check. Plan checked: blob `e85bbdca2d16e667715b4fa209c1b28c6fa12eb5`.
+
+All six "should" items and all five "could" items are in the plan and correct. No "should" item is left. Two small text
+corrections remain as "could"; neither affects the build.
+
+## Criteria after the amendment
+
+| Criterion | First record | Now | Why |
+|-----------|--------------|-----|-----|
+| 1 Pattern grounding | deficient | satisfied | Section 2.0 names three patterns, each with its source, its use here and, where it matters, what is given up |
+| 2 Anti-pattern recognition | deficient | satisfied | Two removed and one remaining are named and tied to code or to R4. The fallback's ignored result is now treated as the same fault |
+| 4 Citation depth | deficient | satisfied | Every book source has a chapter, item or section; the one article has author and year. All are marked as recalled |
+| 8 Anti-AI-slop check | satisfied with recommendation | satisfied | S-2 to S-6 are taken |
+| 3, 5, 6, 7 | satisfied | satisfied | Unchanged |
+
+## Item by item
+
+| Item | Result | Note |
+|------|--------|------|
+| S-1 | Resolved | See above |
+| S-2 | Resolved, and better than my text | See "T31" and "The enqueue-time rule" |
+| S-3 | Resolved; I was wrong that no test can reach it | See "T32" |
+| S-4 | Resolved | L7 has the backoff case first, as the bytecode does. 2.4 item 13 agrees with BUG-030: every start counts, `UPDATE` keeps the count, a refused periodic run waits one interval. BUG-030 also says the check belongs where a run asks for a retry; the plan leaves that to BUG-030 and asserts nothing about the count, so that fix will not break these tests |
+| S-5 | Resolved | L22 and 2.4 item 14. All three calls post to the one serial executor. The plan says this is read, not tested |
+| S-6 | Resolved | (iv) decides by WorkManager's line. The library builds the text `Work [ id=…, tags={ … } ]`, so the anchor fits, and the end-of-line match keeps out the stack line "Task was cancelled." |
+| C-1 to C-5 | Resolved | 8.5; 2.1 step 3; 2.4 item 5; section 10 item 2 (g), (h); section 9 |
+
+**T31 (a backup that has already run).** It proves what I asked for. WorkManager itself writes the state after a run. The
+test checks that state first (`ENQUEUED`, period count 1, next run = last finish + interval), and after the boot call it
+checks the id, generation, period count and next run time. The two added assertions make it stronger than my version.
+- Section 2.3 states what it does not prove: that Android starts the next period on time, many periods, and a process
+  restart in between.
+- Section 4.8 says openly that no injection reaches its last two assertions, because only a library change could break
+  them alone. That is right, and it is why U-073 needs them.
+- Row D21 stops the build if the seed is not reached. For the owner's case that is better than the "not tested" route I
+  suggested.
+
+**The enqueue-time rule in device step (i).** The planner's departure is right and my rule was incomplete. A retry sets the
+stored enqueue time without raising the period count (`rescheduleAndResolve`, 2.9.1), so my rule could have failed a
+correct build. A retry does raise the attempt count, and a finished run raises the period count. If both are equal,
+neither took place, and the comparison is sound. The other cases are recorded as "not shown", not as a pass.
+
+**The log-only listener and T32.** The listener is what I meant. A warning with the class name only is a reasonable choice
+over my error line with the exception, because it carries no message text. T32 is an honest test:
+- The failed operation is a real one, produced by a real `UPDATE` over a one-time entry. Only the entry point is replaced,
+  through a public library method, and it is restored in `finally`.
+- It records the policies in order, so a third enqueue (a loop) would fail it. Without the listener it fails (M-9).
+- Its limit: the second failure is the same prepared type-change failure, already complete. A real storage error, or a
+  failure that arrives later on WorkManager's thread, is not exercised. The listener treats all causes alike, so this
+  is enough.
+- Whether the stand-in can be made in the test sandbox is open (N6) and is settled at I2, before any production edit.
+
+**Failing sets.** I derived the changes by reading, and they agree with table 4.8: red 25, M-1 12, M-2 10, M-3 5, M-9 1.
+T31 and T32 pass under every injection not listed for them.
+
+**Proportion.** Still proportionate for one session: two tests, one probe, one injection and one targeted Gradle run were
+added, and they cover the owner's case and the last silent failure. I would not add more.
+
+## Remaining recommendations: could (not counted)
+
+- **R-1.** Section 2.3, the `cancelUniqueWork` row, still says the stopped run "ends as U-074's 'run cancelled'". Use the
+  wording of 2.4 item 5 ("normally logs").
+- **R-2.** N1 says the compile used Robolectric 4.16.1. The compile check of this amendment used 4.15.1, as the
+  introduction and row 14.5 say. Correct N1.
+
+## How the re-check was done, and what I could not verify
+
+- **Read:** Amendment A1 and the sections it changed, BUG-030's description and criteria, and the 2.9.1 bytecode for the
+  delegate, the work description and the retry path.
+- **Hashes:** the six embedded files, extracted from the plan text, have the blobs the plan states (E1 has 32 tests, E2 6).
+- **Not checked:** the fixed scheduler's blob and the scratch compile, which I did not repeat; the run-time behaviour of
+  T31, T32 and `p1d` (I2 settles it); every device step; the book chapters.
+- Nothing was built or run, and no device or network was used.
+
+## Phase Completion Report
+---
+artifact_id: "U-076"
+phase: "plan-gate/expert-depth-check"
+verdict: "PASS"
+artifact_path: "sdlc/artifacts/build/sprints/sprint-025/U-076/expert-depth-check.md"
+---
+
+---
+
+> **First record, superseded by the re-check above.** Verdict FAIL, 2026-12-22T21:15:42Z, on plan blob
+> `92fc7d4ce71ef5219fa0de70fcb57a69220ed4f6`. Its criterion results were: 1, 2 and 4 deficient; 8 satisfied with
+> recommendation; 3, 5, 6 and 7 satisfied. The text below is unchanged.
 
 # Gate Report: expert-depth-check — U-076
 

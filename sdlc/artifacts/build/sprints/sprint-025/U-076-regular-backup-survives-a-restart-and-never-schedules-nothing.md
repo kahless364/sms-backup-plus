@@ -604,6 +604,16 @@ None yet. Record here:
 - the PO-1 and PO-2 answer used ("no", ruling 68; CR-017 citation item 4);
 - the note that a `RUNNING` regular backup is not covered by a test (AC-5).
 
+**Plan gates (2026-12-22): plan review PASS and contract verification PASS at iteration 1; the depth check failed on form at iteration 1 and passed after Amendment A1, which plan review re-checked (PASS).** Decision appendix, Records 25 to 27 (rulings 78, 81, 84, 87, 88). Binding on the developer and the device check in addition to the plan's text:
+
+- **The owner's answer of 2026-12-22** confirms the story as written: after a restart the regular schedule resumes and no extra backup starts; under "Never" a restart starts nothing.
+- **Planned figures:** 32 tests (25 fail on today's scheduler, 7 are guards), 6 throwaway probes that are deleted before the fix, 9 failure injections, 13 Gradle runs. The count rule applies.
+- **Start:** the commit that closes story U-072. If the only difference in the scheduler's files at the start is the one annotation line story U-071 may have to change, the start condition is met (ruling 78); any other difference stops. A further commit by another story before the start is recorded, not a stop.
+- **Device check:** whether the regular backup is periodic is read from WorkManager's database copied off the emulator (kept outside the repository and deleted after the read); AC-21's wording "the scheduler dump shows a periodic job" is read so (ruling 78). A stopped run is decided by WorkManager's own line for the work.
+- **Corrections of the story's text for QA** (ruling 78, the plan's SC-6): AC-2 and P-4 name a test as a reader of the stored work entry that is not one; device step (iii)'s registration line reads as the plan gives it.
+- **Limitations stated by the plan and accepted:** an update of a registration that has never run moves its first run; the repair can, on a database error, replace a healthy registration (no message is lost); with auto backup off a restart does not end a leftover registration; BUG-030 (the retry cap). The contract sentences these touch are corrected in the contract's v5 step (ruling 87); when close-out edit X-1 is applied, the second sentence of the contract's line that points at the "Code not yet at v4" list for table rows is deleted with it.
+- **Observations of the re-check, for the developer:** where the plan's section 2.2 sends a failed P-2 probe to row D12, row D11 is meant; the scratch compile named in the plan used Robolectric 4.15.1.
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
 
