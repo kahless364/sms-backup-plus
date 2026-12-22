@@ -1,6 +1,6 @@
 ---
 type: bug
-status: ready
+status: review
 artifact_type: bug
 severity: medium
 priority: high
@@ -31,7 +31,7 @@ id: BUG-021
 title: A text message that becomes visible to the app late, with its original date, is never backed up once a later message has moved the backup watermark past it
 domain: build
 origin: code-review
-updated_at: '2026-11-21T08:18:32.222Z'
+updated_at: '2026-12-22T22:07:28.633Z'
 ---
 
 # BUG-021: A text message that becomes visible to the app late, with its original date, is never backed up once a later message has moved the backup watermark past it
@@ -362,6 +362,9 @@ Only real decisions. Each has a recommended default that applies unless the owne
 <!-- Added by agents during build -->
 
 ## Review Findings
+
+**Fix built by story U-070, closed 2026-12-22 (orchestrator).** Implementation commit `20035bfb`: the SMS backup also looks back six hours below the watermark, and a local record of uploaded messages keeps a late row from being uploaded twice. Code review, security review and QA passed (`sdlc/artifacts/build/sprints/sprint-024/U-070/`). This bug moves to review and stays open until the target-level story has measured the behaviour on Android 17. Defects the reviews found in the new code are carried by BUG-031.
+
 <!-- Summarized from workspace artifacts -->
 
 ## Notes

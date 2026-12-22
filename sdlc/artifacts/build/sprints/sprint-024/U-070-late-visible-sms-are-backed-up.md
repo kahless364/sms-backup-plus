@@ -47,6 +47,7 @@ domain: modernization
 requirement_source: bug:BUG-021
 updated_at: '2026-12-22T21:34:21.304Z'
 resolution: done
+updated_date: 2026-12-22
 ---
 
 # U-070: Back Up an SMS That Becomes Visible to the App After Later Messages Were Backed Up, Exactly Once, With a 6-Hour Look-Back Below the Watermark and a Local Record of What Was Uploaded
@@ -314,6 +315,23 @@ To record at build (not before): the start commit and the authoritative test cou
 
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
+
+**Closed 2026-12-22.** Implementation commit `20035bfb` (start commit `fd70325a`); follow-up tests commit `9d33d826`. Tests 771 at the start commit, 821 at the implementation commit (+50), 827 with the six follow-up tests. QA's gate run of record: 821 tests, 0 failures, 0 errors, 2 skipped; line coverage `service` 87.2 %, `preferences` 81.8 %. The gate run after the follow-up tests: 827 tests, 0 failures, 0 errors, 2 skipped.
+
+| Gate | Verdict | Report | Findings |
+|------|---------|--------|----------|
+| Code review | PASS; delta review of the follow-up tests PASS | `sdlc/artifacts/build/sprints/sprint-024/U-070/review-code.md` | No Critical or High. M-1 (medium): on a phone with no watermark a restore killed after its first insert, followed by a backup, uploads that row again; ruled an accepted, documented exception (ruling 89). M-2 (medium): the claim that overlapping runs lose no message had no test; closed by the follow-up tests. L-1 to L-5 (low): a failed seed query saved as an empty seed; the restore's raise of the watermark outside the record's lock; three guards without a test (closed by the follow-up tests); comments and one log line no longer true; a possible leak of two cursors on a late exception. Seven information items |
+| Security review | PASS | `sdlc/artifacts/build/sprints/sprint-024/U-070/review-security.md` | No Critical, High or Medium. L1, L2: the plan overstates how little the record reveals when a message text is guessable, and some recorded messages were never uploaded; L3: a binary value in an SMS row makes the backup fail (QA F-4); L4: cost that grows with the square of the count under a flood of SMS inside the window. All new query values are bound; the new log lines carry counts only |
+| QA | PASS | `sdlc/artifacts/build/sprints/sprint-024/U-070/qa-results.md` | 27 of 27 acceptance criteria and IC-1 to IC-3 pass; IC-4 (the optional Android 16 smoke) was not run. The 37 failure-injection runs recomputed: every injection detected, every one of the 50 new tests fails under at least one. Six low findings; F-3 (the failed seed query) and F-4 (a binary value in an SMS row stops every backup) are the two worth fixing first |
+
+**Corrections and hand-overs recorded at close (orchestrator; decision appendix, Record 28):**
+
+- **A statement in this story's notes and in the implementation log is withdrawn (ruling 91).** The accepted limitation on the per-run limit was stated as "at most one duplicate per such row, never a loss". A probe run with the follow-up tests showed a loss: with a per-run limit set, a restore that prunes the record and raises the watermark by several hours during a backup can leave a late SMS more than six hours below the raised watermark, never uploaded. It needs a per-run limit (off by default), an overlapping restore and a large raise at once. It is item 8 of BUG-031.
+- **Not fixed in this story, carried by BUG-031** (`sdlc/artifacts/stories/BUG-031-late-visible-sms-robustness-findings-of-the-u-070-reviews.md`): the binary value in an SMS row (a regression of this story, very rare; fixed early, after story U-074); the failed seed and look-back queries; the cursor leak; the restore's raise under the lock; the log line that says the watermark advanced when a late message left it unchanged; the corner case above.
+- **Not proved by this story:** anything on a device or on Android 17; that the preferences write is all-or-nothing if the process is killed during it (platform behaviour, read from the code); every interleaving of overlapping runs (the follow-up tests run fixed overlap points).
+- **The 200-backup test** takes about five minutes by itself. By the product owner's decision of 2026-12-22 the Solution Architect is asked for a faster form that proves the same bound; the code review's view is in its report (the likely cause is one synced preferences write per message).
+- **BUG-021** moves to review with this story. It is closed when the target-level story has measured the behaviour on Android 17, as the bug says.
+
 
 ## Notes
 

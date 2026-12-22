@@ -230,3 +230,124 @@ warnings: 7
 errors: []
 notes: "Two items need the orchestrator: a ruling on M-1 (AC-14 (b) against AC-15 when there is no watermark) and confirmation that M-2 (runtime claim 6 unprobed although a probe is feasible) does not block."
 ---
+
+## Delta review, 2026-12-22
+
+Verdict: PASS
+
+Reviewed: commit `9d33d826`, by reading only; no Gradle, test or device command was run. `git diff --stat 20035bfb 9d33d826` over `app`, `README.md`, `gradle` and `build.gradle` shows one new file, `LateVisibleSmsOverlapAndGuardsTest.kt` (336 lines, six tests). No production, fixture or existing test file changed.
+
+**M-2 is closed. L-3 is closed.** No Critical, High or Medium finding: 1 Low, 3 Info.
+
+### Correction to the first review
+
+The first review said that the only losses are the accepted ones. That was too strong. It missed:
+
+- the binary-value defect QA found (F-4, now BUG-031 item 1), which stops every backup. I read `SmsBackupWindow.java:112` against the guarded read in `MessageConverter.java:230-233` and did not notice that the guard was missing;
+- two narrow loss paths, now BUG-031 items 2 (c) and 2 (d);
+- the restore-with-limit case assessed below.
+
+The second fix I offered for M-1 is also unsafe with a per-run limit, as BUG-031 item 5 explains. The first review's text is left as it was.
+
+### The six tests
+
+I traced each test through the code at the commit.
+
+| Test | Assertion right? | Could it pass on wrong code? | Deterministic? | Mutation fair? |
+|---|---|---|---|---|
+| 1. Second backup inside the first | Yes | Point (a) alone would not show a double upload, because the last record read already sees the inner run's entries. Point (b) does, and the test asserts that both runs uploaded a common row | Yes, one thread | M-F1: yes. It removes the rule that keeps the watermark up |
+| 2. Restore inside a backup | Yes. It asserts that the prune happened, no phone row is lost, none is uploaded more than twice, and no restored row is uploaded | It does not require the duplicate to occur, which is right: a later fix may remove it | Yes, one thread | M-F2: yes. It is an added condition, but one a developer might plausibly write |
+| 3. Record lock | Yes | Yes, by chance; see below | Never fails on correct code | M-F3a2 and M-F3b2: yes. Six of six runs lost 119 to 280 of 600 entries |
+| 4. Widened limit | Yes | No, for the term it guards: without it the genuine row is never uploaded | Yes | M-F4: yes, it removes exactly that term |
+| 5. Rejected row above the watermark | Yes | No: the "no transport call" assertion needs the row to be recorded | Yes | M-F5: yes, though older tests also catch it |
+| 6. Equal dates split by the limit | Yes | No: the second row is reachable only through the window's inclusive upper bound | Yes | M-F6: yes, it makes that bound exclusive |
+
+- There are no sleeps, no dependence on test order and no static state shared between tests. In test 3 the latches are used correctly, a failure in either thread is rethrown by `get`, and the five-minute limit only stops a hung run.
+- Test 1's second point is a good addition. My proposal named only the forward query, and there nothing is uploaded twice.
+- The first form of test 3 missed M-F3b. The log says so and repeats both lock mutations three times on the new form, which is the right way to handle it.
+
+### The in-memory preferences of test 3
+
+The stand-in honours what the production code relies on:
+
+- each `edit()` returns a new editor with its own list of changes;
+- `commit()` applies all changes under one lock and returns true;
+- reads take the same lock, so both `DataTypePreferences` objects see each commit;
+- a read followed by a commit is not atomic, which is the gap the production lock must close.
+
+It differs from the platform in ways that do not matter here: listeners are never called, a value of the wrong type gives the default, and an editor used twice would repeat its changes.
+
+**What test 3 proves:** the real, static `SMS_RECORD_LOCK` protects the record between two objects in one process, for four of the six writers that take it (upload commit, examined row, restore, seeding).
+
+**What it does not prove:** anything about Skip and Reset, the restore's unlocked raise, or the real preferences file. If a lock were removed, detection depends on the threads colliding. Six of six runs is convincing, but not a guarantee on a very slow machine; the error would be a missed defect, never a false failure.
+
+### What is still not covered
+
+1. **L-2, the restore's raise outside the lock.** Not tested. BUG-031 item 4 and its AC-9 own it.
+2. **Claim 7, process death during the write.** Still UNVERIFIED; it needs a device or emulator.
+3. **Other interleavings.** Tests 1 and 2 fix three interleavings in total.
+4. **The new restore-with-limit case**, assessed next.
+
+### The restore-with-limit case
+
+**The developer's account is right.** An example with a limit of 2, watermark D, and three rows in the window: R1 (D - 5 h) and R2 (D - 4.5 h), both already uploaded, and L (D - 4 h), late and not yet uploaded.
+
+1. The backup reads the record (`BackupItemsFetcher.java:83`) and runs the window query. Only L counts as late.
+2. During the forward query, a restore raises the watermark to D + 3 h. Its next record write prunes every entry up to D - 3 h, so the entries of R1 and R2 are gone.
+3. The second read (`:106`) no longer knows R1 and R2. The loop at `:109-115` takes the oldest first: R1 and R2 fill the limit, and L is left out.
+4. R1 and R2 are uploaded a second time. The watermark stays at D + 3 h, and L is now 7 h below it, outside the window. L is never uploaded.
+
+It needs a per-run limit (the default is none), a restore overlapping the backup, a raise that puts L 6 hours or more below the watermark, and enough pruned rows older than L to fill the limit.
+
+**Is it a new loss path?** It is a new way into an accepted limitation.
+
+- The outcome is the one REQ AC-1 and AC-5 accept when a restore raises the watermark that far *before* the backup. Had the restore finished first, L would be lost too.
+- The letter of AC-1 is not met. The exception covers a raise before the backup, while here it happens during one that had already found L, and L loses its place to rows that were already backed up.
+- An overlapping *backup* should not cause this in practice. It raises the watermark only to dates of messages it has seen, so a message held back for three hours stays inside the window. A future-dated message is the exception.
+
+So the statement "at most one duplicate per row, never a loss" is wrong for a restore combined with a limit. It appears in the commit message of `20035bfb` and in the implementation log's Limitations. Plan section 2.9 says the same, but only of an overlapping backup.
+
+**Fix I would consider first: treat a row as backed up if it is in either read of the record.** After the second read, add the entries of `before` to `record`. R1 and R2 are in the first read, so they stay suppressed. L is in neither, so it keeps its place. This also removes the duplicates and the overrun of the per-run limit when a concurrent run prunes. Two details:
+
+- Read the watermark (`:51`) and the first record in one step under the lock. Otherwise a prune between those two reads opens the same gap.
+- Skip the merge if the marker has gone by the second read, so that a Reset during the fetch is respected.
+
+**Not running a backup while a restore runs** is the more complete cure. It would also close L-2 and the case where a restored row's own entry is pruned before the second read. It changes scheduling (CNTR-MODERNIZATION-004), so it is a larger decision. The two can be combined.
+
+Neither fix helps when more late SMS are waiting than the limit allows and a restore then raises the watermark between two backups. That is the accepted limitation itself.
+
+### Findings
+
+- **D-1 (Low): the implementation log is out of date on claim 6.** It still says no test runs the overlap, and it still claims that no SMS is lost. Fix: cite the new tests, and state the restore-with-limit exception in the claim and under Limitations. This is about the log, not the test commit. — Classification: defer-justified — the log belongs to the developer and the correction depends on how BUG-031 words the case.
+- **D-2 (Info): the follow-up log holds no output of the final gate**, only the sentence that it ran; the commit message gives 827 tests, 0 failures, 2 skipped. The count fits 821 + 6. — Classification: defer-justified — QA runs the gate itself.
+- **D-3 (Info): the line numbers in the entries M-F1 to M-F6 differ from the committed file** (for example 169 against 170), because they were taken before test 3 was changed. The log explains the change but not the shift. — Classification: defer-justified — the messages identify the assertions clearly.
+- **D-4 (Info): the restore-with-limit case has no test**, and test 2 runs without a limit. — Classification: defer-justified — a test would fail on the present code, so it belongs with the fix in BUG-031.
+
+### Test code quality
+
+Names say what is proved, helpers are private to the file, and comments match the code, including the plain statement that each overlap test runs fixed interleavings only. Phone numbers are fictitious and there is no personal data.
+
+### Status of the first review's findings
+
+| Finding | Status |
+|---|---|
+| M-1 | Ruled an accepted, documented limitation (BUG-031 item 5) |
+| M-2 | **Closed.** Claim 6 now has probes for the duplicate bound and the lock. Its "no loss" part does not hold for a restore combined with a per-run limit |
+| L-3 | **Closed.** All three guards have a test that fails without them |
+| L-1, L-2, L-4, L-5 | Open in BUG-031 |
+
+Verdict: PASS
+
+## Phase Completion Report (delta review)
+---
+story_id: "U-070"
+phase: "code-review"
+verdict: "PASS"
+artifact_path: "sdlc/artifacts/build/sprints/sprint-024/U-070/review-code.md"
+story_status: "done"
+current_build_phase: "null"
+blockers: 0
+warnings: 1
+errors: []
+notes: "M-2 and L-3 closed. The restore-with-limit case is real: a new route into the accepted limitation; proposed local fix recorded for BUG-031. Claim 6 in the implementation log needs correcting (D-1)."
+---

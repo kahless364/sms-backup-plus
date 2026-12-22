@@ -497,5 +497,9 @@ errors: []
 ---
 
 Hygiene scan: step I11, result in `evidence/I11-scan.txt`
+## Correction by the orchestrator, 2026-12-22 (after the gates; decision appendix, Record 28, ruling 91)
+
+Runtime claim 6 of this log and its limitation on the per-run limit say that overlapping runs cost "at most one duplicate per such row, never a loss". That is too strong. A probe run while the six follow-up tests were written (`evidence/followup-tests-log.md`) showed that, with a per-run limit set, a restore that prunes the record and raises the watermark by several hours during a backup can leave a late SMS more than six hours below the raised watermark, so that it is never uploaded. The code review's delta section confirms the account. The case is item 8 of BUG-031. Nothing else in this log is changed.
+
 <!-- LOG-END -->
 
