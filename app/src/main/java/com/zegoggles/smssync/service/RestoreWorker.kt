@@ -141,11 +141,11 @@ class RestoreWorker @AssistedInject constructor(
     private val uids: MutableSet<String> = HashSet()
 
     override suspend fun doWork(): Result {
-        // U-049 AC-2: Set foreground notification early in doWork() so the restore shows
-        // a foreground-service notification on Android 12+ without ANR risk.
-        // Uses the same notification channel (App.CHANNEL_ID) and content that
-        // SmsRestoreService.restoreStateChanged() previously provided via startForeground().
-        setForeground(createRestoreForegroundInfo())
+        // U-075 (BUG-029): a restore is always started from the screen, so it always asks for the
+        // foreground (the notification is unchanged: App.CHANNEL_ID, id 2, dataSync). Android 12+
+        // refuses the start while the app is in the background, for example on a retry after the
+        // user left; the restore then continues without the notification (WorkerForeground.kt).
+        setForegroundOrContinue(createRestoreForegroundInfo(), TAG, "RestoreWorker")
 
         // INV-3 backoff cap: cap effective retry delay at 300s (same logic as BackupWorker)
         val runAttempt = runAttemptCount

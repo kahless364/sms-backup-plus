@@ -1,0 +1,4 @@
+message="android.app.ForegroundServiceStartNotAllowedException: test"
+message="android.app.ForegroundServiceStartNotAllowedException: test"
+message="android.app.ForegroundServiceStartNotAllowedException: test"
+message="android.app.ForegroundServiceStartNotAllowedException: test"

@@ -116,11 +116,16 @@ class BackupWorker @AssistedInject constructor(
 ) : CoroutineWorker(context, params) {
 
     override suspend fun doWork(): Result {
-        // U-049 AC-2: Set foreground notification early in doWork() so the backup shows
-        // a foreground-service notification on Android 12+ without ANR risk.
-        // Uses the same notification channel (App.CHANNEL_ID) and content that
-        // SmsBackupService.notifyAboutBackup() previously provided.
-        setForeground(createBackupForegroundInfo())
+        // U-075 (BUG-029): the type is inferred first, and only a run the user started from the
+        // screen (MANUAL, SKIP) asks for the foreground, as the legacy SmsBackupService did.
+        // Android 12+ refuses a foreground-service start while the app is in the background, so
+        // automatic backups (INCOMING, REGULAR, BROADCAST_INTENT) run as ordinary background work
+        // without the notification, and a refused user-started run continues without it
+        // (WorkerForeground.kt). The notification itself is unchanged (App.CHANNEL_ID, id 1, dataSync).
+        val backupType = inferBackupType()
+        if (!backupType.isBackground()) {
+            setForegroundOrContinue(createBackupForegroundInfo(), TAG, "BackupWorker")
+        }
 
         // INV-3 backoff cap: cap effective retry delay at 300s.
         // At attempt N, effective delay = 30 * 2^N seconds.
@@ -139,7 +144,6 @@ class BackupWorker @AssistedInject constructor(
         val ctx = applicationContext
         // U-024: preferences and authPreferences are now @AssistedInject-injected fields;
         // no more manual construction here.
-        val backupType = inferBackupType()
 
         Log.d(TAG, "BackupWorker.doWork: starting backup, type=$backupType, attempt=$runAttempt")
 

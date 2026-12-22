@@ -1,0 +1,5 @@
+message="com.google.common.truth.AssertionErrorWithFacts: the job is cancelled&#10;expected to be true"
+message="com.google.common.truth.AssertionErrorWithFacts: IllegalStateException: doWork() throws&#10;expected not to be: null"
+message="com.google.common.truth.AssertionErrorWithFacts: InvalidForegroundServiceTypeException: doWork() throws&#10;expected not to be: null"
+message="com.google.common.truth.AssertionErrorWithFacts: what the run did, in order&#10;missing (1): foreground&#10;---&#10;expected   : [foreground, create]&#10;but was    : [create]"
+message="com.google.common.truth.AssertionErrorWithFacts: what the run did, in order&#10;missing (1): foreground&#10;---&#10;expected   : [foreground, create]&#10;but was    : [create]"

@@ -1,0 +1,2 @@
+message="com.google.common.truth.AssertionErrorWithFacts: INCOMING: refusal warnings&#10;expected to be empty&#10;but was:&#10;    [LogItem{&#10;      timeString='null'&#10;      type=5&#10;      tag='SMSBackup+'&#10;      msg='BackupWorker: foreground start not allowed; continuing without the foreground (ForegroundServiceStartNotAllowedException)'&#10;      throwable=null&#10;    }]"
+message="com.google.common.truth.ComparisonFailureWithFacts: INCOMING: foreground requests&#10;expected: 0&#10;but was : 1"

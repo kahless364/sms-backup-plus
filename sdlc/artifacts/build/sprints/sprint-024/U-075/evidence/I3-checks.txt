@@ -1,0 +1,68 @@
+$ python -I -X utf8 $TL/oldtext_check.py fixed; echo "oldtext-exit=$?"
+START-B app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt occurrences=1 expected=1
+START-R app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt occurrences=1 expected=1
+RETRY-B app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt occurrences=1 expected=1
+RETRY-R app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt occurrences=1 expected=1
+CTOR-B app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt occurrences=1 expected=1
+FACTORY-R app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt occurrences=1 expected=1
+M-L11 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt occurrences=1 expected=1
+M-L20 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt occurrences=1 expected=1
+M-L22 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt occurrences=1 expected=1
+U071-M-1 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt occurrences=1 expected=1
+FX-provider app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt occurrences=1 expected=1
+FX-beforeQuery app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt occurrences=1 expected=1
+FX-add app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt occurrences=1 expected=1
+FX-contacts app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt occurrences=1 expected=1
+FX-contacts-map app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt occurrences=1 expected=1
+FX-transport app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt occurrences=1 expected=1
+FX-appended app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt occurrences=1 expected=1
+FX-count app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt occurrences=1 expected=1
+FX-harness app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt occurrences=1 expected=1
+FX-sms app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt occurrences=1 expected=1
+FX-dtp app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt occurrences=1 expected=1
+FX-registerContacts app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt occurrences=1 expected=1
+FX-watermark app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt occurrences=1 expected=1
+FX-D app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt occurrences=1 expected=1
+FX-OWNER app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt occurrences=1 expected=1
+CKPT app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerCheckpointTest.kt occurrences=1 expected=1
+R8-dontoptimize app/proguard-rules.pro occurrences=1 expected=1
+M-F1a/M-F5 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt occurrences=1 expected=1
+M-F4 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt occurrences=1 expected=1
+M-F1b app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt occurrences=1 expected=1
+M-F2 app/src/main/java/com/zegoggles/smssync/service/WorkerForeground.kt occurrences=1 expected=1
+M-F3 app/src/main/java/com/zegoggles/smssync/service/WorkerForeground.kt occurrences=1 expected=1
+M-F6 app/src/main/java/com/zegoggles/smssync/service/WorkerForeground.kt occurrences=1 expected=1
+M-X1 app/src/main/java/com/zegoggles/smssync/service/WorkerForeground.kt occurrences=1 expected=1
+ONE-INFER app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt occurrences=1 expected=1
+OLD-CALL-B app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt occurrences=0 expected=0
+OLD-CALL-R app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt occurrences=0 expected=0
+ONE-CALL-WF app/src/main/java/com/zegoggles/smssync/service/WorkerForeground.kt occurrences=1 expected=1
+RESULT mode=fixed mismatches=0
+oldtext-exit=0
+$ git hash-object $WF $BW $RW
+0782f85f1b3815790ac21c87b454fe1f972a34c1
+3f2f0c7678fab5a7ddf5d36581f2df32cd19a643
+9be01b15210508393e750136ff127cc7eed3a968
+$ git diff --numstat HEAD -- $BW $RW
+10	6	app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+5	5	app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt
+$ git diff -U0 HEAD -- $BW | grep '^@@'; git diff -U0 HEAD -- $RW | grep '^@@'
+@@ -119,5 +119,10 @@ class BackupWorker @AssistedInject constructor(
+@@ -142 +146,0 @@ class BackupWorker @AssistedInject constructor(
+@@ -144,5 +144,5 @@ class RestoreWorker @AssistedInject constructor(
+$ git status --porcelain --untracked-files=all -- app/src/main
+ M app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ M app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt
+?? app/src/main/java/com/zegoggles/smssync/service/WorkerForeground.kt
+$ git grep -n --untracked "setForeground(" -- app/src/main
+app/src/main/AndroidManifest.xml:118:             setForeground(ForegroundInfo(id, notification, FOREGROUND_SERVICE_TYPE_DATA_SYNC)).
+app/src/main/java/com/zegoggles/smssync/activity/MainActivity.java:510:     * progress notification is posted by BackupWorker / RestoreWorker via setForeground().
+app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt:529:     * U-049 AC-2: Builds the ForegroundInfo used by setForeground() at the start of doWork().
+app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt:687:     * U-049 AC-2: Builds the ForegroundInfo used by setForeground() at the start of doWork().
+app/src/main/java/com/zegoggles/smssync/service/WorkerForeground.kt:45:        setForeground(info)
+$ git grep -n --untracked "setForegroundOrContinue" -- app/src/main
+app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt:127:            setForegroundOrContinue(createBackupForegroundInfo(), TAG, "BackupWorker")
+app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt:148:        setForegroundOrContinue(createRestoreForegroundInfo(), TAG, "RestoreWorker")
+app/src/main/java/com/zegoggles/smssync/service/WorkerForeground.kt:39:internal suspend fun CoroutineWorker.setForegroundOrContinue(
+$ tr -cd '\r' < $WF | wc -c
+0

@@ -1,0 +1,86 @@
+$ date -u +%Y-%m-%dT%H:%M:%SZ; git rev-parse HEAD
+2026-12-22T22:35:27Z
+d74b77a6ca8eba0dd2e16939550908c0b7b4136b
+$ git log --oneline 806b0f99daf4d9f0eb697904f5b77053ac04e8b5..HEAD
+d74b77a6 U-075 plan Amendment A1 (the test builders' run attempt) with its re-check; U-079 plan, iteration 1
+e1123ecb U-079 and U-080 opened for planning
+9f59dd16 Record 29 (rulings 96 to 99); sprints revised: U-080 after U-075 in sprint 024, U-079 after U-074 in sprint 025
+d4e569a1 U-080 written (ready): the 200-backup record-size test runs on in-memory preferences (test only)
+0250461b U-079 written (ready): a binary value in an SMS row no longer stops backups (early fix for BUG-031, item 1)
+$ git log --oneline 806b0f99daf4d9f0eb697904f5b77053ac04e8b5..HEAD -- app k9mail-vendored build.gradle settings.gradle gradle; echo code-commits-end
+code-commits-end
+$ mkdir -p "$A1/moved"
+$ git diff --quiet 806b0f99daf4d9f0eb697904f5b77053ac04e8b5 HEAD -- app; echo "app-start-head-exit=$?"
+app-start-head-exit=0
+$ git status --porcelain --untracked-files=all -- app
+ M app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ M app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt
+?? app/src/main/java/com/zegoggles/smssync/service/WorkerForeground.kt
+?? app/src/test/java/com/zegoggles/smssync/service/BackupWorkerForegroundTest.kt
+?? app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerForegroundTest.kt
+$ sha256sum $BW $RW $WF | tee "$A1/fixed.sha256"
+af36208fae64dc0160deb61908a1898615594546231d9098308859e62bc6fe6f *app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+e79f58ab69999a12b5d0bf0c784c4b672da05a3fa32e198d9ecc29bc4b509ad4 *app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt
+6b652403d7f00c8c5d41433bafaae3eceaff6672480c68369dbae3b911ba2350 *app/src/main/java/com/zegoggles/smssync/service/WorkerForeground.kt
+$ git hash-object -w $BW $RW $WF
+warning: in the working copy of 'app/src/main/java/com/zegoggles/smssync/service/WorkerForeground.kt', LF will be replaced by CRLF the next time Git touches it
+3f2f0c7678fab5a7ddf5d36581f2df32cd19a643
+9be01b15210508393e750136ff127cc7eed3a968
+0782f85f1b3815790ac21c87b454fe1f972a34c1
+$ cp $BW $RW $WF "$A1/"
+$ git hash-object $BFTF $RFTF
+4eddf9226a10d3b311334e430eea5a08dbdb0fe0
+9dfebdfcbd6b79c4ef2d79863dbe1507593b9537
+$ grep -c "@Test" $BFTF $RFTF
+app/src/test/java/com/zegoggles/smssync/service/BackupWorkerForegroundTest.kt:13
+app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerForegroundTest.kt:5
+$ git cat-file --filters "$START:$BW" > $BW; git cat-file --filters "$START:$RW" > $RW
+$ mv $WF "$A1/moved/"
+$ git hash-object $BW $RW; [ -e $WF ] && echo helper-present || echo helper-absent
+ba667c4365993121fa91520a813ba84cdc5ae8d5
+dc84c4f50f9c49740ddf49cad2f4ac4a39f5f281
+helper-absent
+$ git diff --quiet 806b0f99daf4d9f0eb697904f5b77053ac04e8b5 -- app/src/main; echo "main-is-start-exit=$?"
+main-is-start-exit=0
+$ git status --porcelain --untracked-files=all -- app
+?? app/src/test/java/com/zegoggles/smssync/service/BackupWorkerForegroundTest.kt
+?? app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerForegroundTest.kt
+$ python -I -X utf8 $TL/oldtext_check.py start | tail -1
+RESULT mode=start mismatches=0
+$ red run I2-red-a1
+18 tests completed, 7 failed
+BUILD FAILED in 57s
+exit=1
+written 7 lines
+files=3 cases=18 pass=11 fail=7 error=0 skip=0
+red-cases-equal-exit=0
+red-messages-equal-exit=0
+$ git cat-file --filters --path=$BW 3f2f0c7678fab5a7ddf5d36581f2df32cd19a643 > $BW
+$ git cat-file --filters --path=$RW 9be01b15210508393e750136ff127cc7eed3a968 > $RW
+$ git cat-file blob 0782f85f1b3815790ac21c87b454fe1f972a34c1 > $WF
+$ sha256sum -c "$A1/fixed.sha256"; echo "sha-check-exit=$?"
+app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt: OK
+app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt: OK
+app/src/main/java/com/zegoggles/smssync/service/WorkerForeground.kt: OK
+sha-check-exit=0
+$ git hash-object $BW $RW $WF $BFTF $RFTF
+3f2f0c7678fab5a7ddf5d36581f2df32cd19a643
+9be01b15210508393e750136ff127cc7eed3a968
+0782f85f1b3815790ac21c87b454fe1f972a34c1
+4eddf9226a10d3b311334e430eea5a08dbdb0fe0
+9dfebdfcbd6b79c4ef2d79863dbe1507593b9537
+$ python -I -X utf8 $TL/oldtext_check.py fixed | tail -1
+RESULT mode=fixed mismatches=0
+$ git diff --numstat 806b0f99daf4d9f0eb697904f5b77053ac04e8b5 -- app/src/main
+10	6	app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+5	5	app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt
+$ git status --porcelain --untracked-files=all -- app
+ M app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ M app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt
+?? app/src/main/java/com/zegoggles/smssync/service/WorkerForeground.kt
+?? app/src/test/java/com/zegoggles/smssync/service/BackupWorkerForegroundTest.kt
+?? app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerForegroundTest.kt
+$ green run I3-green-a1
+BUILD SUCCESSFUL in 1m 5s
+exit=0
+files=3 cases=18 pass=18 fail=0 error=0 skip=0

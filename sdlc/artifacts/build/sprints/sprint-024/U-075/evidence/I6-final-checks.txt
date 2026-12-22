@@ -1,0 +1,119 @@
+$ python -I -X utf8 $TL/oldtext_check.py fixed | tail -1; echo "oldtext-exit=${PIPESTATUS[0]}"
+RESULT mode=fixed mismatches=0
+oldtext-exit=0
+$ git hash-object $BW $RW $WF; sha256sum $BW $RW $WF
+3f2f0c7678fab5a7ddf5d36581f2df32cd19a643
+9be01b15210508393e750136ff127cc7eed3a968
+0782f85f1b3815790ac21c87b454fe1f972a34c1
+af36208fae64dc0160deb61908a1898615594546231d9098308859e62bc6fe6f *app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+e79f58ab69999a12b5d0bf0c784c4b672da05a3fa32e198d9ecc29bc4b509ad4 *app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt
+6b652403d7f00c8c5d41433bafaae3eceaff6672480c68369dbae3b911ba2350 *app/src/main/java/com/zegoggles/smssync/service/WorkerForeground.kt
+$ git status --porcelain --untracked-files=all -- app
+ M app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ M app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt
+?? app/src/main/java/com/zegoggles/smssync/service/WorkerForeground.kt
+?? app/src/test/java/com/zegoggles/smssync/service/BackupWorkerForegroundTest.kt
+?? app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerForegroundTest.kt
+$ git diff --name-only $START -- app/src/main
+app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt
+$ git diff --quiet $START -- app/src/test; echo "test-tracked-unchanged-exit=$?"
+test-tracked-unchanged-exit=0
+$ git diff --name-only $START -- build.gradle app/build.gradle k9mail-vendored/build.gradle settings.gradle gradle; echo build-diff-end
+build-diff-end
+$ git log --oneline $START..HEAD -- app k9mail-vendored build.gradle settings.gradle gradle; echo code-commits-end
+code-commits-end
+$ git status --porcelain --untracked-files=all -- sdlc/artifacts/design sdlc/artifacts/requirements sdlc/artifacts/build/change-records | cut -c4- | while read -r p; do sha256sum "$p"; done > $WORK/logs/others-I6.txt
+$ grep -vxF -f $WORK/logs/others-I0.txt $WORK/logs/others-I6.txt; echo "docs-new-or-changed-exit=$?"
+docs-new-or-changed-exit=1
+$ git log --format='%h %s' $START..HEAD -- sdlc/artifacts/design sdlc/artifacts/requirements sdlc/artifacts/build/change-records; echo doc-log-end
+doc-log-end
+$ git grep -n --untracked "setForeground(" -- app/src/main
+app/src/main/AndroidManifest.xml:118:             setForeground(ForegroundInfo(id, notification, FOREGROUND_SERVICE_TYPE_DATA_SYNC)).
+app/src/main/java/com/zegoggles/smssync/activity/MainActivity.java:510:     * progress notification is posted by BackupWorker / RestoreWorker via setForeground().
+app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt:529:     * U-049 AC-2: Builds the ForegroundInfo used by setForeground() at the start of doWork().
+app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt:687:     * U-049 AC-2: Builds the ForegroundInfo used by setForeground() at the start of doWork().
+app/src/main/java/com/zegoggles/smssync/service/WorkerForeground.kt:45:        setForeground(info)
+$ git grep -n --untracked "setForegroundOrContinue" -- app/src/main
+app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt:127:            setForegroundOrContinue(createBackupForegroundInfo(), TAG, "BackupWorker")
+app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt:148:        setForegroundOrContinue(createRestoreForegroundInfo(), TAG, "RestoreWorker")
+app/src/main/java/com/zegoggles/smssync/service/WorkerForeground.kt:39:internal suspend fun CoroutineWorker.setForegroundOrContinue(
+$ git grep -n assumenosideeffects -- app; echo "assumenosideeffects-exit=$?"
+assumenosideeffects-exit=1
+$ grep -nE '@Ignore|Assume' $BFTF $RFTF; echo "ignore-exit=$?"
+ignore-exit=1
+$ grep -c "@Test" $BFTF $RFTF
+app/src/test/java/com/zegoggles/smssync/service/BackupWorkerForegroundTest.kt:13
+app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerForegroundTest.kt:5
+$ git grep --untracked -h "@Test" -- 'app/src/test/**/*.java' 'app/src/test/**/*.kt' | grep -c "@Test"
+845
+$ git rev-parse HEAD; git status --porcelain --untracked-files=all
+9e9c700ef5a46f24a05e337a3c7517f8c6e5b0a7
+ M app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ M app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt
+ M sdlc/artifacts/build/sprints/sprint-024/U-075-automatic-backup-runs-when-the-app-is-off-screen.md
+ M sdlc/artifacts/build/sprints/sprint-024/U-080-record-size-test-runs-on-in-memory-preferences.md
+ M sdlc/artifacts/build/sprints/sprint-025/U-071/plan.md
+ M sdlc/artifacts/build/sprints/sprint-025/U-074-cancelled-run-is-not-reported-as-a-failure.md
+ M sdlc/artifacts/build/sprints/sprint-025/U-076-regular-backup-survives-a-restart-and-never-schedules-nothing.md
+ M sdlc/artifacts/build/sprints/sprint-025/U-079-binary-value-in-an-sms-row-no-longer-stops-backups.md
+?? app/src/main/java/com/zegoggles/smssync/service/WorkerForeground.kt
+?? app/src/test/java/com/zegoggles/smssync/service/BackupWorkerForegroundTest.kt
+?? app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerForegroundTest.kt
+?? sdlc/.skill-context.json
+?? sdlc/artifacts/build/sprints/sprint-024/U-075/evidence/A1-checks.txt
+?? sdlc/artifacts/build/sprints/sprint-024/U-075/evidence/I0-gates.txt
+?? sdlc/artifacts/build/sprints/sprint-024/U-075/evidence/I0-gradle-version.txt
+?? sdlc/artifacts/build/sprints/sprint-024/U-075/evidence/I0-jacoco-packages.txt
+?? sdlc/artifacts/build/sprints/sprint-024/U-075/evidence/I0-junit-totals.txt
+?? sdlc/artifacts/build/sprints/sprint-024/U-075/evidence/I0-service-classes.txt
+?? sdlc/artifacts/build/sprints/sprint-024/U-075/evidence/I0-start.txt
+?? sdlc/artifacts/build/sprints/sprint-024/U-075/evidence/I0-u070-mutations.txt
+?? sdlc/artifacts/build/sprints/sprint-024/U-075/evidence/I1-checks.txt
+?? sdlc/artifacts/build/sprints/sprint-024/U-075/evidence/I2-red-a1-cases.txt
+?? sdlc/artifacts/build/sprints/sprint-024/U-075/evidence/I2-red-a1-messages.txt
+?? sdlc/artifacts/build/sprints/sprint-024/U-075/evidence/I2-red-cases.txt
+?? sdlc/artifacts/build/sprints/sprint-024/U-075/evidence/I2-red-messages.txt
+?? sdlc/artifacts/build/sprints/sprint-024/U-075/evidence/I3-checks.txt
+?? sdlc/artifacts/build/sprints/sprint-024/U-075/evidence/I3-green-a1-cases.txt
+?? sdlc/artifacts/build/sprints/sprint-024/U-075/evidence/I3-green-cases.txt
+?? sdlc/artifacts/build/sprints/sprint-024/U-075/evidence/I3-green-messages.txt
+?? sdlc/artifacts/build/sprints/sprint-024/U-075/evidence/I4-pristine.txt
+?? sdlc/artifacts/build/sprints/sprint-024/U-075/evidence/I6-cases.txt
+?? sdlc/artifacts/build/sprints/sprint-024/U-075/evidence/I6-gates.txt
+?? sdlc/artifacts/build/sprints/sprint-024/U-075/evidence/I6-jacoco-packages.txt
+?? sdlc/artifacts/build/sprints/sprint-024/U-075/evidence/I6-junit-totals.txt
+?? sdlc/artifacts/build/sprints/sprint-024/U-075/evidence/I6-release.txt
+?? sdlc/artifacts/build/sprints/sprint-024/U-075/evidence/I6-service-classes.txt
+?? sdlc/artifacts/build/sprints/sprint-024/U-075/evidence/mutation-log.md
+?? sdlc/artifacts/build/sprints/sprint-024/U-075/evidence/mutations/M-F1a-cases.txt
+?? sdlc/artifacts/build/sprints/sprint-024/U-075/evidence/mutations/M-F1a-message.txt
+?? sdlc/artifacts/build/sprints/sprint-024/U-075/evidence/mutations/M-F1b-cases.txt
+?? sdlc/artifacts/build/sprints/sprint-024/U-075/evidence/mutations/M-F1b-message.txt
+?? sdlc/artifacts/build/sprints/sprint-024/U-075/evidence/mutations/M-F2-cases.txt
+?? sdlc/artifacts/build/sprints/sprint-024/U-075/evidence/mutations/M-F2-message.txt
+?? sdlc/artifacts/build/sprints/sprint-024/U-075/evidence/mutations/M-F3-cases.txt
+?? sdlc/artifacts/build/sprints/sprint-024/U-075/evidence/mutations/M-F3-message.txt
+?? sdlc/artifacts/build/sprints/sprint-024/U-075/evidence/mutations/M-F4-cases.txt
+?? sdlc/artifacts/build/sprints/sprint-024/U-075/evidence/mutations/M-F4-message.txt
+?? sdlc/artifacts/build/sprints/sprint-024/U-075/evidence/mutations/M-F5-cases.txt
+?? sdlc/artifacts/build/sprints/sprint-024/U-075/evidence/mutations/M-F5-message.txt
+?? sdlc/artifacts/build/sprints/sprint-024/U-075/evidence/mutations/M-F6-cases.txt
+?? sdlc/artifacts/build/sprints/sprint-024/U-075/evidence/mutations/M-F6-message.txt
+?? sdlc/artifacts/build/sprints/sprint-024/U-075/evidence/mutations/M-F7-cases.txt
+?? sdlc/artifacts/build/sprints/sprint-024/U-075/evidence/mutations/M-F7-message.txt
+?? sdlc/artifacts/build/sprints/sprint-024/U-075/evidence/mutations/M-L11-cases.txt
+?? sdlc/artifacts/build/sprints/sprint-024/U-075/evidence/mutations/M-L11-message.txt
+?? sdlc/artifacts/build/sprints/sprint-024/U-075/evidence/mutations/M-L20-cases.txt
+?? sdlc/artifacts/build/sprints/sprint-024/U-075/evidence/mutations/M-L20-message.txt
+?? sdlc/artifacts/build/sprints/sprint-024/U-075/evidence/mutations/M-L22-cases.txt
+?? sdlc/artifacts/build/sprints/sprint-024/U-075/evidence/mutations/M-L22-message.txt
+?? sdlc/artifacts/build/sprints/sprint-024/U-075/evidence/mutations/M-X1-cases.txt
+?? sdlc/artifacts/build/sprints/sprint-024/U-075/evidence/mutations/M-X1-message.txt
+?? sdlc/artifacts/build/sprints/sprint-024/U-075/evidence/tools/ac12_run.py
+?? sdlc/artifacts/build/sprints/sprint-024/U-075/evidence/tools/dex_refs.py
+?? sdlc/artifacts/build/sprints/sprint-024/U-075/evidence/tools/dt_secs.py
+?? sdlc/artifacts/build/sprints/sprint-024/U-075/evidence/tools/notif_check.py
+?? sdlc/artifacts/build/sprints/sprint-024/U-075/evidence/tools/oldtext_check.py
+?? sdlc/artifacts/build/sprints/sprint-024/U-075/evidence/tools/ui_bounds.py
+?? sdlc/artifacts/build/sprints/sprint-024/U-075/implementation-log.md

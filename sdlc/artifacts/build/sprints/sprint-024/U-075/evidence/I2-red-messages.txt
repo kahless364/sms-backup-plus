@@ -1,0 +1,7 @@
+message="android.app.ForegroundServiceStartNotAllowedException: test"
+message="android.app.ForegroundServiceStartNotAllowedException: test"
+message="android.app.ForegroundServiceStartNotAllowedException: test"
+message="com.google.common.truth.ComparisonFailureWithFacts: INCOMING: foreground requests&#10;expected: 0&#10;but was : 1"
+message="android.app.ForegroundServiceStartNotAllowedException: test"
+message="android.app.ForegroundServiceStartNotAllowedException: test"
+message="android.app.ForegroundServiceStartNotAllowedException: test"

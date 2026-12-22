@@ -1,0 +1,13 @@
+BackupWorkerForegroundTest.kt lines=517
+RestoreWorkerForegroundTest.kt lines=174
+$ git hash-object $BFTF $RFTF
+3e3ea62b56e25158bb73f993f8a5f2f44b3825b6
+e69175c646a728c0e4e4cf9bc3b7f08239ff4e31
+$ grep -c "@Test" $BFTF $RFTF
+app/src/test/java/com/zegoggles/smssync/service/BackupWorkerForegroundTest.kt:13
+app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerForegroundTest.kt:5
+$ git status --porcelain --untracked-files=all -- app
+?? app/src/test/java/com/zegoggles/smssync/service/BackupWorkerForegroundTest.kt
+?? app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerForegroundTest.kt
+$ git diff --quiet HEAD -- app/src/main; echo "main-clean-exit=$?"
+main-clean-exit=0

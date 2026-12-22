@@ -1,0 +1,36 @@
+### M-L11 APPLYING 2026-11-21T18:06Z
+- File `app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt`, hash before `ba667c4365993121fa91520a813ba84cdc5ae8d5` (BW_NEW).
+- Edit: `        val confirmedMaxDate: Long = transport.appendMessages(folder, result)` -> `        dataTypePreferences.setMaxSyncedDateAfterAppend(type, DataType.Defaults.MAX_SYNCED_DATE, result.mapList)` + newline + the same `val confirmedMaxDate` line.
+- Class set NEW5. Expected failing set (3): B10, B12, B13.
+
+- run_exit=1 (test failures), cases 49, failed 3: B10, B12, B13; passed 46. Evidence `mutations/M-L11*.txt`.
+- expected: matches
+- verdict: detected (3 tests)
+- restored: 2026-11-21T18:09Z hash-ok diff-hash-ok porcelain-ok (BW hash = BW_NEW)
+
+### M-L20 APPLYING 2026-11-21T19:17Z
+- File `app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt`, hash before `ba667c4365993121fa91520a813ba84cdc5ae8d5` (BW_NEW).
+- Edit: `                    if (cursor.type == DataType.SMS) {` -> `                    if (false) {`
+- Class set NEW5. Expected failing set (2): B17, B23.
+
+- run_exit=1 (test failures), cases 49, failed 2: B17, B23; passed 47. Evidence `mutations/M-L20*.txt`.
+- expected: matches
+- verdict: detected (2 tests)
+- restored: 2026-11-21T19:20Z hash-ok diff-hash-ok porcelain-ok (BW hash = BW_NEW)
+
+### M-L22 APPLYING 2026-11-21T19:23Z
+- File `app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt`, hash before `ba667c4365993121fa91520a813ba84cdc5ae8d5` (BW_NEW).
+- Edit: `                if (type == DataType.SMS) {` -> `                if (type == DataType.SMS || type == DataType.MMS) {`
+- Class set NEW5. Expected failing set (1): S3.
+
+- run_exit=1 (test failures), cases 49, failed 1: S3; passed 48. Evidence `mutations/M-L22*.txt`.
+- expected: matches
+- verdict: detected (1 test)
+- restored: 2026-11-21T19:26Z hash-ok diff-hash-ok porcelain-ok (BW hash = BW_NEW)
+
+
+# Translation through U-070 plan table 4.8
+M-L11 B10 ac9_appendFails_..., B12 ac9_cancelledDuringTheAppend_..., B13 ac10_deathAfterTheServerConfirmed_... (LateVisibleSmsBackupTest)
+M-L20 B17 ac15_recordOnlyWritesKeepTheFirstRun_..., B23 ac21_rowsTheConverterRejects_... (LateVisibleSmsBackupTest)
+M-L22 S3 ac12_skipWithoutSms_... (LateVisibleSmsSkipResetRestoreTest)
+Recorded sets equal the planned values of I0 step 3.

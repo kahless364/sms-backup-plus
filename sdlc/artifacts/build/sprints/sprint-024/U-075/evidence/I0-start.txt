@@ -1,0 +1,132 @@
+$ date -u +%Y-%m-%dT%H:%M:%SZ; git rev-parse HEAD; git rev-parse --abbrev-ref HEAD
+2026-12-22T22:11:43Z
+806b0f99daf4d9f0eb697904f5b77053ac04e8b5
+sdlc/modernization-plan
+$ git merge-base --is-ancestor $PLAN_HEAD HEAD; echo "plan-head-ancestor-exit=$?"
+plan-head-ancestor-exit=0
+$ git log --oneline $PLAN_HEAD..HEAD
+806b0f99 U-070 done: review findings, the delta review of the follow-up tests, a correction to the log; BUG-021 to review
+df78e448 Record 28 (rulings 89 to 95): U-070 through its gates; ruling 74's 'never a loss' corrected; BUG-031 item 8
+9d33d826 U-070: six follow-up tests for overlapping runs and three untested guards (code review M-2, L-3)
+5eb9dedf BUG-031 raised (ready): robustness findings of the U-070 reviews, with the orchestrator's rulings on its four questions
+87a3777d U-076 plan through its gates (iteration 1 with Amendment A1)
+13874b49 U-070: code review, security review and QA reports (all PASS); story marked done by the engine
+e28d83f9 BUG-030 raised (ready): the retry cap refuses a start after four stopped runs
+20035bfb U-070: an SMS that becomes visible after later ones were backed up is backed up, exactly once (BUG-021)
+79cb81a9 U-074 plan through its gates (iteration 1 with Amendment A1); U-076 depth-check report
+e2a9df01 Record 27 (rulings 84 to 88); plan gate reports of U-074 and U-076, iteration 1
+6739a619 Build: add eight missing checksum entries for dependency metadata (verified against Maven Central)
+708c0c40 U-074 and U-076 plans, iteration 1 (complete; gates pending)
+03a8fda0 Record 26: eight product-owner decisions of 2026-12-22; the dependency-checksum gap; rulings 80 to 83
+b51f432d Record 25: work resumed; rulings 77 to 79 (U-074 and U-076 plan drafts; a correction to the device observation record)
+3be0073f Record 24: state at the stop of 2026-11-21 (U-070 built and uncommitted, U-075 ready to build, U-074 and U-076 plan drafts)
+1e85f282 U-074 and U-076 plan drafts (incomplete, saved at the owner's stop; not reviewed, not to be built from)
+2f58f927 U-074 and U-076 opened for planning
+d7423fa3 U-075 plan through its gates (iteration 2)
+f731e70c Sprint 025 revised: U-076, U-077, U-078 placed after U-072 and before U-073; U-074 depends on U-075
+f63a60aa Stories U-076, U-077, U-078 written (ready); Record 23 (rulings 69 to 76); U-075 plan gate reports, iteration 1
+74b31759 CR-017 applied: scheduler contract v4 ("Never", boot path, content-trigger example, SMS receiver)
+acc50c94 U-075 plan (iteration 1) and the orchestrator's rulings on its scope concerns SC-1 to SC-9
+$ git log --oneline $PLAN_HEAD..HEAD -- app
+9d33d826 U-070: six follow-up tests for overlapping runs and three untested guards (code review M-2, L-3)
+20035bfb U-070: an SMS that becomes visible after later ones were backed up is backed up, exactly once (BUG-021)
+$ grep -n '^status' sdlc/artifacts/build/sprints/sprint-024/U-069-*.md sdlc/artifacts/build/sprints/sprint-024/U-070-*.md
+sdlc/artifacts/build/sprints/sprint-024/U-069-content-trigger-backup-goes-through-the-scheduler.md:3:status: done
+sdlc/artifacts/build/sprints/sprint-024/U-070-late-visible-sms-are-backed-up.md:3:status: done
+$ git status --porcelain --untracked-files=all -- app k9mail-vendored build.gradle settings.gradle gradle gradle.properties gradlew gradlew.bat; echo "porcelain-end"
+porcelain-end
+$ for p in $BW $RW; do echo "$(git rev-parse HEAD:$p) $(git hash-object $p) $p"; done
+ba667c4365993121fa91520a813ba84cdc5ae8d5 ba667c4365993121fa91520a813ba84cdc5ae8d5 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+dc84c4f50f9c49740ddf49cad2f4ac4a39f5f281 dc84c4f50f9c49740ddf49cad2f4ac4a39f5f281 app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt
+$ python -I -X utf8 $TL/oldtext_check.py start; echo "oldtext-exit=$?"
+START-B app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt occurrences=1 expected=1
+START-R app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt occurrences=1 expected=1
+RETRY-B app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt occurrences=1 expected=1
+RETRY-R app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt occurrences=1 expected=1
+CTOR-B app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt occurrences=1 expected=1
+FACTORY-R app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt occurrences=1 expected=1
+M-L11 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt occurrences=1 expected=1
+M-L20 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt occurrences=1 expected=1
+M-L22 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt occurrences=1 expected=1
+U071-M-1 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt occurrences=1 expected=1
+FX-provider app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt occurrences=1 expected=1
+FX-beforeQuery app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt occurrences=1 expected=1
+FX-add app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt occurrences=1 expected=1
+FX-contacts app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt occurrences=1 expected=1
+FX-contacts-map app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt occurrences=1 expected=1
+FX-transport app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt occurrences=1 expected=1
+FX-appended app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt occurrences=1 expected=1
+FX-count app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt occurrences=1 expected=1
+FX-harness app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt occurrences=1 expected=1
+FX-sms app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt occurrences=1 expected=1
+FX-dtp app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt occurrences=1 expected=1
+FX-registerContacts app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt occurrences=1 expected=1
+FX-watermark app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt occurrences=1 expected=1
+FX-D app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt occurrences=1 expected=1
+FX-OWNER app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt occurrences=1 expected=1
+CKPT app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerCheckpointTest.kt occurrences=1 expected=1
+R8-dontoptimize app/proguard-rules.pro occurrences=1 expected=1
+E-B1 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt occurrences=1 expected=1
+E-B2 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt occurrences=1 expected=1
+E-R1 app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt occurrences=1 expected=1
+NO-HELPER-B app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt occurrences=0 expected=0
+NO-HELPER-R app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt occurrences=0 expected=0
+NO-FILE app/src/main/java/com/zegoggles/smssync/service/WorkerForeground.kt exists=False expected=False
+RESULT mode=start mismatches=0
+oldtext-exit=0
+$ grep -n -F "                currentCoroutineContext().ensureActive()" $BW
+339:                currentCoroutineContext().ensureActive()
+$ git grep -n "setForeground(" HEAD -- app/src/main
+HEAD:app/src/main/AndroidManifest.xml:118:             setForeground(ForegroundInfo(id, notification, FOREGROUND_SERVICE_TYPE_DATA_SYNC)).
+HEAD:app/src/main/java/com/zegoggles/smssync/activity/MainActivity.java:510:     * progress notification is posted by BackupWorker / RestoreWorker via setForeground().
+HEAD:app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt:123:        setForeground(createBackupForegroundInfo())
+HEAD:app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt:525:     * U-049 AC-2: Builds the ForegroundInfo used by setForeground() at the start of doWork().
+HEAD:app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt:148:        setForeground(createRestoreForegroundInfo())
+HEAD:app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt:687:     * U-049 AC-2: Builds the ForegroundInfo used by setForeground() at the start of doWork().
+$ git grep -n assumenosideeffects HEAD -- app; echo "assumenosideeffects-exit=$?"
+assumenosideeffects-exit=1
+$ git grep -h "@Test" HEAD -- 'app/src/test/**/*.java' 'app/src/test/**/*.kt' | grep -c "@Test"
+827
+$ git grep -nE '^\s*@Ignore(\s|\(|$)' HEAD -- 'app/src/test/**/*.java' 'app/src/test/**/*.kt'
+HEAD:app/src/test/java/com/zegoggles/smssync/AppTest.java:13:    @Ignore @Test public void shouldGetVersionName() throws Exception {
+HEAD:app/src/test/java/com/zegoggles/smssync/preferences/AuthPreferencesTest.java:1079:    @Ignore("Robolectric 4.12.x does not shadow AndroidKeyStore JCA provider — " +
+$ grep -v '^#' gradle/gradle-daemon-jvm.properties
+toolchainVersion=25
+$ command ls -1 "$AAI" > $WORK/logs/aai-before.txt; cat $WORK/logs/aai-before.txt
+10-robolectric-5803371-i6
+10-robolectric-5803371-i7
+13-robolectric-9030017-i6
+14-robolectric-10818077-i6
+14-robolectric-10818077-i7
+15-robolectric-12650502-i7
+16-robolectric-13921718-i7
+4.4_r1-robolectric-r2-i6
+5.0.2_r3-robolectric-r0-i6
+5.0.2_r3-robolectric-r0-i7
+6.0.1_r3-robolectric-r1-i6
+6.0.1_r3-robolectric-r1-i7
+7.0.0_r1-robolectric-r1-i7
+8.0.0_r4-robolectric-r1-i6
+9-robolectric-4913185-2-i6
+$ grep -cE '^(7\.0\.0_r1-robolectric-r1-i7|14-robolectric-10818077-i7|15-robolectric-12650502-i7)/?$' $WORK/logs/aai-before.txt
+3
+$ "$(command ls -d "/c/Program Files/Java/"jdk-25* | tail -1)/bin/jps.exe" -l | grep -iE "gradle"; echo "jps-gradle-end"
+32432 org.gradle.launcher.daemon.bootstrap.GradleDaemon
+jps-gradle-end
+$ git status --porcelain --untracked-files=all -- sdlc/artifacts/design sdlc/artifacts/requirements sdlc/artifacts/build/change-records | cut -c4- | while read -r p; do sha256sum "$p"; done > $WORK/logs/others-I0.txt; cat $WORK/logs/others-I0.txt
+$ git status --porcelain --untracked-files=all (whole tree, for the record)
+ M sdlc/artifacts/build/sprints/sprint-024/U-075-automatic-backup-runs-when-the-app-is-off-screen.md
+?? sdlc/.skill-context.json
+?? sdlc/artifacts/build/sprints/sprint-024/U-075/evidence/I0-start.txt
+?? sdlc/artifacts/build/sprints/sprint-024/U-075/evidence/I0-u070-mutations.txt
+?? sdlc/artifacts/build/sprints/sprint-024/U-075/evidence/tools/ac12_run.py
+?? sdlc/artifacts/build/sprints/sprint-024/U-075/evidence/tools/dex_refs.py
+?? sdlc/artifacts/build/sprints/sprint-024/U-075/evidence/tools/dt_secs.py
+?? sdlc/artifacts/build/sprints/sprint-024/U-075/evidence/tools/notif_check.py
+?? sdlc/artifacts/build/sprints/sprint-024/U-075/evidence/tools/oldtext_check.py
+?? sdlc/artifacts/build/sprints/sprint-024/U-075/evidence/tools/ui_bounds.py
+?? sdlc/artifacts/build/sprints/sprint-024/U-075/implementation-log.md
+?? sdlc/artifacts/stories/U-079-binary-value-in-an-sms-row-no-longer-stops-backups.md
+porcelain-all-end
+
+# Session 2 re-run of step 2 (ruling 96). PID 32432 is a Gradle 9.6.1 daemon (this wrapper is 9.5.1), marked idle since 2026-12-22T21:05:54Z, checked 2026-12-22T22:11:57Z: an idle daemon does not fire D34

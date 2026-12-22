@@ -1,0 +1,7 @@
+message="com.google.common.truth.AssertionErrorWithFacts: IllegalStateException at API 24: doWork() throws&#10;expected not to be: null"
+message="com.google.common.truth.AssertionErrorWithFacts: doWork() ends by throwing a CancellationException&#10;expected instance of: java.util.concurrent.CancellationException&#10;but was             : null"
+message="com.google.common.truth.AssertionErrorWithFacts: IllegalStateException: doWork() throws&#10;expected not to be: null"
+message="com.google.common.truth.AssertionErrorWithFacts: InvalidForegroundServiceTypeException: doWork() throws&#10;expected not to be: null"
+message="com.google.common.truth.AssertionErrorWithFacts: doWork() ends by throwing a CancellationException&#10;expected instance of: java.util.concurrent.CancellationException&#10;but was             : null"
+message="com.google.common.truth.AssertionErrorWithFacts: IllegalStateException: doWork() throws&#10;expected not to be: null"
+message="com.google.common.truth.AssertionErrorWithFacts: InvalidForegroundServiceTypeException: doWork() throws&#10;expected not to be: null"

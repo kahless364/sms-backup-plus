@@ -1,0 +1,20 @@
+$ git status --porcelain --untracked-files=all -- app
+ M app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ M app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt
+?? app/src/main/java/com/zegoggles/smssync/service/WorkerForeground.kt
+?? app/src/test/java/com/zegoggles/smssync/service/BackupWorkerForegroundTest.kt
+?? app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerForegroundTest.kt
+$ python -I -X utf8 $TL/oldtext_check.py fixed | tail -1
+RESULT mode=fixed mismatches=0
+$ cp $BW $RW $WF $WORK/pristine/
+$ sha256sum $BW $RW $WF
+af36208fae64dc0160deb61908a1898615594546231d9098308859e62bc6fe6f *app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+e79f58ab69999a12b5d0bf0c784c4b672da05a3fa32e198d9ecc29bc4b509ad4 *app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt
+6b652403d7f00c8c5d41433bafaae3eceaff6672480c68369dbae3b911ba2350 *app/src/main/java/com/zegoggles/smssync/service/WorkerForeground.kt
+$ git hash-object -w $BW $RW $WF
+warning: in the working copy of 'app/src/main/java/com/zegoggles/smssync/service/WorkerForeground.kt', LF will be replaced by CRLF the next time Git touches it
+3f2f0c7678fab5a7ddf5d36581f2df32cd19a643
+9be01b15210508393e750136ff127cc7eed3a968
+0782f85f1b3815790ac21c87b454fe1f972a34c1
+$ git diff HEAD -- app/src/main | git hash-object --stdin
+8a4668563bd8643ebbcd12bb0f53c3bf6b8f6d24

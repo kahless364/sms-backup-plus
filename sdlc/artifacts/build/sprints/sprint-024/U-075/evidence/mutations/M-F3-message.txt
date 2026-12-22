@@ -1,0 +1,2 @@
+message="com.google.common.truth.AssertionErrorWithFacts: InvalidForegroundServiceTypeException: doWork() throws&#10;expected not to be: null"
+message="com.google.common.truth.AssertionErrorWithFacts: InvalidForegroundServiceTypeException: doWork() throws&#10;expected not to be: null"

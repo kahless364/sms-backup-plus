@@ -1,0 +1,113 @@
+$ ls app/build/outputs/apk/release/ app/build/outputs/apk/debug/
+app/build/outputs/apk/debug/:
+app-debug.apk
+output-metadata.json
+
+app/build/outputs/apk/release/:
+app-release-unsigned.apk
+baselineProfiles/
+output-metadata.json
+$ grep -n -E '^com\.zegoggles\.smssync\.service\.(WorkerForegroundKt|ForegroundRefusal) -> ' app/build/outputs/mapping/release/mapping.txt
+77395:com.zegoggles.smssync.service.ForegroundRefusal -> h3.h:
+78047:com.zegoggles.smssync.service.WorkerForegroundKt -> h3.r:
+$ dex extraction with python zipfile (ruling 100)
+23 dex files extracted
+1 dex files extracted
+== debug classes.dex
+CLASS Landroidx/work/impl/foreground/SystemForegroundService$Api31Impl; lines=2
+TOTAL classes=1
+== debug classes10.dex
+TOTAL classes=0
+== debug classes11.dex
+TOTAL classes=0
+== debug classes12.dex
+TOTAL classes=0
+== debug classes13.dex
+TOTAL classes=0
+== debug classes14.dex
+TOTAL classes=0
+== debug classes15.dex
+CLASS Lcom/zegoggles/smssync/service/ForegroundRefusal; lines=1
+TOTAL classes=1
+== debug classes16.dex
+TOTAL classes=0
+== debug classes17.dex
+TOTAL classes=0
+== debug classes18.dex
+TOTAL classes=0
+== debug classes19.dex
+TOTAL classes=0
+== debug classes2.dex
+TOTAL classes=0
+== debug classes20.dex
+TOTAL classes=0
+== debug classes21.dex
+TOTAL classes=0
+== debug classes22.dex
+TOTAL classes=0
+== debug classes23.dex
+TOTAL classes=0
+== debug classes3.dex
+TOTAL classes=0
+== debug classes4.dex
+TOTAL classes=0
+== debug classes5.dex
+TOTAL classes=0
+== debug classes6.dex
+TOTAL classes=0
+== debug classes7.dex
+TOTAL classes=0
+== debug classes8.dex
+TOTAL classes=0
+== debug classes9.dex
+TOTAL classes=0
+release names: ForegroundRefusal=Lh3/h; WorkerForegroundKt=Lh3/r;
+== release
+CLASS Landroid/app/ForegroundServiceStartNotAllowedException; lines=1
+CLASS Landroidx/work/impl/foreground/SystemForegroundService$e; lines=1
+CLASS Lh3/g; lines=1
+TOTAL classes=3
+holder-lines=0 caller-lines=0
+== mapping of the release class that names the type (h3.g), and of the holder and the caller
+77395: com.zegoggles.smssync.service.ForegroundRefusal -> h3.h:
+# {"id":"sourceFile","fileName":"WorkerForeground.kt"}
+    com.zegoggles.smssync.service.ForegroundRefusal INSTANCE -> a
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lh3/h;"}
+    1:8:void <clinit>():0:0 -> <clinit>
+    1:4:void <init>():62:62 -> <init>
+    4:8:boolean isRefusal(java.lang.IllegalStateException):64:64 -> a
+77402: com.zegoggles.smssync.service.ForegroundRefusal$$ExternalSyntheticApiModelOutline0 -> h3.g:
+# {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
+# {"id":"com.android.tools.r8.synthesized"}
+    1:3:boolean h3.ForegroundRefusal$$ExternalSyntheticApiModelOutline0.m(java.lang.Object):0:0 -> a
+      # {"id":"com.android.tools.r8.synthesized"}
+78047: com.zegoggles.smssync.service.WorkerForegroundKt -> h3.r:
+# {"id":"sourceFile","fileName":"WorkerForeground.kt"}
+    31:71:java.lang.Object setForegroundOrContinue(androidx.work.CoroutineWorker,androidx.work.ForegroundInfo,java.lang.String,java.lang.String,kotlin.coroutines.Continuation):39:39 -> a
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Landroidx/work/CoroutineWorker;Lf1/k;Ljava/lang/String;Ljava/lang/String;Lz3/e;)Ljava/lang/Object;"}
+    72:96:java.lang.Object setForegroundOrContinue(androidx.work.CoroutineWorker,androidx.work.ForegroundInfo,java.lang.String,java.lang.String,kotlin.coroutines.Continuation):45:45 -> a
+    97:101:java.lang.Object setForegroundOrContinue(androidx.work.CoroutineWorker,androidx.work.ForegroundInfo,java.lang.String,java.lang.String,kotlin.coroutines.Continuation):46:46 -> a
+    102:105:java.lang.Object setForegroundOrContinue(androidx.work.CoroutineWorker,androidx.work.ForegroundInfo,java.lang.String,java.lang.String,kotlin.coroutines.Continuation):48:48 -> a
+    106:119:java.lang.Object setForegroundOrContinue(androidx.work.CoroutineWorker,androidx.work.ForegroundInfo,java.lang.String,java.lang.String,kotlin.coroutines.Continuation):49:49 -> a
+    120:156:java.lang.Object setForegroundOrContinue(androidx.work.CoroutineWorker,androidx.work.ForegroundInfo,java.lang.String,java.lang.String,kotlin.coroutines.Continuation):50:50 -> a
+    157:161:java.lang.Object setForegroundOrContinue(androidx.work.CoroutineWorker,androidx.work.ForegroundInfo,java.lang.String,java.lang.String,kotlin.coroutines.Continuation):51:51 -> a
+    162:162:java.lang.Object setForegroundOrContinue(androidx.work.CoroutineWorker,androidx.work.ForegroundInfo,java.lang.String,java.lang.String,kotlin.coroutines.Continuation):53:53 -> a
+    163:163:java.lang.Object setForegroundOrContinue(androidx.work.CoroutineWorker,androidx.work.ForegroundInfo,java.lang.String,java.lang.String,kotlin.coroutines.Continuation):48:48 -> a
+== release dex: classes and methods that name h3.g
+CLASS Lh3/g; lines=1
+CLASS Lh3/h; lines=1
+TOTAL classes=2
+== release dex: who names the holder h3.h
+CLASS Lh3/h; lines=10
+CLASS Lh3/r; lines=2
+TOTAL classes=2
+== release dex: class definition under the framework name
+  Class descriptor  : 'Landroid/app/ForegroundServiceStartNotAllowedException;'
+  Access flags      : 0x1011 (PUBLIC FINAL SYNTHETIC)
+  Superclass        : 'Landroid/app/ServiceStartNotAllowedException;'
+  Static fields     -
+  Instance fields   -
+  Direct methods    -
+      name          : '<clinit>'
+084e94: 7010 6935 0000                         |0002: invoke-direct {v0}, Ljava/lang/NoClassDefFoundError;.<init>:()V // method@3569
+  Virtual methods   -

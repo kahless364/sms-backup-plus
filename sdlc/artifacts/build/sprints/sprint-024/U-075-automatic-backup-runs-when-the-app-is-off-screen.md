@@ -51,8 +51,8 @@ title: Run automatic backups as ordinary background work so that they succeed wh
 pipeline: ''
 domain: modernization
 requirement_source: bug:BUG-029
-updated_at: '2026-11-21T17:21:40.864Z'
-current_build_phase: implementation
+updated_at: '2026-12-22T22:51:59.470Z'
+current_build_phase: review
 ---
 
 # U-075: Run Automatic Backups as Ordinary Background Work So That They Succeed When the App Is Off Screen, Keep the Foreground Notification Only for Backups and Restores Started From the Screen, and Let a Refused Foreground Start Continue Instead of Failing the Run
