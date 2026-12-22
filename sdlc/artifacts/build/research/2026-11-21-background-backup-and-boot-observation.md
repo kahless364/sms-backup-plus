@@ -57,6 +57,8 @@ once in run 2 as described.
 4. **With the app in standby bucket 50, nothing ran at all until the app was opened** (BUG-025's second mechanism, seen
    again).
 
+**Correction, 2026-12-22 (orchestrator; decision appendix, Record 25, ruling 79).** Finding 3 and the rows of both runs cite the system's job list ("no periodic job") as evidence. That evidence is void: WorkManager 2.9.1 never registers a periodic job with the system; every job, periodic work included, appears there as a one-off with a minimum latency (read in the library by the planner of story U-076). Finding 3 stands on the other evidence above: after the boot backup had run, WorkManager's own diagnostics listed the content trigger as the only enqueued work, so no regular backup was registered. Whether a registration is periodic is read from WorkManager's database in story U-076's device check.
+
 ## What it does not show
 
 - Android 12 to 15, or a physical device. The restriction is documented by the platform from Android 12 for apps that
