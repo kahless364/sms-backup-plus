@@ -219,6 +219,12 @@ None. No port, scheduler, preference key or stored format changes.
 ## Implementation Notes
 <!-- Added by agents during build -->
 
+**Orchestrator notes, 2026-12-22 (decision appendix, Record 30, ruling 103; the plan gates of iteration 1).**
+
+- **The accepted limitation, completed.** Because every binary value is read as the same text `[BLOB]`, two rows that share the millisecond and the other field and differ only in their binary content get one key, and the second is not uploaded. That holds for a binary body with the same address and equally for a binary address with the same body; a per-run limit can cause it as well as late visibility. A key made from the binary content itself was considered and rejected: it would never match the entry stored after the upload, so the row would be uploaded on every run. The requirement does not list this loss; it is accepted here as the price of the fix and named in the plan's risks.
+- **The plan's scope concerns SC-1 to SC-3** are accepted as the planner recommends.
+- **Not in this story:** a binary value in the date column makes Skip fail (older than story U-070; item 9 of BUG-031).
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
 
