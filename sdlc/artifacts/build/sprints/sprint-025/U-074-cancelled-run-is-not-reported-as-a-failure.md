@@ -219,6 +219,15 @@ None open for the orchestrator. Recorded:
 
 None yet. Record here: the start commit and counts; the names of U-070's fixtures as built; the catch search output (IC-1); the failing output at Start for the red tests; the statement "which `WorkInfo.State` was not shown at unit level"; the cursor-closing statement of AC-10; the stale test comment (SC-3); the hand-over items.
 
+**Plan gates (2026-12-22): plan review PASS, contract verification PASS, depth check PASS, all at iteration 1; Amendment A1 took up their observations and passed a re-check by plan review.** Decision appendix, Records 25 and 27 (rulings 77, 85, 86, 87). Binding on the developer in addition to the plan's text:
+
+- **Start:** the commit that closes story U-075. The plan's old-text check at its first step must report no mismatch; a mismatch is a stop for a re-anchoring amendment.
+- **Count:** the plan's 19 tests (this story's 18 and one control) and 22 failure-injection runs are the planned figures; the count rule applies (start count with its commit, end count with the story's last commit).
+- **Not this story's:** the retry cap that counts stopped runs (BUG-030); the contract sentence on cancellation, which the orchestrator raises as the contract's v5 step after this story closes; logging the stop reason (handed to story U-073).
+- **Reading a stopped run in a device log after this story:** WorkManager's own line for the work decides; the app's "run cancelled" line only confirms it, and its absence is not conclusive (a run stopped by a lost network can end in the mail error path instead).
+- **Section 9 of the plan (the optional device check)** is run only if the product owner allows it; where a log matches more than one outcome row, the table is read from the top and the first match counts (plan review, observation A-1).
+- **Downloads:** a re-download of a dependency that Gradle's verification accepts is not a stop; a verification failure always is (ruling 81).
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
 

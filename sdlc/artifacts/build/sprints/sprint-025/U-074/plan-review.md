@@ -7,19 +7,111 @@ checkpoint: plan-gate
 verdict: PASS
 iteration: 1
 agent: "Solution Architect (separate instance, plan-review)"
-timestamp: "2026-12-22T21:02:53Z"
+timestamp: "2026-12-22T21:18:58Z"
 artifact_reviewed: "sdlc/artifacts/build/sprints/sprint-025/U-074/plan.md"
-artifact_blob: "7f48966656ee579bdd0f9cc934909a858b1df164"
-base_commit: "708c0c407825497f265b65f930ab551147a270b3"
+artifact_blob: "4cb206c236ee5e8c618e7aec19dd9d6d4ca0ffae"
+amendment_reviewed: "A1"
+base_commit: "e2a9df010638f4e76fae885c8b53adc4cbbfcf8e"
 blockers: 0
-observations: 7
+observations: 2
+earlier_records:
+  - review: "iteration 1, before Amendment A1"
+    verdict: PASS
+    timestamp: "2026-12-22T21:02:53Z"
+    artifact_blob: "7f48966656ee579bdd0f9cc934909a858b1df164"
+    base_commit: "708c0c407825497f265b65f930ab551147a270b3"
+    blockers: 0
+    observations: 7
 ---
 
 # Gate Report: gate-result — U-074
 
 ## Gate: plan-review @ plan-gate
 
-Verdict: PASS
+Verdict: PASS (iteration 1 with Amendment A1)
+
+## Amendment A1 — Delta Re-check
+
+I compared the amended plan (blob `4cb206c2…`) with the text I reviewed before (`7f489666…`) and read every changed line.
+**No blockers. All seven earlier observations are closed. Two new observations; neither needs an amendment.**
+
+**Open blockers:** none.
+
+### New observations
+
+- **A-1: section 9, order of the outcome rows.** Some logs match more than one row of part A. For example, a run with
+  `other-start` above 0 can also match a "not run" row. No overlap reaches "Pass", because that row fixes every count
+  except `progress-window`, and a progress-window error also raises `false-failure`. Read the table top to bottom and take
+  the first match.
+- **A-2: row D11 (d) still explains a green K1 by a cancel taken before the collector subscribed.** Ledger row N3 now
+  records that as impossible. The action (stop and report) is right; only the explanation is out of date.
+
+### What I checked
+
+**1. My O-1: closed.**
+- `WorkerLogs.kt`, extracted from the plan, is `cfe7f933…` (16 lines), the text of my report. The hash is updated in 3.5,
+  in I1 step 2 and in row 14.1.
+- The filtered text starts exactly one warning in the app, the credential migration's. No test expects a message with it.
+- The filter removes nothing the ten failing tests rely on, so the 10/9 split and the 20 earlier sets stand.
+
+**2. M-C10 and M-C11: correct.** Each old text occurs once in the simulated fixed tree, and each reads one way only.
+
+| Injection | B6 and R8 | Every other case of the 76 |
+|-----------|-----------|----------------------------|
+| M-C10 (warning removed) | The run still ends cancelled, but the list of warnings is empty where exactly one is required: both fail | Throws a `CancellationException`, or returns at the active-job guard: passes |
+| M-C11 (final job check removed) | The helper returns, the catch returns a failure, and "ends by throwing" fails | The same two paths, neither reaching the removed line: passes |
+
+No other test should fail under either, U-067's and U-070's included: none of them throws a real exception with the job
+cancelled. The counts agree everywhere: 11 + 6 + 5 = 22 mutation runs; 3 + 11 = 14 targeted runs in session 1 and 11 in
+session 2; 25 targeted runs and two full gates make 27; 95 workspace files.
+
+**3. The helper's KDoc edit: consistent.**
+- The blob is `76b42249…` (54 lines). Only the KDoc differs from the earlier text; the function now starts at line 45.
+- The hash, the line table, L18, R9 and the I3 expectation are updated, and no earlier hash or count remains in the plan.
+- All 22 mutation texts occur exactly once. `oldtext_check.py` (`c70d6b7b…`) reports 0 mismatches in both modes;
+  `failsets.txt` (`8530096e…`) has 25 sections and 77 names.
+
+**4. Sections 2.4 and 9: sound.** I ran the eight greps, `stopped` and `counts`, cut from the plan, on my own CRLF logs:
+
+| Log | WorkManager stop line | `run cancelled` | Outcome by the plan |
+|-----|-----------------------|-----------------|---------------------|
+| User cancel | 1 (the stack line "Task was cancelled." is not counted) | 1 | Pass |
+| User cancel met by a mail failure | 1 | 0 | Not conclusive |
+| REPLACE, ordinary | 1 for the old work | 1 | REPLACE recorded; user cancel "not run" |
+| REPLACE, progress window | 1 | 0, with one old error line and the exception text | Recorded as the window; user cancel "not run" |
+| Lost network, automatic backup, 2.12.0's form | 1 | 0, with one mail failure | `stopped` lists the work with no result |
+| Decoys at another level | 0 | 0 | No stop listed |
+| Empty file | 0 | 0 | `log=empty`, never a pass |
+
+- WorkManager 2.9.1's bytecode confirms the text, the info level and the attached exception.
+- A pass needs a start line, the received cancel, WorkManager's stop line and the worker's own line, so no unobserved or
+  empty log can pass.
+
+**5. My O-2 to O-7: closed.**
+- **O-2 and O-3** are in 2.2, 2.4, 2.7 and hand-over items 4 and 5.
+- **O-4:** D2 and I0 step 2 record another closed story's commit and the checksum commit. The new `-- gradle` log command
+  prints exactly one commit today, `6739a619`.
+- **O-5:** ruling 81 is constraint 13 and row D7.
+- **O-6:** the call head reads the serial, button and times from files, including a CRLF one, and shows a missing value as
+  empty. The SDK script it calls is committed.
+- **O-7:** each item of a mutation entry is its own list line, `- restored:` last.
+
+**6. Nothing broken.** Every embedded hash, edit, line count and cross-reference I checked holds. The amended commands use
+only tools this machine has, and no file is read before the step that writes it.
+
+### What I could not check
+
+- As before: anything that needs Gradle or a device.
+- The 2.12.0 log form comes from the plan's reading of the library source, which I did not re-read.
+- I did not repeat the scratch compile of the two new mutants. By reading, both compile.
+
+---
+
+The record of iteration 1, before the amendment, follows unchanged.
+
+## Iteration 1 — Record
+
+Verdict at that time: PASS
 
 There are no blockers. **O-1 should be applied before the build**: the new tests have a real race with a background thread
 the app starts in every unit test. It can only turn a good test red, never a bad one green, so under ruling 73 it is an
