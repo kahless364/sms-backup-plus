@@ -1,0 +1,19 @@
+aaefb4e8db9015ff8b71a06cf888ea32e306c3c7
+log-end
+ M app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsOverlapAndGuardsTest.kt
+ M app/src/test/java/com/zegoggles/smssync/service/SmsBackupRecordSizeTest.kt
+warning: in the working copy of 'app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsOverlapAndGuardsTest.kt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/src/test/java/com/zegoggles/smssync/service/SmsBackupRecordSizeTest.kt', LF will be replaced by CRLF the next time Git touches it
+ .../service/LateVisibleSmsOverlapAndGuardsTest.kt  |  8 +++---
+ .../smssync/service/SmsBackupRecordSizeTest.kt     | 33 ++++++++++++++--------
+ 2 files changed, 26 insertions(+), 15 deletions(-)
+f8daee05a6c810675079bd6b21ce031eea6d758d
+29fc6f0b0e293f9aad90c71d98f6dd15f84b260c
+e00ce4bb75d20e9b36d0c8c0b8abc03e668b91b0
+c48dcc5b0d386c5d803e3a7a2f1bb30077032f6a
+38de99619791a23222c6db1b26f6e49a6a8ae2bb
+845
+app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsOverlapAndGuardsTest.kt:188:        val shared = InMemorySharedPreferences()
+app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsOverlapAndGuardsTest.kt:302:internal class InMemorySharedPreferences : SharedPreferences {
+app/src/test/java/com/zegoggles/smssync/service/SmsBackupRecordSizeTest.kt:34:        val memory = InMemorySharedPreferences()
+temporary-grep-exit=1

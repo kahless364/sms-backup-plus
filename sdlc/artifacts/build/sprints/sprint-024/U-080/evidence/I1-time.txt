@@ -1,0 +1,3 @@
+case=measure_twentyBackupsOnTheRealFile_andTwentyInMemory time=18.748 pass
+suite=com.zegoggles.smssync.service.TemporaryRecordWriteCostTest time=19.085 timestamp=2026-12-22T23:51:47.712Z cases=1
+result=ok

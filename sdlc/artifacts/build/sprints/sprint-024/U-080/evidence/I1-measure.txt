@@ -1,0 +1,4 @@
+U080-MEASURE side=real backups=20 appended=1000 commits=1000 applies=0 total_ms=9036 commit_ms=8533 commit_percent=94
+U080-MEASURE side=memory backups=20 appended=1000 commits=1000 applies=0 total_ms=190 commit_ms=0 commit_percent=0
+U080-MEASURE clocks nano_ms=9228 wall_ms=9228
+U080-MEASURE cause=confirmed memory_200_backups_ms=1908

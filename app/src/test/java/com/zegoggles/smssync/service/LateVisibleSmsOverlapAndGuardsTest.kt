@@ -295,11 +295,11 @@ class LateVisibleSmsOverlapAndGuardsTest {
 }
 
 /**
- * U-070: SharedPreferences held in memory, for the lock test. As in the platform's class, each read
- * and each commit() is atomic and visible to every thread; a read followed by a commit is not.
- * Listeners are never called.
+ * U-070: SharedPreferences held in memory, for the lock test and, since U-080, for the record-size
+ * test (SmsBackupRecordSizeTest). As in the platform's class, each read and each commit() is atomic
+ * and visible to every thread; a read followed by a commit is not. Listeners are never called.
  */
-private class InMemorySharedPreferences : SharedPreferences {
+internal class InMemorySharedPreferences : SharedPreferences {
     private val lock = Any()
     private val values = mutableMapOf<String?, Any?>()
 

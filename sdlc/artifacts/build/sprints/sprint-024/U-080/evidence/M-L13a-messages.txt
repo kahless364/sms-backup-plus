@@ -1,0 +1,4 @@
+message="com.google.common.truth.AssertionErrorWithFacts: unexpected (1): 1699978400000&#10;---&#10;expected      : [1699978400001, 1700000000000, 1700000000005]&#10;but was       : [1699978400000, 1699978400001, 1700000000000, 1700000000005]"
+message="com.google.common.truth.AssertionErrorWithFacts: unexpected (1): 1699978399999&#10;---&#10;expected      : [1699978400001, 1700003600000]&#10;but was       : [1699978399999, 1699978400001, 1700003600000]"
+message="com.google.common.truth.AssertionErrorWithFacts: unexpected (1): 1699978400000&#10;---&#10;expected      : [1699978400001, 1700000000000]&#10;but was       : [1699978400000, 1699978400001, 1700000000000]"
+message="com.google.common.truth.ComparisonFailureWithFacts: record entries after backup 2&#10;expected: 50&#10;but was : 100"

@@ -1,0 +1,7 @@
+> Task :app:assembleDebug UP-TO-DATE
+> Task :app:testDebugUnitTest
+> Task :app:jacocoTestReport
+> Task :app:assembleRelease
+> Task :app:jacocoTestCoverageVerification
+BUILD SUCCESSFUL in 2m 39s
+exit=0

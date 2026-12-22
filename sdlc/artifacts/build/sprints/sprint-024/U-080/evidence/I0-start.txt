@@ -1,0 +1,18 @@
+2026-12-22T23:47:52Z
+aaefb4e8db9015ff8b71a06cf888ea32e306c3c7
+3:status: done
+porcelain-end
+47035739fc0878cc19be70a29f5fdc1d2975a4e5 47035739fc0878cc19be70a29f5fdc1d2975a4e5 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsOverlapAndGuardsTest.kt
+41b8141b9dc7ea3915652e3d45223171d0392e3c 41b8141b9dc7ea3915652e3d45223171d0392e3c app/src/test/java/com/zegoggles/smssync/service/SmsBackupRecordSizeTest.kt
+e00ce4bb75d20e9b36d0c8c0b8abc03e668b91b0 e00ce4bb75d20e9b36d0c8c0b8abc03e668b91b0 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt
+c48dcc5b0d386c5d803e3a7a2f1bb30077032f6a c48dcc5b0d386c5d803e3a7a2f1bb30077032f6a app/src/main/java/com/zegoggles/smssync/preferences/SmsBackupWindow.java
+38de99619791a23222c6db1b26f6e49a6a8ae2bb 38de99619791a23222c6db1b26f6e49a6a8ae2bb app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
+E1 expected=1 found=1 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsOverlapAndGuardsTest.kt
+harness expected=1 found=1 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt
+harness-use expected=1 found=1 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt
+M-L13a expected=1 found=1 app/src/main/java/com/zegoggles/smssync/preferences/SmsBackupWindow.java
+M-U80 expected=1 found=1 app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
+prune-line expected=2 found=2 app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
+RESULT checks=6 mismatches=0
+anchor-exit=0
+845
