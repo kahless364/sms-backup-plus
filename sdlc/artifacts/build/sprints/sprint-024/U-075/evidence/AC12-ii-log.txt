@@ -1,0 +1,6 @@
+12-22 17:23:20.423  3289  3289 V SMSBackup+: enableOrDisableComponent(true, SmsBroadcastReceiver)
+12-22 17:23:20.424  3289  3289 V SMSBackup+: enableOrDisableComponent(true, BootReceiver)
+12-22 17:23:20.447  3289  3289 V SMSBackup+: onReceive(android.app.ReceiverRestrictedContext@fbdc1de,Intent { act=android.intent.action.BOOT_COMPLETED flg=0x89000010 cmp=com.zegoggles.smssync/.receiver.BootReceiver (has extras) })
+12-22 17:23:20.447  3289  3289 I SMSBackup+: bootup
+12-22 17:23:20.468  3289  3289 D SMSBackup+: WorkManagerScheduler.scheduleBootup: enqueued bootup REGULAR with 60s delay
+12-22 17:23:20.564  3289  3308 D SMSBackup+: CredentialMigrationGate: migration gate signalled

@@ -1,6 +1,6 @@
 ---
 type: story
-status: in-progress
+status: done
 sprint: '024'
 artifact_type: user-story
 priority: high
@@ -51,8 +51,9 @@ title: Run automatic backups as ordinary background work so that they succeed wh
 pipeline: ''
 domain: modernization
 requirement_source: bug:BUG-029
-updated_at: '2026-12-22T22:51:59.470Z'
-current_build_phase: review
+updated_at: '2026-12-22T23:08:41.387Z'
+resolution: done
+updated_date: 2026-12-22
 ---
 
 # U-075: Run Automatic Backups as Ordinary Background Work So That They Succeed When the App Is Off Screen, Keep the Foreground Notification Only for Backups and Restores Started From the Screen, and Let a Refused Foreground Start Continue Instead of Failing the Run
@@ -248,7 +249,17 @@ Read by the Solution Architect in the bug, not run here: bug Description items 2
 ## Implementation Notes
 <!-- Added by agents during build -->
 
-None yet. Record here: the Start commit and counts; the outcome of P-1 (the refusal level and how it was established offline), P-2 (the reading of a refused manual run or restore) and P-3 (the mapping of names and lines); the failing output at Start for the red tests; the helper's catch for U-074's IC-1 (IC-2); the stale comment in `BackupWorkerIntegrationTest.kt`; the bug's Not verified 5 as still not verified.
+**Build record (2026-12-22; the full text is in `sdlc/artifacts/build/sprints/sprint-024/U-075/implementation-log.md`, section "For the story's Implementation Notes").**
+
+- **Start and counts.** Start commit `806b0f99`; 827 tests there, 845 at the implementation commit `e38da720` (18 added: 13 in `BackupWorkerForegroundTest.kt`, 5 in `RestoreWorkerForegroundTest.kt`; none deleted or changed). Gate: 845 tests, 0 failures, 0 errors, 2 skipped, as at the start.
+- **P-1.** The refusal tests run at SDK 35, offline; no fallback was needed.
+- **P-2 (AC-7), a recorded reading, not a device observation.** A refused manual backup or restore continues and its result is applied; no progress notification is shown for it; its progress still reaches the status screen; WorkManager 2.9.1 keeps such a run in its foreground list, so a system stop is ignored and the user's cancel still works. Not verified (the bug's Not verified 5): what the platform does if the system stops the job while such a run goes on, and how WorkManager recovers after a process death; the watermark and the restore checkpoint make either case free of loss.
+- **P-3.** Story U-070's anchors and its three re-run failure injections matched the plan.
+- **Failing at the start.** On the unchanged workers 7 of the 18 tests failed and 11 passed, as planned (six with the refusal exception leaving the worker, one because an INCOMING run asked for the foreground). The run was repeated after Amendment A1 with the same result.
+- **For story U-074 (IC-2).** `service/WorkerForeground.kt:47` catches `IllegalStateException` on purpose: its first statement rethrows a cancellation, it continues only for the foreground-start refusal from Android 12, and it rethrows everything else. U-074 leaves this catch as it is.
+- **Two stops during the build, neither a change to the fix:** an idle Gradle daemon (ruling 96), and four tests that expected the first-run log line while the test library starts a worker at run attempt 1 (Amendment A1 to the plan; rulings 100 to 102 in Record 30).
+- **The release build.** The code shrinker moved the check for the Android 12 exception class out of the planned holder class into a class of its own (its standard treatment of references to newer platform classes); only the holder calls it. The planned check expected the reference in the holder and so reported a mismatch (row D25). Code review and QA read the bytecode: code that loads on Android 7 to 11 does not name the Android 12 class; the protection is at least as strong as planned.
+- **Stale comments, not edited (AC-8):** `BackupWorkerIntegrationTest.kt:40` and `:76`; the comment on `createBackupForegroundInfo()` is true for runs the user starts only; `BackupWorker.kt:119-120` gives a wrong reason for Skip (the legacy service used the foreground for manual backups only). Carried by BUG-032, item 6.
 
 **Rulings on the plan's scope concerns (orchestrator, 2026-11-21; decision appendix, Record 23).** They are binding for the plan gates, the developer and the device check.
 
@@ -271,7 +282,31 @@ None yet. Record here: the Start commit and counts; the outcome of P-1 (the refu
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
 
-None yet.
+**Closed 2026-12-22.** Implementation commit `e38da720` (start commit `806b0f99`). Tests 827 at the start, 845 at the implementation commit (+18). QA's gate run of record: 845 tests, 0 failures, 0 errors, 2 skipped; line coverage of the `service` package 87.1 % (floor 70 %). All 11 counted failure injections detected; the informational one failed nothing (see BUG-032, item 5).
+
+| Gate | Verdict | Report | Findings |
+|------|---------|--------|----------|
+| Code review | PASS | `sdlc/artifacts/build/sprints/sprint-024/U-075/review-code.md` | No Critical, High or Medium. L-1: no test notices the removal of the Android version check in the helper. L-2: one comment gives a wrong reason. Six information items; the release build's row D25 accepted on the bytecode |
+| Security review | PASS | `sdlc/artifacts/build/sprints/sprint-024/U-075/review-security.md` | No Critical, High or Medium. L-1: a backup started by another app's broadcast ignores "Require Wifi" and now also completes off screen on Android 12 and later (older than this story). Information: a failed automatic backup is shown nowhere; automatic runs can overlap (read, not observed); the encryption-degraded gate is checked at enqueue only |
+| QA | PASS | `sdlc/artifacts/build/sprints/sprint-024/U-075/qa-results.md` | 12 of 12 acceptance criteria and IC-1 to IC-3. AC-12 passes on device steps (iii), (i) and (iv); step (ii) was not reached and is not reported as passed |
+
+**AC-12, the device check (orchestrator; `sdlc/artifacts/build/sprints/sprint-024/U-075/evidence/AC12-emulator.txt` with four log extracts; emulator `Pixel_9_Pro`, Android 16):**
+
+- **(i) Incoming backup, off screen: pass.** 641 seconds after the app was left with Home, with the launcher on top, an SMS-triggered backup started as an ordinary job, uploaded the test SMS (confirmed append, `backedUp=1`) and ended in SUCCESS, with no foreground request, no notification and no refusal line. On 2026-11-21 the same steps on the same emulator failed at once (BUG-029).
+- **(iii) Manual backup, on screen: pass on the one allowed repeat.** The run went to the foreground and the notification "Backing up" was in the system's list. In the first attempt the list was read at a moment when it held no record of the app, although the service record showed the foreground service; that attempt is recorded as not conclusive.
+- **(ii) Boot backup with the app never opened: not reached.** After a cold boot the app scheduled its boot backup, and the system held the job for the whole fifteen-minute window (standby bucket NEVER; `WITHIN_QUOTA` and `CONNECTIVITY` unsatisfied). No start, no failure, no refusal. This is BUG-025's subject. The boot case rests on step (i) and on the unit tests of AC-3.
+- **(iv) No refusal off screen: pass**, over step (i). **(v):** not run (needs a system setting).
+- **(vi) Android 7.0 emulator:** install with ahead-of-time compilation and launch were clean; pressing Backup opened the missing-login dialog, so the helper did not run there: not run, needs the owner to enter an app password (ruling SC-2).
+- **Also seen:** the SMS trigger fired once per fifteen minutes (BUG-025, mechanism 1): the second test SMS waited fourteen minutes for its backup.
+
+**Not verified on a device:** the boot backup; a refused manual backup or restore; the helper on Android below 12; Android 11 to 15 and physical phones, including vendor background restrictions; the system stopping a long automatic run.
+
+**Hand-overs recorded at close (orchestrator; decision appendix, Record 31):**
+
+- **BUG-032** (`sdlc/artifacts/stories/BUG-032-automatic-backup-findings-of-the-u-075-reviews.md`) carries the review findings that are not this story's to fix; two of its items wait for the product owner's decision.
+- **Change record CR-017, close-out edit X-3,** is applied with this close: design DES-MODERNIZATION-014, row 16-1, no longer describes the behaviour before this story.
+- **Ruling 61 ends:** device steps of later stories no longer need to keep the app on screen for a backup to run. Steps that depend on when the system starts a job still meet BUG-025.
+- **BUG-029** is set to done.
 
 ## Notes
 

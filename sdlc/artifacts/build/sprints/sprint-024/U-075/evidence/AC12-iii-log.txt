@@ -1,0 +1,124 @@
+12-22 17:10:12.356  3320  3320 V SMSBackup+: onChange(false, content://sms/raw/3)
+12-22 17:10:12.480  3320  3320 V SMSBackup+: onChange(false, content://sms/raw)
+12-22 17:10:12.525  3320  3320 V SMSBackup+: onChange(false, content://sms/raw/4)
+12-22 17:10:12.613  3320  3320 V SMSBackup+: onChange(false, content://sms/raw)
+12-22 17:10:12.648  3320  3320 V SMSBackup+: onChange(false, content://sms/17)
+12-22 17:10:12.709  3320  3320 V SMSBackup+: onChange(false, content://sms/raw/5)
+12-22 17:10:12.841  3320  3320 V SMSBackup+: onChange(false, content://sms/raw)
+12-22 17:10:12.892  3320  3320 V SMSBackup+: onChange(false, content://sms/18)
+12-22 17:10:12.894  3320  3320 V SMSBackup+: onChange(false, content://sms/raw/6)
+12-22 17:10:12.984  3320  3320 V SMSBackup+: onChange(false, content://sms/raw)
+12-22 17:10:13.065  3320  3320 V SMSBackup+: onChange(false, content://sms/raw/7)
+12-22 17:10:13.146  3320  3320 V SMSBackup+: onChange(false, content://sms/19)
+12-22 17:10:13.182  3320  3320 V SMSBackup+: onChange(false, content://sms/raw)
+12-22 17:10:13.245  3320  3320 V SMSBackup+: onChange(false, content://sms/raw/8)
+12-22 17:10:13.399  3320  3320 V SMSBackup+: onChange(false, content://sms/raw)
+12-22 17:10:13.437  3320  3320 V SMSBackup+: onChange(false, content://sms/raw/9)
+12-22 17:10:13.544  3320  3320 V SMSBackup+: onChange(false, content://sms/20)
+12-22 17:10:13.628  3320  3320 V SMSBackup+: onChange(false, content://sms/raw)
+12-22 17:10:13.667  3320  3320 V SMSBackup+: onChange(false, content://sms/raw/10)
+12-22 17:10:13.859  3320  3320 V SMSBackup+: onChange(false, content://sms/raw/11)
+12-22 17:10:13.881  3320  3320 V SMSBackup+: onChange(false, content://sms/raw)
+12-22 17:10:14.028  3320  3320 V SMSBackup+: onChange(false, content://sms/raw)
+12-22 17:10:14.055  3320  3320 V SMSBackup+: onChange(false, content://sms/raw/12)
+12-22 17:10:14.100  3320  3320 V SMSBackup+: onChange(false, content://sms/21)
+12-22 17:10:14.195  3320  3320 V SMSBackup+: onChange(false, content://sms/raw)
+12-22 17:10:14.234  3320  3320 V SMSBackup+: onChange(false, content://sms/raw/13)
+12-22 17:10:14.397  3320  3320 V SMSBackup+: onChange(false, content://sms/raw)
+12-22 17:10:14.438  3320  3320 V SMSBackup+: onChange(false, content://sms/raw/14)
+12-22 17:10:14.453  3320  3320 V SMSBackup+: onChange(false, content://sms/22)
+12-22 17:10:14.531  3320  3320 V SMSBackup+: onChange(false, content://sms/raw)
+12-22 17:10:14.630  3320  3320 V SMSBackup+: onChange(false, content://sms/raw/15)
+12-22 17:10:14.798  3320  3320 V SMSBackup+: onChange(false, content://sms/raw)
+12-22 17:10:14.816  3320  3320 V SMSBackup+: onChange(false, content://sms/23)
+12-22 17:10:14.834  3320  3320 V SMSBackup+: onChange(false, content://sms/raw/16)
+12-22 17:10:14.978  3320  3320 V SMSBackup+: onChange(false, content://sms/raw)
+12-22 17:10:15.001  3320  3320 V SMSBackup+: onChange(false, content://sms/raw/17)
+12-22 17:10:15.250  3320  3320 V SMSBackup+: onChange(false, content://sms/raw)
+12-22 17:10:15.270  3320  3320 V SMSBackup+: onChange(false, content://sms/24)
+12-22 17:10:15.643  3320  3320 V SMSBackup+: onChange(false, content://sms/25)
+12-22 17:10:15.861  3320  3320 V SMSBackup+: onChange(false, content://sms/26)
+12-22 17:10:16.061  3320  3320 V SMSBackup+: onChange(false, content://sms/27)
+12-22 17:10:16.340  3320  3320 V SMSBackup+: onChange(false, content://sms/28)
+12-22 17:10:16.593  3320  3320 V SMSBackup+: onChange(false, content://sms/29)
+12-22 17:10:16.893  3320  3320 V SMSBackup+: onChange(false, content://sms/30)
+12-22 17:10:17.111  3320  3320 V SMSBackup+: onChange(false, content://sms/31)
+12-22 17:10:20.423  3320  3320 V SMSBackup+: user requested sync
+12-22 17:10:20.426  3320  3320 D SMSBackup+: WorkManagerScheduler.scheduleManual: enqueued MANUAL with Constraints.NONE
+12-22 17:10:20.426  3320  3320 D SMSBackup+: MainViewModel.startBackup: enqueued MANUAL via scheduleManual, uniqueWork=MANUAL
+12-22 17:10:20.475  3320  3393 I WM-Processor: Moving WorkSpec (2802e36e-dc93-4c5d-87a2-6e5a0bb25e0c) to the foreground
+12-22 17:10:20.482  3320  3626 D SMSBackup+: BackupWorker.doWork: starting backup, type=MANUAL, attempt=0
+12-22 17:10:20.483  3320  3626 V SMSBackup+: whitelisted ids for backup: null
+12-22 17:10:20.484  3320  3626 V SMSBackup+: getItemsForDataType(type=SMS, max=-1)
+12-22 17:10:20.491  3320  3320 I WM-SystemFgDispatcher: Started foreground service Intent { act=ACTION_START_FOREGROUND xflg=0x4 cmp=com.zegoggles.smssync/androidx.work.impl.foreground.SystemForegroundService (has extras) }
+12-22 17:10:20.501  3320  3626 V SMSBackup+: getItemsForDataType(type=MMS, max=-1)
+12-22 17:10:20.508  3320  3626 I SMSBackup+: BackupWorker: starting backup (15 messages)
+12-22 17:10:20.522  3320  3320 V SMSBackup+: backupStateChanged:BackupState{currentSyncedItems=0, itemsToSync=0, backupType=MANUAL, exception=null, state=LOGIN}
+12-22 17:10:28.513  3320  3626 V SMSBackup+: BackupWorker: backing up: CursorAndType{type=SMS, cursor=android.content.ContentResolver$CursorWrapperInner@d2639b4}
+12-22 17:10:28.517  3320  3320 V SMSBackup+: backupStateChanged:BackupState{currentSyncedItems=0, itemsToSync=0, backupType=MANUAL, exception=null, state=CALC}
+12-22 17:10:28.520  3320  3626 V SMSBackup+: Looked up unknown address: 5550100
+12-22 17:10:28.521  3320  3626 V SMSBackup+: BackupWorker: sending 1 SMS message(s) to server.
+12-22 17:10:30.752  3320  3626 D SMSBackup+: BackupWorker: watermark advanced for SMS to 1797981012447
+12-22 17:10:30.754  3320  3626 V SMSBackup+: BackupWorker: backing up: CursorAndType{type=SMS, cursor=android.content.ContentResolver$CursorWrapperInner@d2639b4}
+12-22 17:10:30.759  3320  3626 V SMSBackup+: BackupWorker: sending 1 SMS message(s) to server.
+12-22 17:10:30.762  3320  3320 V SMSBackup+: backupStateChanged:BackupState{currentSyncedItems=1, itemsToSync=15, backupType=MANUAL, exception=null, state=BACKUP}
+12-22 17:10:31.275  3320  3626 D SMSBackup+: BackupWorker: watermark advanced for SMS to 1797981012686
+12-22 17:10:31.276  3320  3626 V SMSBackup+: BackupWorker: backing up: CursorAndType{type=SMS, cursor=android.content.ContentResolver$CursorWrapperInner@d2639b4}
+12-22 17:10:31.277  3320  3626 V SMSBackup+: BackupWorker: sending 1 SMS message(s) to server.
+12-22 17:10:31.278  3320  3320 V SMSBackup+: backupStateChanged:BackupState{currentSyncedItems=2, itemsToSync=15, backupType=MANUAL, exception=null, state=BACKUP}
+12-22 17:10:32.273  3320  3626 D SMSBackup+: BackupWorker: watermark advanced for SMS to 1797981012937
+12-22 17:10:32.274  3320  3626 V SMSBackup+: BackupWorker: backing up: CursorAndType{type=SMS, cursor=android.content.ContentResolver$CursorWrapperInner@d2639b4}
+12-22 17:10:32.275  3320  3626 V SMSBackup+: BackupWorker: sending 1 SMS message(s) to server.
+12-22 17:10:32.277  3320  3320 V SMSBackup+: backupStateChanged:BackupState{currentSyncedItems=3, itemsToSync=15, backupType=MANUAL, exception=null, state=BACKUP}
+12-22 17:10:32.920  3320  3626 D SMSBackup+: BackupWorker: watermark advanced for SMS to 1797981013188
+12-22 17:10:32.921  3320  3626 V SMSBackup+: BackupWorker: backing up: CursorAndType{type=SMS, cursor=android.content.ContentResolver$CursorWrapperInner@d2639b4}
+12-22 17:10:32.922  3320  3626 V SMSBackup+: BackupWorker: sending 1 SMS message(s) to server.
+12-22 17:10:32.924  3320  3320 V SMSBackup+: backupStateChanged:BackupState{currentSyncedItems=4, itemsToSync=15, backupType=MANUAL, exception=null, state=BACKUP}
+12-22 17:10:33.568  3320  3626 D SMSBackup+: BackupWorker: watermark advanced for SMS to 1797981013711
+12-22 17:10:33.569  3320  3626 V SMSBackup+: BackupWorker: backing up: CursorAndType{type=SMS, cursor=android.content.ContentResolver$CursorWrapperInner@d2639b4}
+12-22 17:10:33.570  3320  3626 V SMSBackup+: BackupWorker: sending 1 SMS message(s) to server.
+12-22 17:10:33.573  3320  3320 V SMSBackup+: backupStateChanged:BackupState{currentSyncedItems=5, itemsToSync=15, backupType=MANUAL, exception=null, state=BACKUP}
+12-22 17:10:34.292  3320  3626 D SMSBackup+: BackupWorker: watermark advanced for SMS to 1797981014167
+12-22 17:10:34.293  3320  3626 V SMSBackup+: BackupWorker: backing up: CursorAndType{type=SMS, cursor=android.content.ContentResolver$CursorWrapperInner@d2639b4}
+12-22 17:10:34.294  3320  3626 V SMSBackup+: BackupWorker: sending 1 SMS message(s) to server.
+12-22 17:10:34.296  3320  3320 V SMSBackup+: backupStateChanged:BackupState{currentSyncedItems=6, itemsToSync=15, backupType=MANUAL, exception=null, state=BACKUP}
+12-22 17:10:34.935  3320  3626 D SMSBackup+: BackupWorker: watermark advanced for SMS to 1797981014504
+12-22 17:10:34.936  3320  3626 V SMSBackup+: BackupWorker: backing up: CursorAndType{type=SMS, cursor=android.content.ContentResolver$CursorWrapperInner@d2639b4}
+12-22 17:10:34.937  3320  3626 V SMSBackup+: BackupWorker: sending 1 SMS message(s) to server.
+12-22 17:10:34.941  3320  3320 V SMSBackup+: backupStateChanged:BackupState{currentSyncedItems=7, itemsToSync=15, backupType=MANUAL, exception=null, state=BACKUP}
+12-22 17:10:35.593  3320  3626 D SMSBackup+: BackupWorker: watermark advanced for SMS to 1797981014904
+12-22 17:10:35.594  3320  3626 V SMSBackup+: BackupWorker: backing up: CursorAndType{type=SMS, cursor=android.content.ContentResolver$CursorWrapperInner@d2639b4}
+12-22 17:10:35.596  3320  3626 V SMSBackup+: BackupWorker: sending 1 SMS message(s) to server.
+12-22 17:10:35.597  3320  3320 V SMSBackup+: backupStateChanged:BackupState{currentSyncedItems=8, itemsToSync=15, backupType=MANUAL, exception=null, state=BACKUP}
+12-22 17:10:36.274  3320  3626 D SMSBackup+: BackupWorker: watermark advanced for SMS to 1797981015308
+12-22 17:10:36.275  3320  3626 V SMSBackup+: BackupWorker: backing up: CursorAndType{type=SMS, cursor=android.content.ContentResolver$CursorWrapperInner@d2639b4}
+12-22 17:10:36.276  3320  3626 V SMSBackup+: BackupWorker: sending 1 SMS message(s) to server.
+12-22 17:10:36.278  3320  3320 V SMSBackup+: backupStateChanged:BackupState{currentSyncedItems=9, itemsToSync=15, backupType=MANUAL, exception=null, state=BACKUP}
+12-22 17:10:36.917  3320  3626 D SMSBackup+: BackupWorker: watermark advanced for SMS to 1797981015678
+12-22 17:10:36.918  3320  3626 V SMSBackup+: BackupWorker: backing up: CursorAndType{type=SMS, cursor=android.content.ContentResolver$CursorWrapperInner@d2639b4}
+12-22 17:10:36.918  3320  3626 V SMSBackup+: BackupWorker: sending 1 SMS message(s) to server.
+12-22 17:10:36.920  3320  3320 V SMSBackup+: backupStateChanged:BackupState{currentSyncedItems=10, itemsToSync=15, backupType=MANUAL, exception=null, state=BACKUP}
+12-22 17:10:37.553  3320  3626 D SMSBackup+: BackupWorker: watermark advanced for SMS to 1797981015891
+12-22 17:10:37.554  3320  3626 V SMSBackup+: BackupWorker: backing up: CursorAndType{type=SMS, cursor=android.content.ContentResolver$CursorWrapperInner@d2639b4}
+12-22 17:10:37.555  3320  3626 V SMSBackup+: BackupWorker: sending 1 SMS message(s) to server.
+12-22 17:10:37.557  3320  3320 V SMSBackup+: backupStateChanged:BackupState{currentSyncedItems=11, itemsToSync=15, backupType=MANUAL, exception=null, state=BACKUP}
+12-22 17:10:38.200  3320  3626 D SMSBackup+: BackupWorker: watermark advanced for SMS to 1797981016119
+12-22 17:10:38.201  3320  3626 V SMSBackup+: BackupWorker: backing up: CursorAndType{type=SMS, cursor=android.content.ContentResolver$CursorWrapperInner@d2639b4}
+12-22 17:10:38.203  3320  3626 V SMSBackup+: BackupWorker: sending 1 SMS message(s) to server.
+12-22 17:10:38.204  3320  3320 V SMSBackup+: backupStateChanged:BackupState{currentSyncedItems=12, itemsToSync=15, backupType=MANUAL, exception=null, state=BACKUP}
+12-22 17:10:38.864  3320  3626 D SMSBackup+: BackupWorker: watermark advanced for SMS to 1797981016405
+12-22 17:10:38.865  3320  3626 V SMSBackup+: BackupWorker: backing up: CursorAndType{type=SMS, cursor=android.content.ContentResolver$CursorWrapperInner@d2639b4}
+12-22 17:10:38.866  3320  3626 V SMSBackup+: BackupWorker: sending 1 SMS message(s) to server.
+12-22 17:10:38.867  3320  3320 V SMSBackup+: backupStateChanged:BackupState{currentSyncedItems=13, itemsToSync=15, backupType=MANUAL, exception=null, state=BACKUP}
+12-22 17:10:39.871  3320  3626 D SMSBackup+: BackupWorker: watermark advanced for SMS to 1797981016631
+12-22 17:10:39.872  3320  3626 V SMSBackup+: BackupWorker: backing up: CursorAndType{type=SMS, cursor=android.content.ContentResolver$CursorWrapperInner@d2639b4}
+12-22 17:10:39.873  3320  3626 V SMSBackup+: BackupWorker: sending 1 SMS message(s) to server.
+12-22 17:10:39.874  3320  3320 V SMSBackup+: backupStateChanged:BackupState{currentSyncedItems=14, itemsToSync=15, backupType=MANUAL, exception=null, state=BACKUP}
+12-22 17:10:40.514  3320  3626 D SMSBackup+: BackupWorker: watermark advanced for SMS to 1797981016928
+12-22 17:10:40.515  3320  3626 I SMSBackup+: BackupWorker: backup complete, backedUp=15
+12-22 17:10:40.518  3320  3320 V SMSBackup+: backupStateChanged:BackupState{currentSyncedItems=15, itemsToSync=15, backupType=MANUAL, exception=null, state=BACKUP}
+12-22 17:10:40.524  3320  3393 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=2802e36e-dc93-4c5d-87a2-6e5a0bb25e0c, tags={ com.zegoggles.smssync.service.BackupWorker, MANUAL } ]
+12-22 17:10:40.533  3320  3320 I WM-SystemFgDispatcher: Stopping foreground service
+12-22 17:10:40.535  3320  3320 V SMSBackup+: backupStateChanged:BackupState{currentSyncedItems=0, itemsToSync=0, backupType=MANUAL, exception=null, state=FINISHED_BACKUP}
+12-22 17:10:40.537  3320  3626 W SMSBackup+: WorkManagerCancelCollector: error collecting cancel for MANUAL
+12-22 17:10:40.537  3320  3626 W SMSBackup+: kotlinx.coroutines.JobCancellationException: StandaloneCoroutine was cancelled; job=StandaloneCoroutine{Cancelling}@6f882d4

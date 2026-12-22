@@ -50,7 +50,8 @@ title: Make a cancelled backup or restore end as cancelled, not as an error line
 domain: modernization
 requirement_source: bug:BUG-024
 pipeline: ''
-updated_at: '2026-11-21T18:29:14.560Z'
+updated_at: '2026-12-22T22:51:59.485Z'
+current_build_phase: implementation
 ---
 
 # U-074: Make a Cancelled Backup or Restore End as Cancelled, Not as an Error Line and a Failure Result, by Deciding on the State of the Running Coroutine's Job, and Stop the Cancel Collector Warning on Every Normal Finish

@@ -1,0 +1,71 @@
+12-22 17:04:21.227  3320  3320 V SMSBackup+: enableOrDisableComponent(true, SmsBroadcastReceiver)
+12-22 17:04:21.228  3320  3320 V SMSBackup+: enableOrDisableComponent(true, BootReceiver)
+12-22 17:04:22.095  3320  3320 V SMSBackup+: onReceive(android.app.ReceiverRestrictedContext@33e427e,Intent { act=android.intent.action.MY_PACKAGE_REPLACED flg=0x4000010 pkg=com.zegoggles.smssync cmp=com.zegoggles.smssync/.receiver.PackageReplacedReceiver (has extras) })
+12-22 17:04:22.095  3320  3320 D SMSBackup+: now installed version: 1602
+12-22 17:04:22.097  3320  3320 V SMSBackup+: autoBackupSettingsChanged()
+12-22 17:04:22.097  3320  3320 V SMSBackup+: enableOrDisableComponent(true, SmsBroadcastReceiver)
+12-22 17:04:22.101  3320  3320 V SMSBackup+: enableOrDisableComponent(true, BootReceiver)
+12-22 17:04:22.115  3320  3320 D SMSBackup+: WorkManagerScheduler.cancelRegular: cancelled REGULAR
+12-22 17:04:22.115  3320  3320 D SMSBackup+: WorkManagerScheduler.cancelAll: cancelled REGULAR + CONTENT_TRIGGER
+12-22 17:04:22.229  3320  3320 D SMSBackup+: WorkManagerScheduler.scheduleRegular: enqueued REGULAR with interval=7200s, network=CONNECTED
+12-22 17:04:22.230  3320  3320 D SMSBackup+: WorkManagerScheduler.scheduleContentTrigger: enqueued CONTENT_TRIGGER
+12-22 17:04:22.304  3320  3320 V SMSBackup+: backupStateChanged:BackupState{currentSyncedItems=0, itemsToSync=0, backupType=UNKNOWN, exception=null, state=INITIAL}
+12-22 17:04:22.323  3320  3320 W SMSBackup+: CredentialMigrationGate.awaitIfNeeded() called on main thread — skipping await to prevent ANR. Migration may not yet be complete.
+12-22 17:04:22.431  3320  3387 D SMSBackup+: CredentialMigrationGate: migration gate signalled
+12-22 17:04:23.025  3320  3626 D SMSBackup+: BackupWorker.doWork: starting backup, type=INCOMING, attempt=1
+12-22 17:04:23.035  3320  3627 D SMSBackup+: BackupWorker.doWork: starting backup, type=REGULAR, attempt=0
+12-22 17:04:23.284  3320  3626 V SMSBackup+: whitelisted ids for backup: null
+12-22 17:04:23.284  3320  3627 V SMSBackup+: whitelisted ids for backup: null
+12-22 17:04:23.302  3320  3627 V SMSBackup+: getItemsForDataType(type=SMS, max=-1)
+12-22 17:04:23.305  3320  3626 V SMSBackup+: getItemsForDataType(type=SMS, max=-1)
+12-22 17:04:23.452  3320  3320 V SMSBackup+: onChange(false, content://sms/raw/1)
+12-22 17:04:23.513  3320  3626 I SMSBackup+: BackupItemsFetcher: look-back seeded 4 SMS already on the phone (upgrade)
+12-22 17:04:23.513  3320  3627 I SMSBackup+: BackupItemsFetcher: look-back seeded 4 SMS already on the phone (upgrade)
+12-22 17:04:23.584  3320  3626 V SMSBackup+: getItemsForDataType(type=MMS, max=-1)
+12-22 17:04:23.607  3320  3626 I SMSBackup+: BackupWorker: nothing to backup
+12-22 17:04:23.610  3320  3627 V SMSBackup+: getItemsForDataType(type=MMS, max=-1)
+12-22 17:04:23.625  3320  3393 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=939eb74d-383a-402d-8428-b52996021976, tags={ com.zegoggles.smssync.service.BackupWorker, INCOMING } ]
+12-22 17:04:23.659  3320  3627 I SMSBackup+: BackupWorker: nothing to backup
+12-22 17:04:24.051  3320  3536 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=7346d727-f4ee-4002-b9bb-32ba531b7d41, tags={ com.zegoggles.smssync.service.BackupWorker, REGULAR } ]
+12-22 17:04:26.381  3320  3320 V SMSBackup+: onChange(false, content://sms/raw)
+12-22 17:04:36.370  3320  3320 V SMSBackup+: onChange(false, content://sms/15)
+12-22 17:04:46.827  3320  4498 D SMSBackup+: BackupTriggerWorker.doWork: content-URI trigger fired; enqueueing delayed incoming backup with initialDelay=60s
+12-22 17:04:46.846  3320  4498 D SMSBackup+: WorkManagerScheduler.scheduleIncoming: enqueued INCOMING with delay=60s, network=CONNECTED
+12-22 17:04:46.937  3320  3536 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=2ec838cb-4f46-4887-867f-1441a227df90, tags={ com.zegoggles.smssync.worker.BackupTriggerWorker, CONTENT_TRIGGER } ]
+12-22 17:05:46.864  3320  3627 D SMSBackup+: BackupWorker.doWork: starting backup, type=INCOMING, attempt=0
+12-22 17:05:46.865  3320  3627 V SMSBackup+: whitelisted ids for backup: null
+12-22 17:05:46.865  3320  3627 V SMSBackup+: getItemsForDataType(type=SMS, max=-1)
+12-22 17:05:46.885  3320  3627 V SMSBackup+: getItemsForDataType(type=MMS, max=-1)
+12-22 17:05:46.892  3320  3627 I SMSBackup+: BackupWorker: starting backup (1 messages)
+12-22 17:05:48.012  3320  3627 V SMSBackup+: BackupWorker: backing up: CursorAndType{type=SMS, cursor=android.content.ContentResolver$CursorWrapperInner@cf765a4}
+12-22 17:05:48.050  3320  3627 V SMSBackup+: Looked up unknown address: 5550100
+12-22 17:05:48.073  3320  3627 V SMSBackup+: BackupWorker: sending 1 SMS message(s) to server.
+12-22 17:05:50.932  3320  3627 D SMSBackup+: BackupWorker: watermark advanced for SMS to 1797980665304
+12-22 17:05:50.934  3320  3627 I SMSBackup+: BackupWorker: backup complete, backedUp=1
+12-22 17:05:50.941  3320  3537 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=ad14da70-d9d5-42f1-a9db-35ccb3e318ad, tags={ com.zegoggles.smssync.service.BackupWorker, INCOMING } ]
+12-22 17:06:22.788  3320  3320 V SMSBackup+: onChange(false, content://sms/raw/2)
+12-22 17:06:23.009  3320  3320 V SMSBackup+: onChange(false, content://sms/raw)
+12-22 17:06:23.301  3320  3320 V SMSBackup+: onChange(false, content://sms/16)
+12-22 17:08:23.212  3320  3320 V SMSBackup+: user requested sync
+12-22 17:08:23.242  3320  3320 D SMSBackup+: WorkManagerScheduler.scheduleManual: enqueued MANUAL with Constraints.NONE
+12-22 17:08:23.243  3320  3320 D SMSBackup+: MainViewModel.startBackup: enqueued MANUAL via scheduleManual, uniqueWork=MANUAL
+12-22 17:08:23.304  3320  3536 I WM-Processor: Moving WorkSpec (8ef8b792-60da-4f8a-83a3-b0877db85047) to the foreground
+12-22 17:08:23.315  3320  3627 D SMSBackup+: BackupWorker.doWork: starting backup, type=MANUAL, attempt=0
+12-22 17:08:23.315  3320  3320 I WM-SystemFgDispatcher: Started foreground service Intent { act=ACTION_START_FOREGROUND xflg=0x4 cmp=com.zegoggles.smssync/androidx.work.impl.foreground.SystemForegroundService (has extras) }
+12-22 17:08:23.316  3320  3627 V SMSBackup+: whitelisted ids for backup: null
+12-22 17:08:23.316  3320  3627 V SMSBackup+: getItemsForDataType(type=SMS, max=-1)
+12-22 17:08:23.336  3320  3627 V SMSBackup+: getItemsForDataType(type=MMS, max=-1)
+12-22 17:08:23.346  3320  3627 I SMSBackup+: BackupWorker: starting backup (1 messages)
+12-22 17:08:23.350  3320  3320 V SMSBackup+: backupStateChanged:BackupState{currentSyncedItems=0, itemsToSync=0, backupType=MANUAL, exception=null, state=LOGIN}
+12-22 17:08:24.979  3320  3627 V SMSBackup+: BackupWorker: backing up: CursorAndType{type=SMS, cursor=android.content.ContentResolver$CursorWrapperInner@44d3a5c}
+12-22 17:08:24.983  3320  3320 V SMSBackup+: backupStateChanged:BackupState{currentSyncedItems=0, itemsToSync=0, backupType=MANUAL, exception=null, state=CALC}
+12-22 17:08:25.053  3320  3627 V SMSBackup+: Looked up unknown address: 5550100
+12-22 17:08:25.054  3320  3627 V SMSBackup+: BackupWorker: sending 1 SMS message(s) to server.
+12-22 17:08:31.769  3320  3627 D SMSBackup+: BackupWorker: watermark advanced for SMS to 1797980782966
+12-22 17:08:31.770  3320  3627 I SMSBackup+: BackupWorker: backup complete, backedUp=1
+12-22 17:08:31.775  3320  3393 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=8ef8b792-60da-4f8a-83a3-b0877db85047, tags={ com.zegoggles.smssync.service.BackupWorker, MANUAL } ]
+12-22 17:08:31.780  3320  3320 I WM-SystemFgDispatcher: Stopping foreground service
+12-22 17:08:31.785  3320  3320 V SMSBackup+: backupStateChanged:BackupState{currentSyncedItems=1, itemsToSync=1, backupType=MANUAL, exception=null, state=BACKUP}
+12-22 17:08:31.787  3320  3320 V SMSBackup+: backupStateChanged:BackupState{currentSyncedItems=0, itemsToSync=0, backupType=MANUAL, exception=null, state=FINISHED_BACKUP}
+12-22 17:08:31.791  3320  3627 W SMSBackup+: WorkManagerCancelCollector: error collecting cancel for MANUAL
+12-22 17:08:31.791  3320  3627 W SMSBackup+: kotlinx.coroutines.JobCancellationException: StandaloneCoroutine was cancelled; job=StandaloneCoroutine{Cancelling}@6078154

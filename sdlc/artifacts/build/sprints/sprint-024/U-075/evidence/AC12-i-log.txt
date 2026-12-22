@@ -1,0 +1,17 @@
+12-22 17:11:17.303  3320  3320 V SMSBackup+: onChange(false, content://sms/raw/18)
+12-22 17:11:17.466  3320  3320 V SMSBackup+: onChange(false, content://sms/raw)
+12-22 17:11:17.624  3320  3320 V SMSBackup+: onChange(false, content://sms/32)
+12-22 17:20:44.870  3320  6074 D SMSBackup+: BackupTriggerWorker.doWork: content-URI trigger fired; enqueueing delayed incoming backup with initialDelay=60s
+12-22 17:20:44.871  3320  6074 D SMSBackup+: WorkManagerScheduler.scheduleIncoming: enqueued INCOMING with delay=60s, network=CONNECTED
+12-22 17:20:44.886  3320  3536 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=2ec838cb-4f46-4887-867f-1441a227df90, tags={ com.zegoggles.smssync.worker.BackupTriggerWorker, CONTENT_TRIGGER } ]
+12-22 17:21:45.525  3320  3626 D SMSBackup+: BackupWorker.doWork: starting backup, type=INCOMING, attempt=0
+12-22 17:21:45.531  3320  3626 V SMSBackup+: whitelisted ids for backup: null
+12-22 17:21:45.532  3320  3626 V SMSBackup+: getItemsForDataType(type=SMS, max=-1)
+12-22 17:21:45.552  3320  3626 V SMSBackup+: getItemsForDataType(type=MMS, max=-1)
+12-22 17:21:45.556  3320  3626 I SMSBackup+: BackupWorker: starting backup (1 messages)
+12-22 17:21:46.622  3320  3626 V SMSBackup+: BackupWorker: backing up: CursorAndType{type=SMS, cursor=android.content.ContentResolver$CursorWrapperInner@ccd5a0b}
+12-22 17:21:46.637  3320  3626 V SMSBackup+: Looked up unknown address: 5550100
+12-22 17:21:46.639  3320  3626 V SMSBackup+: BackupWorker: sending 1 SMS message(s) to server.
+12-22 17:21:50.789  3320  3626 D SMSBackup+: BackupWorker: watermark advanced for SMS to 1797981067426
+12-22 17:21:50.792  3320  3626 I SMSBackup+: BackupWorker: backup complete, backedUp=1
+12-22 17:21:50.797  3320  3393 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=01a1181b-3840-4a0c-8d54-0ff326676c34, tags={ com.zegoggles.smssync.service.BackupWorker, INCOMING } ]

@@ -1647,7 +1647,7 @@ and is to be removed by its own story (product owner's
 |---|------|----------------|-----|-----|
 | X-3 | Story U-075 closes | DES-014, row 16-1, third cell (as written by E-7) | the whole cell text of E-7 | "WorkManager runs on JobScheduler. Automatic backups (incoming, regular, after a restart, the `BACKUP` broadcast) run as ordinary jobs under the job quota, and only work the user starts (manual backup, Skip, restore) asks for a `dataSync` foreground service; a refused start continues without it (U-075; CR-017, Amendment 2)" |
 
-No version step (a design cell). X-3 is independent of X-1 and X-2.
+No version step (a design cell). X-3 is independent of X-1 and X-2. **Applied 2026-12-22 at the close of story U-075.**
 
 ### The foreground search (what else was checked)
 

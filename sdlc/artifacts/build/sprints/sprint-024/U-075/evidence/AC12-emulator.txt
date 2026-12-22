@@ -1,0 +1,84 @@
+U-075 AC-12: emulator check by the orchestrator, by the plan's section 9 (iteration 2 with Amendment A1)
+Date: 2026-12-22, start of the run 23:03:57 UTC. Times below are device time (month-day hour:minute:second).
+
+== Devices and build ==
+AVD Pixel_9_Pro, serial emulator-5554, SDK 36 (Android 16). AVD Pixel_API_24, SDK 24, for step (vi). Pixel_10_Pro was not started or touched.
+APK: the debug build of the developer's final gate, SHA-256 95e01dd82c4cb017d99470f656d647f558e490260c2734c74480a5741f5a77b1 (equal to the hand-off).
+Deviation: the APK was installed from a copy taken before QA's gate run started (same SHA-256), because QA's Gradle run could rewrite the file under app/build during the check.
+Set-up lines (read only; nothing but the app's own state was changed):
+  utc=2026-12-22 23:03:57
+  36
+  --- before install
+  versionCode=1602 minSdk=24 targetSdk=35
+  lastUpdateTime=2026-11-21 10:21:39
+  android.permission.POST_NOTIFICATIONS: granted=true, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+  95e01dd82c4cb017d99470f656d647f558e490260c2734c74480a5741f5a77b1
+  Success
+  --- after install
+  versionCode=1602 minSdk=24 targetSdk=35
+  lastUpdateTime=2026-12-22 17:04:01
+  android.permission.POST_NOTIFICATIONS: granted=true, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+  whitelist-count=0
+  bucket=50
+  whitelist-count=0 means: no battery-optimisation exemption. bucket=50 at the first read: the app had not been opened since the emulator's start; opening it for step (iii) moved it to bucket 10 (read after step (i)).
+
+== Incident at the start (not part of any step) ==
+After the boot the emulator showed the system dialog "System UI isn't responding" (the machine was busy with QA's gate run; load average 16.9 on the device). The orchestrator pressed "Wait" once. No setting was changed. Because of it the first test SMS's trigger and its delayed incoming backup had run before the Backup button could be pressed (below).
+
+== (iii) Manual backup, on screen ==
+Attempt 1 (D3 = 12-22 17:04:19): app opened, test SMS sent 17:04, trigger fired 17:04:46, the delayed INCOMING ran on screen 17:05:46 (SUCCESS, backedUp=1, no "Moving WorkSpec ... to the foreground" line: an automatic run does not ask, even on screen). A second test SMS was sent 17:06:22; no trigger line within 120 s (the trigger fires at most once per fifteen minutes: BUG-025, mechanism 1). Backup pressed 17:08:23.
+  type=MANUAL start=12-22_17:08:23.315 tid=3627 id=8ef8b792-60da-4f8a-83a3-b0877db85047 result=SUCCESS moved=1 watermark=1 backedUp=1 nothing=0 unrecoverable=0 unrecoverable-cancel=0 refused-warn=0 defect=0 svc-refusal=0
+  dump=ok records=0 id1=0 id1-channel=False id1-title-backing-up=False
+  service record at the start: isForeground=true foregroundId=1 types=0x00000001 foregroundNoti=Notification(channel=sms_backup_plus ...)
+  Outcome of attempt 1: NOT CONCLUSIVE by the plan's rule (the run line passes; the notification list read at the start held no record of the app, although the service record shows the foreground service with the app's notification).
+  Also recorded from attempt 1, the first INCOMING after D3 (left over from before the install, ran at the app's start, on screen): type=INCOMING start=12-22_17:04:23.025 tid=3626 id=939eb74d-383a-402d-8428-b52996021976 result=SUCCESS moved=0 watermark=0 backedUp=none nothing=1 unrecoverable=0 unrecoverable-cancel=0 refused-warn=0 defect=0 svc-refusal=0
+Attempt 2, the plan's one repeat (D3c = 12-22 17:10:12), with one deviation: 15 test SMS instead of one, so that the run lasts longer, and the notification list read twice (at the start, and 11 s later). Backup pressed 17:10:20.
+  type=MANUAL start=12-22_17:10:20.482 tid=3626 id=2802e36e-dc93-4c5d-87a2-6e5a0bb25e0c result=SUCCESS moved=1 watermark=15 backedUp=15 nothing=0 unrecoverable=0 unrecoverable-cancel=0 refused-warn=0 defect=0 svc-refusal=0
+  at the start: dump=ok records=1 id1=1 id1-channel=True id1-title-backing-up=True
+  11 s later:   dump=ok records=1 id1=1 id1-channel=True id1-title-backing-up=True
+  service record: isForeground=true foregroundId=1 types=0x00000001 foregroundNoti=Notification(channel=sms_backup_plus shortcut=null contentView=null vibrate=null
+  notification extract: NotificationRecord(... pkg=com.zegoggles.smssync user=UserHandle{0} id=1 tag=null importance=3 ...: Notification(channel=sms_backup_plus ...); android.title=String (Backing up)
+  Outcome: PASS (start, result=SUCCESS, moved=1, refused-warn=0, defect=0; notification id 1 on the app's channel with the title "Backing up").
+
+== (i) Incoming backup, off screen ==
+D1 = 12-22 17:11:00.000; Home pressed, HOME_T = 12-22 17:11:04.000; test SMS sent, SMS_T = 12-22 17:11:07.000.
+Top activity after Home:      topResumedActivity=ActivityRecord{147870164 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t5}
+Top activity at the start:    topResumedActivity=ActivityRecord{147870164 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t5}
+First wait (450 s) ended without a start, as expected under BUG-025 mechanism 1 (previous trigger 17:04:46; next one possible about fifteen minutes later). Trigger fired 17:20:44; INCOMING enqueued with delay=60s.
+  type=INCOMING start=12-22_17:21:45.525 tid=3626 id=01a1181b-3840-4a0c-8d54-0ff326676c34 result=SUCCESS moved=0 watermark=1 backedUp=1 nothing=0 unrecoverable=0 unrecoverable-cancel=0 refused-warn=0 defect=0 svc-refusal=0
+  from Home to the start: seconds=641.525 (rule: at least 58)
+  notification list at the start: dump=ok records=0 id1=0 id1-channel=False id1-title-backing-up=False (the same tool parsed the app's record in step (iii), attempt 2)
+  process state at the start: curProcState=8 mRepProcState=8 setProcState=8 lastStateTime=-180ms (2 would be TOP)
+  service lines at the start: none with isForeground=true (no SystemForegroundService record)
+  which scheduler: JobScheduler (the scheduler dump at the start lists the app's SystemJobService job #37 in an active slot)
+  lines of the app's process that contain ForegroundServiceStartNotAllowedException: 0; lines of the whole log: 0
+  Outcome: PASS (off-screen rule met; start; result=SUCCESS; moved=0; watermark=1; backedUp=1; refused-warn=0; defect=0; svc-refusal=0; no notification with id 1; no foreground service).
+  For comparison: on 2026-11-21 the same steps on the same emulator, with the build before this story, ended in WorkManager's error line with ForegroundServiceStartNotAllowedException and no start line (BUG-029).
+
+== (ii) Boot backup, the app never opened ==
+Emulator stopped and started cold (-no-snapshot-load). Boot completed, BOOT_T = 12-22 17:23:07.000. The app was not opened and the screen not touched.
+  12-22 17:23:20.468  3289  3289 D SMSBackup+: WorkManagerScheduler.scheduleBootup: enqueued bootup REGULAR with 60s delay
+  Two waits of 450 s (to 17:39:07): no start.
+  type=REGULAR start=none tid=none id=none result=none moved=0 watermark=0 backedUp=none nothing=0 unrecoverable=0 unrecoverable-cancel=0 refused-warn=0 defect=0 svc-refusal=0
+  standby bucket after the boot and at the end: 50 (NEVER)
+  the bootup job in the scheduler dump: Required constraints: TIMING_DELAY CONNECTIVITY FLEXIBILITY; Unsatisfied constraints: CONNECTIVITY WITHIN_QUOTA; Standby bucket: NEVER; Ready: false
+  the trigger job: Unsatisfied constraints: TIMING_DELAY CONTENT_TRIGGER WITHIN_QUOTA; Standby bucket: NEVER
+  Outcome: NOT REACHED: held by the system's job quota (BUG-025, mechanism 2); CONNECTIVITY was also shown as unsatisfied for the held job. Not a pass and not a fail: defect=0, no FAILURE line, and no line with ForegroundServiceStartNotAllowedException in the whole log since boot. The boot case rests on step (i) and on the unit tests of AC-3.
+
+== (iv) No refusal off screen ==
+Assessed over the off-screen runs observed: (i)'s INCOMING run only ((ii) did not start).
+  refused-warn=0 defect=0 svc-refusal=0; bare class name in the app's process lines: 0.
+  Outcome: PASS.
+
+== (v) ==
+Not run: needs a system setting (ruling SC-3).
+
+== (vi) Android 7.0, AVD Pixel_API_24 ==
+SDK 24. The same APK installed over the existing one: Success (D6 = 12-22 17:40:32.000). dex2oat ran at install ("dex2oat took 1.697s"). Lines since D6 that match ForegroundRefusal|WorkerForegroundKt|VerifyError|failed verification|NoClassDefFoundError: 0. FATAL EXCEPTION lines: 0. The app opened (MainActivity resumed).
+Backup pressed 17:41:04 ("user requested sync"): the dialog "Login information: You need to set your username and password first." opened; no worker started within 60 s. Nothing was pressed in the dialog.
+  Outcome: install-time verification and launch: clean. The helper itself: NOT RUN: needs the owner to enter the app password (ruling SC-2). The proof for Android below 12 stays the unit test at API 24 and the dex checks; the release build's check is the dex evidence of the implementation log (row D25) as read by code review and QA, the release APK was not installed (unsigned; signing it with a debug key for a local run was not done).
+
+== Summary ==
+(iii) PASS on the repeat. (i) PASS. (ii) not reached (job quota). (iv) PASS over (i). (v) not run. (vi) install and launch clean; helper not run.
+Not proven by this check: a refused manual run on a device; Android 11 to 15; a physical device and vendor background restrictions; the stop of a long automatic run; the boot backup when the quota lets it run; the helper on a real Android version below 12.
+No screenshot was taken. Two UI dumps were read to find the Backup button and one to read the dialog's text; all were deleted from the work folder. Raw logs and dumps stay outside the repository.

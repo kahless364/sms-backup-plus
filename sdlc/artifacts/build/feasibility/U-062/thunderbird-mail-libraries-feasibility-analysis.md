@@ -2690,3 +2690,27 @@ Recorder: Orchestrator.
 | 104 | Plans and the depth gate's form | Two plans failed the depth check today on form alone: they named no established pattern, anti-pattern or source and did not say that none applies | From now on the planner's brief asks for that short section in every plan, so that the gate judges substance | Depth-check gates of U-076 and U-079 | Not applicable |
 
 Recorder: Orchestrator.
+
+### Record 31 — 2026-12-22 (story U-075 closed: an automatic backup now runs with the app off screen; the plans of five later stories are through their gates)
+
+**Story U-075 (the fix for BUG-029) is closed.** Implementation commit `e38da720`; 827 to 845 tests; code review, security review and QA pass. The device check on the Android 16 emulator: 641 seconds after the app was left, an incoming SMS started a backup that ran as an ordinary job and uploaded the message, with no foreground request and no refusal; the same steps failed on 2026-11-21. A manual backup on screen still runs in the foreground with its notification. The boot backup with the app never opened was not reached: after a cold boot the system held the app's jobs (standby bucket NEVER, quota and connectivity unsatisfied) for the whole fifteen-minute window. That is the subject of BUG-025 and is not reported as passed. BUG-029 is done. Close-out edit X-3 of change record CR-017 is applied.
+
+**Plans.** U-079 and U-080 passed their gates (each at iteration 1 with one amendment). The plan of U-071 received Amendment A3 for the month's changes and passed its re-checks after one correction. With U-074 and U-076, five stories now wait for their builds with plans that are through the gates.
+
+**Rulings by the orchestrator under Record 12** (continuing Records 13 to 30):
+
+| # | Subject | Question | Ruling | On whose recommendation | To reverse it |
+|---|---------|----------|--------|-------------------------|---------------|
+| 105 | U-075, the release build | The planned check found the reference to the Android 12 exception class not in the holder class but in a class the code shrinker made for it | Accepted on the bytecode as read by code review and QA: code that loads on Android 7 to 11 does not name the class. The release APK was not installed on the Android 7.0 emulator; the record cites the dex evidence, not only that the APK is unsigned | Code Reviewer, QA Analyst | Sign the release APK with a debug key and run it on the Android 7.0 emulator |
+| 106 | U-075, device step (iii) | The first attempt's notification list held no record of the app; the plan allows one repeat | The repeat used 15 test SMS instead of one and read the list twice; it passed at the first reading. The first attempt stays recorded as not conclusive. The orchestrator's first guess, that the platform delays such notifications by ten seconds, was not confirmed and is not claimed | Orchestrator; QA Analyst (the deviations do not weaken the step) | Not applicable |
+| 107 | U-075, a system dialog on the emulator | "System UI isn't responding" appeared after the boot while the machine was busy with QA's gate run | "Wait" was pressed once. It is not a setting. Recorded in the evidence. Device checks are not started while a Gradle run is going on | Orchestrator | Not applicable |
+| 108 | U-075, AC-12 with step (ii) not reached | Whether the criterion passes | Yes, as the story foresaw: the boot case rests on step (i) and the unit tests, and is listed as not verified on a device. It is observed again in story U-073's device checks, after U-076 | QA Analyst | Not applicable |
+| 109 | Ruling 61 | Device steps had to keep the app on screen until BUG-029 was fixed | Ended with this close. Steps that depend on when the system starts a job still meet BUG-025 | Orchestrator | Not applicable |
+| 110 | Findings of U-075's reviews | Where they go | BUG-032, low severity, seven items. Two wait for the product owner: whether a backup started by another app honours "Require Wifi", and whether a failed automatic backup raises a notification | Security Reviewer, Code Reviewer | Not applicable |
+| 111 | U-071, Amendment A3 | (a) Whether the version targets move, a month after planning; (b) two story sentences overtaken by rulings 80 and 84; (c) whether the depth check is repeated | (a) No: the requirement, the story and the design all say "on the planning date"; newer releases are for a later refresh story. (b) Read as ruled; noted in the story for QA; the design text is corrected with the next change record. (c) No: the amendment changes commands and the start state, not the design | Solution Architect (the plan); contract-verification gate | The owner asks for the newest versions at build time: the plan is re-resolved before its build |
+
+**Open for the product owner, not blocking:** the two questions of BUG-032; PO-E, PO-F, PO-H, PO-L as before.
+
+**Next:** the build of story U-080 (test only), the close of sprint 024, then sprint 025 in its order: U-074, U-079, U-071, U-072, U-076, U-077, U-078, U-073.
+
+Recorder: Orchestrator.

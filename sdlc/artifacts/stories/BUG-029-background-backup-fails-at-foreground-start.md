@@ -1,6 +1,6 @@
 ---
 type: bug
-status: ready
+status: done
 artifact_type: bug
 severity: high
 priority: high
@@ -49,7 +49,8 @@ id: BUG-029
 title: Every automatic backup that starts while the app is not on screen fails at once on Android 12 and later, because the worker's first statement asks for a foreground service and the system refuses
 domain: build
 origin: qa
-updated_at: '2026-11-21T16:14:43.452Z'
+updated_at: '2026-12-22T23:45:54.174Z'
+resolution: done
 ---
 
 # BUG-029: Every automatic backup that starts while the app is not on screen fails at once on Android 12 and later, because the worker's first statement asks for a foreground service and the system refuses
@@ -462,6 +463,8 @@ Run Gradle in a shell without `MSYS_NO_PATHCONV`. Compare files with `git diff -
 
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
+
+**Fixed by story U-075, closed 2026-12-22** (commit `e38da720`; `sdlc/artifacts/build/sprints/sprint-024/U-075-automatic-backup-runs-when-the-app-is-off-screen.md`, "Review Findings"). On the Android 16 emulator an incoming backup that started 641 seconds after the app was left ran and uploaded its message, with no foreground request and no refusal line. The boot backup with the app never opened was not reached in the device check (held by the system's job quota, BUG-025) and is not verified on a device; nor is a refused manual backup or restore.
 
 ## Notes
 
