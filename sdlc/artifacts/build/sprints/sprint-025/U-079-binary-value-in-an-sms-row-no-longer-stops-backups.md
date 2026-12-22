@@ -1,6 +1,6 @@
 ---
 type: story
-status: planned
+status: in-progress
 sprint: '025'
 artifact_type: user-story
 priority: medium
@@ -36,7 +36,7 @@ title: An SMS row with a binary value in its address or body no longer stops eve
 pipeline: ''
 domain: modernization
 requirement_source: bug:BUG-031
-updated_at: '2026-12-22T22:17:43.594Z'
+updated_at: '2026-12-22T22:19:20.085Z'
 ---
 
 # U-079: An SMS Row With a Binary Value in Its Address or Body No Longer Stops Every Backup; the Row Is Backed Up Once With the Text "[BLOB]", as Before Story U-070
