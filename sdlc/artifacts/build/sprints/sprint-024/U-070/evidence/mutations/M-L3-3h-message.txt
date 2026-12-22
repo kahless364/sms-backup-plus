@@ -1,0 +1,39 @@
+ac4_lookBackIsSixHours :: com.google.common.truth.ComparisonFailureWithFacts: expected: 21600000
+but was : 10800000
+seedQuery_sameBounds_noGroupClause_keyColumnsOnly :: com.google.common.truth.AssertionErrorWithFacts: missing (1)   : 1699978400000
+unexpected (1): 1699989200000
+---
+expected      : [1699978400000, 1700000000000, 3]
+but was       : [1699989200000, 1700000000000, 3]
+windowQuery_selectsWBelowTheWatermark_draftsExcluded_sortedByDate_noLimit :: com.google.common.truth.AssertionErrorWithFacts: missing (1)   : 1699978400000
+unexpected (1): 1699989200000
+---
+expected      : [1699978400000, 1700000000000, 3]
+but was       : [1699989200000, 1700000000000, 3]
+ac11_backupOfOnlyAnOlderLateRow_neverLowersTheWatermark :: com.google.common.truth.ComparisonFailureWithFacts: value of    : iterable.size()
+expected    : 1
+but was     : 0
+iterable was: []
+ac5_lateRowAtWMinus1msBelowTheWatermark_isUploaded :: com.google.common.truth.AssertionErrorWithFacts: missing (1): 2
+---
+expected   : [2]
+but was    : []
+ac3_lateDraftAndOutOfGroupNotUploaded_inGroupUploaded_windowCarriesTheSameClauses :: com.google.common.truth.AssertionErrorWithFacts: missing (1)   : 1699978400000
+unexpected (1): 1699989200000
+---
+expected      : [1699978400000, 1700000000000, 3]
+but was       : [1699989200000, 1700000000000, 3]
+ac20_pruning_entryWMinus1msBelowKeptAndSuppresses_entryExactlyWBelowRemoved :: com.google.common.truth.AssertionErrorWithFacts: missing (1): 1699978400001
+---
+expected   : [1699978400001, 1700000000000]
+but was    : [1700000000000]
+race_restoreRecordsAndInsertsWhileTheQueriesRun_restoredRowsNotUploaded :: com.google.common.truth.AssertionErrorWithFacts: SMS queries: [content://sms [date > -1 AND type <> 3] sort=date returned=[1], content://sms [date > 1699989200000 AND date <= 1700000000000 AND type <> 3] sort=date returned=[3, 1], content://sms [date > 1700000000000 AND type <> 3] sort=date returned=[4]]
+missing (1): 2
+---
+expected   : [2]
+but was    : []
+ac2a_limitN_nPlusOneLate_firstRunUploadsN_nextRunUploadsTheLast :: com.google.common.truth.AssertionErrorWithFacts: missing (1)   : 4
+unexpected (1): 2
+---
+expected      : [4, 3]
+but was       : [3, 2]

@@ -1,0 +1,3 @@
+entry_isTheDateAndAStableDigest_ofLengthPrefixedFields :: com.google.common.truth.ComparisonFailureWithFacts: value of: entryOf(...)
+expected: 1700000000000:d6a72b9c218f03eb
+but was : 1700000000000:e5afc97e664cb3c0

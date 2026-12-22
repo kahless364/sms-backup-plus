@@ -1,0 +1,46 @@
+2026-11-21T16:31:17Z
+fd70325ac851febe8447e428ed0192a10710a89d
+sdlc/modernization-plan
+descendant-exit=0
+porcelain-end
+c12a2788 U-067: the workers' cancellation checks observe the running job (BUG-022)
+touch-log-end
+d7a69974 U-069: content-trigger worker enqueues the incoming backup through scheduleIncoming() (BUG-023)
+u069-end
+24:        minSdkVersion 24
+30:        reports.junitXml.required = true
+app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt:1
+app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt:2
+1
+BW 1
+BW 1
+BW 1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+exists=1 app/src/main/java/com/zegoggles/smssync/preferences/SmsBackupWindow.java
+exists=1 app/src/main/java/com/zegoggles/smssync/service/LateVisibleSmsCursor.java
+exists=1 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt
+exists=1 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsRegressionTest.kt
+exists=1 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsBackupTest.kt
+exists=1 app/src/test/java/com/zegoggles/smssync/service/SmsBackupRecordSizeTest.kt
+exists=1 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsSkipResetRestoreTest.kt
+exists=1 app/src/test/java/com/zegoggles/smssync/service/BackupQueryBuilderWindowTest.kt
+exists=1 app/src/test/java/com/zegoggles/smssync/preferences/SmsBackupWindowTest.kt
+771
+6
+foreign-app-end
+toolchainVersion=25
+eb535f5c9c384e639f5077ce8ed3bd0ad7af350d
+ffa9c57e90761dc56a5967e06b303e2d9080f81b
+1b3a456fba8a4bf73730e4479110c9caf48ea80d
+7275cbe1ca094b6249bbd7db931a571857425499
+67440bf54cf21c900e2834c275a5b0d9517ebf2e
+b578fd46bc1804af40b0591c6c87061de22099ce
+289a85a3439833eb86b2ee04e630b6d80b065291

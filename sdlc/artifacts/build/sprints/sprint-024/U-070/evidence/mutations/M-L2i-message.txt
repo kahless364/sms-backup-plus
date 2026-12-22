@@ -1,0 +1,27 @@
+seedQuery_sameBounds_noGroupClause_keyColumnsOnly :: com.google.common.truth.AssertionErrorWithFacts: missing (1)   : 1699978400000
+unexpected (1): -9223372036854775808
+---
+expected      : [1699978400000, 1700000000000, 3]
+but was       : [-9223372036854775808, 1700000000000, 3]
+windowQuery_selectsWBelowTheWatermark_draftsExcluded_sortedByDate_noLimit :: com.google.common.truth.AssertionErrorWithFacts: missing (1)   : 1699978400000
+unexpected (1): -9223372036854775808
+---
+expected      : [1699978400000, 1700000000000, 3]
+but was       : [-9223372036854775808, 1700000000000, 3]
+ac16_upgrade_firstBackupUploadsExactlyTheForwardRows_laterLateRowUploaded :: com.google.common.truth.AssertionErrorWithFacts: unexpected (1): 1
+---
+expected      : [4, 5]
+but was       : [1, 4, 5]
+ac5_rowExactlyWBelowTheWatermark_isNotReturnedByTheProvider :: com.google.common.truth.AssertionErrorWithFacts: expected not to contain: 2
+but was                : [2, 1]
+ac3_lateDraftAndOutOfGroupNotUploaded_inGroupUploaded_windowCarriesTheSameClauses :: com.google.common.truth.AssertionErrorWithFacts: missing (1)   : 1699978400000
+unexpected (1): -9223372036854775808
+---
+expected      : [1699978400000, 1700000000000, 3]
+but was       : [-9223372036854775808, 1700000000000, 3]
+ac20_pruning_entryWMinus1msBelowKeptAndSuppresses_entryExactlyWBelowRemoved :: com.google.common.truth.AssertionErrorWithFacts: expected to be empty
+but was: [com.zegoggles.smssync.service.AppendedMessage@6e1f2ed9]
+ac19_onlyRowsWithinWAreReturned_oneExtraQuery_noExtraServerCall :: com.google.common.truth.AssertionErrorWithFacts: expected to be empty
+but was: [checkSettings, openFolder, appendMessages, openFolder, appendMessages, closeFolders]
+ac12a_skip_everySmsVisibleAtSkip_isNeverUploaded :: com.google.common.truth.AssertionErrorWithFacts: expected to be empty
+but was: [com.zegoggles.smssync.service.AppendedMessage@7b2d30f3, com.zegoggles.smssync.service.AppendedMessage@33941ab7]

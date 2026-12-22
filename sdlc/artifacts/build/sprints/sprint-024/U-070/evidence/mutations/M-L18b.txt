@@ -1,0 +1,57 @@
+U063-DAEMON-JVM: java.version=25.0.5.1
+w: file:///<repo>/app/src/main/java/com/zegoggles/smssync/scheduler/WorkManagerScheduler.kt:80:5 This annotation is currently applied to the value parameter only, but in the future it will also be applied to field.
+SmsBackupWindowTest > afterAppend_sms_maxOfStoredAndConfirmed_oneCommit_markerOnlyWhenSafe FAILED
+    com.google.common.truth.AssertionErrorWithFacts at SmsBackupWindowTest.kt:92
+SmsBackupWindowTest > clearLastSyncData_removesTheRecordAndTheMarker FAILED
+    com.google.common.truth.AssertionErrorWithFacts at SmsBackupWindowTest.kt:102
+LateVisibleSmsSkipResetRestoreTest > ac12b_skip_smsHiddenAtSkipAndReleasedWithinW_isUploadedOnce FAILED
+    com.google.common.truth.AssertionErrorWithFacts at LateVisibleSmsSkipResetRestoreTest.kt:81
+LateVisibleSmsSkipResetRestoreTest > ac17_androidBackupToAnotherPhone_smsTheOldPhoneNeverUploaded_isUploaded FAILED
+    com.google.common.truth.AssertionErrorWithFacts at LateVisibleSmsSkipResetRestoreTest.kt:288
+LateVisibleSmsRegressionTest > ac1_lateVisibleSms_isUploadedOnceByTheNextBackup FAILED
+    com.google.common.truth.AssertionErrorWithFacts at LateVisibleSmsRegressionTest.kt:50
+LateVisibleSmsBackupTest > ac11_backupOfOnlyAnOlderLateRow_neverLowersTheWatermark FAILED
+    com.google.common.truth.ComparisonFailureWithFacts at LateVisibleSmsBackupTest.kt:268
+LateVisibleSmsRegressionTest > ac1_lateVisibleSms_afterBackupsInBetween_isUploadedOnce FAILED
+    com.google.common.truth.AssertionErrorWithFacts at LateVisibleSmsRegressionTest.kt:67
+LateVisibleSmsBackupTest > ac21_rowsTheConverterRejects_recordedAsExamined_lateSmsNotStarved_noLogin FAILED
+    com.google.common.truth.AssertionErrorWithFacts at LateVisibleSmsBackupTest.kt:445
+LateVisibleSmsBackupTest > ac16_upgrade_firstBackupUploadsExactlyTheForwardRows_laterLateRowUploaded FAILED
+    com.google.common.truth.AssertionErrorWithFacts at LateVisibleSmsBackupTest.kt:336
+LateVisibleSmsSkipResetRestoreTest > ac14c_lateRowBeforeARestoreThatRaisesTheWatermark_isUploaded FAILED
+    com.google.common.truth.AssertionErrorWithFacts at LateVisibleSmsSkipResetRestoreTest.kt:204
+LateVisibleSmsBackupTest > ac5_lateRowAtWMinus1msBelowTheWatermark_isUploaded FAILED
+    com.google.common.truth.AssertionErrorWithFacts at LateVisibleSmsBackupTest.kt:148
+LateVisibleSmsBackupTest > ac9_openFolderFails_nothingSaved_rowsUploadedByTheNextBackup FAILED
+    com.google.common.truth.AssertionErrorWithFacts at LateVisibleSmsBackupTest.kt:201
+LateVisibleSmsBackupTest > ic2_xoauthRetryPath_alsoRunsTheLookBack FAILED
+    com.google.common.truth.AssertionErrorWithFacts at LateVisibleSmsBackupTest.kt:500
+LateVisibleSmsBackupTest > ac9_loginFails_nothingSaved_rowsUploadedByTheNextBackup FAILED
+    com.google.common.truth.AssertionErrorWithFacts at LateVisibleSmsBackupTest.kt:201
+LateVisibleSmsBackupTest > ac3_lateDraftAndOutOfGroupNotUploaded_inGroupUploaded_windowCarriesTheSameClauses FAILED
+    com.google.common.truth.AssertionErrorWithFacts at LateVisibleSmsBackupTest.kt:132
+LateVisibleSmsBackupTest > ac2b_lateRowsCountAgainstTheLimit_mmsBudgetReducedByExactlyThatNumber FAILED
+    com.google.common.truth.ComparisonFailureWithFacts at LateVisibleSmsBackupTest.kt:87
+LateVisibleSmsBackupTest > ac2c_alreadyBackedUpWindowRows_areNotCountedAgainstTheLimit FAILED
+    com.google.common.truth.AssertionErrorWithFacts at LateVisibleSmsBackupTest.kt:105
+LateVisibleSmsBackupTest > ac10_deathAfterTheServerConfirmed_onlyThatMessageTwice_oneCommitPerRowCarriesBoth FAILED
+    com.google.common.truth.AssertionErrorWithFacts at LateVisibleSmsBackupTest.kt:245
+LateVisibleSmsBackupTest > ac22_logLinesCarryCountsOnly_noAddressOrBodyAnywhere FAILED
+    com.google.common.truth.ComparisonFailureWithFacts at LateVisibleSmsBackupTest.kt:466
+LateVisibleSmsBackupTest > ac7_runsWithALateRow_noRowIdentityOrTripleTwice FAILED
+    com.google.common.truth.ComparisonFailureWithFacts at LateVisibleSmsBackupTest.kt:175
+LateVisibleSmsBackupTest > ac9_cancelledDuringTheAppend_nothingSaved_rowsUploadedByTheNextBackup FAILED
+    com.google.common.truth.AssertionErrorWithFacts at LateVisibleSmsBackupTest.kt:201
+LateVisibleSmsBackupTest > ac9_appendFails_nothingSaved_rowsUploadedByTheNextBackup FAILED
+    com.google.common.truth.AssertionErrorWithFacts at LateVisibleSmsBackupTest.kt:201
+LateVisibleSmsBackupTest > race_restoreRecordsAndInsertsWhileTheQueriesRun_restoredRowsNotUploaded FAILED
+    com.google.common.truth.AssertionErrorWithFacts at LateVisibleSmsBackupTest.kt:532
+LateVisibleSmsBackupTest > ac19_onlyRowsWithinWAreReturned_oneExtraQuery_noExtraServerCall FAILED
+    com.google.common.truth.AssertionErrorWithFacts at LateVisibleSmsBackupTest.kt:405
+LateVisibleSmsBackupTest > ac2a_limitN_nPlusOneLate_firstRunUploadsN_nextRunUploadsTheLast FAILED
+    com.google.common.truth.AssertionErrorWithFacts at LateVisibleSmsBackupTest.kt:71
+49 tests completed, 25 failed
+> Task :app:testDebugUnitTest FAILED
+FAILURE: Build failed with an exception.
+BUILD FAILED in 3m 7s
+exit=1

@@ -1,0 +1,4 @@
+windowQuery_carriesTheForwardQuerysContactGroupClause :: com.google.common.truth.ComparisonFailureWithFacts: expected: date > ? AND date <= ? AND type <> ?  AND (type = 2 OR person IN (20))
+but was : date > ? AND date <= ? AND type <> ?
+ac3_lateDraftAndOutOfGroupNotUploaded_inGroupUploaded_windowCarriesTheSameClauses :: com.google.common.truth.ComparisonFailureWithFacts: expected: date > ? AND date <= ? AND type <> ?  AND (type = 2 OR person IN (70))
+but was : date > ? AND date <= ? AND type <> ?

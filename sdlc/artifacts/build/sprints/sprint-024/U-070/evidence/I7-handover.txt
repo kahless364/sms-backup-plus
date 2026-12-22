@@ -1,0 +1,95 @@
+pristine copies:
+BackupItemsFetcher.java
+BackupQueryBuilder.java
+BackupWorker.kt
+DataTypePreferences.java
+LateVisibleSmsCursor.java
+RestoreWorker.kt
+SmsBackupWindow.java
+blobs:
+SBW_NEW=warning: in the working copy of 'app/src/main/java/com/zegoggles/smssync/preferences/SmsBackupWindow.java', LF will be replaced by CRLF the next time Git touches it
+c48dcc5b0d386c5d803e3a7a2f1bb30077032f6a
+LVC_NEW=warning: in the working copy of 'app/src/main/java/com/zegoggles/smssync/service/LateVisibleSmsCursor.java', LF will be replaced by CRLF the next time Git touches it
+f8e920a6f76251ee70e5b35f19e018646b667ecb
+DTP_NEW=38de99619791a23222c6db1b26f6e49a6a8ae2bb
+BQB_NEW=43a23c4b0f2360451f73958bfd3fea4f015976a7
+BIF_NEW=6af6f4551e551b23bc056a08afef53e694a4900d
+BW_NEW=ba667c4365993121fa91520a813ba84cdc5ae8d5
+RW_NEW=dc84c4f50f9c49740ddf49cad2f4ac4a39f5f281
+endings (CR count / line count):
+app/src/main/java/com/zegoggles/smssync/preferences/SmsBackupWindow.java 0
+215
+app/src/main/java/com/zegoggles/smssync/service/LateVisibleSmsCursor.java 0
+61
+PROD_DIFF=63a0f8fc078aa754f8d0d68b384a6f7c2011a2f3
+hash of the MailTransport.java and README.md:
+3611bf701b1bcec1b569fdb976d6d93c86b6a39f
+bb5d76e77b0f77b728694dcfc486094d85588e0f
+porcelain app/src/main:
+ M app/src/main/java/com/zegoggles/smssync/mail/transport/MailTransport.java
+ M app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
+ M app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java
+ M app/src/main/java/com/zegoggles/smssync/service/BackupQueryBuilder.java
+ M app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ M app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt
+?? app/src/main/java/com/zegoggles/smssync/preferences/SmsBackupWindow.java
+?? app/src/main/java/com/zegoggles/smssync/service/LateVisibleSmsCursor.java
+porcelain OWN:
+ M README.md
+ M app/src/main/java/com/zegoggles/smssync/mail/transport/MailTransport.java
+ M app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
+ M app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java
+ M app/src/main/java/com/zegoggles/smssync/service/BackupQueryBuilder.java
+ M app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ M app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt
+?? app/src/main/java/com/zegoggles/smssync/preferences/SmsBackupWindow.java
+?? app/src/main/java/com/zegoggles/smssync/service/LateVisibleSmsCursor.java
+?? app/src/test/java/com/zegoggles/smssync/preferences/SmsBackupWindowTest.kt
+?? app/src/test/java/com/zegoggles/smssync/service/BackupQueryBuilderWindowTest.kt
+?? app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsBackupTest.kt
+?? app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt
+?? app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsRegressionTest.kt
+?? app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsSkipResetRestoreTest.kt
+?? app/src/test/java/com/zegoggles/smssync/service/SmsBackupRecordSizeTest.kt
+porcelain app (all):
+ M app/src/main/java/com/zegoggles/smssync/mail/transport/MailTransport.java
+ M app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
+ M app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java
+ M app/src/main/java/com/zegoggles/smssync/service/BackupQueryBuilder.java
+ M app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ M app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt
+?? app/src/main/java/com/zegoggles/smssync/preferences/SmsBackupWindow.java
+?? app/src/main/java/com/zegoggles/smssync/service/LateVisibleSmsCursor.java
+?? app/src/test/java/com/zegoggles/smssync/preferences/SmsBackupWindowTest.kt
+?? app/src/test/java/com/zegoggles/smssync/service/BackupQueryBuilderWindowTest.kt
+?? app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsBackupTest.kt
+?? app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt
+?? app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsRegressionTest.kt
+?? app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsSkipResetRestoreTest.kt
+?? app/src/test/java/com/zegoggles/smssync/service/SmsBackupRecordSizeTest.kt
+tracked test diff:
+count HEAD:
+771
+count MINE:
+50
+app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt 0
+app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsRegressionTest.kt 3
+app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsBackupTest.kt 26
+app/src/test/java/com/zegoggles/smssync/service/SmsBackupRecordSizeTest.kt 1
+app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsSkipResetRestoreTest.kt 11
+app/src/test/java/com/zegoggles/smssync/service/BackupQueryBuilderWindowTest.kt 3
+app/src/test/java/com/zegoggles/smssync/preferences/SmsBackupWindowTest.kt 6
+git rev-parse HEAD:
+3770b9a4fb832053e7df6b05bff704bc25dab76e
+other status:
+ M README.md
+ M sdlc/artifacts/build/sprints/sprint-024/U-070-late-visible-sms-are-backed-up.md
+ M sdlc/artifacts/design/contracts/CNTR-MODERNIZATION-004-backup-scheduler.md
+ M sdlc/artifacts/design/modernization/DES-MODERNIZATION-001-restore-play-store-eligibility-design.md
+ M sdlc/artifacts/design/modernization/DES-MODERNIZATION-005-workmanager-scheduler-design.md
+ M sdlc/artifacts/design/modernization/DES-MODERNIZATION-008-hilt-di-design.md
+ M sdlc/artifacts/design/modernization/DES-MODERNIZATION-014-toolchain-runtime-libraries-platform-level-design.md
+ M sdlc/artifacts/requirements/modernization/REQ-MODERNIZATION-001-restore-play-store-eligibility.md
+ M sdlc/artifacts/requirements/modernization/REQ-MODERNIZATION-005-migrate-scheduler-to-workmanager.md
+?? sdlc/.skill-context.json
+?? sdlc/artifacts/build/change-records/CR-017-cntr-004-scheduler-never-boot-example-and-receiver.md

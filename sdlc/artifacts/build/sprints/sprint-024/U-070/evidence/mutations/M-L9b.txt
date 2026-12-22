@@ -1,0 +1,10 @@
+U063-DAEMON-JVM: java.version=25.0.5.1
+BackupQueryBuilderWindowTest > windowQuery_carriesTheForwardQuerysContactGroupClause FAILED
+    com.google.common.truth.ComparisonFailureWithFacts at BackupQueryBuilderWindowTest.kt:38
+LateVisibleSmsBackupTest > ac3_lateDraftAndOutOfGroupNotUploaded_inGroupUploaded_windowCarriesTheSameClauses FAILED
+    com.google.common.truth.ComparisonFailureWithFacts at LateVisibleSmsBackupTest.kt:135
+49 tests completed, 2 failed
+> Task :app:testDebugUnitTest FAILED
+FAILURE: Build failed with an exception.
+BUILD FAILED in 2m 30s
+exit=1

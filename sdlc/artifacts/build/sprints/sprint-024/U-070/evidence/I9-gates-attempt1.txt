@@ -1,0 +1,12 @@
+U063-DAEMON-JVM: java.version=25.0.5.1
+FAILURE: Build failed with an exception.
+* What went wrong:
+A problem occurred configuring root project 'sms-backup-plus'.
+> Dependency verification failed for configuration 'classpath'
+  4 artifacts failed verification:
+    - guava-parent-33.3.1-jre.pom (com.google.guava:guava-parent:33.3.1-jre) from repository MavenRepo
+    - junit-bom-5.10.2.module (org.junit:junit-bom:5.10.2) from repository MavenRepo
+    - junit-bom-5.11.0-M2.module (org.junit:junit-bom:5.11.0-M2) from repository MavenRepo
+    - kotlinx-coroutines-bom-1.8.0.pom (org.jetbrains.kotlinx:kotlinx-coroutines-bom:1.8.0) from repository MavenRepo
+BUILD FAILED in 18s
+exit=1

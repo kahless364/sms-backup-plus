@@ -1,0 +1,129 @@
+ac11_backupOfOnlyAnOlderLateRow_neverLowersTheWatermark :: com.google.common.truth.ComparisonFailureWithFacts: value of    : iterable.size()
+expected    : 1
+but was     : 2
+iterable was: [com.zegoggles.smssync.service.AppendedMessage@5a34c28, com.zegoggles.smssync.service.AppendedMessage@dda44bc]
+ac21_rowsTheConverterRejects_recordedAsExamined_lateSmsNotStarved_noLogin :: com.google.common.truth.AssertionErrorWithFacts: missing (1): 4
+---
+expected   : [4]
+but was    : []
+ac16_upgrade_firstBackupUploadsExactlyTheForwardRows_laterLateRowUploaded :: com.google.common.truth.AssertionErrorWithFacts: unexpected (2): 2, 3
+---
+expected      : [4, 5]
+but was       : [2, 3, 4, 5]
+ac15_firstRun_sendsOnlyTodaysQuery_andUploadsEverySmsOnce :: com.google.common.truth.AssertionErrorWithFacts: unexpected (2): 1, 2
+---
+expected      : [3]
+but was       : [1, 2, 3]
+ac5_lateRowAtWMinus1msBelowTheWatermark_isUploaded :: com.google.common.truth.AssertionErrorWithFacts: unexpected (1): 1
+---
+expected      : [2]
+but was       : [2, 1]
+ac9_openFolderFails_nothingSaved_rowsUploadedByTheNextBackup :: com.google.common.truth.AssertionErrorWithFacts: unexpected (1): 1
+---
+expected      : [2, 3]
+but was       : [2, 1, 3]
+ic2_xoauthRetryPath_alsoRunsTheLookBack :: com.google.common.truth.AssertionErrorWithFacts: SMS queries: [content://sms [date > 1699978400000 AND date <= 1700000000000 AND type <> 3] sort=date returned=[2, 1], content://sms [date > 1700000000000 AND type <> 3] sort=date returned=[], content://sms [date > 1699978400000 AND date <= 1700000000000 AND type <> 3] sort=date returned=[2, 1], content://sms [date > 1700000000000 AND type <> 3] sort=date returned=[]]
+unexpected (1): 1
+---
+expected      : [2]
+but was       : [2, 1]
+ac9_loginFails_nothingSaved_rowsUploadedByTheNextBackup :: com.google.common.truth.AssertionErrorWithFacts: unexpected (1): 1
+---
+expected      : [2, 3]
+but was       : [2, 1, 3]
+ac3_lateDraftAndOutOfGroupNotUploaded_inGroupUploaded_windowCarriesTheSameClauses :: com.google.common.truth.AssertionErrorWithFacts: unexpected (1): 1
+---
+expected      : [4]
+but was       : [4, 1]
+ac2b_lateRowsCountAgainstTheLimit_mmsBudgetReducedByExactlyThatNumber :: com.google.common.truth.ComparisonFailureWithFacts: value of    : iterable.size()
+expected    : 3
+but was     : 4
+iterable was: [com.zegoggles.smssync.service.AppendedMessage@9d7037, com.zegoggles.smssync.service.AppendedMessage@7d3fd29c, com.zegoggles.smssync.service.AppendedMessage@39998dcd, com.zegoggles.smssync.service.AppendedMessage@74db3d14]
+ac2c_alreadyBackedUpWindowRows_areNotCountedAgainstTheLimit :: com.google.common.truth.AssertionErrorWithFacts: missing (1)   : 6
+unexpected (3): 1, 2, 3
+---
+expected      : [6, 7, 8]
+but was       : [1, 2, 3, 7, 8]
+ac10_deathAfterTheServerConfirmed_onlyThatMessageTwice_oneCommitPerRowCarriesBoth :: com.google.common.truth.AssertionErrorWithFacts: missing (1)   : 3
+unexpected (1): 1
+---
+expected      : [2, 3]
+but was       : [2, 1]
+ac22_logLinesCarryCountsOnly_noAddressOrBodyAnywhere :: com.google.common.truth.ComparisonFailureWithFacts: value of    : iterable.size()
+expected    : 1
+but was     : 2
+iterable was: [com.zegoggles.smssync.service.AppendedMessage@27d88a9e, com.zegoggles.smssync.service.AppendedMessage@e3b9875]
+ac8_rowWhoseTypeChangesFromOutboxToSent_isNotAppendedAgain :: com.google.common.truth.AssertionErrorWithFacts: expected to be empty
+but was: [com.zegoggles.smssync.service.AppendedMessage@737833f7, com.zegoggles.smssync.service.AppendedMessage@1eb15785]
+ac7_runsWithALateRow_noRowIdentityOrTripleTwice :: com.google.common.truth.ComparisonFailureWithFacts: value of    : iterable.size()
+expected    : 4
+but was     : 13
+iterable was: [com.zegoggles.smssync.service.AppendedMessage@7170ad8a, com.zegoggles.smssync.service.AppendedMessage@550990d8, com.zegoggles.smssync.service.AppendedMessage@2c78b559, com.zegoggles.smssync.service.AppendedMessage@4072c798, com.zegoggles.smssync.service.AppendedMessage@349a2ee1, com.zegoggles.smssync.service.AppendedMessage@2d0ce7fa, com.zegoggles.smssync.service.AppendedMessage@44375d7f, com.zegoggles.smssync.service.AppendedMessage@12af1c66, com.zegoggles.smssync.service.AppendedMessage@7727c5f4, com.zegoggles.smssync.service.AppendedMessage@3ddedfdd, com.zegoggles.smssync.service.AppendedMessage@43fca1bc, com.zegoggles.smssync.service.AppendedMessage@295ad989, com.zegoggles.smssync.service.AppendedMessage@609bb133]
+ac20_pruning_entryWMinus1msBelowKeptAndSuppresses_entryExactlyWBelowRemoved :: com.google.common.truth.AssertionErrorWithFacts: expected to be empty
+but was: [com.zegoggles.smssync.service.AppendedMessage@f862baa, com.zegoggles.smssync.service.AppendedMessage@7cbc4ced]
+ac9_cancelledDuringTheAppend_nothingSaved_rowsUploadedByTheNextBackup :: com.google.common.truth.AssertionErrorWithFacts: unexpected (1): 1
+---
+expected      : [2, 3]
+but was       : [2, 1, 3]
+ac9_appendFails_nothingSaved_rowsUploadedByTheNextBackup :: com.google.common.truth.AssertionErrorWithFacts: unexpected (1): 1
+---
+expected      : [2, 3]
+but was       : [2, 1, 3]
+race_restoreRecordsAndInsertsWhileTheQueriesRun_restoredRowsNotUploaded :: com.google.common.truth.AssertionErrorWithFacts: SMS queries: [content://sms [date > -1 AND type <> 3] sort=date returned=[1], content://sms [date > 1699978400000 AND date <= 1700000000000 AND type <> 3] sort=date returned=[2, 3, 1], content://sms [date > 1700000000000 AND type <> 3] sort=date returned=[4]]
+unexpected (2): 3, 1
+---
+expected      : [2]
+but was       : [2, 3, 1]
+ac19_onlyRowsWithinWAreReturned_oneExtraQuery_noExtraServerCall :: com.google.common.truth.AssertionErrorWithFacts: expected to be empty
+but was: [checkSettings, openFolder, appendMessages, openFolder, appendMessages, closeFolders]
+ac2a_limitN_nPlusOneLate_firstRunUploadsN_nextRunUploadsTheLast :: com.google.common.truth.AssertionErrorWithFacts: missing (1)   : 2
+unexpected (2): 4, 3
+---
+expected      : [2]
+but was       : [4, 3]
+ac6_inOrderSequence_isTheStartCommitSequence :: com.google.common.truth.AssertionErrorWithFacts: captured in-order sequence:
+            "run=1|folder=SMS|Content-Transfer-Encoding=quoted-printable;Content-Type=text/plain;\r\n charset=utf-8;Date=Tue, 14 Nov 2023 22:13:21 +0000;From=+15550100001 <+15550100001(at)unknown.email>;MIME-Version=1.0;Message-ID=<a47de1477df7a1f56e069f77b15f2cf9(at)sms-backup-plus.local>;References=<u070reference000000000000.1(at)sms-backup-plus.local>;Subject=SMS with +15550100001;To=backup-owner;X-smssync-address=+15550100001;X-smssync-datatype=SMS;X-smssync-date=1700000001000;X-smssync-id=1;X-smssync-read=1;X-smssync-status=-1;X-smssync-thread=1;X-smssync-type=1|seen=true|body=in-order one",
+            "run=1|folder=SMS|Content-Transfer-Encoding=quoted-printable;Content-Type=text/plain;\r\n charset=utf-8;Date=Tue, 14 Nov 2023 22:13:22 +0000;From=backup-owner;MIME-Version=1.0;Message-ID=<679273385a77bd897b6bcb3e625fb929(at)sms-backup-plus.local>;References=<u070reference000000000000.1(at)sms-backup-plus.local>;Subject=SMS with +15550100002;To=+15550100002 <+15550100002(at)unknown.email>;X-smssync-address=+15550100002;X-smssync-datatype=SMS;X-smssync-date=1700000002000;X-smssync-id=2;X-smssync-read=1;X-smssync-status=-1;X-smssync-thread=1;X-smssync-type=2|seen=true|body=in-order two",
+            "run=1|watermark=1700000002000|calls=[checkSettings, openFolder, appendMessages, openFolder, appendMessages, closeFolders]",
+            "run=2|folder=SMS|Content-Transfer-Encoding=quoted-printable;Content-Type=text/plain;\r\n charset=utf-8;Date=Tue, 14 Nov 2023 22:13:21 +0000;From=+15550100001 <+15550100001(at)unknown.email>;MIME-Version=1.0;Message-ID=<a47de1477df7a1f56e069f77b15f2cf9(at)sms-backup-plus.local>;References=<u070reference000000000000.1(at)sms-backup-plus.local>;Subject=SMS with +15550100001;To=backup-owner;X-smssync-address=+15550100001;X-smssync-datatype=SMS;X-smssync-date=1700000001000;X-smssync-id=1;X-smssync-read=1;X-smssync-status=-1;X-smssync-thread=1;X-smssync-type=1|seen=true|body=in-order one",
+            "run=2|folder=SMS|Content-Transfer-Encoding=quoted-printable;Content-Type=text/plain;\r\n charset=utf-8;Date=Tue, 14 Nov 2023 22:13:22 +0000;From=backup-owner;MIME-Version=1.0;Message-ID=<679273385a77bd897b6bcb3e625fb929(at)sms-backup-plus.local>;References=<u070reference000000000000.1(at)sms-backup-plus.local>;Subject=SMS with +15550100002;To=+15550100002 <+15550100002(at)unknown.email>;X-smssync-address=+15550100002;X-smssync-datatype=SMS;X-smssync-date=1700000002000;X-smssync-id=2;X-smssync-read=1;X-smssync-status=-1;X-smssync-thread=1;X-smssync-type=2|seen=true|body=in-order two",
+            "run=2|folder=SMS|Content-Transfer-Encoding=quoted-printable;Content-Type=text/plain;\r\n charset=utf-8;Date=Tue, 14 Nov 2023 22:13:23 +0000;From=+15550100001 <+15550100001(at)unknown.email>;MIME-Version=1.0;Message-ID=<c8d7686d3b767f1559fb59169aa79b09(at)sms-backup-plus.local>;References=<u070reference000000000000.1(at)sms-backup-plus.local>;Subject=SMS with +15550100001;To=backup-owner;X-smssync-address=+15550100001;X-smssync-datatype=SMS;X-smssync-date=1700000003000;X-smssync-id=3;X-smssync-read=1;X-smssync-status=-1;X-smssync-thread=1;X-smssync-type=1|seen=true|body=in-order three",
+            "run=2|watermark=1700000003000|calls=[checkSettings, openFolder, appendMessages, openFolder, appendMessages, openFolder, appendMessages, closeFolders]",
+            "run=3|folder=SMS|Content-Transfer-Encoding=quoted-printable;Content-Type=text/plain;\r\n charset=utf-8;Date=Tue, 14 Nov 2023 22:13:21 +0000;From=+15550100001 <+15550100001(at)unknown.email>;MIME-Version=1.0;Message-ID=<a47de1477df7a1f56e069f77b15f2cf9(at)sms-backup-plus.local>;References=<u070reference000000000000.1(at)sms-backup-plus.local>;Subject=SMS with +15550100001;To=backup-owner;X-smssync-address=+15550100001;X-smssync-datatype=SMS;X-smssync-date=1700000001000;X-smssync-id=1;X-smssync-read=1;X-smssync-status=-1;X-smssync-thread=1;X-smssync-type=1|seen=true|body=in-order o
+ac1_lateVisibleSms_isUploadedOnceByTheNextBackup :: com.google.common.truth.AssertionErrorWithFacts: SMS queries of the run: [content://sms [date > -21598000 AND date <= 2000 AND type <> 3] sort=date returned=[2, 1], content://sms [date > 2000 AND type <> 3] sort=date returned=[]]
+unexpected (1): 1
+---
+expected      : [2]
+but was       : [2, 1]
+ac1_lateVisibleSms_afterBackupsInBetween_isUploadedOnce :: com.google.common.truth.AssertionErrorWithFacts: unexpected (1): 1
+---
+expected      : [2]
+but was       : [1, 2]
+ac14b_deathAfterTheInsertBeforeTheWatermarkIsRaised_rowNotUploaded :: com.google.common.truth.AssertionErrorWithFacts: unexpected (1): 1
+---
+expected      : [3]
+but was       : [1, 3]
+ac12b_skip_smsHiddenAtSkipAndReleasedWithinW_isUploadedOnce :: com.google.common.truth.AssertionErrorWithFacts: unexpected (1): 1
+---
+expected      : [2]
+but was       : [2, 1]
+ac14a_restoreFromTheServer_laterBackupUploadsNoneOfTheRestoredSms :: com.google.common.truth.AssertionErrorWithFacts: expected to be empty
+but was: [com.zegoggles.smssync.service.AppendedMessage@2dd17720, com.zegoggles.smssync.service.AppendedMessage@2dd5c80a, com.zegoggles.smssync.service.AppendedMessage@652f2dd3]
+ac17_androidBackupToAnotherPhone_smsTheOldPhoneNeverUploaded_isUploaded :: com.google.common.truth.AssertionErrorWithFacts: unexpected (3): 1001, 1002, 1003
+---
+expected      : [2001]
+but was       : [1001, 1002, 2001, 1003]
+ac17_androidBackupToAnotherPhone_firstBackupThereUploadsNothingAlreadyBackedUp :: com.google.common.truth.AssertionErrorWithFacts: expected to be empty
+but was: [com.zegoggles.smssync.service.AppendedMessage@54b02bb9, com.zegoggles.smssync.service.AppendedMessage@5bbad52e, com.zegoggles.smssync.service.AppendedMessage@25523fac]
+ac13_reset_thenSkip_nothingVisibleIsUploaded :: com.google.common.truth.AssertionErrorWithFacts: expected to be empty
+but was: [com.zegoggles.smssync.service.AppendedMessage@19a006cf, com.zegoggles.smssync.service.AppendedMessage@260f2b19]
+ac13_reset_backupThenUploadsEveryVisibleSmsOnce_withTheLimit :: com.google.common.truth.AssertionErrorWithFacts: unexpected (4): 5 [2 copies], 1 [2 copies]
+---
+expected      : [5, 1, 2, 3, 4]
+but was       : [5, 1, 5, 1, 2, 3, 5, 1, 4]
+ac12a_skip_everySmsVisibleAtSkip_isNeverUploaded :: com.google.common.truth.AssertionErrorWithFacts: expected to be empty
+but was: [com.zegoggles.smssync.service.AppendedMessage@2f864db9, com.zegoggles.smssync.service.AppendedMessage@3b7ac48a]
+ac14c_lateRowBeforeARestoreThatRaisesTheWatermark_isUploaded :: com.google.common.truth.AssertionErrorWithFacts: unexpected (2): 1, 3
+---
+expected      : [2]
+but was       : [2, 1, 3]

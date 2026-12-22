@@ -458,6 +458,10 @@ class RestoreWorker @AssistedInject constructor(
              type == Telephony.TextBasedSmsColumns.MESSAGE_TYPE_SENT) &&
             !smsExists(values, ctx)) {
 
+            // U-070 (REQ-MODERNIZATION-020 AC-16): write-ahead record of the row before the insert,
+            // so no backup uploads a restored SMS again, even when an interruption leaves it above
+            // the watermark. The watermark raise below is unchanged.
+            preferences.dataTypePreferences.recordRestoredSms(values)
             val uri = ctx.contentResolver.insert(Consts.SMS_PROVIDER, values)
             if (uri != null) {
                 smsIds.add(uri.lastPathSegment ?: uri.toString())

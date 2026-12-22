@@ -1,0 +1,24 @@
+U063-DAEMON-JVM: java.version=25.0.5.1
+SmsBackupWindowTest > ac4_lookBackIsSixHours FAILED
+    com.google.common.truth.ComparisonFailureWithFacts at SmsBackupWindowTest.kt:35
+BackupQueryBuilderWindowTest > seedQuery_sameBounds_noGroupClause_keyColumnsOnly FAILED
+    com.google.common.truth.AssertionErrorWithFacts at BackupQueryBuilderWindowTest.kt:49
+BackupQueryBuilderWindowTest > windowQuery_selectsWBelowTheWatermark_draftsExcluded_sortedByDate_noLimit FAILED
+    com.google.common.truth.AssertionErrorWithFacts at BackupQueryBuilderWindowTest.kt:29
+LateVisibleSmsBackupTest > ac11_backupOfOnlyAnOlderLateRow_neverLowersTheWatermark FAILED
+    com.google.common.truth.ComparisonFailureWithFacts at LateVisibleSmsBackupTest.kt:268
+LateVisibleSmsBackupTest > ac5_lateRowAtWMinus1msBelowTheWatermark_isUploaded FAILED
+    com.google.common.truth.AssertionErrorWithFacts at LateVisibleSmsBackupTest.kt:148
+LateVisibleSmsBackupTest > ac3_lateDraftAndOutOfGroupNotUploaded_inGroupUploaded_windowCarriesTheSameClauses FAILED
+    com.google.common.truth.AssertionErrorWithFacts at LateVisibleSmsBackupTest.kt:136
+LateVisibleSmsBackupTest > ac20_pruning_entryWMinus1msBelowKeptAndSuppresses_entryExactlyWBelowRemoved FAILED
+    com.google.common.truth.AssertionErrorWithFacts at LateVisibleSmsBackupTest.kt:426
+LateVisibleSmsBackupTest > race_restoreRecordsAndInsertsWhileTheQueriesRun_restoredRowsNotUploaded FAILED
+    com.google.common.truth.AssertionErrorWithFacts at LateVisibleSmsBackupTest.kt:532
+LateVisibleSmsBackupTest > ac2a_limitN_nPlusOneLate_firstRunUploadsN_nextRunUploadsTheLast FAILED
+    com.google.common.truth.AssertionErrorWithFacts at LateVisibleSmsBackupTest.kt:71
+49 tests completed, 9 failed
+> Task :app:testDebugUnitTest FAILED
+FAILURE: Build failed with an exception.
+BUILD FAILED in 3m 6s
+exit=1

@@ -1,0 +1,2 @@
+f2e34262c659e5a841a69966b25dbb399c56aa50ee4220edde2b1e4a719403a9 *app/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/zegoggles/smssync/mail/transport/MailTransport.class
+f2e34262c659e5a841a69966b25dbb399c56aa50ee4220edde2b1e4a719403a9 *app/build/intermediates/javac/release/compileReleaseJavaWithJavac/classes/com/zegoggles/smssync/mail/transport/MailTransport.class

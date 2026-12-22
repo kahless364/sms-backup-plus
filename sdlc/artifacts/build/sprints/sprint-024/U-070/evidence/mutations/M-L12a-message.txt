@@ -1,0 +1,8 @@
+afterAppend_sms_maxOfStoredAndConfirmed_oneCommit_markerOnlyWhenSafe :: com.google.common.truth.ComparisonFailureWithFacts: value of    : iterable.size()
+expected    : 1
+but was     : 2
+iterable was: [[max_synced_date], [sms_backup_record]]
+ac10_deathAfterTheServerConfirmed_onlyThatMessageTwice_oneCommitPerRowCarriesBoth :: com.google.common.truth.ComparisonFailureWithFacts: value of    : iterable.size()
+expected    : 1
+but was     : 2
+iterable was: [[max_synced_date], [sms_backup_record, sms_backup_record_version]]

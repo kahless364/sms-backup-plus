@@ -1,0 +1,5 @@
+race_restoreRecordsAndInsertsWhileTheQueriesRun_restoredRowsNotUploaded :: com.google.common.truth.AssertionErrorWithFacts: SMS queries: [content://sms [date > -1 AND type <> 3] sort=date returned=[1], content://sms [date > 1699978400000 AND date <= 1700000000000 AND type <> 3] sort=date returned=[2, 3, 1], content://sms [date > 1700000000000 AND type <> 3] sort=date returned=[4]]
+unexpected (2): 3, 4
+---
+expected      : [2]
+but was       : [2, 3, 4]

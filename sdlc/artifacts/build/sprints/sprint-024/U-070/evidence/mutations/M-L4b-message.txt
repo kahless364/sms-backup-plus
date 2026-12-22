@@ -1,0 +1,19 @@
+seedQuery_sameBounds_noGroupClause_keyColumnsOnly :: com.google.common.truth.AssertionErrorWithFacts: missing (1)   : 1699978400000
+unexpected (1): 1699978400001
+---
+expected      : [1699978400000, 1700000000000, 3]
+but was       : [1699978400001, 1700000000000, 3]
+windowQuery_selectsWBelowTheWatermark_draftsExcluded_sortedByDate_noLimit :: com.google.common.truth.AssertionErrorWithFacts: missing (1)   : 1699978400000
+unexpected (1): 1699978400001
+---
+expected      : [1699978400000, 1700000000000, 3]
+but was       : [1699978400001, 1700000000000, 3]
+ac5_lateRowAtWMinus1msBelowTheWatermark_isUploaded :: com.google.common.truth.AssertionErrorWithFacts: missing (1): 2
+---
+expected   : [2]
+but was    : []
+ac3_lateDraftAndOutOfGroupNotUploaded_inGroupUploaded_windowCarriesTheSameClauses :: com.google.common.truth.AssertionErrorWithFacts: missing (1)   : 1699978400000
+unexpected (1): 1699978400001
+---
+expected      : [1699978400000, 1700000000000, 3]
+but was       : [1699978400001, 1700000000000, 3]

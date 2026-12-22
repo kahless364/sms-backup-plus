@@ -1,0 +1,18 @@
+U063-DAEMON-JVM: java.version=25.0.5.1
+LateVisibleSmsBackupTest > ic2_xoauthRetryPath_alsoRunsTheLookBack FAILED
+    com.google.common.truth.ComparisonFailureWithFacts at LateVisibleSmsBackupTest.kt:501
+LateVisibleSmsBackupTest > ac3_lateDraftAndOutOfGroupNotUploaded_inGroupUploaded_windowCarriesTheSameClauses FAILED
+    java.lang.IllegalArgumentException at LateVisibleSmsBackupTest.kt:566
+LateVisibleSmsBackupTest > ac2b_lateRowsCountAgainstTheLimit_mmsBudgetReducedByExactlyThatNumber FAILED
+    com.google.common.truth.AssertionErrorWithFacts at LateVisibleSmsBackupTest.kt:88
+LateVisibleSmsBackupTest > race_restoreRecordsAndInsertsWhileTheQueriesRun_restoredRowsNotUploaded FAILED
+    com.google.common.truth.ComparisonFailureWithFacts at LateVisibleSmsBackupTest.kt:533
+LateVisibleSmsBackupTest > ac18_mmsAndCallLog_keepTodaysQueries_noWindowQuery_lateRowsNotSelected FAILED
+    com.google.common.truth.AssertionErrorWithFacts at LateVisibleSmsBackupTest.kt:355
+LateVisibleSmsBackupTest > ac19_onlyRowsWithinWAreReturned_oneExtraQuery_noExtraServerCall FAILED
+    com.google.common.truth.ComparisonFailureWithFacts at LateVisibleSmsBackupTest.kt:398
+49 tests completed, 6 failed
+> Task :app:testDebugUnitTest FAILED
+FAILURE: Build failed with an exception.
+BUILD FAILED in 2m 37s
+exit=1

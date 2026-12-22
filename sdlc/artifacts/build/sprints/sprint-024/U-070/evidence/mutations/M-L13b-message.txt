@@ -1,0 +1,12 @@
+record_roundTrips_prunesAtOrBelowWatermarkMinusW_countsEntriesAbove :: com.google.common.truth.AssertionErrorWithFacts: missing (1): 1699978400001
+---
+expected   : [1699978400001, 1700000000000, 1700000000005]
+but was    : [1700000000000, 1700000000005]
+recordRestoredSms_recordsOnlyRowsTheWindowCanReach :: com.google.common.truth.AssertionErrorWithFacts: missing (1): 1699978400001
+---
+expected   : [1699978400001, 1700003600000]
+but was    : [1700003600000]
+ac20_pruning_entryWMinus1msBelowKeptAndSuppresses_entryExactlyWBelowRemoved :: com.google.common.truth.AssertionErrorWithFacts: missing (1): 1699978400001
+---
+expected   : [1699978400001, 1700000000000]
+but was    : [1700000000000]

@@ -1,0 +1,8 @@
+U063-DAEMON-JVM: java.version=25.0.5.1
+> Task :app:assembleDebug UP-TO-DATE
+> Task :app:testDebugUnitTest
+> Task :app:jacocoTestReport
+> Task :app:assembleRelease
+> Task :app:jacocoTestCoverageVerification
+BUILD SUCCESSFUL in 3m 51s
+exit=0

@@ -1,0 +1,4 @@
+ac14b_deathAfterTheInsertBeforeTheWatermarkIsRaised_rowNotUploaded :: com.google.common.truth.AssertionErrorWithFacts: unexpected (1): 2
+---
+expected      : [3]
+but was       : [2, 3]

@@ -1,0 +1,12 @@
+U063-DAEMON-JVM: java.version=25.0.5.1
+LateVisibleSmsSkipResetRestoreTest > ac14b_deathAfterTheInsertBeforeTheWatermarkIsRaised_rowNotUploaded FAILED
+    com.google.common.truth.AssertionErrorWithFacts at LateVisibleSmsSkipResetRestoreTest.kt:192
+LateVisibleSmsSkipResetRestoreTest > ac14a_restoreFromTheServer_laterBackupUploadsNoneOfTheRestoredSms FAILED
+    com.google.common.truth.AssertionErrorWithFacts at LateVisibleSmsSkipResetRestoreTest.kt:176
+LateVisibleSmsSkipResetRestoreTest > ac14c_lateRowBeforeARestoreThatRaisesTheWatermark_isUploaded FAILED
+    com.google.common.truth.AssertionErrorWithFacts at LateVisibleSmsSkipResetRestoreTest.kt:204
+49 tests completed, 3 failed
+> Task :app:testDebugUnitTest FAILED
+FAILURE: Build failed with an exception.
+BUILD FAILED in 2m 59s
+exit=1

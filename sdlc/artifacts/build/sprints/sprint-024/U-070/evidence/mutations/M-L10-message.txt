@@ -1,0 +1,14 @@
+afterAppend_sms_maxOfStoredAndConfirmed_oneCommit_markerOnlyWhenSafe :: com.google.common.truth.ComparisonFailureWithFacts: expected: 9000
+but was : 5000
+ac11_backupOfOnlyAnOlderLateRow_neverLowersTheWatermark :: com.google.common.truth.AssertionErrorWithFacts: expected to be at least: 1700000000000
+but was                : 1699982000000
+ac11_confirmedDateMinusOne_leavesTheWatermarkUnchanged :: com.google.common.truth.ComparisonFailureWithFacts: expected: 5000
+but was : -1
+ac19_onlyRowsWithinWAreReturned_oneExtraQuery_noExtraServerCall :: com.google.common.truth.AssertionErrorWithFacts: expected to be empty
+but was: [checkSettings, openFolder, appendMessages, openFolder, appendMessages, closeFolders]
+ac2a_limitN_nPlusOneLate_firstRunUploadsN_nextRunUploadsTheLast :: com.google.common.truth.ComparisonFailureWithFacts: expected: 1700000000000
+but was : 1699996400000
+ac1_lateVisibleSms_isUploadedOnceByTheNextBackup :: com.google.common.truth.ComparisonFailureWithFacts: expected: 2000
+but was : 1000
+ac1_lateVisibleSms_afterBackupsInBetween_isUploadedOnce :: com.google.common.truth.ComparisonFailureWithFacts: expected: 1100000
+but was : 900000

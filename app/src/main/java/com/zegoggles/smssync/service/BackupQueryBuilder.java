@@ -11,6 +11,7 @@ import com.zegoggles.smssync.MmsConsts;
 import com.zegoggles.smssync.contacts.ContactGroupIds;
 import com.zegoggles.smssync.mail.DataType;
 import com.zegoggles.smssync.preferences.DataTypePreferences;
+import com.zegoggles.smssync.preferences.SmsBackupWindow;
 import javax.inject.Inject;
 
 import java.util.Locale;
@@ -160,5 +161,64 @@ class BackupQueryBuilder {
             Telephony.TextBasedSmsColumns.MESSAGE_TYPE_SENT,
             Telephony.TextBasedSmsColumns.PERSON,
             TextUtils.join(",", ids.toArray(new Long[ids.size()])));
+    }
+
+    // -------------------------------------------------------------------------
+    // U-070 (REQ-MODERNIZATION-020, BUG-021): the SMS look-back below the watermark.
+    // The forward SMS query (getQueryForSMS) and the MMS and call-log queries are unchanged.
+    // -------------------------------------------------------------------------
+
+    private static final String[] SMS_RECORD_PROJECTION = {
+        Telephony.TextBasedSmsColumns.DATE,
+        Telephony.TextBasedSmsColumns.ADDRESS,
+        Telephony.TextBasedSmsColumns.BODY
+    };
+
+    /** @return the preferences this builder reads; the fetch layer reaches the SMS record through them */
+    @Nullable DataTypePreferences getDataTypePreferences() {
+        return preferences;
+    }
+
+    /**
+     * The window query: SMS with watermark - W < date <= watermark, with the forward query's
+     * draft exclusion and contact-group clause, sorted by date and without LIMIT (the fetch
+     * layer drops rows already in the record before the per-run limit applies, so recorded rows
+     * cannot fill a LIMIT and starve a late row). The caller sends it only above watermark 0.
+     */
+    Query buildSmsWindowQuery(@Nullable ContactGroupIds groupIds, long watermark) {
+        return new Query(Consts.SMS_PROVIDER,
+            null,
+            String.format(Locale.ENGLISH,
+                "%s > ? AND %s <= ? AND %s <> ? %s",
+                    Telephony.TextBasedSmsColumns.DATE,
+                    Telephony.TextBasedSmsColumns.DATE,
+                    Telephony.TextBasedSmsColumns.TYPE,
+                    groupSelection(SMS, groupIds)).trim(),
+            windowArgs(watermark),
+            Telephony.TextBasedSmsColumns.DATE);
+    }
+
+    /**
+     * The seeding query (Skip and upgrade): every visible non-draft SMS within W below the
+     * watermark, without the contact-group clause (Skip's newest-date query has none), reading
+     * only the columns of the record's key.
+     */
+    Query buildSmsSeedQuery(long watermark) {
+        return new Query(Consts.SMS_PROVIDER,
+            SMS_RECORD_PROJECTION,
+            String.format(Locale.ENGLISH, "%s > ? AND %s <= ? AND %s <> ?",
+                    Telephony.TextBasedSmsColumns.DATE,
+                    Telephony.TextBasedSmsColumns.DATE,
+                    Telephony.TextBasedSmsColumns.TYPE),
+            windowArgs(watermark),
+            Telephony.TextBasedSmsColumns.DATE);
+    }
+
+    private static String[] windowArgs(long watermark) {
+        return new String[] {
+            String.valueOf(watermark - SmsBackupWindow.LOOK_BACK_MS),
+            String.valueOf(watermark),
+            String.valueOf(Telephony.TextBasedSmsColumns.MESSAGE_TYPE_DRAFT)
+        };
     }
 }

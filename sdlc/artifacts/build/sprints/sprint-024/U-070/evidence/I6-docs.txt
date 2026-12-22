@@ -1,0 +1,5 @@
+@@ -74,4 +74,4 @@ public interface MailTransport {
+0
+mt-non-comment-end
+@@ -87 +87,4 @@ uninstalled SMS Backup and this initial backup won't ever be backed up to
+@@ -276,0 +280,6 @@ sync state. All messages on the phone will be backed up on the next run.

@@ -1,0 +1,14 @@
+seedQuery_sameBounds_noGroupClause_keyColumnsOnly :: com.google.common.truth.AssertionErrorWithFacts: missing (1)   : 3
+unexpected (1): -1
+---
+expected      : [1699978400000, 1700000000000, 3]
+but was       : [1699978400000, 1700000000000, -1]
+windowQuery_selectsWBelowTheWatermark_draftsExcluded_sortedByDate_noLimit :: com.google.common.truth.AssertionErrorWithFacts: missing (1)   : 3
+unexpected (1): -1
+---
+expected      : [1699978400000, 1700000000000, 3]
+but was       : [1699978400000, 1700000000000, -1]
+ac3_lateDraftAndOutOfGroupNotUploaded_inGroupUploaded_windowCarriesTheSameClauses :: com.google.common.truth.AssertionErrorWithFacts: unexpected (1): 2
+---
+expected      : [4]
+but was       : [2, 4]

@@ -1,0 +1,12 @@
+U063-DAEMON-JVM: java.version=25.0.5.1
+LateVisibleSmsSkipResetRestoreTest > ac13_reset_backupThenUploadsEveryVisibleSmsOnce_withTheLimit FAILED
+    com.google.common.truth.AssertionErrorWithFacts at LateVisibleSmsSkipResetRestoreTest.kt:126
+LateVisibleSmsBackupTest > ac15_firstRun_sendsOnlyTodaysQuery_andUploadsEverySmsOnce FAILED
+    com.google.common.truth.AssertionErrorWithFacts at LateVisibleSmsBackupTest.kt:295
+LateVisibleSmsBackupTest > ac2c_alreadyBackedUpWindowRows_areNotCountedAgainstTheLimit FAILED
+    com.google.common.truth.AssertionErrorWithFacts at LateVisibleSmsBackupTest.kt:105
+49 tests completed, 3 failed
+> Task :app:testDebugUnitTest FAILED
+FAILURE: Build failed with an exception.
+BUILD FAILED in 2m 35s
+exit=1

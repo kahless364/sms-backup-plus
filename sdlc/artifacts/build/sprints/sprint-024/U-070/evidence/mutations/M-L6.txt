@@ -1,0 +1,20 @@
+U063-DAEMON-JVM: java.version=25.0.5.1
+SmsBackupWindowTest > afterAppend_sms_maxOfStoredAndConfirmed_oneCommit_markerOnlyWhenSafe FAILED
+    com.google.common.truth.ComparisonFailureWithFacts at SmsBackupWindowTest.kt:85
+LateVisibleSmsSkipResetRestoreTest > ac12b_skip_smsHiddenAtSkipAndReleasedWithinW_isUploadedOnce FAILED
+    com.google.common.truth.AssertionErrorWithFacts at LateVisibleSmsSkipResetRestoreTest.kt:81
+LateVisibleSmsSkipResetRestoreTest > ac13_reset_thenSkip_nothingVisibleIsUploaded FAILED
+    com.google.common.truth.AssertionErrorWithFacts at LateVisibleSmsSkipResetRestoreTest.kt:138
+LateVisibleSmsBackupTest > ac16_upgrade_firstBackupUploadsExactlyTheForwardRows_laterLateRowUploaded FAILED
+    com.google.common.truth.AssertionErrorWithFacts at LateVisibleSmsBackupTest.kt:334
+LateVisibleSmsSkipResetRestoreTest > ac12a_skip_everySmsVisibleAtSkip_isNeverUploaded FAILED
+    com.google.common.truth.AssertionErrorWithFacts at LateVisibleSmsSkipResetRestoreTest.kt:69
+LateVisibleSmsBackupTest > ac8_rowWhoseTypeChangesFromOutboxToSent_isNotAppendedAgain FAILED
+    com.google.common.truth.AssertionErrorWithFacts at LateVisibleSmsBackupTest.kt:188
+LateVisibleSmsBackupTest > ac19_onlyRowsWithinWAreReturned_oneExtraQuery_noExtraServerCall FAILED
+    com.google.common.truth.AssertionErrorWithFacts at LateVisibleSmsBackupTest.kt:397
+49 tests completed, 7 failed
+> Task :app:testDebugUnitTest FAILED
+FAILURE: Build failed with an exception.
+BUILD FAILED in 2m 35s
+exit=1

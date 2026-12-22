@@ -1,0 +1,12 @@
+ac10_deathAfterTheServerConfirmed_onlyThatMessageTwice_oneCommitPerRowCarriesBoth :: com.google.common.truth.ComparisonFailureWithFacts: value of    : iterable.size()
+expected    : 1
+but was     : 3
+iterable was: [[max_synced_date, sms_backup_record, sms_backup_record_version], [max_synced_date, sms_backup_record, sms_backup_record_version], [max_synced_date, sms_backup_record, sms_backup_record_version]]
+ac9_cancelledDuringTheAppend_nothingSaved_rowsUploadedByTheNextBackup :: com.google.common.truth.AssertionErrorWithFacts: unexpected (1): 1699996400000:edc32221f11f6efd
+---
+expected      : [1700000000000:1fa1ac57c24385ae]
+but was       : [1699996400000:edc32221f11f6efd, 1700000000000:1fa1ac57c24385ae]
+ac9_appendFails_nothingSaved_rowsUploadedByTheNextBackup :: com.google.common.truth.AssertionErrorWithFacts: unexpected (1): 1699996400000:edc32221f11f6efd
+---
+expected      : [1700000000000:1fa1ac57c24385ae]
+but was       : [1699996400000:edc32221f11f6efd, 1700000000000:1fa1ac57c24385ae]

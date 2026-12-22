@@ -1,0 +1,8 @@
+START=fd70325ac851febe8447e428ed0192a10710a89d
+com.zegoggles.smssync.service.LateVisibleSmsRegressionTest#ac1_lateVisibleSms_afterBackupsInBetween_isUploadedOnce FAIL com.google.common.truth.AssertionErrorWithFacts
+com.zegoggles.smssync.service.LateVisibleSmsRegressionTest#ac1_lateVisibleSms_isUploadedOnceByTheNextBackup FAIL com.google.common.truth.AssertionErrorWithFacts
+com.zegoggles.smssync.service.LateVisibleSmsRegressionTest#ac6_inOrderSequence_isTheStartCommitSequence PASS
+CLASS com.zegoggles.smssync.service.LateVisibleSmsRegressionTest cases=3
+files=1 cases=3 pass=1 fail=2 error=0 skip=0
+LateVisibleSmsRegressionTest.kt git hash-object: 997a7c679463f7c6dfd2994a931d0575f570ccc3
+git status --short -- app/src/main: []

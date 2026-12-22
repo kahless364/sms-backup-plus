@@ -1,0 +1,155 @@
+2026-12-22T21:17:43Z
+HEAD=e2a9df010638f4e76fae885c8b53adc4cbbfcf8e START=fd70325ac851febe8447e428ed0192a10710a89d
+## counts: C_head (tracked at HEAD)
+771
+## counts: this story's files (--untracked)
+50
+app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt 0
+app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsRegressionTest.kt 3
+app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsBackupTest.kt 26
+app/src/test/java/com/zegoggles/smssync/service/SmsBackupRecordSizeTest.kt 1
+app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsSkipResetRestoreTest.kt 11
+app/src/test/java/com/zegoggles/smssync/service/BackupQueryBuilderWindowTest.kt 3
+app/src/test/java/com/zegoggles/smssync/preferences/SmsBackupWindowTest.kt 6
+## end count, working tree (--untracked)
+821
+foreign-test-commits-end
+foreign-untracked-tests-end
+foreign-modified-tests-end
+## own files
+README.md
+app/src/main/java/com/zegoggles/smssync/mail/transport/MailTransport.java
+app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
+app/src/main/java/com/zegoggles/smssync/preferences/SmsBackupWindow.java
+app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java
+app/src/main/java/com/zegoggles/smssync/service/BackupQueryBuilder.java
+app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+app/src/main/java/com/zegoggles/smssync/service/LateVisibleSmsCursor.java
+app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt
+app/src/test/java/com/zegoggles/smssync/preferences/SmsBackupWindowTest.kt
+app/src/test/java/com/zegoggles/smssync/service/BackupQueryBuilderWindowTest.kt
+app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsBackupTest.kt
+app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt
+app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsRegressionTest.kt
+app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsSkipResetRestoreTest.kt
+app/src/test/java/com/zegoggles/smssync/service/SmsBackupRecordSizeTest.kt
+sdlc/artifacts/build/sprints/sprint-024/U-070/evidence/I0-baseline.txt
+sdlc/artifacts/build/sprints/sprint-024/U-070/evidence/I0-gates-jacoco.txt
+sdlc/artifacts/build/sprints/sprint-024/U-070/evidence/I0-gates-junit-totals.txt
+sdlc/artifacts/build/sprints/sprint-024/U-070/evidence/I0-gates.txt
+sdlc/artifacts/build/sprints/sprint-024/U-070/evidence/I0-mailtransport-classes.txt
+sdlc/artifacts/build/sprints/sprint-024/U-070/evidence/I1-ac6-capture.txt
+sdlc/artifacts/build/sprints/sprint-024/U-070/evidence/I1-ac6-crosscheck.txt
+sdlc/artifacts/build/sprints/sprint-024/U-070/evidence/I1-red-message.txt
+sdlc/artifacts/build/sprints/sprint-024/U-070/evidence/I1-start-confirm.txt
+sdlc/artifacts/build/sprints/sprint-024/U-070/evidence/I2-cases.txt
+sdlc/artifacts/build/sprints/sprint-024/U-070/evidence/I2.txt
+sdlc/artifacts/build/sprints/sprint-024/U-070/evidence/I3-cases.txt
+sdlc/artifacts/build/sprints/sprint-024/U-070/evidence/I3-hunks.txt
+sdlc/artifacts/build/sprints/sprint-024/U-070/evidence/I3.txt
+sdlc/artifacts/build/sprints/sprint-024/U-070/evidence/I4-existing-cases.txt
+sdlc/artifacts/build/sprints/sprint-024/U-070/evidence/I4-existing.txt
+sdlc/artifacts/build/sprints/sprint-024/U-070/evidence/I4-new-cases.txt
+sdlc/artifacts/build/sprints/sprint-024/U-070/evidence/I4-new-times.txt
+sdlc/artifacts/build/sprints/sprint-024/U-070/evidence/I4-new.txt
+sdlc/artifacts/build/sprints/sprint-024/U-070/evidence/I5-cases.txt
+sdlc/artifacts/build/sprints/sprint-024/U-070/evidence/I5.txt
+sdlc/artifacts/build/sprints/sprint-024/U-070/evidence/I6-docs.txt
+sdlc/artifacts/build/sprints/sprint-024/U-070/evidence/I7-cases.txt
+sdlc/artifacts/build/sprints/sprint-024/U-070/evidence/I7-handover.txt
+sdlc/artifacts/build/sprints/sprint-024/U-070/evidence/I7.txt
+sdlc/artifacts/build/sprints/sprint-024/U-070/evidence/I9-checks.txt
+sdlc/artifacts/build/sprints/sprint-024/U-070/evidence/I9-gates-attempt1.txt
+sdlc/artifacts/build/sprints/sprint-024/U-070/evidence/I9-gates-jacoco.txt
+sdlc/artifacts/build/sprints/sprint-024/U-070/evidence/I9-gates-junit-totals.txt
+sdlc/artifacts/build/sprints/sprint-024/U-070/evidence/I9-gates.txt
+sdlc/artifacts/build/sprints/sprint-024/U-070/evidence/I9-mailtransport-classes.txt
+sdlc/artifacts/build/sprints/sprint-024/U-070/evidence/mutation-log.md
+sdlc/artifacts/build/sprints/sprint-024/U-070/implementation-log.md
+files under sdlc/artifacts/build/sprints/sprint-024/U-070/evidence/mutations/: 111
+## hunks BQB
+@@ -13,0 +14 @@ import com.zegoggles.smssync.preferences.DataTypePreferences;
+@@ -163,0 +165,59 @@ class BackupQueryBuilder {
+## hunks DTP
+@@ -2,0 +3 @@ package com.zegoggles.smssync.preferences;
+@@ -3,0 +5,3 @@ import android.content.SharedPreferences;
+@@ -6,0 +11 @@ import java.util.ArrayList;
+@@ -8,0 +14,2 @@ import java.util.List;
+@@ -71,0 +79,139 @@ public class DataTypePreferences implements SharedPreferences.OnSharedPreference
+@@ -80,3 +226,10 @@ public class DataTypePreferences implements SharedPreferences.OnSharedPreference
+@@ -84 +236,0 @@ public class DataTypePreferences implements SharedPreferences.OnSharedPreference
+## AC-4 (--untracked)
+app/src/main/java/com/zegoggles/smssync/preferences/SmsBackupWindow.java:50:    public static final long LOOK_BACK_MS = 21_600_000L;
+## IC-1 (--untracked)
+app/src/main/java/com/zegoggles/smssync/activity/StatusPreference.java:370:        syncDetailsLabel.setText(getLastSyncText(preferences.getDataTypePreferences().getMostRecentSyncedDate()));
+app/src/main/java/com/zegoggles/smssync/activity/fragments/AdvancedSettings.java:230:                        getLastSyncText(preferences.getDataTypePreferences().getMaxSyncedDate(type))
+app/src/main/java/com/zegoggles/smssync/activity/fragments/MainSettings.java:82:        preferences.getDataTypePreferences().clearLastSyncData();
+app/src/main/java/com/zegoggles/smssync/activity/fragments/MainSettings.java:94:        preferences.getDataTypePreferences().clearLastSyncData();
+app/src/main/java/com/zegoggles/smssync/mail/DataType.java:30:    public final String maxSyncedPreference;
+app/src/main/java/com/zegoggles/smssync/mail/DataType.java:41:             String maxSyncedPreference,
+app/src/main/java/com/zegoggles/smssync/mail/DataType.java:51:        this.maxSyncedPreference = maxSyncedPreference;
+app/src/main/java/com/zegoggles/smssync/mail/DataType.java:76:        static final String MAX_SYNCED_DATE_SMS = "max_synced_date";
+app/src/main/java/com/zegoggles/smssync/mail/DataType.java:77:        static final String MAX_SYNCED_DATE_MMS = "max_synced_date_mms";
+app/src/main/java/com/zegoggles/smssync/mail/DataType.java:78:        static final String MAX_SYNCED_DATE_CALLLOG = "max_synced_date_calllog";
+app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java:66:    public long getMaxSyncedDate(DataType dataType) {
+app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java:67:        final long maxSynced = sharedPreferences.getLong(dataType.maxSyncedPreference, MAX_SYNCED_DATE);
+app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java:75:    public boolean setMaxSyncedDate(DataType dataType, long max) {
+app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java:76:        return sharedPreferences.edit().putLong(dataType.maxSyncedPreference, max).commit();
+app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java:100:     * MMS and call log: exactly {@link #setMaxSyncedDate}. SMS, in one commit: the watermark
+app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java:106:    public boolean setMaxSyncedDateAfterAppend(DataType dataType, long confirmedMaxDate,
+app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java:109:            return setMaxSyncedDate(dataType, confirmedMaxDate);
+app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java:112:            final long stored = sharedPreferences.getLong(dataType.maxSyncedPreference, MAX_SYNCED_DATE);
+app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java:123:                .putLong(dataType.maxSyncedPreference, watermark);
+app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java:177:                .putLong(DataType.SMS.maxSyncedPreference, watermark)
+app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java:206:        return sharedPreferences.getLong(DataType.SMS.maxSyncedPreference, MAX_SYNCED_DATE);
+app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java:218:    public long getMostRecentSyncedDate() {
+app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java:220:            getMaxSyncedDate(DataType.SMS),
+app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java:221:            getMaxSyncedDate(DataType.CALLLOG)),
+app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java:222:            getMaxSyncedDate(DataType.MMS));
+app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java:225:    public void clearLastSyncData() {
+app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java:229:                editor.remove(type.maxSyncedPreference);
+app/src/main/java/com/zegoggles/smssync/preferences/Preferences.java:222:            if (preferences.contains(type.maxSyncedPreference)) {
+app/src/main/java/com/zegoggles/smssync/preferences/SmsBackupWindow.java:22: * file, next to the watermark {@code max_synced_date}, so that Android's own app backup copies
+app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java:51:                final long watermark = preferences.getMaxSyncedDate(DataType.SMS);
+app/src/main/java/com/zegoggles/smssync/service/BackupQueryBuilder.java:113:                String.valueOf(preferences.getMaxSyncedDate(SMS)),
+app/src/main/java/com/zegoggles/smssync/service/BackupQueryBuilder.java:120:        long maxSynced = preferences.getMaxSyncedDate(MMS);
+app/src/main/java/com/zegoggles/smssync/service/BackupQueryBuilder.java:145:                String.valueOf(preferences.getMaxSyncedDate(CALLLOG))
+app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt:71: *   - setMaxSyncedDate per type after append (AC-10d / BackupTask.java:285)
+app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt:213:                    preferences.dataTypePreferences.setMaxSyncedDate(
+app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt:266:                    preferences.dataTypePreferences.setMaxSyncedDate(DataType.SMS, DataType.Defaults.MAX_SYNCED_DATE)
+app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt:267:                    preferences.dataTypePreferences.setMaxSyncedDate(DataType.MMS, DataType.Defaults.MAX_SYNCED_DATE)
+app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt:299:     * BUG-010 fix (U-042): the watermark ([DataTypePreferences.setMaxSyncedDate]) is advanced
+app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt:304:     * the loop before [setMaxSyncedDate] can be called, so the watermark is never updated for
+app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt:400:     *   3. [DataTypePreferences.setMaxSyncedDate] — reached ONLY after a confirmed append
+app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt:428:        // and setMaxSyncedDate is never called for this batch.
+app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt:438:        dataTypePreferences.setMaxSyncedDateAfterAppend(type, confirmedMaxDate, result.mapList)
+app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt:470:                    preferences.dataTypePreferences.getMaxSyncedDate(DataType.SMS) < timestamp) {
+app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt:471:                    preferences.dataTypePreferences.setMaxSyncedDate(DataType.SMS, timestamp)
+## IC-2
+app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt:258:            cursors = BulkFetcher(fetcher).fetch(config.typesToBackup, groupIds, config.maxItemsPerSync)
+app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt:473:                    val retryCursors = BulkFetcher(fetcher).fetch(
+app/src/main/java/com/zegoggles/smssync/service/BulkFetcher.java:15:    public BulkFetcher(BackupItemsFetcher itemsFetcher) {
+display-exit=0
+## AC-25 against START
+ gradle/verification-metadata.xml | 34 ++++++++++++++++++++++++++++++++++
+ 1 file changed, 34 insertions(+)
+build-diff-end
+6739a619 Build: add eight missing checksum entries for dependency metadata (verified against Maven Central)
+build-commits-end
+## AC-25 working tree against HEAD
+build-status-end
+0
+k9-imports-end (tracked diff)
+app/src/main/java/com/zegoggles/smssync/preferences/SmsBackupWindow.java:0
+app/src/main/java/com/zegoggles/smssync/service/LateVisibleSmsCursor.java:0
+k9-imports-new-main-files-end
+mine-ignore-exit=1
+own-path-commits-end
+records-status-end
+74b31759 CR-017 applied: scheduler contract v4 ("Never", boot path, content-trigger example, SMS receiver)
+records-log-end
+
+## Read with the output above
+- HEAD is e2a9df01 (Record 27, committed while the gate ran): documents only, nothing under app/ or README.md; not this story's. 6739a619 (the only commit in the AC-25 lists, gradle/verification-metadata.xml) is another's commit, not this story's: not row D1, not a stop.
+- The git grep lines over this story's files and over app/src/main use --untracked (the plan text omits it; without it the uncommitted new files are not searched).
+- F0 = F1 = 0 (no foreign uncommitted or untracked test file), Fd = 0: Gradle total 821 = 771 + 50 + 0.

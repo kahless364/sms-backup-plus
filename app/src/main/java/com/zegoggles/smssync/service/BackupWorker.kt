@@ -204,10 +204,17 @@ class BackupWorker @AssistedInject constructor(
         )
         for (type in config.typesToBackup) {
             try {
-                preferences.dataTypePreferences.setMaxSyncedDate(
-                    type,
-                    fetcher.getMostRecentTimestamp(type)
-                )
+                if (type == DataType.SMS) {
+                    // U-070 (REQ-MODERNIZATION-020 AC-13, AC-14): the SMS watermark is set as before
+                    // and every SMS visible now within W below it is recorded as backed up, in one
+                    // commit; an SMS hidden from the app now is backed up when Android shows it.
+                    fetcher.skipSms(preferences.dataTypePreferences)
+                } else {
+                    preferences.dataTypePreferences.setMaxSyncedDate(
+                        type,
+                        fetcher.getMostRecentTimestamp(type)
+                    )
+                }
             } catch (e: SecurityException) {
                 Log.w(TAG, "BackupWorker: SecurityException during SKIP for $type", e)
                 return Result.failure(workDataOf(KEY_FAILURE_REASON to "missing_permission"))
@@ -354,6 +361,11 @@ class BackupWorker @AssistedInject constructor(
                     backedUpItems += messages.size
                 } else {
                     Log.w(TAG, "BackupWorker: no messages converted")
+                    // U-070 (AC-21): an SMS row that converts to nothing is recorded as examined
+                    // (watermark unchanged), so the look-back does not select it again every run.
+                    if (cursor.type == DataType.SMS) {
+                        preferences.dataTypePreferences.recordExaminedSms(cursor.cursor)
+                    }
                     currentItemsToSync -= 1
                 }
 
@@ -420,7 +432,10 @@ class BackupWorker @AssistedInject constructor(
         // BUG-010 fix: watermark advances ONLY to confirmedMaxDate (the value
         // returned by appendMessages, not wall-clock time and not a pre-computed
         // result field). Per-batch write for durable checkpoint behavior (U-016).
-        dataTypePreferences.setMaxSyncedDate(type, confirmedMaxDate)
+        // U-070 (REQ-MODERNIZATION-020 AC-10, AC-12): for SMS the watermark becomes
+        // max(stored, confirmedMaxDate) and the appended row joins the look-back record in the
+        // same commit; MMS and call log are written exactly as before.
+        dataTypePreferences.setMaxSyncedDateAfterAppend(type, confirmedMaxDate, result.mapList)
         Log.d(TAG, "BackupWorker: watermark advanced for $type to $confirmedMaxDate")
     }
 

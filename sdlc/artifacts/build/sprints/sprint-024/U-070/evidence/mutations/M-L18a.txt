@@ -1,0 +1,12 @@
+U063-DAEMON-JVM: java.version=25.0.5.1
+LateVisibleSmsBackupTest > ac16_upgrade_firstBackupUploadsExactlyTheForwardRows_laterLateRowUploaded FAILED
+    com.google.common.truth.AssertionErrorWithFacts at LateVisibleSmsBackupTest.kt:334
+LateVisibleSmsBackupTest > ac22_logLinesCarryCountsOnly_noAddressOrBodyAnywhere FAILED
+    com.google.common.truth.AssertionErrorWithFacts at LateVisibleSmsBackupTest.kt:469
+LateVisibleSmsBackupTest > ac19_onlyRowsWithinWAreReturned_oneExtraQuery_noExtraServerCall FAILED
+    com.google.common.truth.AssertionErrorWithFacts at LateVisibleSmsBackupTest.kt:397
+49 tests completed, 3 failed
+> Task :app:testDebugUnitTest FAILED
+FAILURE: Build failed with an exception.
+BUILD FAILED in 2m 59s
+exit=1

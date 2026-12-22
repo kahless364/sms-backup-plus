@@ -1,0 +1,19 @@
+windowQuery_carriesTheForwardQuerysContactGroupClause :: com.google.common.truth.ComparisonFailureWithFacts: expected: date > ? AND date <= ? AND type <> ?  AND (type = 2 OR person IN (20))
+but was : date >= ? AND date <= ? AND type <> ?  AND (type = 2 OR person IN (20))
+windowQuery_selectsWBelowTheWatermark_draftsExcluded_sortedByDate_noLimit :: com.google.common.truth.ComparisonFailureWithFacts: expected: date > ? AND date <= ? AND type <> ?
+but was : date >= ? AND date <= ? AND type <> ?
+ac5_rowExactlyWBelowTheWatermark_isNotReturnedByTheProvider :: com.google.common.truth.AssertionErrorWithFacts: expected not to contain: 2
+but was                : [2, 1]
+ic2_xoauthRetryPath_alsoRunsTheLookBack :: com.google.common.truth.ComparisonFailureWithFacts: expected: 2
+but was : 0
+ac3_lateDraftAndOutOfGroupNotUploaded_inGroupUploaded_windowCarriesTheSameClauses :: java.util.NoSuchElementException: Collection contains no element matching the predicate.
+ac20_pruning_entryWMinus1msBelowKeptAndSuppresses_entryExactlyWBelowRemoved :: com.google.common.truth.AssertionErrorWithFacts: expected to be empty
+but was: [com.zegoggles.smssync.service.AppendedMessage@7ad66053]
+race_restoreRecordsAndInsertsWhileTheQueriesRun_restoredRowsNotUploaded :: com.google.common.truth.ComparisonFailureWithFacts: value of    : iterable.size()
+expected    : 4
+but was     : 3
+iterable was: [com.zegoggles.smssync.service.ProviderRow@7460b8f7, com.zegoggles.smssync.service.ProviderRow@72f9a6c0, com.zegoggles.smssync.service.ProviderRow@4416d2e5]
+ac19_onlyRowsWithinWAreReturned_oneExtraQuery_noExtraServerCall :: com.google.common.truth.AssertionErrorWithFacts: expected to be empty
+but was: [checkSettings, openFolder, appendMessages, closeFolders]
+ac12a_skip_everySmsVisibleAtSkip_isNeverUploaded :: com.google.common.truth.AssertionErrorWithFacts: expected to be empty
+but was: [com.zegoggles.smssync.service.AppendedMessage@2cf4d058]

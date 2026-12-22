@@ -1,0 +1,4 @@
+ac2c_alreadyBackedUpWindowRows_areNotCountedAgainstTheLimit :: com.google.common.truth.AssertionErrorWithFacts: unexpected (1): 9
+---
+expected      : [6, 7, 8]
+but was       : [6, 7, 8, 9]

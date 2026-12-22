@@ -1,0 +1,19 @@
+afterAppend_sms_maxOfStoredAndConfirmed_oneCommit_markerOnlyWhenSafe :: com.google.common.truth.ComparisonFailureWithFacts: value of: iterable.onlyElement()
+expected: 5000:ba814cc65593208d
+but was : 5000:2ef548be8fbfaf02
+ac16_upgrade_firstBackupUploadsExactlyTheForwardRows_laterLateRowUploaded :: com.google.common.truth.AssertionErrorWithFacts: unexpected (2): 2, 3
+---
+expected      : [4, 5]
+but was       : [2, 3, 4, 5]
+ac8_rowWhoseTypeChangesFromOutboxToSent_isNotAppendedAgain :: com.google.common.truth.AssertionErrorWithFacts: expected to be empty
+but was: [com.zegoggles.smssync.service.AppendedMessage@5889cd01]
+ac19_onlyRowsWithinWAreReturned_oneExtraQuery_noExtraServerCall :: com.google.common.truth.AssertionErrorWithFacts: expected to be empty
+but was: [checkSettings, openFolder, appendMessages, openFolder, appendMessages, closeFolders]
+ac12b_skip_smsHiddenAtSkipAndReleasedWithinW_isUploadedOnce :: com.google.common.truth.AssertionErrorWithFacts: unexpected (1): 1
+---
+expected      : [2]
+but was       : [2, 1]
+ac13_reset_thenSkip_nothingVisibleIsUploaded :: com.google.common.truth.AssertionErrorWithFacts: expected to be empty
+but was: [com.zegoggles.smssync.service.AppendedMessage@a27c06d, com.zegoggles.smssync.service.AppendedMessage@5986260f]
+ac12a_skip_everySmsVisibleAtSkip_isNeverUploaded :: com.google.common.truth.AssertionErrorWithFacts: expected to be empty
+but was: [com.zegoggles.smssync.service.AppendedMessage@7618bf46, com.zegoggles.smssync.service.AppendedMessage@73eabf84]

@@ -71,10 +71,10 @@ public interface MailTransport {
      * <p><b>Confirmed-append contract (BUG-010 fix):</b> Returns the maximum message date among
      * the messages that were confirmed appended (i.e. the value of
      * {@link ConversionResult#getMaxDate()} at the point the append completed successfully).
-     * Callers MUST use this return value — not any separately-computed date — as the watermark
-     * to advance for this batch. If the append fails, this method throws and never returns a
-     * date, so the caller's watermark is never updated. This makes the
-     * "watermark only advances on confirmed append" invariant compiler-enforced.
+     * Callers MUST use this return value — not any separately-computed date — as the date to
+     * which the watermark may advance for this batch; the SMS watermark never moves down (U-070).
+     * If the append fails, this method throws and never returns a date, so the caller's watermark
+     * is never updated ("watermark only advances on confirmed append", compiler-enforced).
      *
      * @param folder the folder handle returned by {@link #openFolder}
      * @param result the converter result whose messages should be appended

@@ -84,7 +84,10 @@ stored on your device are simply marked "backed up". This option is handy if
 you previously uninstalled SMS Backup+ and do not want to send your messages
 again to Gmail. Please note that any messages arrived after you last
 uninstalled SMS Backup and this initial backup won't ever be backed up to
-Gmail.
+Gmail. A message that Android is still hiding from SMS Backup+ at that moment
+(for example a message containing a one-time code, which Android 17 holds back
+for three hours) is not marked "backed up": it is backed up when Android shows
+it, provided that happens within 6 hours of the message's date.
 
 👉 1.5.11: Before the backup starts you will have to grant "send and
 view" permissions for SMS.
@@ -273,6 +276,12 @@ matters!).
 
 Select "Reset" from the menu, and confirm that you want to reset the current
 sync state. All messages on the phone will be backed up on the next run.
+
+SMS Backup+ backs up a message that Android shows it late, for example a
+message containing a one-time code that Android 17 holds back for three hours,
+provided Android shows it within 6 hours of the message's date. A message shown
+later than that may not be backed up. A Reset backs up every message on the
+phone again.
 
 #### <a id="faq-backup-only-received">Only received messages are backed up, not the ones I sent</a>
 

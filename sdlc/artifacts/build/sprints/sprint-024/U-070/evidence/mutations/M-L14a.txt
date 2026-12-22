@@ -1,0 +1,11 @@
+U063-DAEMON-JVM: java.version=25.0.5.1
+w: file:///<repo>/app/src/main/java/com/zegoggles/smssync/scheduler/WorkManagerScheduler.kt:80:5 This annotation is currently applied to the value parameter only, but in the future it will also be applied to field.
+SmsBackupWindowTest > clearLastSyncData_removesTheRecordAndTheMarker FAILED
+    com.google.common.truth.AssertionErrorWithFacts at SmsBackupWindowTest.kt:104
+LateVisibleSmsSkipResetRestoreTest > ac13_reset_backupThenUploadsEveryVisibleSmsOnce_withTheLimit FAILED
+    com.google.common.truth.AssertionErrorWithFacts at LateVisibleSmsSkipResetRestoreTest.kt:121
+49 tests completed, 2 failed
+> Task :app:testDebugUnitTest FAILED
+FAILURE: Build failed with an exception.
+BUILD FAILED in 3m 29s
+exit=1

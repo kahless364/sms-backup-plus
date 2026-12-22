@@ -1,0 +1,2 @@
+com.zegoggles.smssync.preferences 309/412 75.0%
+com.zegoggles.smssync.service 674/822 82.0%

@@ -1,0 +1,24 @@
+ac4_lookBackIsSixHours :: com.google.common.truth.ComparisonFailureWithFacts: expected: 21600000
+but was : 25200000
+seedQuery_sameBounds_noGroupClause_keyColumnsOnly :: com.google.common.truth.AssertionErrorWithFacts: missing (1)   : 1699978400000
+unexpected (1): 1699974800000
+---
+expected      : [1699978400000, 1700000000000, 3]
+but was       : [1699974800000, 1700000000000, 3]
+windowQuery_selectsWBelowTheWatermark_draftsExcluded_sortedByDate_noLimit :: com.google.common.truth.AssertionErrorWithFacts: missing (1)   : 1699978400000
+unexpected (1): 1699974800000
+---
+expected      : [1699978400000, 1700000000000, 3]
+but was       : [1699974800000, 1700000000000, 3]
+ac5_rowExactlyWBelowTheWatermark_isNotReturnedByTheProvider :: com.google.common.truth.AssertionErrorWithFacts: expected not to contain: 2
+but was                : [2, 1]
+ac3_lateDraftAndOutOfGroupNotUploaded_inGroupUploaded_windowCarriesTheSameClauses :: com.google.common.truth.AssertionErrorWithFacts: missing (1)   : 1699978400000
+unexpected (1): 1699974800000
+---
+expected      : [1699978400000, 1700000000000, 3]
+but was       : [1699974800000, 1700000000000, 3]
+ac20_pruning_entryWMinus1msBelowKeptAndSuppresses_entryExactlyWBelowRemoved :: com.google.common.truth.AssertionErrorWithFacts: unexpected (1): 1699978400000
+---
+expected      : [1699978400001, 1700000000000]
+but was       : [1699978400000, 1699978400001, 1700000000000]
+ac19_onlyRowsWithinWAreReturned_oneExtraQuery_noExtraServerCall :: com.google.common.truth.AssertionErrorWithFacts: expected to be true

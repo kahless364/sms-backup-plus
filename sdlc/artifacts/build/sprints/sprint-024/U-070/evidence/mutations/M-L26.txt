@@ -1,0 +1,9 @@
+U063-DAEMON-JVM: java.version=25.0.5.1
+w: file:///<repo>/app/src/main/java/com/zegoggles/smssync/scheduler/WorkManagerScheduler.kt:80:5 This annotation is currently applied to the value parameter only, but in the future it will also be applied to field.
+LateVisibleSmsBackupTest > race_restoreRecordsAndInsertsWhileTheQueriesRun_restoredRowsNotUploaded FAILED
+    com.google.common.truth.AssertionErrorWithFacts at LateVisibleSmsBackupTest.kt:532
+49 tests completed, 1 failed
+> Task :app:testDebugUnitTest FAILED
+FAILURE: Build failed with an exception.
+BUILD FAILED in 2m 32s
+exit=1

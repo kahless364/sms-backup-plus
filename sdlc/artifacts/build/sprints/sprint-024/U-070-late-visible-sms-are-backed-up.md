@@ -45,8 +45,8 @@ title: Back up an SMS that becomes visible to the app after later messages were 
 pipeline: ''
 domain: modernization
 requirement_source: bug:BUG-021
-updated_at: '2026-11-21T11:19:57.491Z'
-current_build_phase: implementation
+updated_at: '2026-12-22T20:41:20.890Z'
+current_build_phase: review
 ---
 
 # U-070: Back Up an SMS That Becomes Visible to the App After Later Messages Were Backed Up, Exactly Once, With a 6-Hour Look-Back Below the Watermark and a Local Record of What Was Uploaded

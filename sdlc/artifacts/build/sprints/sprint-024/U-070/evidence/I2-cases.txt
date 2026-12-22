@@ -1,0 +1,14 @@
+com.zegoggles.smssync.preferences.PreferencesTest#shouldTestForFirstBackup PASS
+com.zegoggles.smssync.preferences.PreferencesTest#shouldTestForFirstBackupCallLog PASS
+com.zegoggles.smssync.preferences.PreferencesTest#shouldTestForFirstBackupMMS PASS
+com.zegoggles.smssync.preferences.PreferencesTest#shouldTestForFirstBackupSMS PASS
+com.zegoggles.smssync.preferences.PreferencesTest#shouldTestForFirstUse PASS
+com.zegoggles.smssync.preferences.SmsBackupWindowTest#ac4_lookBackIsSixHours PASS
+com.zegoggles.smssync.preferences.SmsBackupWindowTest#afterAppend_sms_maxOfStoredAndConfirmed_oneCommit_markerOnlyWhenSafe PASS
+com.zegoggles.smssync.preferences.SmsBackupWindowTest#clearLastSyncData_removesTheRecordAndTheMarker PASS
+com.zegoggles.smssync.preferences.SmsBackupWindowTest#entry_isTheDateAndAStableDigest_ofLengthPrefixedFields PASS
+com.zegoggles.smssync.preferences.SmsBackupWindowTest#recordRestoredSms_recordsOnlyRowsTheWindowCanReach PASS
+com.zegoggles.smssync.preferences.SmsBackupWindowTest#record_roundTrips_prunesAtOrBelowWatermarkMinusW_countsEntriesAbove PASS
+CLASS com.zegoggles.smssync.preferences.PreferencesTest cases=5
+CLASS com.zegoggles.smssync.preferences.SmsBackupWindowTest cases=6
+files=2 cases=11 pass=11 fail=0 error=0 skip=0

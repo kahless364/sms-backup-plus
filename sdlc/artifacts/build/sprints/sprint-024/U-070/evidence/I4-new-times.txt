@@ -1,0 +1,4 @@
+com.zegoggles.smssync.service.LateVisibleSmsBackupTest suite time 47.085
+   ac18_mmsWatermark_isWrittenAsToday_inSecondsAndOutright 31.179
+com.zegoggles.smssync.service.SmsBackupRecordSizeTest suite time 328.172
+   ac20_twoHundredBackupsOfFifty_recordAfterThe200thNoLargerThanAfterThe2nd 327.711
