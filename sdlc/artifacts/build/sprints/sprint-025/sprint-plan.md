@@ -11,6 +11,7 @@ updated_at: '2026-11-21T13:12:34.179Z'
 
 ## Goals
 - Make a cancelled backup or restore end as cancelled, not as an error line and a failure result, by deciding on the state of the running coroutine's job, and stop the cancel collector warning on every normal finish (U-074, the fix for BUG-024).
+- Make an SMS row with a binary value in its address or body no longer stop every backup; the row is backed up once with the text "[BLOB]", as before U-070 (U-079, the early fix for item 1 of BUG-031).
 - Move the build toolchain, the test tooling and the CI action versions to the latest stable release of each, one component per verified increment, with the compatibility reading recorded and every gate unchanged (U-071, story S2 of DES-MODERNIZATION-014, REQ-MODERNIZATION-015).
 - Raise compileSdkVersion from 35 to 37, build only, targetSdk stays 35 (U-072, story S3, REQ-MODERNIZATION-017).
 - Keep the regular backup registered across a phone restart, re-register it where an earlier build left a one-time entry in its place, and make the regular schedule "Never" schedule nothing (U-076, the fix for BUG-027 and BUG-026, scheduler contract v4, CR-017).
@@ -39,6 +40,14 @@ The three stories expected in the first revision are written and `planned`. By r
 - **Start condition** stays "U-075 done" (sprint 024, wave 4).
 - **Planning fact: gate run time.** Since story U-070 a full gate run takes about 10 minutes (one slow test class, the 200-backup test, about five and a half minutes by itself). This lengthens every gate run of the seven stories and so the duration of the sprint; give every Gradle call a timeout to match.
 
+## Revision 3, 2026-12-22
+
+- **U-079 added as wave 2** (ruling 92): the early fix for item 1 of BUG-031, a regression of U-070 (very rare: a binary value in an SMS row stops every backup). One production file (`preferences/SmsBackupWindow.java`), a new test fixture file and tests. It runs after U-074 and before the toolchain story U-071. Dependency: U-074 (order only). The new serial order is U-074, U-079, U-071, U-072, U-076, U-077, U-078, U-073; U-079 is wave 2 and every later story moves down by one wave (see the wave table). The execution plan encodes the same order.
+- **Start condition changed:** the sprint now starts after **U-080 is done** (sprint 024, wave 5), not after U-075. U-080 (ruling 97, the owner's decision of 2026-12-22) makes U-070's 200-backup test cheaper and runs directly after U-075 and before U-074.
+- **The order, not a frontmatter edit, carries the new sequence.** U-071's story file is in planning state with a plan through its gates; its `dependencies` stay as they are, and no other story's frontmatter is changed by this revision.
+- **Expected, not planned (no IDs, no waves assigned):** stories still to be written before U-073: one that cancels waiting automatic backups when auto backup is switched off (the owner's decision of 2026-12-22); one for BUG-030 (the retry cap); the second story for BUG-031 (its items 2 to 8). The change record that takes the scheduler contract to v5 is to be closed before U-073 is planned. A later revision places them.
+- The Revision 2 paragraphs below stay as written; where they name a wave or "U-075 done", this revision supersedes them.
+
 ## Start condition
 
 Sprint 025 does not make any code change and does not run Gradle until sprint 024 is completed (U-068, U-069 and U-070 built, reviewed and closed). Planning and the plan gates of this sprint's stories (documents only) may be prepared earlier, as was done for sprint 024. U-074 depends on U-067 (done) and U-070 (sprint 024); U-071 on U-067, U-068 and, by ruling, U-069 and U-070 (its start condition SC-9); U-072 on U-071 and U-068; U-073 on U-067 to U-072.
@@ -48,6 +57,7 @@ Sprint 025 does not make any code change and does not run Gradle until sprint 02
 | Story ID | Title | Platforms | Dev Agent | Model | Assigned To | Depends On | Status | Priority |
 |----------|-------|-----------|-----------|-------|-------------|------------|--------|----------|
 | U-074 | Make a cancelled backup or restore end as cancelled, not as an error line and a failure result, and stop the cancel collector warning on every normal finish (fix for BUG-024) | - | developer | sonnet | (unassigned) | U-067 (done), U-070 (sprint 024) | in-progress | medium |
+| U-079 | An SMS row with a binary value in its address or body no longer stops every backup; the row is backed up once with the text "[BLOB]", as before story U-070 (item 1 of BUG-031) | - | developer | sonnet | (unassigned) | U-074 (order) | planned | medium |
 | U-071 | Move the build toolchain, the test tooling and the CI action versions to the latest stable release of each, one component per verified increment | - | developer | sonnet | (unassigned) | U-067 (done), U-068, U-069, U-070 (sprint 024) | in-progress | high |
 | U-072 | Raise compileSdkVersion from 35 to 37 (build only, targetSdk stays 35), lint baseline refreshed, Robolectric default kept at 29, CI installs the platform | - | developer | sonnet | (unassigned) | U-071, U-068 | planned | high |
 | U-076 | Keep the regular backup registered across a phone restart, re-register it where an earlier build left a one-time entry in its place, and make the regular schedule "Never" schedule nothing (fix for BUG-026 and BUG-027) | - | developer | sonnet | (unassigned) | U-072, U-075 (sprint 024) | in-progress | high |
@@ -60,30 +70,36 @@ Sprint 025 does not make any code change and does not run Gradle until sprint 02
 | Wave | Stories | Dev Agent(s) | Can Parallel? | Gate |
 |------|---------|--------------|---------------|------|
 | 1 | U-074 | developer | No (single story) | wave-gate |
-| 2 | U-071 | developer | No (single story) | wave-gate |
-| 3 | U-072 | developer | No (single story) | wave-gate |
-| 4 | U-076 | developer | No (single story) | wave-gate |
-| 5 | U-077 | developer | No (single story) | wave-gate |
-| 6 | U-078 | developer | No (single story) | wave-gate |
-| 7 | U-073 | developer | No (single story) | wave-gate |
+| 2 | U-079 | developer | No (single story) | wave-gate |
+| 3 | U-071 | developer | No (single story) | wave-gate |
+| 4 | U-072 | developer | No (single story) | wave-gate |
+| 5 | U-076 | developer | No (single story) | wave-gate |
+| 6 | U-077 | developer | No (single story) | wave-gate |
+| 7 | U-078 | developer | No (single story) | wave-gate |
+| 8 | U-073 | developer | No (single story) | wave-gate |
 
 ## Dependency Graph & Wave Assignment
 
+- **Revision 3, 2026-12-22:** the order is now U-074 (wave 1) -> U-079 (2) -> U-071 (3) -> U-072 (4) -> U-076 (5) -> U-077 (6) -> U-078 (7) -> U-073 (8). U-079 depends on U-074 (order only); U-071 follows U-079 by ruling 92, not by a frontmatter dependency. All eight stories have `parallel_eligible: false`. The wave numbers in the earlier notes below (Revision 2 and the original paragraph) are superseded by this line.
 - **Revision 2, 2026-11-21:** the order is now U-074 (wave 1) -> U-071 (2) -> U-072 (3) -> U-076 (4) -> U-077 (5) -> U-078 (6) -> U-073 (7). U-076 depends on U-072 and U-075 (sprint 024); U-077 on U-075 and U-076; U-078 on U-075 and U-077 (order); U-073 moves from wave 4 to wave 7. All seven stories have `parallel_eligible: false`. The paragraph below describes the original four-story order; read its "wave 4" for U-073 as wave 7.
 - U-074 depends on U-067 (done) and U-070 (sprint 024, external, a start condition of the sprint), so it has no in-sprint dependency and is wave 1. By ruling (Records 15 to 18) it also runs before the toolchain story. U-071 depends on U-067, U-068, U-069 and U-070, all outside this sprint; it is wave 2 by ruling (not by dependency). U-072 depends on U-071 and U-068, so wave 3. U-073 depends on U-067 to U-072, so wave 4. The chain is strictly serial: U-074 -> U-071 -> U-072 -> U-073 (the execution plan encodes each step as depending on the previous). All four stories have `parallel_eligible: false`.
 - No circular dependencies.
+- Contract gate (Revision 3): U-079 lists no contract (`integration_contracts: []`), changes one production file inside this app and does not cross a component boundary. No CONTRACT GATE BLOCK.
 - Contract gate (Revision 2): U-076 and U-077 list CNTR-MODERNIZATION-004, which is `approved` at v4 (CR-017 `implemented`); U-078 lists none. No CONTRACT GATE BLOCK. For the original four stories: all have `integration_contracts: []`; each changes build configuration or code inside this one app and does not cross a component boundary in the sense of the gate. No CONTRACT GATE BLOCK.
-- Design coverage: U-071, U-072 and U-073 carry design DES-MODERNIZATION-014 (approved), slices S2, S3 and S4. Slice S1 was sprint 024 (U-068); slice S5 (targetSdk 37) is a later story and is out of this sprint on purpose. U-074 has empty `design_docs` and empty `requirements` (a bug fix). Revision 2: U-076, U-077 and U-078 have no `design_docs`, so no alignment audit applies to them.
+- Design coverage: U-071, U-072 and U-073 carry design DES-MODERNIZATION-014 (approved), slices S2, S3 and S4. Slice S1 was sprint 024 (U-068); slice S5 (targetSdk 37) is a later story and is out of this sprint on purpose. U-074 has empty `design_docs` and empty `requirements` (a bug fix). Revision 3: U-079 has empty `design_docs` and `requirements` (source: BUG-031), so no alignment audit applies. Revision 2: U-076, U-077 and U-078 have no `design_docs`, so no alignment audit applies to them.
 - Sprint completeness: each wave leaves the tree valid (every story is self-contained: change, tests, gates), and the input each later wave needs (U-071's toolchain for U-072; U-072's compileSdk 37 for U-073) is produced by an earlier wave or by sprint 024. The Solution Architect completeness check is left to the orchestrator's plan gates of each story; it was not run as a separate delegation by this manager.
 
 ### Freshness Checks (Step 4)
 
 - REQ-MODERNIZATION-015 (U-071): `approved`. REQ-MODERNIZATION-017 (U-072): `approved`. REQ-MODERNIZATION-016 (U-073): `approved`. DES-MODERNIZATION-014: `approved`. U-074 links no requirement or design.
+- Revision 3, 2026-12-22: U-079 was `ready` and is now `planned`; BUG-031 item 1 is covered by it, items 2 to 8 by a story still to be written. No change record applies to U-079.
 - Revision 2: CR-017 is `implemented` (CNTR-MODERNIZATION-004 at v4, `approved`); BUG-025, BUG-026 and BUG-027 are covered by U-078 and U-076. U-076, U-077 and U-078 were `ready` and are now `planned`.
 - Change records: CR-015 and CR-016 are `implemented`. No change record in `sdlc/artifacts/build/change-records/` mentions U-071, U-072, U-073 or U-074 (searched). No open change record applies.
 - U-071, U-072 and U-073: alignment audit `passed` (as stated by the orchestrator). All four stories were `ready`.
 
 ### File-Overlap Advisories
+
+Revision 3, 2026-12-22: not run again; every wave still holds one story, so same-wave overlap is impossible. U-079 edits `preferences/SmsBackupWindow.java` and adds a test fixture file and tests; the same file region is read by U-070 (sprint 024, done), so it is serial across sprints.
 
 Revision 2, 2026-11-21: the check was not run again; every wave still holds one story, so same-wave overlap is impossible (`metadata.file_overlap_flags` stays `[]`). Expected overlaps between waves, which are the reason for the serial order: U-076 and U-077 both edit the `BackupScheduler.java` javadoc; U-078 and U-070 (sprint 024) both edit `README.md` (different sprints, serial).
 
@@ -112,6 +128,8 @@ None. Each wave holds exactly one story, and a file-overlap flag needs two or mo
 | U-071 | model | 2 | sdlc/config.yaml | sonnet |
 | U-072 | agent | 3 | {plugin_cache}/registries/pipelines/story-build/process.yaml | amp/agents/developer |
 | U-072 | model | 2 | sdlc/config.yaml | sonnet |
+| U-079 | agent | 3 | {plugin_cache}/registries/pipelines/story-build/process.yaml | amp/agents/developer |
+| U-079 | model | 2 | sdlc/config.yaml | sonnet |
 | U-073 | agent | 3 | {plugin_cache}/registries/pipelines/story-build/process.yaml | amp/agents/developer |
 | U-076 | agent | 3 | {plugin_cache}/registries/pipelines/story-build/process.yaml | amp/agents/developer |
 | U-076 | model | 2 | sdlc/config.yaml | sonnet |

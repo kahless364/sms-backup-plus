@@ -90,6 +90,27 @@
         "skip_reason": null,
         "depends_on": ["U-070"],
         "parallel_group": "wave-4"
+      },
+      {
+        "step_id": "U-080",
+        "agent": "story-build-manager",
+        "agent_model": null,
+        "expected_artifacts": [
+          "sdlc/artifacts/build/sprints/sprint-024/U-080/plan.md",
+          "sdlc/artifacts/build/sprints/sprint-024/U-080/implementation-log.md",
+          "sdlc/artifacts/build/sprints/sprint-024/U-080/review-code.md",
+          "sdlc/artifacts/build/sprints/sprint-024/U-080/review-security.md",
+          "sdlc/artifacts/build/sprints/sprint-024/U-080/qa-results.md"
+        ],
+        "gate": {
+          "name": "wave-gate",
+          "verdict_type": "audit_gate",
+          "max_iterations": 1
+        },
+        "enabled": true,
+        "skip_reason": null,
+        "depends_on": ["U-075"],
+        "parallel_group": "wave-5"
       }
     ],
     "checkpoints": [
@@ -136,6 +157,17 @@
             "severity": "blocking"
           }
         ]
+      },
+      {
+        "checkpoint_id": "wave-5-complete",
+        "after_steps": ["U-080"],
+        "gates": [
+          {
+            "gate_id": "wave-5-gate",
+            "agent": "deterministic",
+            "severity": "blocking"
+          }
+        ]
       }
     ],
     "overrides_applied": {
@@ -146,9 +178,9 @@
     "metadata": {
       "created_by": "sprint-manager",
       "created_at": "2026-11-21T10:30:00Z",
-      "context_summary": "Sprint sprint-024 with 4 stories across 4 waves (strictly serial); starts after sprint 023 is completed",
-      "plan_revision": 2,
-      "re_consultation_reason": "Revision, 2026-11-21: U-075 (fix for BUG-029, orchestrator ruling 60) added as wave 4 after U-070; entries of U-068, U-069 and U-070 unchanged",
+      "context_summary": "Sprint sprint-024 with 5 stories across 5 waves (strictly serial); starts after sprint 023 is completed",
+      "plan_revision": 3,
+      "re_consultation_reason": "Revision, 2026-11-21: U-075 (fix for BUG-029, orchestrator ruling 60) added as wave 4 after U-070; Revision 2, 2026-12-22: U-080 (cheaper record-size test, ruling 97) added as wave 5 after U-075; existing entries unchanged",
       "file_overlap_flags": []
     }
   }

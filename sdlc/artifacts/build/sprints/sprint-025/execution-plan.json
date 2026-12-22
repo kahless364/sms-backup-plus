@@ -29,6 +29,27 @@
         "parallel_group": "wave-1"
       },
       {
+        "step_id": "U-079",
+        "agent": "story-build-manager",
+        "agent_model": null,
+        "expected_artifacts": [
+          "sdlc/artifacts/build/sprints/sprint-025/U-079/plan.md",
+          "sdlc/artifacts/build/sprints/sprint-025/U-079/implementation-log.md",
+          "sdlc/artifacts/build/sprints/sprint-025/U-079/review-code.md",
+          "sdlc/artifacts/build/sprints/sprint-025/U-079/review-security.md",
+          "sdlc/artifacts/build/sprints/sprint-025/U-079/qa-results.md"
+        ],
+        "gate": {
+          "name": "wave-gate",
+          "verdict_type": "audit_gate",
+          "max_iterations": 1
+        },
+        "enabled": true,
+        "skip_reason": null,
+        "depends_on": ["U-074"],
+        "parallel_group": "wave-2"
+      },
+      {
         "step_id": "U-071",
         "agent": "story-build-manager",
         "agent_model": null,
@@ -46,8 +67,8 @@
         },
         "enabled": true,
         "skip_reason": null,
-        "depends_on": ["U-074"],
-        "parallel_group": "wave-2"
+        "depends_on": ["U-079"],
+        "parallel_group": "wave-3"
       },
       {
         "step_id": "U-072",
@@ -68,7 +89,7 @@
         "enabled": true,
         "skip_reason": null,
         "depends_on": ["U-071"],
-        "parallel_group": "wave-3"
+        "parallel_group": "wave-4"
       },
       {
         "step_id": "U-076",
@@ -89,7 +110,7 @@
         "enabled": true,
         "skip_reason": null,
         "depends_on": ["U-072"],
-        "parallel_group": "wave-4"
+        "parallel_group": "wave-5"
       },
       {
         "step_id": "U-077",
@@ -110,7 +131,7 @@
         "enabled": true,
         "skip_reason": null,
         "depends_on": ["U-076"],
-        "parallel_group": "wave-5"
+        "parallel_group": "wave-6"
       },
       {
         "step_id": "U-078",
@@ -131,7 +152,7 @@
         "enabled": true,
         "skip_reason": null,
         "depends_on": ["U-077"],
-        "parallel_group": "wave-6"
+        "parallel_group": "wave-7"
       },
       {
         "step_id": "U-073",
@@ -152,7 +173,7 @@
         "enabled": true,
         "skip_reason": null,
         "depends_on": ["U-078"],
-        "parallel_group": "wave-7"
+        "parallel_group": "wave-8"
       }
     ],
     "checkpoints": [
@@ -169,7 +190,7 @@
       },
       {
         "checkpoint_id": "wave-2-complete",
-        "after_steps": ["U-071"],
+        "after_steps": ["U-079"],
         "gates": [
           {
             "gate_id": "wave-2-gate",
@@ -180,7 +201,7 @@
       },
       {
         "checkpoint_id": "wave-3-complete",
-        "after_steps": ["U-072"],
+        "after_steps": ["U-071"],
         "gates": [
           {
             "gate_id": "wave-3-gate",
@@ -191,7 +212,7 @@
       },
       {
         "checkpoint_id": "wave-4-complete",
-        "after_steps": ["U-076"],
+        "after_steps": ["U-072"],
         "gates": [
           {
             "gate_id": "wave-4-gate",
@@ -202,7 +223,7 @@
       },
       {
         "checkpoint_id": "wave-5-complete",
-        "after_steps": ["U-077"],
+        "after_steps": ["U-076"],
         "gates": [
           {
             "gate_id": "wave-5-gate",
@@ -213,7 +234,7 @@
       },
       {
         "checkpoint_id": "wave-6-complete",
-        "after_steps": ["U-078"],
+        "after_steps": ["U-077"],
         "gates": [
           {
             "gate_id": "wave-6-gate",
@@ -224,10 +245,21 @@
       },
       {
         "checkpoint_id": "wave-7-complete",
-        "after_steps": ["U-073"],
+        "after_steps": ["U-078"],
         "gates": [
           {
             "gate_id": "wave-7-gate",
+            "agent": "deterministic",
+            "severity": "blocking"
+          }
+        ]
+      },
+      {
+        "checkpoint_id": "wave-8-complete",
+        "after_steps": ["U-073"],
+        "gates": [
+          {
+            "gate_id": "wave-8-gate",
             "agent": "deterministic",
             "severity": "blocking"
           }
@@ -242,9 +274,9 @@
     "metadata": {
       "created_by": "sprint-manager",
       "created_at": "2026-11-21T12:00:00Z",
-      "context_summary": "Sprint sprint-025 with 7 stories across 7 waves (strictly serial); starts after sprint 024 (including U-075, wave 4) is completed",
-      "plan_revision": 2,
-      "re_consultation_reason": "Revision 2, 2026-11-21: U-076, U-077 and U-078 inserted as waves 4 to 6 before U-073 (ruling 75, Record 23); U-073 moved from wave 4 to wave 7 and now depends on U-078; entries of U-074, U-071 and U-072 unchanged",
+      "context_summary": "Sprint sprint-025 with 8 stories across 8 waves (strictly serial); starts after sprint 024 (including U-080, wave 5) is completed",
+      "plan_revision": 3,
+      "re_consultation_reason": "Revision 2, 2026-11-21: U-076, U-077 and U-078 inserted as waves 4 to 6 before U-073 (ruling 75, Record 23); U-073 moved from wave 4 to wave 7 and now depends on U-078; entries of U-074, U-071 and U-072 unchanged; Revision 3, 2026-12-22: U-079 (early fix for item 1 of BUG-031, ruling 92) inserted as wave 2 after U-074, U-071 now depends on U-079, later stories renumbered by one wave",
       "file_overlap_flags": []
     }
   }

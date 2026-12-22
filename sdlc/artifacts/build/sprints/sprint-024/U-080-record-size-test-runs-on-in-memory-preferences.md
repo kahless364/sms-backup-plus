@@ -1,6 +1,7 @@
 ---
 type: story
-status: ready
+status: planned
+sprint: '024'
 artifact_type: user-story
 priority: medium
 complexity: low
@@ -29,7 +30,7 @@ title: Make the 200-backup record-size test cheaper by giving its backups prefer
 pipeline: ''
 domain: modernization
 requirement_source: improvement:u-070-slow-record-size-test
-updated_at: '2026-12-22T22:17:09.100Z'
+updated_at: '2026-12-22T22:17:42.762Z'
 ---
 
 # U-080: Run the Record-Size Test on In-Memory Preferences

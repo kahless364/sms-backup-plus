@@ -2655,3 +2655,20 @@ The plans of stories U-076 and U-074 are through their gates (U-076: iteration 1
 | 95 | The design's measurement on Android 17 | The procedure in the platform design reads the app's "watermark advanced" log line in one of its runs; since story U-070 that line is also written when a late message left the watermark unchanged (BUG-031, item 6) | Handed to the change record that next touches that design and to the target-level story: the outcome is read from a line that is true after BUG-031's fix | Solution Architect (BUG-031) | Not applicable |
 
 Recorder: Orchestrator.
+
+### Record 29 — 2026-12-22 (story U-070 closed; the slow test; stories U-079 and U-080 written and placed)
+
+Story U-070 is closed (close-out commit with the subject beginning "U-070 done"; 827 tests with its six follow-up tests). BUG-021 is in review until the behaviour has been measured on Android 17. The build of story U-075 has started.
+
+**The slow test (Record 26; ruling 83).** The Solution Architect was consulted on 2026-12-22 and advised the cheapest of five options: the test keeps its 200 backups of 50 SMS through the real backup worker, as requirement REQ-MODERNIZATION-020 words it, and the worker is given preferences held in memory in place of the real file, whose 10,000 synced writes are the likely cost (read from the code, to be confirmed by a short measurement before the change). No requirement, design or story wording changes and no change record is needed; if the changed test still takes more than a minute the story stops and the orchestrator is asked, because the next option would change the requirement's wording. The architect also corrected two things the orchestrator had stated: no failure injection of story U-070 is caught by this test alone, and the test adds two to five minutes to a full run, not always five, because test classes run on four parallel workers. This is story U-080.
+
+**Rulings by the orchestrator under Record 12** (continuing Records 13 to 28):
+
+| # | Subject | Question | Ruling | On whose recommendation | To reverse it |
+|---|---------|----------|--------|-------------------------|---------------|
+| 96 | Plans that stop on "a running Gradle JVM" | The developer of story U-075 stopped at its first check because a Gradle daemon left idle by the previous story's gate was listed; the plan's row says to start nothing when a Gradle JVM is running | The row means a build in progress. A daemon that its own log marks idle is the normal state after any build and is not a stop. The orchestrator stops idle daemons before a developer session starts; a daemon the developer's own earlier run left is expected | Orchestrator | Not applicable |
+| 97 | U-080 | Where the test-only story for the slow test goes | Directly after story U-075 closes and before story U-074 starts, as wave 5 of sprint 024; this supersedes the place ruling 94 gave it. Every later full test run is shorter for it, the toolchain story most of all. It is committed between stories, never during one | Solution Architect (the consultation) | Place it later |
+| 98 | U-079 | The early fix for item 1 of BUG-031 | Written as its own story: one production file changes (the reader of the columns that make a message's key gets the guard the converter has), with a new test fixture file and tests that fail on today's code. It keeps its place after story U-074 and before the toolchain story (ruling 92), although it turned out to need no edit in the backup worker | Requirements Analyst (the story) | Not applicable |
+| 99 | The order of the remaining work, as it now stands | - | Sprint 024: U-075 (building), U-080. Sprint 025: U-074, U-079, U-071, U-072, U-076, U-077, U-078; then, still to be written, the story for waiting backups when auto backup is switched off, the story for BUG-030 and the second story for BUG-031; the contract's v5 record is closed before U-073 is planned; U-073 last | Orchestrator | Not applicable |
+
+Recorder: Orchestrator.
