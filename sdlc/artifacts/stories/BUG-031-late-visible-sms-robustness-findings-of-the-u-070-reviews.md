@@ -296,6 +296,8 @@ Item 5 (an interrupted first restore on a phone with no watermark) stays a docum
 - [ ] IC-1: No signature that an existing test calls changes. New methods are added beside the old ones.
 - [ ] IC-2: If Q-1 is yes, `git grep -n "setMaxSyncedDate(DataType.SMS" -- app/src/main` finds only the first-run lines in `BW`.
 
+**Item 9, added 2026-12-22 by the orchestrator (found by the depth-check gate of story U-079; `sdlc/artifacts/build/sprints/sprint-025/U-079/expert-depth-check.md`): a binary value in the date column makes Skip fail.** The newest date is read with `getLong` (`BackupItemsFetcher.java:193` at `806b0f99`). This is older than story U-070 and is not covered by story U-079, which guards the address and body columns only. The gate's reading rests on how the database sorts a binary value against numbers, which it recalled and did not verify. The second fix story assesses it with item 2.
+
 ## Impact Analysis
 
 | # | Layer | Affected? | Where | Action |

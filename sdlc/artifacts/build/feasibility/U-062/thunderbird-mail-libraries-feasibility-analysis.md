@@ -2672,3 +2672,21 @@ Story U-070 is closed (close-out commit with the subject beginning "U-070 done";
 | 99 | The order of the remaining work, as it now stands | - | Sprint 024: U-075 (building), U-080. Sprint 025: U-074, U-079, U-071, U-072, U-076, U-077, U-078; then, still to be written, the story for waiting backups when auto backup is switched off, the story for BUG-030 and the second story for BUG-031; the contract's v5 record is closed before U-073 is planned; U-073 last | Orchestrator | Not applicable |
 
 Recorder: Orchestrator.
+
+### Record 30 — 2026-12-22 (a tool missing after a Git update; the build of story U-075 stopped twice and resumed)
+
+**A missing tool, examined before anything was substituted.** The planner of story U-080 stopped because `unzip` and `zipinfo` were no longer among Git's tools, as the standing rule requires when a tool disappears. The orchestrator established: Git for Windows was replaced on 2026-11-30 (version 2.56.1; every program in its tool folder carries that date; its package list still names the `unzip` package, but the installation holds no such program); the endpoint-security agent's log, queried by event type for the whole period since 2026-11-22, holds one detection (an unrelated script on 2026-11-22) with its un-quarantine, and no event that names `unzip`, `zipinfo` or Git's tool folder. `diff` and `cmp` returned with the same update.
+
+**The build of story U-075** stopped twice before its green run and was resumed both times without any change to the fix: first on an idle Gradle daemon (ruling 96), then because four of its eighteen new tests expected the first-run log line and the test library starts a worker at run attempt 1 unless told otherwise; the planner amended the two test builders (Amendment A1), the plan-review gate re-checked it, and by the orchestrator's ruling the failing-first run is repeated with the amended tests so that its evidence belongs to the test text that is committed.
+
+**Rulings by the orchestrator under Record 12** (continuing Records 13 to 29):
+
+| # | Subject | Question | Ruling | On whose recommendation | To reverse it |
+|---|---------|----------|--------|-------------------------|---------------|
+| 100 | The missing `unzip` | Whether it is an endpoint-security action, and what plans use in its place | It is not: the evidence above points to the Git update, and the security log has nothing on it. Where a plan looks into an archive it uses Python's standard zip module, which is on the machine already; nothing is installed or downloaded. The one such step in the plan of story U-075 was replaced by a tested command; the plan of story U-071 calls `unzip` in several places and is amended before its build. The rule that no step calls the external `diff` or `cmp` stands unchanged, although both programs are back: it is the product owner's decision of 2026-11-21 | Orchestrator (the evidence above) | The owner asks for `unzip` to be restored |
+| 101 | Reading the endpoint-security log | The first query, which filtered the whole log by text, took minutes and matched over a million routine entries | The log is queried by event type (detections and mitigations) with a start date. Recorded for later sessions | Orchestrator | Not applicable |
+| 102 | U-075, Amendment A1 | Whether the failing-first run is repeated after the test text changed | Yes, on the unchanged workers, with the fix saved first and restored and proven by hash afterwards; the restore comes before any stop | Orchestrator | Not applicable |
+| 103 | U-079 plan | Its three scope concerns | Accepted as the planner recommends: one failure injection is applied as a rethrow inside the new catch; two tests also check the exact entry in the record; the comment in the message converter that does not mention the new dependence on its text is left for the second BUG-031 story | Solution Architect (the plan) | Overrule before the build |
+| 104 | Plans and the depth gate's form | Two plans failed the depth check today on form alone: they named no established pattern, anti-pattern or source and did not say that none applies | From now on the planner's brief asks for that short section in every plan, so that the gate judges substance | Depth-check gates of U-076 and U-079 | Not applicable |
+
+Recorder: Orchestrator.
