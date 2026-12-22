@@ -3,53 +3,17 @@ artifact_type: plan
 story_id: "U-076"
 gate_id: "planning"
 checkpoint: "planning"
-verdict: "NEEDS_INFO"
+verdict: "PASS"
 agent: "Solution Architect"
-timestamp: "2026-11-21T22:40:00Z"
+timestamp: "2026-12-22T21:15:00Z"
 iteration: 1
-base_commit: "2f58f927f503f016a87d7565110bcf636bbe5e36"   # PLAN_HEAD; app/ equals fd70325a there (git diff --stat fd70325a 2f58f927 -- app is empty); the start commit is read at I0 (the commit that closes U-072)
+base_commit: "3be0073facb40a87a915e367870eb1eade2cd45b"   # PLAN_HEAD; app/ equals fd70325a there (git diff --stat fd70325a 3be0073f -- app is empty); the start commit is read at I0 (the commit that closes U-072)
 contracts_verified:
   - CNTR-MODERNIZATION-004
-risks_identified: 12
+risks_identified: 13
 ---
 
 # Implementation Plan: U-076 — The Regular Backup Survives a Restart, a One-Time Entry Left Under `REGULAR` Is Replaced, and "Never" Schedules Nothing (BUG-027, BUG-026; Contract v4, CR-017)
-
-**DRAFT, incomplete (stopped 2026-11-21 at the owner's request). Not reviewed, not to be built from.**
-
-**Resume notes**
-
-- **Complete (drafted in full; not yet reviewed end to end):** sections 0, 1 (the assumption ledger with every WorkManager reading), 2 (design, P-1 to P-4, alternatives, edge cases, toolchain dependencies), 3 (exact changes; the embedded files E1 to E6 are final drafts and were tested, see 14), 4 (steps I0 to I7, mutation protocol and table, files, sessions), 5, 6, 7, 8 (conformance table, scope concerns SC-1 to SC-6, risks), 9 (the device section), 10, 11, 12, 13.
-- **Partial:** section 14 (self-test): the rows run are listed. `u076_sets.py` (E4), `junit_cases.py` on constructed XML, `sanitize.py` samples and the hygiene scan of this file are **not yet run**. The Verdict section was drafted as if the plan were complete; the verdict of this draft is NEEDS_INFO.
-- **Not started:** a final read-through of the whole plan against the story's AC-1 to AC-21 wording; a second, independent derivation of the failing sets (they were derived once, in sections 4.8 and 5.1).
-- **Facts established, with their sources (do not re-derive).** All are in section 1, rows L1 to L20, read with `javap -c -p` from the cached `work-runtime-2.9.1.aar` and `work-testing-2.9.1.aar` (no sources jar is cached). P-1 in short:
-  - *`UPDATE` against a periodic entry that has not run yet* (`WorkerUpdater.enqueueUniquelyNamedPeriodic`, then `WorkerUpdater.updateWorkImpl`): the id stays the same. `state`, `runAttemptCount`, `lastEnqueueTime`, `periodCount` and `nextScheduleTimeOverride` are kept, and `generation` goes up by 1 (`copy$default` mask `4447229`). There is no `Processor` stop call, so a running worker is not stopped. The stored initial delay is the new request's. A never-run entry's first run therefore becomes `lastEnqueueTime` plus the new delay (`WorkSpec$Companion.calculateNextRunTime`: `periodCount == 0` gives `lastEnqueueTime + initialDelay`). This is recorded as H-2, not a stop.
-  - *`UPDATE` against a one-time entry*: `enqueueUniquelyNamedPeriodic` checks `isPeriodic` **before** it checks for `CANCELLED`. It therefore fails in every state (ENQUEUED, RUNNING, SUCCEEDED, FAILED, CANCELLED) with `UnsupportedOperationException` "Can't update OneTimeWorker to Periodic Worker. Update operation must preserve worker's type." The other branches: more than one entry fails with "chains of work"; no entry goes to `enqueueNew`; a cancelled periodic entry is deleted and then `enqueueNew` runs.
-  - *Delivery*: the failure comes only through the returned `Operation` (`OperationImpl.markState(FAILURE)` sets the exception on `getResult()`). `enqueueUniquePeriodicWork` throws nothing.
-  - *Fallback*: `WorkManagerImpl.createWorkContinuationForUniquePeriodicWork` maps `CANCEL_AND_REENQUEUE` to `ExistingWorkPolicy.REPLACE`. `EnqueueRunnable` then cancels by name, deletes every entry under the name whatever its type or state, and inserts the new spec.
-  - *`cancelUniqueWork`*: `CancelWorkRunnable.cancel` calls `Processor.stopAndCancelWork`, so a running worker is stopped. Rule 4a needs this; Rule 4 forbids it only for a positive interval.
-  - *Harness (P-2)*: `WorkManagerTestInitHelper.initializeTestWorkManager(context, config)` uses `LEGACY_OVERRIDE_WITH_SYNCHRONOUS_EXECUTORS`. That gives a synchronous task executor and a `SynchronousSerialExecutor` (re-entrant drain), and keeps the worker executor. `AbstractFuture.addListener` runs the listener at once when the future is already complete. So the fallback has run when the scheduler call returns, and no timed wait is needed.
-  - *Device*: `SystemJobInfoConverter` never calls `setPeriodic`, and the diagnostics worker prints no periodicity column. Periodicity on the device must therefore be read from WorkManager's database (`androidx.work.workdb`, `WorkSpec.interval_duration`), copied together with its `-wal` file (SC-2).
-  - *Code*: the scheduler blob `0194308c…` is the same at `fd70325a`, `74b31759` and `2f58f927`. The repository blobs are LF and the working tree is CRLF (`core.autocrlf=true`). The test count at `2f58f927` is 771. U-069's evidence gives scheduler 137/185 and receiver 39/58 at `fd70325a`.
-- **Design alternatives compared** (section 2.2): A (UPDATE, then a listener with a gate re-check, then CANCEL_AND_REENQUEUE) is chosen. B (query the existing entry first) is rejected because it needs a blocking read on the boot receiver's main thread. C (always CANCEL_AND_REENQUEUE at boot) is rejected by Rule 4. D (a new unique name) is rejected by IC-2. No contract sentence needs to change for A.
-- **Open questions and scope concerns** (section 8.2):
-  - SC-1: U-071's possible `@param:ApplicationContext` edit against start condition S-3.
-  - SC-2: the device's periodicity evidence must come from the database.
-  - SC-3: the SUCCEEDED seed uses a test-local plain Worker.
-  - SC-4: the fallback can stop a running one-time entry once, on upgrade (the Rule 4 sentence is quoted).
-  - SC-5: where the plan is stricter than the story.
-  - SC-6: two corrections to the story text.
-  - Also: H-2 for the contract owner (section 10 item 3), and the residual race R4.
-- **Built in scratch and kept here as fenced blocks:**
-  - E1: the test class.
-  - E2: the probe.
-  - E3: the edit and injection tool, with all edit and injection texts.
-  - E4: the derived-set checker (untested).
-  - E5: the database reader.
-  - E6: the UI finder.
-
-  Their blobs are in their marker lines. The fixed production blobs are `3d4fe7608e41db561a557ead7b965704f6200478` (scheduler) and `bbb2945f5680ff5cb62c26b649907053cc46913a` (port).
-
 
 Story: `sdlc/artifacts/build/sprints/sprint-025/U-076-regular-backup-survives-a-restart-and-never-schedules-nothing.md`
 (binding: AC-1 to AC-21, IC-1, IC-2, P-1 to P-5, S-1 to S-4, hand-overs H-1 to H-3). Bugs:
@@ -58,13 +22,15 @@ Story: `sdlc/artifacts/build/sprints/sprint-025/U-076-regular-backup-survives-a-
 `sdlc/artifacts/design/contracts/CNTR-MODERNIZATION-004-backup-scheduler.md` at v4; design
 `sdlc/artifacts/design/modernization/DES-MODERNIZATION-005-workmanager-scheduler-design.md`; change record
 `sdlc/artifacts/build/change-records/CR-017-cntr-004-scheduler-never-boot-example-and-receiver.md`. Rulings: Records 18 and
-20 to 23 of the decision appendix (55, 56, 60 to 62, 67, 68, 69 to 76; PO-G "Allow all of them"). Form:
+20 to 26 of the decision appendix (55, 56, 60 to 62, 67, 68, 69 to 83; PO-G "Allow all of them"; SC-1 to SC-6). Form:
 `sdlc/artifacts/build/sprints/sprint-024/U-075/plan.md` (iteration 2) and `sdlc/artifacts/build/sprints/sprint-024/U-069/plan.md`.
 
-**Planning state.** Planned at `PLAN_HEAD` `2f58f927` on `sdlc/modernization-plan`. `git diff --stat fd70325a 2f58f927 --
-app/` is empty and the scheduler file has the same blob at `fd70325a`, `74b31759` and `2f58f927`
+**Planning state.** Drafted on 2026-11-21, finished on 2026-12-22 at `PLAN_HEAD` `3be0073f` on
+`sdlc/modernization-plan`. `git diff --stat fd70325a 3be0073f -- app/` is empty and the scheduler file has the same blob
+at `fd70325a`, `74b31759` and `3be0073f`
 (`0194308cfcf9ff34effaf08c7990c087b0bedcbd`), so every code fact below is read at `fd70325a` with `git show` and cited
-"`:n`" at that commit. The working tree under `app/` and `app/build` was not read (U-070's build session is running there).
+"`:n`" at that commit. The working tree under `app/` and `app/build` was not read (U-070's build and its final gate were
+running there). The orchestrator's rulings of 2026-12-22 on SC-1 to SC-6 (Record 25) are taken in (8.2).
 No Gradle, build, test, device or network was run.
 
 **The start commit is not fixed by this plan.** `<start>` is `HEAD` at I0: the commit that closes U-072 (sprint 025 order
@@ -86,15 +52,15 @@ each file's line endings, checks the result, and applies one injection at a time
 single source: its blobs and the fixed files' blobs were derived from this plan file (section 14.1).
 
 **Compile check.** The fixed scheduler, each of the eight injected schedulers, the new test class and the probe were
-compiled in a scratch folder with the cached `kotlin-compiler-embeddable` **2.4.21** (the Kotlin that U-071 brings, its
-plan 2.1 row 3), without Gradle and without network: against the SDK's `android-37.0/android.jar`, the cached
+compiled on 2026-11-21 in a scratch folder with the then cached `kotlin-compiler-embeddable` **2.4.21** (the Kotlin that
+U-071 brings, its plan 2.1 row 3), without Gradle and without network: against the SDK's `android-37.0/android.jar`, the cached
 `work-runtime-2.9.1` and `work-testing-2.9.1` classes, `listenablefuture` 1.0, `kotlin-stdlib` 2.4.21, Mockito 5.24.0,
 JUnit 4.13.2, Truth 1.4.4, Guava 33.0.0, Robolectric **4.16.1** (the newest cached; Start has 4.18.1) and **stubs** of the
 app classes the scheduler names, written from the signatures read at `fd70325a` (`Preferences.java:115-205`,
 `SecretStore.java:18`, `:85`, `DataTypePreferences.java:26`, `Consts.java:33-34`, `BackupType.java:7-12`). All exit 0; the
 test class gives one deprecation warning (`RuntimeEnvironment.application`, the form `WorkManagerSchedulerTest.kt:56`
-uses). The test class and the probe also compile against the **unchanged** scheduler (the red run's configuration). The
-stubs are mine, not Gradle's: the first real compile is the developer's I2 run (row D10).
+uses; for 4.18.1 see section 2.5). The test class and the probe also compile against the **unchanged** scheduler (the
+red run's configuration). The stubs are mine, not Gradle's: the first real compile is the developer's I2 run (row D10).
 
 ## 0. Binding Inputs
 
@@ -104,7 +70,7 @@ stubs are mine, not Gradle's: the first real compile is the developer's I2 run (
 | CNTR-MODERNIZATION-004 v4 | The `scheduleRegular()` and `scheduleBootup()` blocks (`:63-71`, `:76-83`), the boot bullet of the `BackupType` notes (`:162-163`), the `REGULAR` row and "No `BOOT` unique name is used" (`:174`, `:181`), `initialDelaySecs` (`:200-203`), the `ExistingPolicy` note (`:221-224`), INV-1's realization (`:278`), K-1 (`:292`), the Changelog v4 (`:297`), the Breaking change policy (`:309`), Rules 4 and 4a (`:319-320`), the regular example (`:397-411`) |
 | DES-MODERNIZATION-005 | The INV-1 row (D-23, `:378`), the "Never" row (D-24, `:382`), the port rows (`:438`, `:440`), `bootDelaySecs` (`:460`), the risk row (`:500`) |
 | CR-017 | "What the story that fixes BUG-026 and BUG-027 must cite" (`:480-508`) with Amendment 1's changes (`:1565-1574`); close-out edit X-1 (`:1203`); "Order between the two stories" (`:1710-1717`) |
-| Ruling 68 (Record 22) | PO-1 and PO-2 are built "no" |
+| Ruling 68 (Record 22) and the product owner's decision of 2026-12-22 (Record 26) | PO-1 and PO-2 are "no": "Just resume the schedule". The contract's v4 text and the story stand as written; the "yes" paragraphs are not needed |
 | Rulings 55, 75 (Records 20, 23) | One story for both bugs; sprint 025 order U-076, U-077, U-078 after U-072, before U-073 |
 | Ruling 73 (Record 23) | Section 14: every command and tool that can run without Gradle, a device or the working tree under `app/` was run here |
 | Record 18 | No external `diff` or `cmp`; `git diff --no-index` or `sha256sum`; modest shell activity; stop on a vanished tool or a killed process |
@@ -114,8 +80,8 @@ stubs are mine, not Gradle's: the first real compile is the developer's I2 run (
 
 ## 1. Assumption Ledger
 
-`read` = read in this session, with where (WorkManager facts: `javap -c -p` of the classes in the cached
-`work-runtime-2.9.1.aar` and `work-testing-2.9.1.aar`; no sources jar is cached). `needs_check` = a developer step with a
+`read` = read while planning, with where (WorkManager facts: `javap -c -p` of the classes in the cached
+`work-runtime-2.9.1.aar` and `work-testing-2.9.1.aar`; no sources jar was cached; Gradle has since evicted both aars from its cache, R13). `needs_check` = a developer step with a
 decision row. "2.9.1" is the version at Start (S-4).
 
 | # | Assumption | Status | Evidence / where checked |
@@ -136,10 +102,11 @@ decision row. "2.9.1" is the version at Start (S-4).
 | L14 | `WorkInfo` (2.9.1) has `getId`, `getState`, `getTags`, `getGeneration`, `getConstraints`, `getInitialDelayMillis`, `getPeriodicityInfo` (`getRepeatIntervalMillis`), `getNextScheduleTimeMillis`, `getStopReason`; **no backoff accessor** | read | `javap -p androidx.work.WorkInfo`, `WorkInfo$PeriodicityInfo` |
 | L15 | WorkManager's JobScheduler jobs are never periodic: `SystemJobInfoConverter` calls `setMinimumLatency` and never `setPeriodic`; periodicity travels only as the extra `EXTRA_IS_PERIODIC` | read | `SystemJobInfoConverter` (the `JobInfo$Builder` methods it calls, listed) |
 | L16 | The diagnostics worker logs at INFO with tag `WM-DiagnosticsWrkr` the columns "Id, Class Name, Job Id (or Alarm Id), State, Unique Name, Tags" under "Recently completed work", "Running work", "Enqueued work": **no periodicity column** | read | `DiagnosticsWorker`, `DiagnosticsWorkerKt` strings |
-| L17 | WorkManager's database is `androidx.work.workdb`; tables `WorkSpec` (`interval_duration`, `initial_delay`, `period_count`, `generation`, `state` …), `WorkName`, `WorkTag` | read | `WorkDatabasePathHelperKt`; `WorkDatabase_Impl$1` `CREATE TABLE` strings (used verbatim in self-test 14.9) |
-| L18 | The app's WorkManager configuration logs from INFO (no `setMinimumLoggingLevel`), so the diagnostics lines (INFO) reach logcat and WorkManager's DEBUG lines do not | read in U-075's plan (L29, `App.java:162-165`); not re-read | — |
+| L17 | WorkManager's database is `androidx.work.workdb`, **from API 23 in the app's no-backup folder** (`Context.getNoBackupFilesDir()`, on a device `no_backup/` under the app's data folder; the folder's name is platform knowledge, not read), not in `databases/` as BUG-027 Steps to Reproduce B step 3 says; seven tables: `Dependency`, `WorkTag`, `SystemIdInfo`, `WorkProgress`, `Preference`, `WorkSpec` (`interval_duration`, `initial_delay`, `period_count`, `generation`, `state` …), `WorkName` | read | `WorkDatabasePathHelper.getDatabasePath` (`SDK_INT` 23 branch, `getNoBackupPath`), `WorkDatabasePathHelperKt`; `WorkDatabase_Impl$1` `CREATE TABLE` strings (used verbatim in self-test 14.8) |
+| L18 | The app's WorkManager configuration logs from INFO (no `setMinimumLoggingLevel`), so the diagnostics lines (INFO) reach logcat and WorkManager's DEBUG lines do not | read | `App.java:162-166` (`Configuration.Builder().setWorkerFactory(…).build()`); the default level is WorkManager's, as U-075's plan read it (L29) |
 | L19 | `BackupWorker` is a `CoroutineWorker` (`BackupWorker.kt:116`); `TestableBackupWorkerFactory` builds it with a transport that throws (`:591`) and returns `null` for any other class (`:596`), so WorkManager's default factory builds other workers by reflection | read | `BackupWorker.kt` at `fd70325a` |
 | L20 | Kotlin compiler warnings are not errors in `:app` (`kotlin { compilerOptions { jvmTarget } }` only, `app/build.gradle:104-109`; `-Werror` is javac's, `:203`; lint's `warningsAsErrors` `:67` does not run in a unit-test task) | read | `app/build.gradle` at `fd70325a` |
+| L21 | What a WorkManager row of this app can hold: **input data none** (no `setInputData` in `app/src/main`); tags are worker class names, `BackupType` names, `CONTENT_TRIGGER` and the restore name; progress is counts, a data-type name and a state word; **output data can hold an exception's message** (`KEY_FAILURE_REASON to (e.message ?: "unknown")`), whose text is not controlled and may name a server or an account | read | `git grep setInputData` (no hit), `addTag(` (`WorkManagerScheduler.kt:149-388`), `BackupWorker.kt:170`, `:362-375`, `RestoreWorker.kt:200` |
 | N1 | The test class and the probe compile on Gradle's unit-test classpath at Start (Kotlin 2.4.21, Robolectric 4.18.1, Mockito 5.24.0, Truth 1.4.5) | needs_check | I2 (row D10); compiled here against 4.16.1 and Truth 1.4.4 |
 | N2 | The probe's runtime readings confirm L2 to L4, L7 to L13 in the harness | needs_check | I2 (rows D11 to D14) |
 | N3 | The reflective `WorkSpec` read works in the harness | needs_check | I2: AC-2's two tests must fail only at their "periodic" assertion (they reach the reflective read only after the fix); I3 (row D10). It is `BackupTriggerWorkerTest`'s helper, green since U-069 |
@@ -224,8 +191,8 @@ fallback reads each gate once more (2.1), all on the test thread, in a fixed ord
 | C. Always `CANCEL_AND_REENQUEUE` at boot | Periodic REPLACE every boot | Contradicts Rule 4 "MUST NOT cancel or reset a registered or running regular backup" and the `scheduleBootup()` block's "UPDATE keeps an existing registration" | Yes | Rejected (also cancels a running regular backup, L5, L6) |
 | D. A new unique name for the periodic work, one-off migration | Leaves `REGULAR` to old entries | Contradicts IC-2 ("No new unique name"), the `REGULAR` row and "No `BOOT` unique name is used" | Yes | Rejected |
 
-No contract sentence has to change for option A (but see SC-2 and SC-4 in 8.2 for two sentences the code makes true
-only in a qualified sense).
+No contract sentence has to change for option A (8.5 and section 10 item 3 name the two sentences the
+code makes true only in a qualified sense).
 
 ### 2.3 P-1, P-3, P-4: the library facts, with the stop conditions
 
@@ -266,10 +233,10 @@ changes (section 10 item 8).
 5. **"Never" with a running regular backup**: cancelled and stopped (L6); Rule 4a requires the cancel. After U-074 the stopped run logs `BackupWorker: run cancelled` at INFO.
 6. **"Never" while auto backup is off**: `scheduleRegular()` returns `null` at the auto-backup gate and cancels nothing (unchanged; PO-D); `scheduleBootup()` with auto off cancels all (unchanged).
 7. **Degraded with "Never"**: the degraded gate returns first; nothing is cancelled (AC-13 (b)).
-8. **The fallback over a running one-time entry**: `CANCEL_AND_REENQUEUE` stops it (L5, L6). Only reachable on the first registration after upgrading from a build with the old boot path; see SC-4.
+8. **The fallback over a running one-time entry**: `CANCEL_AND_REENQUEUE` stops it (L5, L6). Only reachable on the first registration after upgrading from a build with the old boot path. A stated limitation (8.5; SC-4, accepted).
 9. **Race between the fallback and a later cancel** (production only): the listener reads the gates on the serial task thread and posts the `CANCEL_AND_REENQUEUE` task; a `cancelAll()` that the main thread posts between that read and that post runs first, and the fallback then registers. The window is between two statements of one method and exists only while a one-time entry sits under `REGULAR` (once per upgraded phone). The re-check closes the case BUG-027 "Risks" names (a gate closed before the fallback runs); this narrower one stays open. Risk R4.
 10. **Other `Operation` failures**: "chains of work" (impossible with this code) and a missing `WorkSpec` also take the fallback, which repairs both; a failure of the fallback's own enqueue is not listened to (no loop) and is visible only in WorkManager's logs. A database error in `UPDATE` likewise takes the fallback once.
-11. **Thread of the listener in production**: WorkManager's serial task thread or the caller's thread. It reads `SharedPreferences` through `Preferences` and `SecretStore.isEncryptionDegraded()`; both are read today from worker threads (`BackupWorker` reads `Preferences` off the main thread), so no new threading rule. `EncryptedPrefsSecretStore.isEncryptionDegraded()` (`:317`) was not read for thread safety: R6.
+11. **Thread of the listener in production**: WorkManager's serial task thread or the caller's thread. It reads `SharedPreferences` through `Preferences` and `SecretStore.isEncryptionDegraded()`; both are read today from worker threads (`BackupWorker` reads `Preferences` off the main thread), so there is no new threading rule. `EncryptedPrefsSecretStore.isEncryptionDegraded()` is one `SharedPreferences.getBoolean` (`:317-321`), safe from any thread (R6).
 12. **Never-run boot registration followed within 60 s by a settings event**: the settings path cancels and re-registers (item 1), so the boot delay is dropped; not a regression (today the settings event did the same).
 
 ### 2.5 Toolchain dependencies (U-071, U-072 change these before Start)
@@ -277,7 +244,7 @@ changes (section 10 item 8).
 | Dependency | Why the plan needs it | What the developer checks at I0 | If it differs |
 |------------|-----------------------|---------------------------------|---------------|
 | Kotlin language and compiler (2.4.21 expected) | The production edit uses a Java SAM constructor (`Executor { it.run() }`), a `try`-expression whose `try` branch ends in `return`, `Future<*>` | The `kotlin-stdlib` line of `app/build.gradle`; the I2 compile (row D10) | A compile error in the production edit stops at I3 (row D10); compiled here with 2.4.21 |
-| Robolectric (4.18.1 expected) | `RuntimeEnvironment.application`, `ShadowLog.getLogsForTag`, `LogItem.type`/`msg`, `@Config(sdk = [29])` | The `robolectric` line; G0 green (WorkManagerSchedulerTest and BackupTriggerWorkerTest use the same APIs) | D10 |
+| Robolectric (4.18.1 expected; compiled here against 4.16.1) | Five APIs only: `RobolectricTestRunner`, `RuntimeEnvironment.application`, `@Config(sdk = [29])`, `ShadowLog.getLogsForTag`, `ShadowLog.LogItem.type`/`.msg`. Each is already used by a test in the tree at `fd70325a`: the first three by `WorkManagerSchedulerTest.kt:42-56` (`RuntimeEnvironment.application` on 146 lines of `app/src/test`), the last two by `BackupTriggerWorkerTest.kt:259`, `:280`, `:448`. U-071 edits no test (its plan 2.0, `:325`) and closes only with them green on 4.18.1, so a difference in any of the five would show there first | The `robolectric` line; G0 green, both classes included | The 4.18.1 jar was not in the local cache, so its API was **not read** (not verified): D10 |
 | Mockito (5.24.0 expected) | Consecutive stubs `thenReturn(a, b)` on mocks of a Java class and a Java interface with a default method (`SecretStore.isEncryptionDegraded`, `:85`) | The `mockito-core` line | D10 |
 | Truth (1.4.5 expected) | `assertWithMessage`, `containsAtLeastElementsIn`; failure types `AssertionErrorWithFacts` / `ComparisonFailureWithFacts` (`u076_sets.py` accepts both and JUnit's) | The `truth` line | A new failure type name shows as `FAIL-WRONG-REASON` in `u076_sets.py`: row D15 |
 | JUnit XML location `app/build/test-results/testDebugUnitTest` and its `message` attribute form (`<class>: <message>` with `&#10;`) | `u076_sets.py` reads it | G0 writes XML there (`junit_totals.py` exit 0) | Row D7: point `$R` at the folder AGP writes and record it |
@@ -2076,7 +2043,7 @@ OLD=com.zegoggles.smssync.service.WorkManagerSchedulerTest
 PRB=com.zegoggles.smssync.service.U076LibraryProbeTest
 BRT=com.zegoggles.smssync.receiver.BootReceiverTest
 BTWT=com.zegoggles.smssync.worker.BackupTriggerWorkerTest
-PLAN_HEAD=2f58f927f503f016a87d7565110bcf636bbe5e36
+PLAN_HEAD=3be0073facb40a87a915e367870eb1eade2cd45b
 WORK=<a u076-work folder inside the developer's own session scratch folder>   # raw logs, pristine copies, the Start APK
 START=<the commit recorded in I0 step 2>
 ```
@@ -2135,7 +2102,8 @@ grep -E '^com\.zegoggles\.smssync\.(scheduler|receiver) ' $E/I<k>-jacoco-package
    ```
    Expected: `plan-head-ancestor-exit=0`; the `-- app` log shows the closing commits of U-070, U-075, U-074, U-071, U-072
    and nothing else (S-1); the five stories `status: done`, U-077 not `done` (row D1); nothing before `porcelain-end`;
-   **nothing before `s3-end` (S-3)**; both blob pairs equal and equal to `0194308c…` and `17522557…` (S-3; row D3);
+   **nothing before `s3-end` (S-3)**; both blob pairs equal and equal to `0194308c…` and `17522557…` (S-3; the one
+   exception and its values: row D3);
    `anchors-exit=0` with `RESULT mode=start mismatches=0` (P-5: every anchor of W1 to W6 and B1 to B4 matches once at
    Start; row D4); `work-runtime-ktx:2.9.1` and `work-testing:2.9.1` (S-4; row D5); the Kotlin, Robolectric, Mockito,
    Truth and JaCoCo versions recorded (2.4.21, 4.18.1, 5.24.0, 1.4.5, 0.8.16 expected from U-071's plan 2.1; another
@@ -2151,13 +2119,13 @@ grep -E '^com\.zegoggles\.smssync\.(scheduler|receiver) ' $E/I<k>-jacoco-package
 4. **Gate G0** (expect the background, 4.0), then EV(0). Expected `exit=0` as the log's last line, `failures=0 errors=0`;
    `T0`, `S0` recorded; the scheduler and receiver lines recorded as `C_sched/T_sched`, `C_recv/T_recv` (no expected
    numbers: 137/185 and 39/58 at `fd70325a`, U-069 evidence `I6-jacoco-packages.txt`; nothing before Start changes these
-   packages). **Rows:** D7, D8, D9.
+   packages). **Rows:** D7, D8, D9, D20.
 5. **The Start APK for device step (ii):** `command ls -1 app/build/outputs/apk/debug/`, then
    `cp app/build/outputs/apk/debug/app-debug.apk $WORK/start-app-debug.apk; sha256sum $WORK/start-app-debug.apk | cut -c1-64`
    → `START_APK_SHA` (G-F overwrites the build folder later). Recorded in the log by hash only.
 6. Create `$W/implementation-log.md`: story, plan path, `START`, `C0`, `T0`, `S0`, the coverage lines, the `@Ignore`
    lines, the toolchain versions, the I0 results by reference to the evidence files, P-5's mapping ("every anchor at its
-   `fd70325a` text"), and PO-1/PO-2 "no" (ruling 68; CR-017 citation item 4).
+   `fd70325a` text"), and PO-1/PO-2 "no" (ruling 68, decided by the owner in Record 26; CR-017 citation item 4).
 
 ### I1 — The test file and the probe (no production change)
 
@@ -2260,7 +2228,8 @@ M-1 to M-8, one at a time. Row D18.
    scratch folder", the device section to run).
 2. Hygiene: `python -I -X utf8 $T/sanitize.py <each evidence file> $WORK/logs/scan.tmp` over every file in `$E` and
    `$M` (exit 0 each; it refuses profile paths and e-mail-like text), and
-   `git grep -n -i -E "@[a-z0-9.-]+\.[a-z]{2,}" -- $W` → nothing.
+   `git grep --untracked -n -i -E "[a-z0-9._%+-]+@[a-z0-9-]+\.[a-z]{2,}" -- $W; echo "mail-exit=$?"` → no line, `mail-exit=1`
+   (`--untracked` because the evidence is not committed yet; without it the search passes on nothing).
 3. Story Implementation Notes: the items its section lists.
 
 ### 4.8 Mutation protocol (write-ahead; restore proven by hash) and table
@@ -2271,9 +2240,10 @@ changed production file saved and its `sha256sum` recorded first (I4); a write-a
 `git status --porcelain -- app/src/main` listing only this story's files; never present at a gate, a review or a
 commit)." Then `START`, `SW`, `SB`, `HW`, `HB`, `PROD_DIFF`. **Recovery note** (in the header): "If a session is lost while
 an entry says `APPLYING` without a `restored` line, nothing else runs until `$WMS` is restored by `cp` from its pristine
-copy, or, if that copy is lost, by `python -I -X utf8 $TL/u076_edits.py . apply` on a tree where `git checkout` restored
-the Start text of both files, followed by the blob check `HW`, `HB` (`git hash-object`; the SHA-256 may then differ only
-by line endings: record both). Never `git checkout` while the fix is in the tree without that re-apply."
+copy, or, if that copy is lost, by
+`for p in $WMS $BS; do git cat-file --filters $START:$p > $p; done; python -I -X utf8 $TL/u076_edits.py . apply`, then
+`git hash-object $WMS $BS` = `HW HB` and `sha256sum` = `SW SB` (tested, 14.5). Never `git checkout` or `git restore`: they
+would remove the fix without the re-apply."
 
 **Clean check** (before and after each entry): `sha256sum $WMS $BS | cut -c1-64` = `SW SB`;
 `git diff $START -- app/src/main | git hash-object --stdin` = `PROD_DIFF`; `git status --porcelain --untracked-files=all
@@ -2305,8 +2275,10 @@ A run's log with `exit=0` means nothing failed: `undetected`, row D18. A compile
 | M-8 | `scheduleBootup()`'s `BOOT_BACKUP_DELAY_SECS` argument → `0L` (this plan's: a new boot registration loses its first-run delay; K-1's `initialDelaySecs` comment) | T2, T3 ("initialDelayMillis (the boot delay of a new registration)") | 2 | 2 |
 
 `\|\|` is Kotlin's `||`, escaped for this table. Test ids T1 to T30: table 5.1. The label in quotes is the first line of
-the failure message `u076_sets.py` requires. Every set was derived from the test text of E1 and the fixed text of 3.1
-(the derivation per test is in 5.1's "Detected by" column); every injected file compiles (scratch compile, 14.5). The
+the failure message `u076_sets.py` requires. Every set was derived twice: by hand from the test text of E1 and the
+fixed text of 3.1 (5.1's "Detected by" column), and on 2026-12-22 independently by a model that applies L1 to L7 to the
+old scheduler, the fixed one and each injected one and runs the assertions of all 30 tests in source order; both give the
+same tests and the same first failing assertion for the red run, the green run and M-1 to M-8 (14.7); every injected file compiles (scratch compile, 14.5). The
 guards (T24 to T30) pass under every injection; so does every `WorkManagerSchedulerTest` case (their boot test asserts
 only "non-empty, not FAILED or CANCELLED", `:428-438`, which a one-time, a replaced or an updated entry all satisfy).
 **Counted detections: M-1 to M-8 (8).** No injection needs a compiling replacement (all eight compile, L20).
@@ -2434,14 +2406,14 @@ listed by name and not counted. The probe's 5 tests are never in a count (delete
 |-----|-----------|--------|
 | D1 | A predecessor (U-070, U-075, U-074, U-071, U-072) not `done`, or U-077 already `done` | Stop (S-1) |
 | D2 | A tool's or test file's blob differs from the plan | Compare with the plan text and correct until equal; never run a variant |
-| D3 | `s3-end` preceded by output (the scheduler at Start differs from `74b31759`) | Stop (S-3), with one pre-ruled exception asked for in SC-1: if the only difference is U-071's forced edit `@ApplicationContext` → `@param:ApplicationContext` on the constructor line (`:80`; U-071 plan, row D58), record it and continue. Anything else: stop; the orchestrator decides (story S-3) |
+| D3 | `s3-end` preceded by output (the scheduler at Start differs from `74b31759`) | One accepted exception (SC-1, ruled 2026-12-22): the only difference is U-071's use-site target change on the one annotation line, `@ApplicationContext` → `@param:ApplicationContext` (`WorkManagerScheduler.kt:80`; U-071 plan, row D58). Show it with `git diff -U0 74b31759 HEAD -- $S/scheduler/` (one hunk, that line), record S-3 as met, and use these values: scheduler blob at Start `aa76ac7bdb7073266c64aeb0ff2974cd65c02747`, fixed scheduler blob (`HW`) `2e1936e0950cf7bb71ae4cebec3d3880f9d77cd1`; everything else in this plan is unchanged (no anchor contains that line; 14.3). Any other difference: stop; the orchestrator decides (story S-3) |
 | D4 | `anchors-exit` not 0 (an anchor occurs 0 or 2+ times) | Stop: a re-anchoring amendment from the planner (P-5) |
 | D5 | WorkManager not 2.9.1 | Stop (S-4) |
 | D6 | A toolchain version other than 2.5 expects | Record; continue only if I2 compiles and G0 is green; else D10 |
 | D7 | G0 or G-F not `exit=0`, failures or errors above 0, or no JUnit XML under `$R` | Stop; at I0 that is the predecessor's state. If the XML is elsewhere: point `$R` at it, record, continue |
 | D8 | A coverage line missing in `jacoco_pkgs.py` output | Stop and report (the report path or format moved) |
 | D9 | A Gradle log without a final `exit=` line | A cut-off run: stop. Inside an I5 entry: restore and clean check first, then stop |
-| D10 | A compile error (`e:` lines) in I2 or I3 | Stop; report the error verbatim (the scratch compile used stubs and Robolectric 4.16.1) |
+| D10 | A compile error (`e:` lines) in I2 or I3 | Stop; report the error verbatim (the scratch compile used stubs, Robolectric 4.16.1 and Truth 1.4.4). An error naming one of 2.5's five Robolectric APIs is a U-071 difference; the planner amends the test text, the developer does not |
 | D11 | A probe assertion starting `STOP` failed | Stop before any production edit; report the line (a contract sentence over-promises, P-1/P-2 stop conditions) |
 | D12 | Probe `p3` failed at its `P-3` line, and T6, T9 failed at "precondition: the seed's state" | Not a stop: `u076_sets.py … RED --no-succeeded` must then match; at I3 step 1 delete T6 and T9 (3.2); AC-3 (c) "not tested: <the P-3 line>"; every later `u076_sets.py` call with `--no-succeeded` |
 | D13 | Probe `p1a` failed at an `H-2` line | Record the reading for H-2; not a stop |
@@ -2451,6 +2423,7 @@ listed by name and not counted. The probe's 5 tests are never in a count (delete
 | D17 | A clean check, porcelain or hash check fails | Stop; in I5 restore first |
 | D18 | An injection undetected, invalid, or its observed set differs from the table | Record; stop and report (the table is the derived set; no adjustment) |
 | D19 | A commit by anyone between I0 and I6, or a document changed by someone else | Record with its subject; a commit touching `app/` stops |
+| D20 | Gradle reports a dependency-verification failure, or cannot resolve a dependency | Stop and report the component and file names; the verification file is not edited (Record 26, rulings 80 and 81). A plain download that verification accepts is not a stop |
 
 ## 8. Contracts, Standards, Risks, Scope Concerns
 
@@ -2484,45 +2457,24 @@ gate, M-1 to M-3.
 `> - **K-1, until the story that fixes BUG-026 and BUG-027:**` from the contract's "Code not yet at v4" blockquote
 (`:292`). Not a developer step. The blockquote stays (K-2 remains until U-077, X-2).
 
-### 8.2 Scope Concerns (for the orchestrator; each with a recommended ruling)
+### 8.2 Scope Concerns (all ruled by the orchestrator on 2026-12-22, Record 25, ruling 78; the plan follows the rulings)
 
-- **SC-1 (S-3 and U-071's conditional edit).** U-071's plan may force `@ApplicationContext` → `@param:ApplicationContext`
-  on `WorkManagerScheduler.kt:80` (its Risk 9, row D58). That would make S-3's `git diff --stat 74b31759 <start> -- scheduler/`
-  non-empty, and the story then stops. The edit changes the annotation's use-site target only: the red runs on such a
-  Start are runs on the old scheduler in every behaviour D-23 and D-24 name, and none of this plan's anchors include
-  that line. **Recommended ruling:** if that one line is the only difference, S-3 is met; the developer records it
-  (row D3). Any other difference stops as the story says.
-- **SC-2 (device evidence of periodicity; AC-21 wording).** WorkManager 2.9.1 never registers a periodic JobScheduler
-  job: every job, periodic work included, is a one-off with a minimum latency (L15). Its diagnostics have no periodicity
-  column (L16). So AC-21 step (i)'s "the scheduler dump shows a periodic job for the regular backup" and step (iii)'s
-  "the dump shows the periodic job again" cannot be met as worded, and the observation's reading "one one-time job with a
-  60 s minimum latency … no periodic job" (`2026-11-21-background-backup-and-boot-observation.md`, Run 1) rests on the
-  diagnostics, not on the dump (its conclusion stands: the diagnostics listed no `REGULAR` enqueued work). **Recommended
-  ruling:** periodicity (and AC-1's "same id, generation + 1") is read from WorkManager's database copied off the
-  emulator into the orchestrator's work folder (`run-as`, the debug build; the story's "optional, definitive" path, made
-  the deciding read); the scheduler dump and the diagnostics are recorded but decide nothing (section 9). The
-  orchestrator may add a dated note to the observation record.
-- **SC-3 (the SUCCEEDED seed's worker class).** The story defines seed S1 as a one-time `BackupWorker`. It cannot reach
-  `SUCCEEDED` in this harness (L19). T6 and T9 use the same request with a test-local plain `Worker`
-  (`SucceedingSeedWorker`). `UPDATE`'s check reads only the entry's type and state, never its worker class (L2), and
-  `REPLACE` deletes whatever is there (L5). **Recommended ruling:** accept; if refused, delete T6 and T9 as row D12 does and
-  record AC-3 (c) "not tested: the seed's worker class".
-- **SC-4 (the fallback can stop a running one-time entry).** Rule 4 (`:319`): "With a positive regular interval it MUST
-  NOT cancel or reset a registered or running regular backup." The fallback's `CANCEL_AND_REENQUEUE` stops a one-time
-  `REGULAR` entry that is `RUNNING` when the fixed build first registers (L5, L6): possible once per upgraded phone, if
-  the old build's boot backup is running at that moment. The contract itself prescribes that fallback, and the entry is
-  the earlier build's one-off, not the registered periodic backup; the run ends as U-074's "run cancelled" and its
-  messages are taken by the next run (above the watermark). **Recommended ruling:** accept with no text change now; the
-  housekeeping record of CR-017 Scope Concern 7 may add "(the one-off an earlier build left under `REGULAR` is replaced)".
-- **SC-5 (stricter than the story, for the record).** AC-6's three tests are written at I1 and run red at Start (not only
-  after the fix), because each asserts that the fallback ran and skipped; this makes them non-vacuous on the old code.
-  M-8 is added. The device evidence of AC-1 (same id, generation + 1 across a restart) is added through SC-2's database
-  read. **Recommended ruling:** accept.
-- **SC-6 (story text corrections, no criterion changes).** (a) AC-2 and P-4 name `inv3_backoffPolicy_exponential_regularJobEnqueued`
-  (`:283`) as a `WorkSpec` reader; it is not (2.3). (b) Device step (iii)'s "a registration with that interval and the
-  dump shows the periodic job again": the registration line is `scheduleRegular: registered REGULAR (UPDATE) with
-  interval=<n>s` after the fix (2.1). **Recommended ruling:** QA reads the criteria with these corrections; no amendment
-  needed.
+- **SC-1 (S-3 and U-071's conditional edit). Accepted.** U-071 may force `@ApplicationContext` → `@param:ApplicationContext`
+  on `WorkManagerScheduler.kt:80`. If that is the only difference in `scheduler/` between `74b31759` and Start, S-3 is met
+  and the developer records it (row D3, with the two blobs that change). Any other difference stops.
+- **SC-2 (device evidence of periodicity). Accepted.** WorkManager 2.9.1 never registers a periodic JobScheduler job (L15)
+  and its diagnostics have no periodicity column (L16). Whether the regular backup is periodic, and AC-1's "same id,
+  generation + 1 across a restart", are read from WorkManager's database, copied off the emulator into the orchestrator's
+  work folder outside the repository. The scheduler dump and the diagnostics are recorded and decide nothing. AC-21's "the
+  scheduler dump shows a periodic job" is read as "the database shows a periodic `REGULAR` entry". Section 9 gives the copy
+  exactly.
+- **SC-3 (the SUCCEEDED seed's worker class). Accepted.** T6 and T9 seed S1 with a test-local plain `Worker` in place of
+  `BackupWorker`, which cannot reach `SUCCEEDED` in this harness (L19). `UPDATE` checks only the entry's type and state (L2).
+- **SC-4 (the fallback can stop a running one-time entry). Accepted, no contract text change now.** Rule 4 (`:319`): "With a
+  positive regular interval it MUST NOT cancel or reset a registered or running regular backup." The case is a stated
+  limitation (8.5). A later housekeeping record may add "(the one-off an earlier build left under `REGULAR` is replaced)".
+- **SC-5 (stricter than the story). Accepted.** AC-6's tests also run red at Start; M-8; the database evidence for AC-1.
+- **SC-6 (two story text corrections). Accepted.** QA reads the two criteria with the corrections of section 10 item 8.
 
 ### 8.3 Risks
 
@@ -2533,19 +2485,29 @@ gate, M-1 to M-3.
 | R3 | The SUCCEEDED barrier does not hold (the run finishes on another thread) | Low / low | D12: AC-3 (c) "not tested"; the type check comes first (L2), so (a) and (b) show the defect |
 | R4 | Production race between the fallback and a `cancelAll()` posted between its gate read and its enqueue (2.4 item 9) | Very low / medium (a periodic backup after auto backup was switched off, until the next settings event or boot) | Re-check closes the named case; the window is two statements; only while a one-time entry exists (once per upgraded phone). Recorded, not closable without a blocking read |
 | R5 | H-2: a never-run registration's first run moves at boot | Certain (read) / low | Recorded for the contract owner (section 10 item 3); after a restart the moved time is normally already past |
-| R6 | `EncryptedPrefsSecretStore.isEncryptionDegraded()` called from WorkManager's serial thread | Low / low | It is already read off the main thread elsewhere (`BackupWorker`); not re-read here (not verified) |
+| R6 | `EncryptedPrefsSecretStore.isEncryptionDegraded()` called from WorkManager's serial thread | Very low / low | Read: one `SharedPreferences.getBoolean` (`:317-321`), no Keystore access |
 | R7 | The device's quota or standby bucket holds jobs, so (iv) is not reached | High / none | (iv) is optional; "not reached" with the quota line |
-| R8 | Copying the database misses the WAL file, so the read shows too little | Medium / high (a false "Never" pass) | Every `androidx.work.workdb*` file listed by `run-as … ls -l databases` is copied; a main file whose tables are only in the WAL makes `workdb_rows.py` exit 1 (14.9) |
+| R8 | The database copy is wrong: wrong folder, no WAL file, or taken across a checkpoint | Medium / high (a false "Never" pass) | The folder is read, not assumed (L17); WAL and main file both copied, WAL first; `listed` = `copied`; the content trigger's live entry as positive control of every reading; two copies must agree (section 9, DB; 14.8) |
 | R9 | U-073 (2.12.0) changes the test helper's default executor mode or the internal names read by reflection | Medium / medium | Hand-over H-1 (section 10 item 2) names each dependency |
 | R10 | The diagnostics worker is held by quota on a cold boot | High / none | Diagnostics decide nothing (SC-2) |
 | R11 | A tool's text is mistyped when written from the plan | Low / medium | Blob checks (D2); the blobs come from the plan text (14.1) |
 | R12 | A full gate is cut off by the harness | Low / medium | D9 |
+| R13 | Gradle's cache cleanup has evicted artifacts this build needs (seen 2026-12-22: WorkManager 2.9.1, Truth and Robolectric gone from the module cache) | High / low | Ruling 81 (Record 26): Gradle downloading a dependency whose checksum is on file, and which the verification accepts, is **not** a stop; **a dependency-verification failure is always a stop** (row D20), and the developer never edits `gradle/verification-metadata.xml` |
 
 ### 8.4 Out of scope (each ruled or recorded)
 
 The SMS-received receiver and `BackupScheduler.java:32-33` (U-077); the incoming-delay text (U-078); the content
 trigger's period (BUG-025); the workers' cancellation reporting (U-074); the foreground change (U-075); any library
-raise (U-073); PO-D; the README (read by QA, AC-16 (h)); logging the other six enqueue results; a cross-run guard.
+raise (U-073); PO-D (decided 2026-12-22: switching auto backup off also cancels waiting automatic backups; its own story
+after U-078 with a contract change, ruling 82; not built here); the README (read by QA, AC-16 (h)); logging the other six enqueue results; a cross-run guard.
+
+### 8.5 Stated limitations
+
+- **Once per upgraded phone, the fallback can stop a running one-off** (SC-4): if the boot backup an earlier build left
+  under `REGULAR` is running when the fixed build first registers, `CANCEL_AND_REENQUEUE` stops it (L5, L6). It ends as
+  U-074's "run cancelled"; nothing is lost, because the next run starts from the watermark the stopped run had confirmed.
+- **The race of 2.4 item 9** (R4). **A running regular backup across a restart** is covered by reading (L3), not by a test.
+- **A never-run registration's first run moves** at a boot or a later registration (H-2, section 10 item 3).
 
 ## 9. AC-21 — Emulator Check (for the orchestrator; the developer runs no device step)
 
@@ -2555,23 +2517,25 @@ lacks `restored`. The orchestrator copies the Start APK into its work folder `OW
 both SHA-256 values. Only the AVD `Pixel_9_Pro` is used; `Pixel_10_Pro` and any physical device are never touched.
 Nothing but the app's own state changes: installing it with `install -r`, opening and leaving it, its regular schedule
 setting in step (iii) (allowed and put back: Record 20, PO-G), cold starts of the emulator. No device setting,
-permission, battery exemption or standby-bucket command; `dumpsys`, `getprop`, `wm size`, `run-as … ls/cat` and
-`am get-standby-bucket` are read-only. The app is never uninstalled, force-stopped or cleared. Auto backup is on with an
+permission, battery exemption or standby-bucket command; `dumpsys`, `getprop`, `wm size` and `run-as … ls/cat` are
+read-only. The app is never uninstalled, force-stopped or cleared. Auto backup is on with an
 account (left so by earlier checks; read from the log lines, not from the screen).
 
 **Evidence rules.** No screenshot and no UI dump enters the repository, and no outcome rests on one (U-075 ruling
 SC-1): UI dumps go to `OW` only, are read by `ui_find.py` (which prints coordinates or one label, nothing else) and are
-deleted at the end. Raw logs, dumps and database copies stay in `OW`. Evidence in the repository: the sanitised lines
+deleted at the end. Raw logs and dumps stay in `OW`; database
+copies are deleted straight after each read (DB below). Evidence in the repository: the sanitised lines
 listed under "Record". An unobserved outcome is never a pass: a step that cannot be run is "not run: <reason>".
 
 **Shell rules.** `ADB="$SDK/platform-tools/adb"` with `SDK="$(python -I -X utf8 sdlc/artifacts/build/sprints/sprint-024/U-068/evidence/tools/sdk_dir.py)"`;
 `TL=sdlc/artifacts/build/sprints/sprint-025/U-076/evidence/tools`; `T=sdlc/artifacts/build/sprints/sprint-020/U-063/evidence/tools`.
-**`MSYS_NO_PATHCONV=1` only on the three `adb` commands with a `/sdcard/…` path, on that command only, never on Gradle**
-(without it Git Bash rewrites `/sdcard/x` into a Windows path; `databases/…` is relative and passes unchanged: 14.10).
+**`MSYS_NO_PATHCONV=1` on each `adb` command with a device path (the three `/sdcard/…` ones and the `no_backup/…` ones), on
+that command only, never on Gradle** (without it Git Bash rewrites `/sdcard/x` into a Windows path; the relative
+`no_backup/…` passes unchanged either way: 14.10).
 **No `timeout` above 540 s**; every call a foreground tool call with timeout 600000 ms; a wait on the device is
 `"$ADB" -s $SER shell sleep <n>` with n ≤ 540. Device time: `"$ADB" -s $SER shell "date '+%m-%d %H:%M:%S.000'" | tr -d '\r'`
 (written `$(dt)` below, typed out in each call). Python output is CRLF on this machine: values are read with
-`tr -d '\r'` before `read` (14.8: `read -r X Y` keeps a CR on `Y` otherwise).
+`tr -d '\r'` before `read` (14.9: `read -r X Y` keeps a CR on `Y` otherwise).
 
 **Procedures used below.**
 - **SER.** `"$ADB" devices | grep -E '^emulator-[0-9]+[[:space:]]+device$' | cut -f1 | while read -r s; do echo "$s $("$ADB" -s "$s" emu avd name | head -1 | tr -d '\r')"; done`;
@@ -2580,14 +2544,40 @@ listed under "Record". An unobserved outcome is never a pass: a step that cannot
 - **COLD.** `"$ADB" -s $SER emu kill`; start `"$SDK/emulator/emulator" -avd Pixel_9_Pro -no-snapshot-load -no-snapshot-save`
   with the tool's background mode (never `&`); select `SER` again; `timeout 540 "$ADB" -s $SER wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != "1" ]; do sleep 2; done'; echo "exit=$?"`
   (124: repeat once, then "not run: no boot"); `BOOT_T=$(dt)`. Do not open the app, do not touch the screen.
-- **DB(tag).** `mkdir -p "$OW/db-<tag>"; "$ADB" -s $SER shell run-as com.zegoggles.smssync ls -l databases > "$OW/db-<tag>/ls.txt"; for f in $(tr -d '\r' < "$OW/db-<tag>/ls.txt" | grep -oE 'androidx\.work\.workdb(-wal|-shm)?$'); do "$ADB" -s $SER exec-out run-as com.zegoggles.smssync cat "databases/$f" > "$OW/db-<tag>/$f"; done; python -I -X utf8 $TL/workdb_rows.py "$OW/db-<tag>" > "$OW/db-<tag>.txt"; echo "exit=$?"`.
-  Exit 1 (`db=unreadable`): repeat once; then "not run: database not readable". The `SUMMARY` line is the reading.
+- **DB(tag)** (SC-2; works on the debug build only, which `run-as` accepts). One copy, `<tag>` = for example `i-before-1`:
+  ```bash
+  mkdir -p "$OW/db-<tag>"
+  MSYS_NO_PATHCONV=1 "$ADB" -s $SER shell run-as com.zegoggles.smssync ls -l no_backup > "$OW/db-<tag>/ls.txt"
+  for f in $(tr -d '\r' < "$OW/db-<tag>/ls.txt" | grep -oE 'androidx\.work\.workdb(-wal)?$' | sort -r); do MSYS_NO_PATHCONV=1 "$ADB" -s $SER exec-out run-as com.zegoggles.smssync cat "no_backup/$f" > "$OW/db-<tag>/$f"; done
+  echo "listed=$(tr -d '\r' < "$OW/db-<tag>/ls.txt" | grep -cE 'androidx\.work\.workdb(-wal)?$') copied=$(command ls -1 "$OW/db-<tag>" | grep -cE '^androidx\.work\.workdb(-wal)?$')"
+  python -I -X utf8 $TL/workdb_rows.py "$OW/db-<tag>" > "$OW/db-<tag>.txt"; echo "exit=$?"
+  rm -f "$OW/db-<tag>/androidx.work.workdb" "$OW/db-<tag>/androidx.work.workdb-wal" "$OW/db-<tag>/androidx.work.workdb-shm"
+  ```
+  - **What is copied:** WorkManager's own database file and its WAL (`sort -r` takes the WAL first; the `-shm` file is not
+    needed, SQLite rebuilds it: 14.8). It holds WorkManager's seven tables only (L17); the app's own data (messages,
+    account, preferences) is in other files, which are not copied.
+  - **Personal data:** the app passes no input data and its tags are fixed names, but a failed run's **output data can hold
+    an exception's text** (L21), so the copy is not claimed to be free of personal data. Therefore `workdb_rows.py` selects
+    only the columns it prints (name, id, state, worker class, interval, delay, period count, generation; never `input`,
+    `output` or progress), and the copy is deleted by the last line above, straight after the read. Only the tool's
+    printed lines, passed through `sanitize.py`, may enter the repository.
+  - **When a reading counts.** All of: `listed` = `copied` and at least 1; `exit=0`; and, as a positive control,
+    `content-trigger-nonterminal=1` in the `SUMMARY` (auto backup is on in every step, so the content trigger is always
+    registered). Without the control a copy that lost its WAL would read as "no `REGULAR` entry" with `exit=0`, a false
+    "Never" pass (found in 14.8). A zero control: "not run: database reading not trusted", never a pass.
+  - **Two copies.** Each reading is taken twice (`<tag>-1`, `<tag>-2`), because the two files of one copy are not taken at
+    the same instant. It counts only if both copies count and
+    `grep -E '^(SUMMARY|ENTRY name=REGULAR)' "$OW/db-<tag>.txt" | sha256sum` gives the same value for both. Unequal (for
+    example a run started in between): a third copy, and the two that agree count; none agree: "not run: database not
+    stable". Below, DB(i-before) means this pair and `db-i-before` its agreed reading.
+  - `exit=1` (`db=unreadable`) or an empty `ls.txt` list: repeat once; then "not run: database not readable". If
+    `no_backup` holds no `androidx.work.workdb`, look with `ls -l databases` the same way (the folder below API 23) and record it.
 - **JOBS(tag).** `"$ADB" -s $SER shell dumpsys jobscheduler > "$OW/jobs-<tag>.txt"; grep -c "com.zegoggles.smssync" "$OW/jobs-<tag>.txt"`
   (recorded with the app's job lines; decides nothing, SC-2).
 - **DIAG(tag).** `D0=$(dt); "$ADB" -s $SER shell am broadcast -a androidx.work.diagnostics.REQUEST_DIAGNOSTICS -p com.zegoggles.smssync; timeout 90 "$ADB" -s $SER logcat -T "$D0" -m 1 -e 'Enqueued work' > /dev/null; echo "exit=$?"; "$ADB" -s $SER logcat -d -T "$D0" -s WM-DiagnosticsWrkr > "$OW/diag-<tag>.txt"`
   (124: "diagnostics not run (held)"; recorded only).
 - **LOG(tag, since).** `"$ADB" -s $SER logcat -d -v threadtime -T "<since>" > "$OW/log-<tag>.txt"` (or without `-T` for
-  "since boot"). The counts, each a separate `grep -c` on that file:
+  "since boot"). The counts, each a separate `grep -cE '<pattern>'` on that file:
   `BOOTUP` = `' I SMSBackup\+: bootup'`;
   `BOOT` = `' D SMSBackup\+: WorkManagerScheduler\.scheduleBootup: registered REGULAR \(UPDATE\) with interval=[0-9]+s, firstRunDelay=60s'`;
   `FALLBACK` = `' W SMSBackup\+: WorkManagerScheduler\.(scheduleRegular|scheduleBootup): UPDATE failed on REGULAR .*re-registering with CANCEL_AND_REENQUEUE'`;
@@ -2654,7 +2644,7 @@ count above 0.
 **(iii) "Never" schedules nothing, and a restart under "Never" registers nothing (AC-8, AC-9; PO-1 "no").** This step
 changes an app setting and restores it (Record 20).
 1. `"$ADB" -s $SER shell am start -n com.zegoggles.smssync/.activity.MainActivity`; `sleep 3`. UI("Auto backup settings");
-   UI("Regular schedule"); then a dump without a tap: `python -I -X utf8 $TL/ui_find.py "$OW/ui.xml" checked > "$OW/ui.txt"; echo "exit=$?"`
+   UI("Regular schedule"); then the three dump commands of UI again, without a tap, and `python -I -X utf8 $TL/ui_find.py "$OW/ui.xml" checked > "$OW/ui.txt"; echo "exit=$?"`
    → `checked=<label>`: `NOTED=<label>` (expected `2 h`; map: `30 mins` 1800, `1 h` 3600, `2 h` 7200, `6 h` 21600, `24 h`
    86400). `D3=$(dt)`; UI("Never"); `"$ADB" -s $SER shell sleep 3`; LOG(iii-never, `$D3`); DB(iii-never).
    - **Pass (a):** `NEVER_R` = 1; `db-iii-never` has `regular-nonterminal=0 tagged-regular-nonterminal=0
@@ -2667,7 +2657,7 @@ changes an app setting and restores it (Record 20).
    - **Pass (c):** `REG` ends `interval=<the noted value>s`; `db-iii-restored` has `regular-nonterminal-periodic=1` with
      `interval_ms` = the noted value × 1000.
    - The step is not complete until the setting is restored. If it cannot be restored, stop and tell the owner.
-4. `rm -f "$OW/ui.xml" "$OW/ui.txt"`.
+4. `rm -f "$OW/ui.xml" "$OW/ui.txt"`; `command ls -1 "$OW"/db-*/` shows only `ls.txt` files (every database copy is gone).
 
 **Record.** `$E/AC21-emulator.txt`, written in `OW` first and copied through `python -I -X utf8 $T/sanitize.py <in> <out>`
 (it refuses e-mail-like text and profile paths): UTC time; AVD name and SDK level; the two APK SHA-256 values; each
@@ -2713,11 +2703,20 @@ phones; the first run's timing after boot (quota and standby govern it, R7); the
    SmsBackupService, App) are routed through this port.") is unchanged at the same lines**, so U-077's AC-4 anchor holds.
    U-077's planner re-reads the file at its own start (CR-017, "Order between the two stories"). U-077 must not touch
    `:36` or the javadoc blocks this story wrote.
-6. **SC-1 to SC-6** (8.2): rulings asked for before the build; SC-1 and SC-2 change what the developer and the orchestrator
-   do (rows D3; section 9).
+6. **Rulings on SC-1 to SC-6** are taken in (8.2); the decision appendix has them as Record 25, ruling 78.
 7. **X-1** at the close (8.1). Then the contract's "Code not yet at v4" keeps only K-2.
-8. **Story text corrections** for QA (SC-6).
-9. **Observation record** (SC-2): a dated note may say that the scheduler dump cannot show periodicity in WorkManager 2.9.1.
+8. **For QA, two corrections to read the story with (SC-6):** (a) AC-2 ("read from the `WorkSpec` as
+   `inv3_backoffPolicy_exponential_regularJobEnqueued`, `:283`, does") and P-4 name a test that reads only the state
+   (`WorkManagerSchedulerTest.kt:283-293`); the backoff is read by `BackupTriggerWorkerTest`'s reflective helper, repeated in
+   T2 and T3. (b) AC-21 step (iii)'s "a registration with that interval" is the line `scheduleRegular: registered REGULAR
+   (UPDATE) with interval=<n>s`, and "the dump shows the periodic job again" (as step (i)'s "the scheduler dump shows a
+   periodic job") is read in the database (SC-2). QA also reads `README.md:238` and `:304-305` against the fixed
+   behaviour (AC-16 (h)): a restart keeps the regular schedule, and "2 hours" is the period of the regular backup.
+9. **Observation record** (SC-2): the correction note is in place (ruling 79). Nothing is left to do.
+10. **BUG-027 Steps to Reproduce B, step 3** copies the database from `databases/`; from API 23 it is in `no_backup/`
+    (L17). Recommended: a dated note in the bug, so that nobody reads an empty copy as "no regular backup".
+11. **The Gradle cache** (R13, ruling 81): the developer's brief repeats that an accepted download is no stop and a
+    verification failure is.
 
 ## 11. Constraints for the Developer (binding)
 
@@ -2754,7 +2753,7 @@ phones; the first run's timing after boot (quota and standby govern it, R7); the
 | CNTR-MODERNIZATION-004 v4 | `sdlc/artifacts/design/contracts/CNTR-MODERNIZATION-004-backup-scheduler.md` | `:1-125`, `:155-230`, `:270-462` |
 | DES-MODERNIZATION-005 | `sdlc/artifacts/design/modernization/DES-MODERNIZATION-005-workmanager-scheduler-design.md` | `:376-383`, `:438-440`, `:460`, `:500` |
 | CR-017 | `sdlc/artifacts/build/change-records/CR-017-cntr-004-scheduler-never-boot-example-and-receiver.md` | `:480-541`, `:1199-1207`, `:1565-1580`, `:1680-1720` |
-| Decision appendix | `sdlc/artifacts/build/feasibility/U-062/thunderbird-mail-libraries-feasibility-analysis.md` | Records 18, 20, 21, 22, 23 (`:2409-2555`) |
+| Decision appendix | `sdlc/artifacts/build/feasibility/U-062/thunderbird-mail-libraries-feasibility-analysis.md` | Records 18 and 20 to 26 |
 | U-075 plan | `sdlc/artifacts/build/sprints/sprint-024/U-075/plan.md` | Form; `:1-125`, `:1524-1660`, `:1784-1876`, `:2052-2420` |
 | U-069 plan | `sdlc/artifacts/build/sprints/sprint-024/U-069/plan.md` | Amendment A4 and the reflective helper (`:103-130`, `:960-1000`) |
 | U-071 plan | `sdlc/artifacts/build/sprints/sprint-025/U-071/plan.md` | Section 2.1 (`:340-407`); the Risk 9 forced edits (`:872-892`) |
@@ -2765,13 +2764,13 @@ phones; the first run's timing after boot (quota and standby govern it, R7); the
 | Build files at `fd70325a` | `app/build.gradle` (`:60-72`, `:100-114`, `:116-164`, `:190-212`, `:520-548`), `gradle/gradle-daemon-jvm.properties` | Versions, floors, compiler flags |
 | U-069 evidence | `sdlc/artifacts/build/sprints/sprint-024/U-069/evidence/I6-jacoco-packages.txt`, `I6-cases.txt`, `I2-red-messages.txt` | Real coverage lines, case lines, JUnit message format |
 | U-063, U-068, U-069 tools | `sanitize.py`, `junit_totals.py`, `junit_cases.py`, `jacoco_pkgs.py`, `sdk_dir.py`, `jacoco_classes.py` | Usage lines and code read |
-| Library artifacts (local Gradle cache; `javap -c -p`) | `work-runtime-2.9.1.aar` (`WorkManagerImpl`, `WorkerUpdater`, `OperationImpl`, `EnqueueRunnable`, `CancelWorkRunnable`, `Processor`, `WorkSpec$Companion`, `WorkInfo`, `AbstractFuture`, `Configuration`, `Worker`, `SystemJobInfoConverter`, `DiagnosticsWorker(Kt)`, `WorkDatabase_Impl$1`, `WorkDatabasePathHelper(Kt)`), `work-testing-2.9.1.aar` (`WorkManagerTestInitHelper` and `$1`, `$ExecutorsMode`, `TestWorkManagerImplKt` and its task executor, `SynchronousSerialExecutor`, `SynchronousExecutor`, `TestScheduler`, `InternalWorkState`, `TestDriver`) | L1 to L17 |
+| Library artifacts (local Gradle cache on 2026-11-21, then the extracted classes; `javap -c -p`) | `work-runtime-2.9.1.aar` (`WorkManagerImpl`, `WorkerUpdater`, `OperationImpl`, `EnqueueRunnable`, `CancelWorkRunnable`, `Processor`, `WorkSpec$Companion`, `WorkInfo`, `AbstractFuture`, `Configuration`, `Worker`, `SystemJobInfoConverter`, `DiagnosticsWorker(Kt)`, `WorkDatabase_Impl$1`, `WorkDatabasePathHelper(Kt)`), `work-testing-2.9.1.aar` (`WorkManagerTestInitHelper` and `$1`, `$ExecutorsMode`, `TestWorkManagerImplKt` and its task executor, `SynchronousSerialExecutor`, `SynchronousExecutor`, `TestScheduler`, `InternalWorkState`, `TestDriver`) | L1 to L17 |
 | Scratch compile | `kotlin-compiler-embeddable` 2.4.21 and its runtime jars; `android-37.0/android.jar`; Mockito 5.24.0, JUnit 4.13.2, Hamcrest 1.3, Truth 1.4.4, Guava 33.0.0, Robolectric 4.16.1 (and its `junit` module), `listenablefuture` 1.0, `lifecycle-livedata-core` 2.6.2, `lifecycle-common` 2.6.2, `annotation-jvm` 1.8.1, `javax.inject` 1 | Compile check |
 | Template and standard | plugin cache `templates/build-artifacts/build-plan.md`; U-075's Phase Completion Report form | Frontmatter, sections, report |
 
 ## 14. Self-Test of the Plan's Commands (ruling 73)
 
-Run on 2026-11-21 in this session's scratch folder, outside the repository, with no Gradle, no device and no read of
+Run on 2026-11-21 and 2026-12-22 in a scratch folder outside the repository, with no Gradle, no device and no read of
 the working tree under `app/`. **Every tool and test file tested is the copy extracted from this plan file** (14.1).
 Inputs: the `fd70325a` blobs (`git cat-file blob HEAD:<path>`, equal at `fd70325a`), a scratch git repository with
 `core.autocrlf=true` whose working tree is CRLF like the developer's, constructed samples in the formats read (JUnit XML
@@ -2780,25 +2779,27 @@ strings; uiautomator XML; threadtime log lines in the form of the real observati
 machine found while testing: Python writes CRLF to a redirected stdout; `$?` after a pipeline is the last command's; the
 Write tool turns `\uXXXX` escapes into the characters; `ls` is aliased to `ls -F`, so listings use `command ls -1`.
 
-**Partial (stopped before completion).** Rows run so far, all on copies extracted from this plan file unless stated:
-
 | # | Command as it stands in the plan | Input | Expected | Observed |
 |---|----------------------------------|-------|----------|----------|
-| 14.1 | Blob of every embedded file: first fenced block after its marker line, LF, SHA-1 of `blob <n>\0<data>` and `git hash-object --no-filters` | this plan file | E1 to E6 and E1V as declared in their marker lines | All seven equal; the two hash methods agree |
-| 14.2 | `python -I -X utf8 $TL/u076_edits.py . start`, `apply`, `fixed`, `mutants` | the `fd70325a` blobs (LF) | `mismatches=0` each; blobs `3d4fe760…`, `bbb2945f…` | As expected; a second `apply` on the fixed tree refuses (`mismatches=9 written=0`, exit 1) |
-| 14.3 | The same, plus `git hash-object $WMS $BS`, `hunks`, `--numstat`, porcelain, `grep -n OneTimeWorkRequest`, `git grep -n '"BOOT"'` | scratch clone with `core.autocrlf=true` (CRLF working tree, 481 CR) | `eol=crlf`; the LF blobs of 14.2; `hunks=21 mismatches=0`; `21 8`, `117 44`; ` M` twice; lines 154 382 423 458; exit 1 | As expected |
-| 14.4 | `mutate M-1` to `M-8`, restore by `cp`, `sha256sum` cut to 64 characters | the CRLF clone | each changes the file; each restore equals the saved SHA-256 | As expected; unknown id, bad mode, missing root exit 2; `hunks` on an empty diff exit 1; on a diff with an out-of-place hunk and a code line in the port exit 1 with 3 findings |
-| 14.4b | `$?` after a pipeline | the tool piped into `tail -1`, then `echo $?` | — | gives `tail`'s 0, not the tool's: every exit in the plan is taken from a command writing to a file |
-| 14.5 | Scratch compile (Kotlin 2.4.21, stubs; the compiled originals are byte-equal to E1 to E3) | fixed scheduler; M-1 to M-8; E1 with the fixed scheduler; E1 and E2 with the Start scheduler | exit 0 | exit 0 for all; one deprecation warning (`RuntimeEnvironment.application`) |
-| 14.6 | `grep -cE '^### [^ ]+ APPLYING '` and `grep -cE '^(- )?restored: '` | constructed log with prose that mentions both words | 3 and 2 | 3 and 2 |
-| 14.7 | `workdb_rows.py <folder>` (scratch original, same text as E5) | SQLite databases built from 2.9.1's own `CREATE TABLE` strings: healthy, the BUG-027 state, a REGULAR-tagged item under another name; a main file without its WAL; an empty folder; a text file | the three SUMMARY lines; `db=unreadable` exit 1 for the last three | As expected (the main file alone has no tables: refused, not a false zero) |
-| 14.8 | `ui_find.py` (scratch original, same text as E6); `read -r X Y` | constructed dumps (a label, a checked item, an address node, two matches, broken XML, empty, missing) | coordinates or `checked=2 h`; `found=n` or `xml=unreadable` exit 1; the address never printed | As expected; reading the output file directly leaves a CR on `Y`, hence `read -r X Y < <(tr -d '\r' < file)` |
-| 14.9 | Git Bash path conversion (python.exe printing its arguments) | `databases/androidx.work.workdb`, `/sdcard/x.xml`, `-T "11-21 09:46:38.000"`, the regexes | only the `/sdcard/` path rewritten without `MSYS_NO_PATHCONV=1` | As expected |
-| 14.10 | `timeout 2 sleep 5 && capture; echo exit=$?` | — | `exit=124`, capture skipped | As expected |
-| 14.11 | The LOG greps of section 9; `wm size` and `run-as ls -l` parsing | constructed threadtime lines with CRLF; `wm size` with an override line; `ls -l`; an empty file | each count 1; `REG` 3600s; the swipe from the last size; the three database names; none from the empty file | As expected |
-| 14.12 | I0's git commands at `PLAN_HEAD` | the repository (read only) | count 771; `s3` empty; blobs `0194308c…` and `17522557…`; two `@Ignore` lines; callers `App.java:377`, `BootReceiver.java:33` | As expected |
-
-Not yet run: `u076_sets.py` (E4) on constructed JUnit XML (written, not tested), `junit_cases.py` on constructed XML, `sanitize.py` on samples, the hygiene scan of this file. These must be run before the plan goes to its gates.
+| 14.1 | Hash of every embedded file: the first fenced block after its marker line, LF, `git hash-object --no-filters` and SHA-1 of `blob <n>\0<data>` | the finished plan text | E1 to E6 and E1V (E1 without T6 and T9) as their marker lines and 3.2 say | all seven equal; the two hash methods agree |
+| 14.2 | `python -I -X utf8 $TL/u076_edits.py . start`, `apply`, `fixed`, `mutants` | the `fd70325a` blobs (LF) | `mismatches=0` each; blobs `3d4fe760…`, `bbb2945f…` | as expected; a second `apply` on the fixed tree refuses (`mismatches=9 written=0`, exit 1) |
+| 14.3 | The I3 step 2 calls: `apply`, `fixed`, `git hash-object $WMS $BS`, `hunks`, `--numstat`, porcelain; `git grep -n '"BOOT"'`, `grep -n OneTimeWorkRequest` | a clone with `core.autocrlf=true` (CRLF working tree); the same with U-071's `@param:` line (SC-1, row D3) | `eol=crlf`; the blobs of 14.2; `hunks=21 mismatches=0`; `21 8`, `117 44`; ` M` twice; exit 1; lines 154 382 423 458 | as expected; with the `@param:` line `apply` and `mutants` exit 0 and the two blobs are those of row D3 |
+| 14.4 | `mutate <id>`, restore by `cp`, `sha256sum … \| cut -c1-64` | M-1 to M-8 in the clone; an unknown id, a bad mode, a missing root; `hunks` on an empty and on a wrong diff | each changes the file and is restored to the saved SHA-256; exit 2 three times; exit 1 twice | as expected (the wrong diff: 3 findings). `$?` after `tool \| tail -1` gave `tail`'s 0 twice, hence the rule in 4.0 |
+| 14.5 | Scratch compile (2026-11-21); the recovery command of 4.8 | the fixed scheduler; M-1 to M-8; E1 with the fixed, E1 and E2 with the Start scheduler; a scheduler file overwritten with garbage | exit 0; after recovery `HW HB` and `SW SB` | exit 0 for all (E1, E2 and the edits are byte-equal to the compiled ones); recovery gives both blobs and both SHA-256 values |
+| 14.6 | `grep -cE '^### [^ ]+ APPLYING '`, `grep -cE '^(- )?restored: '` | a log with three entries, one open, and prose with both words | 3, 2 | 3, 2 |
+| 14.7 | `python -I -X utf8 $TL/u076_sets.py $R <id>` | JUnit XML in Gradle's real `message` form, written by the model below for RED, GREEN, M-1 to M-8, and for D12 with `--no-succeeded` (RED, GREEN, M-1, M-2, M-3) | `verdict=matches`, exit 0, with 23, 0, 11, 9, 4, 8, 2, 4, 3, 2 failures; under D12 23, 0, 10, 7, 3 | as expected, 15 of 15 |
+| 14.7a | the same tool | one extra failure; one missing; a wrong label; `NullPointerException` in place of an assertion; an absent case; a failing `$OLD` case; a failed `STOP` probe; no probe class; an empty folder; an unknown id; an `H-2` probe failure | exit 1 seven times, exit 2 three times; `H-2` is printed and still matches | as expected |
+| 14.7b | Second derivation of the failing sets (table 4.8, section 5.2) | a model of L1 to L7, the old, fixed and eight injected schedulers, and the 30 tests' assertions in source order, written without the table | the table's sets and first failing assertions | equal for all ten runs; the 7 guards pass in every run |
+| 14.8 | The DB block of section 9, taken from the plan text; `workdb_rows.py` | a stand-in for `adb` serving a database built from 2.9.1's own `CREATE TABLE` strings, its rows only in the WAL and an exception text in `output`; a changed database; an empty folder; a copy without the WAL; the healthy, BUG-027 and wrongly named states; a text file | WAL copied first; `listed=2 copied=2`; `regular-periodic=1`; equal hashes for equal copies, another for the changed one; no database file left; `db=unreadable` exit 1 where nothing or no table is there; the `output` text never printed | as expected, with two findings now in the plan's rule: two failed copies hash alike, so both must end `exit=0`; and **a main file whose rows are only in the missing WAL reads as all zeros with `exit=0`**, so every reading needs the content trigger's entry as positive control |
+| 14.9 | `ui_find.py`; `read -r X Y < <(tr -d '\r' < …)`; the `wm size` line | constructed dumps (label, checked item, address node, two matches, broken, empty, missing); `wm size` with and without an override | `640 1450`, `checked=2 h`, `found=n`, `xml=unreadable`; the address never printed; the swipe from the last size | as expected; without `tr` a CR stays on `Y` |
+| 14.10 | Git Bash path conversion | a native program printing its arguments: `/sdcard/…`, `no_backup/…`, `-T "11-21 09:46:38.000"`, the regexes, `com.zegoggles.smssync/.activity.MainActivity` | only `/sdcard/…` is rewritten without `MSYS_NO_PATHCONV=1`; nothing with it | as expected |
+| 14.11 | `timeout <n> …; echo "exit=$?"` | a 5 s sleep under `timeout 2` | `exit=124`, a chained command skipped | as expected |
+| 14.12 | The LOG counts of section 9 and `REG` | CRLF threadtime lines, one per text of 2.1 and of the old scheduler; an empty file | 1 each; `interval=3600s`; 0 on the empty file | as expected |
+| 14.13 | I0 step 2's git and grep lines | the repository at `PLAN_HEAD` (read only), `app/build.gradle` from `HEAD` | ancestor exit 0; no `app` commit; `s3` empty; blobs `0194308c…`, `17522557…`; count 771; two `@Ignore` lines; floors 0.50 and 0.60; `boot-literal-exit=1`; `names-exit=1`; the document lists compare (both empty: exit 1; a new line: printed, exit 0) | as expected (the stories are not done yet, so row D1 would stop today, as it should) |
+| 14.14 | `junit_cases.py $R RegularBoot WorkManagerSchedulerTest …`, `junit_totals.py $R`, the `message="…"` line of I2 | the M-5 XML of 14.7; an empty folder | 30 and 25 cases, `fail=2`, exit 0; the messages; exit 1 on the empty folder | as expected |
+| 14.15 | `sanitize.py <in> <out>` and with the gate filter; `grep -h -E '^P-(1a\|1b\|1c\|3) '` | a sample log with a user name in a path; a line with a mail address; probe lines | the name replaced; the address refused, exit 1, no file written; the two gate lines kept; the probe lines | as expected |
+| 14.16 | I6 step 2's checks and I7's mail search | the clone with the fix and E1; an untracked file with a mail address | two files; ` M` twice and one `??`; exits 0, 0; 30 tests; `mail-exit=1` when clean, 0 with the address | as expected. The draft's search had no `--untracked` and passed on the bad file; corrected |
+| 14.17 | Hygiene of this plan: mail addresses, user and host name, profile paths, CR, control characters, open placeholders | the finished plan text | none | none |
 
 Not testable here, and why: every Gradle step (the real compile on Gradle's classpath, the tests' run-time behaviour,
 JaCoCo's numbers), every `adb` and emulator step against a device, and the real formats of `dumpsys jobscheduler`,
@@ -2808,7 +2809,8 @@ route (ruling 65).
 
 ## Verdict
 
-**NEEDS_INFO (draft).** The text below was drafted before the stop; it states the intended verdict once section 14 is complete and the scope concerns are ruled, and is not a verdict of this draft.
+**PASS.** The story can be built as written, with the design decided, every scope concern ruled and no decision left to
+the developer.
 
 - **The fix is the contract's shape:** one registration path for both port methods; `UPDATE` first; on a failed
   `Operation`, a gate re-check and `CANCEL_AND_REENQUEUE` with the same request; "Never" registers nothing and cancels;
@@ -2828,18 +2830,19 @@ route (ruling 65).
   before the first production edit.
 - Device evidence of periodicity comes from WorkManager's database, because 2.9.1 schedules no periodic job (SC-2).
 
-Asked of the orchestrator before the build: rulings on SC-1 to SC-6 (recommendations given; none blocks the plan's
-default path). Not verified: the real compile on Gradle's classpath with Robolectric 4.18.1 and Truth 1.4.5 (N1), the
-probe's runtime readings (N2), JaCoCo's numbers (N5), the device formats of section 9, R6, and the platform's job quota.
+Read through against AC-1 to AC-21, IC-1, IC-2 and every K-1 clause (sections 6 and 8.1): each has a step, a test or a
+named reader. Not verified: the compile on Gradle's classpath with Robolectric 4.18.1 and Truth 1.4.5 (N1; the 4.18.1 jar
+was not in the cache), the probe's run-time readings (N2), JaCoCo's numbers (N5), the device formats of section 9 and the
+folder name `no_backup` on the emulator, and the platform's job quota.
 
 ## Phase Completion Report
 ---
 story_id: "U-076"
 phase: "planning"
-verdict: "NEEDS_INFO"
+verdict: "PASS"
 artifact_path: "sdlc/artifacts/build/sprints/sprint-025/U-076/plan.md"
 story_status: "in-progress"
 current_build_phase: "planning"
 errors: []
-notes: "draft saved at the owner's stop; planning to be resumed"
+notes: "Iteration 1 complete (drafted 2026-11-21, finished 2026-12-22). Rulings on SC-1 to SC-6 (Record 25, ruling 78) and the owner's PO-1/PO-2 answer (Record 26: no) taken in. Design: one private registration path for scheduleRegular() and scheduleBootup(): UPDATE first; a listener on the Operation re-reads the three gates and re-registers the same request with CANCEL_AND_REENQUEUE; Never registers nothing and cancels REGULAR. P-1 read in 2.9.1 bytecode, no stop condition met; H-2 for the contract owner. P-2: no timed waits. 30 tests (23 red at Start, 7 guards), 5 throwaway probes, 8 injections; failing sets derived twice (by hand and by a model) and equal. 12 Gradle runs, one session. Found while finishing: WorkManager keeps its database in no_backup, not databases; output data can hold an exception text, so copies are deleted after the read; the start and fixed blobs under the SC-1 exception; Gradle has evicted 2.9.1, Truth and Robolectric from its cache."
 ---

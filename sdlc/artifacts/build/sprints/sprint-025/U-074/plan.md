@@ -3,11 +3,11 @@ artifact_type: plan
 story_id: "U-074"
 gate_id: "planning"
 checkpoint: "planning"
-verdict: "NEEDS_INFO"
+verdict: "PASS"
 agent: "Solution Architect"
-timestamp: "2026-11-21T19:38:07Z"
+timestamp: "2026-12-22T20:49:25Z"
 iteration: 1
-base_commit: "2f58f927f503f016a87d7565110bcf636bbe5e36"   # PLAN_HEAD (documents only since fd70325a); code read at fd70325a, at U-070's seven session-1 blobs and with U-075's three edits applied in scratch; the start commit is read at I0 (the commit that closes U-075)
+base_commit: "3be0073facb40a87a915e367870eb1eade2cd45b"   # PLAN_HEAD (documents only since fd70325a); code read at fd70325a, at U-070's seven session-1 blobs and with U-075's three edits applied in scratch; the start commit is read at I0 (the commit that closes U-075)
 contracts_verified:
   - CNTR-MODERNIZATION-004
   - CNTR-MODERNIZATION-006
@@ -17,38 +17,26 @@ risks_identified: 14
 
 # Implementation Plan: U-074 — A Cancelled Backup or Restore Ends as Cancelled, Not as an Error Line and a Failure Result; the Cancel Collector Stops Warning on Every Normal Finish (BUG-024)
 
-
-**DRAFT, incomplete (stopped 2026-11-21 at the owner's request). Not reviewed, not to be built from.**
-
-Resume notes:
-- **Complete (written and self-tested):** sections 0 to 8 and 10 to 13; every embedded text (3.1 helper, 3.2 to 3.4 production edits, 3.5 and 3.6 tests, 3.7 tools `oldtext_check.py`, `failset.py`, `failsets.txt`); the mutation table 4.8 with derived complete failing sets. The embedded blocks in this file are the authoritative copies (the scratch folder may not survive); every blob value is computed from this file's own text.
-- **Partial:** section 9 (optional device check, PO-2) is an outline whose `adb` lines were not self-tested; section 14 holds the self-test results observed before the stop, without a final second extraction pass; the plan-text extractor of 14.9 picked up three of the four greps (the false-failure grep was tested directly) and is to be fixed; the Verdict is not given.
-- **Not started:** the plan gates (plan review, contract verification, depth check); re-checking the plan against the real start commit once U-070 and U-075 are committed (I0's `oldtext_check.py start` does that).
-- **Facts established, with sources:**
-  - Simulated start (fd70325a + U-070's session-1 blobs + U-075's plan section 3 edits, each U-075 old text found once): `BackupWorker.kt` `3f2f0c7678fab5a7ddf5d36581f2df32cd19a643` (653 lines), `RestoreWorker.kt` `9be01b15210508393e750136ff127cc7eed3a968` (791), `WorkerForeground.kt` `0782f85f1b3815790ac21c87b454fe1f972a34c1` (65): equal to U-075's predicted blobs. Unchanged since `fd70325a`: `WorkManagerCancelCollector.kt` `681f1dda48361223dad26cdb7a5d178840d18be5`, `RestoreWorkerIntegrationTest.kt` `a6da69a5c8ce9c29af3f65281d88906f5e60ca9f`, `RestoreWorkerCheckpointTest.kt` `c4da4724688e3e36451c477fa75a50b08744afb2`. U-070's fixture text (its plan 4.1, first fenced block) hashes to `e00ce4bb75d20e9b36d0c8c0b8abc03e668b91b0`.
-  - After this story's edits (simulated): `BackupWorker.kt` `523c77a1…`, `RestoreWorker.kt` `1a6a6209…`, collector `a3b5a601…`, the two restore test classes `6d210473…` and `913d33e1…` (section 3).
-  - Catch sites at start (`CATCH_RE`, 4.0): handled `BackupWorker.kt:172`, `RestoreWorker.kt:198`, `:272`, `:348`, `:433`, `WorkManagerCancelCollector.kt:53`; left on purpose `WorkerForeground.kt:47`; the twelve other broad catches of 2.3 are not on a suspending run path (19 lines in all; 17 at `fd70325a`).
-  - Library readings: WorkManager 2.9.1 bytecode (`javap`) of `CoroutineWorker` (job field, launch, cancel listener), `CoroutineWorker$startWork$1` (`future.set` / `setException`), `ListenableWorker.isStopped` (`mStopReason != -256`); WorkManager 2.12.0 sources: `WorkerWrapper.launch` (`:98-115`, `WorkerStoppedException` → Stopped, other `CancellationException` → Failed "self-cancelled"), `runWorker` (`:374-385`), `interrupt` (`:419-421`), `awaitWithin`, `ToContinuation`, `WorkerStoppedException` (`:652-690`), `CoroutineWorker.startWork` (`launchFuture(params.workerContext + Job())`), `launchFuture` in `ListenableFuture.kt` (`setCancelled` on a `CancellationException`); Robolectric 4.15.1 `ShadowLog` (`ConcurrentLinkedQueue` storage, `@Resetter`). Details in L8 to L12.
-  - `RestoreCheckpointStore.NO_CHECKPOINT = 0` (L14); the helper's line 50 is unreachable, so JaCoCo is expected to show `covered=8 missed=1` (L18).
-- **Open questions:** SC-1 to SC-5 (8.2) for the orchestrator; N1 to N3 (section 1) are answered only by the developer's runs.
-
 Story: `sdlc/artifacts/build/sprints/sprint-025/U-074-cancelled-run-is-not-reported-as-a-failure.md` (binding).
 Source bug: `sdlc/artifacts/stories/BUG-024-cancelled-backup-or-restore-reported-as-failure.md` (Suggested Approach
 sections 0 to 8, rulings 1 to 6). Decision appendix (`sdlc/artifacts/build/feasibility/U-062/thunderbird-mail-libraries-feasibility-analysis.md`):
 Record 18 (no external `diff` or `cmp`; stop on a vanished tool or a killed process), Records 21 to 23 (ruling 60:
-U-075 before U-074; ruling 73: self-test before return; ruling 75: U-074 before U-076 to U-078). Form:
+U-075 before U-074; ruling 73: self-test before return; ruling 75: U-074 before U-076 to U-078), Record 25 (ruling 77:
+this plan's five scope concerns decided as recommended). Form:
 `sdlc/artifacts/build/sprints/sprint-024/U-075/plan.md` (iteration 2) and `sdlc/artifacts/build/sprints/sprint-024/U-069/plan.md`.
 
-**Planning state.** Planned at `PLAN_HEAD` `2f58f927` on `sdlc/modernization-plan`; `git diff --stat fd70325a 2f58f927 -- app`
-is empty (seven document commits). Story U-070 is in its second build session in this checkout and story U-075 (planned,
-gates passed) is built after it; neither is committed. The working tree under `app/` and `app/build` was **not read**.
+**Planning state.** Planned on 2026-11-21 and finished on 2026-12-22 at `PLAN_HEAD` `3be0073f` on
+`sdlc/modernization-plan`; `git diff --stat fd70325a 3be0073f -- app` is empty (ten document commits). Story U-070 is built
+in this checkout (all its mutations restored, its seven production blobs unchanged) and in its final gate; story U-075
+(planned, gates passed) is built after it; neither is committed. The working tree under `app/` and `app/build` was **not read**.
 The start text was derived in a scratch folder outside the repository: (1) `git show fd70325a:<path>` for every file
-neither story changes (`WorkManagerCancelCollector.kt` blob `681f1dda…`, `RestoreWorkerIntegrationTest.kt` `a6da69a5…`,
-`RestoreWorkerCheckpointTest.kt` `c4da4724…`, `BackupWorkerLoopCancellationTest.kt`); (2) U-070's session-1 blobs by
+neither story changes (`WorkManagerCancelCollector.kt` blob `681f1dda48361223dad26cdb7a5d178840d18be5`,
+`RestoreWorkerIntegrationTest.kt` `a6da69a5c8ce9c29af3f65281d88906f5e60ca9f`, `RestoreWorkerCheckpointTest.kt`
+`c4da4724688e3e36451c477fa75a50b08744afb2`, `BackupWorkerLoopCancellationTest.kt`); (2) U-070's session-1 blobs by
 `git cat-file blob` (`BackupWorker.kt` `ba667c43…`, `RestoreWorker.kt` `dc84c4f5…`, `BackupItemsFetcher.java`
 `6af6f455…`, `DataTypePreferences.java` `38de9961…`, `SmsBackupWindow.java` `c48dcc5b…`, `LateVisibleSmsCursor.java`
 `f8e920a6…`, `BackupQueryBuilder.java` `43a23c4b…`) and U-070's fixture file from its plan section 4.1 (first fenced
-block, blob `e00ce4bb…`); (3) U-075's edits E-B1, E-B2, E-R1 and its new `service/WorkerForeground.kt`, taken from
+block, blob `e00ce4bb75d20e9b36d0c8c0b8abc03e668b91b0`); (3) U-075's edits E-B1, E-B2, E-R1 and its new `service/WorkerForeground.kt`, taken from
 U-075's plan section 3 by line range: each U-075 old text occurred exactly once, and the results are **`BackupWorker.kt`
 `3f2f0c7678fab5a7ddf5d36581f2df32cd19a643` (653 lines), `RestoreWorker.kt` `9be01b15210508393e750136ff127cc7eed3a968`
 (791 lines), `WorkerForeground.kt` `0782f85f1b3815790ac21c87b454fe1f972a34c1` (65 lines)**, the three blobs U-075's plan
@@ -84,10 +72,11 @@ I1 (tests) and I3 (production) run (row D12).
 
 | Source | What binds this plan |
 |--------|----------------------|
-| Story AC-1 to AC-17, IC-1 to IC-3, start conditions, binding constraints, "Not in this story" | As written. Where this plan is stricter (the control B0, the injection M-C9, the complete failing sets of M-C7 and of the re-runs, every test asserting the absence of warnings), section 8.2 says so and raises it |
+| Story AC-1 to AC-17, IC-1 to IC-3, start conditions, binding constraints, "Not in this story" | As written. Where this plan is stricter (the control B0, the injection M-C9, the complete failing sets of M-C7 and of the re-runs, every test asserting the absence of warnings), section 8.2 says so (ruled: accepted, ruling 77) |
 | BUG-024 Suggested Approach, rulings 1 to 6 | The job's state decides; `rethrowIfCancelled` first in five worker catches and the collector's; `logCancel` at the two `doWork` sites only; tests through `doWork()`, no seam; SC-1 out, SC-2 in; no contract change in this story |
 | Ruling 60 (Record 21), U-075 IC-2 and hand-over item 2 | U-075's `catch (e: IllegalStateException)` in `WorkerForeground.kt` is found by the catch search and is **left on purpose**; a check proves the cancellation still propagates through it at the start commit (2.3, I2) |
 | Ruling 73 (Record 23) | Section 14: every command and tool that can run without Gradle, a device or `app/` was run on scratch input |
+| Ruling 77 (Record 25) | SC-1 to SC-5 of 8.2 accepted as recommended; the contract sentence is the orchestrator's change record (v5), not this story's |
 | Record 18 | No external `diff` or `cmp`; comparisons by `git diff --no-index`, `sha256sum` or `git hash-object`; modest shell activity; stop on a vanished tool or a killed process |
 | REQ-MODERNIZATION-015 AC-13 as amended by CR-016 | The count rule (AC-16, 5.3) |
 | CNTR-MODERNIZATION-004 v4 (CR-017) | Read in full for cancellation, failure, retry and stop statements (8.1); not edited |
@@ -107,7 +96,7 @@ I1 (tests) and I3 (production) run (row D12).
 | L6 | Every broad catch in `app/src/main` at `fd70325a` (`git grep -n -E` of 4.0's `CATCH_RE`): 17 lines; at `<start>` two more (`WorkerForeground.kt:47`, U-075; `BackupItemsFetcher.java:99` `catch (RuntimeException e)`, U-070, closes its window cursor and rethrows) and `BackupWorker.kt` at `:172` instead of `:168`: **19 lines** (2.3) | verified | `git grep` at `fd70325a`; `grep` on the simulated start files (14.8) |
 | L7 | Exception hierarchy: `kotlinx.coroutines.CancellationException` is a typealias of `java.util.concurrent.CancellationException`, which extends `IllegalStateException`; `MailException`, `RequiresLoginException`, `TokenRefreshException` extend `Exception`; `XOAuth2FailedException` extends `MailException` | verified | `git grep` of the four declarations at `fd70325a`; BUG-024 Technical Context |
 | L8 | WorkManager **2.9.1** `CoroutineWorker`: a `CompletableJob` field; `startWork` launches `doWork()` in `coroutineContext + job`; `startWork$1` calls `doWork`, then `future.set(result)`; its catch calls `future.setException`; a listener cancels `job` once `future.isCancelled()`. `ListenableWorker.isStopped()` is `mStopReason != -256` | verified | `javap -c -p` on the cached `work-runtime-2.9.1.aar` classes (`CoroutineWorker`, `$startWork$1`, `ListenableWorker`) |
-| L9 | WorkManager **2.9.1** `WorkerWrapper.interrupt` resolves the wrapper (CANCELLED kept, or ENQUEUED for a system stop) before it cancels the worker's future; the result of a stopped worker is never applied; a `CancellationException` thrown while not stopped is recorded FAILED | read by BUG-024's architect (its L4 to L7), not re-read here | BUG-024 Suggested Approach section 1 |
+| L9 | WorkManager **2.9.1** `WorkerWrapper.interrupt` resolves the wrapper (CANCELLED kept, or ENQUEUED for a system stop) before it cancels the worker's future; the result of a stopped worker is never applied; a `CancellationException` thrown while not stopped is recorded FAILED | verified | `javap -c -p` on the cached 2.9.1 classes: `WorkerWrapper.interrupt` (sets `mInterrupted`, `tryCheckForInterruptionAndResolve`, `cancel(true)` on the result future, then `ListenableWorker.stop`), `tryCheckForInterruptionAndResolve` (`resolve(!state.isFinished())`), `onWorkFinished` (returns first when interrupted, before `handleResult`), `WorkerWrapper$2.run` (`CancellationException` → info "… was cancelled"; `ExecutionException` → error "… failed because it threw an exception/error"), `CancelWorkRunnable.cancel` (state set before `stopAndCancelWork`). The path from the system callbacks to `interrupt` and `resolve(true)` = ENQUEUED: BUG-024 L5, L8, not re-read |
 | L10 | WorkManager **2.12.0** (`work-runtime-2.12.0-sources.jar`, read): `WorkerWrapper.launch` runs `withContext(workerJob) { runWorker() }`; a `WorkerStoppedException` gives `Resolution.Stopped` (`:108-109`); **any other `CancellationException` gives `Resolution.Failed` ("worker was self-cancelled, which we treat as failure", `:110-112`)**; `runWorker` logs `"$workDescription was cancelled"` at info and rethrows (`:376-378`); `interrupt` = `workerJob.cancel(WorkerStoppedException(stopReason))` (`:419-421`); `awaitWithin`'s cancellation handler calls `worker.stop(reason)` and then `cancel(false)` on the worker's future (`:652-672`); `ToContinuation` cancels the continuation with no cause when the worker's future is cancelled (`:680-683`); `WorkerStoppedException(reason) : CancellationException()` (`:674`). `CoroutineWorker.startWork` = `launchFuture(params.workerContext + Job()) { doWork() }` (`CoroutineWorker.kt:62-66`); `launchFuture` turns a `CancellationException` from the block into `completer.setCancelled()` and any other throwable into `setException` (`ListenableFuture.kt:39-48`); `onStopped()` only calls `super` | verified | extracted from the cached sources jar into scratch and read |
 | L11 | Coroutines: `CoroutineContext.isActive` and `CoroutineContext.ensureActive()` exist in 1.7.3 (used by U-067 in both workers) and 1.11.0; `ensureActive()` throws the job's `CancellationException` when the job is not active | verified (compile); BUG-024 L14 for the bodies | scratch compile against 1.7.3 |
 | L12 | Robolectric 4.15.1 `ShadowLog`: `logs` and `logsByTag` are `ConcurrentLinkedQueue`s (entries written on `Dispatchers.IO` are kept), `getLogsForTag`, `clear()`, a `@Resetter`; `LogItem` has `type`, `tag`, `msg`, `throwable` | verified | `javap -p -v` on `shadows-framework-4.15.1.jar` |
@@ -204,7 +193,7 @@ closing is read from `fetchAndBackupItems`' `finally` (`:290-292`) and the excep
 - **What WorkManager does with the run.** The worker's report has no effect on the recorded state of a stopped run, in
   either version:
 
-| Case | 2.9.1 (L9, read by BUG-024) | 2.12.0 (L10, read here) | The worker after this story |
+| Case | 2.9.1 (L9) | 2.12.0 (L10, read here) | The worker after this story |
 |------|-----------------------------|--------------------------|-----------------------------|
 | User cancel (`cancelUniqueWork`) | CANCELLED set first; the wrapper resolves itself; the worker's throw lands on a cancelled future | CANCELLED set first; the wrapper's continuation ends with `WorkerStoppedException` → `Stopped`; `resetWorkerStatus` keeps the finished state | throws; `I SMSBackup+: BackupWorker: run cancelled` |
 | REPLACE | as a cancel, then the old record is deleted | as a cancel; state null after the delete | the same |
@@ -220,7 +209,7 @@ closing is read from `fetchAndBackupItems`' `finally` (`:290-292`) and the excep
   record it.
 - **What the status screen and the notification show after a cancel: unchanged.** `MainViewModel` maps
   `WorkInfo.State.CANCELLED` to `CANCELED_BACKUP`/`CANCELED_RESTORE` and `FAILED` to `ERROR` (`MainViewModel.kt:249-253`,
-  `:289-293` at `fd70325a`), and `StatusPreference` shows the "canceled" label; the state comes from WorkManager, which
+  `:289-293` at `fd70325a`), and `StatusPreference` shows the "Canceled" label; the state comes from WorkManager, which
   this story does not change. The foreground notification of a manual run ends when WorkManager's foreground service stops
   with the work (U-075 L10, read there); automatic runs show none since U-075. Neither is edited.
 - **The cancel collector (SC-2).** `MainViewModel` cancels the collector's job on every normal finish (`:209-212`,
@@ -272,8 +261,8 @@ tag `SMSBackup+`:
 | A user cancel | none | none | the collector's existing `D SMSBackup+: WorkManagerCancelCollector: Cancel received, cancelling <name>` (`:51`, unchanged), then the worker's `run cancelled` |
 | Not cancelled (a real failure, or case 2) | exactly as today (`BackupWorker: unrecoverable error`, `RestoreWorker: unrecoverable error`, `RestoreWorker: IllegalStateException (possible memory)`, `RestoreWorker.executeRestoreWithValues: IllegalStateException`) | as today | as today |
 
-WorkManager's own lines are not changed: for a stopped or cancelled run `I WM-WorkerWrapper: … was cancelled` (2.9.1 per
-BUG-024 L6; 2.12.0 L10) and **no** `Worker result … for Work [ id=… ]` line for that run (as before; U-075 14.7). The
+WorkManager's own lines are not changed: for a stopped or cancelled run `I WM-WorkerWrapper: … was cancelled` (2.9.1
+L9; 2.12.0 L10) and **no** `Worker result … for Work [ id=… ]` line for that run (as before; U-075 14.7). The
 app's WorkManager configuration logs from INFO (U-075 L29), so the debug line "Work interrupted for" never appears.
 
 **The greps for later device checks** (U-071 IC-4, U-073, U-076; `logcat -v threadtime` files, LF or CRLF; self-tested in
@@ -288,7 +277,8 @@ app's WorkManager configuration logs from INFO (U-075 L29), so the debug line "W
 `unrecoverable error` line followed by a `CancellationException` line). After this story a stopped run of a fixed build
 reads `result=none unrecoverable=0`, which that tool reports as neither pass, fail nor "stopped". U-075's own AC-12 runs
 before this story starts and is not affected; later checks must read a stop by the first grep above and the absence of a
-`Worker result` line. Scope Concern SC-2 (8.2) and hand-over item 4.
+`Worker result` line. Ruled (SC-2, 8.2): that tool is not edited;
+hand-over item 4.
 
 ### 2.5 Alternatives considered (not chosen)
 
@@ -1645,7 +1635,7 @@ NEW5="--tests $P.LateVisibleSmsRegressionTest --tests $P.LateVisibleSmsBackupTes
 U70="$NEW5 $CNEW"
 REG="--tests $P.BackupWorkerIntegrationTest --tests $P.BackupWorkerTest --tests $P.RestoreWorkerTest --tests $P.BackupWorkerLoopCancellationTest $NEW5"
 CATCH_RE='catch \((e|t|ex|ignored|_)?: ?(Exception|Throwable|IllegalStateException|RuntimeException|CancellationException)\)|catch \((final )?(Exception|Throwable|IllegalStateException|RuntimeException|CancellationException) |runCatching'
-PLAN_HEAD=2f58f927f503f016a87d7565110bcf636bbe5e36
+PLAN_HEAD=3be0073facb40a87a915e367870eb1eade2cd45b
 WORK=<a u074-work folder inside the developer's own session scratch folder>   # raw logs, pristine copies
 START=<the commit recorded in I0 step 2>
 ```
@@ -1715,7 +1705,8 @@ python -I -X utf8 $U69T/jacoco_classes.py $JX com/zegoggles/smssync/service > $E
 3. **U-070's recorded mutation sets** into `$WORK/logs/I0-u070.log`, sanitised to `$E/I0-u070-mutations.txt`:
    `for id in M-L11 M-L16 M-L20 M-L22; do awk -v id="$id" '$0 ~ "^### " id " " {on=1; print; next} /^#+ / {on=0} on' sdlc/artifacts/build/sprints/sprint-024/U-070/evidence/mutation-log.md; done`
    (whole entries up to the next heading; `M-L16` prints both `(a)` and `(b)`; 14.7). Translate U-070's ids (B10, S8, …)
-   to test names through U-070's plan table 4.8 and compare with the `[M-L11]`, `[M-L16a]`, `[M-L16b]`, `[M-L20]`,
+   to test names through U-070's plan table 4.8 (B10, B12, B13, B17, B23, S3, S7, S8, S9 are the names in the sections;
+   U-070's log of 2026-11-21, read at planning, records exactly the planned sets: 3, 3, 1, 2, 1) and compare with the `[M-L11]`, `[M-L16a]`, `[M-L16b]`, `[M-L20]`,
    `[M-L22]` sections of `failsets.txt` (planned from U-070's plan I8). **The recorded sets govern** (AC-12, "exactly the
    failing set"): if one differs, write `$TL/failsets-u070-recorded.txt` with the recorded sets under the same section
    names, record the difference, and use that file for those ids at I7 (row D20).
@@ -1871,7 +1862,8 @@ under them (derived: none of them changes what a cancelled or failing run return
 2. **Hygiene scan** (last), `$WORK/logs/I9-scan.log`, sanitised to `$E/I9-scan.txt`:
    `grep -rnE '[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[A-Za-z]{2,}|Users[/\\]|AppData' $W/implementation-log.md $E; echo "scan-exit=$?"`
    → `scan-exit=1`, no line. Row D27.
-3. Hand-off: the 4.9 list and "no mutation entry lacks `restored`".
+3. Hand-off: the 4.9 list, "no mutation entry lacks `restored`", and the debug APK of G-F
+   (`app/build/outputs/apk/debug/app-debug.apk`) with its size and `sha256sum` (used only if section 9 is allowed).
 
 ### 4.8 Mutation protocol (write-ahead; restore proven by hash) and table
 
@@ -2108,10 +2100,11 @@ after this story:
 | `:328` | "Worker failure → retry under INV-3 … Non-retryable failures return `Result.failure()` and surface as `SchedulerState.Failed(cause)`." | **Now true for cancels as well**: a cancelled run no longer returns `Result.failure()`. Case 2 (a `CancellationException` with the job active) still returns `failure`, which both library versions record as FAILED |
 | `:329` | "No silent swallowing across the port. Failures surface to consumers via `observe(jobKind)` emitting `SchedulerState.Failed`" | Not made false by this story (it is false today because `observe()` is a stub, H-1 item 2). The collector's change silences only its own cancellation, which is not a failure; a real collector error is still logged (K2) |
 | `:330` | "Process death is not an error … re-executed by WorkManager" | True; unchanged |
-| `:331` | "**Cancellation is terminal, not failure.** A structured-cancelled job emits `SchedulerState.Cancelled`, distinct from `Failed`." | **Made true for the worker's own report** (no error line, no `Result.failure`). The sentence says nothing about a **system stop**, which is not a structured cancel and is not terminal (WorkManager re-enqueues it); it needs a new sentence (H-1), raised as SC-1 |
+| `:331` | "**Cancellation is terminal, not failure.** A structured-cancelled job emits `SchedulerState.Cancelled`, distinct from `Failed`." | **Made true for the worker's own report** (no error line, no `Result.failure`). The sentence says nothing about a **system stop**, which is not a structured cancel and is not terminal (WorkManager re-enqueues it); it needs a new sentence (H-1; ruled SC-1, v5) |
 
 No sentence becomes false. One sentence needs to be added (H-1, pending): the story names it "CNTR-MODERNIZATION-004 v4",
-but **v4 is now CR-017's**, and the line references in H-1 (`:284`, `:285`, `:287`) are `:328`, `:329`, `:331` at v4. SC-1.
+but **v4 is now CR-017's**, and the line references in H-1 (`:284`, `:285`, `:287`) are `:328`, `:329`, `:331` at v4. Ruled
+(SC-1): the orchestrator raises it as v5.
 
 **CNTR-MODERNIZATION-006** (`…/CNTR-MODERNIZATION-006-sync-state-repository.md`, approved): Rule 6 "No silent failure"
 (`:294-297`: `tryEmitEvent` returns its boolean; `emitState` does not catch-and-suppress) and Rule 7 (`Cancel.Origin`,
@@ -2128,9 +2121,9 @@ F-1 and S4 (U-073) re-run these tests (hand-over H-2); no text changes.
 **Standards.** No REQ with `type: standard` exists (U-069 plan 12, `git grep`; not re-run). REQ-MODERNIZATION-015 AC-13 as
 amended by CR-016: 5.3.
 
-### 8.2 Scope Concerns (for the orchestrator; each with a recommended ruling)
+### 8.2 Scope Concerns (ruled 2026-12-22: Record 25, ruling 77; each accepted as recommended)
 
-| # | Concern | Recommended ruling |
+| # | Concern | Ruling (as recommended) |
 |---|---------|--------------------|
 | SC-1 | The story's hand-over **H-1** asks for "CNTR-MODERNIZATION-004 v4" with references `:284`, `:285`, `:287`. Since CR-017 the contract is at v4, and those sentences are at `:328`, `:329`, `:331`. The sentence to add (after `:331`): "A worker whose job is cancelled ends by rethrowing the `CancellationException`; it returns no `Result`. WorkManager records `CANCELLED` for a cancel or a REPLACE and re-enqueues the work after a system stop; neither surfaces as `Failed`." plus the known gap that `observe()` is a stub (`:329` and `:331` are met today only through `MainViewModel`'s mapping, for manual runs) | Raise it as **v5** (non-breaking; no signature, `BackupType` or `SchedulerState` change) after this story closes and before U-073 is planned, with the references corrected; this story edits no contract (AC-17) |
 | SC-2 | U-075's `ac12_run.py` (committed with U-075) recognises a system stop only by the old false-failure pair; after this story a stop of a fixed build reads `result=none unrecoverable=0`, which that tool classifies as nothing (2.4) | Do not edit U-075's evidence tool. Later device sections (U-071 IC-4, U-073, U-076) read a stop by the `run cancelled` grep of 2.4 and the absence of a `Worker result` line for the work; their planners are told (hand-over item 4) |
@@ -2165,42 +2158,96 @@ the typed catches, dependencies and build files.
 
 ## 9. Optional Device Check (bug PO-2; for the orchestrator only; not a gate; only if the product owner allows it)
 
-The story has **no device criterion** ("No device check is required"). If the product owner allows PO-2, the orchestrator
-runs it on the Android 16 emulator, under these rules (U-075 section 9 and Record 14): **`Pixel_9_Pro` only**
-(`Pixel_10_Pro` is never started or touched); no device setting changed; no screenshot and no UI dump in the repository
-(dumps stay in the orchestrator's work folder, the record keeps extracted text only); `MSYS_NO_PATHCONV=1` only on the
-single `adb` command that carries a device path, never in a Gradle shell; no wait above 540 s; an unobserved outcome is
-recorded "not run: <reason>", never a pass. A manual backup uploads to the mail account configured on the emulator; the
-product owner's allowance covers that.
+The story has **no device criterion** ("No device check is required"). Without the product owner's allowance of PO-2 this
+section is not run and the record says "PO-2 not run: not allowed / not asked". No criterion, count or verdict of the story
+rests on it.
 
-1. Preconditions as U-075 section 9 (serial selected by `emu avd name` = `Pixel_9_Pro`; the debug APK of G-F installed;
-   its SHA-256 recorded against the hand-off). `D0=$(dt)` as in U-075.
-2. Enough SMS for a run of several seconds: `"$ADB" -s $SER emu sms send 15550740<nn> "u074 cancel <nn>"` for 40 numbers
-   (test text only).
-3. Open the app; find the sync button with U-075's `ui_bounds.py` on a dump kept in the work folder; tap it (Backup).
-   `timeout 120 "$ADB" -s $SER logcat -m 1 -e 'BackupWorker: starting backup \(' > "$OW/c-start.txt"; echo "exit=$?"`
-   (124: "not run: no start line"). Tap the same bounds again at once (the button cancels while a run is shown).
-4. `timeout 120 "$ADB" -s $SER logcat -m 1 -e 'BackupWorker: (run cancelled|backup complete)' > "$OW/c-end.txt"; echo "exit=$?"`;
-   then `"$ADB" -s $SER logcat -d -v threadtime -T "$D0" > "$OW/c-logcat.txt"` and the four greps of 2.4 on it.
-   - **Pass:** `run cancelled` 1, false-failure 0, cancel warning 0, collector warning 0, and the status text "canceled"
-     in a second dump (text extracted only).
-   - **Not run: the backup finished before the cancel** (`backup complete` seen): recorded with the counts; repeat once.
-   - **Fail:** a false-failure line, or a cancel warning without its explanation.
-5. A normal manual backup to its end, then `grep -cF 'WorkManagerCancelCollector: error collecting cancel for '` over the
-   log since its start: **pass** at 0 (AC-14 on a device).
+**Rules.** `Pixel_9_Pro` only (`Pixel_10_Pro` is never started or touched). No device setting, permission or battery
+exemption is changed; the app is never uninstalled and its data never cleared. No screenshot and no UI dump enters the
+repository, and no outcome rests on one; the dump that locates the button stays in the orchestrator's work folder `OW`
+outside the repository and is deleted at the end. `MSYS_NO_PATHCONV=1` stands on each `adb` command with a device path, on
+that command only. No wait exceeds 540 s; every call has tool timeout 600000 ms. **An unobserved run is never a pass.** The
+two manual backups upload the 40 test messages to the mail account configured on the emulator; the product owner's
+allowance has to cover that.
 
-Record `$E/PO2-emulator.txt` through `sanitize.py` (counts and outcomes; no message text). **What it proves:** on Android
-16 a user cancel ends with one info line and no false failure line, and a normal finish writes no collector warning.
-**What it does not prove:** a system stop or a REPLACE (no step provokes one; U-073's increment W and S4's device check),
-WorkManager 2.12.0, other Android versions.
+**Set-up.** As U-075's plan section 9, "Shell rules" and preconditions 1 to 3, in one shell call per step (state does not
+persist): `ADB`, `SER` by AVD name, `$(dt)` = `"$ADB" -s $SER shell "date '+%m-%d %H:%M:%S.000'" | tr -d '\r'`,
+`U75T=sdlc/artifacts/build/sprints/sprint-024/U-075/evidence/tools`. The APK is
+`app/build/outputs/apk/debug/app-debug.apk` from G-F; its `sha256sum` equals the hand-off (I9 step 3) before
+`"$ADB" -s $SER install -r app/build/outputs/apk/debug/app-debug.apk` → `Success`. Anything else: stop, "not run".
+
+The counts are read by one shell function (typed into each call that uses it; `counts <logcat file>`):
+
+<!-- shell: counts -->
+```bash
+counts() {
+  [ -s "$1" ] || { echo "log=empty"; return 1; }
+  for k in \
+    'manual-start= D SMSBackup\+: BackupWorker\.doWork: starting backup, type=MANUAL' \
+    'other-start= D SMSBackup\+: BackupWorker\.doWork: starting backup, type=(INCOMING|REGULAR|BROADCAST_INTENT|SKIP)' \
+    'cancel-received= D SMSBackup\+: WorkManagerCancelCollector: Cancel received, cancelling MANUAL' \
+    'run-cancelled= I SMSBackup\+: (BackupWorker|RestoreWorker): run cancelled[[:space:]]*$' \
+    'complete= I SMSBackup\+: BackupWorker: (backup complete|nothing to backup)' \
+    'manual-success= WM-WorkerWrapper: Worker result SUCCESS for Work .*MANUAL' \
+    'manual-other-result= WM-WorkerWrapper: Worker result (FAILURE|RETRY) for Work .*MANUAL' \
+    'false-failure= E SMSBackup\+: (BackupWorker: unrecoverable error|RestoreWorker: unrecoverable error|RestoreWorker: IllegalStateException \(possible memory\)|RestoreWorker\.executeRestoreWithValues: IllegalStateException)[[:space:]]*$' \
+    'cancel-warn= W SMSBackup\+: [A-Za-z.]+: exception while the run was being cancelled; the run ends cancelled[[:space:]]*$' \
+    'collector-warn=WorkManagerCancelCollector: error collecting cancel for '
+  do printf '%s=%s ' "${k%%=*}" "$(grep -cE "${k#*=}" "$1")"; done; echo
+}
+```
+
+**Part A — a user cancel.**
+1. `"$ADB" -s $SER shell am start -n com.zegoggles.smssync/.activity.MainActivity`; `"$ADB" -s $SER shell sleep 3`. Button:
+   `MSYS_NO_PATHCONV=1 "$ADB" -s $SER shell uiautomator dump /sdcard/u074-ui.xml`;
+   `MSYS_NO_PATHCONV=1 "$ADB" -s $SER exec-out cat /sdcard/u074-ui.xml > "$OW/u074-ui.xml"`;
+   `MSYS_NO_PATHCONV=1 "$ADB" -s $SER shell rm /sdcard/u074-ui.xml`;
+   `python -I -X utf8 $U75T/ui_bounds.py "$OW/u074-ui.xml" > "$OW/ui.txt"; echo "exit=$?"; read -r X Y REST < "$OW/ui.txt"; grep -c 'enabled=true label-is-backup=True' "$OW/ui.txt"`
+   → `exit=0`, two integers, `1`. Otherwise "not run: button not found"; no coordinate is guessed.
+2. `D1=$(dt)`; messages enough for a run of several seconds (one append per message):
+   `for n in $(seq 1 40); do "$ADB" -s $SER emu sms send 5550100 "u074 $n" > /dev/null; done; echo "sent"`. Go on at once: the
+   content trigger starts an INCOMING backup about 70 s after the last message.
+3. Start, wait for the first line of the backup loop, then press the same button again, in one command line. While a
+   backup runs the button is the cancel button (`StatusPreference.java:265-291` at `fd70325a`); the second of sleep lets
+   the screen take over the running state (`MainViewModel.kt:245-268`):
+   `"$ADB" -s $SER shell input tap $X $Y && timeout 60 "$ADB" -s $SER logcat -T "$D1" -m 1 -e 'BackupWorker: starting backup .[0-9]+ messages' > "$OW/a-start.txt" && "$ADB" -s $SER shell sleep 1 && "$ADB" -s $SER shell input tap $X $Y; echo "exit=$?"`.
+   `124`: "not run: no backup loop within 60 s of the tap" (a dialog may be open; press nothing in it).
+4. `timeout 120 "$ADB" -s $SER logcat -T "$D1" -m 1 -e 'BackupWorker: run cancelled' > "$OW/a-end.txt"; echo "exit=$?"`;
+   `"$ADB" -s $SER logcat -d -v threadtime -T "$D1" > "$OW/a-logcat.txt"`; `counts "$OW/a-logcat.txt"`.
+
+| Counts | Outcome of part A |
+|--------|-------------------|
+| `manual-start=1`, `other-start=0`, `cancel-received=1`, `run-cancelled=1`, and `complete`, `manual-success`, `manual-other-result`, `false-failure`, `cancel-warn`, `collector-warn` all 0 | **Pass** |
+| `false-failure` or `collector-warn` above 0 | **Fail** (with the lines and the next line of the same thread) |
+| `cancel-received=0` and `run-cancelled=0` | "Not run: the backup ended before the cancel"; repeat once with a fresh `D1` |
+| `cancel-received=0` and `run-cancelled` above 0, `manual-start=2` | The second tap was taken as a new backup before the screen knew of the first: a **REPLACE** was observed ending with the info line. Recorded as that; the user cancel is "not run"; repeat once |
+| `other-start` above 0 | "Not conclusive: an automatic backup ran in the window"; repeat once |
+| `cancel-warn` above 0 | Recorded with the throwable's class: a real exception met the cancel (2.4); by design, neither pass nor fail |
+| Anything else, `log=empty` included | "Not conclusive", with the line of counts |
+
+**Part B — a normal finish writes no collector warning.**
+1. The app stays on screen. `D2=$(dt)`; `"$ADB" -s $SER shell input tap $X $Y`;
+   `timeout 540 "$ADB" -s $SER logcat -T "$D2" -m 1 -e 'Worker result [A-Z]+ for Work .*MANUAL' > "$OW/b-result.txt"; echo "exit=$?"`;
+   `"$ADB" -s $SER shell sleep 3`; `"$ADB" -s $SER logcat -d -v threadtime -T "$D2" > "$OW/b-logcat.txt"`;
+   `counts "$OW/b-logcat.txt"`.
+2. **Pass:** `manual-start=1`, `manual-success=1`, `collector-warn=0`, `false-failure=0`. **Fail:** `collector-warn` or
+   `false-failure` above 0. Otherwise (no result within 540 s, another result, no start): "not run", with the counts.
+
+**Record.** `$E/PO2-emulator.txt`: clock time, AVD name and SDK level, the APK's SHA-256, the two lines of counts, each
+outcome; written in `OW` and copied through `python -I -X utf8 $T/sanitize.py <in> <out>`. No message text. `OW`'s UI dump
+is deleted.
+
+**What it proves:** on Android 16 with WorkManager 2.9.1 a user cancel ends with one information line, no false failure
+line and no worker result, and a normal finish writes no collector warning. **What it does not prove:** a system stop (no
+step provokes one), a REPLACE unless the third table row occurs, a cancelled restore, the "Canceled" label on the screen
+(no tool here reads it; the mapping is unchanged, 2.2), WorkManager 2.12.0 (U-073), other Android versions.
 
 ## 10. Items for the Orchestrator (hand-over)
 
 1. **Commit after the reviews** (the developer commits nothing): the 4.9 list with explicit paths. Then re-run with the
    commit: `git diff --name-only <start> <commit> -- app/src/main` (the four files of AC-17), `git grep -n
    "rethrowIfCancelled" <commit> -- app/src/main` (seven lines), and the count with the commit (AC-16).
-2. **SC-1 to SC-5** (8.2): rulings asked; none blocks the build (the plan follows the recommended rulings; a different
-   ruling on SC-3 changes only the count and the failing sets of M-C7 and M-C9).
+2. **SC-1 to SC-5** (8.2) are ruled (ruling 77); the plan follows them. Nothing is asked.
 3. **For U-071** (its plan I0 step 13; copied into the implementation log): the later cases of its NEW3 classes and the
    loop each drives — R1: `runImapRestoreLoop` via `doWork` (site 2; fails under M-2a, M-2b); R3, R5, R7, R8: site 2
    (the callback throws; no U-067 mutation affects them); R2, R4, R6: none (before the loop); C1: `executeRestoreWithValues`
@@ -2208,8 +2255,9 @@ WorkManager 2.12.0, other Android versions.
    `BackupWorkerCancelledRunTest`, outside U-071's NEW3. U-071's M-1 anchor moves from `:343` to `:344` (2.8).
 4. **For U-071 IC-4, U-073 and U-076's device checks**: the four greps of 2.4; a system stop now shows
    `I SMSBackup+: BackupWorker: run cancelled` and no `Worker result` line; U-075's `ac12_run.py`'s "stopped by the system"
-   outcome (`unrecoverable-cancel`) no longer occurs (SC-2).
-5. **H-1** (contract, v5 per SC-1) and **H-2** (U-073 increment W) stand as the story gives them; H-3 (PO-1, PO-2) for
+   outcome (`unrecoverable-cancel`) no longer occurs. Ruled (SC-2): U-075's tool is not edited; the planners of the later
+   device sections read a stop by the two signs above.
+5. **H-1** (the change record to v5, after this story closes and before U-073 is planned; the sentence is in 8.2 SC-1) and **H-2** (U-073 increment W) stand as the story gives them; H-3 (PO-1, PO-2) for
    the product owner.
 6. **Close-out**: the stale comment (2.8); "which `WorkInfo.State`" statement (2.2); AC-10's cursor statement (2.1).
 
@@ -2255,20 +2303,20 @@ WorkManager 2.12.0, other Android versions.
 |----------|------|---------|
 | U-074 story | `sdlc/artifacts/build/sprints/sprint-025/U-074-cancelled-run-is-not-reported-as-a-failure.md` | Read in full |
 | BUG-024 | `sdlc/artifacts/stories/BUG-024-cancelled-backup-or-restore-reported-as-failure.md` | Read in full (Suggested Approach sections 0 to 8) |
-| Decision appendix | `sdlc/artifacts/build/feasibility/U-062/thunderbird-mail-libraries-feasibility-analysis.md` | Records 18 and 21 to 23 |
+| Decision appendix | `sdlc/artifacts/build/feasibility/U-062/thunderbird-mail-libraries-feasibility-analysis.md` | Records 18 and 21 to 25 |
 | U-075 plan | `sdlc/artifacts/build/sprints/sprint-024/U-075/plan.md` | Form; 3.1 to 3.4 (applied in the simulation), 3.5 (`oldtext_check.py`, `ac12_run.py`), 4.0 to 4.10, 5, 7, 9, 10, 14 |
 | U-069 plan | `sdlc/artifacts/build/sprints/sprint-024/U-069/plan.md` | Form; its evidence `I2-red-cases.txt`, `mutation-log.md` (self-tests) |
-| U-070 plan and log | `sdlc/artifacts/build/sprints/sprint-024/U-070/plan.md` (4.1 fixtures in full, 4.3 `ac9`/`ac10`/`ac22`, 4.8 table, I8 rows M-L11, M-L16, M-L20, M-L22), `implementation-log.md` (grep) | Fixtures, B12, re-run rows |
+| U-070 plan and log | `sdlc/artifacts/build/sprints/sprint-024/U-070/plan.md` (4.1 fixtures in full, 4.3 `ac9`/`ac10`/`ac22`, 4.8 table, I8 rows M-L11, M-L16, M-L20, M-L22), `implementation-log.md` (grep), `evidence/mutation-log.md` (working tree; the five worker rows) | Fixtures, B12, re-run rows |
 | U-067 evidence | `sdlc/artifacts/build/sprints/sprint-023/U-067/evidence/mutation-log.md` | The six mutations and their detecting tests |
 | U-071 plan | `sdlc/artifacts/build/sprints/sprint-025/U-071/plan.md` (grep: U-074, D64, I0 step 13, the M-1a to M-3b rows) | Interaction (2.8, hand-over item 3) |
 | Sprint plan | `sdlc/artifacts/build/sprints/sprint-025/sprint-plan.md` (grep) | Order and dependencies |
 | CNTR-MODERNIZATION-004 | `sdlc/artifacts/design/contracts/CNTR-MODERNIZATION-004-backup-scheduler.md` | Versioning, `:100-118`, `:255-275`, `:285-296`, `:321-335`; "cancel", "failure", "retry" search |
 | CNTR-MODERNIZATION-006, -005 | `sdlc/artifacts/design/contracts/` | `:275-310`, `:340-365` of -006; "cancel" search of both |
 | DES-MODERNIZATION-005, -014 | `sdlc/artifacts/design/modernization/` | Status; "cancel" search; -005 `:214-228`, `:462-466`; -014 `:1107` |
-| Source at `fd70325a` | `service/WorkManagerCancelCollector.kt` (full), `service/RestoreCheckpointStore.kt`, `service/RestoreInsertInterceptor.kt`, `service/state/SyncStateRepository.kt`, `service/state/SyncEvent.kt` (grep), `service/BackupCursors.java` (`:25-110`), `mail/MessageConverter.java`, `mail/PersonLookup.java` (`:44-84`), `mail/DataType.java` (`:14-40`), `mail/transport/MailTransport.java`, `mail/transport/K9MailTransport.java` (`:444-453`), `mail/BackupImapStore.java` (`:88-98`), `preferences/EncryptedPrefsSecretStore.java` (`:140-147`), `App.java` (`:230-238`), `activity/MainViewModel.kt` (grep), `di/MailModule.kt` (grep), `app/build.gradle` (`:60-115`, rules), `gradle.properties` | The code changed and its neighbours |
+| Source at `fd70325a` | `service/WorkManagerCancelCollector.kt` (full), `service/RestoreCheckpointStore.kt`, `service/RestoreInsertInterceptor.kt`, `service/state/SyncStateRepository.kt`, `service/state/SyncEvent.kt` (grep), `service/BackupCursors.java` (`:25-110`), `mail/MessageConverter.java`, `mail/PersonLookup.java` (`:44-84`), `mail/DataType.java` (`:14-40`), `mail/transport/MailTransport.java`, `mail/transport/K9MailTransport.java` (`:444-453`), `mail/BackupImapStore.java` (`:88-98`), `preferences/EncryptedPrefsSecretStore.java` (`:140-147`), `App.java` (`:230-238`), `activity/MainViewModel.kt` (`:128-150`, `:196-283`, grep), `activity/StatusPreference.java` (`:100-140`, `:205-320`), `di/MailModule.kt` (grep), `app/build.gradle` (`:60-115`, rules), `gradle.properties` | The code changed and its neighbours |
 | Start text (simulated) | `BackupWorker.kt` 3f2f0c76 and `RestoreWorker.kt` 9be01b15 (full), `WorkerForeground.kt` 0782f85f; U-070 blobs `6af6f455` (`BackupItemsFetcher.java`, `:40-225`), `38de9961` (`DataTypePreferences.java`, `setMaxSyncedDateAfterAppend`), and grep of the other five | Every site and line |
 | Tests at `fd70325a` | `service/RestoreWorkerIntegrationTest.kt` (full), `service/RestoreWorkerCheckpointTest.kt` (`:1-120`, `:400-688`), `BackupWorkerLoopCancellationTest.kt`; `@Test` counts of six classes | Fixtures, anchors, counts |
-| Library artifacts (local caches; `javap`, `unzip`) | `work-runtime-2.9.1.aar` (`CoroutineWorker`, `$startWork$1`, `ListenableWorker`), `work-runtime-2.12.0-sources.jar` (`WorkerWrapper.kt`, `CoroutineWorker.kt`, `ListenableFuture.kt`), `shadows-framework-4.15.1.jar` (`ShadowLog`), `robolectric-4.15.1.jar` | L8, L10, L12 |
+| Library artifacts (local caches; `javap`, `unzip`) | `work-runtime-2.9.1.aar` (`CoroutineWorker`, `$startWork$1`, `ListenableWorker`, `WorkerWrapper`, `WorkerWrapper$2`, `CancelWorkRunnable`), `work-runtime-2.12.0-sources.jar` (`WorkerWrapper.kt`, `CoroutineWorker.kt`, `ListenableFuture.kt`), `shadows-framework-4.15.1.jar` (`ShadowLog`), `robolectric-4.15.1.jar` | L8 to L10, L12 |
 | Scratch compile | `kotlin-compiler-embeddable` 2.3.21 and its runtime jars; the jars named under "Compile check" | 14.2 |
 | Evidence tools | U-063 `sanitize.py`, `junit_cases.py`, `junit_totals.py`, `jacoco_pkgs.py`; U-069 `jacoco_classes.py` | Reused; text read |
 | Real log | `sdlc/artifacts/build/research/evidence/2026-11-21-background-backup-app-log.txt` | Grep self-test (14.9) |
@@ -2276,7 +2324,7 @@ WorkManager 2.12.0, other Android versions.
 
 ## 14. Self-Test of the Plan's Commands (ruling 73)
 
-Run on 2026-11-21 in this session's scratch folder, outside the repository, with no Gradle, no device and no read of the
+Run on 2026-11-21 and, on the finished file, on 2026-12-22 in a scratch folder outside the repository, with no Gradle, no device and no read of the
 working tree under `app/`. **Every embedded file, edit text and mutation text tested is the copy extracted from this plan
 file** (14.1), not a scratch original. "Constructed" inputs are written in the format of the real output; "real" inputs
 are committed files. Python on this machine writes CRLF to a redirected stdout; `ls` is aliased to `ls -F` (the plan uses
@@ -2284,38 +2332,61 @@ are committed files. Python on this machine writes CRLF to a redirected stdout; 
 
 | # | Command as it stands in the plan | Input | Expected | Observed |
 |---|----------------------------------|-------|----------|----------|
-| 14.1 | Blob of every embedded file: the first fenced block after its `<!-- file: … -->` marker, LF with a final newline, `git hash-object --no-filters` and SHA-1 of `blob <n>\0<data>` | this plan's text | the blobs printed in 3.1, 3.5, 3.7; equal to the drafts | all equal; both methods agree; no CR in any block |
+| 14.1 | Blob of every embedded file: the first fenced block after its `<!-- file: … -->` marker, LF with a final newline, `git hash-object --no-filters` and SHA-1 of `blob <n>\0<data>` | this plan's text; repeated on the finished file in its repository place | the seven blobs printed in 3.1, 3.5, 3.7 | equal in both passes: `48a8074c…`, `3e9d4701…`, `28229a7d…`, `ffdaca2b…`, `1aac0476…`, `5c9761bd…`, `60b42596…`; both methods agree; no CR in any block |
 | 14.2 | Scratch compile (Kotlin 2.3.21) of the extracted helper, the collector with E-K1, mirror stubs of the workers, the three new test files, both restore classes with T-I1, T-I2, T-C1, T-C2, and the mutants M-C6, M-C7, M-C9 | extracted texts and stubs | exit 0 | exit 0 for all; only the existing "no cast needed" warnings |
 | 14.3 | Every Edit (old once, then new) on the simulated start | simulated start tree | each old text once; blobs and hunks of 3.4 and 3.6 | each once; `523c77a1…` 1/0 `@@ -172,0 +173 @@`; `1a6a6209…` 4/0 with four hunks; `a3b5a601…` 1/0; `6d210473…` 235/0, 19 `@Test`; `913d33e1…` 88/0, 20 `@Test` |
 | 14.4 | `python -I -X utf8 $TL/oldtext_check.py start` / `fixed` | simulated start and fixed trees, tracked files CRLF | `mismatches=0` in each mode; the cross modes fail; no argument exit 2 | as expected (cross modes 21 and 15 mismatches) |
 | 14.5 | `failset.py <cases> failsets.txt <id>` | constructed CRLF `junit_cases.py` outputs (match, missing, extra, all pass, empty, unknown id); real U-069 `I2-red-cases.txt` | exit 0, 1, 1, 0, 1, 1; real exit 0 | as expected |
 | 14.6 | Every `Class#method` of `failsets.txt` resolves to `fun method(`; section sizes equal table 4.8 | extracted tests; fixed restore classes; `BackupWorkerLoopCancellationTest` at `fd70325a`; U-070's plan text | 23 sections, 73 names, 0 unresolved | as expected |
-| 14.7 | I0 step 3 `awk` | constructed U-070-style log with `M-L16 (a)`, `(b)` and a decoy `M-L160`; real U-069 log | whole entries only | 3 entries printed, decoy not; real entry printed |
+| 14.7 | I0 step 3 `awk` | constructed log with `M-L16 (a)`, `(b)` and a decoy `M-L160`; the real `mutation-log.md` of U-070 (working tree under `sdlc/`) and of U-069 | whole entries only; U-070's sets equal the planned sections | decoy not printed; U-070 recorded M-L11 B10, B12, B13; M-L16 (a) S7, S8, S9; (b) S8; M-L20 B17, B23; M-L22 S3: equal to `failsets.txt` |
 | 14.8 | `git grep -n -E "$CATCH_RE"` with the plan's assignment | `fd70325a`; simulated start and fixed files | 17 lines at `fd70325a`; 8 run-path lines at start; new numbers after the fix | 17; 8 (BW:172, RW:198/272/348/433, KC:53, WF:47, BIF:99); after: RW:273/350/436 |
-| 14.9 | The four greps of 2.4 | constructed LF and CRLF logcat lines with decoys; committed log of 2026-11-21 | 2, 2, 2, 1; real log 0 each | as expected (the false-failure grep run directly; the plan-text extractor found 3 of 4 lines: to be fixed on resumption) |
+| 14.9 | The four greps of 2.4, cut from the plan text and run | constructed LF and CRLF logcat lines with decoys (another level, a longer text); committed log of 2026-11-21 | 4 greps extracted; 2, 2, 2, 1; real log 0 each (it holds no cancel) | as expected (the draft's extractor found 3 of 4 and was corrected) |
 | 14.10 | `git grep -h "@Test" … \| grep -c "@Test"` at `fd70325a`; `grep -c "@Test"` of the new texts; `@Ignore\|Assume` grep | repository; extracted texts | 771; 7, 2, 19, 20; no `@Test` text other than annotations; exit 1 | as expected |
 | 14.11 | 4.0 class variables, used unquoted | the plan's 4.0 lines | each `--tests` and class one argument; no size test | CNEW 4, FG3 3, MUT 6, NEW5 5, U70 9, REG 9 `--tests`; size test absent |
 | 14.12 | `sha256sum -c --quiet $WORK/pristine.sha256` | copies; one mutated, then restored | 0 and no line; 1 with `FAILED`; 0 after restore | as expected |
 | 14.13 | `grep -cE '^### [^ ]+ APPLYING '` against `grep -cE '^(- )?restored: '` | constructed log of the 20 ids, then one open entry | 20 = 20; 21 against 20 | as expected |
 | 14.14 | Plan hygiene: names, profile paths, e-mail tokens, CR, control characters | this plan | none | none; 7 tabs (the `--numstat` examples) |
 | 14.15 | The 20 rows of table 4.8 on the simulated fixed tree | extracted table text | each old text once; restore by copy gives an equal hash | all once; all restore hashes equal |
+| 14.16 | `counts` of section 9, cut from the plan text (`bash -n`, then run) | constructed CRLF logs: a user cancel; the same on an unfixed build; a REPLACE with an INCOMING start; a normal finish with and without the collector's warning; an empty file | part A's pass row; `run-cancelled=0 false-failure=1`; `manual-start=2 other-start=1 cancel-received=0 run-cancelled=1`; `manual-success=1` with `collector-warn` 0 and 1; `log=empty` | as expected; no row of the outcome tables passes on an empty log |
+| 14.17 | Section 9's `adb` arguments under Git Bash; `MSYS_NO_PATHCONV=1` on the one command; the 40-message loop; `timeout … && …; echo "exit=$?"` | a native program printing its arguments; `timeout 1` over a longer sleep | `/sdcard/…` rewritten without the variable, unchanged with it; no other argument rewritten; `exit=124` and the chained command skipped | as expected; the variable is not set afterwards; the last loop message is `u074 40`; the start pattern matches `BackupWorker: starting backup (40 messages)` |
+| 14.18 | The command blocks of I1 step 2, I3 step 3, I5 step 1 and I8 step 3, and I0's hash loop, cut from the plan text and run with 4.0's variables | a scratch git repository (`core.autocrlf true`) holding the simulated start tree as `<start>`, then the plan's edits and files | the values printed in those steps | all equal: start blobs as in I0; `235 0` and `88 0`; six production hunks; seven `rethrowIfCancelled` lines at the stated numbers; the M-1 line at `:344`; porcelain five, four and nine paths; `sha-exit=0`; the catch lines at `:273`, `:350`, `:436`; `ignore-exit=1`; 7, 2, 19, 20 |
+| 14.19 | The document-folder record of I0 and I8; the clean check and the recovery note (`git cat-file --filters --path=…`, `git cat-file blob`) | the same scratch repository: a new uncommitted document, then none; `BackupWorker.kt` mutated, restored by copy, deleted and recovered from its blob; `WorkerCancellation.kt` recovered from its blob | path printed and exit 0, then exit 1; `sha256sum -c` exit 1 when mutated, 0 after each restore | as expected |
+| 14.20 | I2's message extraction and its two counts | constructed XML failures in the form of U-069's committed `I2-red-messages.txt` | 9 and 1 | 9 and 1 |
 
 Not testable here, and why: every Gradle step (compile on the real classpath, the test runs, the red/green split, JaCoCo's
-line counts, the mutation runs), the emulator steps of section 9, and the working-tree state at `<start>` (the developer's
+line counts, the mutation runs), every `adb` command of section 9 against a
+device (their parsing was tested on constructed logs, their arguments through a native program, 14.16, 14.17), and the working-tree state at `<start>` (the developer's
 I0 measures it; a mismatch is a stop and an amendment, row D4).
 
 ## Verdict
 
-Not given: this is a draft saved at the owner's stop (NEEDS_INFO). On resumption: re-run the section 14 extraction on this file, fix the 14.9 extractor, self-test section 9's commands, decide the verdict, then send the plan to its gates. All self-tests run so far passed; SC-1 to SC-5 await the orchestrator.
+**PASS.** The story can be built as written, with the ruled design and no decision left to the developer.
+
+- The design is BUG-024's ruling: the job's state decides; one helper is the first statement of the five worker catches
+  and the collector's catch; `run cancelled` at the two `doWork` sites only; a real exception during a cancel is one
+  warning from the innermost site. U-075's helper catch is left on purpose, and its cancellation rethrow is proven at the
+  start commit by U-075's F12 and R5 and by text checks.
+- Library facts: 2.9.1's `CoroutineWorker` and `WorkerWrapper` read in bytecode; 2.12.0's wrapper, coroutine worker and future bridge read
+  in its sources; the rule meets both versions, and only case 2 (job active) reaches 2.12.0's "self-cancelled" failure,
+  where the worker reports a failure exactly as before.
+- 19 tests (10 red at the start, 9 green characterisation and control tests), all at SDK 29, through `doWork()` and the
+  collector's public function, no seam; complete failing sets for 20 mutation runs, checked mechanically by `failset.py`.
+- 25 Gradle runs (two full gates), two sessions; every command that can run here was run (section 14).
+- Contract: no sentence becomes false; the H-1 sentence is the orchestrator's change record to v5 (SC-1, ruled).
+
+Nothing is open for the orchestrator before the build (SC-1 to SC-5 ruled). Not verified: the real compile (N1), B0's "no warning"
+baseline (N2), K1's subscription timing on 1.7.3 (N3), JaCoCo's line count of the helper (L18), the 2.9.1 path
+from the system's stop callbacks to the wrapper (L9), either library version's stop handling at run time (U-073), and the
+emulator behaviour of section 9.
 
 ## Phase Completion Report
 ---
 story_id: "U-074"
 phase: "planning"
-verdict: "NEEDS_INFO"
+verdict: "PASS"
 artifact_path: "sdlc/artifacts/build/sprints/sprint-025/U-074/plan.md"
 story_status: "in-progress"
 current_build_phase: "planning"
 errors: []
-notes: "Draft saved at the owner's stop; planning to be resumed. Complete: sections 0-8, 10-13 and every embedded text (self-tested). Partial: sections 9 and 14. Not started: verdict and plan gates."
+notes: "Iteration 1, finished 2026-12-22 (draft of 2026-11-21 completed). One helper, rethrowIfCancelled, decides on the running job's state and is the first statement of five worker catches and the collector's catch; U-075's helper catch left on purpose, its cancellation rethrow proven at the start commit by U-075's F12 and R5. 19 tests at SDK 29 (10 red at start), 20 mutation runs with complete failing sets, 25 Gradle runs (two full gates), two sessions. SC-1 to SC-5 ruled (Record 25, ruling 77): contract sentence by the orchestrator as CNTR-MODERNIZATION-004 v5. Section 9 (PO-2) optional, only if the product owner allows it. Section 14: 20 self-tests on this file's own text."
 ---
