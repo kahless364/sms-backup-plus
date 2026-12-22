@@ -8,28 +8,28 @@ story_id: "U-079"
 artifact_under_review: sdlc/artifacts/build/sprints/sprint-025/U-079/plan.md
 artifact_reviewed: sdlc/artifacts/build/sprints/sprint-025/U-079/plan.md
 producing_agent: amp/agents/solution-architect
-verdict: FAIL
+verdict: PASS
 severity: warning
 agent: "Solution Architect"
 reviewer_agent: amp/agents/solution-architect
 reviewer_mode: separate_instance
-iteration: 1
-timestamp: "2026-12-22T22:36:18Z"
-produced_at: 2026-12-22T22:36:18Z
-recommendations_count: 0
+iteration: 2
+timestamp: "2026-12-22T22:44:51Z"
+produced_at: 2026-12-22T22:44:51Z
+recommendations_count: 1
 criterion_results:
   - criterion: "Pattern grounding"
-    verdict: deficient
-    deficit_present: true
+    verdict: satisfied
+    deficit_present: false
   - criterion: "Anti-pattern recognition"
-    verdict: deficient
-    deficit_present: true
+    verdict: satisfied
+    deficit_present: false
   - criterion: "Trade-off articulation"
     verdict: satisfied_with_recommendation
     deficit_present: false
   - criterion: "Citation depth"
-    verdict: deficient
-    deficit_present: true
+    verdict: satisfied
+    deficit_present: false
   - criterion: "NFR and quality-attribute coverage"
     verdict: satisfied
     deficit_present: false
@@ -40,11 +40,103 @@ criterion_results:
     verdict: satisfied
     deficit_present: false
   - criterion: "Anti-AI-slop check"
-    verdict: satisfied_with_recommendation
+    verdict: satisfied
     deficit_present: false
 ---
 
 # Gate Report: expert-depth-check — U-079
+
+## Re-check of Amendment A1 (evaluation 2, 2026-12-22)
+
+## Verdict: PASS with recommendations (severity warning, observe-only), 1 recommendation
+
+The three deficits are cleared. One "should" remains: one more way to lose a row belongs in R6. It is plan text only and
+does not hold up the build. The frontmatter above gives this verdict; the first record (FAIL) is unchanged below.
+
+**Checked:** the plan as it stands in the working tree (blob `9bd2ea98`), its changes since `d74b77a6`, the story's
+orchestrator note, BUG-031 item 9, and `app/` at HEAD (unchanged since the first check). I extracted F1, F2 and F3 from the
+plan: their blobs equal the plan's, and F2 has 17 tests. Nothing was run with Gradle.
+
+| Item | Result | Reason |
+|------|--------|--------|
+| Should 1: section 1a | **Cleared** (criteria 1, 2, 4) | Three patterns and two anti-patterns, each tied to a named class or test here, each with a chapter or item. Marked as recalled |
+| Should 2: R6 and "The shared key" | **Cleared, with one gap** (criterion 3) | See below |
+| Should 3: date, oversized row, recovery, vendors | **Cleared** (criterion 8) | See below |
+| Could 1: `p1`, a real BLOB | **Taken; what I meant** | See below |
+| Could 4: the fixture's comment | **Taken; correct** | It names the numeric read and what the cursor therefore cannot show |
+| Could 2 and 3: declined | **Reasons sound** | See below |
+
+### R6 and the shared key
+
+- The columns are right: the same key arises for binary bodies, for binary addresses, or for both.
+- The per-run limit is a real case, and my first record missed it. With a limit of 1, the first row raises the watermark to
+  the shared date; the next run finds the second row in the window and its key in the record.
+- The rejected `getBlob` key is stated with the right reasons.
+- **One case is missing: a run that ends between the two rows.** Each SMS is uploaded and recorded on its own
+  (`BackupWorker.kt:338-354`, `:438`). If the first is confirmed and the second fails (network, or a stop by the system),
+  the next run sees the state described above and skips the second. No limit and no late visibility is needed. R6 reads as a
+  complete list ("That happens when ..."), so it should name this too. The acceptance does not change.
+
+### Date column, oversized row, recovery, vendors
+
+- **Date:** correct. The key, the repeated upload and the failing Skip are kept apart, and BUG-031 item 9 exists. S17
+  confirms the sort order on desktop SQLite and says that it is not Android's. That is enough for an effect outside this
+  story.
+- **Oversized row:** correct. It fails at the move, does not become `[BLOB]`, and still ends the run.
+- **Recovery:** the five states are right and marked as derived.
+- **Vendor providers:** listed under "Not tested".
+
+### `p1`, the real BLOB
+
+- It reads a byte array through a real `SQLiteCursor`, checks the type, `isNull` and the exception, and then the key. This
+  tests the fixture's three assumptions against a cursor the story did not write.
+- P-1 says what it does not prove: a phone, a cursor that crosses a process, another API level, a vendor's provider. It also
+  says that the test has not run yet.
+- Row D14 separates "the database does not open" (the test is taken out by the planner) from "the platform behaves
+  differently" (the story's stop condition). That is the right split.
+- The failing sets are right by my reading: `p1` fails under M-B1, M-B2 and M-B4, and passes under M-B3, because its binary
+  value is in the body. The reason check accepts only the database's own exception for it.
+
+### The two declined tests
+
+- **Per-run limit of 1:** sound. Both window loops use the tested reader, and the counting does not depend on the kind of
+  row. The best evidence is not cited, though: `ac2c_alreadyBackedUpWindowRows_areNotCountedAgainstTheLimit` tests exactly
+  that recorded rows do not use up the limit.
+- **Both columns binary:** sound. The reader runs once per column and keeps nothing between calls.
+
+### Proportion
+
+Still proportionate. The added test sits in the same class, adds no Gradle run and no injection, and replaces an assumption
+with an observation.
+
+### Criteria after A1
+
+| # | Criterion | First record | Now |
+|---|-----------|--------------|-----|
+| 1 | Pattern grounding | deficient | satisfied |
+| 2 | Anti-pattern recognition | deficient | satisfied |
+| 3 | Trade-off articulation | satisfied with recommendation | satisfied with recommendation |
+| 4 | Citation depth | deficient | satisfied |
+| 5 | Quality attributes | satisfied | satisfied |
+| 6 | Tooling evidence | satisfied | satisfied |
+| 7 | Sequencing rigor | satisfied | satisfied |
+| 8 | Anti-AI-slop check | satisfied with recommendation | satisfied |
+
+### Remaining recommendations
+
+- **Should (criterion 3).** In R6, after "when the per-run limit leaves it for the next run,", add: "when the run ends
+  between the two (a failed upload or a stop),". The story's orchestrator note can carry the same words.
+- **Could.** In the A1 row on the per-run limit, cite `ac2c` beside `ac2a`, `ac2b` and `ac21`.
+
+### Not verified in this re-check
+
+- That `p1` opens its database in this project; the plan says the same (row D14).
+- The planner's repeated scratch runs (S1 to S8, S15 to S18), apart from the three blobs and the test count.
+- The book chapters, which the plan marks as recalled.
+
+---
+
+# First record (iteration 1, 2026-12-22T22:36:18Z, verdict FAIL)
 
 ## Verdict: FAIL on form (severity warning, observe-only)
 
@@ -357,5 +449,15 @@ decides whether the build waits for it.
 artifact_id: "U-079"
 phase: "plan-gate/expert-depth-check"
 verdict: "FAIL"
+artifact_path: "sdlc/artifacts/build/sprints/sprint-025/U-079/expert-depth-check.md"
+---
+
+---
+
+## Phase Completion Report (current: re-check of Amendment A1)
+---
+artifact_id: "U-079"
+phase: "plan-gate/expert-depth-check"
+verdict: "PASS"
 artifact_path: "sdlc/artifacts/build/sprints/sprint-025/U-079/expert-depth-check.md"
 ---

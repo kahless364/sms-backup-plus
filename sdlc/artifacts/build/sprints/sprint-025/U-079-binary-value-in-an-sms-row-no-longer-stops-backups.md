@@ -225,6 +225,14 @@ None. No port, scheduler, preference key or stored format changes.
 - **The plan's scope concerns SC-1 to SC-3** are accepted as the planner recommends.
 - **Not in this story:** a binary value in the date column makes Skip fail (older than story U-070; item 9 of BUG-031).
 
+**Plan gates (2026-12-22): plan review PASS and contract verification PASS at iteration 1; the depth check failed on form at iteration 1 and passed after Amendment A1, which plan review re-checked (PASS).** Binding on the developer in addition to the plan's text:
+
+- **Planned figures:** 17 tests (13 fail on the code at the start, 4 are guards), 7 failure injections, 11 Gradle runs, one session. The count rule applies.
+- **Start:** the commit that closes story U-074. The plan's anchor check at its first step must report no mismatch; a mismatch is a stop for a re-anchoring amendment.
+- **The accepted limitation has one more case** (depth check, re-check): the second of two rows that share a `[BLOB]` key is also not uploaded when the run ends between the two (a failed upload or a stop), because each SMS is recorded on its own. The plan's risk R6 is read with that case added.
+- **Downloads:** where the plan's row D14 (a) lists "a download" as a stop, ruling 81 prevails: a re-download that Gradle's verification accepts is not a stop; a verification failure always is.
+- **The failing-first run of the new database test:** the developer confirms that its recorded failure shows the database's message about converting a binary value, not another exception of the same type from an earlier line of the test (plan review, observation A1-O-2).
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
 

@@ -6,18 +6,106 @@ gate_id: "plan-review"
 checkpoint: plan-gate
 verdict: PASS
 iteration: 1
+amendment: "A1"
 agent: "Solution Architect (separate instance, plan-review)"
-timestamp: "2026-12-22T22:37:44Z"
+timestamp: "2026-12-22T22:46:20Z"
 artifact_reviewed: "sdlc/artifacts/build/sprints/sprint-025/U-079/plan.md"
-artifact_blob: "eaf94e000c400936a316901364ad14c9f517af16"
-base_commit: "d74b77a6ca8eba0dd2e16939550908c0b7b4136b"
+artifact_blob: "9bd2ea980bbf73c21ad9c5b7140dce8c1db3dcf6"
+base_commit: "1c9149cbddea3d04dadcd802d9a37786777de0f4"
 blockers: 0
-observations: 4
+observations: 3
+superseded_iterations:
+  - iteration: 1
+    amendment: null
+    verdict: PASS
+    timestamp: "2026-12-22T22:37:44Z"
+    artifact_blob: "eaf94e000c400936a316901364ad14c9f517af16"
+    base_commit: "d74b77a6ca8eba0dd2e16939550908c0b7b4136b"
+    blockers: 0
+    observations: 4
 ---
 
 # Gate Report: gate-result — U-079
 
 ## Gate: plan-review @ plan-gate
+
+Verdict: PASS (iteration 1 with Amendment A1, delta re-check)
+
+## Amendment A1 — Summary
+
+**No blocker.** The fix and the seven injections are unchanged, the new test is correct and red for the right reason, and the changed counts and failing sets are right. Three observations follow; none can lead to a false pass at the end of the story.
+
+I reviewed the difference between the plan at `d74b77a6` and the amended working copy (blob `9bd2ea98…`), and what it could break. `app/` is unchanged at `HEAD`.
+
+## Amendment A1 — Checks
+
+**1. Blobs.** Extracted again from the amended text:
+
+| Item | Result |
+|------|--------|
+| F1 | `a9c0c628…`, equal. Three comment lines added, no code change |
+| F2 | `df8de294…`, equal. 17 `@Test`: four imports, one comment line and the new test |
+| F3 | `e204e6f2…`, equal. The set `REAL`, its reason rule, and M-B2 and M-B4 |
+| The fix | `5b2679bf…`, unchanged; each old text occurs once |
+| M-B1 to M-B7 | Each old text once; the seven blobs are the ones I verified before |
+
+`u079_check.py text start` and `text fixed` both give `mismatches=0`.
+
+**2. The new test `p1_realBlobInADatabase_…`.**
+- **The calls are right.** `SQLiteDatabase.create(null)` opens an in-memory database. `ContentValues.put(String, byte[])` stores a BLOB, and a TEXT column does not convert it. The seven-argument `query` is unambiguous. `moveToFirst` positions the cursor before any read. `use` closes the cursor, then the database.
+- **Mode.** `SQLiteModeConfigurer` in the cached 4.15.1 jar has the default `NATIVE`, with no exception for Windows. The project sets no other mode: `robolectric.properties` holds only `sdk=29`, and there is no `sqliteMode` or `@SQLiteMode`. The loader accepts Windows on x86_64.
+- **The native library is in the local cache.** `nativeruntime-dist-compat` 1.0.17 is there, about 158 MB. Its zip checksums are intact, and it holds `native/windows/x86_64/robolectric-nativeruntime.dll`. The library contains "Unable to convert BLOB to string" and the class name `android/database/sqlite/SQLiteException`. The cache clean-up did not remove it. The older `sqlite4java` is also cached, but only the legacy mode uses it.
+- **Existing tests already use this mode.** `EncryptionDegradedGateTest` reads WorkManager's test database (`getWorkInfosForUniqueWork`) at SDK 29 with the same settings.
+- **Red at the start commit.** The first four assertions describe the platform and pass. Then `entryOf` lets the database's `SQLiteException` out, and the test fails.
+- **Green after the fix.** The key is that of `+15550100001` with the body `[BLOB]`: `34fff912efb1ceac`, which I recomputed.
+- **It cannot pass without the fix.** If `getString` did not throw, `assertThrows` would fail. If it throws, the unfixed reader throws too.
+- **The tool's reason check works.** I fed it four messages for `p1`. It accepts `android.database.sqlite.SQLiteException: …`. It rejects a failed `assertThrows` that only names the type, an `UnsatisfiedLinkError` and a `SQLiteCantOpenDatabaseException`. Messages in U-070's and U-069's evidence have the `class: text` form that the rule needs.
+- **Row D14 is exact.** It separates "cannot open the database" from "the platform behaves differently", stops in both cases before any fix, forbids changing the test, and sends a green-run failure to D7.
+
+**3. Failing sets.** Derived by hand with `p1` (binary value in the body, normal date and address):
+
+| Id | `p1` | Set |
+|----|------|-----|
+| M-B1 | Fails: the exception returns | 13 |
+| M-B2 | Fails: the key is made with an empty body, so the last assertion differs | 10 |
+| M-B3 | Passes: the body stays guarded | 9 |
+| M-B4 | Fails: the body is not guarded | 10 |
+| M-B5, M-B6, M-B7 | Passes: same exception type, no null cell, converter not used | 1, 1, 6 |
+
+These match the plan and F3. All 17 tests fail under at least one injection.
+
+**4. The text changes.**
+- **Section 1a** is present, with patterns, anti-patterns and sources, marked as recalled (ruling 104).
+- **R6 and "The shared key"** state the collision for a binary body and for a binary address, name the per-run limit, and reject the `getBlob` key for the right reason: the stored entry is made from the converter's map. The story carries the same limitation in the orchestrator's notes.
+- **The date column** is corrected: Skip fails on a binary date, with a reference to item 9 of BUG-031, which exists.
+- **My earlier observations** are all taken. O-1 and O-2 are in I1, D6, D7, R2 and I5 step 4: the red run does not settle R2. O-3 is in 4.8 step (3) and D2. O-4 is in the date section.
+- **`S0` of 2 or less** is in I0 step 3, I5 step 2, D5 and 5.2, and matches REQ-MODERNIZATION-015 AC-13.
+- **The recovery table** follows from the code in all five states.
+- **The two declined tests** are declined for sound reasons.
+
+**5. Consistency.** No stale count or old blob remains; the old numbers appear only as history in the A1 table. `files=8 tests=73` is 56 existing tests plus 17. `C0 + 17` and `T0 + 17` agree in I5, 5.2, D5 and section 9. The number of Gradle runs stays at 11. The commands are unchanged, and no line calls `unzip`, `zipinfo`, or the external `diff` or `cmp`.
+
+## Amendment A1 — Blockers
+
+None.
+
+## Amendment A1 — Observations
+
+**A1-O-1. D14 (a) lists "a download" as a stop, while D11 says a verified download is not one.** The wording means that `p1` cannot open its database because something has to be fetched. The worst case is a false stop. Suggested wording: "a download that fails".
+
+**A1-O-2. The reason check for `p1` accepts any plain `SQLiteException`.** One thrown earlier in the test, for example by `CREATE TABLE`, would also count as the expected red. It cannot survive: the green run would fail for the same cause (D7). The developer should confirm that the message kept in `I1-red.txt` is the BLOB one, which I5 step 4 already records.
+
+**A1-O-3. R7 can be stated as read.** It says "recalled, not read" about WorkManager's database already using SQLite in the tests. `EncryptionDegradedGateTest` shows it.
+
+## Amendment A1 — What I ran, and what I could not check
+
+I ran the extraction, hashes, edits, injections and `u079_check.py` in a scratch repository, with constructed results for every run id. I read the cached Robolectric jars with Python's `zipfile` and `javap`. I read Record 30, the story's notes and item 9 of BUG-031. I used no Gradle, test, device or network, and read no working-tree file under `app/`.
+
+Not checked: the run of `p1` itself, the Kotlin compile of the changed F1 and F2 (the planner repeated it with stubs), and the planner's S17.
+
+---
+
+## Iteration 1 (before Amendment A1; kept as the record)
 
 Verdict: PASS
 
