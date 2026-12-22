@@ -232,6 +232,9 @@ As described per item above.
 
 Item 5 (an interrupted first restore on a phone with no watermark) stays a documented limitation, as the Solution Architect recommends: the cheap fix the review offered is not safe.
 
+**Item 8, added 2026-12-22 by the orchestrator (decision appendix, Record 28, ruling 91): a restore during a backup with a per-run limit can lose a late SMS.** Found by a temporary probe while the six follow-up tests of story U-070 were written (`sdlc/artifacts/build/sprints/sprint-024/U-070/evidence/followup-tests-log.md`; the probe itself was removed and no kept test covers the case). Set-up of the probe: per-run limit 2; watermark D; rows dated D minus 5 h and D minus 5 h plus 1 min already uploaded and recorded; a late SMS dated D minus 4 h; a restore that prunes the record and raises the watermark by 3 hours while the backup's forward query runs. Result: the backup uploads the two old rows again (their entries were pruned, so they look late and use up the limit); the late SMS is then more than six hours below the raised watermark and no later run selects it. With the same restore after the backup, the late SMS is uploaded. It needs a per-run limit (off by default), an overlapping restore and a large raise at once. The second fix story assesses it with items 2 and 4; the fix to assess first is that no backup runs while a restore is running (and the reverse), which would also remove the overlap cases of item 4. A test that fails on today's code is part of that story.
+
+
 
 "Start" is the commit the fix story starts from. "Red" means the test fails on the production code at `20035bfb`. New tests go into new classes: `SmsRowFaultsTest` (AC-1, AC-2) and `SmsProviderFaultsTest` (the rest). These are working names.
 
