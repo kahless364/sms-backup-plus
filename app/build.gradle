@@ -467,15 +467,16 @@ task jacocoTestCoverageVerification(type: JacocoCoverageVerification, dependsOn:
 
         // Rule 7: compat — platform compatibility shims.
         // MEASURED: 23.3% (17/73 lines). Floor set just below at 20%.
-        // U-060 re-measured: 21.9% (16/73) - MmsReceiver's class-declaration line is no longer executed because
-        // AGP 9 gives Robolectric a unit-test manifest without the app's components (see receiver rule below).
+        // U-060 measured 21.9% (16/73): MmsReceiver's class-declaration line was not executed, because Robolectric then got
+        // a unit-test manifest without the app's components (see receiver rule below). U-068 brought 18/71.
+        // U-071 measured 26.8% (19/71), 4 lines to spare: that line runs again since AGP 9.5.2 (see receiver rule below).
         rule {
             element = 'PACKAGE'
             includes = ['com.zegoggles.smssync.compat*']
             limit {
                 counter = 'LINE'
                 value = 'COVEREDRATIO'
-                minimum = 0.20 // MEASURED 23.3%; U-060: 21.9% (16/73) — TODO: raise to 70%
+                minimum = 0.20 // MEASURED 23.3%; U-060: 21.9% (16/73); U-071: 26.8% (19/71) — TODO: raise to 70%
             }
         }
 
@@ -520,18 +521,20 @@ task jacocoTestCoverageVerification(type: JacocoCoverageVerification, dependsOn:
 
         // Rule 11: receiver — SMS/MMS/boot broadcast receivers.
         // MEASURED: 53.4% (31/58 lines). Floor set at 50%.
-        // U-060 re-measured: exactly 50.0% (29/58) = ZERO HEADROOM against the 0.50 floor. Cause (not JaCoCo counting):
-        // AGP 9 gives Robolectric the processDebugUnitTestManifest manifest, which has none of the app's components, so
-        // Robolectric no longer instantiates manifest receivers at test setup and the class-declaration lines of
-        // BackupBroadcastReceiver (:38) and PackageReplacedReceiver (:15) (and compat/MmsReceiver :7) are uncovered.
-        // Follow-up: add a BackupBroadcastReceiver test (also covers the opt-in gate) and/or fix the unit-test manifest.
+        // U-060 measured exactly 50.0% (29/58), no line to spare. Cause (not JaCoCo counting): the AGP 9 release of that
+        // story gave Robolectric a processDebugUnitTestManifest manifest without the app's components, so Robolectric did not
+        // instantiate manifest receivers at test setup, and the class-declaration lines of BackupBroadcastReceiver (:38),
+        // PackageReplacedReceiver (:15) and compat/MmsReceiver (:7) were uncovered.
+        // U-068 added BackupBroadcastReceiverTest (also covers the opt-in gate): 67.2% (39/58).
+        // U-071 measured 69.0% (40/58), 11 lines to spare: with AGP 9.5.2 that manifest holds the app's six receivers, and the
+        // lines of PackageReplacedReceiver and MmsReceiver run again (that the manifest is the reason is inferred).
         rule {
             element = 'PACKAGE'
             includes = ['com.zegoggles.smssync.receiver*']
             limit {
                 counter = 'LINE'
                 value = 'COVEREDRATIO'
-                minimum = 0.50 // MEASURED 53.4%; U-060: 50.0% (29/58), zero headroom — TODO: raise to 70%
+                minimum = 0.50 // MEASURED 53.4%; U-060: 50.0% (29/58); U-071: 69.0% (40/58) — TODO: raise to 70%
             }
         }
 

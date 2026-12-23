@@ -70,7 +70,9 @@ public final class OldVersionTestTlsProvider extends Provider {
      * the provider's own default socket enables every version of {@link #PROTOCOLS}, is checked on the spot, so
      * the absence of the old ones can only be the factory's doing. The list the default factory works out for
      * such a socket is checked too, because its static list comes from the provider present when its class was
-     * initialised, which may not know the old versions at all.
+     * initialised, which may not know the old versions at all. That last check must not be dropped as redundant:
+     * under Conscrypt 2.8.0 the static list holds no old version even with the TLS 1.2 floor removed, so it is the
+     * only check here that notices a removed floor.
      */
     public static void assertTurnsOldVersionsOff(String label, TrustedSocketFactory factory, String host, boolean layered)
             throws Exception {

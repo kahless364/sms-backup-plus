@@ -121,7 +121,9 @@ import static org.junit.Assert.fail;
  *       the allow filter removed (M-X2).</li>
  * </ul>
  *
- * <p><b>Global state.</b> None is changed. The pinned factory builds its own trust manager, so the vendored
+ * <p><b>Global state.</b> In both AC-18 tests and the four old-version refusal tests
+ * {@link OldVersionTestTlsProvider} is the JVM's first security provider for a moment; it is removed in a finally
+ * block. Nothing else is changed. The pinned factory builds its own trust manager, so the vendored
  * default trust manager is neither read nor replaced here, and no host-name verifier is installed. The
  * after-method closes every socket and the server. Every wait is bounded (10 seconds), there are no sleeps
  * and no retries, ports are chosen by the operating system, and only the loopback address object is used.
@@ -271,7 +273,11 @@ public class PinnedCertificateSocketFactoryCreateSocketTest {
         assertPinnedHandshakeCompletesAt(LoopbackTlsTestServer.Mode.STARTTLS, "TLSv1.2");
     }
 
-    /** U-065 AC-8 (b), implicit TLS, TLS 1.1. Control: M-P1/M-P8 and M-P2 make it complete. */
+    /**
+     * U-065 AC-8 (b), implicit TLS, TLS 1.1. A removed floor (M-P1/M-P8) or pinned protocol handling (M-P2) is noticed
+     * by the check on the enabled lists, which runs first. The handshake cannot show it: since U-071 this server never
+     * completes one, and under Conscrypt 2.8.0 the alert protocol_version is the provider's own.
+     */
     @Test
     public void handshake_implicitTls_serverLimitedToTls11_isRefused() throws Exception {
         assertPinnedHandshakeRefused(LoopbackTlsTestServer.Mode.IMPLICIT_TLS, "TLSv1.1");

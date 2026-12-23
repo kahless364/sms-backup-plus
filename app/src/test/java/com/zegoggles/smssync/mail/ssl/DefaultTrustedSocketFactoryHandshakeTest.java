@@ -124,7 +124,9 @@ import static org.junit.Assert.fail;
  *       STARTTLS ones, the layered shape is skipped (M-X6). The TLS 1.3 test is a control.</li>
  * </ul>
  *
- * <p><b>Global state.</b> The only JVM-wide state this class touches is the private static default trust
+ * <p><b>Global state.</b> This class touches two pieces of JVM-wide state. In the four old-version refusal tests
+ * {@link OldVersionTestTlsProvider} is the JVM's first security provider for a moment; it is removed in a finally
+ * block before the test's server starts. The other piece is the private static default trust
  * manager of the vendored {@code TrustManagerFactory}. The before-method replaces it with a validating
  * trust manager whose only anchor is the test CA (never a mock and never an accept-all manager); the
  * after-method puts the original back and asserts that it is the same instance. The factory's cached
@@ -317,9 +319,10 @@ public class DefaultTrustedSocketFactoryHandshakeTest {
     }
 
     /**
-     * U-065 AC-8 (b), implicit TLS: against a server limited to TLS 1.1 the client's handshake throws an
-     * SSLException that is not a certificate rejection, and the server does not report OK. Control: with
-     * the floor removed (M-P1/M-P8) the same handshake completes (U-065 probe and mutation log).
+     * U-065 AC-8 (b), implicit TLS: against a server that selects TLS 1.1 the client's handshake throws an
+     * SSLException that is not a certificate rejection, and answers with the alert protocol_version. A removed floor
+     * (M-P1/M-P8) is noticed by the check on the enabled lists, which runs first. The handshake cannot show it: since
+     * U-071 this server never completes one, and under Conscrypt 2.8.0 the alert is the provider's own.
      */
     @Test
     public void implicitTls_serverLimitedToTls11_handshakeRefused() throws Exception {

@@ -1690,3 +1690,91 @@ Commit: `U-071 S2-I14: version comments and code-location for the new toolchain`
 - The complete pass was not started and no brief line for it was written. It is started only in a session whose brief names it (ruling 138), not before 2026-12-23T15:08:35Z.
 
 Next: I14b step a, which waits for the orchestrator's brief that names the complete pass (a new session starts with 4.R; first `net "$(lastrun)"` and `base I14`)
+
+## Session H: S2-I14 fix (Amendments A10 and A11 with correction 1; rulings 158, 160; the brief names the fix commit only, not the complete pass)
+
+### Resume check (plan 4.R, 2026-12-23T09:03:17Z)
+
+- `work-exit=0`; HEAD `888b7714`; the newest story commit is `d39a5592` (I14), equal to `LAST`. The two commits since are documents only; nothing before `foreign-on-paths-end` or `porcelain-end`; `vm-clean-exit=0`; two `LOCAL ADDITION` lines; no probe; seven and seven
+  lines in the mutation log, six and six in the TLS injection log; no Gradle process; index clean. All thirteen tool blobs equal plan 4.0's list.
+- `lastrun` names `I14-deps-test.log`: `net=ok exit=0`, `last-run-net-exit=0`; `base-ok I14`. The seven files of A11.1 have the blobs "before". `app/build` still held I14's two APKs with the hashes of `I14-apk.txt`; both were copied into the story's work folder before the gate.
+- VER(`resume-version-h`) 09:03:35Z, 2 s, `exit=0`, `net=ok`: Gradle 9.9.2, the Daemon JVM line citing `gradle/gradle-daemon-jvm.properties`.
+- The last line of session G names I14b; Amendments A10 and A11 put the fix commit before it. That is not row D90.
+
+### S2-I14 fix: comments that this story had made untrue (AC-16 (b), AC-20 (a), AC-23, AC-24)
+
+I14 commit: `d39a5592`.
+
+**What and why.** Comments only; no character of code, no floor, no `TODO` changed.
+- **`app/build.gradle`, four coverage notes (ruling 158; E14.16 to E14.19):** the notes on `compat` and `receiver` said that Robolectric's unit-test manifest holds none of the app's components. That was so at U-060; since AGP 9.5.2 (I3) it holds the six receivers. U-060's measurements stay as history, today's figures are added.
+  That the manifest is the reason why two class-declaration lines run again is inferred, and the note says so.
+- **Six test files, eleven comments (ruling 160; C1 to C11):** what Amendment A8 (I7a), the new TLS provider (Conscrypt 2.8.0) or the new Android plugin had made untrue: which JVM-wide state two classes touch (C1, C3), handshakes that "complete" against a server that never completes one (C2, C4), the provider's old protocol versions (C5), an
+  assertion that looks redundant and is not (C6), outcomes and wrapping of the test server (C7 to C10), the contents of the unit-test manifest (C11).
+
+**How.** The four edits with the Edit tool, each old text found exactly once; the test comments with A11.1's patch, cut out of the committed `plan.md` by its line numbers instead of being typed again (`git apply --check` and `git apply`, exit 0). `comments_only.py` written with the Write tool, blob `d51a18058b06439f531703b6a71fd1697d8d3008` as in A11.2.
+
+| File | Blob before | Blob after | Numstat |
+|------|-------------|------------|---------|
+| `app/build.gradle` | `5ec57e15…` | `38384de434ed5958e4ac6425f44134cd1106d205` | `12 9` |
+| `EnrollmentDialogThemeTest.java` | `72551514…` | `e95edf88fd25cc83740dc62d6e0f64addc8eb835` | `1 2` |
+| `PinnedCertificateSocketFactoryCreateSocketTest.java` | `2b205a89…` | `1cea4c571799005776f0ae7241d9f93bbdb7c052` | `8 2` |
+| `DefaultTrustedSocketFactoryHandshakeTest.java` | `a2f2662c…` | `74e25993a3d644613b034654da4f9494ab5575ca` | `7 4` |
+| `DefaultTrustedSocketFactoryJdkProviderTest.java` | `f1208086…` | `5b578be2cdfb4bb585650f6f5cfb0cfc3b29e54a` | `5 3` |
+| `LoopbackTlsTestServer.java` | `f1b24b0d…` | `5e42cb96d6ab36d8db499068287fd907263869c3` | `7 4` |
+| `OldVersionTestTlsProvider.java` | `76a23e45…` | `9622e2373e08714c0b72732a92a3eff6bef89b88` | `3 1` |
+
+**Proof that only comments change** (`I14-fix-checks.txt`, made before the gate): seven `OK` lines with 330, 115, 308, 335, 520, 211 and 215 code lines on both sides, `comments-only-exit=0`; no Java Unicode escape in the diff or in the files (`in-diff=0 in-files=0`; the same search finds a planted one; O-62). `app/src/main`, `k9mail-vendored`, `build.gradle`,
+`gradle` and `.github` are equal to HEAD. The two changed `minimum` lines hold 0.20 and 0.50 on both sides, and `cov_floors.py` with the new build file on I14's report gives `I14-coverage.txt` again (18 rules).
+
+**The gate** (one run, from `clean`; `net=ok`, no download line; no run wrote verification metadata):
+
+| Step | Started | Duration | Result | Evidence |
+|------|---------|----------|--------|----------|
+| G(`I14-fix`) | 2026-12-23T09:04:19Z | 181 s | `exit=0`; **881 tests, 0 failures, 0 errors, 2 skipped**; backgrounded (row D53), notice awaited | `I14-fix-gates.txt`, `I14-fix-warnings.txt`, `I14-fix-junit-totals.txt` |
+| Against I14 | | | case list, totals, class lines, packages and coverage equal (`exit=0` five times); `cov-diff-exit=0` with no class or line printed; `activity` 198 of 1,008, `bound-exit=0` | `I14-fix-checks.txt`, `I14-fix-cases.txt`, `I14-fix-jacoco-*`, `I14-fix-coverage.txt` |
+| Floors | | | every package at or above its floor; `compat` 19/71, `receiver` 40/58, as the new notes say | `I14-fix-coverage.txt` |
+| Classes against I12 | | | 452 to 452, `new 0, gone 0`, `inventory-exit=0` | `I14-fix-checks.txt` |
+| Debug APK | | | SHA-256 `69c5d65fee73a6f88518e05fe0f6f399027ca00b2530928cdb84eaebf4682b1f`: **byte-identical to I14's** | `I14-fix-checks.txt` |
+| Release APK (unsigned) | | | SHA-256 `176abf4dce665d92a82cc04ef63ae698596e7e9f3400c5d7ad453757fbd39658`; I14's was `2058ff19…`. Size (1,970,264) and entry list equal. Another hash was expected; the cause is not proven | `I14-fix-checks.txt` |
+
+`I14-fix-warnings.txt` has I14's lines apart from a temporary file's number and the order of two lint lines; no error-class item. The inventory and release-APK lines at the end of `I14-fix-checks.txt` are an addition to A11.3's block, asked for by the session's brief. The commit stands on this gate alone; it does not depend on I14b.
+
+**The extracts** (`I14-fix-extracts.txt`, 81 lines; nothing was built for them, and every source A11.3 names was there): `SwitchingProvider` 18 times at I3 and 0 at I4, debug and release alike; `-Adagger.fastInit=enabled` only in the option list of Hilt's plugin 2.59.2; the test for synthetic classes (`sipush 4096`) only in JaCoCo 0.8.14's `Analyzer`, `SyntheticClassFilter` only in 0.8.16.
+
+> **Corrections to earlier entries, after the reviews (Amendment A11).** (2026-12-23)
+> 1. *H-6 and "a cold hosted runner" (I14 entry).* The two `guava-parent` files are not the only reason. The verification file holds `aapt2` 9.5.2 for Windows only, and the runner is Linux, so the first hosted run stops at dependency verification also after I14b. H-6 of the plan has the corrected text.
+> 2. *H-14 (I14 entry).* As worded it cannot show the app's TLS floor: a TLS 1.1 server is refused with the floor removed too, because the allowed cipher list has no suite for TLS 1.1. H-14 of the plan has the corrected check: read the enabled protocols on Android 11.
+> 3. *Hilt's `fastInit` form (I4 entry, "why the form still changed is not established").* Likely cause, named by the code review and not confirmed by a build: Hilt's plugin 2.59.2 writes `-Adagger.fastInit=enabled` into `hiltJavaCompile<Variant>` itself; 2.60.1 does not, and only copies the option when the task is configured, which `tasks.withType(JavaCompile) { … }` in `app/build.gradle` causes before the option is added. `I14-fix-extracts.txt` shows the first half. H-17.
+> 4. *Two diagnoses without evidence (I4 and I12 entries):* `I14-fix-extracts.txt`.
+
+**Hand-overs as corrected (2026-12-23; the full texts are in plan section 8, and they replace the I14 entry's where they differ).**
+- **H-6:** the first hosted CI run is expected to stop twice, one after the other: at dependency verification, for want of the Linux `aapt2` 9.5.2 entry (I14b runs on Windows and cannot add it), and, once that is solved, at `lint` with the 33 known errors. The entry is added by the owner's rule (compared with the published checksum, additions only, in a commit of its own), not
+  by switching verification off, trusting the group or regenerating the file in CI. Proposed owner: the item that opens the first pull request.
+- **H-14:** on an Android 11 (API 30) virtual device, sockets of both factories, for implicit TLS and STARTTLS, list exactly TLS 1.2 and 1.3 as enabled; control on the same device in the same run: a socket of the platform's default factory lists TLS 1.0 and 1.1 as well. A refused handshake alone does not show the floor.
+- **R27, H-12:** the lost `fastInit` form: likely cause named by the code review, not confirmed by a build.
+- **H-16, additions:** `systems.md:53` names the JitPack k-9 library, but the code is vendored; in `app/build.gradle` the comments at HEAD's lines `:73-75`, `:298-299`, `:321-323` and `:494` were untrue before this story (from `:470` on the lines moved with this commit); ten places in `app/src` name "Robolectric 4.12"; `EventModuleSingleInstanceTest.kt:111` says "kapt". None is edited here.
+- **H-17:** the `fastInit` form, a bug with its own story; likely fix `.configureEach` in `app/build.gradle:190`. Do not try `-Pdagger.hilt.fastInit=enabled`: 2.60.1 counts only `true` as on.
+- **H-18:** eight assignments of the form `name value` in the three build files stop working in Gradle 10.
+- **H-19:** `auto-service` is a test annotation processor that no source file uses; proposed for U-073.
+- **H-20:** repeat one failure injection each for trust, host name, pin and expiry on Conscrypt 2.8.0; U-073, or the library swap if it comes first.
+- **H-21:** the comparison of every added checksum with the published value (A11.7): the orchestrator's, after I14b and before the story closes.
+
+**How far "nothing else is untrue" goes (A11.9).** The planner searched the comments of 254 files (every file under `app/src/test`, every Java and Kotlin file under `app/src/main`) with seven patterns and read every hit; no other comment **that these patterns find** was judged untrue because of this story. The patterns do not find every kind: C1, C3 and
+C6 to C8 came from reading the seven TLS files, and the other files were not read that way. Not searched: `k9mail-vendored/`, resources and XML under `app/src/main`, text inside code strings. This session did not repeat the search. A11.9 also says that a changed behaviour described without a version number would not be found. The plan review closed that for
+the four such comments it found (`plan-review.md`, A11 correction 1, check 2, and O-67), by testing them against the cached libraries: GreenMail 2.1.15 still rejects the app's `UID SEARCH … HEADER` query; Robolectric 4.18.1 still has no AndroidKeyStore; the Mockito class named in a comment is unchanged in 5.24.0; the looper annotation is still deprecated.
+
+**Contract adherence, integration path, runtime claims.** No contract is touched: production code and code lines of the tests are equal to HEAD. No new code of the app; `comments_only.py` is an evidence tool. Runtime claims: none.
+
+**Not verified:** what I14's list names, except that the cause of Hilt's changed form now has a likely explanation; why the release APK's hash differs.
+
+Commit: `U-071 S2-I14 fix: coverage notes and test comments state what is true on the new toolchain`, 19 files listed; its id is recorded in the next entry. Hygiene scan of the 19 files: `scan-exit=0`, 19 `OK`.
+
+### Hand-over state of session H
+
+- The fix commit is complete; I14b remains. Rows fired: D53 (once). No stop row. The lock-file rule (ruling 118) was not needed. Gradle runs of session H: 2 (VER, G); 98 so far.
+- No probe, no mutation, no build in progress; verification file equal to HEAD: 993 components, 1,814 artifacts. `app/build` holds this gate's outputs.
+- The newest raw log is `I14-fix-gates.log` (`net=ok exit=0`). For I14b step i the plan's expectations are those of A11.4: 16 subjects, eight test files, two commit ids under the forbidden paths, four floor lines.
+- No run used `--refresh-dependencies`. The complete pass was not started and no brief line for it was written: it needs a brief that names it (ruling 138), and not before 2026-12-23T15:08:35Z.
+- During the session the story file of U-072 changed in the checkout (not by this session); it is not staged here.
+
+Next: I14b step a, which waits for the orchestrator's brief that names the complete pass (a new session starts with 4.R; first `net "$(lastrun)"` and `base I14`)

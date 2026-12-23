@@ -1,0 +1,81 @@
+Hilt's generated component (generated sources kept in the work folder)
+I3 debug lines=722 SwitchingProvider=18 DoubleCheck.provider=8 sha256=2d437f00e929e3dc04998a7ec20f7ae379026321fe13c83aa96992132593ff47
+I3 release lines=722 SwitchingProvider=18 DoubleCheck.provider=8 sha256=2d437f00e929e3dc04998a7ec20f7ae379026321fe13c83aa96992132593ff47
+456:    private static final class SwitchingProvider<T> implements Provider<T> {
+503:      this.provideActivityRetainedLifecycleProvider = DoubleCheck.provider(new SwitchingProvider<ActivityRetainedLifecycle>(singletonCImpl, activityRetainedCImpl, 0));
+516:    private static final class SwitchingProvider<T> implements Provider<T> {
+616:      this.bindSyncStateRepositoryProvider = DoubleCheck.provider((Provider) (flowSyncStateRepositoryProvider));
+617:      this.providePreferencesProvider = DoubleCheck.provider(new SwitchingProvider<Preferences>(singletonCImpl, 1));
+618:      this.provideSecretStoreProvider = DoubleCheck.provider(new SwitchingProvider<SecretStore>(singletonCImpl, 4));
+620:      this.bindBackupSchedulerProvider = DoubleCheck.provider((Provider) (workManagerSchedulerProvider));
+622:      this.provideAuthPreferencesProvider = DoubleCheck.provider(new SwitchingProvider<AuthPreferences>(singletonCImpl, 6));
+623:      this.workerEngineFactoryProvider = DoubleCheck.provider(new SwitchingProvider<WorkerEngineFactory>(singletonCImpl, 7));
+626:      this.bindRestoreCheckpointStoreProvider = DoubleCheck.provider((Provider) (sharedPreferencesCheckpointStoreProvider));
+658:    private static final class SwitchingProvider<T> implements Provider<T> {
+I4 debug lines=614 SwitchingProvider=0 DoubleCheck.provider=8 sha256=b3a885bdd5afbf24f56119df82608735eec08fd04c45da3748086daec97ede5d
+I4 release lines=614 SwitchingProvider=0 DoubleCheck.provider=8 sha256=b3a885bdd5afbf24f56119df82608735eec08fd04c45da3748086daec97ede5d
+479:      this.provideActivityRetainedLifecycleProvider = DoubleCheck.provider(ActivityRetainedComponentManager_LifecycleModule_ProvideActivityRetainedLifecycleFactory.create());
+567:      this.bindSyncStateRepositoryProvider = DoubleCheck.provider((Provider) (FlowSyncStateRepository_Factory.create()));
+569:      this.providePreferencesProvider = DoubleCheck.provider(PreferencesModule_ProvidePreferencesFactory.create(provideContextProvider));
+570:      this.provideSecretStoreProvider = DoubleCheck.provider(SecretModule_ProvideSecretStoreFactory.create(provideContextProvider));
+572:      this.bindBackupSchedulerProvider = DoubleCheck.provider((Provider) (workManagerSchedulerProvider));
+575:      this.provideAuthPreferencesProvider = DoubleCheck.provider(PreferencesModule_ProvideAuthPreferencesFactory.create(provideContextProvider));
+577:      this.workerEngineFactoryProvider = DoubleCheck.provider(WorkerEngineFactory_Factory.create(provideContextProvider, providePreferencesProvider, provideAuthPreferencesProvider));
+581:      this.bindRestoreCheckpointStoreProvider = DoubleCheck.provider((Provider) (sharedPreferencesCheckpointStoreProvider));
+options written into hiltJavaCompile by hilt-android-gradle-plugin 2.59.2
+String -XDstringConcat=inline
+String -parameters
+String -Adagger.fastInit=enabled
+String -Adagger.hilt.internal.useAggregatingRootProcessor=false
+String -Adagger.hilt.android.internal.disableAndroidSuperclassValidation=true
+options written into hiltJavaCompile by hilt-android-gradle-plugin 2.60.1
+String -XDstringConcat=inline
+String -parameters
+String -Adagger.hilt.internal.useAggregatingRootProcessor=false
+String -Adagger.hilt.android.internal.disableAndroidSuperclassValidation=true
+org.jacoco.core 0.8.14: start of Analyzer.analyzeClass; SyntheticClassFilter.class entries: 0
+  private void analyzeClass(byte[]);
+    Code:
+         0: aload_1
+         1: invokestatic  #16                 // Method org/jacoco/core/internal/data/CRC64.classId:([B)J
+         4: lstore_2
+         5: aload_1
+         6: invokestatic  #17                 // Method org/jacoco/core/internal/instr/InstrSupport.classReaderFor:([B)Lorg/objectweb/asm/ClassReader;
+         9: astore        4
+        11: aload         4
+        13: invokevirtual #18                 // Method org/objectweb/asm/ClassReader.getAccess:()I
+        16: ldc           #19                 // int 32768
+        18: iand
+        19: ifeq          23
+        22: return
+        23: aload         4
+        25: invokevirtual #18                 // Method org/objectweb/asm/ClassReader.getAccess:()I
+        28: sipush        4096
+        31: iand
+        32: ifeq          36
+        35: return
+        36: aload_0
+        37: lload_2
+org.jacoco.core 0.8.16: start of Analyzer.analyzeClass; SyntheticClassFilter.class entries: 1
+  private void analyzeClass(byte[]);
+    Code:
+         0: aload_1
+         1: invokestatic  #16                 // Method org/jacoco/core/internal/data/CRC64.classId:([B)J
+         4: lstore_2
+         5: aload_1
+         6: invokestatic  #17                 // Method org/jacoco/core/internal/instr/InstrSupport.classReaderFor:([B)Lorg/objectweb/asm/ClassReader;
+         9: astore        4
+        11: aload         4
+        13: invokevirtual #18                 // Method org/objectweb/asm/ClassReader.getAccess:()I
+        16: ldc           #19                 // int 32768
+        18: iand
+        19: ifeq          23
+        22: return
+        23: aload         4
+        25: invokevirtual #20                 // Method org/objectweb/asm/ClassReader.getClassName:()Ljava/lang/String;
+        28: ldc           #21                 // String /package-info
+        30: invokevirtual #22                 // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+        33: ifeq          37
+        36: return
+        37: aload_0
+        38: lload_2

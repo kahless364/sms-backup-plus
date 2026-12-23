@@ -113,8 +113,7 @@ public class EnrollmentDialogThemeTest {
         // Obtain an AppCompat-themed Activity from Robolectric.
         // HostActivity (nested below) extends ThemeActivity extends AppCompatActivity.
         // The AppCompat theme comes from ThemeActivity.onCreate(), which calls
-        // setTheme(new Preferences(this).getAppTheme()), not from the manifest: the AGP 9
-        // unit-test manifest declares no app components and no application theme.
+        // setTheme(new Preferences(this).getAppTheme()), not from the manifest.
         HostActivity activity = Robolectric.buildActivity(HostActivity.class).create().get();
 
         // Contract assertion: the context used to build the AlertDialog must be an Activity.

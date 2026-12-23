@@ -27,7 +27,8 @@ import javax.net.ssl.SSLSocket;
  *
  * <p><b>What it does.</b> One server task runs on one daemon thread named {@code u063-loopback-test-server}.
  * It binds a plain listening socket on the loopback address (port 0, backlog 1), accepts one connection,
- * and then, in both modes, wraps the accepted plain socket in a server-side TLS socket and handshakes:
+ * and then, in both modes of the {@code start} methods, wraps the accepted plain socket in a server-side TLS
+ * socket and handshakes ({@link #startSelecting} does not, see below):
  * <ul>
  *   <li>{@link Mode#IMPLICIT_TLS}: the wrap and handshake follow the accept at once, as a server that speaks
  *       TLS from the first byte.</li>
@@ -36,7 +37,8 @@ import javax.net.ssl.SSLSocket;
  * </ul>
  * After a successful handshake it writes one byte, {@link #PAYLOAD}, flushes and closes. The task never
  * throws: {@link #awaitOutcome()} returns {@code OK} or {@code FAILED:} followed by the exception class
- * name, or {@code TIMEOUT} if the task did not finish within {@link #TIMEOUT_MILLIS}.
+ * name, or {@code TIMEOUT} if the task did not finish within {@link #TIMEOUT_MILLIS}; after
+ * {@link #startSelecting} it returns {@code ALERT:} followed by the alert's number instead of {@code OK}.
  *
  * <p><b>Protocol limit (U-065).</b> {@link #start(Mode, SSLContext, String[])} limits the server's TLS socket
  * to the given protocol versions, set after the socket is put in server mode and before its handshake, so that
@@ -53,7 +55,7 @@ import javax.net.ssl.SSLSocket;
  * that speaks nothing newer does. It then reports the client's answer, {@link #REFUSED_VERSION} for the alert
  * "protocol_version". It replaces a provider's server limited to TLS 1.0 or 1.1, which Conscrypt 2.8.0 cannot be.
  *
- * <p><b>Why it always wraps a plain socket.</b> The server always wraps an accepted plain socket and passes
+ * <p><b>Why {@code start} wraps a plain socket.</b> Its server always wraps an accepted plain socket and passes
  * the loopback address string as the peer host, because Conscrypt's server engine otherwise reflects into
  * {@code java.net.InetAddress} internals, which the JDK's module system refuses ({@code java.base} does not
  * open {@code java.net} to unnamed modules).
@@ -243,7 +245,8 @@ public final class LoopbackTlsTestServer implements AutoCloseable {
     /**
      * Waits at most {@link #TIMEOUT_MILLIS} for the server task. Returns {@code OK}, or
      * {@code FAILED:<exception class>}, or {@code TIMEOUT} if the task did not finish in time, or
-     * {@code INTERRUPTED}. The value is meant to be asserted on, so a timeout is a visible failure.
+     * {@code INTERRUPTED}; after {@link #startSelecting}, {@code ALERT:<number>} instead of {@code OK}. The value
+     * is meant to be asserted on, so a timeout is a visible failure.
      */
     public String awaitOutcome() {
         try {

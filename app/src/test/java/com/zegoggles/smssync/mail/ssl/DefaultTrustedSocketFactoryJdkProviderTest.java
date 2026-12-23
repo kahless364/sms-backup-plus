@@ -50,9 +50,11 @@ import static org.robolectric.annotation.LooperMode.Mode.LEGACY;
  * be observed. The socket reports no server names before or after a handshake whatever the factory
  * sets (so AC-3 would pass for nothing and AC-4 could not pass). The provider's supported
  * protocols equal its enabled protocols (so building the factory's protocol list from the
- * supported list instead of the enabled list changes nothing). TLS 1.0 and 1.1 are enabled by the
- * provider itself (so the factory's own part in enabling them cannot be told from the provider's).
- * The JDK provider reports the server names, lists SSLv3, TLS 1.0 and TLS 1.1 as supported but
+ * supported list instead of the enabled list changes nothing). TLS 1.0 and 1.1: until U-071 the
+ * provider (Conscrypt 2.5.2) enabled them itself (so the factory's own part in enabling them could not
+ * be told from the provider's); since then (Conscrypt 2.8.0, with Robolectric 4.18.1) it supports
+ * neither, so nothing about them can be seen there. The class is still needed:
+ * the JDK provider reports the server names, lists SSLv3, TLS 1.0 and TLS 1.1 as supported but
  * leaves the latter two off by default, so all three are observable. The product owner decided on
  * 2026-11-17 that these checks live in one separate class.
  *

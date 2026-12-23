@@ -1,0 +1,40 @@
+OK   code-lines 330 330 build.gradle
+OK   code-lines 115 115 EnrollmentDialogThemeTest.java
+OK   code-lines 308 308 PinnedCertificateSocketFactoryCreateSocketTest.java
+OK   code-lines 335 335 DefaultTrustedSocketFactoryHandshakeTest.java
+OK   code-lines 520 520 DefaultTrustedSocketFactoryJdkProviderTest.java
+OK   code-lines 211 211 LoopbackTlsTestServer.java
+OK   code-lines 215 215 OldVersionTestTlsProvider.java
+comments-only-exit=0
+12	9	app/build.gradle
+1	2	app/src/test/java/com/zegoggles/smssync/activity/fragments/EnrollmentDialogThemeTest.java
+8	2	app/src/test/java/com/zegoggles/smssync/mail/PinnedCertificateSocketFactoryCreateSocketTest.java
+7	4	app/src/test/java/com/zegoggles/smssync/mail/ssl/DefaultTrustedSocketFactoryHandshakeTest.java
+5	3	app/src/test/java/com/zegoggles/smssync/mail/ssl/DefaultTrustedSocketFactoryJdkProviderTest.java
+7	4	app/src/test/java/com/zegoggles/smssync/mail/ssl/LoopbackTlsTestServer.java
+3	1	app/src/test/java/com/zegoggles/smssync/mail/ssl/OldVersionTestTlsProvider.java
+38384de434ed5958e4ac6425f44134cd1106d205 app/build.gradle
+e95edf88fd25cc83740dc62d6e0f64addc8eb835 app/src/test/java/com/zegoggles/smssync/activity/fragments/EnrollmentDialogThemeTest.java
+1cea4c571799005776f0ae7241d9f93bbdb7c052 app/src/test/java/com/zegoggles/smssync/mail/PinnedCertificateSocketFactoryCreateSocketTest.java
+74e25993a3d644613b034654da4f9494ab5575ca app/src/test/java/com/zegoggles/smssync/mail/ssl/DefaultTrustedSocketFactoryHandshakeTest.java
+5b578be2cdfb4bb585650f6f5cfb0cfc3b29e54a app/src/test/java/com/zegoggles/smssync/mail/ssl/DefaultTrustedSocketFactoryJdkProviderTest.java
+5e42cb96d6ab36d8db499068287fd907263869c3 app/src/test/java/com/zegoggles/smssync/mail/ssl/LoopbackTlsTestServer.java
+9622e2373e08714c0b72732a92a3eff6bef89b88 app/src/test/java/com/zegoggles/smssync/mail/ssl/OldVersionTestTlsProvider.java
+unicode-escapes in-diff=0 in-files=0
+cases.txt vs I14 exit=0
+junit-totals.txt vs I14 exit=0
+jacoco-classes.txt vs I14 exit=0
+jacoco-packages.txt vs I14 exit=0
+coverage.txt vs I14 exit=0
+coverage-not-accepted=0
+cov-diff-exit=0
+activity covered: I0=198 now=198 lowest=188
+bound-exit=0
+69c5d65fee73a6f88518e05fe0f6f399027ca00b2530928cdb84eaebf4682b1f *app/build/outputs/apk/debug/app-debug.apk
+class inventory vs I12:
+classes 452 -> 452, compiled Kotlin classes 125 -> 125, new 0, gone 0
+inventory-exit=0
+debug/app-debug entries=537 so=0 dex=23 size=6486865 sha256=69c5d65fee73a6f88518e05fe0f6f399027ca00b2530928cdb84eaebf4682b1f
+entry list debug vs I14 exit=0
+release/app-release-unsigned entries=517 so=0 dex=1 size=1970264 sha256=176abf4dce665d92a82cc04ef63ae698596e7e9f3400c5d7ad453757fbd39658
+entry list release vs I14 exit=0
