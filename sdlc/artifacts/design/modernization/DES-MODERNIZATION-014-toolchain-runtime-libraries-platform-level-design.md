@@ -60,7 +60,8 @@ updated_at: '2026-11-21T08:45:43.427Z'
 > and the D14 file list name the receiver as it was when they were written; they are history and are not edited.
 
 > Note added 2026-12-22 by CR-018 (no decision of this design changes). CNTR-MODERNIZATION-004 is at v5. D14,
-> "Operator practicalities", now says what the backup type decides. "The scheduler contract" in story S4 is v5.
+> "Operator practicalities", now says what the backup type decides. Where story S4 relies on
+> CNTR-MODERNIZATION-004, v5 is meant.
 
 ## Overview
 
@@ -1480,7 +1481,7 @@ to S5-I1. On the fixed build, repeat Run A to M4. Then:
   integration setting is on, it schedules an immediate backup through the same `BackupWorker` path
   (`BackupBroadcastReceiver.java:49-55`). The backup type affects the status display
   (`BackupType.java:37-39`), the foreground request (story U-075) and, for `INCOMING` and `REGULAR`
-  only, the auto-backup check of CNTR-MODERNIZATION-004 v5, Rule 4b; a backup started by this
+  only, the auto-backup check of CNTR-MODERNIZATION-004 v5, Rule 4b (from story U-083); a backup started by this
   broadcast runs with auto backup off (CR-018). Every backup after M0a is therefore started with
   `adb -s <serial> shell am broadcast -a com.zegoggles.smssync.BACKUP com.zegoggles.smssync`.
   - The integration setting is an app setting: it is turned on for the measurement and restored

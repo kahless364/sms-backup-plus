@@ -2773,3 +2773,25 @@ Recorder: Orchestrator.
 **Next:** the scheduler contract's version-5 change record; the build of story U-079; then U-071.
 
 Recorder: Orchestrator.
+
+### Record 35 — 2026-12-22 (story U-079 closed; the scheduler contract at version 5; the toolchain story started)
+
+**Story U-079 (item 1 of BUG-031) is closed.** Implementation commit `9d4e48bf`; 864 to 881 tests; code review, security review and QA pass. An SMS row with a binary value in its address or body is read as the text `[BLOB]` and backed up once; before, one such row stopped every backup. All seven failure injections were detected with the planned failing sets; QA repeated two. The build ran in one pass without a stop.
+
+**Change record CR-018** takes the scheduler contract CNTR-MODERNIZATION-004 to version 5 in one step, as rulings 77, 82, 87 and 93 required: what a cancelled or stopped run reports (story U-074); that switching auto backup off cancels waiting automatic backups while a running one finishes (the owner's decision of 2026-12-22; story U-083); that the retry cap is applied where a run asks for a retry (story U-081); two statements made conditional; stale statements corrected; story U-073's text brought up to date. 93 edits in seven files were applied and committed (`2893e6a0`); fifteen close-out edits wait for their stories. The independent check of the applied text found all 93 edits in place and the rulings carried faithfully, and failed the record on two passages it had not edited, with thirteen smaller points; Amendment 1 corrects them, as with the two contract records before this one.
+
+**Story U-071 (the build toolchain) has started,** session A of six. The developer makes one local commit per increment, as the plan specifies; the orchestrator commits nothing in the checkout while a session runs and pushes between sessions.
+
+**Rulings by the orchestrator under Record 12** (continuing Records 13 to 34):
+
+| # | Subject | Question | Ruling | On whose recommendation | To reverse it |
+|---|---------|----------|--------|-------------------------|---------------|
+| 122 | The Robolectric lock-file rule (ruling 118) | Whether it stays with story U-074 | It is a standing rule for every story's developer and QA runs: one repeat as its own run, a second occurrence on the same run is a stop, no setting changed. Stories U-079's and U-080's runs did not need it | Orchestrator | A cause is found |
+| 123 | CR-018, the analyst's five questions | - | The new rule on switching auto backup off is not a breaking change for the contract's consumers; it changes what the user sees, by the owner's decision. The broadcast contract gets a remark that a failure of a broadcast-started run is not surfaced today. Two older corrections of design DES-MODERNIZATION-014 (rulings 84 and 95) stay for the next record that touches that design. The new port operation is named `cancelWaitingAutomatic()`; story U-083's plan may propose another name. The hand-overs to story U-073 become criteria (AC-23, AC-24, IC-7, IC-8), each with a rule for "not conclusive" | Requirements Analyst | Not applicable |
+| 124 | A finding of story U-079's code review and QA | With a per-run limit, rows above the watermark that share a key already in the record are selected and rejected on every run and can keep later SMS from being selected (read from the code, not run; it comes from story U-070's selection) | Item 10 of BUG-031; carried by story U-084 with a failing test first; with it a test that runs the message converter on a real binary cell | Code Reviewer, QA Analyst | Not applicable |
+| 125 | Story U-073 after CR-018 | Four criteria were added to a story whose alignment audit had passed | No new alignment audit: the added criteria are checked by the story's plan gates (contract verification). A dated sentence in the story says so | Orchestrator (the applied-text check raised it) | Not applicable |
+| 126 | When the leftover registrations of BUG-033 end | The bug said "until the next app start" | Corrected from the code: until the settings event is next handled, that is, until the user next changes a setting that emits it, grants the call-log permission in the settings, or an app update is installed. Starting the process or opening the main screen does not emit it; the cancel lines seen on the Android 7.0 emulator on 2026-12-22 followed the install over the existing app | Requirements Analyst (the reading for CR-018) | Not applicable |
+
+**Open for the product owner, not blocking:** the two questions of BUG-032; BUG-034 (move the Greek folder or delete it); the two wording corrections of story U-078 (told); PO-E, PO-F, PO-H, PO-L.
+
+Recorder: Orchestrator.

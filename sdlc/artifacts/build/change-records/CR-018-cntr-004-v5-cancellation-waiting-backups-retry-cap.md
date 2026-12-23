@@ -1,5 +1,5 @@
 ---
-status: approved
+status: implemented
 severity: medium
 artifact_type: change-request
 requirements:
@@ -32,7 +32,7 @@ title: 'CNTR-MODERNIZATION-004 v5: what a cancelled or stopped run reports, swit
 type: ''
 domain: change-records
 summary: 'CNTR-MODERNIZATION-004 (backup scheduler, v4) moves to v5 in one step, as ruled (decision appendix, rulings 77, 82, 87, 93, 119): (1) what a cancelled, replaced or system-stopped backup or restore reports (story U-074, closed 2026-12-22); (2) switching auto backup off cancels automatic backups that are waiting while one that is running finishes, and a backup started by another app is not an automatic backup for this rule (the product owner''s decision of 2026-12-22; story U-083); (3) the retry cap is applied where a run asks for a retry, never at the start of a run (BUG-030; story U-081); (4) two sentences that the contract-verification gate of story U-076 found true only under a condition; (5) statements that are stale or false for other reasons (CR-017 concerns 7 and 8; the sentences story U-077''s gates listed). The designs and requirements that repeat these statements are corrected with it, and the text of story U-073 is brought up to date. No code changes by this record.'
-updated_at: '2026-12-23T01:27:43.924Z'
+updated_at: '2026-12-23T01:47:55.950Z'
 ---
 
 # CR-018: Scheduler contract v5: cancelled and stopped runs, waiting backups when auto backup is switched off, the retry cap, and corrections
@@ -44,7 +44,7 @@ updated_at: '2026-12-23T01:27:43.924Z'
 | **CR Number** | CR-018 |
 | **Type** | DCR (Design Correction), with one rule that carries out a product-owner decision (Rule 4b) and a dated note on one approved requirement that changes no criterion |
 | **Severity** | Medium |
-| **Status** | Draft with the orchestrator's rulings on its questions (2026-12-22, ruling 123, Record 35). Not approved, nothing applied. Frontmatter `status` is the record of state |
+| **Status** | Approved, with the orchestrator's rulings on its questions (2026-12-22, ruling 123, Record 35). The 93 edits were applied on `9d4e48bf` and committed as `2893e6a0`. The 30 edits of Amendment 1 are applied in the working tree; the orchestrator commits them. The 18 close-out edits are open. Frontmatter `status` is the record of state |
 | **Reported By** | Requirements Analyst, on the orchestrator's rulings 77, 82, 87, 93 and 119 |
 | **Date Reported** | 2026-12-22 |
 | **Source** | Sprint work: story U-074 and its gates, the contract-verification gates of stories U-076 and U-077, BUG-030, the product owner's decision PO-D of 2026-12-22, and concerns 7 and 8 of CR-017 |
@@ -1681,7 +1681,7 @@ Old:
 ~~~
 New: (line deleted)
 
-#### When story U-083 closes (X-5a)
+#### When story U-083 closes (X-5a; its old text is superseded, use the restated X-5a of Amendment 1; X-7 and X-8 go with it)
 
 **X-5a. [CNTR-004] as version 5 reads — The list of open code: item K-4**
 Old:
@@ -1743,11 +1743,476 @@ change record.
 | CNTR-004, line references into workers and the port (`:99`, `:143`, `:165`, `:324`) | Old line numbers | The names still find the places |
 | CNTR-006 `:44`, first sentences; Rule 7 (`:298-301`) and its example (`:355`); the "Draft" line at its end | The workers publish state; a consumer branches on `mayInterruptIfRunning()` | Not met today (U-074 contract verification, O-7), but another contract's matter, not a scheduler statement. The next revision of CNTR-006 |
 | DES-005 `:35-71`, `:123-129`, `:141-156`, `:260-261`, `:366`, `:407-412`, `:429-431`, `:471-475` | The legacy mechanisms, the parallel run, `LegacyScheduler`, `CompositeScheduler`, "CNTR needed" | The migration as designed; D-17 says that both classes are gone |
+| DES-005 `:110-115`, `:333-341`, `:527-529` (lines after applying) | The caller note on `BackupJobs`, "Public broadcast contract preservation" ("currently constructs"), the open verification items | History of the state before the cutover (Amendment 1, S-4 and S-13). D-20 says so in the design's dated note and points to the contract's caller note |
 | DES-005 port block and table | `scheduleManual` is missing | An omission, not a contradiction; DES-012 owns the operation; D-17 says so |
 | DES-012 `:429-446`, `:828`, `:949`, `:996`; DES-007 `:325`; DES-003 | Cancel path, "nine operations", receiver, legacy tests | Completed designs, history |
 | DES-008, DES-001, REQ-001, REQ-013, REQ-016, REQ-017, REQ-020, the epics | — | No sentence repeats or contradicts a changed statement (E-3) |
 | Stories U-074, U-076, U-077, U-081, U-083 and their plans; BUG-023 to BUG-035; the sprint plan; CR-017 | "v4", "Code not yet at v4", "the whole blockquote goes" | Records of their time or plans through their gates. Where one is superseded, "What each story must cite" says so |
 | Code and javadoc | "v2", "ten operations", the KDoc of the cap, the KDoc of `WorkManagerScheduler` | Stories U-076, U-081 and U-083 |
+
+---
+
+## Amendment 1 (2026-12-22): texts the applied-text check found
+
+**Source.** After the 93 edits were applied, an independent check of the applied text (`sdlc/artifacts/build/change-records/evidence/CR-018-applied-text-check.md`)
+found every edit in its file word for word and nothing else changed, the rulings carried and the list of open code complete. Its
+verdict is `FAIL`, on two passages: M-1 and M-2. It adds thirteen should-fix points.
+
+**What this amendment does.** It adds 30 edits in five files, restates close-out edit X-5a and adds X-7, X-8 and X-9. It changes no
+ruling, no rule, no invariant and no version: the contract stays v5. Where an edit below replaces words an earlier edit of this record
+wrote, the amendment's text governs. Line references are at `2893e6a0`, the commit of the 93 edits.
+
+### Findings and dispositions
+
+| Finding | Place | Disposition | Edits |
+|---------|-------|-------------|-------|
+| **M-1**: "each uses the Hilt-provided `BackupScheduler`" is false for the settings UI and the package-replaced receiver | CNTR-004 `:48`, and the last cell of `:45` | **Adopted as proposed.** Checked at `HEAD`: `PackageReplacedReceiver.java` and the settings fragments only emit the event | C-46, C-47 |
+| **M-2**: step 6 does not allow AC-24's test file in increment W | U-073 `:264` | **Adopted, extended.** The same step now also names the file at L0 as AC-9's and the 19 tests of U-074 in the stop rule; step 9 allows the file of AC-24 | S-29 to S-32 |
+| **S-1**: heading "(v4)" | CNTR-004 `:184` | **Adopted** | C-48 |
+| **S-2**: K-4 misses three places | CNTR-004 `:315` | **Adopted.** X-5a is restated | C-49, X-5a |
+| **S-3**: two sentences go stale when U-083 closes, one when U-077 closes | CNTR-004 `:50`, `:486` | **Adopted** as close-out edits | X-7, X-8, X-9 |
+| **S-4, S-13**: passages on `BackupJobs` | DES-005 `:110-115`, `:333-341`, `:527-529` | **History, all three.** Each is written for the time before the cutover ("Each must be migrated", "it instead resolves", "deferred to implementation planning"). The dated note of the design says so, and "Not edited, on purpose" lists them | D-20 |
+| **S-5**: progress "via … `SchedulerState` flow" | DES-005 `:253-254` | **Adopted** | D-19 |
+| **S-6**: a quoted phrase that occurs nowhere | DES-014 `:63` | **Adopted** | E-3 |
+| **S-7**: unbuilt behaviour without its story | DES-014 `:1482-1484`; REQ-005 `:93` | **Adopted.** In REQ-005 the two stories are named each at its own sentence | E-4, R-2, R-3 |
+| **S-8**: sentences the criteria overtook | U-073 `:204`, `:211`, `:247`, `:282`, `:284`, `:339`, `:368` | **Adopted.** Reading every list in the story found four more: `:141` (what increment W holds), `:207` (IC-2, "the new test"), `:227` (no row for AC-24's file) and `:285` (the review of "the new test"). At `HEAD` only `MANUAL`, `SKIP` and a restore ask for the foreground | S-19 to S-22, S-26 to S-28, S-33 to S-37 |
+| **S-9**: IC-7 (b) names no way; IC-8 (a) lacks a rule | U-073 `:212`, `:213` | **Adopted.** The way for (b) is a second press of the backup button before the screen shows the running state. `StatusPreference.onBackup()` sends a new backup request as long as the state is not "running", and a cancel afterwards; a second request is enqueued under the same name with `REPLACE`. Derived from the code; U-074's plan (section 9) foresaw the case; not observed | S-23 to S-25 |
+| **S-10**: the alignment audit predates four criteria | U-073 `:99`, `:391` | **By ruling 125:** no new audit; the plan's contract-verification gate checks the four criteria. The sentence stands at the story's paragraph "Alignment audit" (`:391`), because `:99` is a frontmatter value that cannot hold a sentence; the value is not changed | S-38 |
+| **S-11**: stale passages of this record | this record | **Adopted**: Metadata, Fix Order, Execution, Commit Traceability and "Applied 2026-12-22" are up to date | (record text) |
+| **S-12**: ruling 123 and Record 35 not yet in the appendix | this record | **Citations kept.** The orchestrator writes Record 35 with rulings 122 to 125 | — |
+| N-1 to N-4 | — | No action, as the report says. N-4 belongs to the next revision of CNTR-005 | — |
+
+Nothing is declined. No wording of the report was found wrong against the code.
+
+### New edits
+
+The form is that of "Proposed Change". Each old text occurs once in its file at `2893e6a0`.
+
+#### CNTR-MODERNIZATION-004, edits C-46 to C-49
+
+**Edit C-46. [CNTR-004] `:48` — The Consumers line under the table (M-1)**
+Old:
+~~~text
+None constructs `BackupJobs` any more; each uses the Hilt-provided `BackupScheduler` (DES-008), by injection or, in the receivers, through `App.getScheduler(context)`.
+~~~
+New:
+~~~text
+None constructs `BackupJobs` any more. Those that call the port (caller note below) use the Hilt-provided `BackupScheduler` (DES-008), by injection or, in the receivers, through `App.getScheduler(context)`. The settings UI and the package-replaced receiver only raise the settings event, which `App` handles.
+~~~
+
+**Edit C-47. [CNTR-004] `:45` — Consumers row, last cell (M-1)**
+Old:
+~~~text
+| app | Resolve the **injected** `BackupScheduler` (Hilt; DES-008) and call its operations.
+~~~
+New:
+~~~text
+| app | Except the settings UI and the package-replaced receiver, which only raise the settings event: resolve the **injected** `BackupScheduler` (Hilt; DES-008) and call its operations.
+~~~
+
+**Edit C-48. [CNTR-004] `:184` — Heading of the unique-name table (S-1)**
+Old:
+~~~text
+### Unique work names and policies (v4)
+~~~
+New:
+~~~text
+### Unique work names and policies (v4, v5)
+~~~
+
+**Edit C-49. [CNTR-004] `:315` — Item K-4, "Affected here" (S-2)**
+Old:
+~~~text
+Affected here: the cancellation block of the interface, "Cancelling" below the unique-name table, and Rules 4b and 7.
+~~~
+New:
+~~~text
+Affected here: the cancellation block of the interface, the net-new operations in "Surface provenance", "Cancelling" below the unique-name table, "Current version" and "Backward compatibility" (both name the operation as added), and Rules 4b and 7.
+~~~
+
+#### DES-MODERNIZATION-005, edits D-19 and D-20
+
+**Edit D-19. [DES-005] `:254` — Architecture, the end of the runtime topology (S-5)**
+Old:
+~~~text
+content providers, with progress surfaced via WorkManager `WorkInfo` → `SchedulerState` flow.
+~~~
+New:
+~~~text
+content providers, with progress surfaced via WorkManager `WorkInfo` → `SchedulerState` flow
+(target; today through `MainViewModel` only, see "Observability validation"; CR-018).
+~~~
+
+**Edit D-20. [DES-005] `:535` — Notes, the CR-018 paragraph: the passages on `BackupJobs` are history (S-4, S-13)**
+Old:
+~~~text
+both classes are gone since the cutover. The operation `scheduleManual`
+~~~
+New:
+~~~text
+both classes are gone since the cutover. The caller notes on `BackupJobs`, the text of "Public broadcast contract preservation" and the open verification items describe the state before the cutover; the current callers are in the contract's caller note. The operation `scheduleManual`
+~~~
+
+#### DES-MODERNIZATION-014, edits E-3 and E-4
+
+**Edit E-3. [DES-014] `:63` — The CR-018 note at the top (S-6)**
+Old:
+~~~text
+> "Operator practicalities", now says what the backup type decides. "The scheduler contract" in story S4 is v5.
+~~~
+New:
+~~~text
+> "Operator practicalities", now says what the backup type decides. Where story S4 relies on
+> CNTR-MODERNIZATION-004, v5 is meant.
+~~~
+
+**Edit E-4. [DES-014] `:1483` — D14, "Operator practicalities": the story that builds the check (S-7)**
+Old:
+~~~text
+  only, the auto-backup check of CNTR-MODERNIZATION-004 v5, Rule 4b; a backup started by this
+~~~
+New:
+~~~text
+  only, the auto-backup check of CNTR-MODERNIZATION-004 v5, Rule 4b (from story U-083); a backup started by this
+~~~
+
+#### REQ-MODERNIZATION-005, edits R-2 and R-3
+
+**Edit R-2. [REQ-005] `:93` — The CR-018 note: the story that moves the cap (S-7)**
+Old:
+~~~text
+no start is refused because of the starts before it (CNTR-MODERNIZATION-004 v5, INV-3; BUG-030).
+~~~
+New:
+~~~text
+no start is refused because of the starts before it (from story U-081; CNTR-MODERNIZATION-004 v5, INV-3; BUG-030).
+~~~
+
+**Edit R-3. [REQ-005] `:93` — The CR-018 note: the story that builds the switch-off (S-7)**
+Old:
+~~~text
+lets one that is running finish (v5, Rule 4b; decision appendix, Record 26).
+~~~
+New:
+~~~text
+lets one that is running finish (from story U-083; v5, Rule 4b; decision appendix, Record 26).
+~~~
+
+#### Story U-073, edits S-19 to S-38
+
+**Edit S-19. [U-073] `:141` — Bound decisions, the increments: what W also holds (S-8)**
+Old:
+~~~text
+L Lifecycle 2.11.1; W WorkManager and work-testing 2.12.0.
+~~~
+New:
+~~~text
+L Lifecycle 2.11.1; W WorkManager and work-testing 2.12.0, with the new test of AC-24 (CR-018).
+~~~
+
+**Edit S-20. [U-073] `:204` — Integration Criteria, introduction: the new classes (S-8)**
+Old:
+~~~text
+The one new class is a test class (IC-2). IC-3 to IC-6 are the device criteria REQ-016 AC-9, AC-11, AC-12 and AC-13;
+~~~
+New:
+~~~text
+The two new classes are test classes (IC-2 for the one of AC-9; AC-24). IC-7 and IC-8 are device criteria added by CR-018, each with its own rule. IC-3 to IC-6 are the device criteria REQ-016 AC-9, AC-11, AC-12 and AC-13;
+~~~
+
+**Edit S-21. [U-073] `:207` — IC-2: which new test (S-8)**
+Old:
+~~~text
+- [ ] IC-2 (the new test is run by the build):
+~~~
+New:
+~~~text
+- [ ] IC-2 (the new test of AC-9 is run by the build; the one of AC-24 is decided by AC-24):
+~~~
+
+**Edit S-22. [U-073] `:211` — IC-6: which runs use the foreground worker (S-8)**
+Old:
+~~~text
+no Hilt initialisation error (the foreground worker starts with `FOREGROUND_SERVICE_TYPE_DATA_SYNC`);
+~~~
+New:
+~~~text
+no Hilt initialisation error (the manual backup and the restore start the foreground worker with `FOREGROUND_SERVICE_TYPE_DATA_SYNC`; the scheduled run is an ordinary job since U-075 and starts none);
+~~~
+
+**Edit S-23. [U-073] `:212` — IC-7 (b): how the replacing work is started (S-9)**
+Old:
+~~~text
+(b) starts new work under the same unique name while it runs, and (c)
+~~~
+New:
+~~~text
+(b) starts new work under the same unique name while it runs, by pressing the backup button a second time directly after the first press, before the screen shows the running state (from then on the button cancels), and (c)
+~~~
+
+**Edit S-24. [U-073] `:212` — IC-7: when (b) is not conclusive (S-9)**
+Old:
+~~~text
+the two copies of the database do not agree; or, for (c), the system did not stop the run.
+~~~
+New:
+~~~text
+the two copies of the database do not agree; for (b), the second press was taken as a cancel, opened a dialog or found the first run ended (no other way lies inside the authorisation: the broadcast needs the third-party setting, which is PO-3); or, for (c), the system did not stop the run.
+~~~
+
+**Edit S-25. [U-073] `:213` — IC-8 (a): the "not conclusive" rule of the first part (S-9)**
+Old:
+~~~text
+**Not conclusive** (the second part only): the backup has not started
+~~~
+New:
+~~~text
+**Not conclusive** (the first part): the two copies of the database do not agree, the reading taken before the restart is missing, or the regular backup had not run once before it. **Not conclusive** (the second part): the backup has not started
+~~~
+
+**Edit S-26. [U-073] `:227` — Affected Code: a row for the test file of AC-24 (S-8)**
+Old:
+~~~text
+One of two new test files; AC-24 names the other |
+~~~
+New:
+~~~text
+One of two new test files |
+| The new test file of AC-24 (new; name and package fixed by the plan) | None. No test asserts which state WorkManager records for a cancelled or replaced run | The test of AC-24, written inside increment W; absent if the probe shows that it cannot be built |
+~~~
+
+**Edit S-27. [U-073] `:247` — Existing Behavior: the foreground service (S-8)**
+Old:
+~~~text
+`setForeground(..., FOREGROUND_SERVICE_TYPE_DATA_SYNC)` still starts (`BackupWorker.kt`). Shown by:
+~~~
+New:
+~~~text
+`setForeground(..., FOREGROUND_SERVICE_TYPE_DATA_SYNC)` still starts for a manual backup, Skip and a restore (`WorkerForeground.kt`), and automatic backups do not ask for it (U-075). Shown by:
+~~~
+
+**Edit S-28. [U-073] `:247` — Existing Behavior: what shows it (S-8)**
+Old:
+~~~text
+the stop rule and mutation re-run (AC-11), IC-6 (a scheduled run on a device).
+~~~
+New:
+~~~text
+the stop rule and mutation re-run (AC-11), the later tests (AC-23), the recorded states (AC-24, IC-7), IC-6 (a scheduled run on a device) and IC-8 (the regular backup after a restart).
+~~~
+
+**Edit S-29. [U-073] `:264` — Verification step 6: the file allowed at L0 (M-2)**
+Old:
+~~~text
+L0: only the new test file (and the story's records), no change
+~~~
+New:
+~~~text
+L0: only the new test file of AC-9 (and the story's records), no change
+~~~
+
+**Edit S-30. [U-073] `:264` — Verification step 6: the files allowed at W (M-2)**
+Old:
+~~~text
+`app/src/main/AndroidManifest.xml` (the one comment line) and `gradle/verification-metadata.xml`; run the gates;
+~~~
+New:
+~~~text
+`app/src/main/AndroidManifest.xml` (the one comment line), `gradle/verification-metadata.xml` and the new test file of AC-24 (absent if AC-24's probe shows that the test cannot be built); run the gates;
+~~~
+
+**Edit S-31. [U-073] `:264` — Verification step 6: the tests of the stop rule (M-2)**
+Old:
+~~~text
+read the stop-rule result: run the BUG-022 cancellation tests, then
+~~~
+New:
+~~~text
+read the stop-rule result: run the BUG-022 cancellation tests and the 19 tests of U-074 (AC-23), then
+~~~
+
+**Edit S-32. [U-073] `:267` — Verification step 9: the new test file (M-2)**
+Old:
+~~~text
+lists only the new test file, if the plan adds any, and no existing test;
+~~~
+New:
+~~~text
+lists only the new test file of AC-24, if the plan puts it in this folder, and any other the plan adds, and no existing test;
+~~~
+
+**Edit S-33. [U-073] `:282` — Platform Work Breakdown, Android row (S-8)**
+Old:
+~~~text
+| Android (Gradle dependency lines, one new Robolectric test, dependency verification, evidence) |
+~~~
+New:
+~~~text
+| Android (Gradle dependency lines, two new Robolectric tests (AC-9, AC-24), dependency verification, evidence) |
+~~~
+
+**Edit S-34. [U-073] `:284` — Platform Work Breakdown, device row (S-8)**
+Old:
+~~~text
+| Device checks | IC-3 to IC-6 on `Pixel_9_Pro`: the part inside the authorisation is run; the PO-3 part only if decided. Never
+~~~
+New:
+~~~text
+| Device checks | IC-3 to IC-6 on `Pixel_9_Pro`: the part inside the authorisation is run; the PO-3 part only if decided. IC-7 and IC-8 on the same emulator. Never
+~~~
+
+**Edit S-35. [U-073] `:285` — Platform Work Breakdown, review row (S-8)**
+Old:
+~~~text
+Code review of the build-file diffs and the new test; QA runs
+~~~
+New:
+~~~text
+Code review of the build-file diffs and the two new tests; QA runs
+~~~
+
+**Edit S-36. [U-073] `:339` — Estimation Guidance: the new test classes (S-8)**
+Old:
+~~~text
+ten version tokens and one new test class; the weight
+~~~
+New:
+~~~text
+ten version tokens and two new test classes; the weight
+~~~
+
+**Edit S-37. [U-073] `:368` — Implementation Notes: the device criteria (S-8)**
+Old:
+~~~text
+the plan splits each device criterion (IC-3 to IC-6) into the part
+~~~
+New:
+~~~text
+the plan splits each of the device criteria IC-3 to IC-6 (IC-7 and IC-8, added by CR-018, need no PO-3 part: the third-party setting is not used and no restore is started for them) into the part
+~~~
+
+**Edit S-38. [U-073] `:391-393` — Implementation Notes, "Alignment audit" (S-10)**
+Old:
+~~~text
+because every finding was a text correction with a stated fix.
+
+## Review Findings
+~~~
+New:
+~~~text
+because every finding was a text correction with a stated fix. **Added 2026-12-22 (CR-018, Amendment 1; ruling 125):** the criteria AC-23, AC-24, IC-7 and IC-8 were added by CR-018 after this audit. They are checked by the contract-verification gate of this story's plan, not by a new alignment audit; `alignment_audit: passed` in the frontmatter speaks of the criteria before them.
+
+## Review Findings
+~~~
+
+### Close-out edits: one restated, three new
+
+The restated X-5a supersedes the one above, because C-49 changes the line it deletes. X-9 is applied when U-077 closes, X-7 and X-8 when
+U-083 closes. If U-083 was built with another name for the operation, X-7 and X-8 take that name.
+
+**Close-out X-5a. [CNTR-004] when U-083 closes — The list of open code: item K-4 (restated; supersedes the X-5a above)**
+Old:
+~~~text
+> - **K-4, until story U-083:** `cancelWaitingAutomatic()` does not exist. `App` answers every settings event with `cancelAll()`, also while auto backup is off, whether the user switched it off or an app update emitted the event. That leaves a waiting `INCOMING` backup in place and stops a running regular one. `BackupWorker` does not read the setting when it starts. Affected here: the cancellation block of the interface, the net-new operations in "Surface provenance", "Cancelling" below the unique-name table, "Current version" and "Backward compatibility" (both name the operation as added), and Rules 4b and 7.
+~~~
+New: (line deleted)
+
+**Close-out X-7. [CNTR-004] when U-083 closes — Caller note: `App` calls the new operation**
+Old:
+~~~text
+`App` (`cancelAll`, `scheduleRegular`, `scheduleContentTrigger`)
+~~~
+New:
+~~~text
+`App` (`cancelAll`, `scheduleRegular`, `scheduleContentTrigger` and, since story U-083, `cancelWaitingAutomatic`)
+~~~
+
+**Close-out X-8. [CNTR-004] when U-083 closes — Notes, "Port javadoc"**
+Old:
+~~~text
+the javadoc names ten operations. Story U-083 adds the eleventh, `cancelWaitingAutomatic()`, and sets the count and the contract version the javadoc names to those of v5.
+~~~
+New:
+~~~text
+the javadoc names eleven operations and contract version 5 (story U-083 added `cancelWaitingAutomatic()`).
+~~~
+
+**Close-out X-9. [CNTR-004] when U-077 closes — Caller note: the SMS-received receiver**
+Old:
+~~~text
+`SmsBroadcastReceiver` also calls `scheduleIncoming` until story U-077 deletes it; it is not delivered its broadcast.
+~~~
+New:
+~~~text
+`SmsBroadcastReceiver`, which also called `scheduleIncoming` and was not delivered its broadcast, was deleted by story U-077.
+~~~
+
+With these there are 18 close-out edits. In order: X-1a, X-1b (U-076); X-2a to X-2i, X-9 (U-077); X-4 (U-081); X-5a, X-7, X-8 (U-083); X-5b
+(the last of the four); X-6 (U-073).
+
+### Changes to obligations elsewhere in this record
+
+- **U-077**, "What each story must cite": at its close also X-9.
+- **U-083**, the same list: at its close the restated X-5a, X-7, X-8 and X-5b.
+- **U-073:** S-19 to S-38 are added to S-0 to S-18. The rule for X-6 is unchanged; case (b) of IC-7 can well end as "not conclusive", and
+  X-6 then names that case as not observed.
+- **Edit counts:** 123 edits in seven files: CNTR-004 50, CNTR-005 2, CNTR-006 2, DES-005 21, DES-014 5, REQ-005 4, U-073 39.
+
+### Applier's check, extended
+
+This script replaces modes `applied` and `closeout` of the first one. Read-only; saved as `cr018_check_a1.py` in a folder outside the
+repository and run from there with `python -I cr018_check_a1.py <repository>`. It expects the state before the first close-out edit.
+
+```python
+"""CR-018 with Amendment 1: check. Read-only. From a folder outside the repository:
+   python -I cr018_check_a1.py <repository path>
+Builds the expected files in memory (commit 9d4e48bf, the 93 edits, then the edits of Amendment 1), compares
+them with the working tree, counts every old and new text, and applies the open close-out edits in memory."""
+import os, re, subprocess, sys
+repo, base = os.path.abspath(sys.argv[1]), '9d4e48bf'
+if os.path.normcase(os.getcwd()).startswith(os.path.normcase(repo)):
+    sys.exit('stop: the current directory is inside the repository')
+REC = 'sdlc/artifacts/build/change-records/CR-018-cntr-004-v5-cancellation-waiting-backups-retry-cap.md'
+def disk(p): return open(os.path.join(repo, p), 'rb').read().decode('utf8').replace('\r\n', '\n')
+rec = disk(REC)
+paths = dict(re.findall(r'^\| `([A-Z]+-\d+)` \| `(sdlc/[^`]+)` \|', rec, re.M))
+def blocks(prefix):
+    return re.findall(r'^\*\*' + prefix + r'([A-Z]-\d+[a-z]?)\. \[([A-Z]+-\d+)\][^\n]*\*\*\nOld:\n~~~text\n(.*?)\n~~~\n'
+                      r'(?:New:\n~~~text\n(.*?)\n~~~|New: \(line deleted\))', rec, re.M | re.S)
+first = blocks('')
+edits, close = [r for r in first if r[0][0] != 'X'], {r[0]: r for r in first if r[0][0] == 'X'}
+more = blocks('Edit '); close.update({r[0]: r for r in blocks('Close-out ')})
+now = {k: disk(p) for k, p in paths.items()}
+want = {k: subprocess.check_output(['git', '-C', repo, 'show', base + ':' + p]).decode('utf8').replace('\r\n', '\n')
+        for k, p in paths.items()}
+bad = amended = 0
+def fail(*a):
+    global bad; bad += 1; print('BAD', *a)
+for i, f, o, n in edits + more:
+    if want[f].count(o) != 1: fail(i, f, 'old at its turn:', want[f].count(o))
+    want[f] = want[f].replace(o, n)
+for k in paths:
+    if now[k] != want[k]: fail(k, 'differs from the expected text')
+for i, f, o, n in edits:
+    final = n
+    for _, g, p, q in more:                       # an amended new text is expected in its amended form
+        if g == f and p in final: final = final.replace(p, q)
+    amended += final != n
+    if (now[f].count(o), now[f].count(final)) != (0, 1): fail(i, f, 'old, new:', now[f].count(o), now[f].count(final))
+for i, f, o, n in more:
+    if (now[f].count(o), now[f].count(n)) != (0, 1): fail(i, f, 'old, new:', now[f].count(o), now[f].count(n))
+order = ('X-1a X-1b X-2a X-2b X-2c X-2d X-2e X-2f X-2g X-2h X-2i X-9 X-4 X-5a X-7 X-8 X-5b X-6').split()
+if sorted(order) != sorted(close): fail('close-out ids', sorted(close))
+for i in order:
+    _, f, o, n = close[i]
+    if now[f].count(o) != 1: fail(i, f, 'old at its turn:', now[f].count(o))
+    now[f] = now[f].replace(o, n) if n else now[f].replace(o + '\n', '')
+print('edits', len(edits), '(amended', str(amended) + ') amendment', len(more), 'close-out', len(order), 'bad', bad)
+sys.exit(1 if bad else 0)
+```
+
+Expected: `edits 93 (amended 8) amendment 30 close-out 18 bad 0`, exit code 0. "Amended" counts the earlier edits whose new text the
+amendment changes; for them the amended text must occur once.
 
 ---
 
@@ -1799,13 +2264,15 @@ The five questions of the first draft are answered by the orchestrator (2026-12-
 
 ### Fix Order
 
-1. [x] Orchestrator: rulings on Q-1 to Q-5 (ruling 123); no edit is dropped. [ ] Approval of this record
-2. [ ] CNTR-MODERNIZATION-004: C-0 to C-45 — ROOT FIX
-3. [ ] DES-MODERNIZATION-005: D-0 to D-18; DES-MODERNIZATION-014: E-0 to E-2; CNTR-MODERNIZATION-005: B-0, B-1; CNTR-MODERNIZATION-006: N-0, N-1
-4. [ ] REQ-MODERNIZATION-005: R-0, R-1; story U-073: S-0 to S-18
-5. [ ] The applier's check, mode `applied`, and the searches below it
-6. [ ] Design Auditor: independent check of the applied text, for sentences elsewhere that contradict version 5; findings become an amendment of this record
-7. [ ] Close-out edits, each when its story closes: X-1 (U-076), X-2 (U-077), X-4 (U-081), X-5 (U-083), X-6 (U-073)
+1. [x] Orchestrator: rulings on Q-1 to Q-5 (ruling 123); no edit is dropped. [x] Approval of this record (2026-12-22)
+2. [x] CNTR-MODERNIZATION-004: C-0 to C-45 — ROOT FIX
+3. [x] DES-MODERNIZATION-005: D-0 to D-18; DES-MODERNIZATION-014: E-0 to E-2; CNTR-MODERNIZATION-005: B-0, B-1; CNTR-MODERNIZATION-006: N-0, N-1
+4. [x] REQ-MODERNIZATION-005: R-0, R-1; story U-073: S-0 to S-18
+5. [x] The applier's check, mode `applied`, and the searches below it
+6. [x] Design Auditor: independent check of the applied text (`evidence/CR-018-applied-text-check.md`): FAIL on M-1 and M-2; findings taken up by Amendment 1
+7. [x] Amendment 1: C-46 to C-49, D-19, D-20, E-3, E-4, R-2, R-3, S-19 to S-38
+8. [ ] Delta check of Amendment 1 and of the close-out edits
+9. [ ] Close-out edits, each when its story closes: X-1 (U-076), X-2 and X-9 (U-077), X-4 (U-081), X-5, X-7 and X-8 (U-083), X-6 (U-073)
 
 ---
 
@@ -1830,7 +2297,7 @@ and 5: text only.
 
 ### The script
 
-Read-only. Save it as `cr018_check.py` in a folder outside the repository and run it from there. It reads the edits from this record,
+(For the files as they stand after Amendment 1, use the script of that amendment; mode `head` below stays valid.) Read-only. Save it as `cr018_check.py` in a folder outside the repository and run it from there. It reads the edits from this record,
 so the texts exist only once.
 
 ```python
@@ -2023,17 +2490,20 @@ Close-out edits:
 
 ### Changes Made
 
-None yet. The record is not approved.
+The 93 edits of this record, on `9d4e48bf` ("Applied 2026-12-22"), and the 30 edits of Amendment 1 ("Amendment 1 applied 2026-12-22"). The
+close-out edits are open.
 
 ### Verification Evidence
 
-To be added by the applier.
+The counts of both runs are in the two "applied" sections at the end. Independent check:
+`sdlc/artifacts/build/change-records/evidence/CR-018-applied-text-check.md`.
 
 ### Commit Traceability
 
 | Commit | Date | Branch | Scope | Author |
 |--------|------|--------|-------|--------|
-| | | | | |
+| `2893e6a0` | 2026-12-22 | sdlc/modernization-plan | The 93 edits in the seven files, and this record | Orchestrator (text by the Requirements Analyst) |
+| (to be added by the orchestrator) | | sdlc/modernization-plan | Amendment 1: five files, and this record | |
 
 ---
 
@@ -2096,8 +2566,8 @@ To be added by the applier.
 
 ## Applied 2026-12-22
 
-The 93 edits were applied to the working tree on commit `9d4e48bf8a53fb5f4df389dd99eb58a0e85ec166`, in the order of this record. Nothing was
-committed or staged. This section replaces the words "not approved, nothing applied" in Metadata and "None yet" under Execution.
+The 93 edits were applied to the working tree on commit `9d4e48bf8a53fb5f4df389dd99eb58a0e85ec166`, in the order of this record. The
+orchestrator committed them afterwards as `2893e6a0`.
 
 | File | Edits | Lines before | Lines after | Line endings, before and after |
 |------|-------|--------------|-------------|--------------------------------|
@@ -2114,3 +2584,35 @@ committed or staged. This section replaces the words "not approved, nothing appl
 - **Frontmatter:** loads as YAML in all seven files. Only `change_records` changed, and in U-073 also `dependencies` and `related_items`.
 - **Close-out edits X-1a to X-6 are open.** The old text of 14 of the 15 occurs once. X-5b counts 0, as intended: its old text appears only
   when no item is left in the list. Applying all close-out edits in memory, in order, finds each old text once, X-5b included.
+
+---
+
+## Amendment 1 applied 2026-12-22
+
+The 30 edits of Amendment 1 were applied to the working tree on the text committed as `2893e6a0`. The five files had no uncommitted
+change before. The orchestrator commits the result.
+
+| File | Edits | Lines before | Lines after | Line endings, before and after |
+|------|-------|--------------|-------------|--------------------------------|
+| CNTR-MODERNIZATION-004 | 4 | 489 | 489 | CRLF only |
+| DES-MODERNIZATION-005 | 2 | 535 | 536 | CRLF only |
+| DES-MODERNIZATION-014 | 2 | 2287 | 2288 | LF only |
+| REQ-MODERNIZATION-005 | 2 | 93 | 93 | LF only |
+| Story U-073 | 20 | 400 | 401 | LF only |
+
+- **Extended check:** `edits 93 (amended 8) amendment 30 close-out 18 bad 0`. All seven files equal the text at `9d4e48bf` with the 123
+  edits applied, apart from line endings. Every old text occurs 0 times. Every new text occurs once, eight of them in their amended form.
+- **Close-out edits:** all 18 are open, and each finds its old text once when they are applied in memory in the order given.
+- **Frontmatter:** unchanged by the amendment in all seven files; it loads as YAML.
+- **Still to do:** the delta check of this amendment, and the orchestrator's commit.
+
+## After the re-check (2026-12-22, orchestrator)
+
+The independent check of the applied text (`sdlc/artifacts/build/change-records/evidence/CR-018-applied-text-check.md`) failed the first application on two passages (M-1, M-2) and passed after Amendment 1: all 123 edits are in place, the 18 close-out edits apply in order, and no must-fix item remains. Its four remaining points are settled as follows.
+
+- **T-1** (story U-073, IC-7 (b): "no other way lies inside the authorisation"): corrected by a dated note in the story: the way BUG-035 item 1 describes (opening the main screen with the extra it trusts) also starts a manual backup; the story's plan decides which way the device step uses, and says that the fix of BUG-035 will remove that way.
+- **T-2** (story U-073, SC-9: "Each device criterion is split in two"): corrected by the same note: IC-7 and IC-8 have no part that waits for the product owner.
+- **T-3** (no check script for the time of the close-outs): accepted as it is. Whoever applies a close-out edit checks that edit alone: its old text occurs exactly once before, its new text exactly once after. The bullet that points to the superseded mode of the script is read with this sentence.
+- **T-4** (this record's own row for S-12): Record 35 of the decision appendix exists, with rulings 122 to 126.
+
+The record is set to implemented. The close-out edits X-1a to X-9 stay open and are applied by the orchestrator when their stories close.
