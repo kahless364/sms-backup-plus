@@ -68,6 +68,7 @@ Story U-075 (the fix for BUG-029) made automatic backups run as ordinary backgro
 - The workers post no notification at the end of a run or on an error; their only notification is the foreground one, which automatic runs no longer have (the product owner's decision of 2026-12-22: automatic backups run quietly).
 - The main screen observes only work started from the screen, and the status display drops states of background types unless they are errors that reach it; the security review reads that an automatic `Result.failure` (for example a failed login) reaches no screen.
 - The "last backup" text shows the date of the newest backed-up message, not when the last run happened or how it ended.
+- **Added 2026-12-22 (depth-check gate of story U-082's plan, recommendation S-3):** a manual backup is affected too in one case. After story U-082, a backup whose SMS query fails backs up no SMS in that run and still succeeds (ruling 92); the screen then shows "Done" and "There were no items to backup", which the user reads as "nothing new". Whatever is decided for Q-2 should cover this message as well.
 - Silent failure of automatic runs is older than U-075. **Whether a failed automatic backup should raise a notification is a decision of the product owner** (question Q-2).
 
 ### Item 5: no test notices if the Android version check in the foreground helper is removed (code L-1, QA information)

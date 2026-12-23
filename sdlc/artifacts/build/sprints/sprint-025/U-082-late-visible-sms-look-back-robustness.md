@@ -1,6 +1,6 @@
 ---
 type: story
-status: planned
+status: in-progress
 sprint: '025'
 artifact_type: user-story
 priority: medium
@@ -43,7 +43,7 @@ title: A failed SMS query is no longer taken for "no SMS", Skip fails cleanly wh
 pipeline: ''
 domain: modernization
 requirement_source: bug:BUG-031
-updated_at: '2026-12-23T00:42:39.679Z'
+updated_at: '2026-12-23T02:22:28.745Z'
 ---
 
 # U-082: A Failed SMS Query Is No Longer Taken for "No SMS", Skip Fails Cleanly When It Cannot Read the Phone's Messages, and the Look-Back Closes Every Cursor It Opens
@@ -229,6 +229,23 @@ None. No port, scheduler, preference key or stored format changes.
 
 ## Implementation Notes
 <!-- Added by agents during build -->
+
+**Orchestrator notes, 2026-12-22 (ruling 132; decision appendix, Record 37): rulings on the plan's scope concerns.**
+
+- **AC-12 is read with AC-11 (the plan's SC-1).** AC-12 words the second look for the marker as a check inside `seedSmsBackupRecord`; an existing lock test calls that method with the marker present and must pass unedited (AC-11). In the planner's simulation the check inside the method lost 150 of 600 record entries in that test. The check is therefore made in a small method beside it, under the record's lock, as IC-1 allows. AC-12 is met when two overlapping first runs seed once, shown by its test.
+- **"The first backup after the upgrade" (REQ-MODERNIZATION-020 AC-18)** is read, after a failed seeding, as the first backup whose seeding works (SC-2).
+- **Planned size (SC-3):** 17 tests, 12 failure injections, nine re-runs of story U-070's injections, 26 Gradle runs in two sessions. The nine re-runs stay: this story edits the file they anchor in.
+- **Two injections change the reaction to a failure, not the query call,** because the direct form does not compile (SC-4).
+- **Edits and injections are applied by the plan's two embedded tools and checked against file hashes,** not made by hand (SC-5). The tools write only the files the plan lists.
+
+**Plan gates (2026-12-22): plan review PASS, contract verification PASS, depth check PASS with recommendations, all at iteration 1; Amendment A1 takes the recommendations and observations and changes text and commands only (every embedded file, the nine edits and the 21 injections are byte-equal to iteration 1).** Binding on the developer in addition to the plan's text:
+
+- **Start:** the commit that closes story U-083. The plan's first step re-checks every old text; a mismatch is a stop for a re-anchoring amendment.
+- **Planned size:** nine edits in two production files, 17 tests (15 fail first; one on a real in-memory database), 12 failure injections and nine re-runs of story U-070's, 26 Gradle runs in two sessions, both in the work folder session 1 created.
+- **The real-database test decides one platform fact:** whether reading a binary date as a number throws. If it does not, the plan's row for it stops the build at the first test step; the Skip fix is then re-planned, not adapted.
+- **Known and accepted in this story:** after a failed window query the run backs up no SMS, keeps the watermark, uploads MMS and calls, and succeeds (ruling 92); the only trace is a warning in the log, and a manual backup then shows "Done" and "There were no items to backup" (handed to BUG-032, item 4). After a failed seeding an SMS that becomes visible before the next seeding run can be missed.
+- **Not in this story, handed to story U-084:** a provider that dies between two pages of rows (BUG-031, item 11); a read error during the seed's rows; looking for the marker again after a failed seeding.
+- **After this story's commit, not before,** the orchestrator applies two document corrections the contract check asked for: a dated note in REQ-MODERNIZATION-020 on "the first backup after the upgrade", and design D14's stop rule excluding runs that log a failed query.
 
 ## Review Findings
 <!-- Summarized from workspace artifacts -->

@@ -393,6 +393,8 @@ Alignment audit: iteration 1 FAIL (four points where the criteria had not taken 
 
 **Orchestrator note, 2026-12-22 (change record CR-018, "After the re-check", points T-1 and T-2).** (1) IC-7 (b) says no other way to start the replacing run lies inside the authorisation. There is one more: opening the main screen with the extra it trusts starts a manual backup when the permissions are granted (BUG-035, item 1). The plan decides which way the device step uses; the fix of BUG-035 will remove that way, so a step that relies on it says so. (2) SC-9's sentence "Each device criterion is split in two" does not hold for IC-7 and IC-8, which have no part that waits for the product owner.
 
+**Orchestrator note, 2026-12-22 (ruling 134; decision appendix, Record 39): a hand-over from story U-071.** Since the Android Gradle Plugin 9.5.2, lint skips the two checks shipped in `lifecycle-runtime-ktx` 2.6.2 (`UnsafeLifecycleWhenUsage`, `RepeatOnLifecycleWrongUsage`) and reports `ObsoleteLintCustomCheck` once. After this story raises the Lifecycle libraries, the plan shows by a lint run that `ObsoleteLintCustomCheck` is gone and that the two checks run again, and lists any finding they then report (a finding of severity error is a stop for a ruling, not something to suppress).
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
 

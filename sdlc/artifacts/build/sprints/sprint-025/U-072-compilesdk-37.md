@@ -260,6 +260,8 @@ None is created or revised by this story, and none is changed by a compile-level
 - **Commits (SC-6):** confirmed (Record 17), as for U-068: one local commit per increment by explicit path, no push, no amend; the orchestrator pushes after the reviews.
 - **SDK platform (SC-3):** `platforms/android-37.0` is installed in the SDK directory (the story's finding), so the start condition on the platform is met unless that changes; nothing is downloaded for it.
 
+**Orchestrator note, 2026-12-22 (ruling 134; decision appendix, Record 39): the lint state this story starts from.** Since the Android Gradle Plugin 9.5.2 (story U-071, increment I3) lint reports one finding it did not report before, `ObsoleteLintCustomCheck`: the lint checks shipped in `lifecycle-runtime-ktx` 2.6.2 do not work with the newer lint, so `UnsafeLifecycleWhenUsage` and `RepeatOnLifecycleWrongUsage` are skipped; and one `UseKtx` hint fewer (the one in `di/MailModule.kt`; cause not established). Totals are as before (33 errors, 18 filtered, 8 baseline entries not found). The plan of this story takes its lint baseline from the state at its start and lists these two points among the differences it inherits; the skipped checks are not this story's to repair (story U-073 raises the library).
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
 
