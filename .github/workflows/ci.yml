@@ -26,9 +26,9 @@ jobs:
           distribution: 'temurin'
 
       # AGP 9.5 needs Build Tools 36.0.0, its minimum and default (this step guards against runner-image drift).
-      - name: Install Android SDK Build Tools 36.0.0
+      - name: Install Android SDK Build Tools 36.0.0 and platform android-37.0
         run: |
-          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "build-tools;36.0.0"
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "build-tools;36.0.0" "platforms;android-37.0"
 
       - name: Cache Gradle wrapper
         uses: actions/cache@v6

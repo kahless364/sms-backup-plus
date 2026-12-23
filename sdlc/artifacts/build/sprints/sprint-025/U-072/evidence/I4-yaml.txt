@@ -1,0 +1,10 @@
+PyYAML 6.0.2
+steps 7
+name Checkout | uses actions/checkout@v7 | run 
+name Set up JDK 25 | uses actions/setup-java@v6 | run 
+name Install Android SDK Build Tools 36.0.0 and platform android-37.0 | uses None | run "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "build-tools;36.0.0" "platforms;android-37.0"
+name Cache Gradle wrapper | uses actions/cache@v6 | run 
+name Cache Gradle caches | uses actions/cache@v6 | run 
+name Run tests, lint, coverage report, and release assembly | uses None | run ./gradlew test lint jacocoTestReport assembleRelease
+name Enforce coverage gate (jacocoTestCoverageVerification) | uses None | run ./gradlew :app:jacocoTestCoverageVerification
+runs-on ubuntu-22.04

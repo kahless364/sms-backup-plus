@@ -1,10 +1,10 @@
 ---
 artifact_type: implementation-log
 story_id: "U-072"
-verdict: ""                        # set at the story's last increment, S3-I4
+verdict: "PASS"
 agent: "Developer"
-timestamp: "2026-12-23T18:47:30Z"
-files_changed: 5                  # S3-I1 1, S3-I2 1, S3-I3 3
+timestamp: "2026-12-23T18:55:17Z"
+files_changed: 6                  # S3-I1 1, S3-I2 1, S3-I3 3, S3-I4 1
 files_created: 0
 tests_added: 0
 tests_passing: 879
@@ -526,3 +526,74 @@ Runtime Claims: none about the app. The probe's figures are a measurement, with 
 Rows fired in S3-I3: none.
 
 Next step: S3-I4 step 1 (edit E4). The commit of S3-I3 is named in the entry of S3-I4.
+
+### S3-I4 (the commit of S3-I3 is `d155b053`)
+
+**Step 1, E4:** `.github/workflows/ci.yml` `c6798aea…` to `357f249a473d914581c55f1c9ec725edea3ca898`, as planned; numstat `2 2`; the step's name and its command, nothing else.
+
+**Step 2, parse (`I4-yaml.txt`):** PyYAML 6.0.2, 7 steps; the third is "Install Android SDK Build Tools 36.0.0 and platform android-37.0" with both packages; actions `@v7`, `@v6`, `@v6`, `@v6`; both `./gradlew` commands unchanged; `ubuntu-22.04`.
+
+| Run | Command | Started | Seconds | Result |
+|-----|---------|---------|---------|--------|
+| `I4-ci` | `clean test lint jacocoTestReport assembleRelease` | 18:48:07 | 170 | `net=ok exit=0` |
+| `I4-ci2` | `:app:jacocoTestCoverageVerification` | 18:51:11 | 13 | `net=ok exit=0` |
+| `I4-gates` | `clean`, the four gates, `:app:jacocoTestReport` | 18:51:34 | 153 | `net=ok exit=0` |
+
+**Step 3, parity run (AC-9; ruling 163: without `--continue`; evidence `I4-ci-parity.txt`, `I4-ci-coverage.txt`, `I4-lint-ids.txt`):**
+
+| Workflow task | Result |
+|---------------|--------|
+| `test` | green: `:app:testDebugUnitTest` 881 tests, 0 failures, 0 errors, 2 skipped; `:k9mail-vendored` has no tests (`NO-SOURCE`) |
+| `lint` | green in `:app`, `:k9mail-vendored`, `:metadata`; `Lint found no new issues (and 51 errors filtered by baseline lint-baseline.xml)`, 51 entries in the file |
+| `jacocoTestReport` | green; it also ran the coverage verification |
+| `assembleRelease` | green in both modules |
+| `:app:jacocoTestCoverageVerification` | green; every task up to date, because the first command had already run it. The workflow has the same order |
+
+The workflow has no `clean`, because its checkout is new. `sdkmanager` was not run, so that the runner accepts the platform's package name is not shown. **The hosted run is "not reached"** (item PO-B: it needs a pull request, the owner's decision); no CI result is claimed.
+
+**Step 4, final gate:** 881 tests, 0 failures, 0 errors, 2 skipped; `cov-floors-exit=0`; `cov-diff exit=0`; `activity` 198 (bound 188), `preferences` 448; 452 class lines; Kotlin 31 warnings, nothing new; `javac-exit=0`. Comparison with S3-I3 (`I4-compare.txt`): **`bad=0 good=14`**;
+the only changed entry is the release APK's commit id (`c9b04929` to `d155b053`, `vcs-exit=0`).
+Debug SHA-256 `bfeda8140111cbf9ba27966a6b7d938d892270b2673e5a31e576b494a73521c6`, the same as at S3-I1, S3-I2 and S3-I3; release `cec155019df33a97d3cccbee75431f12c661501bda73711a92078523bee70870`.
+
+**Step 5, final checks (`I4-checks.txt`):** three subjects before this commit; exactly the six planned files; nothing before `forbidden-end`, `foreign-end`, `copies-end`; `app/build.gradle` differs from the start in E1's line only; 37, 24, 35, 1602; vendored module 35; no `buildToolsVersion`. Row D28 not fired.
+
+**Must hold:** the YAML parses and the parity run is recorded: yes.
+
+## Closing part
+
+- **Test count (AC-10):** 881 at `16b6148f` and 881 at `d155b053`; S3-I4 changes no test. `@Ignore` lines 2 and 2. JUnit totals and the case list equal S3-I0's. No floor was changed.
+- **Dependency verification (AC-11):** `gradle/verification-metadata.xml` is unchanged (`8659ed49`): no run stopped on a missing checksum, because no dependency version depends on the compile level, the platform comes from the SDK folder, and Robolectric fetches its jar outside Gradle (plan 4.5). No writer pass, no refresh.
+- **IC-1:** no signature changed, no site was fixed, no caller edited; it compiles at 37. **IC-2:** S3-I2 step 6, and again in the parity run. **IC-3:** the orchestrator's, optional; not run by the developer.
+- **Commits (AC-13):** `138d21c4` S3-I1, `6052d3e9` S3-I2, `d155b053` S3-I3; S3-I4's id is in the hand-off message and the close-out. S3-I0 made no commit. Nothing was pushed.
+- **Rollback:** all of the story's commits, newest first: `git revert --no-edit $(git log --format=%H --grep='^U-072 S3-' 16b6148f1daaf2c072f6c025685fe848d9ae21ae..HEAD)`, pushed normally; not S3-I1 alone, because a baseline refreshed at 37 must not stay on a build at 35.
+  It restores the start state, the red lint included. A later edit of the same lines makes a conflict, and the revert takes this log and the evidence out of the tree. The plan tried the method in a clone; it was not run on these commits.
+- **Gradle runs:** 18 as planned: 8, 4 and 6; no conditional run.
+- **Contract Adherence:** `integration_contracts` is empty. CNTR-MODERNIZATION-005: `BackupBroadcastReceiver` stays exported with its action (`app/src/main/AndroidManifest.xml:157`, unchanged by this story; packaged manifests checked at S3-I1, byte-equal since).
+- **Integration path:** `.github/workflows/ci.yml:31` installs the platform that `app/build.gradle:21` names; the other paths are in the entries above. No new code.
+- **Runtime Claims:** none by the story; no code of the app changed.
+
+### Debts
+
+- Gradle's 7 kinds of deprecation warnings and the 31 Kotlin warnings, all from before this story.
+- 51 baselined lint findings (the account is in S3-I2).
+- **Lint will not stay green by itself.** The plan (F14, Scope Concern 3, A1.4) says a new release of the Android plugin turns it red. Corrected by ruling 167: the baselined `AndroidGradlePluginVersion` finding is about the Gradle wrapper ("A newer version of Gradle than 9.9.2 is available: 9.9.4"), so a new **Gradle** release can turn lint and the CI step red without a change here.
+
+### Hand-overs
+
+- **Code review, security review, QA:** the D8 diagnosis (ruling 166, with its points not established); for S3-I1 against S3-I0 the accepted result is `bad=4 good=27`. For the security review the four trust-manager entries now hidden by the baseline (S3-I2). `code-location.md:8` holds the absolute path of the checkout (no user name), from before this story; the hygiene scan names it, and AC-12 does not allow the edit.
+- **U-073, lint cure** (plan A1.4, corrected by ruling 167): "Set `informational 'AndroidGradlePluginVersion', 'GradleDependency'` in the `lint { }` block of `app/build.gradle` and remove these ids' entries from `app/lint-baseline.xml`. The baselined entry names the newest Gradle version and stops matching when a newer one appears; then `warningsAsErrors` turns lint and the CI step red.
+  As informational findings they stay visible in the report. That `warningsAsErrors` leaves them alone is inferred; one lint run confirms it." The cure makes `sdlc/artifacts/engagement/code-location.md:82` untrue again; correct it in the same change.
+- **U-073, further:** `app/build.gradle:153` says WorkManager 2.9.1 is compatible with compileSdk 35; it is 37 now. After the Lifecycle raise `ObsoleteLintCustomCheck` and its baseline entry must be gone. If the baseline is regenerated before that, the cut of row D20 must be repeated. Watch for a library that refers to the removed fingerprint classes (plan F9).
+- **The targetSdk story, and whoever moves the Robolectric default:** at SDK 37 one class fails, `DefaultTrustedSocketFactoryJdkProviderTest` (11 cases), because Robolectric 4.18.1 refuses `LooperMode(LEGACY)` above SDK 36. It needs another way to a sandbox of its own, or a pinned level. The comment in `robolectric.properties` may then name the target level; `OldTargetApi`'s ignore in `app/lint.xml`; the target half of REQ-017 AC-2.
+- **Part B:** `--add-opens=java.base/jdk.internal.access=ALL-UNNAMED` was not needed by the cases of this suite that ran at SDK 37 on JDK 25.
+- **The owner's item on the first hosted run (PO-B):** it will probably stop at dependency verification, because the file lists AGP's `aapt2` for Windows only (inferred, not tested). The untested way is in the plan, A1.4.
+- **The documentation item:** `DEVELOPMENT.md:57` says targetSdk 29 (it is 35); `:60` to `:62` tell the reader to install platform 29 and Build Tools 29.0.2 (needed: `platforms;android-37.0`, `build-tools;36.0.0`).
+- **Whoever next edits `k9mail-vendored/build.gradle`:** its line 20 says its level 35 "matches host project"; false since S3-I1.
+
+### Not verified
+
+The hosted CI run and the `sdkmanager` step on a runner; the release APK on any device; the 11 TLS cases at SDK 37; the vendors' pages after 2026-11-21; the rollback on the real commits.
+
+Rows fired in session C: none. The lock-file rule was not used; the known coverage alternation was not seen. Gradle runs in session C: 6.
+
+Next step: none for the developer; the story goes to the reviews and QA.

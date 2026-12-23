@@ -1,0 +1,30 @@
+138d21c4 U-072 S3-I1: compileSdkVersion 37
+6052d3e9 U-072 S3-I2: lint baseline refreshed at compileSdk 37
+d155b053 U-072 S3-I3: Robolectric level recorded, documents name compileSdk 37
+.github/workflows/ci.yml
+DEVELOPMENT.md
+app/build.gradle
+app/lint-baseline.xml
+app/src/test/resources/robolectric.properties
+sdlc/artifacts/engagement/code-location.md
+changed-end
+forbidden-end
+foreign-end
+2	2	.github/workflows/ci.yml
+1	1	DEVELOPMENT.md
+1	1	app/build.gradle
+351	60	app/lint-baseline.xml
+4	4	app/src/test/resources/robolectric.properties
+2	2	sdlc/artifacts/engagement/code-location.md
+-    compileSdkVersion 35
++    compileSdkVersion 37
+21:    compileSdkVersion 37
+24:        minSdkVersion 24
+25:        targetSdkVersion 35
+26:        versionCode 1602
+20://   - compileSdkVersion raised from 25 to 35 (matches host project; no source changes).
+52:    compileSdkVersion 35
+203:        options.compilerArgs = ['-Werror', '-Xlint:unchecked']
+app/build.gradle:0
+build.gradle:0
+copies-end
