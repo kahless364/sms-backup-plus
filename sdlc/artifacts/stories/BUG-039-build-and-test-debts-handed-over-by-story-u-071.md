@@ -227,6 +227,12 @@ Items 1, 2, 6 and 9 are older than U-071 or follow from the versions as they are
 - **The app's sync log is nearly empty since story U-049:** 15 of the 18 unused strings now in the lint baseline are its messages; the only remaining writer is one line in `SmsBroadcastReceiver`, yet the setting and its viewer are still offered (code review R-3). Whether to restore the messages or remove the function is the owner's; it is put to them.
 - **If the tools of U-072 are reused** (`evidence/tools/check72.py`, `s72.sh`): four weak spots that did not affect that story (code review R-6): `baseline` accepts any entry of the same id in the same file as "changed"; the guard of `three` is satisfied by lint's own hint entries; `crcdiff` keeps one of two zip entries of the same name; `grun` returns the network check's result, so it succeeds when Gradle exits 1.
 
+**Added by the orchestrator on 2026-12-23, at the close of story U-077:**
+
+- **The app log now has no writer at all.** The addition of this date above says its only remaining writer is one line in `SmsBroadcastReceiver`; story U-077 removed that class. The setting "app log" and its viewer are still offered. Restoring the messages or removing the function is the owner's decision.
+- **A manifest entry without its class is caught by lint only** (U-077's injection; QA showed that `AppTest` passes in that state). Lint runs locally and in the CI workflow, which has not yet run on a hosted runner (item 6); a regenerated lint baseline could hide the finding.
+- **The tool `u077_check.py` (mode `log`) prints `RESULT clean` even when none of the expected lines appeared** (code review of U-077, R-3): read its counts, not that line, if it is reused.
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
 

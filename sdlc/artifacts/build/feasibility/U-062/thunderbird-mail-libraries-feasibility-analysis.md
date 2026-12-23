@@ -3185,3 +3185,25 @@ Recorder: Orchestrator.
 **Next in sprint 025:** story U-077 (the SMS-received receiver removed), whose plan is through its gates.
 
 Recorder: Orchestrator.
+
+### Record 63 — 2026-12-23 (story U-077 built, checked on a device and closed; BUG-044)
+
+**Story U-077** (the SMS-received receiver that never gets the system's broadcast is removed; the owner's decision, ruling 56; BUG-023). One commit, `8a06ef64`: the class, its manifest element, its enable/disable in the application class, its test and its mention in the scheduler port's javadoc are gone; the `RECEIVE_SMS` permission and the five other receivers stay. 913 to 909 tests (the removed class's four), 0 failures, 2 skipped; lint green with the same 51 baseline entries; no build file, dependency or resource changed. One injected fault (the manifest element put back without its class) is not noticed by the manifest merge and is reported by lint. Five Gradle runs by the developer, as planned; no repository refused.
+
+**Reviews and QA.** Code review and security review: pass with findings, nothing above low, no code change asked. The removal is complete; no incoming path is lost on any supported Android level (the receiver was not exported and required a permission that only the system's SMS sender holds); keeping the permission is right (the security review read in the platform's source that the default-SMS broadcast is sent only to an app that holds it). QA: pass, all 15 criteria, with its own gate, lint, manifests and APKs of both variants, and a repeat of the injection; with the fault applied the application's own unit test still passes, so lint is the one guard.
+
+**The device check (IC-3), on the Android 16 virtual device, passed in every step:** the build installs over one that had the receiver and starts and restarts without an error; no call names the removed component, and the system dropped its stored enabled state; an incoming test SMS was backed up with the app off screen (the content trigger 11 seconds after arrival, then the incoming run: success, one message uploaded). The device results rest on the orchestrator's record.
+
+| # | Subject | Question | Ruling | On whose recommendation | To reverse it |
+|---|---------|----------|--------|-------------------------|---------------|
+| 170 | U-077, the coverage of the `receiver` package at the start | The plan predicts 39 of 58 covered lines at the start and 18 of 32 after the deletion; the session measured 40 of 58 and stopped before any edit | The start figure is 40 of 58 and the figure after the deletion 19 of 32 (59.4 %, three lines above the unchanged floor 0.50): the committed evidence of the two stories before shows the same 40, and the cause is known since story U-071 (with Android Gradle Plugin 9.5.2 one more class-declaration line runs in the unit tests); the plan had an older story's figure. Any other figure at the end stops again. Nothing else of the plan depends on it. The build file's coverage comment is not edited in this story; the missing measurement goes to the documents record BUG-038 | Developer; orchestrator | Not applicable: an expectation of the plan |
+
+**At the close:** the contract's item K-2 is deleted and nine sentences in the contract, two designs and one requirement now say that the receiver was removed (close-out edits X-2a to X-2i and X-9 of change record CR-018, each applied where its text was found exactly once). Hand-overs are written into BUG-035 (another app can make the system ask for a permission through the main screen), BUG-038 (five stale texts), BUG-039 (the app log has no writer left; lint is the only guard against a manifest entry without its class) and the files of stories U-083 and U-073.
+
+**BUG-044 (new, low, ready), from the security review's finding on older code:** the browser sign-in to Google (offered in the settings as unsupported; the owner uses an app password) sends no `state` value and no PKCE challenge, and its redirect screen accepts an authorisation code from any sender. By reading: a forged code is dropped unless a sign-in is in progress, and backups would reach another mailbox only if, in addition, the authentication setting is the Google one. Also found: the sign-in probably cannot complete in full screen since an earlier story, and a linked Google account cannot be removed in the settings.
+
+**For the owner:** PO-E (BUG-023): should an incoming SMS start an automatic backup before a login is set or before the first backup has run; today it does, and the recommendation is to keep it; **it is not decided** (the plan and the log of U-077 cite it as decided: QA's finding). The app log: nothing writes to it any more, while the setting, the viewer and the README still offer it. BUG-044: remove or switch off the browser sign-in until a current Google sign-in is built, or repair it now.
+
+**Next in sprint 025:** story U-078 (the text of the incoming-backup delay corrected), whose plan is through its gates.
+
+Recorder: Orchestrator.

@@ -130,6 +130,8 @@ Not done. Item 1's extra is older than this engagement; item 2's retry path was 
 ## Implementation Notes
 <!-- Added by agents during build -->
 
+**Added by the orchestrator on 2026-12-23 (security review of story U-077, finding SR-2), to item 1:** the same extra that lets another app start a manual backup through the main screen also makes the system ask the user for any permission the app declares, `RECEIVE_SMS` included (`activity/MainActivity.java:526-532`, `:555-557`). Since story U-077 no receiver of the app needs that permission outside a restore.
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
 

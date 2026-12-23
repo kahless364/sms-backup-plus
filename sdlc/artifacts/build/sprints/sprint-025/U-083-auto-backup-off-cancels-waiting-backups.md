@@ -309,6 +309,8 @@ Sprint 025, after U-078 and before U-073 (ruling 82). Order by ruling 119: U-081
 
 This story's plan was written before U-076's change: it expects the scheduler at blob `bc397dda565d19272bb8b651b9103a384bfb32be`, which is the committed one, but the story's quoted lines have moved (`:398-432` is now `:488-522`), its planned test total (953) changes with these additions, and code review R-10 of U-076 (two v5 conditions the port's javadoc omits) belongs here. **The plan is amended by its author and passes its plan review again before the build.**
 
+**Orchestrator note, 2026-12-23 (story U-077 closed; QA's finding F-3):** no test covers the conditions in `App.rescheduleJobs()`, the method this story changes; `App.java` changed in U-077 (one line added, three removed, around the component toggles), so quoted lines may have moved. The plan's amendment (ruling 169) takes both into account.
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
 

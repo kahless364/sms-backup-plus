@@ -54,7 +54,7 @@ updated_at: '2026-11-21T08:45:43.427Z'
 > this design already follows: the count at the start of each story, and the configured floors.
 
 > Note added 2026-11-21 by CR-017 (no decision of this design changes). The SMS-received receiver
-> (`SmsBroadcastReceiver`) is not delivered `SMS_RECEIVED` and is to be removed by its own story (product owner's
+> (`SmsBroadcastReceiver`) was not delivered `SMS_RECEIVED` and was removed by story U-077 (product owner's
 > decision, decision appendix Record 20, ruling 56). Run R and its Design Validation row read only the
 > `BackupTriggerWorker` line. The behaviour-change row 37-5, the "Integration Contracts" argument for CR-015
 > and the D14 file list name the receiver as it was when they were written; they are history and are not edited.
@@ -1341,7 +1341,7 @@ picked up by the next backup after release, because its `date` is still above th
 MMS has its own watermark and is not named by the OTP pages (research §4.5: "standard SMS
 messages").
 
-The `SMS_RECEIVED` broadcast is also withheld for such a message; the app has no receiver for it that is delivered (the SMS-received receiver is to be removed by its own story (ruling 56), CR-017), so the content trigger is the only trigger concerned.
+The `SMS_RECEIVED` broadcast is also withheld for such a message; the app has no receiver for it (the SMS-received receiver was removed by story U-077; ruling 56, CR-017), so the content trigger is the only trigger concerned.
 That delays a trigger; it does not lose data. Restore's own provider reads are unaffected: during
 restore the app holds the default-SMS role, which is exempt. Restore does move the SMS watermark
 (above); BUG-021 handles that.
@@ -1370,8 +1370,8 @@ text evidence only.
 - **Appends.** The owner's permission for the appends from that device (PO-3).
 - **Account.** The owner's account is configured before M0a, with the password entered by the
   owner (PO-2(d); Record 14, row 3).
-- **Auto backup OFF during every counted run.** The SMS receiver is enabled, and the content trigger
-  scheduled, only when auto backup is on (`App.java:258`, `:376-383`). With auto backup off, no
+- **Auto backup OFF during every counted run.** The content trigger is scheduled
+  only when auto backup is on (`App.java`, `rescheduleJobs()`). With auto backup off, no
   backup starts except the manual ones the procedure runs, so each count belongs to one known run.
 - **The SMS watermark already exists.** One backup has already run (M0a), so the first-backup
   dialog is not shown at M1a.
@@ -1425,7 +1425,7 @@ This is the only evidence of the delay's length and jitter, which BUG-021's 6-ho
 (Record 14, row 10) relies on.
 
 **Run R, trigger at release (auto backup ON).** A second run of M1 with auto backup on, in which
-only the `BackupTriggerWorker` log lines are read (the SMS-received receiver is not delivered the broadcast and is to be removed by its own story (ruling 56), CR-017): around T0, and around
+only the `BackupTriggerWorker` log lines are read (the SMS-received receiver was removed by story U-077; ruling 56, CR-017): around T0, and around
 the release time found by Run T or after T0 + 3 h. No count is read in this run, because automatic
 backups move the watermark on their own. If Run R is not run, "trigger at release" is recorded as
 **not measured**.

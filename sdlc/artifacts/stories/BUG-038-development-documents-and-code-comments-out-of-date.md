@@ -225,6 +225,14 @@ Not done beyond the items: later stories changed versions, libraries and coverag
 - `sdlc/artifacts/engagement/code-location.md:8` holds the absolute path of one checkout (no user name); older than U-072 (its developer's hygiene scan).
 - `sdlc/artifacts/engagement/code-location.md:82` (written by U-072, ruling 167) becomes untrue again when the lint finding it names is cured.
 
+**Added by the orchestrator on 2026-12-23, at the close of story U-077 (texts that the removal of the SMS-received receiver left stale; the plan of U-077 accepted them, scope concern SC-6, and its code review added the fourth):**
+
+- `app/src/main/java/com/zegoggles/smssync/scheduler/BackupScheduler.java`: the port's javadoc still names `SmsBackupService`, which does not exist, and omits `BackupTriggerWorker`, the one caller of `scheduleIncoming()`.
+- `app/src/main/java/com/zegoggles/smssync/App.java`: the comment "Receivers remain enabled …" is not true for `BootReceiver`.
+- `app/build.gradle`, coverage Rule 11: the heading says "SMS/MMS/boot broadcast receivers" (the SMS-received receiver is gone), and the comment ends with story U-071's measurement (40 of 58 lines, six receivers); since U-077 the package has five receivers of the app and measures 19 of 32 lines (59.4 %), three lines above the floor 0.50 (ruling 170).
+- `README.md` still asks for the app log in bug reports; since U-077 nothing writes to that log (see BUG-039).
+- `sdlc/artifacts/engagement/endpoints.md:5` and `:53` say the OAuth client id is not in the repository; it is in `app/src/main/res/values/keys.xml:3` (BUG-044).
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
 

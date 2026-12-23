@@ -401,6 +401,8 @@ Alignment audit: iteration 1 FAIL (four points where the criteria had not taken 
 
 **Handed over by story U-076 at its close (2026-12-23). Not yet ruled into this story's criteria: the orchestrator rules each point when the story is planned.** The 32 tests of `WorkManagerSchedulerRegularBootTest` depend on WorkManager internals that must be read again for 2.12.0 (U-076's hand-over H-1, in its plan's section 10 item 2). Added by its code review (R-5): the completion barrier of tests T6, T9 and T31 assumes that the state write happens on the worker thread before the next task; in 2.12.0 the worker wrapper is a coroutine on the task dispatcher, so after the raise these three could fail, or fail only sometimes, for a harness reason. Added by BUG-043: in 2.12.0 an error thrown inside the app's worker factory is caught and gives a `FAILED` entry, which the app does not repair; the raise makes that state easier to reach. A failure of these tests across the raise is a library-behaviour question first.
 
+**Handed over by story U-077 at its close (2026-12-23):** every list of "nine self-mapped classes" copied from story U-071's evidence (its `receiver.SmsBroadcastReceiver` entry) has eight after U-077 removed that class.
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
 

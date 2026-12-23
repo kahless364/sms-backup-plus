@@ -1,6 +1,6 @@
 ---
 type: story
-status: in-progress
+status: done
 sprint: '025'
 artifact_type: user-story
 priority: medium
@@ -45,8 +45,9 @@ title: Remove the SMS-received receiver that never gets the system broadcast (th
 pipeline: ''
 domain: modernization
 requirement_source: cr:CR-017
-updated_at: '2026-12-23T04:00:15.265Z'
-current_build_phase: implementation
+updated_at: '2026-12-23T20:58:37.028Z'
+resolution: done
+updated_date: 2026-12-23
 ---
 
 # U-077: Remove the SMS-Received Receiver That Never Gets the System Broadcast, Keep RECEIVE_SMS and the Default-SMS Receiver, So That the Content Trigger Is the One Incoming Path in the Code as in the Contract
@@ -213,8 +214,35 @@ For QA. Gradle in a shell without `MSYS_NO_PATHCONV`, JDK 25 (`./gradlew --versi
 - **Coverage:** the `receiver` package is predicted at 18 of 32 lines (56.25 %) against its floor of 50 %; a failing floor is a stop, not a reason to add a test or lower the floor.
 - **The stored enabled-state record** of the removed component stays on Android 7 to 14 after an update and is dropped on Android 15 and 16 (read in the platform bytecode for 7.0, 8.0, 9, 10, 13 to 16; not read for 7.1, 8.1, 11, 12). It is harmless and cannot be cleaned up; the device check records what Android 16 does.
 
+**Orchestrator notes at the close, 2026-12-23 (decision appendix, Record 63; ruling 170).** The story is one commit, `8a06ef64`, on start commit `8dd46174` (the commit that closes story U-076).
+
+- **What went:** the class `SmsBroadcastReceiver`, its manifest element (nine lines), its enable/disable in `App`, its test (four cases; 913 to 909 tests, 0 failures, 2 skipped) and its mention in the port's javadoc. **What stays:** the `RECEIVE_SMS` permission (the security review read in the platform's source that `SMS_DELIVER` is sent only to an app that holds it, so the default-SMS receiver needs it during a restore) and the five other receivers. Lint is green with the same 51 baseline entries; no dependency, build file or resource changed.
+- **AC-8, the coverage of the `receiver` package (ruling 170):** the package was at 40 of 58 lines at the start, not the 39 the plan took from an older story (since Android Gradle Plugin 9.5.2 one more class-declaration line runs in the unit tests; the evidence of stories U-072 and U-076 shows the same 40). After the deletion it is 19 of 32 (59.4 %), three lines above the floor 0.50, which is unchanged; no test had to be added and no exclusion was made. `app/build.gradle` is not edited; the Rule 11 comment there ends with story U-071's measurement and lacks this one (handed to BUG-038).
+- **The injection J-1:** with the manifest element put back without its class, the manifest merge does not notice and lint fails with a `MissingClass` error that names the receiver. QA repeated it and also showed that `AppTest` passes in that state: lint is the one guard, and it runs locally and in the CI workflow, which has not yet run on a hosted runner.
+- **IC-3, the device check:** `evidence/IC3-emulator.txt`: on the Android 16 virtual device the build installs over one that had the receiver and starts and restarts cleanly; no call names the removed component, and the system dropped its stored enabled state; an incoming test SMS was backed up with the app off screen (the content trigger 11 s after arrival, then the incoming run: success, one message). The device results rest on the orchestrator's record.
+- **Incoming messages:** no path is lost. The receiver was not exported and required a permission only the system's SMS sender holds, and it was not delivered the broadcast; the content trigger carries incoming messages. The receiver's own two conditions (a login set, a first backup run) are not conditions of the trigger path and never were; whether they should be is the owner's open item PO-E (BUG-023, PO-2: recommended "keep as is"; **not decided**, although the plan and the log cite it as decided: QA's finding F-1).
+- **The app log has no writer left:** the removed class held its last one (code review R-1). The setting and the viewer are still offered and the README still asks for the log in bug reports. What to do with it is with the owner.
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
+
+**Closed 2026-12-23.**
+
+| Gate | Verdict | Report | Findings |
+|------|---------|--------|----------|
+| Code review | PASS WITH FINDINGS | `sdlc/artifacts/build/sprints/sprint-025/U-077/review-code.md` | No blocker; no code change asked. The removal is complete: nothing outside `sdlc/` names the class, its action or its toggle; the boot receiver is switched as before; no incoming path is lost on API 24 or later. R-1: the app log now has no writer at all. R-2: the list of stale texts misses the coverage rule's heading in `app/build.gradle`. R-3: the check tool's `RESULT clean` line alone proves little (the device check read the counts). R-4: lint is the guard, and no hosted CI run has passed on this toolchain yet. The close-out edits X-2a to X-2i and X-9 of CR-018 each find their text once |
+| Security review | PASS WITH FINDINGS | `sdlc/artifacts/build/sprints/sprint-025/U-077/review-security.md` | Nothing Critical, High or Medium. The removed receiver was not reachable by another app, so the removal closes no open way in; the ten exported components are the same before and after. Keeping `RECEIVE_SMS` is right. SR-1: the device log extract was narrowed as asked. SR-2 (older): another app can open the main screen with an extra that starts a manual backup or makes the system ask for a permission (BUG-035 item 1, with the `RECEIVE_SMS` point added). SR-3 (older): the browser sign-in sends no `state` and no PKCE challenge, and its redirect screen accepts a code from any sender (BUG-044) |
+| QA | PASS | `sdlc/artifacts/build/sprints/sprint-025/U-077/qa-results.md` | All 15 criteria met. Its own gate (909 tests), lint, manifests and APKs of both variants, and a repeat of the injection with a proven restore. F-1: the owner's item PO-E is cited as decided and is open. F-3: no test covers the conditions in `App.rescheduleJobs()` (to U-083, which changes that method). IC-3 judged met on the orchestrator's record |
+
+**Hand-overs recorded at close (orchestrator; decision appendix, Record 63):**
+
+- **Contract and documents:** the close-out edits X-2a to X-2i and X-9 of change record CR-018 are applied (CNTR-MODERNIZATION-004 item K-2 deleted; DES-MODERNIZATION-005, DES-MODERNIZATION-014 and REQ-MODERNIZATION-005 say the receiver was removed by this story).
+- **To the owner:** PO-E (should an incoming SMS start an automatic backup before a login is set or before the first backup has run; today it does); the app log.
+- **To BUG-038:** the stale texts the plan accepted (the port's javadoc still names a service that does not exist and omits the trigger worker; a comment in `App`; the coverage rule's heading and comment in `app/build.gradle`, with this story's measurement).
+- **To BUG-039:** the app log has no writer; lint as the only guard against a manifest entry without its class.
+- **To story U-083:** tests for the conditions in `App.rescheduleJobs()`.
+- **To story U-073:** every list of "nine self-mapped classes" copied from story U-071 has eight after this story.
+- **BUG-044** (new, low): the browser sign-in.
 
 ## Notes
 
