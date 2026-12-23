@@ -6,20 +6,105 @@ gate_id: "plan-review"
 checkpoint: plan-gate
 verdict: PASS
 iteration: 3
-amendment: "A3 correction (re-check, 2026-12-22)"
+amendment: "A4 (delta re-check, 2026-12-22, during implementation)"
 agent: "Solution Architect (separate instance, plan-review)"
-timestamp: "2026-12-22T23:29:27Z"
+timestamp: "2026-12-23T02:01:51Z"
 artifact_reviewed: "sdlc/artifacts/build/sprints/sprint-025/U-071/plan.md"
-base_commit: "e38da7202abb72a1f569a3d92b28769cfb7f035c"
+base_commit: "9bd8f37ec54b912b336f10b2cfe332d34a494672"
 blockers: 0
-observations: 1
+observations: 3
 ---
 
 # Gate Report: gate-result — U-071
 
 ## Gate: plan-review @ plan-gate
 
-## Verdict: PASS (iteration 3, A3 correction re-check)
+## Verdict: PASS (iteration 3, Amendment A4 delta re-check)
+
+## Summary (Amendment A4)
+
+I reviewed what changed since the A3 correction I passed. The plan is uncommitted, SHA-256 prefix `783b148583b50c4b`; HEAD is `9bd8f37e`. Scope is ruling 73. Scratch work ran in my own folder outside the repository; the clone used for the restore tests was a scratch clone.
+
+**Result.** The four points hold when run. I could not make the new distribution check pass falsely, and it changes nothing in the Gradle user home. No blocker is open; three low observations.
+
+**My own miss.** The check that stopped session A was in the plan I passed. In iteration 1 I accepted that the wrapper keeps the archive after unpacking and did not verify it, although other distributions were on this machine to look at.
+
+### Checks
+
+**1. `dist_proof.py`.** I extracted it (blob `9948d20580ff7729145509bc74f22dba3424ce46`, as stated), read it completely, and ran it with HEAD's wrapper jar, a properties file with the 9.9.2 lines, the developer's log and the installed 9.9.2:
+
+| Case | Result |
+|------|--------|
+| as in I1 step 4 (self-test row 1) | eight `OK`, `ALL OK`, exit 0; marker 01:45:55Z |
+| the work folder of an earlier run given again | `STOP: the work folder exists`, exit 1 |
+| properties file with another checksum and address | 2 `FAIL`, exit 1 |
+| log without the download line | 1 `FAIL`, exit 1 |
+| run times of another day | 1 `FAIL` on the marker, exit 1 |
+| no distribution folder | Python error, exit 1 |
+| a jar altered so that it ignores the checksum | 2 `FAIL`, exit 1 |
+| the same altered jar with its own hash given as the expected one | 1 `FAIL` (wrong sum accepted), exit 1 |
+
+- **Gradle user home:** the code writes only below its work folder and passes `-g <work>/…/home` to the wrapper. Listings of the 9.9.2 folder, of `dists` and of the home's top level were equal before and after all runs.
+- **D18** fires on the wrapper's own refusal, on any `FAIL` or `STOP`, and on any `proof-exit` other than 0. That includes a Python error or a timeout, so every other outcome is a stop. A missing archive is no longer a stop.
+- **Honesty:** the plan states that the archive's hash is not recomputed, that the pinned value at the time of the download rests on the log, that the marker alone proves nothing, and that Q-1's own source is not re-proven. My "no sum" run confirms the third point. Two smaller limits are not named (O-32).
+
+**2. The first attempt's evidence.**
+- The rename block gives `attempt1-kept-exit` 0 on the first run, 0 when repeated after a new file was written, and 1 when a file had been overwritten first.
+- No later step writes a `-attempt1` name.
+- AC-6 (g) is shown from the kept download log and `I1-dist-proof.txt`.
+- The I1 list expands to 93 different files, so 92 are staged if `gradlew` is unchanged.
+
+**3. `rs`.** Run on a scratch clone with all eight files:
+- Altered and restored: `rs-ok 8`, all hashes equal HEAD's, porcelain empty, the index clean, `gradlew` still 100755. `gradlew.bat`, `build.gradle` and the verification file come back CRLF, the others as HEAD's bytes.
+- The old command form left `app/build.gradle` listed as modified, as the plan says. `rs` also repairs a file that has HEAD's content with CRLF.
+- An unknown file and a file with a staged change are refused with 1, and the staged change is kept.
+- **The git command:** `git restore --staged --worktree` renews the index entry to HEAD's and stages nothing. Constraint 7 forbids other commands, 4.M rules out `git checkout`, and AC-17 (a) prescribes `git restore`. I judge the choice sound.
+- **A restore at the wrong moment:** `rs` cannot tell a wanted edit from an unwanted one, and it prints `rs-ok` either way. I checked every place that calls it: each is a stop row, a step that re-applies the edit afterwards, or VMP step 1, which names only the verification file. A lost edit would also show in CK's numstat. No finding.
+- **4.M** (self-test row 10): both restore forms give HEAD's hash and an empty porcelain line.
+
+**4. The probe.**
+- The android-35 `Provider` class has `getName()`, `double getVersion()`, `getInfo()` and `toString()`, and no `getVersionStr()`.
+- Compiled against that jar, the old text gives the log's two errors at lines 32 and 37, and the new text compiles.
+- On JDK 25, `Provider.toString()` uses the fields `name` and `versionStr` (read with `javap`). That Robolectric takes `java.*` classes from the running JDK is recalled, not tested. What it means for a changed library is O-31.
+- The probe is repeated in 4.R step 4, before any wrapper change.
+- All ten blobs equal the plan's list. The developer's folder holds the eight unchanged ones and the old probe text.
+
+**5. Counts and sessions.**
+- 8 + 10 + 10 + 13 + 11 + 12 + 10 = 74 runs, plus 6 resume checks = 80.
+- 4.R's checks hold today: no `U-071 S2-` commit, nothing before `foreign-on-paths-end`, porcelain empty on the story's paths, and `2893e6a0..HEAD` changes files under `sdlc/` only.
+- The order of the resumption can be carried out as written: checks, keep the files, write the two tool files, repeat the probe, I1 from step 1.
+
+**6. Breakage.** Every two- and three-digit decision row that is referenced is defined, D105 and D106 included. The two new tool texts and the three attempt files pass the plan's `scan.py`. Self-test rows 1, 2, 7 and 11 were re-run and match; so do 3, 9, 10, 12 and 13.
+
+### Observations (non-blocking)
+
+**O-31 (low): the probe will not show a changed Conscrypt version.** The cached `conscrypt-openjdk-uber` 2.5.2 passes the fixed number 1.0 to `Provider`, so its `toString()` says "version 1.0" whatever the library version is. The old probe text had the same limit. The probe still shows a changed provider, order, protocol list or suite list, and I7 step 5 shows the library version. Fix: say in I7 step 8 and D96 that the Conscrypt version is read from step 5's classpath, not from the probe.
+
+**O-32 (low): two limits of the distribution check are not listed.** (a) The tool tests the jar of `$START`. That this was the jar in use at the download rests on the log of the first attempt, as point (ii) says for the properties file. (b) The tool looks at the marker's time, not at the unpacked files, so a change to them after the download would not be seen. Fix: add both to "What it does not prove".
+
+**O-33 (info): one stale figure.** `plan.md:719` still says "71 Gradle runs, six sessions". A4 says its own counts are in force.
+
+### Not reached
+
+- The probe under Robolectric, which needs Gradle.
+- Self-test rows 4, 5 (the planner's own listing) and 8 as the planner ran them. I made my own listing, and tested a verification file with LF line ends through `rs`: `rs-ok 1`.
+
+## Phase Completion Report (Amendment A4)
+---
+story_id: "U-071"
+phase: "plan-gate/plan-review"
+verdict: "PASS"
+artifact_path: "sdlc/artifacts/build/sprints/sprint-025/U-071/plan-review.md"
+story_status: "in-progress"
+current_build_phase: "implementation"
+errors: []
+---
+
+---
+
+# A3 correction record (superseded by the Amendment A4 re-check above)
+
+## Verdict: PASS (iteration 3, A3 correction re-check, superseded)
 
 ## Summary (A3 correction)
 
@@ -67,7 +152,7 @@ I read, but did not run, the `rm -f` lines of EV-T (`:1744`) and EV-B (`:1759`).
 - The EV-B block on synthetic APKs (row 22), and `gstate` on this machine's own process list.
 - A writer pass with the forced refresh, which needs Gradle and the network.
 
-## Phase Completion Report (A3 correction)
+## Phase Completion Report (A3 correction, superseded)
 ---
 story_id: "U-071"
 phase: "plan-gate/plan-review"

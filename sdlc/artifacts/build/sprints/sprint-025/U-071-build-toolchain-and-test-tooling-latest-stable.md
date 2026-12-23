@@ -57,7 +57,7 @@ pipeline: ''
 domain: modernization
 requirement_source: authored
 alignment_audit: passed
-updated_at: '2026-11-21T14:04:17.888Z'
+updated_at: '2026-12-23T01:55:23.487Z'
 current_build_phase: implementation
 ---
 
@@ -385,6 +385,14 @@ Risks (design Risks 3, 5, 6, 7, 8, 9, 10, 12, 13): (1) the Gradle/AGP/Kotlin set
 - **IC-6:** not reached (not run: the product owner decided on 2026-12-22 not to open a pull request yet).
 - **Start:** the commit that closes story U-079. The plan's I0 checks must match; a mismatch is a stop for a re-anchoring amendment.
 - **Binding from the last re-check (observation O-30):** before every call of `sanitize.py` the developer removes the output file, and treats the step as failed unless the tool prints `written <n> lines`.
+
+**Amendment A4 (2026-12-22, during implementation) and its re-check: plan review PASS.** Decision appendix, Record 36 (ruling 127). The first developer session completed the baseline (I0: 881 tests, 0 failures, 2 skipped; every coverage floor holds; lint as at story U-068; the verification file at 808 components and 1,468 artifacts) and stopped at the Gradle wrapper increment on the plan's checksum row: the plan hashed the downloaded distribution archive, and the wrapper deletes that archive after unpacking, so the check could not pass for any version. No differing hash was found; nothing was committed; the wrapper files were restored. What binds the developer and QA in addition to the plan's text:
+
+- **The distribution check** is now the plan's tool `dist_proof.py`: it runs the committed wrapper jar offline on a small local archive and shows that the jar refuses an archive with another checksum before unpacking; it then ties the recorded download to the installed copy. It does not recompute the archive's hash; that the first attempt's properties file held the quoted checksum rests on the developer's log and on the repeated step producing the same line; which jar did the download rests on that log too; later changes to the unpacked files would not be seen (plan review, observation O-32).
+- **The first attempt's evidence is kept:** three files carry the suffix `-attempt1` and are checked by hash before any run; the record of the distribution's download (AC-6 (g)) is the kept file.
+- **AC-17 (a)'s restore command is replaced** by the plan's function `rs` for every restore from HEAD: the old form restored a file with other line endings, which git then lists as modified. `rs` restores the same single file and also refreshes git's index entry for it. QA does not read this as a deviation.
+- **The provider probe** prints `Provider.toString()`; the earlier text did not compile against the platform jar. It is repeated at the start state before the wrapper changes. It does not show a changed Conscrypt version, because the cached library always reports "1.0": for that, the dependency report of the Robolectric increment is the evidence (plan review, observation O-31).
+- **Counts:** 80 Gradle runs in seven sessions (session A in two parts), where the plan's older text says 71 and six.
 
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
