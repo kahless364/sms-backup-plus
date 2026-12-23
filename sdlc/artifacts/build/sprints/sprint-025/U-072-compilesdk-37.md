@@ -281,6 +281,14 @@ None is created or revised by this story, and none is changed by a compile-level
 - **The probe at Robolectric SDK 37 (AC-8):** of the 881 cases at the story's planning, 610 follow the default level, 252 are pinned to a level and 19 use no Android level; the record speaks only of the cases that ran at 37, and it is always written, with `result=run` or `result=not-run` and the reason. The probe's copy uses one download host, so that a refusal by the repository is visible and ends the session (rulings 136 and 138); no second host is used.
 - **Hand-over to story U-073** (the lint cure: the two version checks set to `informational` and their baseline entries removed) must also name `sdlc/artifacts/engagement/code-location.md:82`, which that cure makes untrue again.
 
+**The plan is through its gates (2026-12-23): iteration 1 with Amendment A1 — plan review PASS, contract verification PASS, depth check PASS with recommendations.** What the gates leave for the build and the orchestrator:
+
+- **If a dex file differs after the raise,** the plan's finest comparison finds changed instructions but can miss a changed static constant, changed array contents and a changed text containing ` // `; its outcome "only the file layout" is read as "not explained". Every outcome of a changed dex file stops the story for the orchestrator's decision.
+- **The orchestrator commits and pushes nothing during increment S3-I1's step 6 and during the probe** (while a scratch copy exists): the fingerprint includes `HEAD` and the refs, so a document commit in that window would stop the story.
+- **After a refused or unrun probe** the plan's `GO_AFTER=probe` is needed in every later call of its run guard, not only the first.
+- **Session B always ends after increment S3-I2,** because the contract-bound receiver entry of the lint baseline is certain to change: the orchestrator reads the baseline account before session C.
+- **Unproven until the build:** whether the sources compile at 37 with no new warning; which lint findings appear there; which path form lint writes into the baseline; whether Maven Central serves Robolectric's SDK 37 jar at the address the probe uses.
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
 
