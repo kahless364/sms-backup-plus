@@ -339,3 +339,181 @@ Commit: `U-071 S2-I2: KSP 2.3.14`, 36 files listed; its id is recorded in the ne
 - For I14: `gradle/verification-metadata.xml` now names schema 1.4 in its root element.
 
 Next: I3 step 1 (a new session starts with 4.R)
+
+## Session B: S2-I3, S2-I4
+
+### Resume check (plan 4.R, 2026-12-23T02:23:05Z)
+
+- HEAD `9a455b6b`; the newest story commit is `7e4c3e8c` (I2). One commit since, `9a455b6b`, documents only; nothing before `foreign-on-paths-end` or
+  `porcelain-end`; `vm-clean-exit=0`; two `LOCAL ADDITION` lines; no probe; no mutation log; no Gradle process at all; index clean.
+- All ten tool blobs equal plan 4.0's list.
+- VER(`resume-version`) 02:23:10Z, 1 s, `exit=0`: Gradle 9.9.2, the Daemon JVM line citing `gradle/gradle-daemon-jvm.properties`.
+
+I2 commit: `7e4c3e8c`.
+
+### S2-I3: Android Gradle Plugin 9.5.2 — STOPPED after CMP(3) by rows D42, D41, D43 and D44; no commit
+
+| Step | Started | Duration | Result | Evidence |
+|------|---------|----------|--------|----------|
+| 1 E3 | | | `build.gradle` `1 1` | `I3-checks.txt` |
+| VMP 1 | 02:23Z | | `rs-ok 1`, `vm-pristine-exit=0` | |
+| VMP 2, WP(3) | 02:23:31Z | 281 s | `exit=1` with exactly one failed task, `:app:lintDebug` (pre-existing); no network error (backgrounded, row D53; notice awaited) | `I3-writer.txt` |
+| VMP 3, proof | | | `configuration block unchanged: True`; `removed-or-altered entries: 0`; `added entries: 121` in 61 components; `proof-exit=0`; `trust=3 also-trust=0`; numstat `485 0`; now 877 components, 1,603 artifacts | `I3-vm-proof.txt`, `I3-vm-added.txt` |
+| VMP 5, ENF(3) | 02:29:12Z | 12 s | `exit=0` | `I3-enforced.txt` |
+| G(3) | 02:29:31Z | 175 s | `exit=0`; 881 tests, 0 failures, 0 errors, 2 skipped; 18 floors hold | `I3-gates.txt`, `I3-warnings.txt`, EV-T, EV-B |
+| CMP(3), CK(3) | 02:33Z | | stop rows, below | `I3-compare.txt`, `I3-checks.txt` |
+
+I3 step 3 (L(3)) was not run and I4 was not started. Step 2's extra lines were read but not appended to `I3-checks.txt`.
+
+**What fired.** The items marked "diagnosis" were read from existing outputs in the work folder, some with scratch copies. They are not a passed check.
+
+1. **Row D42, `seeds-core` (at I3 outside ruling 58; the orchestrator decides).** Nine lines added, none removed, all `NO MATCH`, `seeds-diff-exit=1`:
+   - `androidx.work.CoroutineWorker: java.lang.Object doWork(kotlin.coroutines.Continuation)`
+   - `androidx.work.Worker: androidx.work.ListenableWorker$Result doWork()`
+   - `androidx.work.impl.WorkDatabase:` `DependencyDao dependencyDao()`, `PreferenceDao preferenceDao()`, `SystemIdInfoDao systemIdInfoDao()`,
+     `WorkNameDao workNameDao()`, `WorkProgressDao workProgressDao()`, `WorkSpecDao workSpecDao()`, `WorkTagDao workTagDao()` (types in `androidx.work.impl.model`)
+
+   No Tink line and no worker-constructor line is among them. Diagnosis: the whole `seeds.txt` gains 18 lines and loses none (1,634 to 1,652); the other nine are in
+   `androidx.preference`, `androidx.room.RoomDatabase` and `kotlinx.coroutines`. The nine `androidx.work` methods are declared abstract in the work-runtime 2.9.1 jar, and so are
+   the four coroutines methods that could be looked up; `AtomicOp` was not in the jar read, and the preference and room ones were not looked up. None of the 18 is listed as removed in
+   `usage.txt`, at I2 or at I3; the control `rawWorkInfoDao()`, abstract too but unused, is listed as removed in both. So both builds appear to keep these methods and only R8
+   9.5.29's seeds list (9.0.32 before) names them. That is an inference: I2's dex was gone and was not compared.
+2. **Row D41, merged manifests (raw comparison).** `merged-debug.xml` and `merged-release.xml` differ in 382 of 383 and 381 of 382 lines. Diagnosis: AGP 9.5.2 writes them with LF, 9.0.1 wrote CRLF; with CR
+   removed, both files are equal to I2's. The packaged manifests are equal (`exit=0`) and the invariant line is as expected for both APKs.
+3. **Row D43, `configuration-norm`.** `DIFFERENT 52`: `r8_check.py normalize` does not know the new section header. AGP 9.5.2 writes
+   `<group:artifact:version> (extracted file: <path>)` where 9.0.1 wrote the path, so keys end in `)` and all libraries become `other:proguard.txt)` (28 sections, 11 keys). The tool was not
+   changed. Diagnosis, on a scratch copy with the headers put back into the old form: 28 sections and 28 keys, 24 `EQUAL`, `agp-default` among them; the other four (`lib:appcompat`,
+   `lib:hilt-android`, `lib:hilt-work`, `lib:lifecycle-runtime`) differ by one blank line at their end. No rule was added, removed or changed.
+4. **Rows D39 and D44, coverage.** `compat` 18/71 to 19/71 and `receiver` 39/58 to 40/58 (one line each up; class inventory and every `t` equal). The newly covered lines are the constructors of
+   `compat/MmsReceiver` and `receiver/PackageReplacedReceiver`. The unit-test manifest of this build declares the app's six receivers, and U-060 recorded that AGP 9 dropped the app's own components
+   there, so a changed unit-test manifest is the likely cause; I2's file was gone and was not compared. No entry of Q-13 to Q-17 names unit tests, so by D44's words this difference is unexplained.
+
+**What holds against I2 and I0.** `kept-names` and `kept-names-all` `exit=0` (48 names, nine self-mapped); closure 27 classes, `not-identity=0`; all ten `rules` lines `OK`; `min_api: 24`;
+KSP list, cases, totals, javap (61, 61, 52) and the debug APK entry list equal; `so=0`; backup descriptor `4 4 2 2`; `must-not-change-end` and `test-porcelain-end` preceded by nothing.
+
+**Accepted differences (rows D44, D101, Q-13).** The release APK's service entries, paired by original name: `v4.t` is now `p20` (`MainDispatcherFactory`), `q4.b0` is now `rh`
+(`CoroutineExceptionHandler`); `services-pairs` equal against both. `usage-core` loses 27 lines, all R8-synthetic `…$$InternalSyntheticThrowCCEIfNotNull…` classes; none is in I2's `seeds-core`.
+Record only: R8 9.0.32 to 9.5.29; class definitions 3,498 to 3,499, method ids 23,027 to 23,008; mapping lines 92,216 to 92,457; both baseline-profile hashes changed; debug APK 6,420,947 to 6,449,147
+bytes, release 1,942,272 to 1,962,840; the mapping folder also holds `configanalyzer.html` and `.pb` (Q-15's analyzer).
+
+**AC-8 items read.** (b) class files under the three class roots after `clean`: 335, 291, 120 (row D55 not used). (d) `receiver` 0.6897. (e) A13 settled: `compileSdkVersion 35`, `minSdkVersion 24`,
+`targetSdkVersion 35` accepted (row D56 not used). (g) not done; the writer pass's `lintDebug` reported 33 errors and 18 filtered, the totals of I0; rule ids were not compared.
+
+**Warnings (debt; no error-class item).** New from AGP: the "Add android.sync.suppressAgpWarnings=JAVA_COMPILE_DEPRECATED_SOURCE_TARGET" hint; two manifest-merger lines, for the `InitializationProvider` removal
+marker and, in the unit-test manifest, the `foregroundServiceType` replace marker ("no other declaration present"). Gone: the two deprecations that came with Gradle 9.9.2 (`Configuration.setVisible`, `Project` as
+dependency notation).
+
+**Group review (VMP 4).** Every added component belongs to AGP 9.5.2's closure; no metadata-only addition from outside.
+
+| Group | Added | Belongs to |
+|-------|-------|-----------|
+| `com.android*` (44), `androidx.databinding` (2) | versions 9.5.2, 32.5.2, `aapt2` 9.5.2-16666295 and `com.android.tools.androidtest` 1.0.8 | AGP 9.5.2 itself; the 1.0.8 test engine is named by `gradle-work-action-32.5.2.pom` |
+| `com.google.guava` (2), `org.bouncycastle` (4) | 33.4.0-jre; 1.80.2 | expected groups; named by AGP POMs (for example `sdk-common-32.5.2.pom`) |
+| `org.ow2.asm` (2) | `asm-util`, `asm-analysis` 9.9 | **flagged, row D30**: named by `gradle-9.5.2.pom` |
+| `org.apache.groovy` (2) | `groovy`, `groovy-bom` 4.0.29 | **flagged, row D30**: named by `lint-gradle-32.5.2.pom` |
+| `org.junit` (1), `org.junit.platform` (3), `org.opentest4j` (1) | 5.13.3; 1.13.3; 1.3.0 | **flagged, row D30**: named by `gradle-work-action-32.5.2.pom` and the platform's own POMs; build tooling, `:app`'s JUnit line is unchanged |
+
+### Hand-over state of session B (stopped)
+
+- Commits: none. Index clean. Neither row orders a restore, so the I3 change is left uncommitted in the tree: `build.gradle` (blob `faec6db7…`), `gradle/verification-metadata.xml` (blob
+  `3406c829…`), this log and 32 `I3-` evidence files. **The verification file is therefore not equal to HEAD.** To discard: `rs build.gradle gradle/verification-metadata.xml`.
+- No probe, no build in progress. In effect in the tree: Gradle 9.9.2, KSP 2.3.14, AGP 9.5.2, Kotlin 2.3.21, Hilt 2.59.2. At HEAD: AGP 9.0.1.
+- Rows fired: D53, D30, D39, D42, D41, D43, D44 (stops from D42 on). Fallbacks: none; no AGP error occurred. The lock-file rule (ruling 118) was not needed.
+- Substitutions: the plan's blocks are run from scripts generated from the plan's text, with `<k>`, `<p>` and the filters filled in; `WORK` is written in its drive-letter form.
+- Needed: the orchestrator's decision on item 1, and a plan amendment for items 2 and 3 (line endings of the merged manifests; the new header form and trailing blank lines in `r8_check.py`) and item 4.
+
+Next: I3 step 1, CMP(3), after the orchestrator's decision and the plan amendment; then I3 step 2
+
+## Session B, resumed under Amendment A5 (part B2; rulings 128, 130, 131, 133)
+
+### Resume check (plan 4.R "Resuming session B", 2026-12-23T02:58:53Z)
+
+- Nine state checks, nine `OK`: `build.gradle`, `verification`, `porcelain`, `index`, `committed-evidence`, `evidence`, both APKs, the mapping (row D108 not used). HEAD
+  `52fbf53d`; the commits since I2 are documents only; no probe; no build in progress. Same work folder as before (ruling 133).
+- VER(`resume-version`) 02:58:56Z, 1 s, `exit=0`: Gradle 9.9.2, the Daemon JVM line citing `gradle/gradle-daemon-jvm.properties`.
+- `r8_check.py` now has blob `e51fd0a2…`; all ten tool blobs equal plan 4.0's list.
+- The stopped comparison is kept as `I3-compare-attempt1.txt`; `normalize` on `I3-configuration.txt` gives `sections=28 keys=28`.
+
+### S2-I3, second part: CMP(3) decided as ruled; STOPPED at step 5 by row D44 on the lint rule ids; no commit
+
+WP(3), ENF(3) and G(3) were not repeated; their figures and the group review are in the first part above.
+
+| Step | Started | Duration | Result | Evidence |
+|------|---------|----------|--------|----------|
+| 1 CMP(3), CK(3) | 02:59Z | | the four earlier rows decided, below | `I3-compare.txt`, `I3-checks.txt` |
+| 1a records | 02:59Z | | nine `LISTED`, `refused=0`, `seeds-listed-exit=0`; the six receivers `=1`; `sends-exit=1` | `I3-seeds-listed.txt`, `I3-unit-test-manifest.txt` |
+| 2 checks | | | class roots 335, 291, 120; `receiver` 0.6897; the three `*SdkVersion` lines with 35, 24, 35 (rows D55 to D57 not used) | `I3-checks.txt` |
+| 3 L(3) | 03:00:17Z | 50 s | `exit=1` (pre-existing): 33 errors, 18 filtered, 8 baseline entries not found, as at I0; **rule ids differ from I0** | `I3-lint.txt`, `I3-lint-ids.txt` |
+
+**D41:** the four `merged-*(text)` lines `exit=0` (`bytes=different text=equal`, CR 382 to 0 and 381 to 0); packaged manifests and invariants equal. Accepted.
+
+**D43:** `configuration-norm` `ALL EQUAL` against I2 and I0: 24 `EQUAL`, 4 `TRAILING-BLANKS` 0 to 1 (`lib:` appcompat, hilt-android, hilt-work, lifecycle-runtime). The ten `rules` lines are `OK` on the new
+normalised file too. Accepted; ruling SC-P1 not needed.
+
+**D42, I3 condition (ruling 130):** (a) `seeds-listed-exit=0`; the four hashes are the plan's; (b) `ALL EQUAL`; (c) R8-1 (both lists), R8-2 (27, `not-identity=0`) and R8-4 hold; (d) the lines, each with flags `0x401`,
+abstract, no code, in both builds. Accepted. `seeds-diff` prints them as `NO MATCH`, as it must at I3.
+
+| Added line | Short name | Rule that keeps its class (word for word that of I2) |
+|------------|------------|------------------------------------------------------|
+| `androidx.work.CoroutineWorker: java.lang.Object doWork(kotlin.coroutines.Continuation)` | `u` | `-keep public class * extends androidx.work.ListenableWorker` |
+| `androidx.work.Worker: androidx.work.ListenableWorker$Result doWork()` | `t` | the same |
+| `androidx.work.impl.WorkDatabase: … DependencyDao dependencyDao()` | `B` | `-keep class * extends androidx.room.RoomDatabase` |
+| `androidx.work.impl.WorkDatabase: … PreferenceDao preferenceDao()` | `C` | the same |
+| `androidx.work.impl.WorkDatabase: … SystemIdInfoDao systemIdInfoDao()` | `D` | the same |
+| `androidx.work.impl.WorkDatabase: … WorkNameDao workNameDao()` | `E` | the same |
+| `androidx.work.impl.WorkDatabase: … WorkProgressDao workProgressDao()` | `F` | the same |
+| `androidx.work.impl.WorkDatabase: … WorkSpecDao workSpecDao()` | `G` | the same |
+| `androidx.work.impl.WorkDatabase: … WorkTagDao workTagDao()` | `H` | the same |
+
+**D39 (ruling 131):** `cov-diff-exit=0`: `ROSE compat/MmsReceiver 0/2 -> 1/2` and `ROSE receiver/PackageReplacedReceiver 0/11 -> 1/11`; `LINE-GAINED` `compat/MmsReceiver.java:7` and
+`receiver/PackageReplacedReceiver.java:15`. Accepted. Established: the lines, and that this build's unit-test manifest holds the six receivers. **Inferred:** the cause, that Robolectric creates the
+receivers from that manifest again (I2's own file is gone).
+
+**D44, lint rule ids (I3 step 5): stop.** Step 5 lists "lint rule IDs" among the differences that Q-13 to Q-17 must explain, with exceptions for D39, D41, D42 and D43 only. The supplement says that
+none of the five pages has an item on lint. Two ids differ from I0:
+
+1. **New: `ObsoleteLintCustomCheck` (1, Error).** On `lint.jar` of `lifecycle-runtime-ktx-2.6.2`: its issue registry `androidx.lifecycle.lint.LifecycleRuntimeIssueRegistry` refers to
+   `KtLightModifierList#getKotlinOrigin()`, "no longer valid in this version of lint", so lint skips that library's checks `UnsafeLifecycleWhenUsage` and `RepeatOnLifecycleWrongUsage`. The severity
+   is Error because the build sets `warningsAsErrors true`. The library is S4's; no version of it changed here.
+2. **`UseKtx` 2 to 1.** `service/RestoreWorker.kt:634` is still reported. The other one was in `di/MailModule.kt` by U-068's record (`I6-baseline-diff.txt`; the code is `Uri.parse(uri)` at `:83`); no source has changed since
+   `<start>`. Why AGP 9.5.2's lint no longer reports it is not known.
+
+The equal total of 33 therefore hides one error gained and one lost. The other side: AC-8 (g), AC-18 (e) and design D17 say that lint is recorded and not gated, and that a new rule id is named, and step 3 asks for no
+more. The two texts disagree, so the decision is not the developer's. Nothing was fixed or re-baselined; `app/lint.xml` and `app/lint-baseline.xml` are untouched.
+
+### Hand-over state of session B, part B2 (stopped)
+
+- Commits: none; index clean. In the tree, uncommitted: `build.gradle` (`faec6db7…`), `gradle/verification-metadata.xml` (`3406c829…`; not equal to HEAD), `evidence/tools/r8_check.py` (`e51fd0a2…`), this log and 37
+  `I3-` evidence files: the 41 files of the I3 commit list. All pass `scan.py`. CM(3) was not started, and I4 was not started.
+- If the lint difference is accepted, nothing of I3 has to run again: only this log's entry and CM(3) are left.
+- Rows fired in this part: D39, D41, D42, D43 (all accepted as ruled), D44 (stop). Fallbacks: none. The lock-file rule was not needed. Gradle runs in this part: 2.
+- Substitution: `r8_check.py` was brought to the plan's text with the Edit tool, passage by passage, instead of one Write; the blob proves the result.
+- `app/build` still holds G(3)'s outputs plus L(3)'s lint reports. I3's R8 output folder is copied to the work folder.
+
+Next: I3 step 6, CM(3), after the orchestrator's decision on the lint rule ids (row D44); then I4 step 1
+
+### S2-I3, lint: accepted by ruling 134 (orchestrator)
+
+**The two differences** (`I0-lint-ids.txt`, `I3-lint-ids.txt`; totals equal: `exit=1`, 33 errors, 18 filtered, 8 baseline entries not found):
+
+1. `ObsoleteLintCustomCheck` 0 to 1 (evidence line "`1 ObsoleteLintCustomCheck Error`"). Lint's own message, on the `lint.jar` of `lifecycle-runtime-ktx-2.6.2`: "Library lint checks out of date; these checks
+   **will be skipped**! Lint found an issue registry (`androidx.lifecycle.lint.LifecycleRuntimeIssueRegistry`) which was compiled against an older version of lint than this one. This is usually fine, but not in this
+   case; some basic verification shows that the lint check jar references (for example) the following API which is no longer valid in this version of lint:
+   org.jetbrains.kotlin.asJava.elements.KtLightModifierList#getKotlinOrigin() […] Therefore, this lint check library is **not** included in analysis. This affects the following lint checks:
+   `UnsafeLifecycleWhenUsage`,`RepeatOnLifecycleWrongUsage`".
+2. `UseKtx` 2 to 1 (evidence lines "`2 UseKtx Error`", "`1 UseKtx Error`"). `service/RestoreWorker.kt:634` is still reported; the finding in `di/MailModule.kt` is gone with unchanged source. Cause not established.
+
+**Accepted by ruling 134** under AC-8 (g), AC-18 (e) and design D17: lint is recorded and every new rule id is named, not gated; where a plan step and the story's criteria disagree, the story and the design prevail. The
+plan's step 5 is read accordingly for lint rule ids at every later increment: a changed set of lint rule ids, or a changed count per id, is recorded with the ids, the counts and what is known of the cause, and is not a
+stop. A stop is: a lint exit code other than the expected one, a higher error total than I0's, or a new id of severity error or fatal. It is then reported, not re-baselined, suppressed or fixed.
+
+**Notes for the orchestrator (debt for later stories):**
+- U-073 (runtime libraries): the two skipped Lifecycle lint checks run again only when the Lifecycle library is raised; after that raise `ObsoleteLintCustomCheck` must be gone.
+- U-072 (compileSdk 37, lint baseline refreshed): it lists the lint state it starts from.
+
+**Must hold (AC-8):** gates green: yes. Class roots non-empty after `clean`: yes. Manifests equal I2 (as text; packaged ones normalised): yes. R8-1, R8-2 and R8-4 hold, R8-3 accepted by ruling 130, and no R8 section changed: yes.
+`receiver` above 0.50: yes. Every package at or above its floor: yes. Fallback F1: not triggered.
+
+Commit: `U-071 S2-I3: Android Gradle Plugin 9.5.2`, 41 files listed; its id is recorded in the next entry.
+
+Next: I4 step 1

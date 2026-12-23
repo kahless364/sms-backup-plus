@@ -16,6 +16,13 @@
   python -I -X utf8 r8_check.py zip-list <archive> <out>               Amendment A3: entry names, one per line, byte order, LF
   python -I -X utf8 r8_check.py zip-read <archive> <entry or pattern> <out>   Amendment A3: the entry's bytes unchanged; for
         a pattern ('*') all matching entries in archive order, one after the other; exit 1 and no output file if none matches
+  python -I -X utf8 r8_check.py same-text <old> <new>                  Amendment A5: equal once CRLF is read as LF (in memory);
+        the byte result is printed too
+  python -I -X utf8 r8_check.py cov-diff <old jacoco-classes> <new jacoco-classes> <old jacoco.xml> <new jacoco.xml>
+        Amendment A5: FELL, TOTAL, GONE, NEW, LINE-LOST and LINE-GONE fail, and so do missing reports; ROSE is recorded; in
+        activity, falls (and lost lines) of together at most 10 are NOISE
+  python -I -X utf8 r8_check.py seeds-listed <old seeds-core> <new seeds-core> <old mapping> <new mapping> <old dex> <new dex>
+        Amendment A5, I3 only: every changed line must be an added abstract method that both release builds contain alike
 Exit 1 when a check fails (compare: when any key is not EQUAL; seeds-diff: when any line is not MATCH)."""
 import fnmatch, os, re, sys, zipfile
 PREFIXES = ('com.zegoggles.smssync.', 'androidx.work.', 'com.google.crypto.tink.', 'androidx.core.app.CoreComponentFactory',
@@ -24,6 +31,12 @@ HEAD = '# The proguard configuration file for the following section is '
 END = '# End of content from '
 def key(path):
     p = path.strip().replace('\\', '/')
+    m = re.match(r'^(.*?) \(extracted file: (.+)\)$', p)   # AGP 9.5's header: <coordinate or label> (extracted file: <path>)
+    if m:
+        lib = re.match(r'^[\w.\-]+:([\w.\-]+):[\w.\-]+$', m.group(1))
+        if lib and m.group(2).split('/')[-2:-1] == ['transformed']:   # the path no longer names the library
+            return 'lib:' + lib.group(1) + '/' + m.group(2).rsplit('/', 1)[-1]
+        p = m.group(2)
     if p == '<unknown>':
         return 'unknown'
     name = p.rsplit('/', 1)[-1]
@@ -43,16 +56,22 @@ def key(path):
         return 'lib:' + re.sub(r'-\d[\w.\-]*$', '', m.group(1)) + '/' + m.group(2)
     return 'other:' + name
 def sections(path):
-    out, cur, body = [], None, []
-    for raw in open(path, encoding='utf-8', errors='replace'):
+    out, stray, cur, body = [], [], None, []
+    for n, raw in enumerate(open(path, encoding='utf-8', errors='replace'), 1):
         line = raw.rstrip('\r\n')
         if line.startswith(HEAD):
+            if cur is not None: stray.append(f'line {n}: a header inside {cur}')
             cur, body = key(line[len(HEAD):]), []
-        elif line.startswith(END) and cur is not None:
-            out.append((cur, body)); cur = None
+        elif line.startswith(END):
+            if cur is None: stray.append(f'line {n}: an end line without a header')
+            else: out.append((cur, body))
+            cur = None
         elif cur is not None:
             body.append(line)
-    return out
+        elif line.strip():
+            stray.append(f'line {n}: {line}')
+    if cur is not None: stray.append(f'end of file: {cur} has no end line')
+    return out, stray
 def read_norm(path):
     d, cur = {}, None
     for raw in open(path, encoding='utf-8'):
@@ -62,9 +81,56 @@ def read_norm(path):
         elif cur is not None:
             d[cur].append(line)
     return d
+def trim(lines):
+    n = len(lines)
+    while n and not lines[n - 1].strip(): n -= 1
+    return lines[:n]
+def read_map(path):
+    cls, mem, cur = {}, {}, None
+    for raw in open(path, encoding='utf-8', errors='replace'):
+        line = raw.rstrip('\r\n')
+        m = re.match(r'^(\S+) -> (\S+):$', line)
+        if m:
+            cur = m.group(1); cls[cur] = m.group(2); continue
+        m = re.match(r'^\s+(?:\d+:\d+:)?(\S+ [^\s(]+\([^)]*\))(?::\d+){0,2} -> (\S+)$', line)
+        if m and cur: mem.setdefault((cur, m.group(1)), set()).add(m.group(2))
+    return cls, mem
+def dex_methods(path):
+    d = open(path, 'rb').read()
+    u = lambda o: int.from_bytes(d[o:o + 4], 'little')
+    h = lambda o: int.from_bytes(d[o:o + 2], 'little')
+    def leb(o):
+        r = s = 0
+        while True:
+            b = d[o]; o += 1; r |= (b & 127) << s; s += 7
+            if b < 128: return r, o
+    def string(i):
+        o = u(u(60) + 4 * i); _, o = leb(o); return d[o:d.index(b'\0', o)].decode('utf-8', 'replace')
+    typ = lambda i: string(u(u(68) + 4 * i))
+    def proto(i):
+        o = u(76) + 12 * i; par = u(o + 8)
+        return '(' + ''.join(typ(h(par + 4 + 2 * k)) for k in range(u(par) if par else 0)) + ')' + typ(u(o + 4))
+    out = {}
+    for i in range(u(96)):
+        base = u(100) + 32 * i; o = u(base + 24)
+        if not o: continue
+        n = []
+        for _ in range(4):
+            v, o = leb(o); n.append(v)
+        for _ in range(n[0] + n[1]): _, o = leb(o); _, o = leb(o)
+        for count in n[2:]:
+            idx = 0
+            for _ in range(count):
+                diff, o = leb(o); acc, o = leb(o); code, o = leb(o); idx += diff
+                q = u(92) + 8 * idx
+                out[(typ(u(base)), string(u(q + 4)) + proto(h(q + 2)))] = (acc, code != 0)
+    return out
 mode = sys.argv[1]
 if mode == 'normalize':
-    secs = sections(sys.argv[2])
+    secs, stray = sections(sys.argv[2])
+    if stray:
+        for s in stray: print('OUTSIDE', s)
+        sys.exit(f'outside={len(stray)}: text outside a section; nothing written')
     seen = {}
     with open(sys.argv[3], 'w', encoding='utf-8') as f:
         for k, body in sorted(secs, key=lambda s: s[0]):
@@ -79,6 +145,7 @@ if mode == 'compare':
         if k not in b: print('REMOVED', k); bad += 1
         elif k not in a: print('ADDED', k); bad += 1
         elif a[k] == b[k]: print('EQUAL', k)
+        elif trim(a[k]) == trim(b[k]): print('TRAILING-BLANKS', k, len(a[k]) - len(trim(a[k])), '->', len(b[k]) - len(trim(b[k])))
         else:
             add = sum(1 for x in b[k] if x not in a[k]); rem = sum(1 for x in a[k] if x not in b[k])
             print(f'CHANGED +{add} -{rem}', k); bad += 1
@@ -228,4 +295,88 @@ if mode == 'zip-read':
     open(sys.argv[4], 'wb').write(data)
     print(f'entries-read={len(hit)} bytes={len(data)}')
     sys.exit(0)
+if mode == 'same-text':
+    a, b = (open(p, 'rb').read() for p in sys.argv[2:4])
+    x, y = a.replace(b'\r\n', b'\n'), b.replace(b'\r\n', b'\n')
+    print(f"bytes={'equal' if a == b else 'different'} text={'equal' if x == y else 'different'} "
+          f"cr={a.count(bytes([13]))}/{b.count(bytes([13]))} lines={x.count(bytes([10]))}/{y.count(bytes([10]))}")
+    sys.exit(0 if x == y and x else 1)
+if mode == 'cov-diff':
+    def rows(path):
+        r = {}
+        for line in open(path, encoding='utf-8').read().splitlines():
+            n, _, v = line.rpartition(' ')
+            if line.startswith('NOCOUNTER '): r[line] = None
+            else: r[n] = tuple(map(int, v.split('/')))
+        return r
+    old, new = rows(sys.argv[2]), rows(sys.argv[3])
+    act = 'com/zegoggles/smssync/activity/'
+    falls = sum(max(0, v[0] - new[n][0]) for n, v in old.items() if v and new.get(n) and n.startswith(act))
+    bad = 0 if old and new else 1
+    for n in sorted(set(old) | set(new)):
+        if n not in new: verdict = 'GONE'
+        elif n not in old: verdict = 'NEW'
+        elif old[n] == new[n]: continue
+        elif old[n][1] != new[n][1]: verdict = 'TOTAL'
+        elif new[n][0] > old[n][0]: verdict = 'ROSE'
+        else: verdict = 'NOISE' if n.startswith(act) and falls <= 10 else 'FELL'   # the known alternation (plan 2.6)
+        bad += verdict not in ('ROSE', 'NOISE')
+        show = lambda v: '-' if v is None else f'{v[0]}/{v[1]}'
+        print(verdict, n, show(old.get(n)), '->', show(new.get(n)))
+    if len(sys.argv) < 6 or not all(os.path.isfile(p) for p in sys.argv[4:6]):
+        print('LINES-NOT-COMPARED: a jacoco.xml is missing'); bad += 1
+    else:
+        import xml.etree.ElementTree as ET
+        def hit(path):
+            return {(p.get('name'), s.get('name'), int(l.get('nr'))): int(l.get('ci')) > 0
+                    for p in ET.parse(path).getroot().iter('package') for s in p.findall('sourcefile') for l in s.findall('line')}
+        x, y = hit(sys.argv[4]), hit(sys.argv[5])
+        bad += not x or not y
+        inact = lambda k: k[0].startswith(act.rstrip('/'))
+        lost = sum(1 for k in x if inact(k) and x[k] and y.get(k) is False)
+        for k in sorted(set(x) | set(y)):
+            o, w = x.get(k), y.get(k)
+            if o == w: continue
+            if o and w is False: verdict = 'LINE-NOISE' if inact(k) and lost <= 10 else 'LINE-LOST'
+            elif o: verdict = 'LINE-GONE'                       # a covered line the report no longer counts
+            else: verdict = 'LINE-GAINED' if w else 'LINE-UNCOVERED-MOVED'
+            bad += verdict in ('LINE-LOST', 'LINE-GONE')
+            print(verdict, f'{k[0]}/{k[1]}:{k[2]}')
+    print(f'coverage-not-accepted={bad}')
+    sys.exit(1 if bad else 0)
+if mode == 'seeds-listed':
+    from collections import Counter
+    old, new = (open(p, encoding='utf-8').read().splitlines() for p in sys.argv[2:4])
+    maps = [read_map(p) for p in sys.argv[4:6]]
+    dexes = [dex_methods(p) for p in sys.argv[6:8]]
+    PRIM = {'void': 'V', 'boolean': 'Z', 'byte': 'B', 'char': 'C', 'short': 'S', 'int': 'I', 'long': 'J', 'float': 'F', 'double': 'D'}
+    def desc(name, cls):
+        dims = name.count('[]'); name = name.replace('[]', '')
+        return '[' * dims + (PRIM.get(name) or 'L' + cls.get(name, name).replace('.', '/') + ';')
+    def judge(sign, line):
+        if sign == '-': return 'removed'
+        cls, _, member = line.partition(': ')
+        if cls.startswith(('com.zegoggles.', 'com.google.crypto.tink.')): return 'app or Tink class'
+        m = re.match(r'^(\S+) ([^\s(]+)\(([^)]*)\)$', member)
+        if not m: return 'not a method'
+        if cls not in old or cls not in new: return 'its class is not a seed in both'
+        found = []
+        for (names, members), dex in zip(maps, dexes):
+            if names.get(cls) != cls: return 'its class is not kept by name'
+            short = members.get((cls, member), set())
+            if len(short) != 1: return 'not in both mappings'
+            sig = '(' + ''.join(desc(a, names) for a in m.group(3).split(',') if a) + ')' + desc(m.group(1), names)
+            got = dex.get((desc(cls, names), min(short) + sig))
+            if got is None: return 'not in both release dex files'
+            found.append((min(short), *got))
+        if found[0] != found[1]: return f'differs between the builds {found[0]} {found[1]}'
+        if not found[0][1] & 0x400 or found[0][2]: return 'not abstract'
+        return f'LISTED name={found[0][0]} flags={found[0][1]:#x} abstract'
+    changed = [('-', l) for l in sorted((Counter(old) - Counter(new)).elements())] + [('+', l) for l in sorted((Counter(new) - Counter(old)).elements())]
+    bad = 0
+    for sign, line in changed:
+        verdict = judge(sign, line); ok = verdict.startswith('LISTED'); bad += not ok
+        print((verdict if ok else 'REFUSED (' + verdict + ')') + f' {sign} {line}')
+    print(f'changed={len(changed)} refused={bad}')
+    sys.exit(1 if bad else 0)
 sys.exit('unknown mode')

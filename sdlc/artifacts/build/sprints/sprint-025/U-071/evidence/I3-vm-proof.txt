@@ -1,0 +1,27 @@
+configuration block unchanged: True
+removed-or-altered entries: 0
+added entries: 121
+added components: 61
+  group androidx.databinding: 2
+  group com.android: 2
+  group com.android.databinding: 1
+  group com.android.tools: 7
+  group com.android.tools.analytics-library: 4
+  group com.android.tools.androidtest: 4
+  group com.android.tools.build: 13
+  group com.android.tools.ddms: 1
+  group com.android.tools.external.com-intellij: 2
+  group com.android.tools.external.org-jetbrains: 1
+  group com.android.tools.layoutlib: 1
+  group com.android.tools.lint: 6
+  group com.android.tools.utp: 2
+  group com.google.guava: 2
+  group org.apache.groovy: 2
+  group org.bouncycastle: 4
+  group org.junit: 1
+  group org.junit.platform: 3
+  group org.opentest4j: 1
+  group org.ow2.asm: 2
+proof-exit=0
+485	0	gradle/verification-metadata.xml
+components=877 artifacts=1603 trust=3 also-trust=0

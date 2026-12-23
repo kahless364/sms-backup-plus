@@ -1,0 +1,178 @@
+merged-debug.xml vs I0 exit=1
+382	382
+merged-debug.xml vs I2 exit=1
+382	382
+merged-release.xml vs I0 exit=1
+381	381
+merged-release.xml vs I2 exit=1
+381	381
+kept-names.txt vs I0 exit=0
+kept-names.txt vs I2 exit=0
+kept-names-all.txt vs I0 exit=0
+kept-names-all.txt vs I2 exit=0
+seeds-core.txt vs I0 exit=1
+9	0
+seeds-core.txt vs I2 exit=1
+9	0
+usage-core.txt vs I0 exit=1
+0	27
+usage-core.txt vs I2 exit=1
+0	27
+apk-entries-debug.txt vs I0 exit=0
+apk-entries-debug.txt vs I2 exit=0
+apk-entries-release.txt vs I0 exit=1
+2	2
+apk-entries-release.txt vs I2 exit=1
+2	2
+javap.txt vs I0 exit=0
+javap.txt vs I2 exit=0
+ksp-files.txt vs I0 exit=0
+ksp-files.txt vs I2 exit=0
+cases.txt vs I0 exit=0
+cases.txt vs I2 exit=0
+jacoco-inventory.json vs I0 exit=1
+4	4
+jacoco-inventory.json vs I2 exit=1
+4	4
+jacoco-classes.txt vs I0 exit=1
+2	2
+jacoco-classes.txt vs I2 exit=1
+2	2
+manifest-debug(norm) vs I0 exit=0
+manifest-debug(norm) vs I2 exit=0
+manifest-release(norm) vs I0 exit=0
+manifest-release(norm) vs I2 exit=0
+totals vs I0 exit=0
+totals vs I2 exit=0
+debug fgs=1 init=0 bbr-exported=1 bbr-action=1 minsdk=1 merged-minsdk=1
+release fgs=1 init=0 bbr-exported=1 bbr-action=1 minsdk=1 merged-minsdk=1
+entries=536 so=0 dex=23 entries=516 so=0 dex=1
+9
+seeds-diff vs I2:
+NO MATCH + androidx.work.CoroutineWorker: java.lang.Object doWork(kotlin.coroutines.Continuation)
+NO MATCH + androidx.work.Worker: androidx.work.ListenableWorker$Result doWork()
+NO MATCH + androidx.work.impl.WorkDatabase: androidx.work.impl.model.DependencyDao dependencyDao()
+NO MATCH + androidx.work.impl.WorkDatabase: androidx.work.impl.model.PreferenceDao preferenceDao()
+NO MATCH + androidx.work.impl.WorkDatabase: androidx.work.impl.model.SystemIdInfoDao systemIdInfoDao()
+NO MATCH + androidx.work.impl.WorkDatabase: androidx.work.impl.model.WorkNameDao workNameDao()
+NO MATCH + androidx.work.impl.WorkDatabase: androidx.work.impl.model.WorkProgressDao workProgressDao()
+NO MATCH + androidx.work.impl.WorkDatabase: androidx.work.impl.model.WorkSpecDao workSpecDao()
+NO MATCH + androidx.work.impl.WorkDatabase: androidx.work.impl.model.WorkTagDao workTagDao()
+changed=9 not-accepted=9
+seeds-diff-exit=1
+services-pairs vs I0 exit=0
+services-pairs vs I2 exit=0
+ENTRY java.nio.charset.spi.CharsetProvider = java.nio.charset.spi.CharsetProvider (unmapped)
+ENTRY p20 = kotlinx.coroutines.internal.MainDispatcherFactory
+ENTRY rh = kotlinx.coroutines.CoroutineExceptionHandler
+I2 manifest-classes-in-mapping=27 not-identity=0 # min_api: 24
+I3 manifest-classes-in-mapping=27 not-identity=0 # min_api: 24
+configuration-norm vs I2:
+REMOVED aapt:aapt_rules.txt
+ADDED aapt:aapt_rules.txt)
+REMOVED agp-default:proguard-android-optimize.txt
+ADDED agp-default:proguard-android-optimize.txt-9.5.2)
+REMOVED generated:proguard.txt
+ADDED generated:proguard.txt)
+REMOVED jar-rules:lib/META-INF/com.android.tools/r8-from-1.6.0/coroutines.pro
+ADDED jar-rules:lib/META-INF/com.android.tools/r8-from-1.6.0/coroutines.pro)
+REMOVED jar-rules:lib/META-INF/com.android.tools/r8/coroutines.pro
+ADDED jar-rules:lib/META-INF/com.android.tools/r8/coroutines.pro)
+REMOVED jar-rules:lib/META-INF/com.android.tools/r8/r8.pro
+ADDED jar-rules:lib/META-INF/com.android.tools/r8/r8.pro)
+REMOVED jar-rules:lib/META-INF/proguard/androidx-annotations.pro
+ADDED jar-rules:lib/META-INF/proguard/androidx-annotations.pro)
+REMOVED jar-rules:lib/META-INF/proguard/protobuf.pro
+ADDED jar-rules:lib/META-INF/proguard/protobuf.pro)
+REMOVED lib:appcompat/proguard.txt
+REMOVED lib:coordinatorlayout/proguard.txt
+REMOVED lib:core/proguard.txt
+REMOVED lib:fragment/proguard.txt
+REMOVED lib:hilt-android/proguard.txt
+REMOVED lib:hilt-work/proguard.txt
+REMOVED lib:lifecycle-runtime/proguard.txt
+REMOVED lib:lifecycle-viewmodel-savedstate/proguard.txt
+REMOVED lib:lifecycle-viewmodel/proguard.txt
+REMOVED lib:preference/proguard.txt
+REMOVED lib:recyclerview/proguard.txt
+REMOVED lib:room-runtime/proguard.txt
+REMOVED lib:savedstate/proguard.txt
+REMOVED lib:security-crypto/proguard.txt
+REMOVED lib:startup-runtime/proguard.txt
+REMOVED lib:vectordrawable-animated/proguard.txt
+REMOVED lib:versionedparcelable/proguard.txt
+REMOVED lib:work-runtime/proguard.txt
+ADDED other:proguard.txt)
+ADDED other:proguard.txt) #10
+ADDED other:proguard.txt) #11
+ADDED other:proguard.txt) #12
+ADDED other:proguard.txt) #13
+ADDED other:proguard.txt) #14
+ADDED other:proguard.txt) #15
+ADDED other:proguard.txt) #16
+ADDED other:proguard.txt) #17
+ADDED other:proguard.txt) #18
+ADDED other:proguard.txt) #2
+ADDED other:proguard.txt) #3
+ADDED other:proguard.txt) #4
+ADDED other:proguard.txt) #5
+ADDED other:proguard.txt) #6
+ADDED other:proguard.txt) #7
+ADDED other:proguard.txt) #8
+ADDED other:proguard.txt) #9
+DIFFERENT 52
+configuration-norm vs I0:
+REMOVED aapt:aapt_rules.txt
+ADDED aapt:aapt_rules.txt)
+REMOVED agp-default:proguard-android-optimize.txt
+ADDED agp-default:proguard-android-optimize.txt-9.5.2)
+REMOVED generated:proguard.txt
+ADDED generated:proguard.txt)
+REMOVED jar-rules:lib/META-INF/com.android.tools/r8-from-1.6.0/coroutines.pro
+ADDED jar-rules:lib/META-INF/com.android.tools/r8-from-1.6.0/coroutines.pro)
+REMOVED jar-rules:lib/META-INF/com.android.tools/r8/coroutines.pro
+ADDED jar-rules:lib/META-INF/com.android.tools/r8/coroutines.pro)
+REMOVED jar-rules:lib/META-INF/com.android.tools/r8/r8.pro
+ADDED jar-rules:lib/META-INF/com.android.tools/r8/r8.pro)
+REMOVED jar-rules:lib/META-INF/proguard/androidx-annotations.pro
+ADDED jar-rules:lib/META-INF/proguard/androidx-annotations.pro)
+REMOVED jar-rules:lib/META-INF/proguard/protobuf.pro
+ADDED jar-rules:lib/META-INF/proguard/protobuf.pro)
+REMOVED lib:appcompat/proguard.txt
+REMOVED lib:coordinatorlayout/proguard.txt
+REMOVED lib:core/proguard.txt
+REMOVED lib:fragment/proguard.txt
+REMOVED lib:hilt-android/proguard.txt
+REMOVED lib:hilt-work/proguard.txt
+REMOVED lib:lifecycle-runtime/proguard.txt
+REMOVED lib:lifecycle-viewmodel-savedstate/proguard.txt
+REMOVED lib:lifecycle-viewmodel/proguard.txt
+REMOVED lib:preference/proguard.txt
+REMOVED lib:recyclerview/proguard.txt
+REMOVED lib:room-runtime/proguard.txt
+REMOVED lib:savedstate/proguard.txt
+REMOVED lib:security-crypto/proguard.txt
+REMOVED lib:startup-runtime/proguard.txt
+REMOVED lib:vectordrawable-animated/proguard.txt
+REMOVED lib:versionedparcelable/proguard.txt
+REMOVED lib:work-runtime/proguard.txt
+ADDED other:proguard.txt)
+ADDED other:proguard.txt) #10
+ADDED other:proguard.txt) #11
+ADDED other:proguard.txt) #12
+ADDED other:proguard.txt) #13
+ADDED other:proguard.txt) #14
+ADDED other:proguard.txt) #15
+ADDED other:proguard.txt) #16
+ADDED other:proguard.txt) #17
+ADDED other:proguard.txt) #18
+ADDED other:proguard.txt) #2
+ADDED other:proguard.txt) #3
+ADDED other:proguard.txt) #4
+ADDED other:proguard.txt) #5
+ADDED other:proguard.txt) #6
+ADDED other:proguard.txt) #7
+ADDED other:proguard.txt) #8
+ADDED other:proguard.txt) #9
+DIFFERENT 52
+backup exclude=4 sharedpref=4 credentials=2 pinned=2

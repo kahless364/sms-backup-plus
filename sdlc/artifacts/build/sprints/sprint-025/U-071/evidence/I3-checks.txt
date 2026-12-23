@@ -1,0 +1,14 @@
+1	1	build.gradle
+-        classpath 'com.android.tools.build:gradle:9.0.1'
++        classpath 'com.android.tools.build:gradle:9.5.2'
+must-not-change-end
+test-porcelain-end
+probe-present-exit=1
+10:        classpath 'com.android.tools.build:gradle:9.5.2'
+intermediates/classes/debugUnitTest/transformDebugUnitTestClassesWithAsm/dirs classes=335
+intermediates/javac/debug/compileDebugJavaWithJavac/classes classes=291
+intermediates/built_in_kotlinc/debug/compileDebugKotlin/classes classes=120
+com.zegoggles.smssync.receiver rule=com.zegoggles.smssync.receiver* floor=0.50 40/58 ratio=0.6897 spare=11 OK
+21:    compileSdkVersion 35
+24:        minSdkVersion 24
+25:        targetSdkVersion 35

@@ -1,0 +1,7 @@
+receiver.SmsBroadcastReceiver=1
+receiver.BootReceiver=1
+receiver.PackageReplacedReceiver=1
+receiver.BackupBroadcastReceiver=1
+compat.SmsReceiver=1
+compat.MmsReceiver=1
+sends-exit=1
