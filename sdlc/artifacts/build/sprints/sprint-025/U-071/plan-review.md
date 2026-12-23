@@ -6,20 +6,131 @@ gate_id: "plan-review"
 checkpoint: plan-gate
 verdict: PASS
 iteration: 3
-amendment: "A6 correction 3 and A7 (re-check, 2026-12-22, during implementation)"
+amendment: "A8 (re-check, 2026-12-23 UTC, during implementation)"
 agent: "Solution Architect (separate instance, plan-review)"
-timestamp: "2026-12-23T04:29:21Z"
+timestamp: "2026-12-23T05:52:48Z"
 artifact_reviewed: "sdlc/artifacts/build/sprints/sprint-025/U-071/plan.md"
-base_commit: "4a46564565986dae06063160697b98f36a341487"
+base_commit: "2fe16ee2"
 blockers: 0
-observations: 3
+observations: 2
 ---
 
 # Gate Report: gate-result — U-071
 
 ## Gate: plan-review @ plan-gate
 
-## Verdict: PASS (iteration 3, A6 correction 3 and Amendment A7 re-check)
+## Verdict: PASS (iteration 3, Amendment A8 re-check)
+
+## Summary (Amendment A8)
+
+I reviewed Amendment A8 and every other change of the uncommitted plan (SHA-256 prefix `64cfc722000cb4a6`) against HEAD `2fe16ee2`. Scope is ruling 73 with ruling 147's bound.
+
+**Result.** No assertion about the app is lost, each of the 12 changed cases is made to fail by at least one injection, and the helper provider is removed on every path. Session D2 (I7a, then I7) can start. No blocker is open. There are two observations; O-53 changes the wording of the note for CR-014.
+
+**How I checked.** I built my own harness outside the repository and did not use the planner's: the two app factories and the four TLS test classes from HEAD, small stand-ins for Android and the Robolectric runner, and JUnit, Truth, Mockito and both Conscrypt versions read from the Gradle cache. Each class ran in its own JVM on Oracle JDK 25.0.5.1. No Gradle, no network. The harness reproduces the logged failure: HEAD's tests give 35 failures on 2.8.0 in these four classes, and the 36th logged one is in `PinnedCertificateSocketFactoryExpiryTest`, which I did not run.
+
+### CR-014 applier check: confirmation by the plan-review gate (point 1 of A8.6)
+
+**Confirmed for Robolectric 4.18.1 (Conscrypt 2.8.0), with one sentence of the planner's text corrected.** I read CR-014's Evidence, Amendment 1 with part H, and the Traceability table, and measured both Conscrypt versions directly.
+
+| Statement of the planner's text | Finding |
+|---|---|
+| The 18 cipher suites enabled by default are unchanged | **Confirmed.** Same 18 names in the same order in my run on each version and in `I0-probe.txt` and `I7-probe.txt`. The supported list goes from 25 to 24; the one gone is `SSL_RSA_WITH_3DES_EDE_CBC_SHA`, which was never enabled by default |
+| U-066's exact-list tests pass unedited | **Confirmed.** The four methods are byte-identical and pass on both versions |
+| Part H, checks 1, 2 and 4 stand | **Confirmed.** U-066 is done and its tests pass; the allowed list holds the ten ruled names and none of the other 8 defaults; three of the ten are TLS 1.3 suites. Checks 3 and 5 concern C4 and versioning and do not depend on the provider |
+| The provider no longer supports TLS 1.0 and 1.1 | **Confirmed.** Supported and enabled are TLS 1.2 and 1.3 only. Asked to enable only `TLSv1.1`, a 2.8.0 socket raises no error and enables nothing |
+| A client with the provider's defaults completes TLS 1.1 and 1.0: Conscrypt 2.5.2 only | **Confirmed.** 2.5.2 completed both against a real server; on 2.8.0 both fail |
+| V1 is now shown on a test provider that has the two enabled, and by the alert `protocol_version` | **Corrected.** Under 2.8.0 the alert comes whatever the app does: with the floor removed (T-1) and the helper's check taken out, all eight refusal cases still pass. The alert depends on the app only under 2.5.2. The planner's text also leaves out the JDK-provider tests, which still show V1 on a real provider that supports both versions |
+| The line numbers of the test traces have moved | **Confirmed**; the applier refreshes them |
+
+**Also still true on 2.8.0, not in the planner's text:** the provider accepts an empty protocol list when it is set; the pruned-suite refusals (AC-6) remain meaningful, because the server still completes with those suites once the app's hardening is removed (T-4).
+
+**Text to use for the change record:** "Confirmed against Robolectric 4.18.1 (Conscrypt 2.8.0), story U-071: the 18 cipher suites the provider enables by default are unchanged, and U-066's exact-list tests pass unedited, so part H, checks 1, 2 and 4 stand. The provider no longer supports TLS 1.0 and 1.1. The statement that a client with the provider's defaults completes a handshake at TLS 1.1 and 1.0 under the test provider holds for Conscrypt 2.5.2 only. V1 is now shown on the enabled lists: on a test-only provider that has the two versions enabled by default, and on the JDK provider, which supports them. A server that selects an old version is answered with the alert protocol_version; under Conscrypt 2.8.0 that alert is the provider's own and does not show the app's part. The line numbers of the test traces have moved."
+
+This confirmation rests on a plain JVM, not on the Robolectric runner. The security review confirms it on the build's results after I7.
+
+### Checks
+
+**1. The patch and the helper.** Taken from the plan's text and applied to HEAD's files, they give the six blobs of A8.3. 59 `@Test` cases before and after in the four classes, same names, same order; the helper holds none.
+
+| Removed line | What takes its place | Weaker? |
+|---|---|---|
+| The precondition "the provider's default socket enables TLS 1.0 and 1.1" (one Hardening case, two Pinned cases) | The same precondition on the helper's own default socket, then the app's `createSocket` must leave exactly TLS 1.2 and 1.3 on | No. It is a statement about the provider; the app's part is asserted next to it |
+| Server outcome `isNotEqualTo("OK")` in the old-version refusals (8 cases) | `isEqualTo("ALERT:70")` | No, stricter: any other alert, a timeout or a closed connection now fails |
+| A server limited to an old version | A server that answers with an old-version ServerHello | No for the refusal. A completed old handshake cannot be shown any more (accepted by ruling 148, H-14) |
+| The default key store type | JKS | No assertion involved |
+
+- Every assertion on the real provider's sockets is still in place. No `assume`, no `@Ignore`, no wider `catch`; the refusals still require an `SSLException` that is not a certificate rejection.
+- **The helper does not assert on itself.** The socket starts with four versions on; only the app's factory can reduce them. T-2 and T-4 show it.
+- Strict compile (`--release 17 -Xlint:unchecked -Werror`): exit 0.
+
+**2. The injections**, each edit applied from A8.4's text; each `old` text occurs exactly once:
+
+| Run | 2.5.2 | 2.8.0 | Same names as A8.4 |
+|---|---|---|---|
+| No injection, HEAD's tests | 0 | 35 | |
+| No injection, edited tests | 0 (twice) | 0 (three times) | |
+| `T-1-before` (HEAD's tests) | 10 | | yes, the ten listed |
+| T-1, edited tests | 18 | 18 | yes |
+| T-2 | 7 | 7 | yes |
+| T-3 | 8 | 8 | yes |
+| T-4 | 17 | 17 | yes |
+
+I compared names on 2.8.0 for all four and on 2.5.2 for T-1; for T-2 to T-4 on 2.5.2 I compared the counts. Every failure was an assertion, none an error.
+
+| Changed case (12) | Made to fail by |
+|---|---|
+| Handshake: the 4 old-version refusals | T-1, T-4 |
+| Hardening: `createSocket_enabledProtocols_…`, `createSocket_legacyProtocols_…` | T-1, T-4 |
+| Pinned: the 2 implicit-TLS old-version refusals | T-1, T-2 |
+| Pinned: the 2 STARTTLS old-version refusals | T-1, T-2, T-3 |
+| Pinned: `createSocket_implicit_…` | T-1, T-2, T-4 |
+| Pinned: `createSocket_layered_…` | T-1, T-2, T-3, T-4 |
+
+**3. The helper as a risk.**
+- **Removal.** Nothing stands between `insertProviderAt` and the `try`; both sockets are created inside it, so an exception from the factory also reaches `finally`. My harness read the provider list after every case, failing ones included: the helper was never left installed.
+- **The app cannot use it.** It lies under `app/src/test`, is created only by its own private constructor, and app code does not name it.
+- **The coverage report leaves it out.** All five class files have "Test" in the name; `jacocoFileFilter` holds `**/*Test*.*`. The five edited files are left out for the same reason, so `new 0`, `gone 0` is the right expectation.
+
+**4. The steps.**
+- **Step 0:** `rs` accepts the two files and restores only them. The code at HEAD equals I6's. The five `I7-` evidence files are the only untracked ones, and no step writes an `-attempt1` name.
+- **I7a:** the eight EV-T files, `I7a-checks.txt` and the two T-1 case files make the eleven listed; with six test files, the log and the injection log, 19. `base I6` and `cov-diff` read files that I6 left.
+- **I7:** `<p>` = I6 works for every comparison. The scans of test reports (step 2) come before the injections, which delete those reports. Commit list: 53 files.
+- **Rows:** D72, D116 and D117 can each be reached and end in a stop. A helper class in the coverage report stops at D39 and D40, since exception (3) covers I5 and I6 only.
+- **Runs:** 1 + 3 + 6 + 4 = 14 for D2; 57 + 14 + 13 + 13 = 97.
+
+**5. Consistency.** Outside A8 the plan changes only the frontmatter, I7's opening paragraph, I14 step 7, 4.9, sections 6 to 10 and the closing notes; I0 to I6 and 4.M are unchanged. I14 step 7 (v) expects exactly I7a's commit. H-14 names a control (the same server must complete TLS 1.1 with a default client), so its refusal proves something. R28's claim holds: no other test source calls `Cipher.getInstance`. The story notes for Scope Concern 4, AC-12, AC-19 and AC-23 match what the patch does.
+
+**6. Not shown before the build**, and stated in the plan: the real Robolectric runner and its class loaders (G(7a) first on 4.15.1, WP(7) first on 4.18.1); Temurin 25 (first hosted CI run).
+
+### Blockers
+
+None.
+
+### Observations
+
+- **O-53 (CR-014 note).** Use the corrected text above in place of the one in A8.6. The planner's sentence would let a reader take the alert under Conscrypt 2.8.0 as evidence about the app. The tests are not affected: the helper's check runs first in each of the eight cases.
+- **O-54 (injection logs at a resume).** `lastrun` (4.0) does not match `T-….log`, so at the start of a session it reads an older log when the last run was an injection. 4.R also counts only the `M-` entries of `mutation-log.md`, not `T-` entries. Neither can hide a mutated app file: 4.R's `git status` on `app` and `k9mail-vendored` shows it (D90). Fix: in `lastrun`, replace `^M-[123][ab].*` with `^(M-[123][ab]|T-[1-4]).*`; until then the resuming session names the injection log to `net` itself.
+
+### Not checked
+
+The Robolectric runner; Temurin; the case `PinnedCertificateSocketFactoryExpiryTest` with the edited fixture; the planner's four further mutations (I ran one of them, the default handling on the direct shape only: 10 failures, as stated); any device; `app/build`; the raw logs in the work folder.
+
+## Phase Completion Report (Amendment A8)
+
+---
+story_id: "U-071"
+phase: "plan-gate/plan-review"
+verdict: "PASS"
+artifact_path: "sdlc/artifacts/build/sprints/sprint-025/U-071/plan-review.md"
+story_status: "in-progress"
+current_build_phase: "implementation"
+errors: []
+---
+
+# A6 correction 3 and Amendment A7 record (superseded by the Amendment A8 re-check above)
+
+## Verdict: PASS (iteration 3, A6 correction 3 and Amendment A7 re-check, superseded)
 
 ## Summary (A6 correction 3 and Amendment A7)
 
@@ -84,7 +195,7 @@ I reviewed what changed since the second A6 correction. The plan is uncommitted,
 
 **O-52 (low): no command looks for `coroutineContext` in the new warnings.** D115 makes such a line D61 at any increment, but the developer has to notice it. The line is not hidden: it is in the evidence file and, if new, under `NEW-WARNING`. Fix: add `grep -c 'coroutineContext' $E/I<k>-kotlin-warnings.txt` to CMX, expected `0`.
 
-## Phase Completion Report (A6 correction 3 and Amendment A7)
+## Phase Completion Report (A6 correction 3 and Amendment A7, superseded)
 ---
 story_id: "U-071"
 phase: "plan-gate/plan-review"

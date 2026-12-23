@@ -57,7 +57,7 @@ pipeline: ''
 domain: modernization
 requirement_source: authored
 alignment_audit: passed
-updated_at: '2026-12-23T04:38:49.649Z'
+updated_at: '2026-12-23T05:42:11.305Z'
 current_build_phase: review
 ---
 
@@ -420,6 +420,19 @@ Risks (design Risks 3, 5, 6, 7, 8, 9, 10, 12, 13): (1) the Gradle/AGP/Kotlin set
 - **Hilt 2.60.1's generated component is no longer in its lazy form** (debug and release alike; scoping and tests unchanged; the option's default did not change between the versions; cause not established). No criterion asks for the form. The launch check at the end of the story records the start time as a figure, not as a criterion; the reviews of the story assess the finding.
 - **The one complete pass with a forced refresh** writes its start and end into the implementation log and needs a line quoting the orchestrator's brief for that session; a guard cannot exclude every route (a session killed between that line and the start; log lines edited away; two sessions at once), so ruling 138 stands above it: no session runs a Gradle command with a forced refresh unless its brief says so in words.
 - **Counts:** 86 Gradle runs planned in nine sessions (87 with one repeat under the lock-file rule).
+
+**Amendment A8 (2026-12-22, during implementation): the TLS tests are repaired before the Robolectric raise; plan review PASS.** Decision appendix, Records 44 and 45 (rulings 147 and 148). Increment I6, androidx.hilt 1.4.0, is committed (`80b55ec5`). The first attempt at I7 (Robolectric 4.18.1) stopped at its decision row: 36 TLS test cases failed, all caused by the provider the new Robolectric brings (Conscrypt 2.8.0 where 2.5.2 was resolved before; shown by exchanging the provider alone in a plain JVM). The app's sources are not involved and stay untouched. A new increment I7a repairs the tests on Robolectric 4.15.1 in a commit of its own; I7 is then run again from its first step. What binds the developer, the reviews and QA:
+
+- **Scope Concern 4:** Amendment A8 of the plan is the Solution Architect's amendment that Scope Concern 4 requires for a forced test edit; no test is skipped, and no assertion about the app's behaviour is removed or weakened (the plan review went through the patch assertion by assertion; the eight old-version refusals are stricter than before).
+- **AC-12 (c):** "Pass unchanged" is read against commit I7a: the TLS test classes pass on Robolectric 4.18.1 exactly as I7a left them on Robolectric 4.15.1.
+- **AC-12 (d):** U-066's four exact-list tests (the cases named `…_enabledCipherSuites_areExactlyTheAllowedList_…`) are not edited at all, neither in I7a nor in I7, and pass on Robolectric 4.18.1 as U-066 wrote them.
+- **AC-19:** The count is unchanged: I7a adds, deletes and renames no test case; the new file `OldVersionTestTlsProvider.java` holds none.
+- **AC-23:** The rule that existing files under `app/src/test` stay unchanged has one exception, commit I7a: the five files `TlsTestFixtures.java`, `LoopbackTlsTestServer.java`, `DefaultTrustedSocketFactoryHandshakeTest.java`, `DefaultTrustedSocketFactoryHardeningTest.java` and `PinnedCertificateSocketFactoryCreateSocketTest.java`, and the new test helper `OldVersionTestTlsProvider.java`, each with the blob stated in A8.3 of the plan.
+- **Failure injections:** T-1 (the TLS 1.2 floor taken out of both factories) is run before the test edits (exactly ten named cases fail: an older gap, since story U-066 the refusal tests no longer noticed a removed floor) and after them (18); T-1 to T-4 are run again on Robolectric 4.18.1 before I7's commit (18, 7, 8, 17). Each of the twelve changed cases fails under at least one of them.
+- **What no unit test shows any more (accepted, ruling 148):** a completed TLS 1.0 or 1.1 handshake; the provider no longer supports the two versions. The app's part is shown on the enabled lists: on a test-only provider that has the two versions on by default, and on the JDK provider. A device check is handed over (the plan's H-14) to story U-073 or the library swap.
+- **Change record CR-014, applier check:** confirmed for Robolectric 4.18.1 by the plan-review gate (its report, the paragraph "CR-014 applier check"), with one sentence of the plan's text in A8.6 corrected; **the plan-review text replaces the one in A8.6**: "V1 is now shown on the enabled lists: on a test-only provider that has the two versions enabled by default, and on the JDK provider, which supports them. A server that selects an old version is answered with the alert protocol_version; under Conscrypt 2.8.0 that alert is the provider's own and does not show the app's part." The security review confirms it on the build's results after I7; the note in the change record is written at the story's close-out.
+- **Not shown before the build:** the edited tests under the real Robolectric runner (I7a's gate shows it first on 4.15.1, I7's first pass on 4.18.1); the suite on the hosted CI's JDK vendor (the first hosted run shows it; no pull request exists).
+- **Counts:** 97 Gradle runs expected over ten sessions.
 
 ## Review Findings
 <!-- Summarized from workspace artifacts -->

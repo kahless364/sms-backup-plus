@@ -7,7 +7,7 @@ verdict: "PASS"
 agent: "Solution Architect"
 timestamp: "2026-11-21T16:01:49Z"   # iteration 3; Amendment A1 written 2026-11-21 (ruling 64)
 iteration: 3
-amendment: "A6"   # A1 (ruling 64), A2 (ruling 65), A3 (2026-12-22, after the pause), A4 to A6 (2026-12-22, during implementation)
+amendment: "A8"   # A1 (ruling 64), A2 (ruling 65), A3 (2026-12-22, after the pause), A4 to A8 (2026-12-22, during implementation)
 base_commit: "7c5e6073ebd4ddd2d9e737ded20e7c134b2fb97f"   # PLAN_HEAD of iteration 1 (U-068 S1-I6); iterations 2 and 3 re-read at 9aa6b76c and 0c99149e (build paths unchanged); the start commit is read at I0, after U-068, U-069, U-070, U-074 and the BUG-029 fix story are done
 contracts_verified:
   - CNTR-MODERNIZATION-001
@@ -15,7 +15,7 @@ contracts_verified:
   - CNTR-MODERNIZATION-003
   - CNTR-MODERNIZATION-004
   - CNTR-MODERNIZATION-005
-risks_identified: 27
+risks_identified: 28
 ---
 
 # Implementation Plan: U-071 — Build Toolchain and Test Tooling to the Latest Stable Release, One Component per Verified Increment
@@ -674,6 +674,841 @@ and I5 (16 messages with the `--stacktrace` hint, two about Java 8 as source lev
 | 10 | CMX, from this text | the block with k = 5 and `<p>` = I4 in a scratch folder, `git` replaced by a stand-in without output | the three results of rows 1, 5 and 7 | as expected |
 
 **Not run:** CMX in a real increment, and WP with Kotlin 2.4.21 at I6 or later.
+
+## Amendment A8 (2026-12-22, during implementation; ruling 148)
+
+I7 stopped at row D72: 36 TLS cases fail under Robolectric 4.18.1 (implementation log, session D; ruling 147). Ruling 148 decided
+the five open points (A8.9). This amendment governs where it differs from I7, 4.9, 6 and 7. **I7a is built only after the plan-review
+gate has passed A8 and confirmed CR-014's applier check (A8.6).**
+
+### A8.1 The causes
+
+**Both are Conscrypt 2.8.0, established by exchanging that library alone.** HEAD's five test classes and HEAD's two factories were
+run outside Gradle (A8.8) with the providers in Robolectric's order. That order was read from Robolectric's `AndroidTestEnvironment`
+in both versions: Conscrypt is inserted at position 1, BouncyCastle is added last. It did not change.
+
+| Conscrypt | BouncyCastle | 60 cases of the five classes |
+|-----------|--------------|------------------------------|
+| 2.5.2 | 1.80 | 0 fail |
+| 2.5.2 | 1.86 | 0 fail |
+| 2.8.0 | 1.80 | **36 fail** |
+| 2.8.0 | 1.86 | **36 fail**: the same 19, 1, 15 and 1 as in WP(7) |
+
+1. **The 33: Oracle's JDK, not our certificate, is refused.** `TlsTestFixtures.serverContext` (`:358`) puts the server key into a
+   key store of the default type, PKCS12. PKCS12 encrypts the key with a `Cipher`; Oracle's JDK then checks who signed the security
+   provider (`javax.crypto.JarVerifier`). That class first tests itself on certificates built into it. Two of them are signed with
+   **MD5withRSA** (OID 1.2.840.113549.1.1.4). With Conscrypt first in the list, that check runs in Conscrypt: 2.5.2 answers it,
+   2.8.0 refuses it with `DIGEST_AND_KEY_TYPE_NOT_SUPPORTED`. The other built-in certificates (SHA1withDSA, SHA256withRSA) pass, and so
+   do our fixtures (SHA256withRSA, RSA 2048). The JDK class cannot be used again in that JVM, so all later cases fail too.
+   **Only Oracle's JDK does this:** Temurin 21 has no `JarVerifier`, and there `serverContext` works with 2.8.0. CI uses Temurin 25
+   (`ci.yml:24-25`; Temurin 25 was not run). **After T1 the vendor should no longer matter:** a JKS store needs no `Cipher`, so
+   `JarVerifier` is never reached, and the edited tests pass on Oracle 25 and on Temurin 21 with 2.8.0. If that were wrong for Temurin 25,
+   the same 33 cases would fail there with `serverContext` in the stack. This would be seen only at the first hosted CI run, which needs
+   a pull request from the owner, or if someone runs the suite on Temurin 25 before.
+2. **The 3: the starting point is gone.** They assert that a factory's socket has TLS 1.0 and 1.1 off, and first require that the
+   provider has them **on**, so that their absence is the factory's doing. Conscrypt 2.8.0 supports only TLS 1.2 and 1.3.
+3. **Hidden behind the 33: eight more cases, and they are unstable.** The tests against a server "limited to TLS 1.1" or "to TLS 1.0"
+   (four per factory) cannot have such a server: under 2.8.0 `setEnabledProtocols` with only an old version leaves an **empty** list,
+   without an exception. With the fixture alone repaired, some of the 8 then fail with an aborted connection: 7, 6 and 4 in three
+   runs, and when one passes it shows nothing. **So a repair of the 33 and the 3 only would have stopped I7 again.**
+4. **A test that still passes became weaker.** `createSocket_enabledProtocols_areProviderSupportedTls12AndNewer_inRecordedOrder` no
+   longer fails under 2.8.0 when the protocol floor is taken out.
+5. **Older, not from this story:** since U-066 the eight refusal tests do not fail either when only the floor is taken out, although
+   their description says so. TLS 1.0 and 1.1 need a cipher suite that U-066 removed, so the handshake fails anyway. **How established:**
+   - U-065's mutation log, entry `M-P1-P8`: `return enabled.toArray(…)` becomes `return ordered;` in `protocolsToEnable`; 18 cases fail.
+   - The same edit in HEAD's factory with HEAD's tests on Conscrypt 2.5.2 (A8.8, row 7): 10 fail, none of the eight among them.
+   - The reason: a client with the provider's defaults completes TLS 1.1 and 1.0 on 2.5.2, with `TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA`,
+     which the allowed list no longer holds. U-066's mutation log has no entry that removes the floor alone.
+   - The edits below bring back all 18. **Proof at the build:** I7a runs T-1 before the test edits (10) and after them (18), on 4.15.1.
+
+### A8.2 The options (ruled: (a); (b) to (e) are declined)
+
+| Option | Changes | Costs | Leaves unshown |
+|--------|---------|-------|----------------|
+| **(a) Repair fixture and tests (accepted)** | Five test files and one new test helper; no app source, no build file | One commit before I7; a ruling on AC-12 (c), (d), AC-19, AC-23, Scope Concern 4; CR-014's check | A real handshake at TLS 1.0 or 1.1 that would succeed without the app's hardening |
+| (b) Hold Conscrypt at 2.5.2 | A `strictly '2.5.2'` constraint on `testImplementation`; the verification file keeps 2.5.2; DEP shows 2.8.0 forced down | Small now; a pin somebody has to remember | That the app's TLS code works on the provider Robolectric 4.18.1 was built with. Its POM names 2.8.0; no source says that 2.5.2 is supported. Nothing would warn of a break except a failing test |
+| (c) F5, Robolectric 4.17 | F5's edits | AC-2 and AC-12 ("latest stable") fail; F5's trigger is not met | **Unknown whether it helps:** 4.17 is not in the cache, so which Conscrypt it names cannot be read without the network |
+| (d) Stay on 4.15.1, raise in a story of its own | E7.1 and E7.2 dropped; AC-12 not met | The same work later; every story until then is tested on the old provider | Everything (a) would show |
+| (e) Another JDK vendor | `gradle/gradle-daemon-jvm.properties`, which AC-23 forbids; an installation | | It removes the 33 only; the other 11 stay (10 of 60 failed on Temurin 21 in one run) |
+
+**Why (a).** The cause lies in how the tests build their server and in what they take for granted about the provider; no app class is
+involved. (b) and (c) keep the tests green by keeping the old provider. With (a) the tests no longer depend on the provider's
+defaults at all.
+
+**The hardening is live code on real devices.** The replaced precondition, a provider with the old versions on, is the case of these
+Android versions:
+
+| Android | TLS 1.0 and 1.1 enabled by default? | Source |
+|---------|--------------------------------------|--------|
+| 11 (API 30) | yes | Measured on an emulator, BUG-019, "Measurements on two emulators (2026-11-20)" |
+| 12, 13 | yes, **as far as known** | Not measured, no source here; 11 and 14 on both sides have them on |
+| 14 (API 34) | yes | Conscrypt's source in the installed SDK sources: `NativeCrypto.DEFAULT_PROTOCOLS` lists TLS 1.0 to 1.3 |
+| 16 (API 36) | no | Measured, the same table |
+
+The platform's own documentation (`SSLSocket`, SDK sources 36) names TLS 1.0 and 1.1 as enabled by default from API 1 and API 20 on. The
+measurements are emulators', not the owner's phones'.
+
+### A8.3 The edits
+
+| Id | File (below `app/src/test/java/com/zegoggles/smssync/mail/`) | Blob before | Blob after |
+|----|------|-------------|------------|
+| T1 | `ssl/TlsTestFixtures.java` | `4e013b43d6384048126e6ff6c580e5da5cd90d4d` | `42d7dcc3b5f4f24f088b13a06e2df7376a173a40` |
+| T2 | `ssl/LoopbackTlsTestServer.java` | `7f5ee70147936d895339d84936909e5cd56a2b78` | `f1b24b0d4ec7502b28ab9964b359aa96e6adc9a2` |
+| T3 | `ssl/DefaultTrustedSocketFactoryHandshakeTest.java` | `64b8827a26bf50b847dc531b072da44df87c3f4c` | `a2f2662cd124ba0b43ebad4af17ed203b89e6d47` |
+| T4 | `ssl/DefaultTrustedSocketFactoryHardeningTest.java` | `c5a37a932a5f0d0f517bc07726a7f8936f19e34c` | `3886f8fbf3b2409e1efaf0a1058d40f6a547f552` |
+| T5 | `PinnedCertificateSocketFactoryCreateSocketTest.java` | `393a9c3a1b1e8ffb50785ad371aa08908dfa27f9` | `2b205a89643861c1343418f93c0e93e6acbf63e4` |
+| T6 | `ssl/OldVersionTestTlsProvider.java` (new; no test case in it) | | `76a23e454cf7080b207440ee5631b88ee2103c6a` |
+
+- **T1:** the in-memory key store is of type JKS, which needs no `Cipher`. One line of code.
+- **T6 and its use in T3, T4, T5:** a test provider whose sockets support TLS 1.0 to 1.3 and have all of them **on**. Each of the 12
+  cases (the 3, the 8 and the one of point 4) creates a socket through the factory's whole `createSocket` on that provider, in its own
+  call shape, and requires exactly TLS 1.2 and 1.3. The precondition is checked on the spot. A suitable seam did not exist: the
+  stand-in sockets of the hardening class reach single steps only, not `createSocket`.
+- **T2 and T3, T5:** the server for the old versions no longer needs a provider that speaks them. It answers the client's first message
+  with a ServerHello that selects TLS 1.1 or 1.0, and requires the alert `protocol_version` (70) in return.
+- **No assertion about the app is removed or weakened.** Every assertion on the real provider's sockets stays word for word. Only
+  the two preconditions about the provider's defaults go, replaced by a stricter one. "The server does not report OK" becomes "the
+  client answered with protocol_version". Case names and their number are unchanged, so rows D48 and D49 stand.
+- **The helper's name carries "Test" on purpose** (corrected when A8 was put into force; the proposal called it `OldVersionTlsProvider`).
+  The coverage report reads test classes too (ruling 121), through the class root `asm`, and `jacocoFileFilter` leaves out only names with
+  "Test". Four helper files of the unit tests without it are counted today, for example `LateVisibleSmsFixtures`. Under the old name the
+  helper would have been five new classes with line counters (a stop by D39) and a new package `mail.ssl` under the 0.70 floor of `mail*`.
+
+`a8.patch` (written into `$WORK/` with the Write tool, then `git apply --check $WORK/a8.patch && git apply $WORK/a8.patch`):
+```diff
+diff --git a/app/src/test/java/com/zegoggles/smssync/mail/PinnedCertificateSocketFactoryCreateSocketTest.java b/app/src/test/java/com/zegoggles/smssync/mail/PinnedCertificateSocketFactoryCreateSocketTest.java
+--- a/app/src/test/java/com/zegoggles/smssync/mail/PinnedCertificateSocketFactoryCreateSocketTest.java
++++ b/app/src/test/java/com/zegoggles/smssync/mail/PinnedCertificateSocketFactoryCreateSocketTest.java
+@@ -4,2 +4,3 @@ import com.fsck.k9.mail.ssl.DefaultTrustedSocketFactory;
+ import com.zegoggles.smssync.mail.ssl.LoopbackTlsTestServer;
++import com.zegoggles.smssync.mail.ssl.OldVersionTestTlsProvider;
+ 
+@@ -64,5 +65,6 @@ import static org.junit.Assert.fail;
+  *       and only if the provider supports them, and the enabled protocols and cipher suites equal, in order,
+- *       those of the default factory's socket of the same shape. Preconditions: the provider's own default
+- *       socket enables TLS 1.0 and 1.1, and its cipher order is not the default factory's, so neither
+- *       assertion can be met by the provider's defaults.</li>
++ *       those of the default factory's socket of the same shape. Preconditions: a provider whose default
++ *       socket enables TLS 1.0 and 1.1 (since U-071, Amendment A8, a test provider: Conscrypt 2.8.0 no longer
++ *       knows the two), and a cipher order that is not the default factory's, so neither assertion can be met
++ *       by the provider's defaults.</li>
+  *   <li>AC-20: a handshake against a server presenting the enrolled certificate is accepted although the
+@@ -76,5 +78,6 @@ import static org.junit.Assert.fail;
+  *   <li>U-065 AC-8: against a server limited to TLS 1.2 the handshake completes at TLS 1.2 on both shapes;
+- *       against a server limited to TLS 1.1 or to TLS 1.0 the client refuses with an {@link SSLException}
+- *       that is not a certificate rejection, and the server does not report {@code OK}. The server presents
+- *       the enrolled certificate in all of them, so only the protocol can stop them.</li>
++ *       against a server that selects TLS 1.1 or TLS 1.0 the client refuses with an {@link SSLException}
++ *       that is not a certificate rejection, and answers with the alert protocol_version. Since U-071
++ *       (Amendment A8) each of these tests first shows, on a test provider that switches the two on by
++ *       default, that the pinned factory's socket of the same shape has them off.</li>
+  *   <li>U-066 AC-5, AC-6: the TLS 1.2 handshakes negotiate an allowed TLS 1.2 suite; against a server that
+@@ -162,3 +165,5 @@ public class PinnedCertificateSocketFactoryCreateSocketTest {
+             List<String> supported = Arrays.asList(reference.getSupportedProtocols());
+-            assertProviderDefaultsEnableTls10AndTls11(reference);
++            OldVersionTestTlsProvider.assertTurnsOldVersionsOff("pinned implicit socket", factory(), RIGHT_HOST_NAME, false);
++            OldVersionTestTlsProvider.assertTurnsOldVersionsOff("default implicit socket", defaultFactory(), RIGHT_HOST_NAME,
++                    false);
+             client = (SSLSocket) factory().createSocket(null, RIGHT_HOST_NAME, 993, null);
+@@ -189,3 +194,5 @@ public class PinnedCertificateSocketFactoryCreateSocketTest {
+             List<String> supported = Arrays.asList(reference.getSupportedProtocols());
+-            assertProviderDefaultsEnableTls10AndTls11(reference);
++            OldVersionTestTlsProvider.assertTurnsOldVersionsOff("pinned layered socket", factory(), RIGHT_HOST_NAME, true);
++            OldVersionTestTlsProvider.assertTurnsOldVersionsOff("default layered socket", defaultFactory(), RIGHT_HOST_NAME,
++                    true);
+             listener = LoopbackTlsTestServer.bindPlainLoopback();
+@@ -404,4 +411,5 @@ public class PinnedCertificateSocketFactoryCreateSocketTest {
+             throws Exception {
+-        server = LoopbackTlsTestServer.start(mode,
+-                serverContext(OTHER_HOST_CERT, OTHER_HOST_KEY_PKCS8, TRUSTED_CA_CERT), new String[] {protocol});
++        OldVersionTestTlsProvider.assertTurnsOldVersionsOff("pinned factory, " + mode, factory(), RIGHT_HOST_NAME,
++                mode == LoopbackTlsTestServer.Mode.STARTTLS);
++        server = LoopbackTlsTestServer.startSelecting(mode, protocol);
+         SSLSocket ssl = connectPinned(mode);
+@@ -410,3 +418,3 @@ public class PinnedCertificateSocketFactoryCreateSocketTest {
+             ssl.startHandshake();
+-            fail("the handshake against a server limited to " + protocol + " must be refused, but it"
++            fail("the handshake against a server that selects " + protocol + " must be refused, but it"
+                     + " completed at " + ssl.getSession().getProtocol());
+@@ -416,3 +424,3 @@ public class PinnedCertificateSocketFactoryCreateSocketTest {
+             assertWithMessage("server outcome against a client that refused " + protocol)
+-                    .that(server.awaitOutcome()).isNotEqualTo("OK");
++                    .that(server.awaitOutcome()).isEqualTo(LoopbackTlsTestServer.REFUSED_VERSION);
+         }
+@@ -440,11 +448,2 @@ public class PinnedCertificateSocketFactoryCreateSocketTest {
+ 
+-    private static void assertProviderDefaultsEnableTls10AndTls11(SSLSocket reference) {
+-        List<String> enabled = Arrays.asList(reference.getEnabledProtocols());
+-        for (String name : Arrays.asList("TLSv1", "TLSv1.1")) {
+-            assertWithMessage("precondition AC-2 (b): the provider's default socket must enable " + name
+-                    + ", so that its absence on the pinned socket is the factory's doing; default enabled="
+-                    + enabled).that(enabled).contains(name);
+-        }
+-    }
+-
+     private static void assertCipherOrderIsNotTheProviders(SSLSocket reference, SSLSocket defaultFactorySocket) {
+diff --git a/app/src/test/java/com/zegoggles/smssync/mail/ssl/DefaultTrustedSocketFactoryHandshakeTest.java b/app/src/test/java/com/zegoggles/smssync/mail/ssl/DefaultTrustedSocketFactoryHandshakeTest.java
+--- a/app/src/test/java/com/zegoggles/smssync/mail/ssl/DefaultTrustedSocketFactoryHandshakeTest.java
++++ b/app/src/test/java/com/zegoggles/smssync/mail/ssl/DefaultTrustedSocketFactoryHandshakeTest.java
+@@ -75,6 +75,7 @@ import static org.junit.Assert.fail;
+  *       the handshake completes at TLS 1.2 on both call shapes (the first handshakes below TLS 1.3 in these
+- *       tests); against a server limited to TLS 1.1 or to TLS 1.0 the client refuses with an
+- *       {@link SSLException} that is not a certificate rejection, and the server does not report
+- *       {@code OK}. The server presents the right-host chain in all of them, so only the protocol can stop
+- *       them.</li>
++ *       tests); against a server that selects TLS 1.1 or TLS 1.0 the client refuses with an
++ *       {@link SSLException} that is not a certificate rejection, and answers with the alert protocol_version.
++ *       Since U-071 (Amendment A8) that server needs no provider that speaks the old versions, and each of
++ *       these tests first shows, on a test provider that switches TLS 1.0 and 1.1 on by default, that the
++ *       factory's socket of the same call shape has them off: the refusal alone could be the provider's.</li>
+  *   <li>Cipher suites (U-066; F-1 of the U-065 security review; Record 11): the TLS 1.2 handshakes negotiate a
+@@ -413,7 +414,8 @@ public class DefaultTrustedSocketFactoryHandshakeTest {
+ 
+-    /** The right-host chain, a server limited to one old protocol; the client must refuse the handshake. */
++    /** The factory switches the old versions off; a server that selects one is refused with protocol_version. */
+     private void assertRefusedByProtocolFloor(LoopbackTlsTestServer.Mode mode, String protocol)
+             throws Exception {
+-        server = LoopbackTlsTestServer.start(mode,
+-                serverContext(RIGHT_HOST_CERT, RIGHT_HOST_KEY_PKCS8, TRUSTED_CA_CERT), new String[] {protocol});
++        OldVersionTestTlsProvider.assertTurnsOldVersionsOff("default factory, " + mode,
++                new DefaultTrustedSocketFactory(RuntimeEnvironment.getApplication()), RIGHT_HOST_NAME, mode == STARTTLS);
++        server = LoopbackTlsTestServer.startSelecting(mode, protocol);
+         SSLSocket ssl = connectClient(mode);
+@@ -422,3 +424,3 @@ public class DefaultTrustedSocketFactoryHandshakeTest {
+             ssl.startHandshake();
+-            fail("the handshake against a server limited to " + protocol + " must be refused, but it"
++            fail("the handshake against a server that selects " + protocol + " must be refused, but it"
+                     + " completed at " + ssl.getSession().getProtocol());
+@@ -428,3 +430,3 @@ public class DefaultTrustedSocketFactoryHandshakeTest {
+             assertWithMessage("server outcome against a client that refused " + protocol)
+-                    .that(server.awaitOutcome()).isNotEqualTo("OK");
++                    .that(server.awaitOutcome()).isEqualTo(LoopbackTlsTestServer.REFUSED_VERSION);
+         }
+diff --git a/app/src/test/java/com/zegoggles/smssync/mail/ssl/DefaultTrustedSocketFactoryHardeningTest.java b/app/src/test/java/com/zegoggles/smssync/mail/ssl/DefaultTrustedSocketFactoryHardeningTest.java
+--- a/app/src/test/java/com/zegoggles/smssync/mail/ssl/DefaultTrustedSocketFactoryHardeningTest.java
++++ b/app/src/test/java/com/zegoggles/smssync/mail/ssl/DefaultTrustedSocketFactoryHardeningTest.java
+@@ -481,3 +481,4 @@ public class DefaultTrustedSocketFactoryHardeningTest {
+      * TLS 1.2 comes before every other enabled protocol (SC-5: an order of the array, not a
+-     * preference). Implicit shape; the layered shape is in the second test.
++     * preference). Implicit shape; the layered shape is in the second test. Since U-071 (Amendment A8) the
++     * same is also checked where the provider enables TLS 1.0 and 1.1, which Conscrypt 2.8.0 no longer does.
+      */
+@@ -495,2 +496,4 @@ public class DefaultTrustedSocketFactoryHardeningTest {
+                 .that(supported).contains("TLSv1.2");
++        OldVersionTestTlsProvider.assertTurnsOldVersionsOff("default factory, implicit socket",
++                new DefaultTrustedSocketFactory(RuntimeEnvironment.getApplication()), HOST, false);
+         SSLSocket socket = hardenedSocket();
+@@ -521,5 +524,6 @@ public class DefaultTrustedSocketFactoryHardeningTest {
+      *
+-     * <p>Precondition (AC-1 (c)): this provider (Conscrypt) enables TLS 1.0 and 1.1 on its own default
+-     * socket, so their absence on the factory's sockets can only be the factory's doing. "Enabled" is
+-     * not "negotiable"; the handshake class shows what is negotiated.
++     * <p>Precondition (AC-1 (c)): the provider enables TLS 1.0 and 1.1 on its own default socket, so their
++     * absence on the factory's sockets can only be the factory's doing. Since U-071 (Amendment A8) a test
++     * provider meets it, because Conscrypt 2.8.0 no longer knows the two; the real provider's sockets are
++     * checked as before. "Enabled" is not "negotiable"; the handshake class shows what is negotiated.
+      */
+@@ -529,6 +533,4 @@ public class DefaultTrustedSocketFactoryHardeningTest {
+         List<String> supported;
+-        List<String> providerEnabled;
+         try {
+             supported = Arrays.asList(plain.getSupportedProtocols());
+-            providerEnabled = Arrays.asList(plain.getEnabledProtocols());
+         } finally {
+@@ -536,7 +538,5 @@ public class DefaultTrustedSocketFactoryHardeningTest {
+         }
+-        for (String name : Arrays.asList("TLSv1", "TLSv1.1")) {
+-            assertWithMessage("precondition AC-1 (c): the provider's default socket must enable " + name
+-                    + ", so that its absence is the factory's doing; default enabled=" + providerEnabled)
+-                    .that(providerEnabled).contains(name);
+-        }
++        DefaultTrustedSocketFactory factory = new DefaultTrustedSocketFactory(RuntimeEnvironment.getApplication());
++        OldVersionTestTlsProvider.assertTurnsOldVersionsOff("default factory, direct socket", factory, HOST, false);
++        OldVersionTestTlsProvider.assertTurnsOldVersionsOff("default factory, layered socket", factory, HOST, true);
+ 
+diff --git a/app/src/test/java/com/zegoggles/smssync/mail/ssl/LoopbackTlsTestServer.java b/app/src/test/java/com/zegoggles/smssync/mail/ssl/LoopbackTlsTestServer.java
+--- a/app/src/test/java/com/zegoggles/smssync/mail/ssl/LoopbackTlsTestServer.java
++++ b/app/src/test/java/com/zegoggles/smssync/mail/ssl/LoopbackTlsTestServer.java
+@@ -2,2 +2,3 @@ package com.zegoggles.smssync.mail.ssl;
+ 
++import java.io.DataInputStream;
+ import java.io.EOFException;
+@@ -17,2 +18,3 @@ import java.util.concurrent.TimeUnit;
+ import java.util.concurrent.TimeoutException;
++import java.util.function.Function;
+ 
+@@ -48,2 +50,7 @@ import javax.net.ssl.SSLSocket;
+  *
++ * <p><b>Selected version (U-071, Amendment A8).</b> {@link #startSelecting(Mode, String)} runs no TLS provider: it
++ * reads the client's first message and answers with a ServerHello that selects the given old version, as a server
++ * that speaks nothing newer does. It then reports the client's answer, {@link #REFUSED_VERSION} for the alert
++ * "protocol_version". It replaces a provider's server limited to TLS 1.0 or 1.1, which Conscrypt 2.8.0 cannot be.
++ *
+  * <p><b>Why it always wraps a plain socket.</b> The server always wraps an accepted plain socket and passes
+@@ -80,2 +87,5 @@ public final class LoopbackTlsTestServer implements AutoCloseable {
+ 
++    /** The outcome of {@link #startSelecting}: the client sent the alert protocol_version (70). */
++    public static final String REFUSED_VERSION = "ALERT:70";
++
+     /** The greeting line (without its line end) written in {@link Mode#STARTTLS}. */
+@@ -91,2 +101,6 @@ public final class LoopbackTlsTestServer implements AutoCloseable {
+             throws IOException {
++        this(server -> server.serve(mode, serverContext, serverProtocols, serverSuites));
++    }
++
++    private LoopbackTlsTestServer(final Function<LoopbackTlsTestServer, String> task) throws IOException {
+         this.serverSocket = bindPlainLoopback();
+@@ -97,3 +111,3 @@ public final class LoopbackTlsTestServer implements AutoCloseable {
+         });
+-        this.outcome = executor.submit(() -> serve(mode, serverContext, serverProtocols, serverSuites));
++        this.outcome = executor.submit(() -> task.apply(this));
+     }
+@@ -137,2 +151,58 @@ public final class LoopbackTlsTestServer implements AutoCloseable {
+ 
++    /**
++     * Starts a server that selects {@code protocol} ({@code TLSv1} or {@code TLSv1.1}) whatever the client offers,
++     * and reports how the client answers. The caller must {@link #close()} it.
++     */
++    public static LoopbackTlsTestServer startSelecting(Mode mode, String protocol) throws IOException {
++        if (!"TLSv1".equals(protocol) && !"TLSv1.1".equals(protocol)) {
++            throw new IllegalArgumentException("only TLSv1 and TLSv1.1: " + protocol);
++        }
++        return new LoopbackTlsTestServer(server -> server.selectVersion(mode, "TLSv1".equals(protocol) ? 1 : 2));
++    }
++
++    /** One ServerHello with version 3.{@code minor} (RFC 4346 section 7.4.1.3); then the type of the answer. */
++    private String selectVersion(Mode mode, int minor) {
++        try {
++            Socket plain = serverSocket.accept();
++            accepted = plain;
++            plain.setSoTimeout(TIMEOUT_MILLIS / 2);
++            OutputStream out = plain.getOutputStream();
++            if (mode == Mode.STARTTLS) {
++                out.write((GREETING + "\r\n").getBytes(StandardCharsets.US_ASCII));
++                out.flush();
++            }
++            DataInputStream in = new DataInputStream(plain.getInputStream());
++            byte[] hello = readRecord(in, 22);
++            int suites = 39 + (hello[38] & 0xff);   // type, length, version, random, session id
++            int length = (hello[suites] & 0xff) << 8 | hello[suites + 1] & 0xff;
++            byte[] answer = new byte[47];
++            byte[] head = {22, 3, (byte) minor, 0, 42, 2, 0, 0, 38, 3, (byte) minor};
++            System.arraycopy(head, 0, answer, 0, head.length);
++            for (int i = suites + 2; i < suites + 2 + length; i += 2) {
++                if ((hello[i] & 0xff) == 0xc0) {    // the last ECDHE suite the client offered
++                    answer[44] = hello[i];
++                    answer[45] = hello[i + 1];
++                }
++            }
++            out.write(answer);
++            out.flush();
++            byte[] alert = readRecord(in, 21);
++            return "ALERT:" + (alert[1] & 0xff);
++        } catch (Throwable e) {
++            return "FAILED:" + e.getClass().getName();
++        }
++    }
++
++    /** Reads one TLS record and requires its content type. */
++    private static byte[] readRecord(DataInputStream in, int type) throws IOException {
++        int actual = in.readUnsignedByte();
++        in.readUnsignedShort();
++        byte[] body = new byte[in.readUnsignedShort()];
++        in.readFully(body);
++        if (actual != type) {
++            throw new IOException("record type " + actual + " instead of " + type);
++        }
++        return body;
++    }
++
+     private String serve(Mode mode, SSLContext serverContext, String[] serverProtocols, String[] serverSuites) {
+diff --git a/app/src/test/java/com/zegoggles/smssync/mail/ssl/TlsTestFixtures.java b/app/src/test/java/com/zegoggles/smssync/mail/ssl/TlsTestFixtures.java
+--- a/app/src/test/java/com/zegoggles/smssync/mail/ssl/TlsTestFixtures.java
++++ b/app/src/test/java/com/zegoggles/smssync/mail/ssl/TlsTestFixtures.java
+@@ -351,3 +351,7 @@ public final class TlsTestFixtures {
+      * Builds a server-side TLS context that presents the chain [leaf, issuer] with the leaf's private key.
+-     * The key store is in memory and of the default type; the key manager uses the default algorithm.
++     * The key store is in memory; the key manager uses the default algorithm. The store is of type JKS, not of
++     * the default type PKCS12 (U-071, Amendment A8): PKCS12 encrypts the key with a {@code Cipher}, and
++     * Oracle's JDK then checks its own provider signing, starting with a self-test on two built-in MD5withRSA
++     * certificates. With Conscrypt first in the provider list that self-test runs in Conscrypt, which refuses
++     * MD5 since the version Robolectric 4.18.1 brings (2.8.0). JKS needs no {@code Cipher}.
+      */
+@@ -355,3 +359,3 @@ public final class TlsTestFixtures {
+             throws GeneralSecurityException, IOException {
+-        KeyStore ks = KeyStore.getInstance(KeyStore.getDefaultType());
++        KeyStore ks = KeyStore.getInstance("JKS");
+         ks.load(null, null);
+```
+
+`OldVersionTestTlsProvider.java` (T6, new, written with the Write tool):
+```java
+package com.zegoggles.smssync.mail.ssl;
+
+import com.fsck.k9.mail.ssl.DefaultTrustedSocketFactory;
+import com.fsck.k9.mail.ssl.TrustedSocketFactory;
+
+import java.io.IOException;
+import java.lang.reflect.Method;
+import java.net.Socket;
+import java.security.Provider;
+import java.security.SecureRandom;
+import java.security.Security;
+import java.util.Arrays;
+import java.util.List;
+
+import javax.net.ssl.HandshakeCompletedListener;
+import javax.net.ssl.KeyManager;
+import javax.net.ssl.SSLContext;
+import javax.net.ssl.SSLContextSpi;
+import javax.net.ssl.SSLEngine;
+import javax.net.ssl.SSLServerSocketFactory;
+import javax.net.ssl.SSLSession;
+import javax.net.ssl.SSLSessionContext;
+import javax.net.ssl.SSLSocket;
+import javax.net.ssl.SSLSocketFactory;
+import javax.net.ssl.TrustManager;
+
+import static com.google.common.truth.Truth.assertWithMessage;
+
+/**
+ * TEST-ONLY TLS provider whose sockets support TLS 1.0 and 1.1 and have them switched on by default (story U-071,
+ * Amendment A8). It is not production code and must not be used outside tests.
+ *
+ * <p><b>Why it exists.</b> A test that says "the factory turns the old versions off" needs a socket on which they
+ * are on. Until Robolectric 4.15.1 the default test provider (Conscrypt 2.5.2) gave one; Conscrypt 2.8.0, which
+ * Robolectric 4.18.1 brings, supports only TLS 1.2 and 1.3. This provider gives the same starting point under any
+ * version: while it is installed, {@code SSLContext.getInstance("TLS")} returns sockets that support and enable
+ * {@link #PROTOCOLS}, with the cipher suites the real provider enables by default.
+ *
+ * <p><b>What it shows and does not show.</b> The sockets only hold the lists that are set on them, so a check says
+ * what a factory's whole {@code createSocket} leaves enabled, in either call shape. They cannot connect or
+ * handshake, and nothing is shown about a real provider or a device.
+ *
+ * <p><b>Global state.</b> The provider is installed first in the JVM's list only inside
+ * {@link #assertTurnsOldVersionsOff} and removed in its finally block. The default factory's static lists are
+ * computed at its class initialisation, so the check initialises that class before it installs the provider.
+ *
+ * <p><b>Its name</b> contains "Test" on purpose: the coverage report reads the test classes too and leaves out only
+ * names with "Test" in them ({@code jacocoFileFilter} in {@code app/build.gradle}).
+ */
+public final class OldVersionTestTlsProvider extends Provider {
+    private static final long serialVersionUID = 1L;
+    private static final String NAME = "U071OldVersionTls";
+
+    /** Supported and enabled by default, as Conscrypt 2.5.2 has them. */
+    private static final String[] PROTOCOLS = {"TLSv1", "TLSv1.1", "TLSv1.2", "TLSv1.3"};
+
+    private OldVersionTestTlsProvider(final String[] suites) {
+        super(NAME, 1.0, "test only");
+        putService(new Service(this, "SSLContext", "TLS", Context.class.getName(), null, null) {
+            @Override
+            public Object newInstance(Object parameter) {
+                return new Context(suites);
+            }
+        });
+    }
+
+    /**
+     * Creates a socket through {@code factory} while the provider is installed, in the direct shape or layered
+     * over a plain socket, and asserts that exactly TLS 1.2 and TLS 1.3 are enabled on it. The precondition, that
+     * the provider's own default socket enables every version of {@link #PROTOCOLS}, is checked on the spot, so
+     * the absence of the old ones can only be the factory's doing. The list the default factory works out for
+     * such a socket is checked too, because its static list comes from the provider present when its class was
+     * initialised, which may not know the old versions at all.
+     */
+    public static void assertTurnsOldVersionsOff(String label, TrustedSocketFactory factory, String host, boolean layered)
+            throws Exception {
+        Method listStep = DefaultTrustedSocketFactory.class.getDeclaredMethod("protocolsToEnable", SSLSocket.class);
+        listStep.setAccessible(true);
+        Class.forName(DefaultTrustedSocketFactory.class.getName());
+        String[] suites;
+        try (SSLSocket real = defaultSocket()) {
+            suites = real.getEnabledCipherSuites();
+        }
+
+        Provider provider = new OldVersionTestTlsProvider(suites);
+        Security.insertProviderAt(provider, 1);
+        try (SSLSocket untouched = defaultSocket();
+             Socket plain = layered ? new Socket() : null;
+             SSLSocket created = (SSLSocket) factory.createSocket(plain, host, 993, null)) {
+            assertWithMessage(label + ": precondition: a default socket of the test provider enables the old versions")
+                    .that(Arrays.asList(untouched.getEnabledProtocols())).containsExactlyElementsIn(PROTOCOLS);
+            assertWithMessage(label + ": precondition: the factory's socket comes from the test provider")
+                    .that(created).isInstanceOf(ListSocket.class);
+            assertWithMessage(label + ": enabled protocols where the provider enables TLS 1.0 and 1.1 by default")
+                    .that(Arrays.asList(created.getEnabledProtocols())).containsExactly("TLSv1.2", "TLSv1.3");
+            List<String> computed = Arrays.asList((String[]) listStep.invoke(null, untouched));
+            assertWithMessage(label + ": the list the default factory works out for such a provider")
+                    .that(computed).containsExactly("TLSv1.2", "TLSv1.3").inOrder();
+        } finally {
+            Security.removeProvider(NAME);
+        }
+    }
+
+    private static SSLSocket defaultSocket() throws Exception {
+        SSLContext context = SSLContext.getInstance("TLS");
+        context.init(null, null, null);
+        return (SSLSocket) context.getSocketFactory().createSocket();
+    }
+
+    private static final class Context extends SSLContextSpi {
+        private final String[] suites;
+
+        Context(String[] suites) {
+            this.suites = suites;
+        }
+
+        @Override
+        protected void engineInit(KeyManager[] keys, TrustManager[] trust, SecureRandom random) {
+            // no handshake is ever made, so nothing is kept
+        }
+
+        @Override
+        protected SSLSocketFactory engineGetSocketFactory() {
+            return new ListSocketFactory(suites);
+        }
+
+        @Override
+        protected SSLServerSocketFactory engineGetServerSocketFactory() {
+            throw new UnsupportedOperationException();
+        }
+
+        @Override
+        protected SSLEngine engineCreateSSLEngine() {
+            throw new UnsupportedOperationException();
+        }
+
+        @Override
+        protected SSLEngine engineCreateSSLEngine(String host, int port) {
+            throw new UnsupportedOperationException();
+        }
+
+        @Override
+        protected SSLSessionContext engineGetServerSessionContext() {
+            throw new UnsupportedOperationException();
+        }
+
+        @Override
+        protected SSLSessionContext engineGetClientSessionContext() {
+            throw new UnsupportedOperationException();
+        }
+    }
+
+    private static final class ListSocketFactory extends SSLSocketFactory {
+        private final String[] suites;
+
+        ListSocketFactory(String[] suites) {
+            this.suites = suites;
+        }
+
+        @Override
+        public Socket createSocket() {
+            return new ListSocket(suites);
+        }
+
+        @Override
+        public Socket createSocket(Socket socket, String host, int port, boolean autoClose) {
+            return new ListSocket(suites);
+        }
+
+        @Override
+        public String[] getDefaultCipherSuites() {
+            return suites.clone();
+        }
+
+        @Override
+        public String[] getSupportedCipherSuites() {
+            return suites.clone();
+        }
+
+        @Override
+        public Socket createSocket(String host, int port) {
+            throw new UnsupportedOperationException();
+        }
+
+        @Override
+        public Socket createSocket(String host, int port, java.net.InetAddress local, int localPort) {
+            throw new UnsupportedOperationException();
+        }
+
+        @Override
+        public Socket createSocket(java.net.InetAddress host, int port) {
+            throw new UnsupportedOperationException();
+        }
+
+        @Override
+        public Socket createSocket(java.net.InetAddress host, int port, java.net.InetAddress local, int localPort) {
+            throw new UnsupportedOperationException();
+        }
+    }
+
+    /** Holds the enabled lists; never connected. */
+    private static final class ListSocket extends SSLSocket {
+        private final String[] supportedSuites;
+        private String[] suites;
+        private String[] protocols = PROTOCOLS.clone();
+
+        ListSocket(String[] suites) {
+            this.supportedSuites = suites.clone();
+            this.suites = suites.clone();
+        }
+
+        @Override
+        public String[] getSupportedCipherSuites() {
+            return supportedSuites.clone();
+        }
+
+        @Override
+        public String[] getEnabledCipherSuites() {
+            return suites.clone();
+        }
+
+        @Override
+        public void setEnabledCipherSuites(String[] enabled) {
+            suites = enabled.clone();
+        }
+
+        @Override
+        public String[] getSupportedProtocols() {
+            return PROTOCOLS.clone();
+        }
+
+        @Override
+        public String[] getEnabledProtocols() {
+            return protocols.clone();
+        }
+
+        @Override
+        public void setEnabledProtocols(String[] enabled) {
+            protocols = enabled.clone();
+        }
+
+        @Override
+        public void startHandshake() throws IOException {
+            throw new IOException("test-only socket: no handshake");
+        }
+
+        @Override
+        public SSLSession getSession() {
+            throw new UnsupportedOperationException();
+        }
+
+        @Override
+        public void addHandshakeCompletedListener(HandshakeCompletedListener listener) {
+        }
+
+        @Override
+        public void removeHandshakeCompletedListener(HandshakeCompletedListener listener) {
+        }
+
+        @Override
+        public void setUseClientMode(boolean mode) {
+        }
+
+        @Override
+        public boolean getUseClientMode() {
+            return true;
+        }
+
+        @Override
+        public void setNeedClientAuth(boolean need) {
+        }
+
+        @Override
+        public boolean getNeedClientAuth() {
+            return false;
+        }
+
+        @Override
+        public void setWantClientAuth(boolean want) {
+        }
+
+        @Override
+        public boolean getWantClientAuth() {
+            return false;
+        }
+
+        @Override
+        public void setEnableSessionCreation(boolean flag) {
+        }
+
+        @Override
+        public boolean getEnableSessionCreation() {
+            return true;
+        }
+    }
+}
+```
+
+### A8.4 The failure injections
+
+Each takes one piece of the app's hardening out. They are run at the build on Robolectric 4.18.1, one at a time, by 4.M's
+write-ahead form with `$E/tls-injection-log.md` (headings `### T-<id> APPLYING`), the pristine copies in `$WORK/pristine/`, and TR over
+the classes `…ssl.DefaultTrustedSocketFactoryHandshakeTest`, `…HardeningTest`, `…JdkProviderTest` and
+`…PinnedCertificateSocketFactoryCreateSocketTest` (59 cases). `KF` is
+`k9mail-vendored/src/main/java/com/fsck/k9/mail/ssl/DefaultTrustedSocketFactory.java` (blob `2be4e4a21f6b0aa47cb9ad67d64270f6ba3ee8ca`),
+`PF` is `app/src/main/java/com/zegoggles/smssync/mail/PinnedCertificateSocketFactory.java` (blob `1448bb7d3a9a4544fe1e4df0b526d83aa3befea3`).
+
+| Id | Edit | Must fail | Handshake | Hardening | JDK provider | Pinned |
+|----|------|-----------|-----------|-----------|--------------|--------|
+| T-1 the floor removed for both factories (U-065's M-P1) | `KF`: `return enabled.toArray(new String[enabled.size()]);` → `return ordered;` | **18** | the 4 old-version cases | 4: `createSocket_enabledProtocols_…`, `createSocket_legacyProtocols_…`, `protocolsToEnable_…`, `hardenSocket_withNullLists_…` | 4 | 6: the 4 old-version cases and both `createSocket_…_appliesDefaultFactoryProtocolAndCipherHandling` |
+| T-2 the pinned factory's protocols left as the provider has them (M-P2) | `PF`: `DefaultTrustedSocketFactory.hardenSocket(sslSocket);` → `String[] m = sslSocket.getEnabledProtocols(); DefaultTrustedSocketFactory.hardenSocket(sslSocket); sslSocket.setEnabledProtocols(m);` | **7** | none | none | 1: `pinnedAndDefaultFactories_…` | the same 6 |
+| T-3 the pinned handling on the direct shape only (M-P7) | `PF`: that line and the `DefaultTrustedSocketFactory.setSniHost(` line each get `if (socket == null) ` in front | **8** | none | 1: `pinnedFactory_createSocket_enabledCipherSuites_…` | 2 | 5: the layered `createSocket_…` case and the 4 STARTTLS refusals |
+| T-4 the default factory's hardening step removed | `KF`: in `createSocket`, the line `        hardenSocket(sslSocket);` is deleted | **17** | 8: the 4 old-version and the 4 pruned-suite cases | 3 | 4 | both `createSocket_…` cases |
+
+Together they make each of the 12 changed cases fail at least once, by an assertion. A set that differs by one case is row D117.
+
+**T-1 is also run twice at I7a, on 4.15.1:** as `T-1-before` on HEAD's tests and as `T-1-after` on the edited ones. `T-1-after` must give the
+18 of the table. `T-1-before` must give exactly these **10**, and none of the eight old-version refusals:
+- Hardening: `createSocket_enabledProtocols_areProviderSupportedTls12AndNewer_inRecordedOrder`,
+  `createSocket_legacyProtocols_notEnabled_althoughProviderEnablesThemByDefault`,
+  `protocolsToEnable_givenSupportedList_keepsOnlySupportedTls12AndNewer`,
+  `hardenSocket_withNullLists_appliesTheAllowedSuitesAndTheProtocolFloorFromTheSocket`;
+- JDK provider: `createSocket_enabledProtocols_areProviderSupportedTls12AndNewer_inRecordedOrder_jdkProvider`,
+  `createSocket_legacyProtocols_notEnabledByFactory_whereJdkProviderSupportsThem`,
+  `pinnedFactory_createSocket_enablesExactlyTls12AndTls13_bothShapes_jdkProvider`,
+  `pinnedFactory_createSocket_implicit_setsDnsHostAsOnlyServerName_jdkProvider`;
+- Pinned: `createSocket_implicit_appliesDefaultFactoryProtocolAndCipherHandling`,
+  `createSocket_layered_appliesDefaultFactoryProtocolAndCipherHandling`.
+
+### A8.5 The steps
+
+**Order: the test change first, on Robolectric 4.15.1, in a commit of its own; then the raise.** That is possible: the edited tests
+pass under both versions. So I7 itself changes no test file, and I7's checks on `app/src/test` stand as written.
+
+**Session D2.** It starts with 4.R, whose checks find what session D left: `app/build.gradle` with E7.1, the verification file with 60
+added entries, the log, and five untracked `I7-` files. These four are expected; anything else is D90.
+0. **Set the stopped attempt aside.** `base I6` → `base-ok I6`, then:
+   - **Restored:** `rs app/build.gradle gradle/verification-metadata.xml` → `rs-ok 2`, and nothing else. `git diff --quiet HEAD -- app/build.gradle gradle/verification-metadata.xml`
+     → exit 0. The 60 entries go: they come from a pass with failing tests, and I7 writes them again.
+   - **The five evidence files stay, renamed** with `mv -n`, each after `test ! -e` on the new name: `I7-writer.txt`, `I7-vm-proof.txt`, `I7-vm-added.txt`,
+     `I7-cold-meta.txt`, `I7-probe.txt` become `I7-writer-attempt1.txt`, `I7-vm-proof-attempt1.txt`, `I7-vm-added-attempt1.txt`, `I7-cold-meta-attempt1.txt`,
+     `I7-probe-attempt1.txt`. No step writes a name with `-attempt1`. They are committed with I7.
+   - **The log is not restored and not rewritten.** The part "S2-I7: Robolectric 4.18.1", with "I7 STOPPED", stays as it is and is committed
+     with I7a. New headings: "S2-I7a: TLS tests" and "S2-I7, second attempt (Amendment A8)".
+   - **Raw logs in the work folder:** `keeplog` on `I7-writer.log`, `I7-probe.log`, `I7-vm-proof.log`, `I7-wp-cases.log` and `I7-probe-lines.log`
+     (after 4.R's `net "$(lastrun)"`). The folder `i7-wp-xml` stays.
+1. **I7a, on 4.15.1:**
+   a. `git hash-object` of the five test files equals "before"; `$E/tls-injection-log.md` begun. **`T-1-before`**: the 10 cases of A8.4; restored.
+   b. `a8.patch`; T6; the six blobs "after"; `git status --porcelain -- app/src/test` shows exactly these six;
+      `git diff --stat HEAD -- app/src/main k9mail-vendored build.gradle app/build.gradle gradle` is empty.
+   c. **G(7a)**, EV-T(7a) with the prefix `I7a`: `exit=0`; **881 tests, 0 failures, 0 errors, 2 skipped**; the case list and the totals equal I6's; the
+      authoritative count (with `--untracked`) equals `C0`. No WP and no EV-B: neither a dependency nor the app changes.
+   d. **Coverage against I6** (`cov-diff`, `inv_check.py bound`, both into `$E/I7a-checks.txt`): **no counter of an app class may change**, but for the
+      known noise in `activity` (D39, 2.6). Test-only edits could change the counters of test classes the report counts, but none of the six
+      files is counted: all have "Test" in their names, and so have the helper's nested classes.
+   e. **Class inventory: `new 0`, `gone 0`.** `cov-diff` compares the classes of the report, which leaves the helper out. `inv_check.py inventory` also compares
+      `kcl`, which reads the app's compiled Kotlin classes (`compileDebugKotlin`) and never a test class; it is not run here. **If the helper does appear
+      as `NEW`, D39 and D40 stop:** exception (3) is for compiler-generated classes at I5 and I6 only, and none is made for a test class.
+   f. **`T-1-after`**: the 18 cases of A8.4; restored; `git status --porcelain -- app/src/main k9mail-vendored` empty. Commit I7a.
+2. **I7 from its step 1**, with `<p>` = I6 for everything (I7a has no EV-B): E7.1, VMP(7) with a new WP(7), ENF, G(7), and on. WP(7)
+   should need no download: the libraries and the Android image arrived on 2026-12-23. Step 4 (TLS classes "unchanged") is read
+   against I7a. The probe is run again; its lists are expected to equal `I7-probe-attempt1.txt`.
+3. **After CK(7) and before the commit: T-1 to T-4** on 4.18.1. Every entry `restored` with its hash; `git status --porcelain -- app/src/main k9mail-vendored`
+   empty. The runs overwrite `$R` and `app/build`; everything I7 compares has been copied by then.
+4. The log records: both provider lists (AC-12 (d)), the supported suite that is gone (`SSL_RSA_WITH_3DES_EDE_CBC_SHA`, 25 to 24; not among the
+   18 enabled by default), and the text for CR-014 below. Commit I7.
+
+**Commits.**
+- **I7a**, subject `U-071 S2-I7a: TLS tests independent of the provider's old protocol versions`: the six files of A8.3; LOG;
+  `$W/evidence/I7a-{gates.txt,warnings.txt,junit-totals.txt,cases.txt,jacoco-packages.txt,jacoco-inventory.json,jacoco-classes.txt,coverage.txt,checks.txt,T-1-before-cases.txt,T-1-after-cases.txt}`;
+  `$W/evidence/tls-injection-log.md` (19 files).
+- **I7** as in 4.9, plus the five `-attempt1` files, `$W/evidence/tls-injection-log.md` and `$W/evidence/I7-{T-1,T-2,T-3,T-4}-cases.txt`.
+- I14 step 7: (ii) 15 subjects; (iv) the six test files join the allowed set; (v) prints I7a's commit id and nothing else.
+
+**Runs.** Session D made 8. D2: one VER; for I7a T-1 twice and G; six for I7 (WP, ENF, G, DEP twice, the probe); four injections: **14**. The
+expected total goes from 87 to **97**, over ten sessions (section 7).
+
+**Rows:** D116, D117 and the addition to D72 (section 6). **Risk:** R28 (9.3).
+
+### A8.6 The readings, who confirms, and the hand-overs
+
+**Accepted by ruling 148. For the story's notes, word for word:**
+- **Scope Concern 4:** "Amendment A8 of the plan is the Solution Architect's amendment that Scope Concern 4 requires for a forced test edit; no
+  test is skipped, and no assertion about the app's behaviour is removed or weakened."
+- **AC-12 (c):** "'Pass unchanged' is read against commit I7a: the TLS test classes pass on Robolectric 4.18.1 exactly as I7a left them on
+  Robolectric 4.15.1."
+- **AC-12 (d):** "U-066's four exact-list tests (the cases named `…_enabledCipherSuites_areExactlyTheAllowedList_…`) are not edited at all, neither in
+  I7a nor in I7, and pass on Robolectric 4.18.1 as U-066 wrote them."
+- **AC-19:** "The count is unchanged: I7a adds, deletes and renames no test case; the new file `OldVersionTestTlsProvider.java` holds none."
+- **AC-23:** "The rule that existing files under `app/src/test` stay unchanged has one exception, commit I7a: the five files `TlsTestFixtures.java`,
+  `LoopbackTlsTestServer.java`, `DefaultTrustedSocketFactoryHandshakeTest.java`, `DefaultTrustedSocketFactoryHardeningTest.java` and
+  `PinnedCertificateSocketFactoryCreateSocketTest.java`, and the new test helper `OldVersionTestTlsProvider.java`, each with the blob stated in A8.3 of the plan."
+
+"Never edited to pass", in the test files' own descriptions, means an assertion on the app. None is changed; the injections show it.
+
+**CR-014, applier check, in this order (ruling 148):**
+1. **Before I7a is built:** the plan-review gate, a Solution Architect other than this plan's author, confirms it in A8's re-check, on the text below
+   and the self-test (A8.8).
+2. **After I7:** the story's security review confirms it again on the build's results, I7's gate on 4.18.1 and the injections.
+3. **At the story's close-out, after I7's commit:** the note is written into the change record.
+
+Text: "Confirmed against Robolectric 4.18.1 (Conscrypt 2.8.0), story U-071: the 18 cipher suites the provider
+enables by default are unchanged, and U-066's exact-list tests pass unedited, so part H, checks 1, 2 and 4 stand. The provider no longer supports
+TLS 1.0 and 1.1. The statement that a client with the provider's defaults completes a handshake at TLS 1.1 and 1.0 under the test
+provider holds for Conscrypt 2.5.2 only. V1 is now shown on a test provider that has the two enabled, and by the alert protocol_version
+to a server that selects them. The line numbers of the test traces have moved."
+
+**QA:** the six injection sets (two at I7a, four at I7) against A8.4; the six blobs; that no assertion on the app was removed (A8.3's patch); AC-12 read as above.
+**Security review:** that `OldVersionTestTlsProvider` cannot reach the app (it lies under `app/src/test` only) and removes itself; that the exact-list tests
+are untouched; CR-014's applier check on the build's results.
+**What no unit test shows any more (accepted by ruling 148, with a hand-over):** a real TLS 1.0 or 1.1 handshake, that is, that a client without
+the hardening *would* complete one. Only a device or the old provider can show that: **H-14** in section 8.
+
+### A8.7 The order, and the fall-back
+
+**Ruled: I7a, then I7, then I8 onward.** The rest of this part is the fall-back if I7 stops again.
+
+I8 to I13 do not have to wait for I7. I8 to I11 (Mockito, Truth, GreenMail, auto-service), I12 (JaCoCo) and I13 (CI) do not depend on Robolectric's version. With E7.1 and the
+verification file restored, the tree is I6's, whose gate was green. **I14 must come after I7:** its complete pass, version table and
+documents need the final set.
+
+The fall-back order needs a ruling when it is used, since AC-24 fixes the sequence. The table assumes that nothing of D2 has been committed;
+if I7a has, D2 there is I7 alone (10 + 1):
+
+| Session | Increments | Runs | Condition |
+|---------|------------|------|-----------|
+| E | I8, I9, I10, I11 | 12 + 1 | `rs` as in step 0 first; `<p>` of I8 is I6 |
+| F1 | I12, I13 | 6 + 1 | `<p>` of I12 is I11 |
+| D2 | I7a, I7 | 13 + 1 | `<p>` of both is I12; the class inventory and the runtime classpath are compared with it |
+| F2 | I14 | 6 + 1 | after I7; `<p>` is I7 (the writer log for `kwarn` too) |
+
+One more session and one more VER: 98, plus the runs of the attempt that stopped. Cost: the provider change would then be met by Mockito 5.24.0 and JaCoCo 0.8.16 for the first time, which
+A8's self-test did not cover.
+
+### A8.8 Self-test (ruling 73)
+
+Run outside Gradle and outside the repository, on the build's JDK (Oracle 25.0.5.1): HEAD's and the edited test sources and the two real factories,
+compiled with JUnit, Truth, Mockito and Conscrypt from the Gradle cache (read only). **Stand-ins:** the Robolectric runner (installs the
+providers in Robolectric's order), `RuntimeEnvironment`, `Log`, `TextUtils`, `Build` and one library method. Host names are checked by a small verifier.
+
+| # | Case | Result |
+|---|------|--------|
+| 1 | The fixture's call, HEAD's text | 2.5.2: works. 2.8.0: the build's exact message. 2.8.0 with Conscrypt not installed: works. 2.8.0 on Temurin 21: works |
+| 2 | Conscrypt's answer to the JDK's six built-in certificates | 2.5.2 verifies all; 2.8.0 refuses the two MD5withRSA ones and verifies the others |
+| 3 | HEAD's tests, 60 cases | 2.5.2: 0 fail; 2.8.0: 36 fail, the numbers per class as in WP(7) |
+| 4 | Only the fixture repaired, 2.8.0 | 10 fail (the 3, and 7 of the 8); in two further runs with a mutation that does not touch them, 6 and 4 of the 8 |
+| 5 | The edited tests, 60 cases | 2.5.2: 0 fail; 2.8.0: 0 fail; 2.8.0 on Temurin 21: 0 fail |
+| 6 | The two handshake classes six times more on each version | 204 and 204 cases, 0 fail |
+| 7 | Eight mutations: T-1 to T-4, the floor off in the default factory only, the default handling on the direct shape only, the allow filter removed, the pinned step removed | The same failing sets on 2.5.2 and 2.8.0: 18, 7, 8, 17, 11, 10, 18, 14. Every case that HEAD's tests caught on 2.5.2 is still caught |
+| 8 | Compiled as the build does (Android's JDK image, source 17, `-Werror -Xlint:unchecked`) | exit 0 |
+| 9 | `a8.patch` on a scratch repository, with and without line-end conversion | applies; the five blobs as stated |
+| 10 | T-1 on 2.5.2 with HEAD's tests and with the edited ones (`T-1-before`, `T-1-after`) | 10 and 18, the cases of A8.4 |
+| 11 | The helper's compiled classes against `**/*Test*.*` | five class files, all with "Test" in the name |
+
+Rows 5 to 9 and T-1 to T-4 were run again after the helper was renamed: the same sets, case by case. The other four mutations of row 7 were not.
+
+**Not shown before the build:** the same under the real Robolectric runner and its class loader. G(7a) shows it first on 4.15.1, WP(7) on 4.18.1.
+
+### A8.9 Ruling 148
+
+1. Option (a), with the edits of A8.3 in a commit of their own (I7a) on Robolectric 4.15.1. (b) to (e) are declined.
+2. The readings of A8.6 are accepted and go into the story's notes.
+3. The loss named in A8.6 is accepted, with H-14.
+4. CR-014's applier check: plan-review gate, then security review, then the note at the close-out (A8.6).
+5. The order stays; A8.7's table is the fall-back.
+6. T-1 also runs before the test edits, so that the build records the older gap and its closing.
 
 ## 0. Binding Inputs
 
@@ -3146,6 +3981,9 @@ passes, build files and verification file equal to HEAD; the log is the only cha
 
 ### I7 — Robolectric 4.18.1 (AC-12; D7; A14, A15, A21; In-flight work)
 
+**Amendment A8 governs.** The first attempt stopped at D72 on 2026-12-23. The order is A8.5: set the attempt aside, **I7a** (its own commit, on
+4.15.1), then the steps below from step 1 with `<p>` = I6, then the injections T-1 to T-4 before step 10. "Unchanged" in step 4 is read against I7a.
+
 1. Apply **E7.1** only (E7.2 waits for the D7 result). VMP(7), G(7), EV-T(7), EV-B(7), CMP(7), CMX(7).
 2. **D7 scan, no flags** (into `$E/I7-d7.txt`):
    ```bash
@@ -3295,12 +4133,12 @@ For k = 8, 9, 10, 11 in that order: apply E<k>; VMP(k), G(k), EV-T(k), EV-B(k), 
    grep -n "compileSdkVersion\|minSdkVersion\|targetSdkVersion\|versionCode" app/build.gradle
    git diff $START -- app/build.gradle | grep -E "^[-+] +(implementation|testImplementation|ksp|kspTest|testAnnotationProcessor) '(org\.jetbrains\.kotlinx|androidx\.(lifecycle|annotation|preference|core|security|work))"; echo "runtime-libs-end"
    ```
-   Expected: (i) recorded; (ii) the 14 subjects of 4.9 in order (fix commits interleaved, recorded); (iii) nothing
+   Expected: (i) recorded; (ii) the 15 subjects of 4.9 in order (I7a before I7, Amendment A8; fix commits interleaved, recorded); (iii) nothing
    before `foreign-code-end` (except U-072's commits under N-6, listed); (iv) a list inside AC-23's allowed set
    (`gradle/wrapper/gradle-wrapper.properties`, `gradle/wrapper/gradle-wrapper.jar`, `gradlew`, `gradlew.bat`,
    `build.gradle`, `app/build.gradle`, `gradle/verification-metadata.xml`, `.github/workflows/ci.yml`,
-   `sdlc/artifacts/engagement/code-location.md`, files under `$W`, and forced pre-specified edits only); (v) nothing
-   before `forbidden-paths-end`; (vi) nothing before `main-diff-end` (or only pre-specified forced edits); (vii) nothing
+   `sdlc/artifacts/engagement/code-location.md`, files under `$W`, I7a's six test files, and forced pre-specified edits only); (v) I7a's
+   commit id and nothing else before `forbidden-paths-end` (AC-23 as read in A8.6; the six blobs equal A8.3's); (vi) nothing before `main-diff-end` (or only pre-specified forced edits); (vii) nothing
    before `floor-lines-end`; (viii) `35`, `24`, `35`, `1602` (A13 names may differ only under D56); (ix) nothing before
    `runtime-libs-end` (AC-22 (d)). **Row:** D89.
 8. **Records**: complete `$E/compatibility-record.md` (gap symptoms column; "fallback: not triggered" with
@@ -3375,7 +4213,8 @@ Shorthands (bash brace expansion gives explicit paths; `$W` = `sdlc/artifacts/bu
 | I4 | `U-071 S2-I4: Hilt 2.60.1 (plugin, runtime, compiler, testing)` | `build.gradle`; `app/build.gradle`; `gradle/verification-metadata.xml`; `$W/evidence/tools/cold_meta.py` (Amendment A6); LOG; STD(4); VM(4); `$W/evidence/I4-{kotlinc.txt,kotlinc-summary.txt,deps-releaseRuntime.txt,deps-releaseRuntime-tree.txt}` |
 | I5 | `U-071 S2-I5: Kotlin 2.4.21 (plugin and stdlib)` (under D54: `U-071 S2-I5: Kotlin 2.4.21 and KSP 2.3.14 (KSP moved from I2)`) | `build.gradle`; `app/build.gradle`; `gradle/verification-metadata.xml`; LOG; STD(5); VM(5); `$W/evidence/I5-{kotlinc.txt,kotlinc-summary.txt,deps-releaseRuntime.txt,deps-releaseRuntime-tree.txt,uptodate.txt}`; `$W/evidence/mutation-log.md`; `$W/evidence/mutations/{M-1a,M-1b,M-2a,M-2b,M-3a,M-3b}-{run,cases,message}.txt` (18 files); plus the four Risk 9 files under D58 |
 | I6 | `U-071 S2-I6: androidx.hilt 1.4.0` | `app/build.gradle`; `gradle/verification-metadata.xml`; `$W/evidence/tools/inv_check.py` (Amendment A7); LOG; STD(6); VM(6); `$W/evidence/I6-{deps-releaseRuntime.txt,deps-releaseRuntime-tree.txt}` |
-| I7 | `U-071 S2-I7: Robolectric 4.18.1` | `app/build.gradle`; `gradle/verification-metadata.xml`; LOG; STD(7); VM(7); `$W/evidence/I7-{d7.txt,monitor.txt,deps-releaseRuntime.txt,deps-debugUnitTestRuntime.txt,android-all.txt,probe.txt}` |
+| I7a | `U-071 S2-I7a: TLS tests independent of the provider's old protocol versions` | Amendment A8.5: the six test files; LOG; eleven `I7a-` evidence files; `$W/evidence/tls-injection-log.md` (19 files) |
+| I7 | `U-071 S2-I7: Robolectric 4.18.1` | `app/build.gradle`; `gradle/verification-metadata.xml`; LOG; STD(7); VM(7); `$W/evidence/I7-{d7.txt,monitor.txt,deps-releaseRuntime.txt,deps-debugUnitTestRuntime.txt,android-all.txt,probe.txt}`; Amendment A8: `$W/evidence/I7-{writer,vm-proof,vm-added,cold-meta,probe}-attempt1.txt`, `$W/evidence/tls-injection-log.md`, `$W/evidence/I7-{T-1,T-2,T-3,T-4}-cases.txt` |
 | I8 | `U-071 S2-I8: Mockito 5.24.0` | `app/build.gradle`; `gradle/verification-metadata.xml`; LOG; STD(8); VM(8) |
 | I9 | `U-071 S2-I9: Truth 1.4.5` | `app/build.gradle`; `gradle/verification-metadata.xml`; LOG; STD(9); VM(9) |
 | I10 | `U-071 S2-I10: GreenMail 2.1.15` | `app/build.gradle`; `gradle/verification-metadata.xml`; LOG; STD(10); VM(10) |
@@ -3409,7 +4248,7 @@ developer (8, item H-3).
 
 ## 5. Tests and Counts
 
-- **Added, deleted, changed:** none. The probe is copied in and deleted three times (I0 twice, Amendment A4; I7 once) and never committed (4.P). The count at
+- **Added, deleted, changed:** no test case. I7a (Amendment A8) edits five test files and adds one helper without a case. The probe is copied in and deleted three times (I0 twice, Amendment A4; I7 once) and never committed (4.P). The count at
   every commit equals `C0`; the end count is taken with `--untracked` before the I14 commit, and with the last commit
   in the hand-off (AC-19; REQ-015 AC-13 as amended by CR-016 Amendment 1).
 - **Foreign tests:** tests added by U-069, U-070, U-075, U-074 and U-079 (U-080 adds none) land before `<start>` and are inside `C0` (their commit ids
@@ -3497,7 +4336,7 @@ developer (8, item H-3).
 | D69 | D7 scan has a hit | Apply E7.3 with exactly the named `--add-opens` (one per distinct `module/package`), re-run G(7) once; if the suite still cannot run on JDK 25, F5 (D35) |
 | D70 | The isolation guards (`A1-G1`, `A1-G3`) fail | Stop and report (A14; U-063 deviation 14) |
 | D71 | `robolectric.properties` differs | Stop (it is not edited by this story) |
-| D72 | A TLS case fails, or U-066's exact-list tests fail | Record both lists (the probe's before/after and Truth's message); never loosen; stop and report so CR-014's applier check is re-confirmed (In-flight work) |
+| D72 | A TLS case fails, or U-066's exact-list tests fail | Record both lists (the probe's before/after and Truth's message); never loosen; stop and report so CR-014's applier check is re-confirmed (In-flight work). **After I7a (Amendment A8):** a TLS case that fails at I7 although I7a was green is new behaviour of the version, not one of the causes of A8.1; stop as before. A8.7 has the fall-back order |
 | D73 | An `android-all` download fails | First look for a refusal, which Gradle's log may not show: `grep -lE 'code: ?(403\|429\|5[0-9][0-9])\|(403\|429\|5[0-9][0-9]) (for URL\|Too Many)\|Too Many Requests' $R/TEST-*.xml $WORK/logs/<name>.log`. A hit, or a cause that cannot be read, is D110, not a retry (Amendment A6). The first download can come in WP(7), which runs the tests: a failed test there is looked at with this search before D27 and D37. Otherwise: retry once, through `again` (4.0), not within the same minute (a repeat of the run that needed it), record; a second failure stops; never skip a test, never fetch by hand |
 | D74 | Any failure caused by compileSdk 35 being too low (an AAR `minCompileSdk` above 35, a missing platform API), here or later | N-6: stop at that increment, record verbatim, report; U-072's S3-I0, S3-I1, S3-I2, S3-I4 run, then this increment re-runs in full from VMP step 1 |
 | D75 | A runtime-classpath or test-classpath change at a test-only increment (I8 to I12) | Detector: VMP step 4's added groups (an `androidx.*` group other than the increment's expected closure is the signal) and I14's DEP reports. Release: D31; test: record, explain |
@@ -3541,10 +4380,12 @@ developer (8, item H-3).
 | D113 | Lint at an increment after I0 (ruling 134) | A changed set of lint rule ids, or a changed count per id, is recorded with the ids, the counts and what is known of the cause; not a stop. **Stop:** a lint exit code other than the expected one, a higher error total than I0's (33), a total that cannot be read, or a new id of severity error or fatal (`lint-new-id … Error`). Reported, not re-baselined, suppressed or fixed. "New" is measured against I0 and I3: `ObsoleteLintCustomCheck` was accepted at I3. Because the build sets `warningsAsErrors true`, every new id has severity Error, so in practice any new id stops |
 | D114 | The complete pass cannot run or does not succeed: `wpfgo` does not print `wpf=yes`, or D93 (cut off), D102, D110 or D111 in I14 step 0 | Stop; `rs gradle/verification-metadata.xml`; a `last-contact` line. **Ruling 138:** the pass is started only when the orchestrator's brief for that session names it in words; a session whose brief does not name it never runs a Gradle command with `--refresh-dependencies`, whatever the guards print. No session repeats it on its own: a further attempt needs a new brief, its quoted `wpf-brief` line, a `wpf-ended` line for every earlier start, and `wpfgo`, with twelve hours counted from the latest recorded time (4.0, WPF). I1 to I13 stay committed. The story closes only after the pass has succeeded on a later day, or by the orchestrator's ruling with the gap stated from `I14-cold-meta.txt` (`before`) |
 | D115 | `kwarn-exit=1` in CMX (Amendment A7, ruling 141) | `BLIND` (no compiler warning in the log) or `did not compile`: stop; the check proves nothing. Usual causes: the wrong log, or a writer pass run with `--warning-mode all`. If the log is the right one and the compiler really has no warning left, the orchestrator decides. A missing `<p>` log is D109. A `w:` line that names `coroutineContext` in a file of the F-1 rule is D61 at any increment |
+| D116 | At I7a (Amendment A8) the gate or a TLS case is red on 4.15.1, a blob differs, or an app class's counter changes outside `activity`'s noise | `rs` the five test files, delete the helper; stop. The edit is wrong, not the version |
+| D117 | An injection's failing set differs from A8.4 (`T-1-before` included), or a case fails by an error instead of an assertion | Restore first (4.M's form); stop; both sets into the log. A missing case means a test that does not bite |
 
 ## 7. Session Plan
 
-Nine developer sessions (A in two parts, B in three; Amendments A4 to A6), each ending at a clean hand-over state: every increment it touched committed, nothing
+Ten developer sessions (A in two parts, B in three, D in two; Amendments A4 to A6 and A8), each ending at a clean hand-over state: every increment it touched committed, nothing
 half-edited, no mutation or probe in place, `gradle/verification-metadata.xml` equal to HEAD, no build in progress, and the
 log's last line naming the next step ("Next: I<k> step 1"). Each session after the first starts with 4.R.
 
@@ -3556,11 +4397,13 @@ log's last line naming the next step ("Next: I<k> step 1"). Each session after t
 | B2, resumed (Amendment A5; done) | rest of I3; I4 stopped | 4 run (resume VER, L, two failed WP) | done | Stopped on D102, now D110: 429 from Maven Central, 2026-12-23 |
 | B3 (Amendment A6) | I4 | 6 + 1 resume VER | about 30 min | Hilt alone: it was already seen to compile and package |
 | C (done; `b825ef9f`) | I5 | 15 run (13 + 1 planned) | done | Kotlin plus six mutations: the session must not end with an `APPLYING` entry |
-| D | I6, I7 | 11 + 1 | about 1 h 45 min | androidx.hilt and Robolectric: the TLS and probe work needs a fresh context |
+| D (done; `80b55ec5`) | I6; I7 stopped | 8 run (resume VER, five for I6, WP(7), the probe) | done | Stopped on D72, 2026-12-23 |
+| D2 (Amendment A8) | I7a, I7 | 13 + 1 | about 1 h 30 min | The test change, the raise and their injections belong together; after the plan-review gate |
 | E | I8, I9, I10, I11 | 12 + 1 | about 1 h 45 min | Four low-risk bumps of the same shape |
 | F | I12, I13, I14 (with the complete pass, Amendment A6) | 12 + 1 | about 1 h 45 min; not before `quiet12` allows it | JaCoCo last among build changes, then CI, documents and the final checks |
 
-**State after I5 (Amendment A7):** A7 adds no run. Session C made 15 runs, one more than planned (a mutation run repeated under
+**State after session D (Amendment A8): 57 runs made** (49 up to I5, 8 in session D), **40 to come** (D2 14, E 13, F 13): **97** expected, over ten
+sessions. **State after I5 (Amendment A7):** A7 adds no run. Session C made 15 runs, one more than planned (a mutation run repeated under
 ruling 118), so the expected total is now **87**; sessions D, E and F keep their 12, 13 and 13. **Totals as planned (Amendment A6):** 78 Gradle runs in the increments plus one VER at each of eight resumptions = **86**, over nine
 sessions; 27 are done, 59 are to come. A6 adds five: the two failed passes of I4, the resumption, and WPF and ENF(14). **Runs
 that still carry a forced refresh: one** (I14 step 0); four were made (I2, I3, I4 twice). **Before that (Amendment A5):** 74 Gradle runs in the increments plus one VER at each of seven resumptions = **81**, over eight
@@ -3622,6 +4465,15 @@ end earlier at any increment boundary.
 13. **H-13, for U-072 and U-073 (Amendment A7):** since Kotlin 2.4.21 a run with `--warning-mode all` prints no `w:` line, and at most 15
     warnings of a kind in another form. Read compiler warnings from a run without the flag (the writer pass, or KC), and believe a
     count of 0, the F-1 rule's included, only if the same log shows at least one compiler warning.
+14. **H-14, a device check offered to U-073 or the library swap (Amendment A8, ruling 148; not part of this story):** on the API 24 virtual
+    device, a handshake through the app's own socket factory against a local server limited to TLS 1.1 must be refused, for implicit TLS and
+    for STARTTLS. Why: the owner's phones run Android 11 and later, where the platform provider still switches TLS 1.0 and 1.1 on by default up to
+    Android 14 at least (12 and 13 as far as known; A8.2), so the app's hardening is what keeps them off, and no unit test runs such a handshake
+    since Robolectric 4.18.1. **A control is needed:** the same server and a client with the platform's defaults must complete TLS 1.1, or a
+    refusal proves nothing. **It needs:** a TLS server on the computer that really speaks TLS 1.1 with a test certificate, reachable from the
+    emulator (its address for the computer is 10.0.2.2, or `adb reverse`); no account, no message, nothing sent outside. **Not suitable as
+    the server:** Conscrypt 2.8.0 (no TLS 1.1) and the test server's `startSelecting` (it completes no handshake, so there is no control). CR-014
+    already plans the handshake through the real store path for the library swap; this can be the same check.
 
 ## 9. Contracts, Scope Concerns, Risks, Out of Scope
 
@@ -3688,6 +4540,7 @@ end earlier at any increment boundary.
 | R23 | The forced refresh brings in something unrelated: a version range of a transitive dependency resolves higher, or an artifact on file is served with other bytes (Amendment A3) | Low / High (supply chain) | Group review, `also-trust=0`, resolved-version comparisons; G and CMP run after the refresh, so a changed library shows there | D30, D31, D103 |
 | R24 | From I3 on the unit tests run with the app's own receivers in Robolectric's manifest (Amendment A5): a test could pass or fail because a manifest receiver answers a broadcast | Low / Medium | Neither the app nor its tests send a broadcast (`sends-exit=1`); equal case list and results; only two constructor lines newly run | I3 step 1a, D39, D37 |
 | R25 | **Known and accepted (ruling 136), also for QA:** until I14's complete pass is committed, a build of an intermediate commit (I4 to I13) on a *cold* cache may fail dependency verification for a `.pom` or `.module` file not yet listed. On this machine's warm cache each commit builds with verification on (ENF, G) | Medium / Low | Nothing is published from intermediate commits, and no pull request is open; each increment's `cold-meta` file names the gaps it can see; the complete pass closes them | VMP step 4a, I14 step 0, D112, D114 |
+| R28 | On Oracle's JDK, a unit test that asks for a `Cipher` while Conscrypt 2.8.0 is first in the provider list can fail like the 33 of A8.1 | Low / Medium | No other test or source does so today (`git grep`: only the fixture, changed by I7a) | `JarVerifier` in the stack; D72, D37 |
 | R27 | Since I4 Hilt's generated component is no longer in the `fastInit` form, in the release **and** the debug build alike (`SwitchingProvider` 18 times at I3, none at I4 and I5; 722 to 614 lines; scoping equal, 8 `DoubleCheck` calls): the app may do slightly more work at start | Observed / not measured, expected small | No criterion, requirement or design asks for the form, so nothing is changed here; the KSP check compares file names only and cannot see it. What was read in the cached artifacts is in the A6 section | IC-4 records the start time (10.1 step 6); H-12 for the reviews |
 | R26 | A repository refuses requests again, or the story cannot close on the planned day because of it | Medium / Low (delay) | One refreshed pass in place of nine; two workers for it; twelve quiet hours before it; the session ends at the first refusal | `net`, D110, D114 |
 
@@ -3824,7 +4677,7 @@ restore at API 24. REQ-015 AC-17 is met in full only with both.
 | Attribute | How this story serves it |
 |-----------|--------------------------|
 | Functional suitability | No production behaviour changes (no `app/src/main` edit expected); correctness is guarded by the unchanged suite, the case list equal at every increment, the F-1 rule and six mutations (I5), U-066's exact-list tests (I7) and the manifest invariants of CNTR-005 and BUG-016 (2.9) |
-| Performance efficiency | Runtime: none expected (R8 input and kept names compared at every increment). Build: 78 Gradle runs in the increments plus eight resume checks (86) over nine sessions, the long ones backgrounded by the harness (4.L); Robolectric 4.18.1 may fetch new `android-all` jars; the verification file grows by an expected several hundred entries; test sandboxes stay at SDK 29 (D6), so no new per-fork memory for a higher level |
+| Performance efficiency | Runtime: none expected (R8 input and kept names compared at every increment). Build: 97 Gradle runs expected, resume checks included, over ten sessions (section 7), the long ones backgrounded by the harness (4.L); Robolectric 4.18.1 may fetch new `android-all` jars; the verification file grows by an expected several hundred entries; test sandboxes stay at SDK 29 (D6), so no new per-fork memory for a higher level |
 | Compatibility | Co-existence with the toolchain the later stories and the Thunderbird libraries need (AGP 9.5 for compileSdk 37, Kotlin 2.4 for Part B); interoperability of Gradle/AGP/KGP outside the vendors' joint ranges is recorded as G1 to G6 with detectors; the debug build installs over the configured app (IC-4) |
 | Usability | Not applicable to this story's scope (no UI or user-facing text changes) |
 | Reliability | Recoverability: one commit per increment, revert newest-first (D19), the wrapper block restored with a reverted wrapper commit; fault tolerance of the process: write-ahead lines, single-path restores, the resume protocol; maturity: gates and fitness checks at every step |
@@ -3878,7 +4731,7 @@ restore at API 24. REQ-015 AC-17 is met in full only with both.
 | AC-9 | I4 | `I4-*` |
 | AC-10 | I5, 4.M | `I5-*`, `mutation-log.md`, `mutations/*` |
 | AC-11 | I6 | `I6-*` |
-| AC-12 | I7, 4.P | `I7-*`, `I0-probe.txt`, `I0-android-all.txt` |
+| AC-12 | I7a, I7 (Amendment A8), 4.P | `I7a-*`, `I7-*`, `tls-injection-log.md`, `I0-probe.txt`, `I0-android-all.txt` |
 | AC-13 | I8 to I11 | `I8-*` … `I11-*` |
 | AC-14 | I12 | `I12-*` |
 | AC-15, IC-3 | I13 | `I13-*` |
@@ -3923,7 +4776,7 @@ count is therefore not verified and is record-only. The plan:
 - applies D5 at every dependency increment with the U-060 proof as arbiter, never `diff`;
 - re-runs U-067's six mutations at I5 under a write-ahead protocol that tolerates U-070's and U-074's later tests;
 - states coverage margins from measured values, including the `worker` package's one spare line at floor 0.90;
-- plans nine sessions with clean boundaries, a resume check against this story's newest commit, and a procedure for
+- plans ten sessions with clean boundaries, a resume check against this story's newest commit, and a procedure for
   runs longer than the tool limit.
 SC-P1 to SC-P8 are ruled and carried. No scope concern is open; the orchestrator may be asked for a decision only on a
 `seeds-core` difference at I3 or an R8 difference at I3 that 2.11 does not explain.
@@ -3937,5 +4790,5 @@ artifact_path: "sdlc/artifacts/build/sprints/sprint-025/U-071/plan.md"
 story_status: "in-progress"
 current_build_phase: "planning"
 errors: []
-notes: "Amendment A7 (2026-12-22, during implementation; rulings 140 to 142): compiler-generated classes, compiler warnings read from the writer pass, and the bound for `activity`, all decided by the new inv_check.py (blob 522ea48b) in CMX from I6 on; no Gradle run added (86 planned, 87 with one repeat at I5). A6 correction 3: plan-review B-14, O-46, O-48 and O-49 taken. A6 correction 2 (2026-12-22): plan-review B-13, O-44 and O-45 taken; the complete pass records its start and end in the story's log and needs a quoted brief line of the day (ruling 138); I4's findings added (R27, H-12, the start time at IC-4, renamed service entries, the limit for `activity`); no tool file changed. A6 correction (2026-12-22): plan-review B-11 and B-12 and O-41 to O-43 taken; every repeat of a Gradle run passes `again`, the complete pass has its own one-shot guard `wpfgo`, `quiet12` accepts only a full UTC time; no tool file changed. Amendment A6 (2026-12-22, during implementation; ruling 136): writer passes of I4 to I12 without a forced refresh, one complete refreshed pass in I14 step 0 after twelve quiet hours; a refusal by a repository ends the session (D110); cold_meta.py (new, blob dce2a406) names missing metadata entries offline at each increment; one work folder (ruling 133); lint rule ids by ruling 134 (D113); I4 is repeated in session B3; 86 Gradle runs, nine sessions, one refreshed run to come. Amendment A5 (2026-12-22, during implementation): I3's four stops analysed; r8_check.py reads AGP 9.5's headers (28 of 28 sections equal) and gains same-text, cov-diff and seeds-listed (blob e51fd0a2); D42's I3 condition and D39's coverage rule are adopted (rulings 130 and 131, Record 37); A5 correction: plan-review B-10 and O-34 to O-38 taken; session B resumes at CMP(3) without repeating WP and G; 81 Gradle runs, eight sessions. Amendment A4 (2026-12-22, during implementation): I1 step 4 and D18 decide on dist_proof.py (the wrapper jar's own check, run offline) instead of a hash of an archive the wrapper deletes; the first attempt's three files are kept by name and hash; every restore of a build file goes through rs; the probe compiles and is repeated on the start state; 80 Gradle runs, seven sessions. Amendment A3 (2026-12-22): unzip replaced by r8_check.py zip-list and zip-read (ruling 100); writer passes use --refresh-dependencies (ruling 84) with an also-trust=0 check; verification baseline 808/1468/3/0; accepted re-downloads (ruling 81) and idle daemons (ruling 96) are not stops; start state updated for U-075, U-080, U-074 and U-079, all anchors match once on the predicted text; IC-6 not run by the owner's decision; self-test in the A3 section. A3 correction (2026-12-22): plan-review B-9 fixed (tool outputs removed before each use in 2.10, EV-B, EV-T and I7 step 6), O-26 to O-29 and contract-verification O-17, O-19, O-21 taken, r8_check.py blob stated; SC-P7 and SC-P8 ruled, none open. Amendment A2 (ruling 65): B-8 fixed (r8_check.py section writes LF; the jar side keeps tr -d '\\r'); B-8 reproduced with the A1 tool (exit=1) and fixed with the A2 tool (exit=0) on U-068's committed configuration against the cached dagger-2.59.2.jar; every A1/A2 command self-tested end to end in Git Bash (13 cases) and every other Python-vs-shell comparison listed with its line endings (no further false stop found; one fresh-checkout note recorded). Amendment A1 (ruling 64): plan-review B-7 fixed with contract-verification O-13 (r8_check.py services; I<k>-services.txt at every increment; PAIR lines in original names equal at I0, <p> and I3, a difference stops); plan-review O-21 to O-24 and contract-verification O-14 to O-16 and the :1638 note taken up, none declined; tools re-tested in scratch on synthetic APKs, mappings and seeds inputs and on U-068's committed configuration; no build output read. Iteration 3: plan-review B-6 (ruling 58) and O-12 to O-18, contract-verification O-6 to O-12, the depth check's should-items and four of its five could-items taken up (Iteration 3 table); dropping ENF declined (design D5 step 6 binds it). r8_check.py gains seeds-diff and closure counts, re-tested on U-068's committed configuration evidence and synthetic seeds inputs in scratch. Q-13 to Q-17 carried (2.11: repackaging and the -keepattributes wildcard at I3; no -dontrepackage or keep rule). BUG-029 fix story placed before this story at I0. No new quote item needed (Q-18 optional). 71 Gradle runs in the increments plus 5 resume checks (76), six sessions, unchanged. No Gradle, build, test, device or network step was run in planning; no build output was read in iteration 3."
+notes: "Amendment A8 (2026-12-22, ruling 148) is in force after its plan-review re-check: I7 stopped at D72 because Conscrypt 2.8.0 refuses the MD5 self-test of Oracle's JDK and no longer supports TLS 1.0 and 1.1; the TLS tests are repaired in commit I7a on Robolectric 4.15.1, then I7 is repeated, with six failure injections; 97 Gradle runs, ten sessions. Amendment A7 (2026-12-22, during implementation; rulings 140 to 142): compiler-generated classes, compiler warnings read from the writer pass, and the bound for `activity`, all decided by the new inv_check.py (blob 522ea48b) in CMX from I6 on; no Gradle run added (86 planned, 87 with one repeat at I5). A6 correction 3: plan-review B-14, O-46, O-48 and O-49 taken. A6 correction 2 (2026-12-22): plan-review B-13, O-44 and O-45 taken; the complete pass records its start and end in the story's log and needs a quoted brief line of the day (ruling 138); I4's findings added (R27, H-12, the start time at IC-4, renamed service entries, the limit for `activity`); no tool file changed. A6 correction (2026-12-22): plan-review B-11 and B-12 and O-41 to O-43 taken; every repeat of a Gradle run passes `again`, the complete pass has its own one-shot guard `wpfgo`, `quiet12` accepts only a full UTC time; no tool file changed. Amendment A6 (2026-12-22, during implementation; ruling 136): writer passes of I4 to I12 without a forced refresh, one complete refreshed pass in I14 step 0 after twelve quiet hours; a refusal by a repository ends the session (D110); cold_meta.py (new, blob dce2a406) names missing metadata entries offline at each increment; one work folder (ruling 133); lint rule ids by ruling 134 (D113); I4 is repeated in session B3; 86 Gradle runs, nine sessions, one refreshed run to come. Amendment A5 (2026-12-22, during implementation): I3's four stops analysed; r8_check.py reads AGP 9.5's headers (28 of 28 sections equal) and gains same-text, cov-diff and seeds-listed (blob e51fd0a2); D42's I3 condition and D39's coverage rule are adopted (rulings 130 and 131, Record 37); A5 correction: plan-review B-10 and O-34 to O-38 taken; session B resumes at CMP(3) without repeating WP and G; 81 Gradle runs, eight sessions. Amendment A4 (2026-12-22, during implementation): I1 step 4 and D18 decide on dist_proof.py (the wrapper jar's own check, run offline) instead of a hash of an archive the wrapper deletes; the first attempt's three files are kept by name and hash; every restore of a build file goes through rs; the probe compiles and is repeated on the start state; 80 Gradle runs, seven sessions. Amendment A3 (2026-12-22): unzip replaced by r8_check.py zip-list and zip-read (ruling 100); writer passes use --refresh-dependencies (ruling 84) with an also-trust=0 check; verification baseline 808/1468/3/0; accepted re-downloads (ruling 81) and idle daemons (ruling 96) are not stops; start state updated for U-075, U-080, U-074 and U-079, all anchors match once on the predicted text; IC-6 not run by the owner's decision; self-test in the A3 section. A3 correction (2026-12-22): plan-review B-9 fixed (tool outputs removed before each use in 2.10, EV-B, EV-T and I7 step 6), O-26 to O-29 and contract-verification O-17, O-19, O-21 taken, r8_check.py blob stated; SC-P7 and SC-P8 ruled, none open. Amendment A2 (ruling 65): B-8 fixed (r8_check.py section writes LF; the jar side keeps tr -d '\\r'); B-8 reproduced with the A1 tool (exit=1) and fixed with the A2 tool (exit=0) on U-068's committed configuration against the cached dagger-2.59.2.jar; every A1/A2 command self-tested end to end in Git Bash (13 cases) and every other Python-vs-shell comparison listed with its line endings (no further false stop found; one fresh-checkout note recorded). Amendment A1 (ruling 64): plan-review B-7 fixed with contract-verification O-13 (r8_check.py services; I<k>-services.txt at every increment; PAIR lines in original names equal at I0, <p> and I3, a difference stops); plan-review O-21 to O-24 and contract-verification O-14 to O-16 and the :1638 note taken up, none declined; tools re-tested in scratch on synthetic APKs, mappings and seeds inputs and on U-068's committed configuration; no build output read. Iteration 3: plan-review B-6 (ruling 58) and O-12 to O-18, contract-verification O-6 to O-12, the depth check's should-items and four of its five could-items taken up (Iteration 3 table); dropping ENF declined (design D5 step 6 binds it). r8_check.py gains seeds-diff and closure counts, re-tested on U-068's committed configuration evidence and synthetic seeds inputs in scratch. Q-13 to Q-17 carried (2.11: repackaging and the -keepattributes wildcard at I3; no -dontrepackage or keep rule). BUG-029 fix story placed before this story at I0. No new quote item needed (Q-18 optional). 71 Gradle runs in the increments plus 5 resume checks (76), six sessions, unchanged. No Gradle, build, test, device or network step was run in planning; no build output was read in iteration 3."
 ---
