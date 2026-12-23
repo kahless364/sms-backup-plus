@@ -1,0 +1,351 @@
+---
+type: story
+status: ready
+artifact_type: user-story
+priority: medium
+complexity: medium
+parallel_eligible: true
+iteration: 1
+requirements: []
+design_docs: []
+integration_contracts: []
+dependencies:
+  - U-081
+  - U-082
+  - U-084
+  - U-086
+change_records: []
+related_items:
+  - BUG-031
+  - BUG-010
+  - BUG-021
+  - BUG-032
+  - BUG-038
+  - U-070
+  - U-073
+  - U-079
+  - U-083
+  - REQ-MODERNIZATION-015
+  - REQ-MODERNIZATION-020
+  - CR-016
+  - DES-MODERNIZATION-014
+platforms: []
+tags: []
+gate_additions: []
+id: U-085
+title: A read of the phone's SMS that ends early is no longer taken for a complete one, a first backup with a per-run limit always gets going, and the first-run marker no longer overwrites a restore's watermark
+pipeline: ''
+domain: modernization
+requirement_source: bug:BUG-031
+updated_at: '2026-12-23T09:48:14.037Z'
+---
+
+# U-085: A Read of the Phone's SMS That Ends Early Is No Longer Taken for a Complete One, a First Backup With a Per-Run Limit Always Gets Going, and the First-Run Marker No Longer Overwrites a Restore's Watermark
+
+## Story
+As the owner of this private, unpublished SMS Backup+ build (its only user),
+I want a backup and Skip to notice when the phone's message store stops answering halfway, and a first backup to get past SMS it cannot convert,
+So that no SMS is passed over or uploaded twice because of an incomplete answer, and backups start whatever the oldest SMS on the phone looks like.
+
+Source: bug BUG-031 (`sdlc/artifacts/stories/BUG-031-late-visible-sms-robustness-findings-of-the-u-070-reviews.md`), what stories U-079, U-082 and U-084 leave of it, by ruling 139 (decision appendix, Record 41), and section 10 of story U-084's plan (`sdlc/artifacts/build/sprints/sprint-025/U-084/plan.md`), which is the brief for this story. **BUG-031 closes with this story** ("When BUG-031 can close").
+
+### Scope, item by item
+
+"P-n" is row n of the table in section 10 of U-084's plan. Short names are under "Terms".
+
+**Taken:**
+
+| Item | Defect in one sentence | Place (HEAD `eb7f778b` / predicted at U-084's end) | Criterion |
+|------|------------------------|------------------------------------|-----------|
+| BUG-031 item 11; P-1 | If the SMS provider dies between two pages, the seeding takes the rows read so far for all rows | `Fetcher:165` / `:277` | AC-1 (upgrade), AC-2 (Skip) |
+| P-3 | The same in Skip's newest-date query would store "no SMS" (-1) | `Fetcher:192` / `:264` | AC-2 |
+| BUG-031 item 11; P-2 | The same in the look-back's window rows: a late SMS is not seen, and newer ones raise the watermark past it | `Fetcher:90`, `:109` / `:130`, `:193` | AC-3 |
+| Read error in the seed's rows (U-082, C-1); P-4, its seed half | An exception while the seed's rows are read ends the whole backup, or ends Skip without its warning and with the provider's own text in the log | `Fetcher:165-168` / `:277-280` | AC-4 |
+| Marker after a failed seeding (U-082, C-5); P-5 | A backup whose seeding fails does not look back, although another backup has seeded meanwhile | not present / `Fetcher:105` | AC-5; see SC-3 |
+| BUG-031 item 12; P-6 | A first run with a per-run limit never gets past rows the converter rejects | `Fetcher:51-57`, `BW:371-373` / `Fetcher:54-67`, `BW:368` | AC-6; **needs the ruling SC-1** |
+| P-7 | The first-run marker of -1 is checked and written without the record's lock | `BW:270-273` / `BW:266-268` | AC-7 |
+| Converter on a real binary cell (rulings 103, 124); P-8 | Nothing proves that the converter gives `[BLOB]` for a real binary cell | `MessageConverter.java:218-238` | AC-8 |
+| U-081's test comments (its plan, SC-2); P-9, first three places | Two test files describe the old place of the retry cap | `BackupWorkerIntegrationTest.kt:166`; `RestoreWorkerIntegrationTest.kt:110`, `:115-116` | AC-9 |
+| P-10 | "The watermark raise below is unchanged." is untrue after U-084 | `RW:467` / `:459` | AC-9 |
+| P-13 | The merged cursor's class comment promises date order in each group | `LateVisibleSmsCursor.java:13-14` | AC-9 |
+| P-14, its comment only | The comment of the seeding branch says it runs only after an upgrade | `Fetcher:74-76` / `:91-93` | AC-9; the behaviour is SC-4 |
+
+**Left out, and where each goes:**
+
+| Item | Goes to |
+|------|---------|
+| BUG-031 items 1; 2, 3, 9 and row I-6 of 7; 4, 5, 6, 8, 10 and the rest of 7 | Stories U-079 (done); U-082; U-084. For item 5 see also SC-1 |
+| P-4, its window half: a read error in the first pass over the window rows | Not part of what ruling 139 gave this story, and it changes what a failing backup shows: SC-2 |
+| P-9, fourth place: "Robolectric 4.12" in `RestoreWorkerCheckpointTest.kt:55` | BUG-038, item 13, which already lists that line |
+| P-11: an SMS skipped or repeated when a result has several pages and a row is deleted or inserted during the upload | **A bug of its own, to be raised:** SC-6 |
+| P-12: a running backup that notices a Reset, stores nothing and ends | The owner's decision; a later story: SC-5 |
+| P-14, the behaviour: a seeding after a restore counts the phone's own SMS as backed up | The owner's list; best cured by plan section 10.5: SC-4 |
+| Plan 10.1 to 10.4 | Hand-overs of U-084 itself (change records, notes) |
+| Plan 10.5: a second stored date, "settled up to here" | A later story, if the owner wants it |
+| Plan 10.6: backups wait for one another | Story U-086, before this one |
+| Two observations of BUG-031 "outside this bug" that no story or bug carries, and one comment U-084 recorded without an addressee | SC-8 |
+
+## Bound Decisions
+
+| Ruling (decision appendix) | What it fixes for this story |
+|--------|------------------------------|
+| 89 (Record 28) | BUG-031 item 5 is an accepted, documented exception; a first run behaves as before. Its "to reverse it" names a later story that changes the first run: hence SC-1 |
+| 91 (Record 28) | The six-hour look-back measured from the watermark, and the per-run limit under overlap, are accepted limits |
+| 92 (Record 28) | When the look-back query fails, the run takes no SMS and leaves them to the next run |
+| 119 (Record 33) | Backup and restore are not kept apart |
+| 124 (Record 35), 139 (Record 41) | The converter test on a real binary cell; this story's content; BUG-031 closes with it |
+| 149 (Record 46) | The outcome of a Reset during a running backup is accepted for U-084 |
+| **153 (Record 49)** | **The selection rule is frozen.** This story adds no rule to the order of places (AC-12) |
+| 157, 162 (Records 52, 53) | U-086 follows U-084. A restore does not take its lock (advice, to be decided there) |
+
+## Acceptance Criteria
+
+**Terms.** `<start>` is the commit this story starts from; `<end>` is its last commit. Short names, under `app/src/main/java/com/zegoggles/smssync/`: `Fetcher` = `service/BackupItemsFetcher.java`, `Prefs` = `preferences/DataTypePreferences.java`, `BW` = `service/BackupWorker.kt`, `RW` = `service/RestoreWorker.kt`. The plan locates every place by its text: U-086 moves lines of `BW` that no plan has predicted yet.
+
+"The record" is the stored list of SMS already backed up; "the marker" is the preference that says the record is complete; "the watermark" is the SMS watermark; D is the fixtures' base date. *Seed query*, *window query*, *forward query* and *newest-date query* are the SMS queries as story U-082 names them. A **rejected** SMS is one the message converter returns nothing for: no address, or outside the chosen contact group (`mail/MessageGenerator.java:86`, `:89`).
+
+**A read ends early** when the cursor's move to a next row answers false although fewer rows were read than `getCount()` announced. Rows are counted, not record entries: a row without a key (a date that is not a number) counts as read.
+
+**Skip warning** = story U-082's: exactly one `Log.WARN` line with tag `SMSBackup+` that begins `BackupItemsFetcher: Skip not done`, with the query's name and at most an exception's class name.
+
+**Red** = the test fails at `<start>` for the reason given. **Guard** = it passes at `<start>` and must still pass at `<end>`. All labels are derived from U-084's predicted end text, not run.
+
+### A. Reads that end early (items 11, P-1 to P-5)
+
+- [ ] AC-1 (the seeding after an upgrade; **red**: the marker is written with two entries, and the other three SMS are uploaded): Given a stored watermark D without a marker, five SMS within six hours below D and one above it, when the seed query's cursor announces five rows and gives two, then the run succeeds, uploads exactly the SMS above D, writes no marker, and logs one `Log.WARN` line that begins `BackupItemsFetcher: this backup does not look back`. The next run, with a complete seed, writes the marker and uploads nothing. Test `shortSeed_upgrade`.
+  - **Guard** `seedRowWithoutKey_isNotAShortRead`: a complete seed in which one row has no key still writes the marker, and none of the seeded SMS is uploaded.
+- [ ] AC-2 (Skip; **red**: Skip reports success): In both cases Skip returns `Result.Failure`, the Skip warning is written, and the watermark, the record and the marker are unchanged.
+  - (a) The seed query announces five rows and gives two. Today the watermark is set and three of the skipped SMS are uploaded by the next backup. Test `shortSeed_skip`.
+  - (b) The newest-date query announces one row and `moveToFirst()` answers false. Today -1 is stored, so the next backup uploads every SMS. Test `shortNewest_skip`. U-082's guard `emptyPhone_skip` (no SMS, count 0: success and -1) stays green.
+- [ ] AC-3 (the look-back's window; **red**: the new SMS is uploaded and the late one never is): Given watermark D with a marker, a recorded SMS at D minus 5 h 30 min, a late SMS at D minus 5 h, a new SMS at D plus 2 h, and an MMS and a call waiting, when the window cursor ends early after its first row, then the run succeeds, uploads the MMS and the call but no SMS, leaves the watermark at D, closes every cursor it has opened, and logs one `Log.WARN` line that begins `BackupItemsFetcher: SMS are left to the next backup`. The next run, with a complete window, uploads the late SMS and the new one once each. Two tests, one per pass over the rows: `shortWindow_firstPass`, `shortWindow_secondPass` (the first pass is complete there).
+- [ ] AC-4 (a read error in the seed's rows): Given a seed cursor that throws `SQLiteException` from a move, and in a second case `IllegalStateException` from the read of a cell, with a sender and a text in the exception's message:
+  - Upgrade: the outcome is that of AC-1. **Red:** the run fails, and nothing is uploaded. Tests `seedReadError_upgrade_move`, `seedReadError_upgrade_cell`.
+  - Skip: the outcome is that of AC-2. **Red** for the Skip warning and for the log: today the failure comes without the warning, and the exception's text is in the log and in the failure reason. Tests `seedReadError_skip_move`, `seedReadError_skip_cell`.
+  - In every case neither the log nor the failure reason holds the sender or the text.
+  - Story U-082's `lateException_window` passes unedited: an `IllegalStateException` in the *second* pass over the window rows still leaves the fetch, and the first pass still reads each text once. Read errors in the window rows keep today's outcome (SC-2).
+- [ ] AC-5 (the marker after a failed seeding; **red**: the released SMS is not among the rows of this fetch): Given a stored watermark D without a marker and a hidden SMS at D minus 1 h, when, during the seed query, another writer seeds the record with its marker, the hidden SMS is released and the seed query then gives no cursor, then the same fetch returns the released SMS once. The test calls `getItemsForDataType` directly and writes the seed through a second `DataTypePreferences`: a second backup inside the first would wait for ever for U-086's lock. Test `failedSeed_markerWrittenMeanwhile_looksBack`. *Stays unless SC-3 is ruled otherwise.*
+
+### B. The first run (items 12 and P-7)
+
+- [ ] AC-6 (**only if SC-1 is answered (a) or (b)**; **red**: no backup ever uploads anything): Given no watermark, a per-run limit of 1, a rejected SMS (no address) at D and a normal one at D plus 1 min, when two backups run, then the second uploads the normal SMS, and a third makes no transport call. With two rejected SMS before the normal one, the third backup uploads it. Tests `firstRun_limitOne_rejectedRowFirst_laterSmsUploaded`, `firstRun_limitOne_twoRejectedRows_laterSmsUploaded`.
+  - **Guards** (existing, unedited): `ac15_firstRun_sendsOnlyTodaysQuery_andUploadsEverySmsOnce` and `ac15_recordOnlyWritesKeepTheFirstRun_emptyFirstRunWritesTheSentinel` (`LateVisibleSmsBackupTest.kt:288`, `:305`).
+  - **If (b) is ruled**, new test `firstRun_rejectedRowIsTriedAgain`: a row that was rejected because of the contact group is uploaded by the next first-run backup after the group is set to everybody. (Guard: that is today's outcome.)
+  - If SC-1 is answered (c), this criterion is replaced by a comment at the first-run query that states the limitation, checked under AC-9.
+- [ ] AC-7 (the first-run marker; **red**: the watermark ends at -1 and the next backup uploads the restored SMS): Given a phone without SMS and without any watermark, when a backup has found nothing and has checked that this is a first run, and a restore on a second thread then inserts one SMS dated D and raises the watermark before the backup writes its marker, then the watermark ends at D and the next backup uploads nothing. The check and the write of the SMS and MMS markers are one step under the record's lock. The test waits for the second thread for a bounded time only, as `restoreRaise_overlappingBackup` of story U-084 does. Test `firstRunMarker_overlappingRestore`.
+
+### C. The converter and the comments (items P-8 to P-10, P-13, P-14)
+
+- [ ] AC-8 (**guard**, ruling 124): Given a row from an in-memory SQLite database whose body, and in a second test whose address, is a binary value, when the app's `MessageConverter` converts it as an SMS, then the converted row holds `[BLOB]` for that column, and `SmsBackupWindow.entryOf` gives the same entry for the converted row and for the cursor. Tests `converter_realBinaryBody`, `converter_realBinaryAddress`.
+- [ ] AC-9 (comments, checked by reading; the reviewer ticks each row; only comment lines change for these rows):
+
+  | Place at HEAD | Present text | What must be true of the new text |
+  |-------|--------------|-----------------------------------|
+  | `LateVisibleSmsCursor.java:13-14` | "each group in the provider's ascending date order" | The rows of each group are in the order the fetch chose, normally the provider's date order; beside a raise of the watermark the forward group has two parts |
+  | `RW:467` | "The watermark raise below is unchanged." | The watermark is raised below, after the insert |
+  | `BackupWorkerIntegrationTest.kt:166` | "INV-3 backoff cap in doWork (covers the cap-exceeded early-return branch)" | The cap is applied where a run asks for a retry (story U-081) |
+  | `RestoreWorkerIntegrationTest.kt:110` | "INV-3 backoff cap — doWork early-exit branch" | The same |
+  | `RestoreWorkerIntegrationTest.kt:115-116` | "returns [Result.failure] with reason "backoff_cap_exceeded" before calling any transport methods." | The failure is returned instead of the retry the run asked for; nothing is said about transport calls |
+  | `Fetcher:74-76` | "Upgrade (REQ-MODERNIZATION-020 AC-18): a watermark from the version before U-070 and no record." | A watermark without a marker also arises when a restore has raised the watermark on a phone that had none; the phone's own SMS of those six hours then count as backed up (SC-4) |
+  | `Fetcher`, the comment U-084 adds at the first-run query (plan, E-5) | "Without a watermark the record is not consulted (BUG-031, item 5)." and its two reasons | True after the ruling on SC-1 |
+
+### D. Proof, scope and gates
+
+- [ ] AC-10 (failing first): The tests are written and run before the production edit, in new files (working names `SmsShortReadTest.kt`, `SmsFirstRunTest.kt`, and a fixture file with the cursor described here), under `app/src/test/java/com/zegoggles/smssync/service/`. The new cursor keeps its `getCount()`, and from a chosen row and a chosen pass on its move answers false or throws. Each red test fails for the reason in its criterion, not on a compile or fixture error; each guard passes. The output is kept in the story's evidence folder, and the implementation log lists every test with its label.
+- [ ] AC-11 (each new test detects something): Each injection below is applied alone by the protocol of story U-070's plan, section I8 (hash first, a write-ahead `APPLYING` line with the expected failing set, one edit, one targeted run, restore from the saved copy, hash and `git status --porcelain -- app/src/main` checked, a `restored` line), and recorded in `mutation-log.md`. No injection is present at a gate, a review or a commit. The plan derives the complete failing set of each row beforehand. Met when every injection is detected and every new test fails under at least one.
+
+  | Id | Injection (one change) | Must fail at least |
+  |----|------------------------|--------------------|
+  | M-H1 | the count check of the seed rows is removed | AC-1, AC-2 (a) |
+  | M-H2 | entries are compared with the count instead of rows | AC-1, the guard |
+  | M-H3 | `moveToFirst()` false counts as "no SMS" whatever the count | AC-2 (b) |
+  | M-H4 | the count check of the first window pass is removed | AC-3, first pass |
+  | M-H5 | the count check of the second window pass is removed | AC-3, second pass |
+  | M-H6 | `SQLiteException` from a move of the seed rows is let through | AC-4, `_move` |
+  | M-H7 | `IllegalStateException` from the seed rows is let through | AC-4, `_cell` |
+  | M-H8 | the look-back stays off after a failed seeding | AC-5 |
+  | M-H9 | the first-run query keeps its `LIMIT` | AC-6 |
+  | M-H10 | under (b) only: the recorded rows are dropped in a first run | AC-6, `firstRun_rejectedRowIsTriedAgain` |
+  | M-H11 | the marker's check stands outside the lock | AC-7 |
+  | M-H12 | the converter uses another text for a binary value | AC-8 |
+
+- [ ] AC-12 (nothing else changes):
+  - Every existing test passes, and none is edited except the comment lines of AC-9: `git diff --name-status <start> <end> -- app/src/test` lists added files and, as `M`, only `BackupWorkerIntegrationTest.kt` and `RestoreWorkerIntegrationTest.kt`.
+  - `git diff --name-only <start> <end> -- app/src/main` lists exactly `Fetcher`, `Prefs`, `BW`, `RW` and `service/LateVisibleSmsCursor.java`; in the last two only comment lines change. `git diff --name-only <start> <end> -- build.gradle app/build.gradle k9mail-vendored settings.gradle gradle sdlc/artifacts/design sdlc/artifacts/requirements` prints nothing. There is no new preference key.
+  - **The frozen selection rule (ruling 153).** The reviewer checks three things. (1) `git show <commit>:<Fetcher path> | sed -n '/ chooseBesideARaise(@NonNull/,/^    }$/p' | sha256sum` gives the same hash at `<start>` and `<end>`, over more than ten lines. (2) Each statement that assigns `lateBefore`, `lateStored`, `remaining`, `raised`, `recordedAbove`, `first` or `asked`, and each condition in `selectRows` that takes or passes over a row, is the same text at both commits. (3) What is new in the look-back only ends the choice (no SMS in this run) or switches the look-back on (AC-5).
+- [ ] AC-13 (counts, gate, device):
+  - **Counts** (REQ-MODERNIZATION-015 AC-13 as amended by CR-016): `git grep -h "@Test" <commit> -- 'app/src/test/**/*.java' 'app/src/test/**/*.kt' | grep -c "@Test"` is recorded at `<start>` with that commit's id and at the end with the story's last commit. The difference equals this story's new tests, each listed by name; tests from other changes are listed separately. No fixed count is stated here.
+  - **Gate:** `./gradlew --console=plain :app:assembleDebug :app:testDebugUnitTest :app:jacocoTestCoverageVerification :app:assembleRelease :app:jacocoTestReport` exits 0 at `<start>` and at the end, with 0 failed tests and no more skipped tests than at `<start>`. No coverage floor is lowered and no test is `@Ignore`d.
+  - **Device: none.** The QA record says "not run: not reachable": neither a provider that dies between two pages nor the overlap of AC-7 can be produced on purpose. No device step replaces it, and it is not reported as passed.
+
+### Integration Criteria
+
+- [ ] IC-1 (no signature that an existing caller or test uses changes): New methods stand beside the old ones. `getItemsForDataType`, `skipSms`, `seedSmsBackupRecord`, `getMostRecentTimestamp` and `Preferences.isFirstBackup` keep signature and result. Checked by `:app:assembleDebug` and AC-12.
+- [ ] IC-2 (the first-run marker has one way in, and the worker uses it): `git grep -n "setMaxSyncedDate(DataType\." <end> -- app/src/main` prints nothing, and `BW` calls the new `Prefs` method in the "nothing to backup" branch.
+- [ ] IC-3 (every loop over SMS rows has an answer to an early end): The implementation log lists each loop and each `moveTo…` over provider rows in `Fetcher`, with what an early end does there. Seed, newest date (Skip) and both window passes report it. The forward rows, in the ordinary loop and in `chooseBesideARaise`, need no check, and the log says why: a row not read is dated no earlier than those read, so it waits above the watermark for the next backup.
+- [ ] IC-4 (BUG-031 is complete): The implementation log holds the list of "When BUG-031 can close", each line with its evidence.
+
+## Affected Code
+
+| File | Current Behavior | Change |
+|------|-----------------|--------|
+| `app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java` (HEAD `:45-58`, `:71-138`, `:150-173`) | An early end counts as the end; the first-run query keeps its `LIMIT` | AC-1 to AC-6; two comments |
+| `app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java` (new method beside `clearLastSyncData`, HEAD `:225`) | - | Check and write of the first-run marker under the lock |
+| `app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt` (HEAD `:269-273`) | Checks, then writes -1 twice, without the lock | Calls the new method |
+| `app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt` (HEAD `:467`), `service/LateVisibleSmsCursor.java` (HEAD `:13-14`) | Untrue comments | Comment lines only |
+| `app/src/test/java/com/zegoggles/smssync/service/BackupWorkerIntegrationTest.kt` (HEAD `:166`), `RestoreWorkerIntegrationTest.kt` (HEAD `:110`, `:115-116`) | Untrue comments | Comment lines only |
+| New test files under `app/src/test/java/com/zegoggles/smssync/service/` (AC-10) | - | AC-1 to AC-8 |
+
+Read, not changed: `service/BackupQueryBuilder.java`, `service/BulkFetcher.java`, `mail/MessageConverter.java`, `preferences/SmsBackupWindow.java`, and U-082's `SmsProviderFaults.kt`, whose `answer` accepts any cursor (U-082's plan, F-1).
+
+## Existing Behavior to Preserve
+
+- Everything stories U-070, U-082, U-084 and U-086 deliver: a late SMS is uploaded exactly once, oldest first; recorded rows do not count against the limit; the order beside a raise; failed queries; closed cursors; one backup at a time.
+- The six-hour look-back, the record's format, the key of a row and the text `[BLOB]`.
+- The per-run limit still means "at most this many SMS uploaded per run"; SC-1 (b) names its one exception.
+- "At most twice": no SMS is uploaded more often than stories U-070 and U-084 state for overlapping operations.
+- Upload first, then save (BUG-010).
+- A first run without a limit, and one with a limit and no rejected row, are as before (REQ-MODERNIZATION-020 AC-17). An empty phone gets the -1 marker for SMS and MMS.
+- MMS and call log: queries, watermarks, Skip and paths. The one line touched is the MMS half of the first-run marker (AC-7), with the same value.
+- A failed forward, MMS or call-log query counts as "nothing found". The number of queries is unchanged when nothing fails.
+- No address or message text in a log line, an exception message, a failure reason or a preference.
+
+**Changed on purpose** (not a regression):
+
+| Moment | Until now | After this story |
+|--------|-----------|------------------|
+| The message store dies while the window rows are read | New SMS are uploaded, a late one can be lost | No SMS in this run; the next one catches up |
+| It dies, or a row cannot be read, during the seeding after an upgrade | Half a record is written as complete, or the whole run fails | No marker; the SMS above the watermark are uploaded; the next run seeds |
+| The same during Skip | Success with half a record, or a failure without the warning | A failure with the warning, nothing changed |
+
+## Verification Steps
+
+Run Gradle in a shell without `MSYS_NO_PATHCONV`.
+
+1. **Start conditions** (Technical Context). Record `<start>`, the count and the hash of AC-12. Run the gate (AC-13).
+2. **Failing first (AC-10).** Write the fixture and the tests; run the new classes on the unchanged code. Compare each result with its label and read the reason of each failure.
+3. **Fix** in two parts, with a green run after each: reads (AC-1 to AC-5), then the first run and the comments (AC-6, AC-7, AC-9).
+4. **Regression (AC-12).** Run the test classes of stories U-070, U-079, U-082, U-084 and U-086, `BackupItemsFetcherTest`, `BackupQueryBuilderTest`, `BulkFetcherTest`, `BackupCursorsTest`, `MessageConverterTest`, `PreferencesTest`, the `BackupWorker…` and the `RestoreWorker…` classes.
+5. **Injections (AC-11)**, one at a time. Read `mutation-log.md`: each entry has its write-ahead line, its failing tests and its `restored` line.
+6. **End.** Gate, then the commands of AC-12, AC-13 and IC-2. Commands that name `<end>` run on the committed state; before the commit the working-tree form is used and stated as such.
+7. **Read** the production diff against AC-9 and AC-12, write the lists of IC-3 and IC-4, and record the device line of AC-13.
+
+## Platform Work Breakdown
+
+| Platform | Scope | Agent |
+|----------|-------|-------|
+| Android (Java and Kotlin production code; Kotlin tests with Robolectric) | The fixes, the fixture, the tests, the injections, the gates | Developer |
+| Rulings on SC-1 to SC-9; the new bug (SC-6); the notes on REQ-MODERNIZATION-020 after the commit; closing BUG-031 | Orchestrator, with the owner where stated | Orchestrator |
+| Device | None (AC-13) | - |
+
+## Technical Context
+
+### Facts established (read for this story)
+
+Repository code at `eb7f778b` with `git show`; platform code in the SDK 36 sources. The predicted text of `Fetcher` was rebuilt in memory from the edits in the plans of U-082 and U-084; its blob is `a48a5138…`, as U-084's plan states, and the predicted line numbers of `Fetcher` above were read there.
+
+1. **The count survives the provider's death.** `BulkCursorToCursorAdaptor.getCount()` returns the number the provider sent with the cursor; only `requery()` changes it. `onMove` answers false when the remote call fails, and `AbstractCursor.moveToPosition` then sets the position to -1 and answers false, as at the end of the rows. The wrapper `ContentResolver` puts around it passes `getCount()` on (`CursorWrapper`; `CrossProcessCursorWrapper` does not override it). U-084's plan had marked this last point as recalled.
+2. **What the count check does not see:** a row deleted between two pages. `SQLiteCursor` keeps its first count and fills a further window by running the query again. That is SC-6.
+3. **A failed seeding already has its reactions** at the predicted text: `QueryFailedException` leads to no marker and no look-back (`Fetcher:101-106`), to "no SMS" for the window (`:117-122`), and to the Skip warning (`:249-253`). AC-1 to AC-4 add causes, not reactions.
+4. **The first run** (`Fetcher:51-57`): without a watermark above 0 the query has its `LIMIT` and the record is not consulted. A rejected row is recorded (`BW:371-373`), but nothing reads that. The state also exists after the -1 marker, because -1 is not above 0.
+5. **While SMS stall this way, MMS and calls stall too:** `BulkFetcher.java:29-33` subtracts the rows the SMS query returned from the limit and stops at 0, and SMS come first (`mail/DataType.java:16-18`). Neither BUG-031 nor the plan names this.
+6. **The default is no per-run limit** (`preferences/Defaults.java:23`, -1), and the owner's settings have none (U-084's text "For the owner, in short"). Item 12 cannot occur with them.
+7. **The -1 marker** (`BW:270-273`): `Preferences.isFirstBackup()` looks for any of the three watermarks (`Preferences.java:220-227`); then two separate commits write -1. Neither holds `SMS_RECORD_LOCK` (`Prefs:86`).
+
+### Inferred (derived from what was read, not run)
+
+- AC-1's three SMS are uploaded already in the *same* run at `<start>`: after the incomplete seeding its window query returns them, and the record does not hold them. U-084's plan says "later"; the harm is the same.
+- AC-7's harm needs the raise to be the last one of the restore. A further restored row raises the watermark again.
+- In AC-3 the late SMS is lost and not only delayed: the new one lifts the watermark to D plus 2 h, seven hours above it.
+
+### What story U-086 (a lock around a backup run) changes here
+
+| Item | With the lock in place |
+|------|------------------------|
+| AC-5, marker after a failed seeding | **Moot in the app** if the lock covers backups and Skip as the brief says (plan 10.6): only a backup's upload, a backup's seeding and Skip write the marker (`Prefs:126`, `:160`, `:178`), and none can run beside a backup. SC-3 |
+| AC-7, the -1 marker | The backup-against-backup half is moot. The restore half remains if a restore does not take the lock (ruling 162). If U-086 decides that it does, the red test cannot be produced through the two workers: stop for an amendment |
+| AC-1 to AC-4, AC-6, AC-8, AC-9 | Unaffected |
+| Tests | No test of this story starts a backup inside another through `doWork`; it would wait for ever |
+
+### Start conditions (each with a stop rule)
+
+1. **SC-1 is ruled before the plan is written.** Without the ruling AC-6 cannot be planned. The other concerns have a default that holds if nobody rules.
+2. **Stories U-081, U-082, U-083, U-084 and U-086 are done and committed.** If one is not closed, stop and report.
+3. **The place of every item is confirmed at the start.** The plan lists each place of "Taken" with its text at `<start>`, found once. `Fetcher`'s blob is `a48a5138…`, or the difference is explained by U-086 or by what a toolchain story records as forced. If an item's text is missing or its defect is gone, stop for a re-anchoring amendment; do not adapt silently.
+4. **U-086's answer to "does a restore take the lock" is read** and AC-7 is confirmed against it (table above).
+5. **No other story is being built** from this story's start to its commit, and the gate is green at `<start>`. If not, stop and report.
+
+### Plan obligations (open when this story was written)
+
+- **P-A.** Derive each red result by hand on the text at `<start>`.
+- **P-B.** For AC-7, name the read after which the second thread starts. `isFirstBackup()` asks `contains` for each watermark, the call log's last, so a preferences wrapper can start it there. Show that the test fails on the unlocked code in every run.
+- **P-C.** For AC-3's second pass, show that both cursors are closed when the run takes no SMS.
+- **P-D.** Say which injections of U-082 (M-F1, M-F2, M-F5, M-F8) and of U-084 (M-G11, M-G16 to M-G18) anchor in lines this story changes, and re-run those.
+- **P-E.** Under SC-1 (a) or (b): show that nothing in the look-back path changes, and what the shared limit leaves for MMS and calls in the run that sends no `LIMIT`.
+
+### Implementation constraints
+
+- No agent calls the external programs `diff` or `cmp`; comparisons use `git diff --no-index` or `sha256sum` (decision appendix, Record 18). Scratch work stays outside the repository behind a guard (ruling 116). A re-download that Gradle's verification accepts is not a stop; a verification failure always is (ruling 81).
+- No dependency changes, and no production seam is added only for a test. The developer commits nothing.
+
+### When BUG-031 can close
+
+All of these are true, each with its evidence in the implementation log (IC-4):
+1. U-079, U-082, U-084 and this story are done.
+2. Items 1 to 12 each have a story and a criterion, or a ruling that names them a documented limitation: item 5 by ruling 89; item 12 only if SC-1 is answered (c).
+3. The three hand-overs of ruling 139 are met: AC-4, AC-8, and AC-5 or the ruling on SC-3.
+4. What the bug or section 10 named and this story leaves out has a home: the bug of SC-6 is raised, and SC-2, SC-4, SC-5 and SC-8 are ruled.
+
+## Scope Concerns (raised, not decided)
+
+| # | Question | Options | Recommendation | Who rules |
+|---|----------|---------|----------------|-----------|
+| **SC-1** | **Item 12: may the first run change?** Ruling 89 and REQ-MODERNIZATION-020 AC-17 keep it as it was | **(a)** As above a watermark: once the record holds an entry, no `LIMIT`; recorded rows are skipped; stop at the limit. Also ends item 5's duplicate. Price: a phone whose only SMS are rejected counts as "nothing to back up" and gets the -1 marker; and an SMS rejected because of the contact group is not tried again when the owner widens the group before the first upload, so it is lost until a Reset. **(b)** Once the record holds an entry, no `LIMIT`; recorded rows are tried again but do not count against the limit. Price: they are converted in every run until the first upload; if the group was widened, a run can upload more than the limit; item 5 stays as ruled. **(c)** Leave it as a documented limitation | **(b).** It keeps more of today's first run and loses nothing. The owner's own settings have no limit, so (c) is defensible | Orchestrator; the owner for (a), which can leave an SMS out |
+| SC-2 | A read error in the *first pass* over the window rows (P-4): also "SMS are left to the next backup"? | (a) Leave it: the whole run fails, as today. (b) Take it: MMS and calls go on. But a row that can never be read then keeps SMS backup standing still while every run reports success | (a). A visible failure is better than a silent standstill as long as failed look-backs are not shown (BUG-032, item 4) | Orchestrator; the owner for (b) |
+| SC-3 | AC-5 repairs a state that U-086's lock makes unreachable. Ruling 139 gives the item to this story, so it stands | (a) Keep: one line and one test. (b) Drop as moot, once U-086 is built and its lock covers Skip and all backups | (b), if U-086 is built as its brief says: otherwise the line guards nothing and still needs its test | Orchestrator |
+| SC-4 | P-14: after a restore on a phone without a watermark, the next backup counts the phone's own SMS of the six hours below as backed up although nobody backed them up. Older ones lie below the watermark anyway | (a) State it in the comment (AC-9) and on the owner's list. (b) Treat the rows the restore did not record as late: cures the six hours only, and adds a rule beside the frozen one. (c) The second stored date of plan 10.5: cures both, needs a requirement change | (a) now, (c) if the owner wants 10.5. Until then: back up before restoring | Owner |
+| SC-5 | P-12: shall a running backup that notices a Reset store nothing and end? | (a) Leave as accepted by ruling 149. (b) A story of its own: the Reset has its full effect, for one duplicate of the upload in flight. To be answered there: a restore that goes on after the Reset | (b), not here: it changes what Reset does, and it is no item of BUG-031 | Owner |
+| SC-6 | P-11: during an upload of several pages, a deleted SMS makes the next one be skipped, an inserted one makes one be uploaded twice | (a) A bug of its own. (b) An item of this story | (a). It is older than U-070, also concerns MMS and calls, is not seen by the count check and needs another cure (remember the last row's date and id, or read positions first). Inside BUG-031 it would keep that bug open. Read in the SDK source, not run | Orchestrator raises the bug |
+| SC-7 | Size (Estimation Guidance) | (a) One story. (b) Split: part 1 = AC-1 to AC-5 and the seeding comment (`Fetcher` only); part 2 = AC-6 to AC-8 and the other comments. Each part with AC-10 to AC-13; BUG-031 closes with part 2 | (a), in two sessions with that line as the stopping point. (b) if the plan counts more than two sessions | Orchestrator |
+| SC-8 | Three leftovers without a home: Skip for MMS and calls stores -1 when the newest-date query fails (BUG-031, "Observations outside this bug"); an SMS with a binary date is uploaded by every backup (the same); the comment "the one whose entry was pruned may be: accepted limitation" (`LateVisibleSmsOverlapAndGuardsTest.kt:138-139`) describes a case that U-084 ends (its plan, P-1) | (a) The first two into the new bug of SC-6 or one beside it; the comment to U-086, which edits that file. (b) Accept them as they are | (a) | Orchestrator |
+| SC-9 | Place in the sprint. Ruling 119 puts U-081 to U-084 before U-073; for U-085 no ruling was found | (a) After U-086, before U-073. (b) After U-073 | (a): U-073 changes libraries under the same classes, and the plan's texts are predicted without it | Orchestrator |
+
+## Not Verified
+
+1. Nothing was run for this story: no Gradle, no test, no device. "Red" and "guard" are derived; AC-10 is where they are proved.
+2. Story U-086 was an empty scaffold when this was written. What is said about its lock rests on rulings 157 and 162 and on section 10.6 of U-084's plan.
+3. The predicted places in `BW` and `RW` are U-084's plan's own figures; they were not rebuilt.
+4. That the SMS provider of a phone ever dies between two pages, or answers `moveToFirst()` with false while announcing a row. The plan calls the second practically excluded.
+5. Which exception the platform raises for a row that a further window no longer holds (recalled: `IllegalStateException`).
+6. The rejection of rows as the cause of a stall was seen in U-084's planner's simulation, not on Robolectric or a phone.
+
+## Estimation Guidance
+
+- **Tests:** 17 new ones if SC-1 is answered (b) and AC-5 stays (13 red, 4 guards); one less under (a), three less under (c).
+- **Injections:** 12, plus the re-runs of P-D. **Gradle runs:** about 18 to 20 without the re-runs: two gates, one red run, two green runs, one regression run, one run per injection. U-084's plan gives about 11 tests, 9 injections and 18 to 20 runs for its own, smaller list.
+- **Two developer sessions.** Safe places to stop: after the green run of the first part, and before the first injection.
+- **Complexity medium:** each change is a few lines; the fixture, the overlap of AC-7 and the proofs are the larger part. The plan's figures govern.
+
+## Supporting Documentation
+
+- Bug: `sdlc/artifacts/stories/BUG-031-late-visible-sms-robustness-findings-of-the-u-070-reviews.md` (items 5, 11, 12; "Where the items go"; "Observations outside this bug").
+- `sdlc/artifacts/build/sprints/sprint-025/U-084/plan.md`: section 10 (the brief), 10.5, 10.6, 2.2, 2.3, 2.5, and the edits of section 3; story `sdlc/artifacts/build/sprints/sprint-025/U-084-late-visible-sms-look-back-robustness-part-2.md` (notes on rulings 124, 135, 139, 149, 153).
+- `sdlc/artifacts/build/sprints/sprint-025/U-082/plan.md` (Amendment A1, rows S-1, C-1, C-5; 2.1 "A short read"; 2.5; F-1) and story `sdlc/artifacts/build/sprints/sprint-025/U-082-late-visible-sms-look-back-robustness.md`.
+- `sdlc/artifacts/build/sprints/sprint-025/U-081/plan.md` (scope concern SC-2; edit E-9).
+- `sdlc/artifacts/build/sprints/sprint-024/U-070/plan.md` (section I8, the injection protocol).
+- `app/src/test/java/com/zegoggles/smssync/service/SmsBinaryColumnTest.kt:281` (story U-079's database test, the model for AC-8).
+- Decision appendix `sdlc/artifacts/build/feasibility/U-062/thunderbird-mail-libraries-feasibility-analysis.md`: rulings 81, 89, 91, 92, 103, 116, 119, 124, 135, 139, 149, 153, 157, 162.
+- REQ-MODERNIZATION-020 AC-1, AC-7, AC-12, AC-13, AC-15 to AC-18, AC-20 to AC-22; REQ-MODERNIZATION-015 AC-13 as amended by CR-016. **This story edits no requirement.** If SC-1 is answered (a) or (b), AC-17 ("identical to today") needs a dated note by change record after this story's commit. DES-MODERNIZATION-014, D14, reads the look-back's log lines; this story adds none and changes none of their beginnings.
+
+## Integration Contract References
+
+None. No port, scheduler, preference key or stored format changes.
+
+## Implementation Notes
+<!-- Added by agents during build -->
+
+## Review Findings
+<!-- Summarized from workspace artifacts -->
+
+## Notes
+
+Questions for the orchestrator and the owner are under "Scope Concerns". Only SC-1 blocks the plan.
