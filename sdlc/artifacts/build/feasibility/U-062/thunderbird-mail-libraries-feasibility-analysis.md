@@ -2736,3 +2736,23 @@ Recorder: Orchestrator.
 **Open for the product owner, not blocking:** the two wording corrections above (told, may be overruled); the two questions of BUG-032; PO-E, PO-F, PO-H, PO-L as before. **Noted outside any story:** the Greek translation sits in a folder named for a code that is not Greek's, so phones set to Greek show the English text.
 
 Recorder: Orchestrator.
+
+### Record 33 — 2026-12-22 (the build of story U-074 through its first session; four stories and two bugs written; sprint 025 revised)
+
+**Story U-074, session 1.** The fix and its 19 tests are in the working tree; the failing-first run failed exactly the ten planned tests; all eleven failure injections were detected with exactly the planned failing sets. The session stopped twice on its decision rows and was resumed by the rulings below. Session 2 (the earlier stories' injections re-run, the final gate) is running.
+
+**Plans.** The plans of stories U-077 and U-078 are through their gates, each after one amendment for a step of the orchestrator's device check that could have passed on incomplete or stale evidence. With U-079, U-071 and U-076, five stories wait for their builds with plans through the gates. Stories U-072 and U-073 are planned once story U-071's build has fixed the versions they start from.
+
+**New stories and bugs.** U-081 (the retry cap, BUG-030), U-083 (switching auto backup off cancels waiting automatic backups, the owner's decision of 2026-12-22), U-082 and U-084 (the remaining items of BUG-031, in two parts) are written, ready and placed in sprint 025 as waves 8 to 11; story U-073 moves to wave 12 (Revision 4 of the sprint plan). BUG-033 (disconnecting the account leaves the automatic backups registered until the next app start) and BUG-034 (the Greek texts are in a folder Android does not read as Greek) are raised, both low.
+
+**Rulings by the orchestrator under Record 12** (continuing Records 13 to 32):
+
+| # | Subject | Question | Ruling | On whose recommendation | To reverse it |
+|---|---------|----------|--------|-------------------------|---------------|
+| 117 | U-074, a stop after the first failure injection | The developer's own runner script failed to restore the file (a reused variable gave the copy a wrong path); the developer restored it by the recovery note, proved the tree by hash and stopped as the decision row says | Resume at the second injection. The orchestrator verified the four production files against the plan's predicted hashes. Conditions: a dry run of the corrected runner outside the repository, the restore proven immediately after each Gradle run, a second restore failure is a stop | Developer; orchestrator's own check | Not applicable |
+| 118 | A test class that does not run because of the Robolectric lock-file error | During the second injection one class failed before any of its tests ran ("Couldn't create lock file", access denied), with four test processes starting together. The same error is on record for stories U-066 and U-070. The endpoint-security log shows no event in the hours before | A standing rule for this story: where the only extra failures are class-level failures with that message, the entry is closed as not conclusive and the run is repeated once as its own entry; a second occurrence on the same run is a stop; no build or test setting is changed and the cache folder is not touched; the final gate's run of record must have every class run. A cause is not established | Developer (the proposal); orchestrator | A cause is found: the rule is replaced by the fix |
+| 119 | Stories U-081 to U-084 | The analyst's questions | The order is U-081, U-083, U-082, U-084, after U-078 and before U-073. U-081 keeps the ruled fix (ruling 93) and states its limit: after four system stops the first real failure of one-time work ends it without a retry. U-083: a backup started by another app is not an automatic backup for this purpose (the setting that allows it works with auto backup off); it is neither cancelled nor refused. The look-back story is split in two. The contract's version-5 change record is approved before U-081 is built | Requirements Analyst | The owner defines "automatic" differently |
+
+**Open for the product owner, not blocking:** the two questions of BUG-032; BUG-034 (move the Greek folder or delete it); the two wording corrections of story U-078 (told); PO-E, PO-F, PO-H, PO-L.
+
+Recorder: Orchestrator.

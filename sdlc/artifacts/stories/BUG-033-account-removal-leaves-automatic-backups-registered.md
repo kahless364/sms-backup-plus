@@ -57,7 +57,7 @@ They stay registered until the next app start. A run that starts in that time ha
 ## Evidence
 
 - `MainSettings.java:80-85`, `SMSBackupPreferenceFragment.java:31-50`, `App.java:279-290` at `d0791f9e`.
-- Story U-083 (`sdlc/artifacts/stories/U-083-auto-backup-off-cancels-waiting-backups.md`), "Observations outside this story".
+- Story U-083 (`sdlc/artifacts/build/sprints/sprint-025/U-083-auto-backup-off-cancels-waiting-backups.md`), "Observations outside this story".
 
 ## Acceptance Criteria
 

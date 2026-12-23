@@ -1,6 +1,7 @@
 ---
 type: story
-status: ready
+status: planned
+sprint: '025'
 artifact_type: user-story
 priority: medium
 complexity: medium
@@ -48,7 +49,7 @@ title: Switching auto backup off cancels the automatic backups that are waiting 
 pipeline: ''
 domain: modernization
 requirement_source: improvement:po-d-auto-backup-off-cancels-waiting-backups
-updated_at: '2026-12-23T00:38:42.612Z'
+updated_at: '2026-12-23T00:42:38.666Z'
 ---
 
 # U-083: Switching Auto Backup Off Cancels the Automatic Backups That Are Waiting and Lets One That Is Running Finish

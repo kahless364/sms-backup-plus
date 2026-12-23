@@ -1,6 +1,7 @@
 ---
 type: story
-status: ready
+status: planned
+sprint: '025'
 artifact_type: user-story
 priority: medium
 complexity: medium
@@ -43,7 +44,7 @@ title: A restore or a Reset that overlaps a backup no longer loses a late SMS, l
 pipeline: ''
 domain: modernization
 requirement_source: bug:BUG-031
-updated_at: '2026-12-23T00:38:44.614Z'
+updated_at: '2026-12-23T00:42:40.664Z'
 ---
 
 # U-084: A Restore or a Reset That Overlaps a Backup No Longer Loses a Late SMS, Lowers the SMS Watermark or Selects a Row Twice, and the Look-Back's Log Line and Comments Are True
@@ -232,7 +233,7 @@ Sprint 025, after U-078 and before U-073. Order by ruling 119: U-081, U-083, U-0
 ## Supporting Documentation
 
 - Bug: `sdlc/artifacts/stories/BUG-031-late-visible-sms-robustness-findings-of-the-u-070-reviews.md` (items 4 to 8; "Orchestrator rulings"; "Suggested Approach"; its AC-9 and AC-10 and the matching parts of its AC-15, which this story replaces).
-- First part: `sdlc/artifacts/stories/U-082-late-visible-sms-look-back-robustness.md`.
+- First part: `sdlc/artifacts/build/sprints/sprint-025/U-082-late-visible-sms-look-back-robustness.md`.
 - `sdlc/artifacts/build/sprints/sprint-025/U-079/plan.md` (SC-3, the comment in the converter).
 - `sdlc/artifacts/build/sprints/sprint-024/U-070/`: `plan.md` (2.4 to 2.7, I8), `review-code.md` (M-1, L-2, L-4, I-7), `qa-results.md` (F-5), `evidence/followup-tests-log.md` (the probe of item 8).
 - Decision appendix `sdlc/artifacts/build/feasibility/U-062/thunderbird-mail-libraries-feasibility-analysis.md`: Record 28 (rulings 89, 91, 92, 95), Record 30 (ruling 103), Record 32 (ruling 116), Record 33 (ruling 119).

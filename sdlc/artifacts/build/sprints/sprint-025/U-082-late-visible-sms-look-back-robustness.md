@@ -1,6 +1,7 @@
 ---
 type: story
-status: ready
+status: planned
+sprint: '025'
 artifact_type: user-story
 priority: medium
 complexity: medium
@@ -42,7 +43,7 @@ title: A failed SMS query is no longer taken for "no SMS", Skip fails cleanly wh
 pipeline: ''
 domain: modernization
 requirement_source: bug:BUG-031
-updated_at: '2026-12-23T00:38:38.809Z'
+updated_at: '2026-12-23T00:42:39.679Z'
 ---
 
 # U-082: A Failed SMS Query Is No Longer Taken for "No SMS", Skip Fails Cleanly When It Cannot Read the Phone's Messages, and the Look-Back Closes Every Cursor It Opens
@@ -216,7 +217,7 @@ Sprint 025, after U-078 and before U-073. Order by ruling 119: U-081, U-083, **U
 ## Supporting Documentation
 
 - Bug: `sdlc/artifacts/stories/BUG-031-late-visible-sms-robustness-findings-of-the-u-070-reviews.md` (items 2, 3, 7 row I-6, 9; "Orchestrator rulings"; "Suggested Approach"; its AC-3 to AC-8 and the matching parts of its AC-11 and AC-15, which this story replaces).
-- Second part: `sdlc/artifacts/stories/U-084-late-visible-sms-look-back-robustness-part-2.md`.
+- Second part: `sdlc/artifacts/build/sprints/sprint-025/U-084-late-visible-sms-look-back-robustness-part-2.md`.
 - Story U-079 and `sdlc/artifacts/build/sprints/sprint-025/U-079/plan.md` (section 2; "The date column"); its `expert-depth-check.md` (item 9).
 - `sdlc/artifacts/build/sprints/sprint-024/U-070/`: `plan.md` (2.4 to 2.7, I8), `review-code.md` (L-1, L-5, I-6), `review-security.md` (I1), `qa-results.md` (F-1, F-3).
 - Decision appendix `sdlc/artifacts/build/feasibility/U-062/thunderbird-mail-libraries-feasibility-analysis.md`: Record 28 (rulings 92, 94), Record 32 (ruling 116), Record 33 (ruling 119).
