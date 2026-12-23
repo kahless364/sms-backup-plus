@@ -2795,3 +2795,17 @@ Recorder: Orchestrator.
 **Open for the product owner, not blocking:** the two questions of BUG-032; BUG-034 (move the Greek folder or delete it); the two wording corrections of story U-078 (told); PO-E, PO-F, PO-H, PO-L.
 
 Recorder: Orchestrator.
+
+### Record 36 — 2026-12-22 (the toolchain story's first session stopped on a check that could not pass; change record CR-018 implemented)
+
+**Change record CR-018 is implemented.** Its Amendment 1 (30 further edits) corrected the two passages and the smaller points the independent check had found; the re-check passed. The scheduler contract is at version 5. Eighteen close-out edits wait for stories U-076, U-077, U-081, U-083 and U-073.
+
+**Story U-071, session A.** The baseline at the start commit is complete and healthy (881 tests, 0 failures, 2 skipped; every coverage floor holds; lint as at story U-068). The session stopped at the Gradle wrapper increment: the plan verified the downloaded distribution by hashing its archive in the wrapper's cache, and the wrapper deletes the archive after unpacking, so the check printed a mismatch that was no mismatch. The developer restored the wrapper files and stopped. The plan reviewer recorded that it had passed this step in the plan's first iteration on an assumption it had not verified.
+
+**Rulings by the orchestrator under Record 12** (continuing Records 13 to 35):
+
+| # | Subject | Question | Ruling | On whose recommendation | To reverse it |
+|---|---------|----------|--------|-------------------------|---------------|
+| 127 | U-071, the check of the Gradle distribution | What replaces a check that cannot pass | The plan's Amendment A4: a tool runs the committed wrapper jar offline on a small local archive with a right, a wrong and no checksum, which shows that the jar refuses an archive with another checksum before unpacking; it then ties the recorded download to the installed copy. Nothing is downloaded a second time and nothing by hand. Stated limits: the archive's hash is not recomputed; that the first attempt's properties file held the quoted checksum, and which jar did the download, rest on the developer's log. The first attempt's evidence is kept under its own names. Every restore from HEAD goes through one function that restores bytes exactly. The provider probe, which did not compile, is corrected and repeated at the start state | Solution Architect (the amendment); plan-review gate (PASS) | A second download into a scratch folder with the archive kept, if the owner wants the archive's hash recomputed |
+
+Recorder: Orchestrator.
