@@ -1,0 +1,6 @@
+InaccessibleObjectException log=0 xml=0
+does not "opens" log=0 xml=0
+IllegalAccessError log=0 xml=0
+module java.base log=0 xml=0
+A1-G1 log=0 xml=0
+A1-G3 log=0 xml=0

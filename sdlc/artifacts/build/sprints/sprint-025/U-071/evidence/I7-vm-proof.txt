@@ -1,0 +1,20 @@
+configuration block unchanged: True
+removed-or-altered entries: 0
+added entries: 58
+added components: 31
+  group androidx.test: 1
+  group androidx.test.espresso: 1
+  group com.google.auto.value: 2
+  group com.google.errorprone: 2
+  group com.google.guava: 1
+  group com.google.testparameterinjector: 2
+  group com.ibm.icu: 1
+  group org.bouncycastle: 2
+  group org.conscrypt: 1
+  group org.jspecify: 1
+  group org.ow2.asm: 3
+  group org.robolectric: 13
+  group org.yaml: 1
+proof-exit=0
+236	0	gradle/verification-metadata.xml
+components=965 artifacts=1771 trust=3 also-trust=0

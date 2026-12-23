@@ -1,0 +1,7 @@
+Calculating task graph as configuration cache cannot be reused due to --write-verification-metadata
+case; some basic verification shows that the lint
+> Task :app:lintDebug FAILED
+> Task :app:testDebugUnitTest FAILED
+FAILURE: Build completed with 2 failures.
+BUILD FAILED in 3m 54s
+exit=1

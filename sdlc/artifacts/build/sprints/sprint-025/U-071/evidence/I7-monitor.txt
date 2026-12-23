@@ -1,0 +1,7 @@
+resolved androidx.test:monitor=1.8.0 (from I7-deps-debugUnitTestRuntime.txt)
+aar sha256=56cb7496a06d9f2dca7d3ff76c50a8a30bd18e00a24a3b267d5a31437b278e67 verification-file=56cb7496a06d9f2dca7d3ff76c50a8a30bd18e00a24a3b267d5a31437b278e67 match
+entries-read=0
+aar-metadata-exit=1
+entries-read=1 bytes=881
+aar-manifest-exit=0
+minSdkVersion="21"

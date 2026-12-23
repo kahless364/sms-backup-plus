@@ -954,3 +954,100 @@ Next: I7 from VMP step 1 (E7.1 is in the tree), after the decision on row D72
 Commit: `U-071 S2-I7a: TLS tests independent of the provider's old protocol versions`, 19 files listed; its id is recorded in the next entry.
 
 Next: I7 step 1 (E7.1, VMP(7) with a new WP(7); `<p>` = I6)
+
+### S2-I7, second attempt (Amendment A8): Robolectric 4.18.1 (AC-12; D7)
+
+I7a commit: `b5bfe97d0bf63045bca8c5892d5a6150c7942a1c` (19 files staged).
+
+- PROBE APPLYING 2026-12-23T06:17:44Z (copy of `evidence/tools/U071ProviderProbeTest.java.txt` to `app/src/test/java/com/zegoggles/smssync/mail/ssl/U071ProviderProbeTest.java`)
+- PROBE removed 2026-12-23T06:18:39Z absent-ok test-porcelain-ok
+- Before the edit, 06:06:58Z: `base-ok I6`, `I6-kclasses.txt` 125 lines, `net` on `T-1-after.log` by name (O-54): `net=ok`.
+
+`net=ok` after every run. **Nothing was downloaded:** the writer log has no download line, and no file was added to Robolectric's folder in the local Maven repository or to the Gradle module cache.
+
+| Step | Started | Duration | Result | Evidence |
+|------|---------|----------|--------|----------|
+| 1 E7.1 | | | `1 1` (blob `e64bae47…`, as in the first attempt) | |
+| VMP 1 | 06:07Z | | `rs-ok 1`, `vm-pristine-exit=0` | |
+| VMP 2, WP(7) | 06:07:13Z | 185 s | `exit=1`, only `:app:lintDebug` failed (33 errors, 18 filtered, as before); **881 tests, 0 failures, 0 errors, 2 skipped**: the edited TLS tests pass on 4.18.1; D73 search no hit; backgrounded (row D53), notice awaited | `I7-writer.txt` |
+| VMP 3, proof | | | configuration block unchanged; 0 removed or altered; 58 added in 31 components; `proof-exit=0`; `trust=3 also-trust=0`; numstat `236 0`; now 965 components, 1,771 artifacts | `I7-vm-proof.txt`, `I7-vm-added.txt` |
+| VMP 4a | | | `cold-meta-exit=0`; `missing=3`, `unread-new=0` (row D112, below) | `I7-cold-meta.txt` |
+| VMP 5, ENF(7) | 06:11:21Z | 25 s | `exit=0` | `I7-enforced.txt` |
+| G(7) | 06:12:03Z | 222 s | `exit=0`; 881 tests, 0 failures, 0 errors, 2 skipped; 18 floors hold; backgrounded (row D53) | `I7-gates.txt`, `I7-warnings.txt`, EV-T, EV-B |
+| CMP(7), CMX(7) | 06:16Z | | decided below | `I7-compare.txt`, `I7-kotlin-warnings.txt` |
+| 2 D7 scan, E7.2 | | | all six counts 0 in the log and in the XML, equal to I0; no flag; E7.2 applied (main path), `4 4` with E7.1; it is a comment and was applied after G(7), as step 2 orders | `I7-d7.txt` |
+| 3 A14 | | | both annotations at `:140`, `:141`; 11 of 11 cases `PASS`, guards included | `I7-checks.txt` |
+| 4 TLS classes | | | handshake 19, hardening 14, JDK provider 11, SNI 14, `PinnedCertificateSocketFactory*` 24: all `PASS`; no test file differs from I7a | `I7-checks.txt` |
+| 5 DEP(7) release | 06:16:45Z | 19 s | `exit=0`; `TOTAL 84 MULTI 0`; equal to I6 | `I7-deps-releaseRuntime.txt` |
+| 5 DEP(7) test | 06:17:06Z | 11 s | `exit=0`; `TOTAL 135 MULTI 0` | `I7-deps-debugUnitTestRuntime.txt` |
+| 6 A21 | | | `monitor` 1.8.0; the AAR's SHA-256 matches the verification file; no metadata file in it (`aar-metadata-exit=1`, `aar-manifest-exit=0`), so it states no `minCompileSdk`; manifest `minSdkVersion="21"` | `I7-monitor.txt` |
+| 7 android-all | | | one new folder since I0, `15-robolectric-14663667-2-i7` (SDK 35), fetched by the first attempt; jar and POM equal their `.sha512` files | `I7-android-all.txt` |
+| 8 probe | 06:17:57Z | 39 s | `exit=0`; eight lines, equal to `I7-probe-attempt1.txt` | `I7-probe.txt` |
+| 9 CK(7) | | | the edits only; nothing before `must-not-change-end`, `test-porcelain-end`, `robolectric-properties-end`; count with `--untracked` 881 | `I7-checks.txt` |
+| A8.5 3, T-1 to T-4 | 06:19:21Z to 06:24:10Z | 72, 48, 49, 44 s | 18, 7, 8 and 17 of 59 fail: the sets of A8.4, all by assertion; each restored, three proofs ok | `tls-injection-log.md`, `I7-T-{1,2,3,4}-cases.txt` |
+
+**Group review (VMP 4).**
+
+| Group | Added | Belongs to |
+|-------|-------|-----------|
+| `org.robolectric` (13) | twelve modules 4.18.1, `nativeruntime-dist-compat` 1.0.20 | the raised component |
+| `org.conscrypt` (1), `org.bouncycastle` (2) | `conscrypt-openjdk-uber` 2.8.0; `bcprov-jdk18on` 1.86, `bc-jdk18on-bom` 1.86.2 | expected; named by the POM of `robolectric` 4.18.1 |
+| `org.ow2.asm` (3), `androidx.test` (1) | 9.11.1; `monitor` 1.8.0 | expected |
+| `androidx.test.espresso` (1) | `espresso-idling-resource` 3.7.0 | **flagged, row D30**: named by `robolectric` 4.18.1's POM |
+| `com.google.testparameterinjector` (2), `org.yaml` (1) | 1.25 (parent: `.pom` only); `snakeyaml` 2.7 | **flagged, row D30**: named by `robolectric` 4.18.1's POM |
+| `com.ibm.icu` (1), `com.google.auto.value` (2) | `icu4j` 79.1; 1.11.1 (parent: `.pom` only) | **flagged, row D30**: named by `shadows-framework` 4.18.1's POM |
+| `com.google.guava` (1), `org.jspecify` (1), `com.google.errorprone` (2) | `guava` 33.7.2-jre; `jspecify` 1.0.1; 2.50.0 (parent: `.pom` only) | **flagged, row D30**: `guava` by several Robolectric 4.18.1 POMs, `jspecify` by `annotations` 4.18.1, `error_prone_annotations` by `guava` 33.7.2-jre |
+
+**For the final pass (row D112).** `cold_meta.py` lists I4's `guava-parent-33.6.0-jre.pom` and two new gaps of I7: `guava-parent-33.7.2-jre.pom` (named by `guava` 33.7.2-jre) and `bc-jdk18on-bom-1.86.2.pom` (named by `robolectric` 4.18.1; the
+component itself is listed with its `.module` file). The first attempt's pass, which filled the cache, had written 60 entries in 32 components and showed neither gap; the one component this pass lacks is `guava-parent`
+33.7.2-jre. This is the effect that Amendment A6 describes: a warm pass does not read again what is already parsed in the cache. ENF(7) and G(7) pass on this cache; on a cold one the two files would be missed until I14's complete pass (R25).
+
+**Comparison with I6 (decides).**
+- Equal: kept names (both lists), `seeds-core` (`changed=0`), `usage-core`, R8 sections (`ALL EQUAL`), merged manifests (bytes too) and packaged ones, both APK entry lists and the `ENTRY` names, KSP list, cases, totals, javap 61, 61, 52, `services-pairs`; 27 manifest classes, `not-identity=0`, all ten
+  `rules` lines `OK`, `min_api: 24`; invariants, `so=0`, nine self-mapped classes, backup descriptor `4 4 2 2`. Against I0 only the differences accepted at I3 to I6.
+- **Coverage (D39, ruling 131):** `cov-diff-exit=0`, every total equal. `NOISE` in `activity`, 8 lines together: `MainViewModel` 50 to 48 of 110, `MainViewModel$observeBackupWork$1$1` 6 to 0 of 9; `LINE-NOISE` `MainViewModel.kt` `:203`-`:206`, `:209`, `:213`, `:246`, `:266`, all in the two known blocks (2.6).
+  **`activity` covers 188 of 1,008, exactly the lowest value ruling 142 allows** (`bound-exit=0`); it is the lower of the two expected values, and G(7a) of the same session read 198. `worker` 10/10.
+- **Class inventory:** 437 classes, 125 compiled Kotlin classes, `new 0, gone 0`, `inventory-exit=0`. The helper `OldVersionTestTlsProvider` is not in the report.
+- **Compiler warnings (ruling 141):** 31 in WP(7), 31 in WP(6) (main debug 2, main release 2, unit tests 27); no `NEW-WARNING`, no `GONE-WARNING`; `kwarn-exit=0`. No line of `I7-kotlin-warnings.txt` names `coroutineContext` (searched separately, count 0).
+- `I7-warnings.txt` (Gradle, plugins, javac): I6's lines, with Conscrypt's restricted-method notice now naming `conscrypt-openjdk-uber` 2.8.0. No error-class item.
+- Record only: mapping lines, dex counts, APK sizes and both baseline-profile hashes equal I6's; the release APK's hash differs, its size and entry list do not.
+
+**DEP(7).** Release: equal to I6 (row D31 not used). Test classpath against I6: Robolectric 4.15.1 to 4.18.1 (`nativeruntime-dist-compat` 1.0.17 to 1.0.20); **`org.conscrypt:conscrypt-openjdk-uber` 2.5.2 to 2.8.0; `org.bouncycastle:bcprov-jdk18on` 1.80 to 1.86, with the new `bc-jdk18on-bom` 1.86.2**; ASM 9.8 to
+9.11.1; `androidx.test:monitor` 1.7.2 to 1.8.0; `espresso-idling-resource` 3.6.1 to 3.7.0; `auto-value-annotations` 1.11.0 to 1.11.1; `error_prone_annotations` 2.36.0 to 2.50.0 (`error_prone_annotation` 2.38.0 gone); `guava` 33.4.8-jre to 33.7.2-jre; `j2objc-annotations` 3.0.0 to 3.1; `test-parameter-injector` 1.18
+to 1.25; `icu4j` 77.1 to 79.1; `jspecify` 1.0.0 to 1.0.1; `snakeyaml` 2.4 to 2.7. The 22 S4-owned lines on the test classpath are equal, so nothing is handed over to U-073 here.
+
+**Probe, before and after (AC-12 (d), row D96).** Every TLS test passes, so each difference is classified. The two libraries changed at this increment (DEP(7)), so the differences are Robolectric's and not "since the start".
+
+| Probe line | I0 | I7 | Class |
+|------------|----|----|-------|
+| providers | …, `BC version 1.8` | …, `BC version 1.86`; the other 14 equal, same order | provider version: BouncyCastle 1.80 to 1.86 |
+| `tls_provider` | `Conscrypt version 1.0` | equal | none visible: the library always prints 1.0; DEP(7) shows 2.5.2 to 2.8.0 |
+| `default_protocols`, `supported_protocols`, `socket_enabled_protocols` | TLSv1, TLSv1.1, TLSv1.2, TLSv1.3 | TLSv1.2, TLSv1.3 | protocol change: TLSv1 and TLSv1.1 are no longer supported (Conscrypt 2.8.0) |
+| `supported_cipher_suites_count` | 25 | 24 | suite set, supported only: `SSL_RSA_WITH_3DES_EDE_CBC_SHA` is gone (the name is from the plan and the plan review; the probe prints the count); it was not among the enabled ones |
+| `sdk_int`, `socket_enabled_cipher_suites` (18) | 29; the 18 | equal, same order | none |
+
+**Text for CR-014 (applier check; the plan-review report's text, which the story's A8 block puts in place of the sentence in A8.6; the change record itself is not edited here):** "Confirmed against Robolectric 4.18.1 (Conscrypt 2.8.0), story U-071: the 18 cipher suites the provider enables by default are unchanged, and
+U-066's exact-list tests pass unedited, so part H, checks 1, 2 and 4 stand. The provider no longer supports TLS 1.0 and 1.1. The statement that a client with the provider's defaults completes a handshake at TLS 1.1 and 1.0 under the test provider holds for Conscrypt 2.5.2 only. V1 is now shown on the enabled lists: on a
+test-only provider that has the two versions enabled by default, and on the JDK provider, which supports them. A server that selects an old version is answered with the alert protocol_version; under Conscrypt 2.8.0 that alert is the provider's own and does not show the app's part. The line numbers of the test traces have moved."
+What the build adds to it: the four exact-list cases `PASS` under the real Robolectric runner on 4.18.1, unedited, and T-1 to T-4 fail exactly the expected sets. The security review confirms it next (A8.6).
+
+**Injections, one observation.** On 4.18.1 the 12 helper cases catch T-1 in the helper's last check (the list the default factory works out), on 4.15.1 one check earlier (the socket's enabled list): under Conscrypt 2.8.0 the factory's static list holds no old version even without the floor. So on 4.18.1 that last check is what
+makes these cases notice a removed floor; it must not be dropped as redundant.
+
+**Must hold (AC-12):** gates green with no flag: yes. Both modes offered, guards pass: yes. TLS classes pass as I7a left them, U-066's four exact-list tests never edited: yes. `robolectric.properties` unchanged: yes. No fallback; F5 not triggered.
+
+**Contract adherence.** CNTR-MODERNIZATION-001: production TLS code untouched, its tests pass and still detect T-1 to T-4. CNTR-MODERNIZATION-002, -003: backup exclusions `4 4 2 2`, Tink rule and seeds equal (`I7-r8.txt`, `I7-compare.txt`). CNTR-MODERNIZATION-004, -005: worker names, constructors and the `BACKUP` receiver's
+manifest entry equal (the same files).
+
+Commit: `U-071 S2-I7: Robolectric 4.18.1`, 53 files listed; its id is recorded in the next entry.
+
+### Hand-over state of session D2
+
+- I7a (`b5bfe97d`) and I7 are complete. In effect: Gradle 9.9.2, KSP 2.3.14, AGP 9.5.2, Hilt 2.60.1, Kotlin 2.4.21, androidx.hilt 1.4.0, Robolectric 4.18.1.
+- Rows fired: D53 (three times), D30, D112, D39 (noise), D96. No stop row. Fallbacks: none; A8.7's order not taken. The lock-file rule (ruling 118) was not needed. Gradle runs: 14, as planned.
+- Handling by O-54: after each of the six injection runs `net` was given that run's log by name. The last raw Gradle log is `T-4.log`; `lastrun` would name `I7-probe.log`, so the next session gives `T-4.log` to `net` itself (`net=ok exit=1`, expected to fail).
+- Substitutions: the plan's blocks run from scripts generated from the committed `plan.md` of `ef84f229`; the injections run from one script that restores and proves the file right after the run.
+- `app/build` holds the outputs of the last injection run (compiled from a changed `DefaultTrustedSocketFactory.java`) and is no evidence; the next gate starts with `clean`. The work folder holds I7's coverage report, class list and writer log.
+- Not shown: the suite on Temurin 25 (first hosted CI run); a completed TLS 1.0 or 1.1 handshake (H-14).
+
+Next: I8 step 1 (a new session starts with 4.R; first `net` on `T-4.log` by name, then `base I7`)

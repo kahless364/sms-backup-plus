@@ -157,7 +157,7 @@ dependencies {
 
     // U-005: Toolchain uplift (AC-1 through AC-4 / REQ-MODERNIZATION-003 AC-7)
     testImplementation 'junit:junit:4.13.2'
-    testImplementation 'org.robolectric:robolectric:4.15.1' // U-060: ASM 9.8 reads Java 25 class files. U-068: no test is configured below the minSdk of 24.
+    testImplementation 'org.robolectric:robolectric:4.18.1' // U-060: ASM 9.8 reads Java 25 class files. U-068: no test is configured below the minSdk of 24.
     testImplementation "com.google.truth:truth:1.4.4"
     // mockito-all (fat-jar, 2015) replaced with mockito-core 5.x (AC-3)
     testImplementation 'org.mockito:mockito-core:5.18.0' // U-060: bundles ByteBuddy 1.17.5 (Java 25)
@@ -589,6 +589,6 @@ task jacocoTestCoverageVerification(type: JacocoCoverageVerification, dependsOn:
     }
 }
 
-// U-005: The --add-opens jvmArgs block that was added as a stopgap for Robolectric 4.3.1
-// incompatibility with JDK 17 has been removed. Robolectric 4.15.x handles JDK 17-25
-// natively and no longer requires these JVM flags (re-verified on JDK 25 in U-060).
+// U-071 (2026-12-23): no --add-opens JVM flag is set. Robolectric 4.18.1 runs this suite at SDK 24, 29 and 35 on JDK 25
+// without one: the full run showed no InaccessibleObjectException, IllegalAccessError, 'does not "opens"' or
+// 'module java.base' error (design D7). The U-005 stopgap flags for Robolectric 4.3.1 stay removed.

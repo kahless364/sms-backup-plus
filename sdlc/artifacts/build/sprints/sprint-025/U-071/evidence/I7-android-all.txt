@@ -1,0 +1,22 @@
+10-robolectric-5803371-i6
+10-robolectric-5803371-i7
+13-robolectric-9030017-i6
+14-robolectric-10818077-i6
+14-robolectric-10818077-i7
+15-robolectric-12650502-i7
+15-robolectric-14663667-2-i7
+16-robolectric-13921718-i7
+4.4_r1-robolectric-r2-i6
+5.0.2_r3-robolectric-r0-i6
+5.0.2_r3-robolectric-r0-i7
+6.0.1_r3-robolectric-r1-i6
+6.0.1_r3-robolectric-r1-i7
+7.0.0_r1-robolectric-r1-i7
+8.0.0_r4-robolectric-r1-i6
+9-robolectric-4913185-2-i6
+new since I0:
+15-robolectric-14663667-2-i7
+android-all-instrumented-15-robolectric-14663667-2-i7.jar size=206814880 sha512=e2eaa7eb7ddc939e24b3d34205cb727469e979d4228a2b16a28436f8f62605a15991b701b202e5b3dfc36a6a9b4d19538d4f37a0b92275d9eccf380561df8145 match
+android-all-instrumented-15-robolectric-14663667-2-i7.pom size=1393 sha512=4e037cbec660473b8b06c785db7761a2fb97762c514638719d5c85fcc323f1b359f3592468acbb9045dfcee7d08c70be2ca15f5ee6f4a42f9740d2f6f996028f match
+gone since I0:
+files added in session D2: 0

@@ -1,0 +1,140 @@
+Properties should be assigned using the 'propName = value' syntax. Setting a property via the Gradle-generated 'propName value' or 'propName(value)' syntax in Groovy DSL has been deprecated. This is scheduled to be removed in Gradle 10. Use assignment ('url = <value>') instead. Consult the upgrading guide for further information: https://docs.gradle.org/9.9.2/userguide/upgrading_version_8.html#groovy_space_assignment_syntax
+	(Run with --stacktrace to get the full stack trace of this deprecation warning.)
+	(Run with --stacktrace to get the full stack trace of this deprecation warning.)
+Properties should be assigned using the 'propName = value' syntax. Setting a property via the Gradle-generated 'propName value' or 'propName(value)' syntax in Groovy DSL has been deprecated. This is scheduled to be removed in Gradle 10. Use assignment ('namespace = <value>') instead. Consult the upgrading guide for further information: https://docs.gradle.org/9.9.2/userguide/upgrading_version_8.html#groovy_space_assignment_syntax
+	(Run with --stacktrace to get the full stack trace of this deprecation warning.)
+	(Run with --stacktrace to get the full stack trace of this deprecation warning.)
+Properties should be assigned using the 'propName = value' syntax. Setting a property via the Gradle-generated 'propName value' or 'propName(value)' syntax in Groovy DSL has been deprecated. This is scheduled to be removed in Gradle 10. Use assignment ('buildConfig = <value>') instead. Consult the upgrading guide for further information: https://docs.gradle.org/9.9.2/userguide/upgrading_version_8.html#groovy_space_assignment_syntax
+	(Run with --stacktrace to get the full stack trace of this deprecation warning.)
+	(Run with --stacktrace to get the full stack trace of this deprecation warning.)
+Properties should be assigned using the 'propName = value' syntax. Setting a property via the Gradle-generated 'propName value' or 'propName(value)' syntax in Groovy DSL has been deprecated. This is scheduled to be removed in Gradle 10. Use assignment ('signingConfig = <value>') instead. Consult the upgrading guide for further information: https://docs.gradle.org/9.9.2/userguide/upgrading_version_8.html#groovy_space_assignment_syntax
+	(Run with --stacktrace to get the full stack trace of this deprecation warning.)
+	(Run with --stacktrace to get the full stack trace of this deprecation warning.)
+Properties should be assigned using the 'propName = value' syntax. Setting a property via the Gradle-generated 'propName value' or 'propName(value)' syntax in Groovy DSL has been deprecated. This is scheduled to be removed in Gradle 10. Use assignment ('warningsAsErrors = <value>') instead. Consult the upgrading guide for further information: https://docs.gradle.org/9.9.2/userguide/upgrading_version_8.html#groovy_space_assignment_syntax
+	(Run with --stacktrace to get the full stack trace of this deprecation warning.)
+	(Run with --stacktrace to get the full stack trace of this deprecation warning.)
+Properties should be assigned using the 'propName = value' syntax. Setting a property via the Gradle-generated 'propName value' or 'propName(value)' syntax in Groovy DSL has been deprecated. This is scheduled to be removed in Gradle 10. Use assignment ('baseline = <value>') instead. Consult the upgrading guide for further information: https://docs.gradle.org/9.9.2/userguide/upgrading_version_8.html#groovy_space_assignment_syntax
+	(Run with --stacktrace to get the full stack trace of this deprecation warning.)
+	(Run with --stacktrace to get the full stack trace of this deprecation warning.)
+Properties should be assigned using the 'propName = value' syntax. Setting a property via the Gradle-generated 'propName value' or 'propName(value)' syntax in Groovy DSL has been deprecated. This is scheduled to be removed in Gradle 10. Use assignment ('namespace = <value>') instead. Consult the upgrading guide for further information: https://docs.gradle.org/9.9.2/userguide/upgrading_version_8.html#groovy_space_assignment_syntax
+	(Run with --stacktrace to get the full stack trace of this deprecation warning.)
+	(Run with --stacktrace to get the full stack trace of this deprecation warning.)
+Properties should be assigned using the 'propName = value' syntax. Setting a property via the Gradle-generated 'propName value' or 'propName(value)' syntax in Groovy DSL has been deprecated. This is scheduled to be removed in Gradle 10. Use assignment ('abortOnError = <value>') instead. Consult the upgrading guide for further information: https://docs.gradle.org/9.9.2/userguide/upgrading_version_8.html#groovy_space_assignment_syntax
+	(Run with --stacktrace to get the full stack trace of this deprecation warning.)
+	(Run with --stacktrace to get the full stack trace of this deprecation warning.)
+Java compiler version 25 has deprecated support for compiling with source/target version 8.
+To suppress this warning, set android.javaCompile.suppressSourceTargetDeprecationWarning=true in gradle.properties.
+Add android.sync.suppressAgpWarnings=JAVA_COMPILE_DEPRECATED_SOURCE_TARGET to the gradle.properties file to suppress this warning.
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+3 warnings
+<repo>\app\src\main\AndroidManifest.xml:126:9-129:61 Warning:
+<repo>\app\src\main\AndroidManifest.xml:232:9-235:35 Warning:
+<repo>\app\build\intermediates\tmp\manifest\test\debug\tempFile2ProcessTestManifest8240936291246788843.xml:157:9-160:61 Warning:
+Java compiler version 25 has deprecated support for compiling with source/target version 8.
+To suppress this warning, set android.javaCompile.suppressSourceTargetDeprecationWarning=true in gradle.properties.
+Add android.sync.suppressAgpWarnings=JAVA_COMPILE_DEPRECATED_SOURCE_TARGET to the gradle.properties file to suppress this warning.
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+3 warnings
+<repo>\app\src\main\AndroidManifest.xml:126:9-129:61 Warning:
+Problem found: Kotlin compiler: DEPRECATION (id: DEPRECATION, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    'fun startActivityForResult(p0: Intent!, p1: Int): Unit' is deprecated. Deprecated in Java.
+Problem found: Kotlin compiler: DEPRECATION (id: DEPRECATION, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    'fun startActivityForResult(p0: Intent!, p1: Int): Unit' is deprecated. Deprecated in Java.
+Problem found: Kotlin compiler: DEPRECATION (id: DEPRECATION, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    'fun startActivityForResult(p0: Intent!, p1: Int): Unit' is deprecated. Deprecated in Java.
+Problem found: Kotlin compiler: DEPRECATION (id: DEPRECATION, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    'fun startActivityForResult(p0: Intent!, p1: Int): Unit' is deprecated. Deprecated in Java.
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Problem found: Kotlin compiler: DEPRECATION (id: DEPRECATION, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    'static field application: Application!' is deprecated. Deprecated in Java.
+Problem found: Kotlin compiler: DEPRECATION (id: DEPRECATION, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    'static field application: Application!' is deprecated. Deprecated in Java.
+Problem found: Kotlin compiler: DEPRECATION (id: DEPRECATION, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    'static field application: Application!' is deprecated. Deprecated in Java.
+Problem found: Kotlin compiler: USELESS_CAST (id: USELESS_CAST, in kotlin > compiler:warning)
+  Kotlin compiler warning
+Problem found: Kotlin compiler: USELESS_CAST (id: USELESS_CAST, in kotlin > compiler:warning)
+  Kotlin compiler warning
+Problem found: Kotlin compiler: USELESS_CAST (id: USELESS_CAST, in kotlin > compiler:warning)
+  Kotlin compiler warning
+Problem found: Kotlin compiler: USELESS_CAST (id: USELESS_CAST, in kotlin > compiler:warning)
+  Kotlin compiler warning
+Problem found: Kotlin compiler: DEPRECATION (id: DEPRECATION, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    'static field application: Application!' is deprecated. Deprecated in Java.
+Problem found: Kotlin compiler: USELESS_CAST (id: USELESS_CAST, in kotlin > compiler:warning)
+  Kotlin compiler warning
+Problem found: Kotlin compiler: USELESS_CAST (id: USELESS_CAST, in kotlin > compiler:warning)
+  Kotlin compiler warning
+Problem found: Kotlin compiler: USELESS_CAST (id: USELESS_CAST, in kotlin > compiler:warning)
+  Kotlin compiler warning
+Problem found: Kotlin compiler: USELESS_CAST (id: USELESS_CAST, in kotlin > compiler:warning)
+  Kotlin compiler warning
+Problem found: Kotlin compiler: UNNECESSARY_SAFE_CALL (id: UNNECESSARY_SAFE_CALL, in kotlin > compiler:warning)
+  Kotlin compiler warning
+Problem found: Kotlin compiler: USELESS_CAST (id: USELESS_CAST, in kotlin > compiler:warning)
+  Kotlin compiler warning
+Problem found: Kotlin compiler: USELESS_CAST (id: USELESS_CAST, in kotlin > compiler:warning)
+  Kotlin compiler warning
+Problem found: Kotlin compiler: USELESS_CAST (id: USELESS_CAST, in kotlin > compiler:warning)
+  Kotlin compiler warning
+Problem found: Kotlin compiler: USELESS_CAST (id: USELESS_CAST, in kotlin > compiler:warning)
+  Kotlin compiler warning
+Problem found: Kotlin compiler: USELESS_CAST (id: USELESS_CAST, in kotlin > compiler:warning)
+  Kotlin compiler warning
+Problem found: Kotlin compiler: USELESS_CAST (id: USELESS_CAST, in kotlin > compiler:warning)
+  Kotlin compiler warning
+Problem found: Kotlin compiler: USELESS_CAST (id: USELESS_CAST, in kotlin > compiler:warning)
+  Kotlin compiler warning
+Problem found: Kotlin compiler: DEPRECATION (id: DEPRECATION, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    'static field application: Application!' is deprecated. Deprecated in Java.
+Problem found: Kotlin compiler: DEPRECATION (id: DEPRECATION, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    'static field application: Application!' is deprecated. Deprecated in Java.
+warning: The following options were not recognized by any processor: '[dagger.fastInit, dagger.hilt.android.internal.disableAndroidSuperclassValidation, dagger.hilt.android.internal.projectType, dagger.hilt.internal.useAggregatingRootProcessor]'
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+1 warning
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.conscrypt.NativeLibraryUtil in an unnamed module (file:/<home>/.gradle/caches/modules-2/files-2.1/org.conscrypt/conscrypt-openjdk-uber/2.8.0/69c08720637bd82fa7c9c3bae7f3ab862b383555/conscrypt-openjdk-uber-2.8.0.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.conscrypt.NativeLibraryUtil in an unnamed module (file:/<home>/.gradle/caches/modules-2/files-2.1/org.conscrypt/conscrypt-openjdk-uber/2.8.0/69c08720637bd82fa7c9c3bae7f3ab862b383555/conscrypt-openjdk-uber-2.8.0.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.conscrypt.NativeLibraryUtil in an unnamed module (file:/<home>/.gradle/caches/modules-2/files-2.1/org.conscrypt/conscrypt-openjdk-uber/2.8.0/69c08720637bd82fa7c9c3bae7f3ab862b383555/conscrypt-openjdk-uber-2.8.0.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.conscrypt.NativeLibraryUtil in an unnamed module (file:/<home>/.gradle/caches/modules-2/files-2.1/org.conscrypt/conscrypt-openjdk-uber/2.8.0/69c08720637bd82fa7c9c3bae7f3ab862b383555/conscrypt-openjdk-uber-2.8.0.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+Lint found no errors or warnings
+26 errors/warnings were listed in the baseline file (<repo>\app\lint-baseline.xml) but not found in the project; perhaps they have been fixed?

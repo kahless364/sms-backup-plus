@@ -1,0 +1,29 @@
+4	4	app/build.gradle
+-    testImplementation 'org.robolectric:robolectric:4.15.1' // U-060: ASM 9.8 reads Java 25 class files. U-068: no test is configured below the minSdk of 24.
++    testImplementation 'org.robolectric:robolectric:4.18.1' // U-060: ASM 9.8 reads Java 25 class files. U-068: no test is configured below the minSdk of 24.
+-// U-005: The --add-opens jvmArgs block that was added as a stopgap for Robolectric 4.3.1
+-// incompatibility with JDK 17 has been removed. Robolectric 4.15.x handles JDK 17-25
+-// natively and no longer requires these JVM flags (re-verified on JDK 25 in U-060).
++// U-071 (2026-12-23): no --add-opens JVM flag is set. Robolectric 4.18.1 runs this suite at SDK 24, 29 and 35 on JDK 25
++// without one: the full run showed no InaccessibleObjectException, IllegalAccessError, 'does not "opens"' or
++// 'module java.base' error (design D7). The U-005 stopgap flags for Robolectric 4.3.1 stay removed.
+must-not-change-end
+test-porcelain-end
+probe-present-exit=1
+robolectric-properties-end
+59: * <p><b>The looper-mode annotation.</b> {@code @LooperMode(LEGACY)} is here only to give this class
+140:@ConscryptMode(OFF)
+141:@LooperMode(LEGACY)
+cases DefaultTrustedSocketFactoryHandshakeTest pass=19 not-pass=0
+cases DefaultTrustedSocketFactoryHardeningTest pass=14 not-pass=0
+cases DefaultTrustedSocketFactoryJdkProviderTest pass=11 not-pass=0
+cases DefaultTrustedSocketFactorySniTest pass=14 not-pass=0
+cases PinnedCertificateSocketFactory[A-Za-z]*Test pass=24 not-pass=0
+com.zegoggles.smssync.mail.ssl.DefaultTrustedSocketFactoryHardeningTest#createSocket_enabledCipherSuites_areExactlyTheAllowedList_bothShapes PASS
+com.zegoggles.smssync.mail.ssl.DefaultTrustedSocketFactoryHardeningTest#pinnedFactory_createSocket_enabledCipherSuites_areExactlyTheAllowedList_bothShapes PASS
+com.zegoggles.smssync.mail.ssl.DefaultTrustedSocketFactoryJdkProviderTest#createSocket_enabledCipherSuites_areExactlyTheAllowedList_bothShapes_jdkProvider PASS
+com.zegoggles.smssync.mail.ssl.DefaultTrustedSocketFactoryJdkProviderTest#pinnedFactory_createSocket_enabledCipherSuites_areExactlyTheAllowedList_bothShapes_jdkProvider PASS
+releaseRuntimeClasspath vs I6 exit=0
+probe vs attempt1 exit=0
+authoritative count (--untracked)=881
+com.zegoggles.smssync.worker rule=com.zegoggles.smssync.worker* floor=0.90 10/10 ratio=1.0000 spare=1 OK
