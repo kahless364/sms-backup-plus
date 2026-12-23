@@ -1,6 +1,6 @@
 ---
 type: story
-status: in-progress
+status: done
 sprint: '025'
 artifact_type: user-story
 priority: medium
@@ -50,8 +50,9 @@ title: Make a cancelled backup or restore end as cancelled, not as an error line
 domain: modernization
 requirement_source: bug:BUG-024
 pipeline: ''
-updated_at: '2026-12-22T22:51:59.485Z'
-current_build_phase: implementation
+updated_at: '2026-12-23T01:04:19.045Z'
+resolution: done
+updated_date: 2026-12-23
 ---
 
 # U-074: Make a Cancelled Backup or Restore End as Cancelled, Not as an Error Line and a Failure Result, by Deciding on the State of the Running Coroutine's Job, and Stop the Cancel Collector Warning on Every Normal Finish
@@ -218,7 +219,18 @@ None open for the orchestrator. Recorded:
 ## Implementation Notes
 <!-- Added by agents during build -->
 
-None yet. Record here: the start commit and counts; the names of U-070's fixtures as built; the catch search output (IC-1); the failing output at Start for the red tests; the statement "which `WorkInfo.State` was not shown at unit level"; the cursor-closing statement of AC-10; the stale test comment (SC-3); the hand-over items.
+**Build record (2026-12-22; the full text is in `sdlc/artifacts/build/sprints/sprint-025/U-074/implementation-log.md`, section "For the story's Implementation Notes").**
+
+- **Start and counts.** Start commit `127482b9`; implementation commit `fa01fd7a`. 845 tests at the start, 864 at the commit (19 added: seven in `BackupWorkerCancelledRunTest`, two in `WorkManagerCancelCollectorTest`, eight in `RestoreWorkerIntegrationTest`, two in `RestoreWorkerCheckpointTest`); none changed or deleted. Gate: 864 tests, 0 failures, 0 errors, 2 skipped, as at the start.
+- **U-070's fixtures as built:** `ProviderDouble`, `registerProvider`, `RecordingTransport`, `LateSmsHarness`, `SmsFixture`; the file is not edited.
+- **IC-1, the catch search** (19 lines at the start and at the end): the helper `rethrowIfCancelled` is the first statement at `BackupWorker.kt:172`, `RestoreWorker.kt:198`, `:273`, `:350`, `:436` and `WorkManagerCancelCollector.kt:53`. Left on purpose: `WorkerForeground.kt:47` (story U-075; it rethrows a cancellation first). Not suspending, or not on a worker's run path: listed in the log. The typed catches of both workers are left on purpose (AC-9).
+- **Failing at the start:** ten of the nineteen tests, as planned: nine because the run returned a result instead of ending as a cancellation, one because of the cancel collector's warning.
+- **Not shown at unit level (IC-3; handed to story U-073):** which state WorkManager records for a cancelled, replaced or system-stopped run, whether it reschedules, and its own log lines. The optional device check of the plan's section 9 was not run (it needs the product owner's permission).
+- **AC-10:** the closing of the backup cursors on a cancelled run is read from the `finally` of `fetchAndBackupItems`, not observed.
+- **Coverage of the helper:** 7 of 9 lines. One line cannot run; one (`context.ensureActive()`) runs but is not marked by the coverage tool, because the call always throws when it is reached; the failure injection that deletes it makes two tests fail (ruling 120).
+- **Stops during the build, none a change to the fix:** the developer's own restore script failed once (ruling 117); one injection run lost a test class to the Robolectric lock-file error and was repeated once (ruling 118); the coverage figure above (ruling 120). The baseline gate overlapped an incident in which another agent's script altered the working-tree manifest for 37 seconds (ruling 115); QA's gate run for story U-080 on the same tree stands beside it.
+- **Known stale comment, not edited (AC-11):** the comment of `executeRestoreWithValues_cancelledBeforeFirstPass_insertsNothing` in `RestoreWorkerCheckpointTest.kt`.
+- **For story U-071:** the table of the new cases and the loops they drive is in the log; U-071's anchor M-1 in `BackupWorker.kt` moved from `:343` to `:344`, as its plan's Amendment A3 predicts.
 
 **Plan gates (2026-12-22): plan review PASS, contract verification PASS, depth check PASS, all at iteration 1; Amendment A1 took up their observations and passed a re-check by plan review.** Decision appendix, Records 25 and 27 (rulings 77, 85, 86, 87). Binding on the developer in addition to the plan's text:
 
@@ -232,7 +244,22 @@ None yet. Record here: the start commit and counts; the names of U-070's fixture
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
 
-None yet.
+**Closed 2026-12-22.** Implementation commit `fa01fd7a` (start commit `127482b9`). Tests 845 to 864 (+19). QA's gate run of record: 864 tests, 0 failures, 0 errors, 2 skipped; line coverage of the `service` package 87.6 % (1101/1257; production files alone 750/839, 89.4 %; floor 70 %). All 22 failure injections detected with exactly the planned failing sets (this story's eleven, story U-067's six, story U-070's five); QA repeated three of them itself with the same sets.
+
+| Gate | Verdict | Report | Findings |
+|------|---------|--------|----------|
+| Code review | PASS | `sdlc/artifacts/build/sprints/sprint-025/U-074/review-code.md` | No Critical, High or Medium. The helper decides on the state of the run's own job, not on the exception's type; cleanup still runs on all five worker sites; no catch was missed. L-1 (older than this story): the cursors opened for the retry after a token refresh are never closed. L-2: one comment in the helper overstates its reach. Five information items |
+| Security review | PASS | `sdlc/artifacts/build/sprints/sprint-025/U-074/review-security.md` | No Critical, High or Medium. Nothing security-relevant is left open by a cancelled run; error handling is not weakened; no new data in the log. L-1 (older than this story): the exported main activity passes a caller's extra to the permission request and, if the permissions are already granted, starts a manual backup without the third-party setting |
+| QA | PASS | `sdlc/artifacts/build/sprints/sprint-025/U-074/qa-results.md` | 17 of 17 acceptance criteria and IC-1 to IC-3; AC-14, AC-15 and AC-16 met with deviations covered by rulings 77, 115, 117 and 118. Rulings 115, 117, 118 and 120 judged sound. Low: the log's runtime-claims section does not list the cancellation claims (the proof exists as executed runs) |
+
+**Not verified on a device:** which state WorkManager records after a cancel, a replacement or a system stop, and what the user then sees. Carried to story U-073's device checks.
+
+**Hand-overs recorded at close (orchestrator; decision appendix, Record 34):**
+
+- **BUG-024** is set to done.
+- **BUG-035** (`sdlc/artifacts/stories/BUG-035-findings-of-the-reviews-of-story-u-074.md`) carries the two older findings of the reviews.
+- **The scheduler contract's version-5 change record** is raised now (rulings 77, 82, 87, 93, 119): the sentence on what a cancelled or stopped run reports, in the wording of this story's contract-verification report, with the other statements that record carries.
+- **The retry cap (BUG-030)** is story U-081.
 
 ## Notes
 

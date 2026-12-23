@@ -76,7 +76,7 @@ Sprint 025 does not make any code change and does not run Gradle until sprint 02
 
 | Story ID | Title | Platforms | Dev Agent | Model | Assigned To | Depends On | Status | Priority |
 |----------|-------|-----------|-----------|-------|-------------|------------|--------|----------|
-| U-074 | Make a cancelled backup or restore end as cancelled, not as an error line and a failure result, and stop the cancel collector warning on every normal finish (fix for BUG-024) | - | developer | sonnet | (unassigned) | U-067 (done), U-070 (sprint 024) | in-progress | medium |
+| U-074 | Make a cancelled backup or restore end as cancelled, not as an error line and a failure result, and stop the cancel collector warning on every normal finish (fix for BUG-024) | - | developer | sonnet | (unassigned) | U-067 (done), U-070 (sprint 024) | done | medium |
 | U-079 | An SMS row with a binary value in its address or body no longer stops every backup; the row is backed up once with the text "[BLOB]", as before story U-070 (item 1 of BUG-031) | - | developer | sonnet | (unassigned) | U-074 (order) | in-progress | medium |
 | U-071 | Move the build toolchain, the test tooling and the CI action versions to the latest stable release of each, one component per verified increment | - | developer | sonnet | (unassigned) | U-067 (done), U-068, U-069, U-070 (sprint 024) | in-progress | high |
 | U-072 | Raise compileSdkVersion from 35 to 37 (build only, targetSdk stays 35), lint baseline refreshed, Robolectric default kept at 29, CI installs the platform | - | developer | sonnet | (unassigned) | U-071, U-068 | planned | high |

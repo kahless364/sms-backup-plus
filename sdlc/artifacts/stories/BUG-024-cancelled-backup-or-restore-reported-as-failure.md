@@ -1,6 +1,6 @@
 ---
 type: bug
-status: ready
+status: done
 artifact_type: bug
 severity: low
 priority: medium
@@ -39,7 +39,8 @@ id: BUG-024
 title: A cancelled or stopped backup or restore is logged as an error and returned as Result.failure, because the workers' broad catches swallow the CancellationException
 domain: build
 origin: code-review
-updated_at: '2026-11-21T11:47:30.915Z'
+updated_at: '2026-12-23T01:05:41.540Z'
+resolution: done
 ---
 
 # BUG-024: A cancelled or stopped backup or restore is logged as an error and returned as Result.failure, because the workers' broad catches swallow the CancellationException
@@ -511,7 +512,9 @@ None yet. Added by agents during build.
 
 ## Review Findings
 
-None yet. Origin: U-067's code review (finding I-4) and security review (findings W-1, W-2, W-3), 2026-11-21, all classified "defer-justified" and assigned to this bug by the orchestrator's ruling on U-067's Scope Concern.
+**Fixed by story U-074, closed 2026-12-22** (commit `fa01fd7a`; `sdlc/artifacts/build/sprints/sprint-025/U-074-cancelled-run-is-not-reported-as-a-failure.md`, "Review Findings"). A cancelled or system-stopped backup or restore now ends as a cancellation with one plain log line; a real error is reported as before. Not verified on a device: which state WorkManager records for such a run (story U-073).
+
+Earlier note: Origin: U-067's code review (finding I-4) and security review (findings W-1, W-2, W-3), 2026-11-21, all classified "defer-justified" and assigned to this bug by the orchestrator's ruling on U-067's Scope Concern.
 
 ## Scope Concerns
 

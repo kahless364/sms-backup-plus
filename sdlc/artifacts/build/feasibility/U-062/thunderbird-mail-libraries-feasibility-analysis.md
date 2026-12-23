@@ -2756,3 +2756,20 @@ Recorder: Orchestrator.
 **Open for the product owner, not blocking:** the two questions of BUG-032; BUG-034 (move the Greek folder or delete it); the two wording corrections of story U-078 (told); PO-E, PO-F, PO-H, PO-L.
 
 Recorder: Orchestrator.
+
+### Record 34 — 2026-12-22 (story U-074 closed: a cancelled or stopped run is no longer reported as a failure)
+
+**Story U-074 (the fix for BUG-024) is closed.** Implementation commit `fa01fd7a`; 845 to 864 tests; code review, security review and QA pass (QA: 17 of 17 acceptance criteria and the three integration criteria, three of them with deviations covered by rulings; QA repeated three failure injections itself). One helper is the first statement of six catches; it rethrows when the run's own job is cancelled, so a cancelled, replaced or system-stopped backup or restore ends as a cancellation with one plain log line, and a real error is reported as before. All 22 failure injections were detected with exactly the planned failing sets. BUG-024 is done. Not verified on a device: which state WorkManager records for such a run; that is carried to story U-073's device checks. The optional device check of the plan was not run.
+
+**From the reviews, older than the story:** another app can start a manual backup by opening the main screen with an extra the screen trusts, without the third-party setting; and the cursors opened for the retry after a token refresh are never closed. Both low; recorded as BUG-035.
+
+**Rulings by the orchestrator under Record 12** (continuing Records 13 to 33):
+
+| # | Subject | Question | Ruling | On whose recommendation | To reverse it |
+|---|---------|----------|--------|-------------------------|---------------|
+| 120 | U-074, the coverage figure of the new helper | The coverage tool reports 7 of 9 lines covered where the plan expected 8; the plan's row stops when more than one line is missed. The extra line is the call that throws when the job is cancelled | Accepted. The row exists to catch an untested path, and this line is tested by behaviour: the failure injection that deletes it makes two tests fail (repeated by QA with the same result). That the tool does not mark a line whose call always throws when reached is inferred, not proven. No code, test, floor or expected value is changed | Developer; confirmed by Code Reviewer and QA Analyst | Not applicable |
+| 121 | The coverage figure of the `service` package | The developer found that the package's figure also counts test classes that live in the same package (418 of 1,257 lines); production files alone are at 89.4 %, above the floor without them | Recorded; no change in this story. The figure in stories and records is from now given both ways where a story reports it. Whether the coverage configuration should exclude test classes is decided with story U-071, which touches the build | Developer; confirmed by QA Analyst | Not applicable |
+
+**Next:** the scheduler contract's version-5 change record; the build of story U-079; then U-071.
+
+Recorder: Orchestrator.
