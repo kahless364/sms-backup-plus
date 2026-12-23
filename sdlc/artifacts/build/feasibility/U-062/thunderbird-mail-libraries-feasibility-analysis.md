@@ -3247,3 +3247,30 @@ Recorder: Orchestrator.
 No ruling in this record.
 
 Recorder: Orchestrator.
+
+### Record 66 — 2026-12-23 (story U-083: the plan amended after three stories, its gates passed again; ruling 171)
+
+**Why the plan was amended.** U-083's plan was written and gated on 2026-12-22, before stories U-076, U-077 and U-081 were built. Their reviews and QA handed additions to U-083 (ruling 169's four points; U-077's missing tests of the settings handler; U-081's test gap for automatic backups at a high attempt number; a comment that names an old contract version), and the engagement's rules for build sessions and device checks had grown. The plan's predicted start state was right: all four production start blobs are met at the commit that closes U-081.
+
+**Amendment A2 (the planner).** No production statement is added; one comment edit is. 17 tests are added (25 become 42, in four files), 12 failure injections (29 in all); the expected total goes from 928 to 970. Everything was compiled outside Gradle; no test was run, and the plan stops the build, without adjusting a test, if one does not behave as planned at its first run.
+
+**Ruling 171 (orchestrator): the amendment's four scope concerns are accepted as the planner recommends.**
+
+| Concern | Ruling |
+|---|---|
+| SC-8 | The race of U-076's security finding SR-2 is closed by this story for "auto backup off" (a run that starts then ends at once). With the regular schedule "Never" a narrow window remains after a failed in-place update: a regular backup can stay registered although the settings say "Never", until the next restart, app update or change of an automatic-backup setting. Closing it needs an edit in the registration path that U-076 committed and that this story's criterion AC-14 protects. Accepted; it becomes Item 3 of BUG-043 with criterion AC-16, and the contract gets a known-limit sentence in Rule 4a at this story's close (the contract verification found that the window breaks Rule 4a as worded) |
+| SC-9 | A ninth production edit, comment only: accepted |
+| SC-10 | Twelve more injections and a fourth test file: accepted |
+| SC-11 | U-076's optional log change (SR-6) is not taken over; it goes with BUG-043's Item 3 |
+
+**The gates, second pass (2026-12-23):** plan review PASS (no blocker, one "should": a defined hand-over between two developer sessions); contract verification PASS (no blocker; the known-limit sentence above; one pointer in the contract's changelog to correct at the close); depth check PASS with recommendations (none mandatory; the reviewer read WorkManager's byte code and confirmed that the held running backup is deterministic and that a blocking call fails within about 20 seconds instead of hanging the run). The depth check named two faults that all 970 tests would miss: a listener that waits for the result of its own cancel (a deadlock on a phone), and backups started by another app's broadcast at a high attempt number. The plan review replayed the plan's tool in a scratch clone: all edits and all 29 injections gave the stated blobs.
+
+**Decided on the recommendations (orchestrator):** the planner takes all "should" items in an Amendment A3, with an injection for the deadlock fault so that its test is seen failing; the build is planned as two developer sessions (the change and its green run; then the injections and the end gate). The gates are not run a third time: A3 changes test text, the order of steps and close-out wording, as A1 did after the first pass.
+
+**Amendment A3 (the planner, same day):** every recommendation of the second pass is taken. The plan now has 46 new tests (14 fail first), 30 injections, 35 Gradle runs in two sessions, and expects 974 tests at the end. The close-out gains four edits (X-10 to X-13: the known-limit sentences and the changelog pointer), which need a dated addition to change record CR-018 first. No production end blob changed. As before, nothing was run: the changed tests and the new injection were compiled outside Gradle, and the plan's commands were replayed in a scratch clone with a stand-in for Gradle.
+
+**For the owner, when this story is built:** switching auto backup off will cancel the automatic backups that are waiting and let a running one finish. With "Never" as the regular schedule the rare window above stays until BUG-043's fix.
+
+Ruling in this record: 171.
+
+Recorder: Orchestrator.

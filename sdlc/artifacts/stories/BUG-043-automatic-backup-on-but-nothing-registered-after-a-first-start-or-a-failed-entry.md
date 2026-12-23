@@ -166,6 +166,10 @@ Derived from the code. **None was run.**
 - [ ] AC-13: when an update was not applied, the log says so in one warning that holds no personal data.
 - [ ] AC-14: if the new entry fails too, each call of the scheduler makes at most one new registration; there is no loop.
 
+**Item 3 (added 2026-12-23; see the note "Item 3" below)**
+
+- [ ] AC-16: given the regular schedule set to "Never" (or auto backup switched off) while a repair after a failed in-place update is under way, when the repair's registration has completed, then no regular backup is registered: the repair reads its gates once more after its registration and cancels what it registered if a gate is closed. A test drives the order "gate read as open, setting changed, registration" and fails on today's code. The known-limit sentence that story U-083's close adds to Rule 4a of CNTR-MODERNIZATION-004 is removed by this record's change record.
+
 **Both**
 
 - [ ] AC-15: existing tests, U-076's 32 included, pass unchanged except where a criterion above, with its change record, names a change. No coverage floor is lowered.
@@ -244,9 +248,19 @@ Item 1: registration is tied to events (a changed setting, an update, a restart)
 
 ## Notes
 
+### Item 3: a regular backup registered although the schedule says "Never" (SR-2; added by the orchestrator on 2026-12-23, ruling 171)
+
+Story U-083's plan (Amendment A2, scope concern SC-8) and its contract verification of 2026-12-23 looked at security finding SR-2 of story U-076 again. When an in-place update of the regular backup fails (a database error), the scheduler reads its gates and then registers the backup anew. A change of the setting that lands between that reading and the registration is overtaken: its cancel comes first, the registration after it.
+
+- **With auto backup switched off:** closed by story U-083. The entry stays registered, but every run it starts ends at once, with one log line and nothing uploaded.
+- **With the regular schedule set to "Never":** open. A regular backup stays registered at the old interval and runs, although the settings say "Never", until the next restart, app update or change of an automatic-backup setting. This breaks Rule 4a of CNTR-MODERNIZATION-004 ("MUST register no regular backup when `getRegularTimeoutSecs() <= 0`"). The fault is in the registration path that story U-076 committed; U-083's criterion AC-14 protects that path, so U-083 does not change it.
+- **How likely:** it needs a failed update and a change of the setting within the same moment. Found by reading; never observed.
+- **The change, as U-083's plan describes it (section 2.2, Q6):** the repair reads its gates once more after its registration and cancels what it registered if a gate is closed. U-076's optional log change (its security finding SR-6: the fallback's warning prints the library's exception text) lies in the same lines and can be taken with it (U-083's SC-11).
+- **Until then** the contract carries a known-limit sentence in Rule 4a, added at U-083's close. Criterion AC-16.
+
 ### Two other findings of the security review: not items here
 
-- **SR-2** (a cancel that lands between the fallback's check and its registration is overtaken): it leads to the opposite state, a backup registered although switched off. Story U-083's check at the start of a run ends such a run at once. The case "Never" stays open until the next restart or settings event, as the review says.
+- **SR-2** (a cancel that lands between the fallback's check and its registration is overtaken): since 2026-12-23 this is Item 3 above, with criterion AC-16.
 - **SR-3** (the "encryption failed" flag is read when work is registered, not when it runs): BUG-032, item 3 and its AC-3, cover exactly this.
 
 ### Seen while reading, not part of either item

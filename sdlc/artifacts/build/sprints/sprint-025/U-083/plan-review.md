@@ -5,105 +5,125 @@ gate_id: "plan-review"
 checkpoint: "plan-gate"
 verdict: "PASS"
 agent: "Solution Architect (separate reviewer instance)"
-timestamp: "2026-12-23T03:52:00Z"
-iteration: 1
-reviewed_artifact: "sdlc/artifacts/build/sprints/sprint-025/U-083/plan.md"
-base_commit: "6df7393f"
+timestamp: "2026-12-23T22:46:00Z"
+iteration: 2
+reviewed_artifact: "sdlc/artifacts/build/sprints/sprint-025/U-083/plan.md (blob 9a62a5b28f7973cac848581ec0310d5467675ace, Amendment A2, working tree)"
+base_commit: "addddad1"
 blockers: 0
-observations: 5
+observations: 8
 ---
 
-# Plan Review: U-083 (plan iteration 1)
+# Plan Review: U-083 (plan iteration 1 with Amendment A2, second pass)
 
 ## Verdict: PASS
 
-A developer who follows the plan literally gets the intended result. I found no step that can pass falsely, cannot run as written, or
-damages the repository. There are no blockers. Of the five observations, O-1 concerns the orchestrator's device step and is worth a one-line
-correction before that step runs; none needs a plan change before the build.
+No blocker. One Should (F-1, the hand-over between two sessions), three Could, four observations. None changes a blob, a count or an expected set.
+Every binding addition is planned so that a developer needs no decision of their own, and each new test tests what its addition asks for.
+Rulings 171 (SC-8 to SC-11) are right on the facts.
 
-Reviewed: `plan.md`, 1969 lines, SHA-256 starting `86dbd299120381fd`. Code was read at `6df7393f` through git only. HEAD moved to `df94dd41`
-during the review; `app`, `k9mail-vendored`, `gradle` and `build.gradle` have no committed change between the two.
+**How it was checked.** The amended plan, the story and the source and test files named in the brief were read. In a scratch clone at `addddad1` outside the repository (folder guard) I ran the plan's own tool, extracted from section 3.3.
+WorkManager and work-testing 2.9.1 were read with `javap`. A 20-line Java program checked one point on interrupts (F-2). No Gradle, test, device or network.
 
-**How it was checked.** A shared scratch clone outside the repository, with a folder guard in every script that writes; WorkManager and
-work-testing 2.9.1 unpacked from the local cache and read with `javap`; stand-ins for Gradle and `adb`. The Gradle stand-in did not use the plan's failing
-sets: it derives them from the production text on disk with my own model of the operation, the worker's rule and `App`.
+## Findings
 
-## Blockers
+| # | Severity | Where | Finding | Suggested correction |
+|---|----------|-------|---------|----------------------|
+| F-1 | **Should** | Section 9, lines 2573-2575 | "A second if the first gets long" names safe stopping points, but no trigger for stopping, nothing the first session must leave in writing, and an incomplete resume check. For a stop after I0 or I2 the check says only "no commit under `app` since `START`"; neither state of the tree is verified, and nothing says how to find the next injection. `C0`, `T0`, `S0` and the outcomes of P-1 and P-2 reach the implementation log only at I5 step 5 | Name one default hand-over point (after I3, or after a finished injection) and when to take it. Before stopping, the first session writes into `implementation-log.md`: last finished step, `START`, `C0`, `T0`, `S0`, next step. The second session first runs `$U83 text start` (stopped after I0) or `$U83 text end` (after I2), or `clean` (after I3), each with 0 mismatches or `clean=yes`; in I4 the next injection is the first id of table 4.8 without a `verdict: detected` entry in `$ML` |
+| F-2 | Could | N-1, `CallerThread.end()`, lines 935-939; 4.8, line 2066 | Under M-A29 the thread does **not** end after the interrupt. The mutated loop reads twice (`REGULAR`, `INCOMING`), `failureOf` swallows the interrupt, and the second read waits again (reproduced with a small program). `end()` gives up after 10 s, so the run takes 20 s, within the plan's "at most 20 s", and one blocked thread stays until the test JVM ends. It is harmless: it holds the stand-in, not the real WorkManager, and Gradle 9.5.1's worker main calls `System.exit(0)` | One sentence below table 4.8. No change to the test text, which would change blobs |
+| F-3 | Could | 9a, steps 5 and 6 | Step 3 can wait up to 22 minutes without a touch. If the emulator's screen has gone off, `am start` does not wake it, the UI dump lacks the label, and the step ends "not run". Never a false result, but a lost check. The earlier checks waited far less for the trigger | Before `am start` in steps 5 and 6: `"$ADB" -s $SER shell input keyevent KEYCODE_WAKEUP`. This is a key press, not a system setting |
+| F-4 | Could | 8.4 heading (line 2536), Verdict (line 2779), completion report (line 2790) | They still say that SC-8 to SC-11 are "to be ruled". Ruling 171 has accepted them | Name ruling 171 in the three places |
+| F-5 | Observation | Story front matter, `integration_contracts: []` | See item 7. Blocks nothing | Orchestrator: add `CNTR-MODERNIZATION-004` |
+| F-6 | Observation | Story, Implementation Notes ("Planned size") | Still 25 tests, 17 injections and 22 runs, those of A1. The plan governs | Orchestrator: a dated note with 42, 29 and 34 |
+| F-7 | Observation | `BackupScheduler.java:66` | After E-3 and E-11 the port's header names v5, while `scheduleRegular()` still cites "v4, Rule 4a". Not false: that rule came with v4 and is unchanged | None needed |
+| F-8 | Observation | M-A22 | One edit removes both boot gates. T27 and T28 fail through the "degraded" gate, T30 through the "auto backup" gate, so each guard is still seen failing for its own reason | None |
 
-None.
+## 1. Completeness against the binding additions
 
-## Observations
+| Addition | Planned as | Judgement |
+|----------|------------|-----------|
+| Ruling 169, point 1 | G1, M-A21 | **Met.** It holds a periodic `REGULAR` run in `RUNNING`, calls `scheduleBootup()`, and asserts the same id, `RUNNING` and "not stopped". Generation + 1 proves that the `UPDATE` reached the entry, so the test cannot pass because nothing happened. In the bytecode, `updateWorkImpl` skips the schedulers' cancel and the new scheduling while `Processor.isEnqueued(id)` is true, and a finished period is resolved by id |
+| Point 2, delays | G2 to G6, M-A25, M-A26 | **Met.** 0 ms after `scheduleRegular()`, also through the fallback; 60 000 ms over all three seed states |
+| Point 2, no blocking read | G7, G8, S12; M-A27 to M-A29 | **Met.** See below |
+| Point 3, SR-2 | 2.2 (Q3, Q6), R13, SC-8 | **Met.** "Closed or stated" is what the ruling asks. BUG-043 already records the "Never" case and says that it is not U-083's work |
+| Point 4, guards T24 to T30 | M-A21 to M-A24 | **Met.** All seven are broken |
+| U-081 F-1, Q-1 | R13 to R18, M-A18, M-A19 | **Met,** see the matrix |
+| U-077 F-3 | A1 to A4, M-A20 | **Met.** The method has two conditions; both sides of each are tested, with the boundary 0 |
+| U-076 R-10 | E-11 | **Met.** Both omitted conditions are there and agree with the contract's `scheduleBootup()` block and Rule 4 |
 
-| # | Where | What happens | Suggested correction |
-|---|-------|--------------|----------------------|
-| O-1 | 9a, step 3 ("not run: no trigger … go to step 6") | Step 6 begins with `tap "Auto backup"`, which is right only after step 5. On the route from step 3 auto backup is still **on**, so that tap switches it **off**. The app is also at the home screen after step 2, so the first tap finds nothing until the app is opened. Not a false pass: step 6 requires one live `REGULAR` and trigger entry and is "not complete until both settings are back". | On the route from step 3: open the app and leave out the first tap of step 6; put back only the incoming schedule. Before any tap on "Auto backup", decide from the last database reading whether it is on |
-| O-2 | 9a, step 5 | The block goes on after `NOT TAPPED: Auto backup`. The entry is then still `ENQUEUED`, which the step lists as **Fail**, although nothing was switched. It can cause only a false failure. | Read the tap line first: `NOT TAPPED` means repeat or "not run", and the Pass/Fail lines apply only after `tapped: Auto backup` |
-| O-3 | 9a, `db`; section 10, S14 | `agree=yes` does not by itself exclude a short copy: with both copies ten bytes below the listed size I got `size-ok=0` and `agree=yes`. The plan's rule asks for both values, so the reading is rejected. | None needed; read `size-ok` as well as `agree` |
-| O-4 | I3, recovery note | The LF form (`git cat-file blob`) gives the right blob but `clean=NO` when the pristine copies are CRLF, as on this machine. The `--filters` form gives `clean=yes`. A false stop at most. | Use the `--filters` form here |
-| O-5 | 2.2, Q2 | An `INCOMING` entry that the trigger enqueues after the reading stays registered for up to its delay (one hour) and then ends at once. If auto backup is switched on again before that, it runs as an ordinary incoming backup. Both are harmless; the second is not stated. | None |
+**The three "caller does not wait" tests.** An open Guava `SettableFuture` stands for the result; a stand-in set with `setDelegate` returns it, for G7 and G8 through a mocked `Operation`. The production call runs on a second thread, and the test waits for it at most 10 s.
+If the code blocked, the test would fail with "still waiting after 10 s"; it would not hang. `end()` adds at most 10 s (F-2). In G8 the failed `UPDATE` is completed on that second thread, so the listener and its enqueue run there, as on WorkManager's task thread.
 
-## What was checked, by item
+**Attempt 0 is covered,** by iteration 1's tests and one new one:
 
-**1. Start tree and edits.** HEAD's files plus the edits and files of U-076, U-077 and U-081 gave every predicted blob, among them the five start blobs of
-section 1.1. The tool's blob is `8412e19a…`. `files` and `apply` gave each old text once and every end blob of section 3; the numstat is `5 2`, `15 2`,
-`42 3`, `9 0`; the three removed scheduler lines are comments. No body outside the allowed ones changes.
+| | Off, 0 | Off, 4 and 10 | On, 0 | On, 4 and 10 |
+|---|---|---|---|---|
+| `INCOMING` | R1 `autoBackupOff_startingIncoming_endsAtOnce` | R13 | R11 `autoBackupOn_startingIncoming_backsUp` | R15 |
+| `REGULAR` | R2 `autoBackupOff_startingRegular_endsAtOnce` | R14 | R12 `autoBackupOn_startingRegular_backsUp` | R16 |
+| `MANUAL` | R8 `autoBackupOff_startingManualBackup_backsUp` | R17 | R18 (new) | R18 |
 
-**2. The operation.**
-- `getWorkInfosForUniqueWork` exists in 2.9.1, runs on the serial task executor and returns a future. `cancelWorkById` and `cancelUniqueWork` go to the
-  same executor in the order of the calls. `cancelWorkById` cancels the entry and its dependents, never its prerequisites, so S7's running entry is safe.
-- The listener calls `get()` only on a completed future. A failed query completes the future with the exception, which `failureOf` handles.
-- Leftover periodic work: `resetPeriodicAndResolve` sets `ENQUEUED`, attempt 0, period count + 1, so each later period starts. In the predicted `doWork` the
-  check comes after `inferBackupType()` and the foreground request, which automatic types skip, and before the `starting` line, the transport factory and any query. It returns
-  `Result.success()` with one INFO line. It stands outside the `try`, so neither U-081's `retryOrGiveUp` nor U-074's `rethrowIfCancelled` is reached.
+## 2. The injections
 
-**3. The races.**
+I derived the sets of all 29 from the test and production text; all equal the plan's. The three asked for:
 
-| Case | Finding |
-|------|---------|
-| Read as waiting, starts before its cancel | Right. The reading is posted after the setting is stored, so that run reads "off" and does nothing, cancelled or not |
-| Read as running, waits a moment later | Right. Nobody cancels it; its next start ends at once |
-| Trigger enqueues `INCOMING` after the reading; U-076's late repair | Right. Both use the names `INCOMING` and `REGULAR`, which the start check covers |
-| Off and on at once | Right. A late cancel holds the old id; an `UPDATE` on a `CANCELLED` entry deletes it and inserts the new request |
-| A running backup cut off after a partial upload | Not possible by the switch-off. Switching **on** again still does it to a running `REGULAR` (SC-3, accepted). The state is then consistent: append and the one commit of watermark and look-back record have no suspension point between them, and the cancellation follows U-074's path |
-| Automatic work under a name the operation does not read | None: only `INCOMING` and `REGULAR` carry automatic backups |
-| Event handled before the setting is stored | Cannot happen on this path: the listener posts the event with `handler.post`, and the preference stores its value when the listener returns, on the same thread. If it did, `App` would see "on" and register again; every start would still end at once, and device step 5 would show the live entries |
+- **M-A18 (QA's fault).** The refusal stands below E-8's rule and applies when `isBackground()` and attempt >= 4. With auto backup off, R13 and R14 end at the rule first and pass. With it on, attempt 4 returns a failure: R15 and R16 fail at "Result at attempt 4". `MANUAL` is not a background type, so R17 and R18 pass; R7 runs at attempt 0. **Set: R15, R16.**
+- **M-A21.** `cancelAll()` ends the entry, and the `UPDATE` over a cancelled periodic entry inserts a new id: G1, T1 and T31 fail on the id. `CONTENT_TRIGGER` is cancelled: T29 fails on the state. The boot-over-seed tests still reach the fallback, because the type check comes before the state check. **Set: G1, T1, T29, T31.**
+- **M-A22.** T27: a job is returned while degraded. T28: "Never" is reached, null is returned as expected, but the entry is now `CANCELLED`. T30: a job is returned with auto backup off. The fallback-gate tests use `scheduleRegular()`. **Set: T27, T28, T30.**
 
-**4. The two probes.**
-- *Holding a run:* plausible. The harness replaces the default task executor with a synchronous one and keeps the configured worker executor. `Worker.startWork`
-  hands `doWork` to that executor, and `RUNNING` is written before it. If the harness ran the worker on the test thread instead, the call would wait 60 seconds and the entry would be `SUCCEEDED`, so
-  the precondition `RUNNING, worker stopped: false` would fail. An early release or an early end fails the same precondition. S5 and S6 therefore cannot pass for the wrong reason.
-- *`App`'s handler:* plausible. `App.onCreate` uses the injected `preferences` without a null check in every Robolectric test, so injection runs. The collector is on
-  `Dispatchers.Main.immediate`, no test calls `setMain`, and the field is package-private.
-- *Row D6* fires on the right observation: the tool requires `CANCELLED, worker stopped: true` in S5's message and `cancelAll` in A1's.
+**The old injections with the 17 new tests.** Additions needed and present: S12 in M-A3 and M-A14; A3, A4 in M-A7; R13, R14 in M-A8, M-A10 and M-A11; R14 in M-A9; R17 in M-A10; R15, R16 in M-A12; R15 to R18 in M-A16. S12 rightly passes under M-A1, M-A2, M-A4, M-A5, M-A13 and M-A15.
+M-A6 stays A1 only, and M-A17 runs only the foreground class. Every new test except S8 is hit, which AC-13 allows.
 
-**5. Tests and injections.** My sets equal the plan's for the red run (10), the run without the set-up line (2), the green run (0) and M-A1 to M-A15. For M-A16 I checked that the text is
-U-081's M-R13 and took the set from that plan; for M-A17 I derived the two failures and their first messages from the test. 24 of the 25 tests fail under an injection; S8 fails under none, which AC-13 allows.
-Only `BackupWorkerForegroundTest` runs a worker tagged `INCOMING` or `REGULAR`; its edit is one line in `setUp`. U-076's nine injections each find their text once
-on the end tree, and none anchors in a changed line.
+## 3. Consistency
 
-**6. Tool and protocol.** `text start`: 0 mismatches on the start tree, 14 in an empty folder. A second `files` or `apply` is refused and writes nothing. A missing class gives "DOES NOT MATCH". All 17 injections and one
-repeat ended `clean=yes`: `due=18 applied=18 restored=18 detected=17`, with the four end blobs afterwards. The wrong-file restore did not come back: injections in `App.java`, the
-scheduler and the worker in turn each restored their own file. A damaged file, a deleted file, a stray file and a missing pristine copy each gave `clean=NO`, and `inj` refused to start (tried with the damaged file and the missing copy). A deliberately wrong expected set gave
-`not conclusive`, restored. Old results are deleted before each run.
+- **Replayed in the scratch clone:** `text start` 0 mismatches at `addddad1`; the four new files, `text red`, ten edits, `text noset`, E-10 and `text end` all with 0; the numstat of section 3 (`5 2`, `23 7`, `42 3`, `9 0`). All 29 injections find their text once and give the blob of table 4.8. The tool's own blob is `4fdf1cbc…`.
+- **Counts:** 12 + 18 + 4 + 8 = 42 tests; 13 red (S1, S2, S5, S7, S11, S12, R1 to R4, R13, R14, A1); 928 + 42 = 970, counted on the end tree; 2 + 3 + 29 = 34 runs. They agree in the amendment table, I0 to I5, 5.1, 5.3, D5, 9 and the completion report. The case counts 55, 74 and 98 are right.
+- **Stale figures:** 953, 25, 17 and 22 stand only in A1's section, SC-4 and rows S1 to S21, each marked as of its time. "v4" stands only in the old texts of E-3 and E-11.
+- **Tool and steps:** the modes, class lists and target files of `inj` agree with the tool's. D11 and D15 contradict no older row; D11 keeps ruling 81.
+- **Criterion map:** AC-1 to AC-17, IC-1 to IC-3, P-1 to P-5 and the binding additions each have a step.
 
-**7. Device step.** The timing is achievable: with the "1 h" setting the backup waits an hour, not 60 seconds, and a missed trigger is recorded as "not run". A second trigger that replaces the entry removes the noted id, which is "not conclusive". Marks, times
-and process ids are taken before each action; no wait is above 450 s; `MSYS_NO_PATHCONV=1` stands only on `adb` commands with a device path; other emulators get only the name query. `db`, `log`, `n`, `ui` and `tap` gave the
-right answers on right and wrong inputs. The labels and the value 3600 exist in the resources. See O-1 to O-3.
+## 4. Executability
 
-**8. Close-out.** On my end tree the searches of 8.2 give 4 lines, 1, the four operations, 1 and 11; on the start tree 0, 0, three operations, 0 and 10. The
-contract lists 4 open items today, so X-5b waits as the plan says.
+One session is realistic: U-081 completed the same protocol with 17 injections in one session, at about a minute a run. The stop rules are defined: D8 to D12 inside the injections, D9 for a cut-off run, D11 for a refusal.
+`inj` restores before it judges, so a stop never leaves a fault in the tree unless the process dies, and the recovery note covers that. What is missing concerns the second session only: F-1.
 
-**9. Standing rows.** Present and right: D3 (idle daemon), D11 (accepted download, verification failure, HTTP 429), D12 (one repeat, with counts that allow for it), D5
-(coverage of the production files). Every Gradle call writes its own `exit=` line, block 4.0 unsets `MSYS_NO_PATHCONV`, and no forbidden program is called.
+## 5. The newer rules
 
-**10. Self-test table.** Repeated: S1 to S5, S7 to S9, S12 to S16; S6 for a missing class and a wrong set (not for "another reason" or a missing result folder); S11 except the evidence filters of I0 step 3. S10 was done with an independent model, S17 for the classes named above. All agree with
-the plan, apart from the `agree` value in O-3, where my short copy differed from the plan's. The counts 928 and 953 are confirmed.
+| Rule | Present | Judgement |
+|------|---------|-----------|
+| No refresh or write of the verification file; a refusal ends the session; the false alarm | 4.0, D11, 9 | Clear; `ref` does not match `SandboxTestRunner.java:403` |
+| Work folder from the brief | 4.0, 9 | Clear; without one: ask, start nothing |
+| Hooks change the story and the sprint plan | 4.0, D15, 9 | Clear; no `git status` of the plan covers those paths |
+| APK not byte-reproducible | 4.0, I5 step 2, 9a step 1 | Consistent: one saved file, tied to the code by blobs |
+| `sync` and a wait | 9a, steps 1 and 7 | Present after the install and before a shutdown |
+| Filtered log extract | 9a, "Record" | Present, with a reading before it is copied |
+| Third-party setting, schedules, restore | 9a, state table, steps 2 and 6 | Third-party integration and the regular schedule are not changed; auto backup and the incoming schedule are put back, and the step is not complete until both are |
+
+Every step of 9a can be done with `adb` and the app's screens, without a password and without a system setting. See F-3 for the screen.
+
+## 6. Risk of the first Robolectric run
+
+In falling order of risk; I expect all of them to pass.
+
+| Tests | Why |
+|-------|-----|
+| G1 | The longest chain of facts that were only read: a held run, a real `UPDATE` over it, then the end of an updated run. A failure could also be a real fault of the shipped code |
+| S5, S6, S7 | First tests to hold a run in `RUNNING`; they need the worker on its own thread and the task executor on the caller's. U-076's tests already use the same barrier for short runs |
+| G7, G8, S12 | First use of the stand-in from a second thread, with results that stay open |
+| A1, A2 (then A3, A4) | First tests to drive the real `App` handler: Hilt injection, the subscription on `Main.immediate`, the paused looper |
+
+R13 to R18 and G2 to G6 are low risk; they repeat paths that existing tests run. **D6 stops the build cleanly in every case:** any mismatch of the red run is a stop, it forbids adjusting a test, label, wait or expectation, it adds no seam, and it says that a failing guard may be a real fault. The tool also compares the message, so a failure for another reason does not pass as red. D7 does the same for the later runs.
+
+## 7. The story's front matter
+
+`integration_contracts` is read by the framework's opening check `contracts_approved` (AMP 1.9.0, `lib/engine/bookend-executor.mjs`, line 398). An empty list passes without checking anything; a listed contract must exist and be `approved`.
+CNTR-MODERNIZATION-004 is approved, so filling the field would pass and make the check real. The empty field blocks neither the build nor the close. Ruling 137 accepted the change, and it has not been made (F-5).
 
 ## Not checked
 
-- Nothing was compiled and no real Gradle, test, emulator or device command ran. That the Kotlin and Java compile rests on reading and on precedents in the tree.
-- The start state after U-072, which has no plan yet, and the final library versions of U-071.
-- The set of M-A16 beyond U-081's reviewed plan; the coverage figures.
-- `TwoStatePreference.onClick` was not opened; the order "listener, then store" is taken from the story's reading.
-- `sdk_dir.py`, and the real screens and scroll positions.
-- WorkManager 2.12.0 (story U-073).
+- That the new code compiles: taken from the plan's S22, not repeated. No test, Gradle task or device command was run.
+- The tool's 30 message patterns against real Truth output (the plan's S26); I read them against the labels only.
+- Coverage figures; the labels on the real screen; WorkManager 2.12.0.
+
+## Pass 1 (2026-12-22)
+
+Verdict PASS on plan iteration 1 (base commit `6df7393f`): 0 blockers, 5 observations (O-1 to O-5).
+Amendment A1 took up all five; the full report is in this file's history at `addddad1`.
