@@ -1,6 +1,6 @@
 ---
 type: story
-status: planned
+status: in-progress
 sprint: '025'
 artifact_type: user-story
 priority: medium
@@ -43,7 +43,7 @@ title: Correct the Incoming schedule help text and the README so that they no lo
 pipeline: ''
 domain: modernization
 requirement_source: bug:BUG-025
-updated_at: '2026-11-21T18:10:57.986Z'
+updated_at: '2026-12-22T23:48:06.899Z'
 ---
 
 # U-078: Correct the Incoming Schedule Help Text and the README So That They No Longer Promise a Backup After the Configured Delay, Admit a Wait of Up to About 15 Minutes or Longer When the App Is Rarely Opened, and Let the Translations Fall Back to the Corrected English
@@ -78,6 +78,10 @@ Terms. `<start>` is the commit this story starts from (it contains stories U-075
   > The backup does not always start on time. SMS Backup+ notices new messages at most about once every 15 minutes, so a backup can start up to about 15 minutes later than the incoming schedule. If you rarely open SMS Backup+, Android can hold the app's background work for longer. Opening the app lets a held backup run; tap Backup to back up at once. With "Require Wifi" on, a backup also waits for a Wi-Fi connection.
 
   Present text at `74b31759`: "Incoming backup schedule is used for incoming messages. 3 minutes here means that any incoming SMS will trigger a backup after 3 minutes. It is a full backup (including any sent messages). You should set the incoming schedule to a low value if you want to make sure that incoming SMS show up in Gmail shortly after arrival." The heading, the table-of-contents line (`:177`), the "Regular schedule" paragraph and the battery-life paragraph after it are unchanged. `git diff <start>..<end> -- README.md` is one hunk inside that answer. The sentences sit in that answer, below U-070's two README additions (the Skip paragraph and the paragraph after the Reset answer); they neither repeat nor contradict them (AC-6).
+
+  **Correction, 2026-12-22 (orchestrator, ruling 112):** the last sentence of the second paragraph is read and built as: `With "Require Wifi" on, a scheduled backup also waits for a Wi-Fi connection.` The word "scheduled" is added. As first written the sentence followed "tap Backup to back up at once" and read as covering the Backup button, which has no network constraint and may use mobile data; AC-5 forbids an untrue claim. "Scheduled" means the incoming and the regular backup. A backup that another app starts by broadcast is not covered by the sentence (BUG-032, question Q-1). The rest of the wording the product owner approved on 2026-12-22 is unchanged; the owner is told of this one word.
+
+  **Second correction, 2026-12-22 (orchestrator, ruling 114; found by the contract-verification gate of this story's plan):** one sentence is added in the second paragraph, directly after "so a backup can start up to about 15 minutes later than the incoming schedule.": `With a schedule of 30 minutes or 1 hour, a further message noticed during the wait starts the wait again.` Without it the paragraph's limit of about 15 minutes is untrue for the two long settings: each time the app notices new messages it replaces the waiting incoming backup and the full delay starts again (the scheduler contract requires the replacement), so with a 1-hour schedule a message noticed at 0:00 and another at 0:50 give a backup at 1:50. With the 1-minute and 3-minute settings this cannot happen, because new messages are noticed at most about once every 15 minutes. The help text in the app needs no change (its "or longer, for example" leaves the limit open). The second paragraph as built therefore reads: "The backup does not always start on time. SMS Backup+ notices new messages at most about once every 15 minutes, so a backup can start up to about 15 minutes later than the incoming schedule. With a schedule of 30 minutes or 1 hour, a further message noticed during the wait starts the wait again. If you rarely open SMS Backup+, Android can hold the app's background work for longer. Opening the app lets a held backup run; tap Backup to back up at once. With "Require Wifi" on, a scheduled backup also waits for a Wi-Fi connection." The owner is told of the added sentence. **Correction to the reason above (planner, Amendment A2 of the plan):** with the 1-minute and 3-minute settings a restart of the wait is not impossible; it can happen if the system is still holding the backup, or the backup is waiting for Wi-Fi, when new messages are next noticed, and it then adds at most 1 or 3 minutes to a wait the paragraph already describes. The paragraph as built stays true.
 - [ ] AC-3 (every other promising text site was searched and is listed): Given `74b31759`, the search `git grep -n -i -E "trigger a backup|after arrival|shortly after|incoming schedule" 74b31759 -- . ':!sdlc' ':!.sdlc' ':!app/src/main/res/values-*'` finds exactly: `CHANGES:21`, `README.md:299`, `:300`, `:302`, `strings.xml:144`, `:169`, `:170`; and `git grep -n -i "incoming" 74b31759 -- README.md DEVELOPMENT.md BUGS.md metadata` finds no other sentence about when an incoming message is backed up. So the sites that change are AC-1, AC-2 and AC-4 and no other; the rest are listed under "Not in this story" with the reason. CR-017's hand-over list names for this subject exactly `README.md:298-302` and `strings.xml:170` (CR-017 Evidence E-3, the BUG-025 rows; Impact Analysis row 8), which AC-1 and AC-2 cover. The plan re-runs both searches at `<start>` and records the output; a new hit added by an earlier story is listed and either edited under this story's wording rule (AC-5) or justified.
 - [ ] AC-4 (translations; ruling 54): Given `<end>`, then none of the 24 translated `strings.xml` files defines the string: `git grep -n "ui_auto_backup_incoming_schedule_desc" <end> -- app/src/main/res` prints exactly two lines, `app/src/main/res/values/strings.xml:<n>` and `app/src/main/res/xml/preferences.xml:<n>` (the `android:summary` reference). At `74b31759` the string is in these 24 files, one line each: `values-ca`, `-cs`, `-da`, `-de`, `-es`, `-fr`, `-gl`, `-gr`, `-hu`, `-it`, `-ko`, `-nb-rNO`, `-nl`, `-pl`, `-pt-rPT`, `-ru`, `-sk`, `-sq`, `-sr`, `-sv`, `-tr`, `-uk`, `-zh-rCN`, `-zh-rTW` (every `values-*` folder of the app). `git diff --stat <start>..<end> -- 'app/src/main/res/values-*'` lists those 24 files with `1 -` each and no insertion; each file keeps its line endings and encoding, and no other line of it changes (`git diff --numstat` shows `0	1` per file). The translated label `ui_auto_backup_incoming_schedule_label` stays in each locale.
 - [ ] AC-5 (the new text is true against the code and the measurement, and promises nothing the app cannot keep; BUG-025 AC-4 Option S and AC-5): Given `<end>`, each claim of AC-1 and AC-2 is checked against its source, cited at `74b31759` (the plan re-reads each at `<start>` and records the lines):
@@ -179,6 +183,16 @@ None. CNTR-MODERNIZATION-004 INV-4 states the requested delay and no latency bou
 
 ## Implementation Notes
 <!-- Added by agents during build -->
+
+**Plan gates (2026-12-22): the plan is iteration 1 with Amendments A1 and A2. Plan review FAIL at A1 on one point in the orchestrator's device step (it could read a dump left by an earlier run), PASS after A2. Contract verification FAIL at A1 on one README sentence (ruling 114, the second correction under AC-2), PASS after A2. Depth check PASS with recommendations, taken or ruled.** Decision appendix, Record 32 (rulings 112, 114). Binding on the developer in addition to the plan's text:
+
+- **Planned figures:** 26 files edited by the plan's one checked tool (the default string, the README, 24 locale files), no test added, changed or deleted, 4 Gradle runs (the gate and lint, each before and after), one session. One device step for the orchestrator.
+- **Start:** the commit that closes story U-077. The plan's first step re-checks every old text and the lint state; a mismatch, or lint failing at the start, is a stop.
+- **The texts are the story's:** AC-1 for the help text; AC-2 with its two dated corrections for the README (the paragraph "as built"). The tool refuses a text with a per-cent sign, because the settings library formats the summary.
+- **A write error can leave some files edited:** the step passes only if the tool's apply and end modes both exit 0; otherwise the developer runs the plan's restore command and reports.
+- **23 languages, not 24, lose their translation of this string:** one of the 24 folders is named for a code that is not a language's (the Greek texts; noted outside this story).
+- **Not run by ruling:** checking the fallback by setting the app's language on the emulator (a device setting outside the app's own state).
+- **Before every call of the sanitising tool** the developer removes the output file and treats the step as failed unless the tool prints that it wrote lines.
 
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
