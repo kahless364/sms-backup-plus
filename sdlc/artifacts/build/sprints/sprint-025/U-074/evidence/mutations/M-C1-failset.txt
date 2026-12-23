@@ -1,0 +1,6 @@
+failing BackupWorkerCancelledRunTest#doWork_cancellationThrownByAppend_endsCancelled
+failing BackupWorkerCancelledRunTest#doWork_cancelledDuringSecondAppend_endsCancelledWithoutErrorLine
+failing BackupWorkerCancelledRunTest#doWork_realExceptionWhileCancelled_endsCancelledWithOneWarning
+run=M-C1 cases=76 failing=3 expected=3 matches=True
+missing=
+extra=

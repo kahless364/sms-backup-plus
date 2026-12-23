@@ -1,0 +1,2 @@
+message="com.google.common.truth.AssertionErrorWithFacts: doWork() ends by throwing a CancellationException&#10;value of            : getThrown()&#10;expected instance of: java.util.concurrent.CancellationException&#10;but was             : null"
+message="com.google.common.truth.ComparisonFailureWithFacts: expected: 2&#10;but was : 4"

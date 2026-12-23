@@ -37,6 +37,11 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.shadows.ShadowContentResolver
+import org.robolectric.shadows.ShadowLog
+import android.util.Log
+import com.google.common.truth.Truth.assertWithMessage
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
 import java.util.concurrent.Executors
 import java.util.Date
 
@@ -411,6 +416,236 @@ class RestoreWorkerIntegrationTest {
         assertThat(checkpointStore.read(RestoreWorker.RESTORE_WORK_NAME)).isEqualTo(RestoreCheckpointStore.NO_CHECKPOINT)
         assertThat(run.closeCalls).isEqualTo(1)
         assertThat(run.result).isInstanceOf(ListenableWorker.Result.Success::class.java)
+    }
+
+    // =========================================================================
+    // U-074 (BUG-024): what doWork() reports when the job is cancelled, and what a real failure
+    // still reports. The same harness as U-067's tests; the outcome (Result or throwable) is recorded.
+    // =========================================================================
+
+    /** R1 (AC-2): the U-067 fixture, cancelled during import 2; the loop check ends the run. */
+    @Test
+    fun doWork_imapRestore_cancelledDuringSecondImport_endsCancelledWithoutErrorLine() = runBlocking<Unit> {
+        ShadowLog.clear()
+        val r = U074Run()
+        val imap = cancellableImapRun(itemCount = 4, cancelOnImportCall = 2) { r.job.cancel() }
+
+        runU074(r, buildWorkerWithTransport(imap.transport))
+
+        assertU074EndsCancelled(r)
+        assertWithMessage("entries at Log.WARN with tag SMSBackup+").that(workerLogs(Log.WARN)).isEmpty()
+        assertWithMessage("importMessageBody calls").that(imap.importCalls).isEqualTo(2)
+        assertWithMessage("rows inserted").that(fakeProvider.rowCount()).isEqualTo(2)
+        assertWithMessage("checkpoint (not cleared)").that(checkpointStore.read(RestoreWorker.RESTORE_WORK_NAME)).isEqualTo(1)
+        assertWithMessage("closeFolders calls").that(imap.closeCalls).isEqualTo(1)
+    }
+
+    /** R2 (AC-6): checkSettings cancels the job and throws; reaches executeRestore's catch. */
+    @Test
+    fun doWork_imapRestore_cancellationFromCheckSettings_endsCancelled() = runBlocking<Unit> {
+        ShadowLog.clear()
+        val r = U074Run()
+        var closes = 0
+        val failing = FailingRestoreTransport(checkSettingsBehavior = {
+            r.job.cancel()
+            throw CancellationException("test")
+        })
+        val transport = object : MailTransport by failing {
+            override fun closeFolders() {
+                closes++
+            }
+        }
+
+        runU074(r, buildWorkerWithTransport(transport))
+
+        assertU074EndsCancelled(r)
+        assertWithMessage("entries at Log.WARN with tag SMSBackup+").that(workerLogs(Log.WARN)).isEmpty()
+        assertWithMessage("rows inserted").that(fakeProvider.rowCount()).isEqualTo(0)
+        assertWithMessage("checkpoint").that(checkpointStore.read(RestoreWorker.RESTORE_WORK_NAME))
+            .isEqualTo(RestoreCheckpointStore.NO_CHECKPOINT)
+        assertWithMessage("closeFolders calls").that(closes).isEqualTo(1)
+    }
+
+    /** R3 (AC-6): import 2 cancels the job and throws; reaches runImapRestoreLoop's catch without the loop check. */
+    @Test
+    fun doWork_imapRestore_cancellationFromImport_endsCancelled() = runBlocking<Unit> {
+        ShadowLog.clear()
+        val r = U074Run()
+        val imap = cancellableImapRun(itemCount = 4, cancelOnImportCall = 2) {
+            r.job.cancel()
+            throw CancellationException("test")
+        }
+
+        runU074(r, buildWorkerWithTransport(imap.transport))
+
+        assertU074EndsCancelled(r)
+        assertWithMessage("entries at Log.WARN with tag SMSBackup+").that(workerLogs(Log.WARN)).isEmpty()
+        assertWithMessage("importMessageBody calls").that(imap.importCalls).isEqualTo(2)
+        assertWithMessage("rows inserted").that(fakeProvider.rowCount()).isEqualTo(1)
+        assertWithMessage("checkpoint (index 0 written; NO_CHECKPOINT is also 0)")
+            .that(checkpointStore.read(RestoreWorker.RESTORE_WORK_NAME)).isEqualTo(0)
+        assertWithMessage("closeFolders calls").that(imap.closeCalls).isEqualTo(1)
+    }
+
+    /** R4 (AC-6): the transport factory cancels the job and throws; reaches doWork's catch directly. */
+    @Test
+    fun doWork_imapRestore_cancellationFromTransportFactory_endsCancelled() = runBlocking<Unit> {
+        ShadowLog.clear()
+        val r = U074Run()
+        val factory = MailTransportFactory {
+            r.job.cancel()
+            throw CancellationException("test")
+        }
+
+        runU074(r, buildWorkerWithTransportFactory(factory))
+
+        assertU074EndsCancelled(r)
+        assertWithMessage("entries at Log.WARN with tag SMSBackup+").that(workerLogs(Log.WARN)).isEmpty()
+        assertWithMessage("rows inserted").that(fakeProvider.rowCount()).isEqualTo(0)
+    }
+
+    /** R5 (AC-8 (i)): a real IllegalStateException from import 2 with the job active, as before. */
+    @Test
+    fun doWork_imapRestore_illegalStateFromImport_notCancelled_illegalState() = runBlocking<Unit> {
+        ShadowLog.clear()
+        val r = U074Run()
+        val cause = IllegalStateException("u074 import")
+        val imap = cancellableImapRun(itemCount = 4, cancelOnImportCall = 2) { throw cause }
+
+        runU074(r, buildWorkerWithTransport(imap.transport))
+
+        assertU074FailureAsBefore(r, "illegal_state", "RestoreWorker: IllegalStateException (possible memory)", cause)
+        assertWithMessage("rows inserted").that(fakeProvider.rowCount()).isEqualTo(1)
+        assertWithMessage("closeFolders calls").that(imap.closeCalls).isEqualTo(1)
+    }
+
+    /** R6 (AC-8 (iii)): a real exception from the transport factory with the job active, as before. */
+    @Test
+    fun doWork_exceptionFromTransportFactory_notCancelled_unrecoverableFailure() = runBlocking<Unit> {
+        ShadowLog.clear()
+        val r = U074Run()
+        val cause = IllegalArgumentException("no transport")
+
+        runU074(r, buildWorkerWithTransportFactory(MailTransportFactory { throw cause }))
+
+        assertU074FailureAsBefore(r, "no transport", "RestoreWorker: unrecoverable error", cause)
+    }
+
+    /** R7 (AC-5): a CancellationException from import 2 while the job is active is handled as before. */
+    @Test
+    fun doWork_imapRestore_cancellationExceptionWhileActive_isIllegalStateAsToday() = runBlocking<Unit> {
+        ShadowLog.clear()
+        val r = U074Run()
+        val cause = CancellationException("x")
+        val imap = cancellableImapRun(itemCount = 4, cancelOnImportCall = 2) { throw cause }
+
+        runU074(r, buildWorkerWithTransport(imap.transport))
+
+        assertU074FailureAsBefore(r, "illegal_state", "RestoreWorker: IllegalStateException (possible memory)", cause)
+    }
+
+    /** R8 (AC-4): import 2 cancels the job and throws a real exception: one warning, from the innermost site. */
+    @Test
+    fun doWork_imapRestore_realExceptionWhileCancelled_endsCancelledWithOneWarning() = runBlocking<Unit> {
+        ShadowLog.clear()
+        val r = U074Run()
+        val imap = cancellableImapRun(itemCount = 4, cancelOnImportCall = 2) {
+            r.job.cancel()
+            throw IllegalStateException("late")
+        }
+
+        runU074(r, buildWorkerWithTransport(imap.transport))
+
+        assertU074EndsCancelled(r)
+        val warnings = workerLogs(Log.WARN)
+        assertWithMessage("entries at Log.WARN with tag SMSBackup+").that(warnings.map { it.msg }).containsExactly(
+            "RestoreWorker.runImapRestoreLoop: exception while the run was being cancelled; the run ends cancelled")
+        assertWithMessage("class of the warning's throwable").that(warnings.single().throwable?.javaClass)
+            .isEqualTo(IllegalStateException::class.java)
+        assertWithMessage("message of the warning's throwable").that(warnings.single().throwable?.message).isEqualTo("late")
+        assertWithMessage("rows inserted").that(fakeProvider.rowCount()).isEqualTo(1)
+        assertWithMessage("closeFolders calls").that(imap.closeCalls).isEqualTo(1)
+    }
+
+    /** U-074: what one run of doWork() did: the Result it returned, or what it threw, and its job. */
+    private class U074Run {
+        var result: ListenableWorker.Result? = null
+        var thrown: Throwable? = null
+        lateinit var job: Job
+    }
+
+    /** U-074: U-067's harness (a lazily started child of this scope, joined), recording the outcome. */
+    private suspend fun CoroutineScope.runU074(r: U074Run, worker: RestoreWorker) {
+        r.job = launch(start = CoroutineStart.LAZY) {
+            try {
+                r.result = worker.doWork()
+            } catch (t: Throwable) {
+                r.thrown = t
+                throw t
+            }
+        }
+        r.job.join()
+    }
+
+    /** U-074: as [buildWorkerWithTransport], with the transport factory itself given. */
+    private fun buildWorkerWithTransportFactory(transportFactory: MailTransportFactory): RestoreWorker {
+        val factory = object : androidx.work.WorkerFactory() {
+            override fun createWorker(
+                appContext: Context,
+                workerClassName: String,
+                workerParameters: WorkerParameters
+            ): androidx.work.ListenableWorker? {
+                return if (workerClassName == RestoreWorker::class.java.name) {
+                    val prefs = Preferences(appContext)
+                    val authPrefs = AuthPreferences(appContext)
+                    RestoreWorker(
+                        appContext,
+                        workerParameters,
+                        prefs,
+                        authPrefs,
+                        transportFactory,
+                        checkpointStore,
+                        RestoreInsertInterceptor.NoOp,
+                        ContactAccessor(),
+                        WorkerEngineFactory(appContext, prefs, authPrefs)
+                    )
+                } else null
+            }
+        }
+        return TestListenableWorkerBuilder<RestoreWorker>(context)
+            .setWorkerFactory(factory)
+            .setRunAttemptCount(0)
+            .build()
+    }
+
+    /** U-074 "ends cancelled": a CancellationException, no Result, a cancelled job; no error line; one info line. */
+    private fun assertU074EndsCancelled(r: U074Run) {
+        assertWithMessage("the job is cancelled").that(r.job.isCancelled).isTrue()
+        assertWithMessage("doWork() ends by throwing a CancellationException").that(r.thrown)
+            .isInstanceOf(CancellationException::class.java)
+        assertWithMessage("no Result is returned").that(r.result).isNull()
+        assertWithMessage("entries at Log.ERROR with tag SMSBackup+").that(workerLogs(Log.ERROR)).isEmpty()
+        assertWithMessage("\"RestoreWorker: run cancelled\" at Log.INFO").that(
+            workerLogs(Log.INFO).filter { it.msg == "RestoreWorker: run cancelled" }).hasSize(1)
+    }
+
+    /** U-074: a genuine failure, exactly as before this story: the Result, the reason and the one error line. */
+    private fun assertU074FailureAsBefore(r: U074Run, reason: String, errorText: String, cause: Throwable) {
+        assertWithMessage("the job is cancelled").that(r.job.isCancelled).isFalse()
+        assertWithMessage("doWork() throws").that(r.thrown).isNull()
+        assertWithMessage("Result").that(r.result).isInstanceOf(ListenableWorker.Result.Failure::class.java)
+        assertWithMessage("failure reason").that(
+            (r.result as ListenableWorker.Result.Failure).outputData.getString(RestoreWorker.KEY_FAILURE_REASON))
+            .isEqualTo(reason)
+        val errors = workerLogs(Log.ERROR)
+        assertWithMessage("entries at Log.ERROR with tag SMSBackup+").that(errors.map { it.msg }).containsExactly(errorText)
+        assertWithMessage("class of the error line's throwable").that(errors.single().throwable?.javaClass)
+            .isEqualTo(cause.javaClass)
+        assertWithMessage("message of the error line's throwable").that(errors.single().throwable?.message)
+            .isEqualTo(cause.message)
+        assertWithMessage("entries at Log.WARN with tag SMSBackup+").that(workerLogs(Log.WARN)).isEmpty()
+        assertWithMessage("\"run cancelled\" lines").that(
+            workerLogs(Log.INFO).filter { it.msg?.endsWith(": run cancelled") == true }).isEmpty()
     }
 
     /** Counters and the transport of one U-067 IMAP restore run. */

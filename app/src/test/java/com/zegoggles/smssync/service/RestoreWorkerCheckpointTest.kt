@@ -26,6 +26,10 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.shadows.ShadowContentResolver
+import org.robolectric.shadows.ShadowLog
+import android.util.Log
+import com.google.common.truth.Truth.assertWithMessage
+import kotlinx.coroutines.CancellationException
 
 /**
  * Fault-injection tests for the durable restore checkpoint (U-016).
@@ -496,6 +500,90 @@ class RestoreWorkerCheckpointTest {
         assertThat(interceptor.seen).containsExactly(0, 1, 2, 3, 4).inOrder()
         assertThat(checkpointStore.read(workName)).isEqualTo(RestoreCheckpointStore.NO_CHECKPOINT)
         assertThat(result).isInstanceOf(ListenableWorker.Result.Success::class.java)
+    }
+
+    // -----------------------------------------------------------------------
+    // U-074 (BUG-024): what the test-facing restore loop reports when its job is cancelled,
+    // and what a real failure still reports. The outcome (Result or throwable) is recorded.
+    // -----------------------------------------------------------------------
+
+    /**
+     * C1 (AC-3): U-067's fixture, cancelled in afterInsert(2). The function ends by throwing a
+     * CancellationException and returns no value; nothing is written at error, warning or info
+     * level (it is not reached from doWork, so it writes no "run cancelled" line).
+     */
+    @Test
+    fun executeRestoreWithValues_cancelledAfterThirdInsert_endsCancelledWithoutErrorLine() = runBlocking<Unit> {
+        ShadowLog.clear()
+        val items = createSmsItems(5)
+        val workName = "test_restore_u074_cancel_mid_loop"
+        lateinit var workJob: Job
+        var result: ListenableWorker.Result? = null
+        var thrown: Throwable? = null
+        val interceptor = CancellingInterceptor(cancelAtIndex = 2) { workJob.cancel() }
+        val worker = buildWorker(interceptor = interceptor)
+
+        workJob = launch(start = CoroutineStart.LAZY) {
+            try {
+                result = worker.executeRestoreWithValues(items, 0, preferences, context, workName)
+            } catch (t: Throwable) {
+                thrown = t
+                throw t
+            }
+        }
+        workJob.join()
+
+        assertWithMessage("the job is cancelled").that(workJob.isCancelled).isTrue()
+        assertWithMessage("executeRestoreWithValues ends by throwing a CancellationException").that(thrown)
+            .isInstanceOf(CancellationException::class.java)
+        assertWithMessage("no Result is returned").that(result).isNull()
+        assertWithMessage("entries at Log.ERROR with tag SMSBackup+").that(workerLogs(Log.ERROR)).isEmpty()
+        assertWithMessage("entries at Log.WARN with tag SMSBackup+").that(workerLogs(Log.WARN)).isEmpty()
+        assertWithMessage("entries at Log.INFO with tag SMSBackup+").that(workerLogs(Log.INFO)).isEmpty()
+        assertWithMessage("rows inserted").that(countSmsRows()).isEqualTo(3)
+        assertWithMessage("checkpoint (not cleared)").that(checkpointStore.read(workName)).isEqualTo(2)
+    }
+
+    /** C2 (AC-8 (i)): a real IllegalStateException from the interceptor at index 1, with the job active, as before. */
+    @Test
+    fun executeRestoreWithValues_illegalStateFromInterceptor_notCancelled_illegalState() = runBlocking<Unit> {
+        ShadowLog.clear()
+        val items = createSmsItems(5)
+        val workName = "test_restore_u074_illegal_state"
+        val cause = IllegalStateException("u074 interceptor")
+        lateinit var workJob: Job
+        var result: ListenableWorker.Result? = null
+        var thrown: Throwable? = null
+        val interceptor = CancellingInterceptor(cancelAtIndex = 1) { throw cause }
+        val worker = buildWorker(interceptor = interceptor)
+
+        workJob = launch(start = CoroutineStart.LAZY) {
+            try {
+                result = worker.executeRestoreWithValues(items, 0, preferences, context, workName)
+            } catch (t: Throwable) {
+                thrown = t
+                throw t
+            }
+        }
+        workJob.join()
+
+        assertWithMessage("the job is cancelled").that(workJob.isCancelled).isFalse()
+        assertWithMessage("executeRestoreWithValues throws").that(thrown).isNull()
+        assertWithMessage("Result").that(result).isInstanceOf(ListenableWorker.Result.Failure::class.java)
+        assertWithMessage("failure reason").that(
+            (result as ListenableWorker.Result.Failure).outputData.getString(RestoreWorker.KEY_FAILURE_REASON))
+            .isEqualTo("illegal_state")
+        val errors = workerLogs(Log.ERROR)
+        assertWithMessage("entries at Log.ERROR with tag SMSBackup+").that(errors.map { it.msg })
+            .containsExactly("RestoreWorker.executeRestoreWithValues: IllegalStateException")
+        assertWithMessage("class of the error line's throwable").that(errors.single().throwable?.javaClass)
+            .isEqualTo(IllegalStateException::class.java)
+        assertWithMessage("message of the error line's throwable").that(errors.single().throwable?.message)
+            .isEqualTo("u074 interceptor")
+        assertWithMessage("entries at Log.WARN with tag SMSBackup+").that(workerLogs(Log.WARN)).isEmpty()
+        assertWithMessage("entries at Log.INFO with tag SMSBackup+").that(workerLogs(Log.INFO)).isEmpty()
+        assertWithMessage("rows inserted").that(countSmsRows()).isEqualTo(2)
+        assertWithMessage("checkpoint (not cleared)").that(checkpointStore.read(workName)).isEqualTo(1)
     }
 
     // -----------------------------------------------------------------------

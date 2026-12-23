@@ -1,0 +1,3 @@
+message="com.google.common.truth.AssertionErrorWithFacts: unexpected (1): 2&#10;---&#10;expected      : [3]&#10;but was       : [2, 3]"
+message="com.google.common.truth.AssertionErrorWithFacts: expected to be empty&#10;but was: [com.zegoggles.smssync.service.AppendedMessage@16abd061, com.zegoggles.smssync.service.AppendedMessage@1c563fc6]"
+message="com.google.common.truth.AssertionErrorWithFacts: unexpected (1): 3&#10;---&#10;expected      : [2]&#10;but was       : [2, 3]"

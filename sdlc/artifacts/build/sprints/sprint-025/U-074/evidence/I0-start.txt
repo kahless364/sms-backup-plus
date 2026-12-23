@@ -1,0 +1,149 @@
+$ date -u +%Y-%m-%dT%H:%M:%SZ; git rev-parse HEAD; git rev-parse --abbrev-ref HEAD
+2026-12-23T00:08:18Z
+127482b9f96aaab0acf06084844b21ce8f114af4
+sdlc/modernization-plan
+$ git merge-base --is-ancestor $PLAN_HEAD HEAD; echo "plan-head-ancestor-exit=$?"
+plan-head-ancestor-exit=0
+$ git log --oneline $PLAN_HEAD..HEAD
+127482b9 U-080 closed: reviews and QA pass; the size test takes 5 s and the full gate about a minute and a half. Sprint 024 completed
+818ebb06 U-080: the 200-backup record-size test runs on in-memory preferences (98 s -> 5 s)
+aaefb4e8 U-075 closed: reviews and QA pass; on the Android 16 emulator an automatic backup now runs with the app off screen
+a39a2ba2 U-071 plan Amendment A3 (a month of changes: no unzip, refreshed writer passes, new start state) through its re-checks
+e38da720 U-075: automatic backups no longer ask for the foreground, so they run when the app is off screen (BUG-029)
+9e9c700e U-080 plan through its gates (iteration 1 with Amendment A1)
+9d2e8273 U-079 plan through its gates (iteration 1 with Amendment A1)
+1c9149cb U-080 plan gate reports (iteration 1); U-079 plan Amendment A1
+c41e97fe U-079: plan-review report (iteration 1, PASS); the accepted limitation completed in the story
+4e2fde75 Record 30 (rulings 100 to 104): the missing unzip, the U-075 build's stops; U-080 plan; U-079 gate reports; BUG-031 item 9
+d74b77a6 U-075 plan Amendment A1 (the test builders' run attempt) with its re-check; U-079 plan, iteration 1
+e1123ecb U-079 and U-080 opened for planning
+9f59dd16 Record 29 (rulings 96 to 99); sprints revised: U-080 after U-075 in sprint 024, U-079 after U-074 in sprint 025
+d4e569a1 U-080 written (ready): the 200-backup record-size test runs on in-memory preferences (test only)
+0250461b U-079 written (ready): a binary value in an SMS row no longer stops backups (early fix for BUG-031, item 1)
+806b0f99 U-070 done: review findings, the delta review of the follow-up tests, a correction to the log; BUG-021 to review
+df78e448 Record 28 (rulings 89 to 95): U-070 through its gates; ruling 74's 'never a loss' corrected; BUG-031 item 8
+9d33d826 U-070: six follow-up tests for overlapping runs and three untested guards (code review M-2, L-3)
+5eb9dedf BUG-031 raised (ready): robustness findings of the U-070 reviews, with the orchestrator's rulings on its four questions
+87a3777d U-076 plan through its gates (iteration 1 with Amendment A1)
+13874b49 U-070: code review, security review and QA reports (all PASS); story marked done by the engine
+e28d83f9 BUG-030 raised (ready): the retry cap refuses a start after four stopped runs
+20035bfb U-070: an SMS that becomes visible after later ones were backed up is backed up, exactly once (BUG-021)
+79cb81a9 U-074 plan through its gates (iteration 1 with Amendment A1); U-076 depth-check report
+e2a9df01 Record 27 (rulings 84 to 88); plan gate reports of U-074 and U-076, iteration 1
+6739a619 Build: add eight missing checksum entries for dependency metadata (verified against Maven Central)
+708c0c40 U-074 and U-076 plans, iteration 1 (complete; gates pending)
+03a8fda0 Record 26: eight product-owner decisions of 2026-12-22; the dependency-checksum gap; rulings 80 to 83
+b51f432d Record 25: work resumed; rulings 77 to 79 (U-074 and U-076 plan drafts; a correction to the device observation record)
+$ git log --oneline $PLAN_HEAD..HEAD -- app
+818ebb06 U-080: the 200-backup record-size test runs on in-memory preferences (98 s -> 5 s)
+e38da720 U-075: automatic backups no longer ask for the foreground, so they run when the app is off screen (BUG-029)
+9d33d826 U-070: six follow-up tests for overlapping runs and three untested guards (code review M-2, L-3)
+20035bfb U-070: an SMS that becomes visible after later ones were backed up is backed up, exactly once (BUG-021)
+$ git log --oneline $PLAN_HEAD..HEAD -- gradle build.gradle settings.gradle app/build.gradle k9mail-vendored
+6739a619 Build: add eight missing checksum entries for dependency metadata (verified against Maven Central)
+$ grep -n '^status' sdlc/artifacts/build/sprints/sprint-023/U-067-*.md sdlc/artifacts/build/sprints/sprint-024/U-070-*.md sdlc/artifacts/build/sprints/sprint-024/U-075-*.md
+sdlc/artifacts/build/sprints/sprint-023/U-067-worker-cancellation-checks-use-the-running-coroutine.md:3:status: done
+sdlc/artifacts/build/sprints/sprint-024/U-070-late-visible-sms-are-backed-up.md:3:status: done
+sdlc/artifacts/build/sprints/sprint-024/U-075-automatic-backup-runs-when-the-app-is-off-screen.md:3:status: done
+$ git status --porcelain --untracked-files=all -- app k9mail-vendored build.gradle settings.gradle gradle gradle.properties gradlew gradlew.bat; echo "porcelain-end"
+porcelain-end
+$ for p in $BW $RW $KC $WF $IT $CT $FX; do echo "$(git rev-parse HEAD:$p) $(git hash-object $p) $p"; done
+3f2f0c7678fab5a7ddf5d36581f2df32cd19a643 3f2f0c7678fab5a7ddf5d36581f2df32cd19a643 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+9be01b15210508393e750136ff127cc7eed3a968 9be01b15210508393e750136ff127cc7eed3a968 app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt
+681f1dda48361223dad26cdb7a5d178840d18be5 681f1dda48361223dad26cdb7a5d178840d18be5 app/src/main/java/com/zegoggles/smssync/service/WorkManagerCancelCollector.kt
+0782f85f1b3815790ac21c87b454fe1f972a34c1 0782f85f1b3815790ac21c87b454fe1f972a34c1 app/src/main/java/com/zegoggles/smssync/service/WorkerForeground.kt
+a6da69a5c8ce9c29af3f65281d88906f5e60ca9f a6da69a5c8ce9c29af3f65281d88906f5e60ca9f app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerIntegrationTest.kt
+c4da4724688e3e36451c477fa75a50b08744afb2 c4da4724688e3e36451c477fa75a50b08744afb2 app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerCheckpointTest.kt
+e00ce4bb75d20e9b36d0c8c0b8abc03e668b91b0 e00ce4bb75d20e9b36d0c8c0b8abc03e668b91b0 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt
+$ python -I -X utf8 $TL/oldtext_check.py start; echo "oldtext-exit=$?"
+U067-S1 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt occurrences=1 expected=1
+U067-S2 app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt occurrences=1 expected=1
+U067-S3 app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt occurrences=1 expected=1
+M-L11 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt occurrences=1 expected=1
+M-L20 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt occurrences=1 expected=1
+M-L22 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt occurrences=1 expected=1
+M-L16a app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt occurrences=1 expected=1
+M-L16b app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt occurrences=1 expected=1
+FG-CATCH app/src/main/java/com/zegoggles/smssync/service/WorkerForeground.kt occurrences=1 expected=1
+FG-OUTSIDE-B app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt occurrences=1 expected=1
+FG-OUTSIDE-R app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt occurrences=1 expected=1
+TAG-B app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt occurrences=1 expected=1
+TAG-K app/src/main/java/com/zegoggles/smssync/service/WorkManagerCancelCollector.kt occurrences=1 expected=1
+REASON-B app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt occurrences=1 expected=1
+REASON-R app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt occurrences=1 expected=1
+FX-harness app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt occurrences=1 expected=1
+FX-sms app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt occurrences=1 expected=1
+FX-add app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt occurrences=1 expected=1
+FX-watermark app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt occurrences=1 expected=1
+FX-D app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt occurrences=1 expected=1
+FX-transport app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt occurrences=1 expected=1
+FX-appended app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt occurrences=1 expected=1
+FX-beforeAppend app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt occurrences=1 expected=1
+FX-append-order app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt occurrences=1 expected=1
+FX-close app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt occurrences=1 expected=1
+FX-count app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt occurrences=1 expected=1
+IT-run app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerIntegrationTest.kt occurrences=1 expected=1
+IT-onCancel app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerIntegrationTest.kt occurrences=1 expected=1
+IT-build app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerIntegrationTest.kt occurrences=1 expected=1
+IT-failing app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerIntegrationTest.kt occurrences=1 expected=1
+IT-fields app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerIntegrationTest.kt occurrences=1 expected=1
+CT-interceptor app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerCheckpointTest.kt occurrences=1 expected=1
+CT-onCancel app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerCheckpointTest.kt occurrences=1 expected=1
+CT-rows app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerCheckpointTest.kt occurrences=1 expected=1
+CT-items app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerCheckpointTest.kt occurrences=1 expected=1
+CT-build app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerCheckpointTest.kt occurrences=1 expected=1
+E-B1 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt occurrences=1 expected=1
+E-R1 app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt occurrences=1 expected=1
+E-R2 app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt occurrences=1 expected=1
+E-R3 app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt occurrences=1 expected=1
+E-R4 app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt occurrences=1 expected=1
+E-K1 app/src/main/java/com/zegoggles/smssync/service/WorkManagerCancelCollector.kt occurrences=1 expected=1
+T-I1 app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerIntegrationTest.kt occurrences=1 expected=1
+T-I2 app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerIntegrationTest.kt occurrences=1 expected=1
+T-C1 app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerCheckpointTest.kt occurrences=1 expected=1
+T-C2 app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerCheckpointTest.kt occurrences=1 expected=1
+NO-CALL-B app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt occurrences=0 expected=0
+NO-CALL-R app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt occurrences=0 expected=0
+NO-CALL-K app/src/main/java/com/zegoggles/smssync/service/WorkManagerCancelCollector.kt occurrences=0 expected=0
+NO-NEW-IT app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerIntegrationTest.kt occurrences=0 expected=0
+NO-NEW-CT app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerCheckpointTest.kt occurrences=0 expected=0
+NO-FILE app/src/main/java/com/zegoggles/smssync/service/WorkerCancellation.kt exists=False expected=False
+NO-FILE app/src/test/java/com/zegoggles/smssync/service/BackupWorkerCancelledRunTest.kt exists=False expected=False
+NO-FILE app/src/test/java/com/zegoggles/smssync/service/WorkManagerCancelCollectorTest.kt exists=False expected=False
+NO-FILE app/src/test/java/com/zegoggles/smssync/service/WorkerLogs.kt exists=False expected=False
+RESULT mode=start mismatches=0
+oldtext-exit=0
+$ grep -n -F "                currentCoroutineContext().ensureActive()" $BW
+343:                currentCoroutineContext().ensureActive()
+$ git grep -n -E "$CATCH_RE" HEAD -- app/src/main
+HEAD:app/src/main/java/com/zegoggles/smssync/App.java:235:            } catch (IllegalStateException alreadyInitialized) {
+HEAD:app/src/main/java/com/zegoggles/smssync/activity/MainViewModel.kt:262:                    try { DataType.valueOf(it) } catch (e: Exception) { null }
+HEAD:app/src/main/java/com/zegoggles/smssync/activity/auth/AccountManagerAuthActivity.java:130:                } catch (Exception e) {
+HEAD:app/src/main/java/com/zegoggles/smssync/activity/fragments/PinCertificateEnrollmentFlow.java:352:        } catch (Exception e) {
+HEAD:app/src/main/java/com/zegoggles/smssync/auth/PeopleApiContactsAdapter.java:79:        } catch (Exception e) {
+HEAD:app/src/main/java/com/zegoggles/smssync/auth/PeopleApiContactsAdapter.java:135:        } catch (Exception e) {
+HEAD:app/src/main/java/com/zegoggles/smssync/mail/BackupImapStore.java:95:            } catch (Exception e) {
+HEAD:app/src/main/java/com/zegoggles/smssync/mail/transport/K9MailTransport.java:450:                } catch (Exception e) {
+HEAD:app/src/main/java/com/zegoggles/smssync/preferences/EncryptedPrefsSecretStore.java:145:        } catch (Exception e) {
+HEAD:app/src/main/java/com/zegoggles/smssync/preferences/EncryptedPrefsSecretStore.java:253:        } catch (RuntimeException e) {
+HEAD:app/src/main/java/com/zegoggles/smssync/service/BackupCursors.java:96:            } catch (Exception e) {
+HEAD:app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java:99:        } catch (RuntimeException e) {
+HEAD:app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt:172:        } catch (e: Exception) {
+HEAD:app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt:198:        } catch (e: Exception) {
+HEAD:app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt:272:        } catch (e: IllegalStateException) {
+HEAD:app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt:348:        } catch (e: IllegalStateException) {
+HEAD:app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt:433:        } catch (e: IllegalStateException) {
+HEAD:app/src/main/java/com/zegoggles/smssync/service/WorkManagerCancelCollector.kt:53:            } catch (e: Exception) {
+HEAD:app/src/main/java/com/zegoggles/smssync/service/WorkerForeground.kt:47:    } catch (e: IllegalStateException) {
+$ git grep -n -E "rethrowIfCancelled|WorkerCancellation" HEAD -- app; echo "names-exit=$?"
+names-exit=1
+$ git grep -h "@Test" HEAD -- 'app/src/test/**/*.java' 'app/src/test/**/*.kt' | grep -c "@Test"
+845
+$ git grep -nE '^\s*@Ignore(\s|\(|$)' HEAD -- 'app/src/test/**/*.java' 'app/src/test/**/*.kt'
+HEAD:app/src/test/java/com/zegoggles/smssync/AppTest.java:13:    @Ignore @Test public void shouldGetVersionName() throws Exception {
+HEAD:app/src/test/java/com/zegoggles/smssync/preferences/AuthPreferencesTest.java:1079:    @Ignore("Robolectric 4.12.x does not shadow AndroidKeyStore JCA provider — " +
+$ grep -v '^#' gradle/gradle-daemon-jvm.properties
+toolchainVersion=25
+$ "$(command ls -d "/c/Program Files/Java/"jdk-25* | tail -1)/bin/jps.exe" -l | grep -iE "gradle"; echo "jps-gradle-end"
+jps-gradle-end
+$ git status --porcelain --untracked-files=all -- sdlc/artifacts/design sdlc/artifacts/requirements sdlc/artifacts/build/change-records | cut -c4- | while read -r p; do sha256sum "$p"; done > "$WORK/logs/others-I0.txt"; cat "$WORK/logs/others-I0.txt"

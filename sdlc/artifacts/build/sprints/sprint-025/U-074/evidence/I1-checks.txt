@@ -1,0 +1,29 @@
+$ now
+2026-12-23T00:12:34Z
+$ git hash-object $BT $KT $WL $IT $CT
+3e9d4701343cf0f1dfbb25b2cab7eaa66b32a7bb
+28229a7dacbf1a77e940acd7d00725d4fc9fc16d
+cfe7f9334f148ae34557ab8b8ca6b14c562fc836
+6d210473059a66f8909b6a3500c831c5b8507a9b
+913d33e10056378b7e07048815111d0fba2591d9
+$ grep -c "@Test" $BT $KT $IT $CT
+app/src/test/java/com/zegoggles/smssync/service/BackupWorkerCancelledRunTest.kt:7
+app/src/test/java/com/zegoggles/smssync/service/WorkManagerCancelCollectorTest.kt:2
+app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerIntegrationTest.kt:19
+app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerCheckpointTest.kt:20
+$ git diff --numstat HEAD -- app/src/test
+88	0	app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerCheckpointTest.kt
+235	0	app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerIntegrationTest.kt
+$ git diff -U0 HEAD -- $IT | grep '^@@'; git diff -U0 HEAD -- $CT | grep '^@@'
+@@ -39,0 +40,5 @@ import org.robolectric.shadows.ShadowContentResolver
+@@ -415,0 +421,230 @@ class RestoreWorkerIntegrationTest {
+@@ -28,0 +29,4 @@ import org.robolectric.shadows.ShadowContentResolver
+@@ -501,0 +506,84 @@ class RestoreWorkerCheckpointTest {
+$ git status --porcelain --untracked-files=all -- app
+ M app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerCheckpointTest.kt
+ M app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerIntegrationTest.kt
+?? app/src/test/java/com/zegoggles/smssync/service/BackupWorkerCancelledRunTest.kt
+?? app/src/test/java/com/zegoggles/smssync/service/WorkManagerCancelCollectorTest.kt
+?? app/src/test/java/com/zegoggles/smssync/service/WorkerLogs.kt
+$ git diff --quiet HEAD -- app/src/main; echo "main-clean-exit=$?"
+main-clean-exit=0

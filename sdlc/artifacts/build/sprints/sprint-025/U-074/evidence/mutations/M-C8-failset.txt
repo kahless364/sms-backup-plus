@@ -1,0 +1,4 @@
+failing WorkManagerCancelCollectorTest#collect_jobCancelledWhileWaiting_logsNothing
+run=M-C8 cases=76 failing=1 expected=1 matches=True
+missing=
+extra=

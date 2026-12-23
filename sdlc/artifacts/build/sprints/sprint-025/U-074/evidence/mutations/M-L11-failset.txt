@@ -1,0 +1,6 @@
+failing LateVisibleSmsBackupTest#ac10_deathAfterTheServerConfirmed_onlyThatMessageTwice_oneCommitPerRowCarriesBoth
+failing LateVisibleSmsBackupTest#ac9_appendFails_nothingSaved_rowsUploadedByTheNextBackup
+failing LateVisibleSmsBackupTest#ac9_cancelledDuringTheAppend_nothingSaved_rowsUploadedByTheNextBackup
+run=M-L11 cases=97 failing=3 expected=3 matches=True
+missing=
+extra=

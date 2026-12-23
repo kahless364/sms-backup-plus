@@ -1,0 +1,98 @@
+$ now
+2026-12-23T00:15:18Z
+$ python -I -X utf8 $TL/oldtext_check.py fixed; echo "oldtext-exit=$?"
+U067-S1 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt occurrences=1 expected=1
+U067-S2 app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt occurrences=1 expected=1
+U067-S3 app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt occurrences=1 expected=1
+M-L11 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt occurrences=1 expected=1
+M-L20 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt occurrences=1 expected=1
+M-L22 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt occurrences=1 expected=1
+M-L16a app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt occurrences=1 expected=1
+M-L16b app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt occurrences=1 expected=1
+FG-CATCH app/src/main/java/com/zegoggles/smssync/service/WorkerForeground.kt occurrences=1 expected=1
+FG-OUTSIDE-B app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt occurrences=1 expected=1
+FG-OUTSIDE-R app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt occurrences=1 expected=1
+TAG-B app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt occurrences=1 expected=1
+TAG-K app/src/main/java/com/zegoggles/smssync/service/WorkManagerCancelCollector.kt occurrences=1 expected=1
+REASON-B app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt occurrences=1 expected=1
+REASON-R app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt occurrences=1 expected=1
+FX-harness app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt occurrences=1 expected=1
+FX-sms app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt occurrences=1 expected=1
+FX-add app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt occurrences=1 expected=1
+FX-watermark app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt occurrences=1 expected=1
+FX-D app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt occurrences=1 expected=1
+FX-transport app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt occurrences=1 expected=1
+FX-appended app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt occurrences=1 expected=1
+FX-beforeAppend app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt occurrences=1 expected=1
+FX-append-order app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt occurrences=1 expected=1
+FX-close app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt occurrences=1 expected=1
+FX-count app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt occurrences=1 expected=1
+IT-run app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerIntegrationTest.kt occurrences=1 expected=1
+IT-onCancel app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerIntegrationTest.kt occurrences=1 expected=1
+IT-build app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerIntegrationTest.kt occurrences=1 expected=1
+IT-failing app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerIntegrationTest.kt occurrences=1 expected=1
+IT-fields app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerIntegrationTest.kt occurrences=1 expected=1
+CT-interceptor app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerCheckpointTest.kt occurrences=1 expected=1
+CT-onCancel app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerCheckpointTest.kt occurrences=1 expected=1
+CT-rows app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerCheckpointTest.kt occurrences=1 expected=1
+CT-items app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerCheckpointTest.kt occurrences=1 expected=1
+CT-build app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerCheckpointTest.kt occurrences=1 expected=1
+E-B1/M-C1 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt occurrences=1 expected=1
+E-R1/M-C2 app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt occurrences=1 expected=1
+E-R2/M-C3 app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt occurrences=1 expected=1
+E-R3/M-C4 app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt occurrences=1 expected=1
+E-R4/M-C5 app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt occurrences=1 expected=1
+E-K1/M-C8 app/src/main/java/com/zegoggles/smssync/service/WorkManagerCancelCollector.kt occurrences=1 expected=1
+CALLS-B app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt occurrences=1 expected=1
+CALLS-R app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt occurrences=4 expected=4
+CALLS-K app/src/main/java/com/zegoggles/smssync/service/WorkManagerCancelCollector.kt occurrences=1 expected=1
+INFO-B app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt occurrences=1 expected=1
+INFO-R app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt occurrences=1 expected=1
+INFO-K app/src/main/java/com/zegoggles/smssync/service/WorkManagerCancelCollector.kt occurrences=0 expected=0
+DEF app/src/main/java/com/zegoggles/smssync/service/WorkerCancellation.kt occurrences=1 expected=1
+M-C6/M-C9 app/src/main/java/com/zegoggles/smssync/service/WorkerCancellation.kt occurrences=1 expected=1
+M-C7 app/src/main/java/com/zegoggles/smssync/service/WorkerCancellation.kt occurrences=1 expected=1
+M-C10 app/src/main/java/com/zegoggles/smssync/service/WorkerCancellation.kt occurrences=1 expected=1
+M-C11 app/src/main/java/com/zegoggles/smssync/service/WorkerCancellation.kt occurrences=1 expected=1
+T-I2-new app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerIntegrationTest.kt occurrences=1 expected=1
+T-C2-new app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerCheckpointTest.kt occurrences=1 expected=1
+T-I1-new app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerIntegrationTest.kt occurrences=1 expected=1
+T-C1-new app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerCheckpointTest.kt occurrences=1 expected=1
+NEW-BT app/src/test/java/com/zegoggles/smssync/service/BackupWorkerCancelledRunTest.kt occurrences=1 expected=1
+NEW-KT app/src/test/java/com/zegoggles/smssync/service/WorkManagerCancelCollectorTest.kt occurrences=1 expected=1
+NEW-WL app/src/test/java/com/zegoggles/smssync/service/WorkerLogs.kt occurrences=1 expected=1
+RESULT mode=fixed mismatches=0
+oldtext-exit=0
+$ git hash-object $WC $BW $RW $KC
+76b4224989d70c8710c09d61784c713d9eead4c3
+523c77a11577ca976ac4c7f2f0896372c883092d
+1a6a6209d81609f4c470fa9055cf8f351da2415d
+a3b5a601aed426ff719c2f7b52c0473dda53ff29
+$ git diff --numstat HEAD -- app/src/main
+1	0	app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+4	0	app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt
+1	0	app/src/main/java/com/zegoggles/smssync/service/WorkManagerCancelCollector.kt
+$ git diff -U0 HEAD -- $BW $RW $KC | grep '^@@'
+@@ -172,0 +173 @@ class BackupWorker @AssistedInject constructor(
+@@ -198,0 +199 @@ class RestoreWorker @AssistedInject constructor(
+@@ -272,0 +274 @@ class RestoreWorker @AssistedInject constructor(
+@@ -348,0 +351 @@ class RestoreWorker @AssistedInject constructor(
+@@ -433,0 +437 @@ class RestoreWorker @AssistedInject constructor(
+@@ -53,0 +54 @@ internal object WorkManagerCancelCollector {
+$ git status --porcelain --untracked-files=all -- app/src/main
+ M app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ M app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt
+ M app/src/main/java/com/zegoggles/smssync/service/WorkManagerCancelCollector.kt
+?? app/src/main/java/com/zegoggles/smssync/service/WorkerCancellation.kt
+$ git grep -n --untracked "rethrowIfCancelled" -- app/src/main
+app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt:173:            rethrowIfCancelled(e, TAG, "BackupWorker", logCancel = true)
+app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt:199:            rethrowIfCancelled(e, TAG, "RestoreWorker", logCancel = true)
+app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt:274:            rethrowIfCancelled(e, TAG, "RestoreWorker.executeRestore")
+app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt:351:            rethrowIfCancelled(e, TAG, "RestoreWorker.runImapRestoreLoop")
+app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt:437:            rethrowIfCancelled(e, TAG, "RestoreWorker.executeRestoreWithValues")
+app/src/main/java/com/zegoggles/smssync/service/WorkManagerCancelCollector.kt:54:                rethrowIfCancelled(e, TAG, "WorkManagerCancelCollector")
+app/src/main/java/com/zegoggles/smssync/service/WorkerCancellation.kt:45:internal suspend fun rethrowIfCancelled(e: Exception, tag: String, site: String, logCancel: Boolean = false) {
+$ grep -n -F "                currentCoroutineContext().ensureActive()" $BW
+344:                currentCoroutineContext().ensureActive()
+$ tr -cd '\r' < $WC | wc -c
+0

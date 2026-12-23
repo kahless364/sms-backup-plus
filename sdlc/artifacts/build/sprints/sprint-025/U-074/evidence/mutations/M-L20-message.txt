@@ -1,0 +1,2 @@
+message="com.google.common.truth.ComparisonFailureWithFacts: value of    : iterable.size()&#10;expected    : 1&#10;but was     : 0&#10;iterable was: []"
+message="com.google.common.truth.AssertionErrorWithFacts: missing (1): 4&#10;---&#10;expected   : [4]&#10;but was    : []"

@@ -170,6 +170,7 @@ class BackupWorker @AssistedInject constructor(
             Log.w(TAG, "BackupWorker: MailException — retrying", e)
             Result.retry()
         } catch (e: Exception) {
+            rethrowIfCancelled(e, TAG, "BackupWorker", logCancel = true)
             Log.e(TAG, "BackupWorker: unrecoverable error", e)
             Result.failure(workDataOf(KEY_FAILURE_REASON to (e.message ?: "unknown")))
         }

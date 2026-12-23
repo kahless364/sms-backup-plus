@@ -51,6 +51,7 @@ internal object WorkManagerCancelCollector {
                 Log.d(TAG, "WorkManagerCancelCollector: Cancel received, cancelling $uniqueWorkName")
                 WorkManager.getInstance(context).cancelUniqueWork(uniqueWorkName)
             } catch (e: Exception) {
+                rethrowIfCancelled(e, TAG, "WorkManagerCancelCollector")
                 Log.w(TAG, "WorkManagerCancelCollector: error collecting cancel for $uniqueWorkName", e)
             }
         }

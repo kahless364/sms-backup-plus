@@ -1,0 +1,21 @@
+$ now
+2026-12-23T00:17:27Z
+$ cp $BW $RW $KC $WC "$WORK/pristine/"
+$ sha256sum $BW $RW $KC $WC $IT $CT $BT $KT $WL > "$WORK/pristine.sha256"; cat "$WORK/pristine.sha256"
+7483f52b86c75d0c4389cf5c87c90e3f179a3816b9f5c4bc6660310aa959477b *app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+c1c79f056a36e7fc96ecd65e4f82cdd2fdb481b393a4c0fec53db3dcc021a659 *app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt
+b59f6a2d87f2a06936e43b47c47000456857a88622fb9dc91202b498506e0e03 *app/src/main/java/com/zegoggles/smssync/service/WorkManagerCancelCollector.kt
+282de5135318f8a81693c2973ac130a133b2bb4b6d9b4d129e1fc8d0df994320 *app/src/main/java/com/zegoggles/smssync/service/WorkerCancellation.kt
+94e67cd7e23733e60bb07b6ee7a6caa7b9da2af7b1cbb19036e742039d247e69 *app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerIntegrationTest.kt
+18347e44d02df74040fad235abe4990402fc1841d8df07a18908d514ca20fb27 *app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerCheckpointTest.kt
+585c80dfc26d33781070c374d2b979a1aabdd7493424fef070920572cd0a85d0 *app/src/test/java/com/zegoggles/smssync/service/BackupWorkerCancelledRunTest.kt
+0c18c9320ab5acebfbbe2201fc60542b60cf33d89cf4a8510162f7a02df81c86 *app/src/test/java/com/zegoggles/smssync/service/WorkManagerCancelCollectorTest.kt
+1ba3921f58138bfff329f24b0257ac3e9f557b9cd5fbc9f91bc5907c9e6ef544 *app/src/test/java/com/zegoggles/smssync/service/WorkerLogs.kt
+$ git hash-object -w $BW $RW $KC $WC
+warning: in the working copy of 'app/src/main/java/com/zegoggles/smssync/service/WorkerCancellation.kt', LF will be replaced by CRLF the next time Git touches it
+523c77a11577ca976ac4c7f2f0896372c883092d
+1a6a6209d81609f4c470fa9055cf8f351da2415d
+a3b5a601aed426ff719c2f7b52c0473dda53ff29
+76b4224989d70c8710c09d61784c713d9eead4c3
+$ git diff HEAD -- app/src/main | git hash-object --stdin
+3fb682ce53cf2eeb06d0e7cf48d661f0e0b8e277

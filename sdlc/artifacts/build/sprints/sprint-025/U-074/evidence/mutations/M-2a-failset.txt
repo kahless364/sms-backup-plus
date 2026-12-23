@@ -1,0 +1,5 @@
+failing RestoreWorkerIntegrationTest#doWork_imapRestore_cancelledDuringSecondImport_endsCancelledWithoutErrorLine
+failing RestoreWorkerIntegrationTest#doWork_imapRestore_cancelledDuringSecondImport_stopsAtNextPass
+run=M-2a cases=76 failing=2 expected=2 matches=True
+missing=
+extra=

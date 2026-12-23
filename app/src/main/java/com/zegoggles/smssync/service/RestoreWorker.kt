@@ -196,6 +196,7 @@ class RestoreWorker @AssistedInject constructor(
             Log.w(TAG, "RestoreWorker: MailException — retrying", e)
             Result.retry()
         } catch (e: Exception) {
+            rethrowIfCancelled(e, TAG, "RestoreWorker", logCancel = true)
             Log.e(TAG, "RestoreWorker: unrecoverable error", e)
             Result.failure(workDataOf(KEY_FAILURE_REASON to (e.message ?: "unknown")))
         }
@@ -270,6 +271,7 @@ class RestoreWorker @AssistedInject constructor(
             updateAllThreadsIfAnySmsRestored(ctx)
             return Result.retry()
         } catch (e: IllegalStateException) {
+            rethrowIfCancelled(e, TAG, "RestoreWorker.executeRestore")
             Log.e(TAG, "RestoreWorker: IllegalStateException (possible memory)", e)
             return Result.failure(workDataOf(KEY_FAILURE_REASON to "illegal_state"))
         } finally {
@@ -346,6 +348,7 @@ class RestoreWorker @AssistedInject constructor(
                 PROGRESS_KEY_STATE to STATE_FINISHED
             ))
         } catch (e: IllegalStateException) {
+            rethrowIfCancelled(e, TAG, "RestoreWorker.runImapRestoreLoop")
             Log.e(TAG, "RestoreWorker: IllegalStateException (possible memory)", e)
             return Result.failure(workDataOf(KEY_FAILURE_REASON to "illegal_state"))
         }
@@ -431,6 +434,7 @@ class RestoreWorker @AssistedInject constructor(
                 PROGRESS_KEY_STATE to STATE_FINISHED
             ))
         } catch (e: IllegalStateException) {
+            rethrowIfCancelled(e, TAG, "RestoreWorker.executeRestoreWithValues")
             Log.e(TAG, "RestoreWorker.executeRestoreWithValues: IllegalStateException", e)
             return Result.failure(workDataOf(KEY_FAILURE_REASON to "illegal_state"))
         }

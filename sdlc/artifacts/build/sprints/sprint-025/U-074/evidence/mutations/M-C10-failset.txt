@@ -1,0 +1,5 @@
+failing BackupWorkerCancelledRunTest#doWork_realExceptionWhileCancelled_endsCancelledWithOneWarning
+failing RestoreWorkerIntegrationTest#doWork_imapRestore_realExceptionWhileCancelled_endsCancelledWithOneWarning
+run=M-C10 cases=76 failing=2 expected=2 matches=True
+missing=
+extra=

@@ -1,0 +1,6 @@
+failing RestoreWorkerCheckpointTest#executeRestoreWithValues_cancelledAfterThirdInsert_endsCancelledWithoutErrorLine
+failing RestoreWorkerCheckpointTest#executeRestoreWithValues_cancelledAfterThirdInsert_stopsAtNextPass
+failing RestoreWorkerCheckpointTest#executeRestoreWithValues_cancelledBeforeFirstPass_insertsNothing
+run=M-3a cases=76 failing=3 expected=3 matches=True
+missing=
+extra=
