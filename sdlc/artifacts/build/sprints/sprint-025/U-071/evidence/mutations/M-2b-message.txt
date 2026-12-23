@@ -1,0 +1,2 @@
+app/build/test-results/testDebugUnitTest/TEST-com.zegoggles.smssync.service.RestoreWorkerIntegrationTest.xml:message="com.google.common.truth.ComparisonFailureWithFacts: expected: 2&#10;but was : 4"
+app/build/test-results/testDebugUnitTest/TEST-com.zegoggles.smssync.service.RestoreWorkerIntegrationTest.xml:message="com.google.common.truth.AssertionErrorWithFacts: doWork() ends by throwing a CancellationException&#10;expected instance of: java.util.concurrent.CancellationException&#10;but was             : null"

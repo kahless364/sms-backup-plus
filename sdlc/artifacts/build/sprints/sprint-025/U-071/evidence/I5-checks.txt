@@ -1,0 +1,14 @@
+1	1	app/build.gradle
+1	1	build.gradle
+-    implementation 'org.jetbrains.kotlin:kotlin-stdlib:2.3.21'
++    implementation 'org.jetbrains.kotlin:kotlin-stdlib:2.4.21'
+-        classpath 'org.jetbrains.kotlin:kotlin-gradle-plugin:2.3.21'
++        classpath 'org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.21'
+must-not-change-end
+test-porcelain-end
+probe-present-exit=1
+test-diff-end
+f1-kc-warnings=2
+f1-coroutineContext(two workers)=0
+f1-coroutineContext(five files)=0
+f1-new3 pass=41 not-pass=0

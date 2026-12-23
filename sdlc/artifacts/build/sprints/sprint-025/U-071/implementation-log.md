@@ -633,3 +633,160 @@ Commit: `U-071 S2-I4: Hilt 2.60.1 (plugin, runtime, compiler, testing)`, 42 file
 - Gradle runs in this part: 7. The work folder holds I4's coverage report (`I4-jacoco.xml`), R8 outputs and generated sources.
 
 Next: I5 step 1 (a new session starts with 4.R; first `net "$(lastrun)"` and `base I4`)
+
+## Session C: S2-I5
+
+### Resume check (plan 4.R, 2026-12-23T03:55:15Z)
+
+- `work-exit=0`; HEAD `eddb0982`; the newest story commit is `98611c40` (I4), equal to `LAST`. One commit since, `eddb0982`, the story file only; nothing before `foreign-on-paths-end` or `porcelain-end`;
+  `vm-clean-exit=0`; two `LOCAL ADDITION` lines; no probe; no mutation log; no Gradle process at all; index clean. All eleven tool blobs equal plan 4.0's list.
+- `net "$(lastrun)"` on `I4-deps-test.log`: `net=ok exit=0`, `last-run-net-exit=0`; `again` on it: `again=yes`. `base I4`: `base-ok I4`.
+- VER(`resume-version`) 03:55:37Z, 2 s, `exit=0`, `net=ok`: Gradle 9.9.2, the Daemon JVM line citing `gradle/gradle-daemon-jvm.properties`.
+
+I4 commit: `98611c40`.
+
+### S2-I5: Kotlin 2.4.21, plugin and stdlib (AC-10) — STOPPED at CMP(5) by row D39; no commit
+
+No run carried `--refresh-dependencies`. `net=ok` after every run.
+
+| Step | Started | Duration | Result | Evidence |
+|------|---------|----------|--------|----------|
+| 1 E5.1, E5.2 | | | `build.gradle` `1 1`, `app/build.gradle` `1 1` | `I5-checks.txt` |
+| VMP 1 | 03:56Z | | `rs-ok 1`, `vm-pristine-exit=0` | |
+| VMP 2, WP(5) | 03:56:02Z | 304 s | `exit=1`, only `:app:lintDebug` failed (33 errors, 18 filtered, as before); backgrounded (row D53), notice awaited | `I5-writer.txt` |
+| VMP 3, proof | | | configuration block unchanged; 0 removed or altered; 65 added in 33 components; `proof-exit=0`; `trust=3 also-trust=0`; numstat `261 0`; now 926 components, 1,698 artifacts | `I5-vm-proof.txt`, `I5-vm-added.txt` |
+| VMP 4a | | | `cold-meta-exit=0`; `missing=1`, `unread-new=0`: only `guava-parent-33.6.0-jre.pom`, known from I4; I5 adds no gap (row D112) | `I5-cold-meta.txt` |
+| VMP 5, ENF(5) | 04:01:36Z | 22 s | `exit=0` | `I5-enforced.txt` |
+| G(5) | 04:02:07Z | 193 s | `exit=0`; 881 tests, 0 failures, 0 errors, 2 skipped; 18 floors hold; backgrounded (row D53) | `I5-gates.txt`, `I5-warnings.txt`, EV-T, EV-B |
+| UTD(5) | 04:06:00Z | 17 s | `exit=0`; the four tasks `UP-TO-DATE` | `I5-uptodate.txt` |
+| CMP(5), CK(5) | 04:06Z | | **`cov-diff-exit=1`: stop**, below | `I5-compare.txt`, `I5-checks.txt` |
+
+Not run: KC(5), DEP(5), the F-1 rule's own step 3, the six mutations, CM(5). No mutation was applied and `mutation-log.md` does not exist.
+
+**What fired (row D39, D40).** `cov-diff` prints five classes as `NEW` (`coverage-not-accepted=5`); nothing `GONE`, no `TOTAL`, `FELL`, `LINE-LOST` or `LINE-GONE`:
+
+| New class (`com/zegoggles/smssync/…`), each `NOCOUNTER` | Package's class count |
+|---------------------------------------------------------|-----------------------|
+| `FlowCollectHelper$collectAutoBackupSettings$1$invokeSuspend$$inlined$filterIsInstance$1$1` | root 14 to 15 |
+| `activity/DialogsFlowHelper$collectOAuth2Callback$1$invokeSuspend$$inlined$filterIsInstance$1$1` | `activity` 74 to 76 |
+| `activity/StatusPreferenceFlowHelper$startCollection$2$invokeSuspend$$inlined$filterIsInstance$1$1` | `activity`, the same |
+| `activity/auth/OAuth2WebAuthFlowHelper$collectBrowserAuthResult$1$1$invokeSuspend$$inlined$filterIsInstance$1$1` | `activity.auth` 15 to 16 |
+| `service/WorkManagerCancelCollector$collect$1$invokeSuspend$$inlined$filterIsInstance$1$1` | `service` 95 to 96 |
+
+Why it stops: D39 says "a class gone or new: stop (D40)", and its exceptions name only `TOTAL` and `LINE-GONE` entries. The texts on the other side: 2.9 allows at I5 a changed "class inventory" that is "explained by Kotlin only", D40 stops only on
+a change "outside what 2.9 allows", and AC-20 (d) excepts "classes the toolchain itself explains". The two readings disagree, so the decision is not the developer's.
+
+Diagnosis (from the class files of I4 and I5 and `javap`; not a passed check):
+- The compiled Kotlin class set goes from 120 to 125 files: exactly these five are new, none is gone.
+- All five have the same form of name, at the five places where the app calls `filterIsInstance` on a flow. The one that was read (`FlowCollectHelper…$1$1`) is a `ContinuationImpl` subclass that belongs to the inlined flow's own `collect` method. With 2.3.21
+  that `collect` passed the caller's continuation straight on; with 2.4.21 it is compiled as a full suspend method with its own state class. The other four were not opened.
+- They have no line counter, so every package's line total is equal and no floor moves.
+- **Established:** the five files, that the source is unchanged, and that the compiler wrote them. **Not established:** why Kotlin 2.4 no longer makes this call a tail call.
+
+**Everything else in CMP(5) holds against I4 (decides).**
+- Equal: kept names (both lists), `seeds-core` (`changed=0`: ruling 58 not needed), `usage-core`, R8 sections (`ALL EQUAL`: no exception and no jar proof needed), merged manifests (bytes too) and packaged ones, KSP list (also equal to I0), cases, totals, javap 61, 61, 52,
+  both APK entry lists, `services-pairs`; 27 manifest classes, `not-identity=0`, all ten `rules` lines `OK`, `min_api: 24`; invariants, `so=0`, nine self-mapped classes, backup descriptor `4 4 2 2`.
+- Coverage, accepted entries: `ROSE` `activity/MainViewModel` 48 to 52 of 110 and `activity/MainViewModel$observeBackupWork$1$1` 0 to 6 of 9; `LINE-GAINED` `MainViewModel.kt` `:203`-`:206`, `:209`, `:213`, `:246`, `:255`, `:256`, `:266`: the same ten lines that I4 lost, the
+  known alternation of `activity` (188 to 198 lines). `worker` 10/10 (row D60 not used).
+- Record only: class definitions 3,510 to 3,515, method ids 23,076 to 23,086; mapping lines 92,656 to 92,715; debug APK 6,447,475 to 6,483,126 bytes, release 1,965,524 to 1,966,532.
+- CK: the two edits only; nothing before `must-not-change-end` and `test-porcelain-end`; `probe-present-exit=1`.
+
+**Group review (VMP 4).** All 33 components are `org.jetbrains.kotlin`: the plugin, compiler, build tools, daemon and stdlib at 2.4.21, and seven at **2.4.0** (`kotlin-build-tools-api`, `-build-tools-cri-impl`, `-build-tools-impl`, `-compiler-embeddable`, `-compiler-runner`,
+`-daemon-client`, `-daemon-embeddable`) with `kotlin-script-runtime` 2.4.0. Origin of the 2.4.0 ones: the plugin's published source (`KotlinPluginWrapper.kt`) declares a separate configuration for its ABI validation with `strictly("2.4.0")`. The compile tasks' own
+configuration in the same file is tied to the plugin's version, so the app is compiled by 2.4.21. Inside the expected group; row D30 not used.
+
+**Finding for the plan: Kotlin 2.4.21 reports warnings differently in the gate log.** With `--warning-mode all` (G only) the raw log has **no `w: ` line at all**; each warning is a block "Problem found: Kotlin compiler: … / Location: <file>:<line>". Consequences:
+- In G(5)'s evidence a search for `^w: ` finds nothing whatever the compiler says, and `^e: ` is probably blind in the same way (not seen: there was no error). `I5-warnings.txt` keeps the first line and part of the text of each warning, but not its file.
+- The gate log also leaves warnings out: 15 "Cast is redundant" blocks, where the writer pass shows 20. It is no complete record.
+- WP(5), which has no `--warning-mode all`, prints `w: ` lines as before (31). KC(5) has no such flag either, so its greps, the F-1 one included, will probably work; that is an inference, KC(5) was not run. Before `worker-coroutineContext=0` is believed, `warnings` should be above 0.
+
+**Warnings, as far as they can be read now (WP(5)'s raw log; AC-10 (b) itself needs KC(5)).** In `app/src/main` only the two known `SmsDefaultRoleHelper.kt` deprecations (`:111`, `:116`), once per build type; no new one. **The four Risk 9 lines are gone**, and no Hilt or KSP error came (row D58 not used):
+2.4 no longer prints the notice about applying the annotation to more than the parameter. In the tests "No cast needed" now reads "Cast is redundant" (20 before in the I4 gate log, 20 now). No line names `coroutineContext`.
+
+**F-1 rule, partial view (its own step was not reached).** `git diff --stat` on `app/src/test` is empty; all 41 cases of the three NEW3 classes are `PASS` in `I5-cases.txt`; no `coroutineContext` in WP(5)'s warnings. The formal check needs KC(5).
+
+### Hand-over state of session C (stopped)
+
+- Commits: none; index clean. Rows D39 and D40 order no restore, so I5 is left in the tree, uncommitted: `build.gradle` (blob `d8500964…`), `app/build.gradle` (`071dda1c…`), `gradle/verification-metadata.xml` (`2bf410f9…`; **not equal to HEAD**), this log and 34 `I5-` evidence files (all pass
+  `scan.py`). To discard: `rs build.gradle app/build.gradle gradle/verification-metadata.xml`.
+- For a state check at the resumption: SHA-256 over the `sha256sum` list of the 34 `I5-` files (as in 4.R's `evidence` line) `e676e84f…`; the release `mapping.txt` `9319d699…`; both APKs under `app/build` equal `I5-apk.txt`. UTD(5) ran after G(5) and changed neither.
+- No mutation, no probe, no build in progress. In the tree: Gradle 9.9.2, KSP 2.3.14, AGP 9.5.2, Hilt 2.60.1, Kotlin 2.4.21. At HEAD: Kotlin 2.3.21.
+- Rows fired: D53 (twice), D112, D39/D40 (stop). Fallbacks: none (F2, F4 not triggered: no KGP, KSP or Hilt error). The lock-file rule (ruling 118) was not needed. Gradle runs in this session: 5.
+- Substitutions: the plan's blocks run from scripts generated from the committed plan (`HEAD`), because `plan.md` was being edited by the planner; the Kotlin class files, R8 outputs and generated sources of I4 and I5 are kept in the story's work folder.
+- If the five classes are accepted, WP(5), ENF(5), G(5) and UTD(5) need not run again.
+
+Next: I5 step 1, CMP(5), after the orchestrator's decision on the five new classes (rows D39, D40); then I5 step 2 (KC(5))
+
+## Session C, resumed (rulings 140 and 141; decision appendix, Record 41)
+
+### Resume check
+
+- HEAD `f4af1f12` (one commit since `eddb0982`, documents of other stories; nothing on this story's paths). The three build files have the blobs named above, index clean, no committed evidence file changed, the 34 `I5-` files still hash to `e676e84f…`, the release
+  `mapping.txt` is `9319d699…`, no build in progress. `net "$(lastrun)"` on `I5-uptodate.log`: `net=ok exit=0`. No VER run was made: the wrapper was shown in the first part, and the tree is the same.
+- CMP(5) was not executed again: its inputs are unchanged, so `I5-compare.txt` stands (it keeps `cov-diff-exit=1`); the five lines are decided here.
+
+### S2-I5, second part: CMP(5) decided by ruling 140; steps 2 to 7
+
+| Step | Started | Duration | Result | Evidence |
+|------|---------|----------|--------|----------|
+| 1 CMP(5) | | | five `NEW` classes accepted (ruling 140), below | `I5-compare.txt` |
+| 2 KC(5) | 04:10:55Z | 39 s | `exit=0`, `net=ok`; `task-line=1 task-skipped=0 warnings=2 worker-coroutineContext=0` | `I5-kotlinc.txt`, `I5-kotlinc-summary.txt` |
+| 3 F-1 rule | | | holds, below | `I5-checks.txt` |
+| 4 DEP(5) release | 04:11:54Z | 14 s | `exit=0`, `net=ok`; `TOTAL 84 MULTI 0` | `I5-deps-releaseRuntime.txt`, `…-tree.txt` |
+| 4 DEP(5) test | 04:12:11Z | 13 s | `exit=0`, `net=ok`; `TOTAL 135 MULTI 0` | (work folder; not in the commit list) |
+| 5 mutations | 04:12:52Z to 04:23:57Z | seven runs | six of six detected, below | `mutation-log.md`, `mutations/` |
+
+**Ruling 140, point by point.** The five classes are listed in the first part.
+
+| Point | Shown by |
+|-------|----------|
+| 1 compiler-generated, outer class existed | all five names end in `$invokeSuspend$$inlined$filterIsInstance$1$1`; the top-level class of each has a line in `I4-jacoco-classes.txt`, and so has the class directly around it (`NOCOUNTER …$inlined$filterIsInstance$1`) |
+| 2 no line counter | `I5-compare.txt`: `NEW NOCOUNTER <class> - -> -` five times; the same five `NOCOUNTER` lines in `I5-jacoco-classes.txt`; no `TOTAL` line |
+| 3 no source changed | `git diff --stat HEAD -- app/src/main` prints nothing |
+| 4 the compiled set | 120 class files at I4, 125 at I5; added: exactly these five; gone: 0 |
+| 5 nothing else that ruling 131 stops on | no `GONE`, `TOTAL`, `FELL`, `LINE-LOST` or `LINE-GONE` line; only the `activity` rise of the ten known lines |
+
+What they are: all five were now opened with `javap`. Each extends `kotlin.coroutines.jvm.internal.ContinuationImpl`, has a `label` field, no line-number table, and belongs to the `collect` method of the inlined flow around it: the state class of a `collect` that 2.4.21
+compiles as a full suspend method. **Why the compiler does so now is not established.**
+
+**Compiler warnings, KC(5) against KC(4) (AC-10 (b), ruling 141).** KC(5)'s raw log holds 2 `w:` lines (and no "Problem found" block), so its search is not blind. Both are known: `SmsDefaultRoleHelper.kt:111:26` and `:116:22`, deprecated `startActivityForResult`. **New: none** (no new
+debt). Gone: the four Risk 9 lines (`MainViewModel.kt:55`, `WorkManagerScheduler.kt:80`, `SharedPreferencesCheckpointStore.kt:49`, `WorkerEngineFactory.kt:61`, "currently applied to the value parameter only"). No Hilt or KSP error, so no `@param:` edit (row D58 not used).
+
+**F-1 rule (AC-10 (c), row D61 not used).** (1) `git diff --stat HEAD -- app/src/test` prints nothing. (2) KC(5) has 2 `w:` lines; `coroutineContext` count 0 for the two workers and 0 for the five files. (3) All 41 cases of the NEW3 classes `PASS` in `I5-cases.txt`.
+
+**DEP(5) against I4.** Release and test classpath: only `org.jetbrains.kotlin:kotlin-stdlib` and `:kotlin-stdlib-common` 2.3.21 to 2.4.21. The 19 S4-owned lines equal I4's and I0's (row D31 not used). Against I0 also the Hilt lines accepted at I4.
+
+**Mutations (AC-10 (d); `mutation-log.md`).**
+
+| Id | Must fail (originals) | Observed, originals | Later cases failing (expected) | Restored |
+|----|-----------------------|---------------------|--------------------------------|----------|
+| M-1a | `backupCursors_cancelledAfterSecondAppend_stopsAtNextPass` | that one (expected 2, was 4) | none (none) | 04:14:36Z, three proofs ok |
+| M-1b, first run | the same | not conclusive: infrastructure (ruling 118) | | 04:15:55Z, three proofs ok |
+| M-1b, repeat | the same | that one (2, 4) | none (none) | 04:17:08Z, three proofs ok |
+| M-2a | `doWork_imapRestore_cancelledDuringSecondImport_stopsAtNextPass` | that one (2, 4) | R1 (R1) | 04:18:47Z, three proofs ok |
+| M-2b | the same | that one (2, 4) | R1 (R1) | 04:20:20Z, three proofs ok |
+| M-3a | `executeRestoreWithValues_cancelledAfterThirdInsert_stopsAtNextPass`, `executeRestoreWithValues_cancelledBeforeFirstPass_insertsNothing` | those two (3, 5; 0, 5) | C1 (C1) | 04:22:05Z, three proofs ok |
+| M-3b | the same two | those two (3, 5; 0, 5) | C1 (C1) | 04:23:55Z, three proofs ok |
+
+Every other case passed in every conclusive run; rows D62 to D64 not used. **Ruling 118 was used once:** in the first M-1b run the class `RestoreWorkerCheckpointTest` failed as a class before any case ran, "Couldn't create lock file <home>/.robolectric-download-lock" (Access is denied). `net=ok`,
+`again=yes`; the repeat was judged alone and every class ran. No setting was changed.
+
+**Notes for the planner (ruling 141; no command and no evidence set was changed here).**
+- Of the standard set only `I<k>-warnings.txt` is built from the gate log's warning lines (filter WR). `I<k>-gates.txt` has no warning line, before or now. The error-class search for `^e: ` reads the gate log too.
+- `I4-warnings.txt`: 117 lines, 39 of them `w: ` lines with file and line number. `I5-warnings.txt`: 140 lines, no `w: ` line, 26 "Problem found: Kotlin compiler" lines without the file (the `Location:` line does not match the filter).
+- The gate log is no complete list: "Cast is redundant" appears 15 times, in the writer pass 20 times.
+- CMP does not read `warnings.txt`; the increments compared it separately and wrote the result into the log. From I5 on such a comparison is no check of compiler warnings. KC and the writer pass still print `w: ` lines. KC is planned at I4 and I5 only and covers main code only.
+
+**Must hold (AC-10):** gates green: yes. Both Kotlin lines 2.4.21: yes. F-1 rule: yes. Six mutations detected by the same named tests: yes. KSP list as I4 and I0: yes. No forced change in `app/src/main`; F2 and F4 not triggered (AC-5 "not triggered" so far).
+
+Commit: `U-071 S2-I5: Kotlin 2.4.21 (plugin and stdlib)`, 61 files listed; its id is recorded in the next entry.
+
+### Hand-over state of session C
+
+- I5 is complete. In effect: Gradle 9.9.2, KSP 2.3.14, AGP 9.5.2, Hilt 2.60.1, Kotlin 2.4.21.
+- Rows fired in this part: D39/D40 (accepted by ruling 140). Fallbacks: none. Gradle runs of session C: 15 (5 and 10; the plan's 14 and one repeat).
+- Substitutions: the scripts were generated from the committed `plan.md` of `df94dd41` (blob `7c6beb7f…`, the same at `eddb0982` and `f4af1f12`), not from the working copy the planner is editing.
+- `app/build` holds the outputs of the last mutation run (compiled from a mutated `RestoreWorker.kt`) and is no evidence; the next gate starts with `clean`. The work folder holds I5's coverage report (`I5-jacoco.xml`), R8 outputs, generated sources and Kotlin class files.
+- For the final pass (row D112): still only `guava-parent-33.6.0-jre.pom`, brought by I4.
+
+Next: I6 step 1 (a new session starts with 4.R; first `net "$(lastrun)"` and `base I5`)

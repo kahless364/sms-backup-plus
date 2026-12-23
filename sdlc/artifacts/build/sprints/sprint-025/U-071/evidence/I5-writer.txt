@@ -1,0 +1,7 @@
+Calculating task graph as configuration cache cannot be reused due to --write-verification-metadata
+case; some basic verification shows that the lint
+> Task :app:lintDebug FAILED
+> Task :app:jacocoTestCoverageVerification
+FAILURE: Build failed with an exception.
+BUILD FAILED in 5m 2s
+exit=1

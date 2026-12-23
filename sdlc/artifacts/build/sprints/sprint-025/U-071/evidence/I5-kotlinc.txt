@@ -1,0 +1,5 @@
+> Task :app:compileDebugKotlin
+w: file:///<repo>/app/src/main/java/com/zegoggles/smssync/activity/SmsDefaultRoleHelper.kt:111:26 'fun startActivityForResult(p0: Intent!, p1: Int): Unit' is deprecated. Deprecated in Java.
+w: file:///<repo>/app/src/main/java/com/zegoggles/smssync/activity/SmsDefaultRoleHelper.kt:116:22 'fun startActivityForResult(p0: Intent!, p1: Int): Unit' is deprecated. Deprecated in Java.
+BUILD SUCCESSFUL in 36s
+exit=0

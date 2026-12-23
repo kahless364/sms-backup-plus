@@ -114,7 +114,7 @@ kotlin {
 dependencies {
     // U-019: Kotlin stdlib + coroutines for SyncStateRepository / SyncEvent facade
     // U-057/U-060: kotlin-stdlib matches the Kotlin Gradle plugin (2.3.21).
-    implementation 'org.jetbrains.kotlin:kotlin-stdlib:2.3.21'
+    implementation 'org.jetbrains.kotlin:kotlin-stdlib:2.4.21'
     implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.3'
     implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3'
     // U-020: lifecycle-runtime-ktx for lifecycleScope + repeatOnLifecycle in Flow helpers.

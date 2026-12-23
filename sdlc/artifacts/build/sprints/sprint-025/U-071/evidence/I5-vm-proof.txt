@@ -1,0 +1,8 @@
+configuration block unchanged: True
+removed-or-altered entries: 0
+added entries: 65
+added components: 33
+  group org.jetbrains.kotlin: 33
+proof-exit=0
+261	0	gradle/verification-metadata.xml
+components=926 artifacts=1698 trust=3 also-trust=0
