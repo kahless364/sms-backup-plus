@@ -517,3 +517,119 @@ stop. A stop is: a lint exit code other than the expected one, a higher error to
 Commit: `U-071 S2-I3: Android Gradle Plugin 9.5.2`, 41 files listed; its id is recorded in the next entry.
 
 Next: I4 step 1
+
+### S2-I4: Hilt 2.60.1, all five coordinates (AC-9; G4)
+
+I3 commit: `077f03d56d15248bcdd02c13d7379761fc0c2ab3` (41 files staged).
+
+- Before the first edit (ruling 133), 2026-12-23T03:03:31Z: I3's coverage report is in the work folder, and the class-lines tool run on it reproduces `I3-jacoco-classes.txt` (`exit=0`). The build files equalled HEAD.
+- E4.1 to E4.5 applied: `build.gradle` `1 1`, `app/build.gradle` `4 4`.
+- **Row D102 fired (network), WP(4) first pass,** 03:03:54Z, 141 s, `exit=1`. Three tasks failed (`:app:generateDebugUnitTestLintModel`, `:app:lintAnalyzeDebugUnitTest`,
+  `:app:hiltAggregateDepsDebugUnitTest`), all with one cause: "Could not HEAD 'https://repo.maven.apache.org/maven2/org/robolectric/nativeruntime-dist-compat/1.0.17/nativeruntime-dist-compat-1.0.17.jar'. > Received
+  status code 429 from server: Too Many Requests". The artifact is Robolectric's and unchanged by this increment, so rows D27 and D35 to D59 (Hilt) are not met. The pass is incomplete and its verification file is discarded; by the row, VMP
+  runs once more from step 1, and a second failure stops.
+- **WP(4) second pass: the same failure; row D102, stop.** VMP 1 `rs-ok 1`, `vm-pristine-exit=0`; 2026-12-23T03:06:39Z, 116 s, `exit=1`; the same three tasks, the same artifact, status code 429 again. No third pass was made and
+  nothing was fetched by hand.
+- **Restored:** `rs build.gradle app/build.gradle gradle/verification-metadata.xml` gave `rs-ok 3`; the row names no state for the build files, so they were put back to the I3 commit, the increment boundary. No `I4-` evidence
+  file was written.
+
+**What the two passes showed (diagnosis only; no check of I4 is passed by it).**
+- `nativeruntime-dist-compat` 1.0.17 is a dependency of Robolectric 4.15.1 and has an entry in the verification file at HEAD. It is asked for again only because of `--refresh-dependencies` (ruling 84). It was the only
+  artifact refused, in both passes. WP(2) and WP(3) fetched it within the hour before; whether these repeated refreshes caused the limit is not known.
+- In both passes `kspDebugKotlin`, `kspReleaseKotlin`, `hiltJavaCompileDebug`, `hiltJavaCompileRelease`, `transformDebugClassesWithAsm`, `assembleDebug` and `assembleRelease` ran without an error on Hilt 2.60.1. The unit tests, lint and
+  coverage did not run.
+- The second pass's partial file held 31 added entries in 17 components (`com.google.dagger` 2.60.1; `symbol-processing-api` 2.3.7; `error_prone` 2.47.0; `guava` 33.6.0-jre; `j2objc-annotations` 3.1; `kotlin-bom` and
+  `kotlin-metadata-jvm` 2.3.21), 0 removed or altered, `also-trust=0`. It is incomplete, was discarded and is not to be used.
+
+### Hand-over state of session B, part B2 (stopped in I4 by row D102)
+
+- Commits: I3, `077f03d5`. I4 has none. `build.gradle`, `app/build.gradle` and `gradle/verification-metadata.xml` equal HEAD; index clean; no probe; no build in progress. This log is the only changed file of the story (it goes into the I4 commit).
+- In effect: Gradle 9.9.2, KSP 2.3.14, AGP 9.5.2, Kotlin 2.3.21, Hilt 2.59.2.
+- Work folder: it holds I3's coverage report, mapping and release dex. `app/build` holds outputs of the failed pass and is no evidence.
+- Rows fired since the last hand-over: D44 (accepted, ruling 134), D102 (twice; stop). Fallbacks: none. The lock-file rule was not needed. Gradle runs since then: 2.
+
+Next: I4 step 1 (E4.1 to E4.5, then VMP(4) from step 1), when the orchestrator allows another writer pass (row D102)
+
+## Session B, resumed under Amendment A6 (part B3; rulings 136, 138)
+
+**The orchestrator's decision (rows D110 and 4.R), quoted:** "Orchestrator, 2026-12-22: the two writer passes of I4 that were refused with HTTP 429 are not repeated. I4 is done again from step 1 on the I3 commit with the
+amended writer pass, which carries no forced refresh. This decision allows the first Gradle runs of session B3 although the newest earlier log shows a refusal; it allows no run with `--refresh-dependencies`."
+
+last-contact 2026-12-23T03:08:35Z
+
+(The end of the second refused pass; host `repo.maven.apache.org`, file `nativeruntime-dist-compat-1.0.17.jar`, status 429.)
+
+### Resume check (plan 4.R "Resuming in I4", 2026-12-23T03:38:51Z)
+
+- `work-exit=0`; HEAD `df94dd41`; `LAST` = `077f03d5`; the commits since are documents only; porcelain empty, `vm-clean-exit=0`, no probe, no build in progress, index clean.
+- `net "$(lastrun)"` on `I4-writer.log`: `net=REFUSED exit=1`, `net-file repo.maven.apache.org nativeruntime-dist-compat-1.0.17.jar`, `last-run-net-exit=1`: the refusal decided on above. `again` on it: `again=no REFUSED (D110, D111)`.
+- VER(`resume-version`) 03:38:56Z, 1 s, `exit=0`, `net=ok`: Gradle 9.9.2, the Daemon JVM line. `base I3`: `base-ok I3`.
+- `cold_meta.py` written; all eleven tool blobs equal plan 4.0. The raw logs of the refused passes are `I4-writer-attempt1.log` and `-attempt2.log` in the work folder.
+
+### S2-I4, done again from step 1: Hilt 2.60.1 (AC-9; G4)
+
+No run of this session carried `--refresh-dependencies`. `net=ok` after every run.
+
+| Step | Started | Duration | Result | Evidence |
+|------|---------|----------|--------|----------|
+| 1 E4.1 to E4.5 | | | `build.gradle` `1 1`, `app/build.gradle` `4 4` | `I4-checks.txt` |
+| VMP 1 | 03:39Z | | `rs-ok 1`, `vm-pristine-exit=0` | |
+| VMP 2, WP(4) | 03:39:29Z | 248 s | `exit=1`, only `:app:lintDebug` failed (33 errors, 18 filtered, as before); backgrounded (row D53), notice awaited | `I4-writer.txt` |
+| VMP 3, proof | | | configuration block unchanged; 0 removed or altered; 30 added in 16 components; `proof-exit=0`; `trust=3 also-trust=0`; numstat `122 0`; now 893 components, 1,633 artifacts | `I4-vm-proof.txt`, `I4-vm-added.txt` |
+| VMP 4a | | | `cold-meta-exit=0`; `missing=1`, `unread-new=0` (row D112, below) | `I4-cold-meta.txt` |
+| VMP 5, ENF(4) | 03:44:07Z | 17 s | `exit=0` | `I4-enforced.txt` |
+| G(4) | 03:44:36Z | 207 s | `exit=0`; 881 tests, 0 failures, 0 errors, 2 skipped; 18 floors hold; backgrounded (row D53) | `I4-gates.txt`, `I4-warnings.txt`, EV-T, EV-B |
+| 2 KC(4) | 03:49:35Z | 20 s | `exit=0`; `task-line=1 task-skipped=0 warnings=6 worker-coroutineContext=0` | `I4-kotlinc.txt`, `I4-kotlinc-summary.txt` |
+| 3 DEP(4) release | 03:50:06Z | 16 s | `exit=0`; `TOTAL 84 MULTI 0` | `I4-deps-releaseRuntime.txt`, `…-tree.txt` |
+| 3 DEP(4) test | 03:50:27Z | 13 s | `exit=0`; `TOTAL 135 MULTI 0` | (work folder; not in the commit list) |
+
+**For the final pass (row D112):** `MISSING guava-parent-33.6.0-jre.pom of com.google.guava:guava-parent:33.6.0-jre (named by com.google.guava:guava:33.6.0-jre)`, brought by I4. The second refused pass had added this very file, which shows
+the tool finding a gap that a warm pass leaves.
+
+**Group review (VMP 4).**
+
+| Group | Added | Belongs to |
+|-------|-------|-----------|
+| `com.google.dagger` (9) | `dagger`, `-compiler`, `-lint-aar`, `-spi`, `hilt-android`, `-gradle-plugin`, `-testing`, `hilt-compiler`, `hilt-core`, all 2.60.1 | the raised component |
+| `org.jetbrains.kotlin` (2) | `kotlin-metadata-jvm` 2.3.21; `kotlin-bom` 2.3.21 (`.pom` only) | expected closure; named by the POMs of `dagger-compiler` and `hilt-compiler`; the BOM by that of `hilt-android-gradle-plugin` |
+| `com.google.devtools.ksp` (1) | `symbol-processing-api` 2.3.7 | **flagged, row D30**: named by the POMs of `dagger-spi`, `dagger-compiler`, `hilt-compiler` 2.60.1. The KSP plugin stays 2.3.14 |
+| `com.google.guava` (1) | `guava` 33.6.0-jre | **flagged, row D30**: named by the same three POMs |
+| `com.google.errorprone` (2), `com.google.j2objc` (1) | 2.47.0 (`_annotations`; `_parent`, `.pom` only); 3.1 | **flagged, row D30**: named by guava 33.6.0-jre |
+
+**Comparison with I3 (decides; `I4-compare.txt`).**
+- Equal: kept names (both lists), `seeds-core` (`changed=0`, so ruling 58 was not needed), R8 sections (`ALL EQUAL`, no exception used), merged manifests (bytes too) and packaged ones, KSP list (116 files; also equal to I0), cases, totals, javap, debug entry list,
+  `services-pairs`, 27 manifest classes, `min_api: 24`; all `rules` lines `OK`; invariants, `so=0`, nine self-mapped classes and the backup descriptor `4 4 2 2` as expected.
+- **Coverage (D39, ruling 131):** `cov-diff-exit=0`, every total equal.
+  - `ROSE` 0/1 to 1/1, three generated classes: `contacts/ContactAccessor_Factory$InstanceHolder` (`:40`), `di/CheckpointModule_Companion_ProvideRestoreInsertInterceptorFactory$InstanceHolder` (`:42`),
+    `service/state/FlowSyncStateRepository_Factory$InstanceHolder` (`:40`). Cause, inferred: the component now calls these factories' `create()` (next paragraph), which was read in the release component, not in the one the tests run.
+  - `NOISE` (`activity`, 10 lines together, the limit of the known alternation; the package goes from 198 to 188 of 1,008): `MainViewModel` 52 to 48, `MainViewModel$observeBackupWork$1$1` 6 to 0; `LINE-NOISE` `MainViewModel.kt` `:203`-`:206`, `:209`, `:213`,
+    `:246`, `:255`, `:256`, `:266`.
+  - `worker` stays 10/10 (row D60 not used).
+- **APK entries (D44):** in the release APK the two obfuscated service names changed again, paired by original name: `p20` to `x20` (`MainDispatcherFactory`), `rh` to `wh` (`CoroutineExceptionHandler`); the pairs are equal. Explained by Hilt: R8, its rules and every other
+  component are the same, and the mapping gains 18 and loses 7 classes, all generated factories, component classes or `dagger.*`, so the short names shift. CMP's text says that `ENTRY` names "may change at I3 only"; the cell of 2.9 for I4 allows what Hilt
+  explains, and D44 decides by 2.9.
+- **`usage-core` (classified):** 12 lines added, 45 removed, all generated factories (`…_Factory`, `…_AssistedFactory_Impl`, `…$InstanceHolder`): members that R8 dropped before and keeps now, or the reverse. `seeds-core` is equal, so no kept seed was removed.
+- Record only: class definitions 3,499 to 3,510, method ids 23,008 to 23,076; mapping lines 92,457 to 92,656; both baseline-profile hashes changed; debug APK 6,449,147 to 6,447,475 bytes, release 1,962,840 to 1,965,524.
+
+**Finding for the orchestrator: the generated component is no longer in `fastInit` form.** In the release `DaggerApp_HiltComponents_SingletonC.java`, `SwitchingProvider` occurs 18 times at I3 and not at all at I4 (722 to 614 lines); the component now creates each factory in
+`initialize`. The number of `DoubleCheck.provider` calls is the same (8), and all tests pass. `fastInit` is a start-up optimisation, so the likely effect is slightly more work when the app starts; that was not measured. The repository does not set the
+option. By the supplement (Q-7) 2.60 had a regression with such options (issue 5203) that 2.60.1 fixes; why the form still changed is not established. The KSP list compares names only, so the plan's checks do not see this, and no row stops on it. Suggested: decide with
+IC-4 or in a later story whether the option should be set.
+
+**DEP against I0 (AC-17 (e)).** Release: only `com.google.dagger:{dagger, dagger-lint-aar, hilt-android, hilt-core}` 2.59.2 to 2.60.1; the 19 S4-owned lines are equal (row D31 not used). `project :k9mail-vendored` is now printed with quotes: Gradle's notation. Test: the same,
+`hilt-android-testing` 2.60.1, and `androidx.multidex:multidex` 2.0.1 is gone (the POM of `hilt-android-testing` named it at 2.59.2 and does not at 2.60.1).
+
+**Warnings:** no error-class item; none new and none gone against I3. The six Kotlin `w:` lines are I5's baseline.
+
+**Must hold (AC-9):** G4 green (`hiltJavaCompileDebug`, `transformDebugClassesWithAsm`, the Hilt tests): yes. R8-1 to R8-4 hold, no section changed: yes. Five identical versions (`1` and `4` lines with 2.60.1), `androidx.hilt` unchanged: yes. KSP list equal to I0, no
+difference to explain: yes. No fallback; no forced change.
+
+Commit: `U-071 S2-I4: Hilt 2.60.1 (plugin, runtime, compiler, testing)`, 42 files listed; its id is recorded in the next entry.
+
+### Hand-over state of session B
+
+- I3 and I4 are complete. In effect: Gradle 9.9.2, KSP 2.3.14, AGP 9.5.2, Hilt 2.60.1, Kotlin 2.3.21.
+- Rows fired in part B3: D110 (the earlier refusal, decided), D53 (twice), D30, D39, D44, D112. Fallbacks: none (AC-5 "not triggered" so far). The lock-file rule (ruling 118) was not needed. Substitutions: none new.
+- Gradle runs in this part: 7. The work folder holds I4's coverage report (`I4-jacoco.xml`), R8 outputs and generated sources.
+
+Next: I5 step 1 (a new session starts with 4.R; first `net "$(lastrun)"` and `base I4`)

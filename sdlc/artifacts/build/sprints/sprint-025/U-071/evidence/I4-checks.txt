@@ -1,0 +1,23 @@
+4	4	app/build.gradle
+1	1	build.gradle
+-    implementation 'com.google.dagger:hilt-android:2.59.2'
+-    ksp 'com.google.dagger:hilt-compiler:2.59.2'
++    implementation 'com.google.dagger:hilt-android:2.60.1'
++    ksp 'com.google.dagger:hilt-compiler:2.60.1'
+-    testImplementation 'com.google.dagger:hilt-android-testing:2.59.2'
+-    kspTest 'com.google.dagger:hilt-compiler:2.59.2'
++    testImplementation 'com.google.dagger:hilt-android-testing:2.60.1'
++    kspTest 'com.google.dagger:hilt-compiler:2.60.1'
+-        classpath 'com.google.dagger:hilt-android-gradle-plugin:2.59.2'
++        classpath 'com.google.dagger:hilt-android-gradle-plugin:2.60.1'
+must-not-change-end
+test-porcelain-end
+probe-present-exit=1
+hilt-2.60.1 build.gradle:1 app/build.gradle:4 
+184:    implementation 'androidx.hilt:hilt-work:1.2.0'
+185:    ksp 'androidx.hilt:hilt-compiler:1.2.0'
+ksp-files vs I0 exit=0
+> Task :app:hiltJavaCompileDebug
+> Task :app:transformDebugClassesWithAsm
+com.zegoggles.smssync.worker rule=com.zegoggles.smssync.worker* floor=0.90 10/10 ratio=1.0000 spare=1 OK
+s4-owned-versions vs I0 exit=0 lines=19

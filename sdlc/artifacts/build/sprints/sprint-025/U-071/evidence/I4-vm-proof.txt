@@ -1,0 +1,13 @@
+configuration block unchanged: True
+removed-or-altered entries: 0
+added entries: 30
+added components: 16
+  group com.google.dagger: 9
+  group com.google.devtools.ksp: 1
+  group com.google.errorprone: 2
+  group com.google.guava: 1
+  group com.google.j2objc: 1
+  group org.jetbrains.kotlin: 2
+proof-exit=0
+122	0	gradle/verification-metadata.xml
+components=893 artifacts=1633 trust=3 also-trust=0

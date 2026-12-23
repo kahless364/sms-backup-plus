@@ -18,7 +18,7 @@ buildscript {
         // U-022/U-060: Hilt Gradle plugin (must precede app/build.gradle application of
         // 'com.google.dagger.hilt.android'). Version aligned with hilt-android/hilt-compiler
         // dependencies in app/build.gradle. 2.59.x is the first Hilt line with AGP 9 support.
-        classpath 'com.google.dagger:hilt-android-gradle-plugin:2.59.2'
+        classpath 'com.google.dagger:hilt-android-gradle-plugin:2.60.1'
     }
 }
 

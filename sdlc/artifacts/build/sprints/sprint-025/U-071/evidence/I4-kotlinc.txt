@@ -1,0 +1,9 @@
+> Task :app:compileDebugKotlin
+w: file:///<repo>/app/src/main/java/com/zegoggles/smssync/activity/MainViewModel.kt:55:5 This annotation is currently applied to the value parameter only, but in the future it will also be applied to field.
+w: file:///<repo>/app/src/main/java/com/zegoggles/smssync/activity/SmsDefaultRoleHelper.kt:111:26 'fun startActivityForResult(p0: Intent!, p1: Int): Unit' is deprecated. Deprecated in Java.
+w: file:///<repo>/app/src/main/java/com/zegoggles/smssync/activity/SmsDefaultRoleHelper.kt:116:22 'fun startActivityForResult(p0: Intent!, p1: Int): Unit' is deprecated. Deprecated in Java.
+w: file:///<repo>/app/src/main/java/com/zegoggles/smssync/scheduler/WorkManagerScheduler.kt:80:5 This annotation is currently applied to the value parameter only, but in the future it will also be applied to field.
+w: file:///<repo>/app/src/main/java/com/zegoggles/smssync/service/SharedPreferencesCheckpointStore.kt:49:5 This annotation is currently applied to the value parameter only, but in the future it will also be applied to field.
+w: file:///<repo>/app/src/main/java/com/zegoggles/smssync/service/WorkerEngineFactory.kt:61:5 This annotation is currently applied to the value parameter only, but in the future it will also be applied to field.
+BUILD SUCCESSFUL in 19s
+exit=0
