@@ -6,20 +6,184 @@ gate_id: "plan-review"
 checkpoint: plan-gate
 verdict: PASS
 iteration: 3
-amendment: "A4 (delta re-check, 2026-12-22, during implementation)"
+amendment: "A5 correction (re-check, 2026-12-22, during implementation)"
 agent: "Solution Architect (separate instance, plan-review)"
-timestamp: "2026-12-23T02:01:51Z"
+timestamp: "2026-12-23T02:56:28Z"
 artifact_reviewed: "sdlc/artifacts/build/sprints/sprint-025/U-071/plan.md"
-base_commit: "9bd8f37ec54b912b336f10b2cfe332d34a494672"
+base_commit: "9a455b6bdb6ea09244f44630a47014bb6cb4925a"
 blockers: 0
-observations: 3
+observations: 2
 ---
 
 # Gate Report: gate-result — U-071
 
 ## Gate: plan-review @ plan-gate
 
-## Verdict: PASS (iteration 3, Amendment A4 delta re-check)
+## Verdict: PASS (iteration 3, A5 correction re-check)
+
+## Summary (A5 correction)
+
+I reviewed what changed between the plan I failed (`ce07c3231a7edbf6`) and the corrected one (SHA-256 prefix `6252087748286ff5`, uncommitted; HEAD `9a455b6b`). Scope is ruling 73.
+
+**Result.** B-10 is resolved, O-34 to O-38 are taken, and nothing the correction touched is broken. No blocker is open. O-39 should be corrected before the next session starts, because the plan gives two different instructions about the work folder.
+
+**What I read outside the plan and the evidence:** I2's and I3's JaCoCo reports in session B's work folder; in `app/build`, the two APKs and `mapping.txt`, hashed by the plan's own state check. Nothing was written there.
+
+### Checks
+
+**1 and 2. `cov-diff`.** The extracted tool has blob `e51fd0a265e60b93a008665d045081c5573361cd`; the other nine equal the committed files.
+
+| Case | Result |
+|------|--------|
+| real I2 and I3 | 2 `ROSE`, 2 `LINE-GAINED`, exit 0 |
+| B-10: `MainViewModel` 52 to 0, `StatusPreference` 45 to 97 | `FELL`, exit 1 |
+| two `activity` classes down 9 each, a third up 18 | 2 `FELL`, exit 1 |
+| one `activity` class down 3, another up 3 | `NOISE`, exit 0 |
+| one `activity` class down 10; down 11 | exit 0; exit 1 |
+| a `mail` class down 1 | `FELL`, exit 1 |
+| one line lost and one gained in `BackupWorker.kt`, counts equal | `LINE-LOST`, exit 1 |
+| a covered line missing from the new report | `LINE-GONE`, exit 1 |
+| a changed total together with five lines no longer run | `TOTAL`, `LINE-GONE` and five `LINE-LOST`, exit 1 |
+| no reports given; one missing | `LINES-NOT-COMPARED`, exit 1 each |
+
+**The exception in D39.**
+- **Does the tool tell the cases apart?** Yes, from the reports alone. A line still in the report but with no covered instruction is `LINE-LOST`; a line that is no longer in the report is `LINE-GONE`.
+- **Can a lost test pass as "no longer counted"?** No. A test that stops running a line leaves the line in the report. The table's case with a changed total shows it: the lost lines are printed beside the line that is gone, and they stay a stop.
+- **What the reports do not show** is why a line is gone: the compiler, a JaCoCo filter or a missing class folder. A missing class is `GONE`, which the exception does not cover. For single lines, D39 asks for an explanation by the raised component, line by line.
+- **Scope:** the exception applies where 2.9 allows a changed total "explained by" the component, that is I3 to I6 and I12. The limit to `.kt` files is written for I5. I judge it narrow enough.
+
+**3. `normalize`.** The real I0, I2 and I3 files pass with 28 sections, and I2 against I3 still ends `ALL EQUAL`. A rule between two sections, a missing end line, a header inside a section and a last section without its end line each give exit 1, and no file is written.
+
+**4. O-36 to O-38.** I3 step 1a records new I3 hashes after a repeated gate run, and D108 says so. The plan's state check, run from its text, prints nine `OK`, `committed-evidence` included. Rulings 130 and 131 are cited as made. Record 37 is not in the decision appendix yet, as you said.
+
+**5. The work folder across sessions.**
+- **If a report is missing, the plan stops** (D109). It never falls back to the class counts alone.
+- **Rebuilding it:** D109 says that a gate run at the previous commit would be needed and leaves the decision to the orchestrator. It gives no procedure. It can be done without a checkout: before the increment's edit the tree is the previous commit's; after it, `rs` on the increment's files gives that state back. EV-T must not be run for it, because it would overwrite committed evidence; only the report is copied to the work folder.
+- **The kept reports are the right ones today:** `jacoco_class_lines.py` on I2's and I3's kept reports gives the two class files in the evidence byte for byte.
+- The plan's text on this is not consistent, see O-39.
+
+**6. Breakage.** The new blob is stated in 4.0's table, in 4.0's list and in the A5 table, and in short form in I0 step 2 and 4.R; the old one appears nowhere. The I3 list says 41 files and the totals say 81 runs. Every two- and three-digit decision row that is referenced is defined, D109 included. Self-test rows 16 to 21 and, in part, 23 and 24 were re-run and match; the old modes `seeds-diff` (9 refused at I3) and `rules` (ten `OK`) behave as before.
+
+### Observations (non-blocking)
+
+**O-39 (medium): the plan gives two instructions about the work folder.**
+- **Where:** CMP (`plan.md:2247-2248`) says every later session uses the same `WORK` folder. 4.R (`:2306-2308`) still says "A new session has a new scratch folder" and that no later step reads the old one, naming CMP. 4.0 (`:1240`) places `WORK` in "the developer's own session scratch folder".
+- **Effect:** a developer who follows 4.R would stop at the first CMP on D109. That is a false stop, but it would come after a writer pass and a gate run.
+- **Fix:** in 4.0 and 4.R, say that `WORK` is the one folder used since session A, and that `<p>-jacoco.xml` in it is read by CMP. Add a check to 4.R, before any edit: the file exists, and `jacoco_class_lines.py` on it gives `$E/<p>-jacoco-classes.txt`. If not, the tree is still the previous commit's, so one gate run there makes the report again (`cp $JX $WORK/<p>-jacoco.xml`, no EV-T).
+
+**O-40 (low): `cov-diff` does not check that a report belongs to its class file.** It takes any two readable reports. The check proposed in O-39 closes this for the previous increment; EV-T writes both files of the current one together.
+
+### Not reached
+
+- Self-test rows 22 and 25 (the altered and deleted evidence file), and a full CMP(3).
+
+## Phase Completion Report (A5 correction)
+---
+story_id: "U-071"
+phase: "plan-gate/plan-review"
+verdict: "PASS"
+artifact_path: "sdlc/artifacts/build/sprints/sprint-025/U-071/plan-review.md"
+story_status: "in-progress"
+current_build_phase: "implementation"
+errors: []
+---
+
+---
+
+# Amendment A5 record (superseded by the A5 correction re-check above)
+
+## Verdict: FAIL (iteration 3, Amendment A5 delta re-check, superseded)
+
+## Summary (Amendment A5)
+
+I reviewed what changed since the plan committed with Amendment A4. The plan is uncommitted, SHA-256 prefix `ce07c3231a7edbf6`; HEAD is `9a455b6b`. Scope is ruling 73, read with rulings 130 and 131.
+
+**Result.** The analysis of I3's four stops is right: I reproduced it on the real files. Ruling 130's evidence is confirmed, and ruling 131's ground holds. One blocker: the new `cov-diff` accepts a large fall in an `activity` class when another class of that package rises. I3 itself is not affected, because no `activity` class moved, but the tool is about to be written into the evidence folder and used for every later increment.
+
+**What I read outside the plan and the evidence:** session B's work folder (I2's R8 output folder, both release dex files, both JaCoCo reports); in `app/build`, `mapping.txt`, the two APKs (hashed only) and the unit-test manifest; the cached Dagger jar. Nothing there was written. My scratch files are in my own folder.
+
+### Blocker
+
+**B-10: `cov-diff` calls a fall of any size in `activity` noise if the package's sum stays within 10.**
+- **Where:** `r8_check.py cov-diff`, `inside = abs(total(new) - total(old)) <= 10` and `elif n.startswith(act) and inside: verdict = 'NOISE'`; used by CMP for every increment (D39).
+- **Reproduced:** I2's class file with `MainViewModel` changed from 52 covered lines to 0 and `StatusPreference` from 45 to 97: both lines `NOISE`, `coverage-not-accepted=0`, exit 0.
+- **Why it blocks:** ruling 131 makes a falling covered count a stop and allows `activity` only a move of up to 10 lines. Here a class loses all its coverage and the check passes. It is a possible false pass under ruling 73.
+- **How likely:** low. I0 to I3 show no `activity` class moving at all. Outside `activity` the tool judges each class, and it is right there: a fall of 3 in one `mail` class with a rise of 3 in another gives `FELL`, exit 1.
+- **Fix:** call a class `NOISE` only if its own covered count also moved by at most 10: `elif n.startswith(act) and inside and abs(new[n][0] - old[n][0]) <= 10`. This changes the tool's blob, which the plan states in 4.0's table, 4.0's list and 4.R step 3. It should land before session B2 writes the tool.
+
+### Observations (non-blocking)
+
+**O-34 (medium): `cov-diff` does not judge an exchange of lines inside one class.** With one line of `BackupWorker.kt` lost and another gained, the class counts are equal, so nothing is counted; the two `LINE` entries are printed and the exit code is 0. The ruling speaks of counts, so this is not a blocker. The lines are printed only when both reports are in the work folder. Fix, best made together with B-10: count a `LINE … True -> False` outside `activity` as not accepted.
+
+**O-35 (low): `normalize` drops text outside a section without a word.** A rule placed between two sections, or in a section without its end line, gave `ALL EQUAL`. This is older than A5; I had not tested it before. The real I2 and I3 files have 28 headers, 28 end lines and no text outside a section, so ruling 130 (b) stands on complete files. Fix: print the number of such lines and exit 1 if it is not 0.
+
+**O-36 (low): D108's repeat of G(3) conflicts with hashes stated elsewhere.** After a new gate run, I3 step 1a still expects `f3ea219f…` and `d9276032…`, and D107 speaks only of the I2 files. Fix: say that after a repeat the two I3 hashes are recorded anew.
+
+**O-37 (low): 4.R does not check that committed evidence is unchanged.** CMP reads the `I2-*` and `I0-*` files from the working tree, but no check covers a changed one. Today `git status` shows none. Fix: add `git status --porcelain -- $E` and expect only the story's new files.
+
+**O-38 (info): rulings 130 and 131 are made.** The plan still says "proposed" or "needs the orchestrator's ruling" in 2.9 (`:888`), D39, D42, the A5 table and the Verdict. The conditions in D42 and D39 match the rulings.
+
+### Checks
+
+**1. The tool.** Extracted blob `e40f5f9bef4f33560d206510310641bcd5ed3026`, as stated; the other nine equal the plan's list and the committed files.
+- **Real files:** I2 against I3 and I0 against I3 give 28 sections, four `TRAILING-BLANKS` (appcompat, hilt-android, hilt-work, lifecycle-runtime), `ALL EQUAL`. The new tool rebuilds the committed I0 and I2 normalised files byte for byte.
+- **Is ignoring a trailing blank line safe?** Yes. Only lines without any visible character at the end of a section are left out, and no rule can be in one. What the tool does lose is O-35.
+
+| Attempt | Result |
+|---------|--------|
+| a rule added in the AGP default section | `CHANGED +1 -0`, exit 1 |
+| a rule reworded in `work-runtime` | `CHANGED +1 -1`, exit 1 |
+| a section removed | `REMOVED`, exit 1 |
+| a second section with the same key and one more rule | `ADDED … #2`, exit 1: two sections do not collapse |
+| manifest: one attribute, a byte-order mark, a space inside a tag, a lone CR, UTF-16 | each `text=different`, exit 1 |
+| seeds: an app class, a Tink class, a constructor, a method missing from the mappings, a removed line, an empty new file | each refused, exit 1 |
+| seeds: a missing dex file, a missing mapping | Python error, exit 1 |
+| seeds: I3's dex given for both builds | 8 of 9 refused, exit 1 |
+
+`same-text` reads only CR LF as LF. `seeds-listed` reads access flags and code offsets from the two `classes.dex` files named on the command line, and any error ends in exit 1.
+
+**2. Ruling 130's evidence, confirmed by me.**
+- I2's kept output gives back the committed `I2-seeds-core`, `I2-usage-core` and `I2-kept-names-all` byte for byte, and I2's dex has the class and method counts of `I2-r8.txt` (3,498 and 23,027).
+- The tool prints nine `LISTED` lines, `refused=0`, with the four hashes the plan states.
+- Independently of the tool, the SDK's `dexdump` shows the methods without code in the three classes: the same nine in both files (`u`, `t`, `B` to `H`), all `0x0401`.
+- I did not look into why R8 9.5 lists them.
+
+**3. The resumption.** I ran the state check from the plan text: eight `OK`.
+- CMP(3) reads evidence files only, and `evidence` covers all 32 of them. L(3) runs Gradle itself.
+- From `app/build` the plan still needs the mapping (hashed), the class folders and the unit-test manifest. Those two are not hashed. They are covered indirectly: sources and build files are unchanged and both APKs are still G(3)'s, so another run on this tree would produce the same content. I judge that sufficient.
+- If a check fails, D108 separates a changed tree (stop) from changed outputs (one gate run with EV-T and EV-B, then on). See O-36.
+- The verification file's difference from HEAD is an exception named for this one resumption. The general check in 4.R is unchanged.
+
+**4. I3 step 1a.** Both parts can run as written.
+- On the real unit-test manifest all six receivers count `1`, and the broadcast search at HEAD gives `sends-exit=1`. The new task `mergeDebugUnitTestManifest` is in `I3-gates.txt` and not in `I2-gates.txt`.
+- **Proves:** the app's receivers are in I3's unit-test manifest, and neither the app nor its tests send a broadcast.
+- **Does not prove:** that they were absent at I2, that Robolectric creates them from the manifest, or that no library sends one. The plan says so.
+- **Weight:** "recorded" is right. With an equal case list and equal results, no broadcast sent, and only two implicit constructors newly run, no test result changed. A test that passes for another reason is possible in theory, and R24 names it.
+
+**5. Commit list and counts.** The I3 list expands to 41 different files; the ones not yet there are the six that B2 writes. 8 + 10 + 3 + 7 + 13 + 11 + 12 + 10 = 74 runs, plus 7 resume checks = 81, in eight sessions.
+
+**6. Breakage.** Every two- and three-digit decision row that is referenced is defined, D107 and D108 included. Old modes work as before: `rules` ten `OK`, `closure` 27 and 0, `seeds-diff` 9 refused at I3, and the section-against-jar comparison gives 0 with both header forms. Self-test rows 2, 7, 8, 9 and 13 were re-run in the parts named above and match, apart from B-10, which row 8 did not cover.
+
+### Not reached
+
+- `services` with the new tool, and a full CMP(3).
+
+## Phase Completion Report (Amendment A5, superseded)
+---
+story_id: "U-071"
+phase: "plan-gate/plan-review"
+verdict: "FAIL"
+artifact_path: "sdlc/artifacts/build/sprints/sprint-025/U-071/plan-review.md"
+story_status: "in-progress"
+current_build_phase: "implementation"
+errors: []
+---
+
+---
+
+# Amendment A4 record (superseded by the Amendment A5 re-check above)
+
+## Verdict: PASS (iteration 3, Amendment A4 delta re-check, superseded)
 
 ## Summary (Amendment A4)
 
@@ -89,7 +253,7 @@ I reviewed what changed since the A3 correction I passed. The plan is uncommitte
 - The probe under Robolectric, which needs Gradle.
 - Self-test rows 4, 5 (the planner's own listing) and 8 as the planner ran them. I made my own listing, and tested a verification file with LF line ends through `rs`: `rs-ok 1`.
 
-## Phase Completion Report (Amendment A4)
+## Phase Completion Report (Amendment A4, superseded)
 ---
 story_id: "U-071"
 phase: "plan-gate/plan-review"

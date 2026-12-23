@@ -7,7 +7,7 @@ verdict: "PASS"
 agent: "Solution Architect"
 timestamp: "2026-11-21T16:01:49Z"   # iteration 3; Amendment A1 written 2026-11-21 (ruling 64)
 iteration: 3
-amendment: "A4"   # A1 (ruling 64), A2 (ruling 65), A3 (2026-12-22, after the pause), A4 (2026-12-22, during implementation)
+amendment: "A5"   # A1 (ruling 64), A2 (ruling 65), A3 (2026-12-22, after the pause), A4 and A5 (2026-12-22, during implementation)
 base_commit: "7c5e6073ebd4ddd2d9e737ded20e7c134b2fb97f"   # PLAN_HEAD of iteration 1 (U-068 S1-I6); iterations 2 and 3 re-read at 9aa6b76c and 0c99149e (build paths unchanged); the start commit is read at I0, after U-068, U-069, U-070, U-074 and the BUG-029 fix story are done
 contracts_verified:
   - CNTR-MODERNIZATION-001
@@ -15,7 +15,7 @@ contracts_verified:
   - CNTR-MODERNIZATION-003
   - CNTR-MODERNIZATION-004
   - CNTR-MODERNIZATION-005
-risks_identified: 23
+risks_identified: 24
 ---
 
 # Implementation Plan: U-071 — Build Toolchain and Test Tooling to the Latest Stable Release, One Component per Verified Increment
@@ -386,6 +386,91 @@ repository. No Gradle, network, `app/build`; the Gradle user home was read only.
 | 13 | probe, old and new text | `javac` against the android-35 jar with JUnit and Robolectric 4.15.1 | old: the log's two errors; new: compiles | lines 32 and 37 `cannot find symbol … getVersionStr()`; new: one class, no error |
 
 **Not run:** the probe under Robolectric (needs Gradle); D12 covers a failure.
+
+## Amendment A5 (2026-12-22, during implementation)
+
+Session B raised AGP to 9.5.2. The writer pass, its proof and G(3) passed; the comparison CMP(3) stopped on D41, D42, D43
+and D44. I1 and I2 are committed (`133f4eea`, `7e4c3e8c`); I3 is in the working tree, uncommitted. Read for this
+amendment: the log, the `I2-` and `I3-` evidence, and, read only, files session B kept in its work folder (I2's and I3's
+release dex, I2's R8 output folder, both JaCoCo reports).
+
+| Finding | Analysis | Change and where |
+|---------|----------|------------------|
+| **D42: nine new `seeds-core` lines** | **Newly listed, not newly kept.** The log says I2's dex was gone; the work folder still has it, with I2's `mapping.txt`. The kept I2 output gives back the committed `I2-seeds-core`, `I2-usage-core` and `I2-kept-names-all` byte for byte. All nine methods are in **both** release dex files with the same short names (`doWork` `u` and `t`; the seven getters `B` to `H`), the same flags (`0x401`, public abstract) and no code. **No keep rule names any of them**, before or after: their classes are kept by `-keep public class * extends androidx.work.ListenableWorker` (`Worker`, `CoroutineWorker`; its member part names constructors only) and `-keep class * extends androidx.room.RoomDatabase` (`WorkDatabase`). These rules are word for word those of I2 (all 28 sections equal). So the list changed with R8 (9.0.32 to 9.5.29), not with the rules or the app. **Not established:** why R8 9.5 lists them. The other nine new lines of the full list are outside the contract prefixes and were not examined | D42: an I3 condition, (a) to (d), **adopted by ruling 130 (decision appendix, Record 37)**; tool mode `seeds-listed`; I3 step 1a; D107; 2.9 |
+| **D41: merged manifests** | Line endings only: 382 and 381 CR bytes at I2, none at I3; the text is equal | `same-text` reads CRLF as LF in memory and decides; the byte result stays in the record; no evidence file is rewritten (CMP, D41, 2.9) |
+| **D43: R8 configuration** | A new header form, and one blank line at the end of four sections. No rule was added, removed or changed. The rule sections' order also changed, which the comparison never looked at | `normalize` reads both header forms; `compare` prints `TRAILING-BLANKS` (2.10, R8-6). The I3 files read `ALL EQUAL`, so ruling SC-P1 is not needed at I3 |
+| **D44 and D39: coverage rose by two lines** | `compat/MmsReceiver.java:7` and `receiver/PackageReplacedReceiver.java:15`, both class-declaration lines (the implicit constructor). No other line of 5,615 changed state, and every total is equal. U-060 recorded the same two lines being **lost** when AGP 9.0 gave Robolectric a unit-test manifest without the app's components (its log, "Exactly three lines flipped"; the third, `BackupBroadcastReceiver`, has had its own test since U-068). At I3 there is a new task `mergeDebugUnitTestManifest` (`I3-gates.txt`, not in `I2-gates.txt`), and the log read the app's six receivers in this build's unit-test manifest. **Established:** the lines, the new task, the U-060 record. **Inferred:** that Robolectric creates the receivers from the manifest again; I2's own unit-test manifest is gone | D39: a rise with equal totals is recorded, a fall or a changed total stops, **adopted by ruling 131 (Record 37) with the correction below**; tool mode `cov-diff`; D44 no longer judges coverage; I3 step 1a records the six receivers |
+| Could the rise hide a change in the tests? | The receivers now exist in Robolectric's application, so a broadcast sent in a test could reach them. Coverage would show it only for lines not run before; it cannot show a second run of a covered line. But neither the app nor its tests send a broadcast (`git grep`, exit 1), the case list and all results are equal, and no line inside a receiver method became covered. What libraries send was not searched. The new state is closer to a phone, and it is the state U-060 found before AGP 9 | R24; I3 step 1a's `sends-exit=1`; D37 for later increments |
+| Resumption | The tree is what WP(3) and G(3) ran on, so they are not repeated | 4.R "Resuming session B": nine checks, the planned exception, the tool's replacement; D108 |
+| Lint at I3 | No gap: L(3) is still to run, and I3 step 3 compares the rule ids with I0's | none |
+| Commit trailer (ruling 128) | CM step 6 stands: each session uses the trailer its own environment prescribes; the two commits of session A stay | CM step 6 |
+| Counts | 74 runs in the increments, seven resumptions: 81 runs, eight sessions (`B2` is new) | section 7 |
+| **A5 correction, 2026-12-22:** plan-review B-10 | `cov-diff` measured the 10 lines of noise on the package's sum, so a class of `activity` could lose everything if another gained | It adds up the falls only: together at most 10 lines, whatever is gained elsewhere. This is stricter than a limit per class, which would still let several classes fall by 10 each behind one rise (row 18) (4.0, D39) |
+| **A5 correction, 2026-12-22:** O-34 | Lines exchanged inside one class were printed and not judged | A covered line that turns uncovered (`LINE-LOST`) or is no longer counted (`LINE-GONE`) fails; the two reports are now required (CMP, D39, D109). Not too strict for a toolchain change, with one exception: a line the compiler no longer emits code for is accepted where 2.9 already allows a changed total, I5 above all (D39) |
+| **A5 correction, 2026-12-22:** O-35 | `normalize` dropped text outside a section without a word | It prints `OUTSIDE …`, exits 1 and writes nothing; the real I0, I2 and I3 files have no such text (2.10, D43) |
+| **A5 correction, 2026-12-22:** O-36, O-37, O-38 | Hashes after a repeated gate run; committed evidence not checked; "proposed" wording | I3 step 1a; a ninth state check, `committed-evidence` (4.R, D108); rulings 130 and 131 named as made (2.9, D39, D42, Verdict) |
+| **A5 correction, 2026-12-22:** the tool's blob | `r8_check.py` is now `e51fd0a265e60b93a008665d045081c5573361cd`; the other nine keep theirs | 4.0 (table and list), I0 step 2, 4.R step 3; I3's commit list names the same file and still has 41 files |
+
+**R8 configuration, I2 against I3, per section** (real files, the new tool): 24 `EQUAL`: `aapt:aapt_rules.txt`,
+`agp-default:proguard-android-optimize.txt`, `app:proguard-rules.pro`, `generated:proguard.txt`, the five `jar-rules:` sections
+(both `coroutines.pro`, `r8.pro`, `androidx-annotations.pro`, `protobuf.pro`), `unknown`, and `lib:` coordinatorlayout, core,
+fragment, lifecycle-viewmodel-savedstate, lifecycle-viewmodel, preference, recyclerview, room-runtime, savedstate,
+security-crypto, startup-runtime, vectordrawable-animated, versionedparcelable, work-runtime. 4 `TRAILING-BLANKS` 0 to 1:
+`lib:` appcompat, hilt-android, hilt-work, lifecycle-runtime. `ALL EQUAL`, also against I0; the ten `rules` lines `OK`.
+Rule lines that differ: none, so not even the one section allowed at I3 (`agp-default`) changed.
+
+**Other files AGP writes.** Only the merged manifests were compared as raw bytes.
+
+| File | How it reaches a comparison | Line endings matter? |
+|------|-----------------------------|----------------------|
+| `configuration.txt` | `sanitize.py` (writes LF), then `normalize` | no |
+| `mapping.txt` | `grep -o` of the names; `closure`, `services`, `seeds-listed` strip CR | no; its three header lines are only recorded |
+| `seeds.txt`, `usage.txt` | `core` strips CR | no |
+| lint report, JaCoCo and JUnit XML | parsed as XML | no |
+| packaged manifests, backup descriptor | text printed by the SDK's `aapt2` 36.0.0, which AGP does not change | no |
+| KSP file list, entry lists | names only | no |
+
+**Self-test (ruling 73).** Git Bash; scripts in a scratch folder behind the directory guard. "Real" is the evidence in the
+repository and the files kept in session B's work folder.
+
+| # | Command | Input | Expected | Observed |
+|---|---------|-------|----------|----------|
+| 1 | `normalize`, old header form | real I2 | the committed file | byte-equal |
+| 2 | `normalize`, `compare` | real I2, I3 (and I0, I3) | no rule differs | 28 keys; 24 `EQUAL`, 4 `TRAILING-BLANKS`, `ALL EQUAL`, exit 0; the same against I0 |
+| 3 | `compare`, one rule line added in the allowed section | altered I3 | `CHANGED`, only `agp-default` | `CHANGED +1 -0`, exit 1; D43 then judges the section |
+| 4 | the same, a rule reworded in `lib:work-runtime` | altered I3 | `CHANGED` there | `CHANGED +1 -1` |
+| 5 | the same, a section removed; a blank line inside a section | altered I3 | `REMOVED`; `CHANGED` | `REMOVED lib:room-runtime…`; `CHANGED +0 -0` |
+| 6 | the same, both header forms in one file | I3 with one section in I2's form | `ALL EQUAL` | `ALL EQUAL` |
+| 7 | `same-text` | real I2 and I3, both types; I0 and I2; one attribute changed; two empty files | 0, 0; 0; 1; 1 | as expected; `bytes=different text=equal` for I3 |
+| 8 | `cov-diff` | real I2 and I3; the two exchanged; a total changed; a class removed; `activity` down 9, down 14 | 2 `ROSE`, 0; 2 `FELL`, 1; `TOTAL`; `GONE`; `NOISE`; `FELL` | as expected; two `LINE` entries |
+| 9 | `seeds-listed` | real I2 and I3 (`I2 mapping 189d9a3a…`, `I2 dex 888414dd…`, `I3 mapping f3ea219f…`, `I3 dex d9276032…`) | exactly the nine | nine `LISTED`, `refused=0`, exit 0 |
+| 10 | the same | no change; a line removed; added lines: an app class, a Tink class, a method that is not abstract, a constructor, a class line, an unknown method, an abstract method that R8 removed | 0; refused each | 0; each `REFUSED` with its reason, exit 1 |
+| 11 | how it tells abstract | access flags and code offset read from the dex | | `getForegroundInfo` (0x1, code) refused as "not abstract" |
+| 12 | `rules`, `closure`, `services`, `seeds-diff`, `core`, `section`, `zip-read` | real or earlier inputs | as before | ten `OK`; 27 and 0; as before; `section-equals-jar-exit=0` |
+| 13 | 4.R state check, from this text | scratch clone with the two changed files and the 32 evidence files; then one thing altered at a time (`build.gradle`, `app/build.gradle`, an evidence file, an extra evidence file, a staged file, the mapping) | `OK`; the matching `FAIL` | six `OK`; each change found. The two APK lines were tested with stand-in files only (equal: `OK`; different: `FAIL`), because G(3)'s own APKs were not read |
+| 14 | I3 step 1a, from this text | the real files, with a constructed unit-test manifest | nine `LISTED`; six `=1`; `sends-exit=1` | as expected; the real unit-test manifest was not read |
+| 15 | the two CMP additions, from this text | the same clone, where git had turned I2's files fully to CRLF | text equal; `cov-diff-exit=0` | as expected: a fresh checkout cannot make `same-text` stop falsely |
+
+Rows 16 to 25: the A5 correction, with the corrected tool. "Real" as above; the constructed cases are altered copies of I2's
+class file and JaCoCo report. Rows 2, 8 and 9 were run again with it and give the same results (in row 8 the `LINE` entries are
+now called `LINE-GAINED`; the exchanged pair adds two `LINE-LOST`).
+
+| # | Command | Input | Expected | Observed |
+|---|---------|-------|----------|----------|
+| 16 | `cov-diff` | real I2 and I3 | the two rises accepted | 2 `ROSE`, 2 `LINE-GAINED`, exit 0 |
+| 17 | the reviewer's B-10 case | `MainViewModel` 52 to 0, `StatusPreference` 45 to 97 | stop | `FELL` and `ROSE`, exit 1 |
+| 18 | falls hidden by a rise | two `activity` classes down 9 each, a third up 18 | stop | two `FELL`, exit 1 |
+| 19 | a small fall, equal sum | `MainViewModel` down 3, `StatusPreference` up 3 | noise, recorded | `NOISE` and `ROSE`, exit 0 |
+| 20 | a fall outside `activity` | `BootReceiver` 8 to 5 | stop | `FELL`, exit 1 |
+| 21 | O-34: a rise and a fall in one class | `BackupWorker.kt`, one line lost, one gained; a covered line removed from the report | stop; stop | `LINE-LOST` and `LINE-GAINED`, exit 1; `LINE-GONE`, exit 1 |
+| 22 | the same in `activity` | 3 lost and 3 gained; 11 lost and 11 gained | noise; stop | 3 `LINE-NOISE`, exit 0; 11 `LINE-LOST`, exit 1 |
+| 23 | reports missing | none given; a missing file; an empty report | stop | `LINES-NOT-COMPARED`, exit 1, twice; exit 1 |
+| 24 | `normalize`, text outside | real I0, I2, I3; a rule between two sections; a rule before the first; blank lines between; no end line; a header inside a section | 0, 0, 0; 1; 1; 0; 1; 1 | as expected; I0 and I2 byte-equal to the committed files; no file written in the four failing cases |
+| 25 | 4.R state check, from this text | scratch clone; then a committed `I2-` file altered; one deleted | `OK`; `FAIL` | `committed-evidence` `OK`; `FAIL` both times |
+
+Listed under `app/build`: the folders `mapping/release`, `apk/release`, `intermediates`, `packaged_manifests` and
+`unit_test_config_directory`. Beyond listing, four R8 output files there were hashed once (not opened otherwise): they equal the
+copies in the work folder.
 
 ## 0. Binding Inputs
 
@@ -819,10 +904,10 @@ stop unless the cell names it.
 
 | Check | I1 | I2 | I3 | I4 | I5 | I6 | I7 | I8–I11 | I12 | I14 |
 |-------|----|----|----|----|----|----|----|--------|-----|-----|
-| Merged and packaged manifests (normalised), invariants, backup descriptor | = | = | = | = | = | = | = | = | = | = |
+| Merged manifests (as text, line endings aside: Amendment A5) and packaged manifests (normalised), invariants, backup descriptor | = | = | = | = | = | = | = | = | = | = |
 | R8-1 kept names (4 prefixes) | = | = | = | = | = | = | = | = | = | = |
 | R8-1 kept names (all); R8-2 closure (`not-identity=0`; `manifest-classes-in-mapping` = `<p>`) | = ; OK | = ; OK | = or traced (2.10); OK | = or traced; OK | = or traced; OK | = or traced; OK | = ; OK | = ; OK | = ; OK | = ; OK |
-| R8-3 `seeds-core` (`usage-core` classified) | = | = | = (a difference stops for the orchestrator, ruling 58 does not cover I3) | = `<p>`, or accepted under ruling 58 (Hilt/Dagger patterns) | = `<p>`, or accepted under ruling 58 (Kotlin compiler-generated members) | = `<p>`, or accepted under ruling 58 (Hilt/Dagger patterns) | = | = | = | = |
+| R8-3 `seeds-core` (`usage-core` classified) | = | = | = `<p>`, or accepted under D42's I3 condition (Amendment A5, ruling 130; ruling 58 does not cover I3) | = `<p>`, or accepted under ruling 58 (Hilt/Dagger patterns) | = `<p>`, or accepted under ruling 58 (Kotlin compiler-generated members) | = `<p>`, or accepted under ruling 58 (Hilt/Dagger patterns) | = | = | = | = |
 | R8-4 contract-bearing rules | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK |
 | R8-5/R8-6 normalised `configuration.txt` sections | = | = | = `<p>`, or accepted under SC-P1 in `agp-default:proguard-android-optimize.txt` only | … in `lib:hilt-android/proguard.txt` or Dagger's `jar-rules:…/r8/r8.pro` | … in a `jar-rules:` section changed or added from the Kotlin stdlib jar | … in `lib:hilt-work/proguard.txt` or a section from an androidx.hilt 1.4.0 artifact | = | = | = | = |
 | `mapping.txt` header: `# min_api` / `# compiler_version` | 24 / = | 24 / = | 24 / changes (new R8 with AGP 9.5.2; recorded) | 24 / = | 24 / = | 24 / = | 24 / = | 24 / = | 24 / = | 24 / = |
@@ -941,7 +1026,14 @@ all from the release build's own outputs (`app/build/outputs/mapping/release/`; 
 - **R8-6 Header normalisation.** `r8_check.py normalize` reduces each section header to `<kind>:<artifact without
   version>` (`aapt`, `agp-default`, `app`, `generated`, `lib:<artifact>/<file>`, `jar-rules:<path>`, `unknown`), dropping
   the Gradle version, the transform hash and the version; sections are sorted by key; the raw `configuration.txt` is
-  kept as evidence. On U-068's I0 and I5 files the two normalised forms are equal (L26).
+  kept as evidence. On U-068's I0 and I5 files the two normalised forms are equal (L26). **Amendment A5:** AGP 9.5.2 writes
+  `<coordinate or label> (extracted file: <path>)` in place of the path, and its library paths no longer name the library;
+  the tool takes the name from the coordinate and gives the same keys for both forms. Blank lines at the *end* of a section
+  are separators, not rules: a section that differs only there is printed as `TRAILING-BLANKS` with both counts and is not
+  counted. This is narrower than the blank-line fallback above (which serves the jar proof): a blank line that moves inside
+  a section is still `CHANGED` and stops. The order of the sections differs too (the aapt rules moved to the end); it is not
+  compared, before or now, because the keys are sorted. Text outside a section (not blank), a header inside a section and a section without its end
+  line are printed as `OUTSIDE …`; `normalize` then exits 1 and writes no file, so every later comparison fails too (row D43).
 
 **Ruling SC-P1 applied (D43):** a section difference is accepted and recorded when R8-1's four-prefix set equals `<p>`
 and every added or removed rule lies in the section R8-5 allows for this increment (its source named in the log, rule
@@ -1189,7 +1281,7 @@ written into a repository file (evidence says "the work folder", "the SDK", "the
 | `cov_floors.py` | this plan (tested on the current report: `RULES 18`) | per-package ratio against every floor, spare lines (AC-20 (b)) |
 | `jacoco_class_lines.py` | this plan (tested on the current report) | per-class covered/total and classes without a counter (AC-14, AC-20 (d)) |
 | `scan.py` | the detection rules of U-063's `sanitize.py` (IC-8), one process for many files (tested on U-067/U-068 evidence: no false hit) | hygiene check of every evidence file before `git add` |
-| `r8_check.py` | this plan, iteration 2 (contract-verification R8-1 to R8-6; tested on U-068's `I0`/`I5-configuration.txt` and the current release outputs, L26) | header normalisation, section comparison, contract-bearing rules, manifest closure, contract-prefix seeds and usage; archive listing and reading (`zip-list`, `zip-read`, Amendment A3). Blob of the embedded text (LF, `git hash-object --no-filters`): `dd7f88787e3694f22d730f37f4d41f72e4d26a8b`; I0 step 2 checks it |
+| `r8_check.py` | this plan, iteration 2 (contract-verification R8-1 to R8-6; tested on U-068's `I0`/`I5-configuration.txt` and the current release outputs, L26) | header normalisation, section comparison, contract-bearing rules, manifest closure, contract-prefix seeds and usage; archive listing and reading (`zip-list`, `zip-read`, Amendment A3). AGP 9.5's section headers, `same-text`, `cov-diff`, `seeds-listed` (Amendment A5). Blob of the embedded text (LF, `git hash-object --no-filters`): `e51fd0a265e60b93a008665d045081c5573361cd`; checked when it is written (4.R, "Resuming session B") |
 | `dist_proof.py` | this plan, Amendment A4 (tested on the committed jar and the installed 9.9.2) | I1 step 4: the wrapper jar refuses a wrong checksum before unpacking; the recorded download and its marker belong together |
 | `U071ProviderProbeTest.java.txt` | this plan (U-063 IC-11 form; text corrected by Amendment A4) | the throwaway probe source (4.P); a `.txt` so it is never compiled where it is stored |
 | `sanitize.py`, `junit_totals.py`, `junit_cases.py`, `jacoco_pkgs.py` | U-063 (`$T`, read-only) | log filtering with machine details replaced; XML totals; full case list; package ratios |
@@ -1200,7 +1292,8 @@ their blob, the probe changes, `dist_proof.py` is new:
 `oldtext_check.py` `45d0b0b007b02705b65e9165e0abbdd9de7854ac`; `gradlew_block.py` `734258e33ceb7bceb9b13f948df307210eb2217c`;
 `vm_proof.py` `4af9b32aa1c860a9d9706a2c3b6e8ed5eef05278`; `deps_resolved.py` `aa71a23d3aaa5d52e0d381cf7913666d93d31e25`;
 `cov_floors.py` `7af8647c9bef62c1d6d5975c658a601d8aa77ee5`; `jacoco_class_lines.py` `6c8679cd79ce3129161da11e2aa15702236caa32`;
-`scan.py` `e505d41313a5ef252a9ff004be4dc6d11abdf10c`; `r8_check.py` `dd7f88787e3694f22d730f37f4d41f72e4d26a8b`;
+`scan.py` `e505d41313a5ef252a9ff004be4dc6d11abdf10c`; `r8_check.py` `e51fd0a265e60b93a008665d045081c5573361cd`
+(Amendment A5, committed with I3; the I1 and I2 commits hold `dd7f88787e3694f22d730f37f4d41f72e4d26a8b`; the other nine keep theirs);
 **new** `dist_proof.py` `9948d20580ff7729145509bc74f22dba3424ce46`; **changed** `U071ProviderProbeTest.java.txt`
 `8e1c628f0ce9f0b0ed10c53ecb30d7e2a23824c4` (was `adfeb74285d2833a36ed3b62d0ad66fa093f2cfb`).
 
@@ -1504,6 +1597,13 @@ sys.exit(rc)
   python -I -X utf8 r8_check.py zip-list <archive> <out>               Amendment A3: entry names, one per line, byte order, LF
   python -I -X utf8 r8_check.py zip-read <archive> <entry or pattern> <out>   Amendment A3: the entry's bytes unchanged; for
         a pattern ('*') all matching entries in archive order, one after the other; exit 1 and no output file if none matches
+  python -I -X utf8 r8_check.py same-text <old> <new>                  Amendment A5: equal once CRLF is read as LF (in memory);
+        the byte result is printed too
+  python -I -X utf8 r8_check.py cov-diff <old jacoco-classes> <new jacoco-classes> <old jacoco.xml> <new jacoco.xml>
+        Amendment A5: FELL, TOTAL, GONE, NEW, LINE-LOST and LINE-GONE fail, and so do missing reports; ROSE is recorded; in
+        activity, falls (and lost lines) of together at most 10 are NOISE
+  python -I -X utf8 r8_check.py seeds-listed <old seeds-core> <new seeds-core> <old mapping> <new mapping> <old dex> <new dex>
+        Amendment A5, I3 only: every changed line must be an added abstract method that both release builds contain alike
 Exit 1 when a check fails (compare: when any key is not EQUAL; seeds-diff: when any line is not MATCH)."""
 import fnmatch, os, re, sys, zipfile
 PREFIXES = ('com.zegoggles.smssync.', 'androidx.work.', 'com.google.crypto.tink.', 'androidx.core.app.CoreComponentFactory',
@@ -1512,6 +1612,12 @@ HEAD = '# The proguard configuration file for the following section is '
 END = '# End of content from '
 def key(path):
     p = path.strip().replace('\\', '/')
+    m = re.match(r'^(.*?) \(extracted file: (.+)\)$', p)   # AGP 9.5's header: <coordinate or label> (extracted file: <path>)
+    if m:
+        lib = re.match(r'^[\w.\-]+:([\w.\-]+):[\w.\-]+$', m.group(1))
+        if lib and m.group(2).split('/')[-2:-1] == ['transformed']:   # the path no longer names the library
+            return 'lib:' + lib.group(1) + '/' + m.group(2).rsplit('/', 1)[-1]
+        p = m.group(2)
     if p == '<unknown>':
         return 'unknown'
     name = p.rsplit('/', 1)[-1]
@@ -1531,16 +1637,22 @@ def key(path):
         return 'lib:' + re.sub(r'-\d[\w.\-]*$', '', m.group(1)) + '/' + m.group(2)
     return 'other:' + name
 def sections(path):
-    out, cur, body = [], None, []
-    for raw in open(path, encoding='utf-8', errors='replace'):
+    out, stray, cur, body = [], [], None, []
+    for n, raw in enumerate(open(path, encoding='utf-8', errors='replace'), 1):
         line = raw.rstrip('\r\n')
         if line.startswith(HEAD):
+            if cur is not None: stray.append(f'line {n}: a header inside {cur}')
             cur, body = key(line[len(HEAD):]), []
-        elif line.startswith(END) and cur is not None:
-            out.append((cur, body)); cur = None
+        elif line.startswith(END):
+            if cur is None: stray.append(f'line {n}: an end line without a header')
+            else: out.append((cur, body))
+            cur = None
         elif cur is not None:
             body.append(line)
-    return out
+        elif line.strip():
+            stray.append(f'line {n}: {line}')
+    if cur is not None: stray.append(f'end of file: {cur} has no end line')
+    return out, stray
 def read_norm(path):
     d, cur = {}, None
     for raw in open(path, encoding='utf-8'):
@@ -1550,9 +1662,56 @@ def read_norm(path):
         elif cur is not None:
             d[cur].append(line)
     return d
+def trim(lines):
+    n = len(lines)
+    while n and not lines[n - 1].strip(): n -= 1
+    return lines[:n]
+def read_map(path):
+    cls, mem, cur = {}, {}, None
+    for raw in open(path, encoding='utf-8', errors='replace'):
+        line = raw.rstrip('\r\n')
+        m = re.match(r'^(\S+) -> (\S+):$', line)
+        if m:
+            cur = m.group(1); cls[cur] = m.group(2); continue
+        m = re.match(r'^\s+(?:\d+:\d+:)?(\S+ [^\s(]+\([^)]*\))(?::\d+){0,2} -> (\S+)$', line)
+        if m and cur: mem.setdefault((cur, m.group(1)), set()).add(m.group(2))
+    return cls, mem
+def dex_methods(path):
+    d = open(path, 'rb').read()
+    u = lambda o: int.from_bytes(d[o:o + 4], 'little')
+    h = lambda o: int.from_bytes(d[o:o + 2], 'little')
+    def leb(o):
+        r = s = 0
+        while True:
+            b = d[o]; o += 1; r |= (b & 127) << s; s += 7
+            if b < 128: return r, o
+    def string(i):
+        o = u(u(60) + 4 * i); _, o = leb(o); return d[o:d.index(b'\0', o)].decode('utf-8', 'replace')
+    typ = lambda i: string(u(u(68) + 4 * i))
+    def proto(i):
+        o = u(76) + 12 * i; par = u(o + 8)
+        return '(' + ''.join(typ(h(par + 4 + 2 * k)) for k in range(u(par) if par else 0)) + ')' + typ(u(o + 4))
+    out = {}
+    for i in range(u(96)):
+        base = u(100) + 32 * i; o = u(base + 24)
+        if not o: continue
+        n = []
+        for _ in range(4):
+            v, o = leb(o); n.append(v)
+        for _ in range(n[0] + n[1]): _, o = leb(o); _, o = leb(o)
+        for count in n[2:]:
+            idx = 0
+            for _ in range(count):
+                diff, o = leb(o); acc, o = leb(o); code, o = leb(o); idx += diff
+                q = u(92) + 8 * idx
+                out[(typ(u(base)), string(u(q + 4)) + proto(h(q + 2)))] = (acc, code != 0)
+    return out
 mode = sys.argv[1]
 if mode == 'normalize':
-    secs = sections(sys.argv[2])
+    secs, stray = sections(sys.argv[2])
+    if stray:
+        for s in stray: print('OUTSIDE', s)
+        sys.exit(f'outside={len(stray)}: text outside a section; nothing written')
     seen = {}
     with open(sys.argv[3], 'w', encoding='utf-8') as f:
         for k, body in sorted(secs, key=lambda s: s[0]):
@@ -1567,6 +1726,7 @@ if mode == 'compare':
         if k not in b: print('REMOVED', k); bad += 1
         elif k not in a: print('ADDED', k); bad += 1
         elif a[k] == b[k]: print('EQUAL', k)
+        elif trim(a[k]) == trim(b[k]): print('TRAILING-BLANKS', k, len(a[k]) - len(trim(a[k])), '->', len(b[k]) - len(trim(b[k])))
         else:
             add = sum(1 for x in b[k] if x not in a[k]); rem = sum(1 for x in a[k] if x not in b[k])
             print(f'CHANGED +{add} -{rem}', k); bad += 1
@@ -1716,6 +1876,90 @@ if mode == 'zip-read':
     open(sys.argv[4], 'wb').write(data)
     print(f'entries-read={len(hit)} bytes={len(data)}')
     sys.exit(0)
+if mode == 'same-text':
+    a, b = (open(p, 'rb').read() for p in sys.argv[2:4])
+    x, y = a.replace(b'\r\n', b'\n'), b.replace(b'\r\n', b'\n')
+    print(f"bytes={'equal' if a == b else 'different'} text={'equal' if x == y else 'different'} "
+          f"cr={a.count(bytes([13]))}/{b.count(bytes([13]))} lines={x.count(bytes([10]))}/{y.count(bytes([10]))}")
+    sys.exit(0 if x == y and x else 1)
+if mode == 'cov-diff':
+    def rows(path):
+        r = {}
+        for line in open(path, encoding='utf-8').read().splitlines():
+            n, _, v = line.rpartition(' ')
+            if line.startswith('NOCOUNTER '): r[line] = None
+            else: r[n] = tuple(map(int, v.split('/')))
+        return r
+    old, new = rows(sys.argv[2]), rows(sys.argv[3])
+    act = 'com/zegoggles/smssync/activity/'
+    falls = sum(max(0, v[0] - new[n][0]) for n, v in old.items() if v and new.get(n) and n.startswith(act))
+    bad = 0 if old and new else 1
+    for n in sorted(set(old) | set(new)):
+        if n not in new: verdict = 'GONE'
+        elif n not in old: verdict = 'NEW'
+        elif old[n] == new[n]: continue
+        elif old[n][1] != new[n][1]: verdict = 'TOTAL'
+        elif new[n][0] > old[n][0]: verdict = 'ROSE'
+        else: verdict = 'NOISE' if n.startswith(act) and falls <= 10 else 'FELL'   # the known alternation (plan 2.6)
+        bad += verdict not in ('ROSE', 'NOISE')
+        show = lambda v: '-' if v is None else f'{v[0]}/{v[1]}'
+        print(verdict, n, show(old.get(n)), '->', show(new.get(n)))
+    if len(sys.argv) < 6 or not all(os.path.isfile(p) for p in sys.argv[4:6]):
+        print('LINES-NOT-COMPARED: a jacoco.xml is missing'); bad += 1
+    else:
+        import xml.etree.ElementTree as ET
+        def hit(path):
+            return {(p.get('name'), s.get('name'), int(l.get('nr'))): int(l.get('ci')) > 0
+                    for p in ET.parse(path).getroot().iter('package') for s in p.findall('sourcefile') for l in s.findall('line')}
+        x, y = hit(sys.argv[4]), hit(sys.argv[5])
+        bad += not x or not y
+        inact = lambda k: k[0].startswith(act.rstrip('/'))
+        lost = sum(1 for k in x if inact(k) and x[k] and y.get(k) is False)
+        for k in sorted(set(x) | set(y)):
+            o, w = x.get(k), y.get(k)
+            if o == w: continue
+            if o and w is False: verdict = 'LINE-NOISE' if inact(k) and lost <= 10 else 'LINE-LOST'
+            elif o: verdict = 'LINE-GONE'                       # a covered line the report no longer counts
+            else: verdict = 'LINE-GAINED' if w else 'LINE-UNCOVERED-MOVED'
+            bad += verdict in ('LINE-LOST', 'LINE-GONE')
+            print(verdict, f'{k[0]}/{k[1]}:{k[2]}')
+    print(f'coverage-not-accepted={bad}')
+    sys.exit(1 if bad else 0)
+if mode == 'seeds-listed':
+    from collections import Counter
+    old, new = (open(p, encoding='utf-8').read().splitlines() for p in sys.argv[2:4])
+    maps = [read_map(p) for p in sys.argv[4:6]]
+    dexes = [dex_methods(p) for p in sys.argv[6:8]]
+    PRIM = {'void': 'V', 'boolean': 'Z', 'byte': 'B', 'char': 'C', 'short': 'S', 'int': 'I', 'long': 'J', 'float': 'F', 'double': 'D'}
+    def desc(name, cls):
+        dims = name.count('[]'); name = name.replace('[]', '')
+        return '[' * dims + (PRIM.get(name) or 'L' + cls.get(name, name).replace('.', '/') + ';')
+    def judge(sign, line):
+        if sign == '-': return 'removed'
+        cls, _, member = line.partition(': ')
+        if cls.startswith(('com.zegoggles.', 'com.google.crypto.tink.')): return 'app or Tink class'
+        m = re.match(r'^(\S+) ([^\s(]+)\(([^)]*)\)$', member)
+        if not m: return 'not a method'
+        if cls not in old or cls not in new: return 'its class is not a seed in both'
+        found = []
+        for (names, members), dex in zip(maps, dexes):
+            if names.get(cls) != cls: return 'its class is not kept by name'
+            short = members.get((cls, member), set())
+            if len(short) != 1: return 'not in both mappings'
+            sig = '(' + ''.join(desc(a, names) for a in m.group(3).split(',') if a) + ')' + desc(m.group(1), names)
+            got = dex.get((desc(cls, names), min(short) + sig))
+            if got is None: return 'not in both release dex files'
+            found.append((min(short), *got))
+        if found[0] != found[1]: return f'differs between the builds {found[0]} {found[1]}'
+        if not found[0][1] & 0x400 or found[0][2]: return 'not abstract'
+        return f'LISTED name={found[0][0]} flags={found[0][1]:#x} abstract'
+    changed = [('-', l) for l in sorted((Counter(old) - Counter(new)).elements())] + [('+', l) for l in sorted((Counter(new) - Counter(old)).elements())]
+    bad = 0
+    for sign, line in changed:
+        verdict = judge(sign, line); ok = verdict.startswith('LISTED'); bad += not ok
+        print((verdict if ok else 'REFUSED (' + verdict + ')') + f' {sign} {line}')
+    print(f'changed={len(changed)} refused={bad}')
+    sys.exit(1 if bad else 0)
 sys.exit('unknown mode')
 ```
 
@@ -1971,6 +2215,8 @@ norm() { sed -E 's/ ?\(line=[0-9]+\)//g; s/@0x7f[0-9a-f]{6}/@0x7fRESID/g' "$1"; 
   for a in debug release; do norm $E/I<k>-manifest-$a.txt > $WORK/n-I<k>-$a.txt
     for b in I0 <p>; do norm $E/$b-manifest-$a.txt > $WORK/n-$b-$a.txt
       git -c core.autocrlf=false diff --no-index --quiet -- $WORK/n-$b-$a.txt $WORK/n-I<k>-$a.txt; echo "manifest-$a(norm) vs $b exit=$?"; done; done
+  for a in debug release; do for b in I0 <p>; do python -I -X utf8 $TL/r8_check.py same-text $E/$b-merged-$a.xml $E/I<k>-merged-$a.xml; echo "merged-$a(text) vs $b exit=$?"; done; done   # A5: decides
+  echo "coverage vs <p>:"; python -I -X utf8 $TL/r8_check.py cov-diff $E/<p>-jacoco-classes.txt $E/I<k>-jacoco-classes.txt $WORK/<p>-jacoco.xml $WORK/I<k>-jacoco.xml; echo "cov-diff-exit=$?"   # A5: decides
   for b in I0 <p> I<k>; do sed 's/^files=[0-9]* //' $E/$b-junit-totals.txt > $WORK/t-$b.txt; done
   for b in I0 <p>; do git -c core.autocrlf=false diff --no-index --quiet -- $WORK/t-$b.txt $WORK/t-I<k>.txt; echo "totals vs $b exit=$?"; done
   for a in debug release; do F=$E/I<k>-manifest-$a.txt
@@ -1996,7 +2242,11 @@ at every increment, I3 included (the (interface, implementations) pairs in origi
 record the APK names and may change at I3 only, D101; a pair difference is D44/D101, a stop); `backup exclude=4 sharedpref=4 credentials=2 pinned=2` (two
 APKs; D100). For each
 `exit=1` the developer saves the full `git diff --no-index` into the work folder and writes each differing line,
-classified, into the log (sanitised). The `jacoco-inventory.json` and `jacoco-classes` comparisons may differ in
+classified, into the log (sanitised). **Amendment A5:** the raw `merged-*.xml vs …` lines record bytes only; the
+`merged-*(text)` lines decide (`exit=0`, D41). The raw `jacoco-*` lines record; `cov-diff-exit=0` decides, with every
+`ROSE`, `NOISE` and `LINE-…` entry written into the log (D39). It needs both `jacoco.xml` copies of the work folder (EV-T
+writes `I<k>-jacoco.xml`), so every later session uses the same `WORK` folder; a missing copy fails the check (D109). A `TRAILING-BLANKS` line under `configuration-norm` is
+recorded and is not a difference (2.10, R8-6). The `jacoco-inventory.json` and `jacoco-classes` comparisons may differ in
 `activity` covered counts (the known alternation, 2.6) without further investigation; any other difference in them is
 classified by 2.9. `usage-core` differences are classified (2.10 R8-3), the raw `configuration.txt` is not compared.
 
@@ -2032,7 +2282,7 @@ Stale entries are kept; nothing is hand-edited or regenerated wholesale; writer 
    recorded in the log as "listed, unchanged, not staged", and the list's other files are the expected staged set.
    Then `git add -- <the same list>` (every path written out or brace-expanded by bash to explicit paths; never `-A`, `.`, `-u` or a bare directory; an unchanged tracked file stages nothing).
 5. `git diff --cached --name-only | LC_ALL=C sort > $WORK/logs/I<k>-staged.txt; git -c core.autocrlf=false diff --no-index --quiet -- $WORK/logs/I<k>-expected.txt $WORK/logs/I<k>-staged.txt; echo "staged-equal-exit=$?"` → `0`. For I1 also `git diff --cached --summary -- gradlew gradlew.bat` → no `mode change` line.
-6. Message with the Write tool into `$WORK/msg-I<k>.txt`: the subject of 4.9, a blank line, two to four body lines (the change, the "must hold" result, "Plan: sdlc/artifacts/build/sprints/sprint-025/U-071/plan.md, S2-I<k>"), a blank line, and the attribution trailer the developer's environment prescribes. Then `git commit -F "$WORK/msg-I<k>.txt"`. Never `--amend`, `-a`, `--no-verify`, `push`, `rebase`, `reset`, `revert`.
+6. Message with the Write tool into `$WORK/msg-I<k>.txt`: the subject of 4.9, a blank line, two to four body lines (the change, the "must hold" result, "Plan: sdlc/artifacts/build/sprints/sprint-025/U-071/plan.md, S2-I<k>"), a blank line, and the attribution trailer the developer's environment prescribes (ruling 128: this sentence stands over any trailer a session brief names; the two commits of session A stay as they are). Then `git commit -F "$WORK/msg-I<k>.txt"`. Never `--amend`, `-a`, `--no-verify`, `push`, `rebase`, `reset`, `revert`.
 7. `git rev-parse HEAD` → recorded at the top of the next increment's log entry ("I<k> commit: <id>").
 
 **Timestamps** come from `date -u +%Y-%m-%dT%H:%M:%SZ` (dates `date -u +%F`), run at that moment, never typed.
@@ -2111,6 +2361,34 @@ step 4.
    looked for an archive that the wrapper deletes after unpacking, and no differing hash was seen; the files of that attempt
    are the `-attempt1` ones; which steps were repeated. The entries of the first attempt stay as they are.
 
+**Resuming session B (Amendment A5), once, in this order.** State: I2 committed (`7e4c3e8c`), I3's edit and its verification
+additions in the tree and **not** committed, stopped at CMP(3). WP(3), ENF(3) and G(3) are not repeated: they ran on exactly
+this tree. This is the one planned exception to the checks above: the porcelain list shows two files and
+`vm-clean-exit=1`. `rs` is not run on them. `WORK` must be the folder session B used (it holds the kept I2 files; row D107).
+1. **State check**, before anything is written (no Gradle):
+   ```bash
+   chk() { [ "$2" = "$3" ] && echo "OK   $1" || echo "FAIL $1 [$2]"; }
+   chk build.gradle "$(git hash-object build.gradle)" faec6db73ca0f71d53f7dab80f6a00d3990017a4
+   chk verification "$(git hash-object gradle/verification-metadata.xml)" 3406c8297482d51579d5d89108e779190cef6da6
+   chk porcelain "$(git status --porcelain -- app k9mail-vendored build.gradle settings.gradle gradle gradle.properties gradlew gradlew.bat .github/workflows sdlc/artifacts/engagement/code-location.md | tr '\n' ';')" " M build.gradle; M gradle/verification-metadata.xml;"
+   chk index "$(git diff --cached --name-only | wc -l | tr -d ' ')" 0
+   chk committed-evidence "$(git status --porcelain --untracked-files=no -- $E | tr '\n' ';')" ""
+   chk evidence "$( (cd $E && LC_ALL=C sha256sum $(LC_ALL=C ls I3-*)) | sha256sum | cut -c1-64)" 4b6540397f86379095007406782bbec6ee37f58262974ba6a272cae3262b0d43
+   for a in debug/app-debug release/app-release-unsigned; do chk "app/build $a" "$(sha256sum app/build/outputs/apk/$a.apk | cut -c1-64)" "$(grep "^$a " $E/I3-apk.txt | grep -oE 'sha256=[0-9a-f]+' | cut -c8-)"; done
+   chk "app/build mapping" "$(sha256sum app/build/outputs/mapping/release/mapping.txt | cut -c1-64)" f3ea219fb171866132b3dcc5af365d48532b78f1340f532e4cbb8cce0a04f04d
+   ```
+   → nine `OK` (row D108). `evidence` covers the 32 `I3-` files by name and content; `committed-evidence` shows that no
+   file of an earlier increment, which CMP reads, was changed or deleted. The APK hashes differ from one build to
+   the next (I0, I1 and I2 each have their own), so equal ones show that `app/build` is still G(3)'s.
+2. The checks above with their two exceptions; VER(`resume-version`) → Gradle 9.9.2.
+3. **Replace the tool:** write 4.0's `r8_check.py` over `$TL/r8_check.py` with the Write tool; `git hash-object` →
+   `e51fd0a2…`. The committed old one stays in the I1 commit; the new one is committed with I3 (4.9).
+4. `mv -- $E/I3-compare.txt $E/I3-compare-attempt1.txt` (the comparison that stopped, kept);
+   `rm -f $E/I3-configuration-norm.txt; python -I -X utf8 $TL/r8_check.py normalize $E/I3-configuration.txt $E/I3-configuration-norm.txt`
+   → `sections=28 keys=28`. No other evidence file is written again: all of them came from G(3)'s outputs.
+5. I3 from CMP(3), CK(3), then step 2 on. `app/build` is needed only for step 1's checks, the unit-test manifest and the
+   mapping (I3 step 1a) and the class folders (I3 step 2); CMP reads the evidence files.
+
 ### I0 — Baseline at the start commit (no tracked file changes; AC-1 to AC-4; SC-1 to SC-9)
 
 1. **Start state** (one call into `$WORK/logs/I0-start.log`, sanitised to `$E/I0-start.txt`):
@@ -2167,7 +2445,7 @@ step 4.
    commit ids of U-067 (`c12a2788`), U-068, U-069, U-070, U-075, U-080, U-074 and U-079 with the tests each added (from their logs) at the
    top of the log (SC-1, SC-9). **Rows:** D1 to D8.
 2. `mkdir -p "$WORK/logs" "$WORK/pristine" "$M" "$TL"`; write the ten tools of 4.0 with the Write tool into `$TL/` and compare their blobs with 4.0's list (after session A only `dist_proof.py` and the probe text are written, 4.R);
-   `git hash-object $TL/r8_check.py` → `dd7f88787e3694f22d730f37f4d41f72e4d26a8b` (otherwise the text was not copied exactly: write it again);
+   `git hash-object $TL/r8_check.py` → the blob of 4.0's list (I0 to I2 ran with `dd7f8878…`; from I3 on `e51fd0a2…`, Amendment A5; otherwise the text was not copied exactly: write it again);
    copy `<start>`'s block: `git show HEAD:gradlew | sed -n 117,127p > $WORK/gradlew-block.txt; sha256sum < $WORK/gradlew-block.txt`
    → `45364f3d…ea760` (L4); `git show HEAD:gradlew > $WORK/gradlew-start`.
 3. `python -I -X utf8 $TL/oldtext_check.py > $WORK/logs/I0-oldtext.log; echo "exit=$?" >> $WORK/logs/I0-oldtext.log`,
@@ -2326,6 +2604,20 @@ step 4.
 ### I3 — AGP 9.5.2 (AC-8; G1, G5, A13, D8 item 3)
 
 1. Apply **E3**. VMP(3), G(3), EV-T(3), EV-B(3), CMP(3), CK(3).
+1a. **Two records for D42 and D39** (Amendment A5). The I2 files are the ones session B kept in the work folder:
+   ```bash
+   OM=$WORK/i2-out/release/mapping.txt; OD=$WORK/I2-classes.dex; NM=app/build/outputs/mapping/release/mapping.txt; ND=$WORK/I3-classes.dex
+   rm -f $E/I3-seeds-listed.txt $E/I3-unit-test-manifest.txt
+   { sha256sum $OM $OD $NM $ND | cut -c1-64
+     python -I -X utf8 $TL/r8_check.py seeds-listed $E/I2-seeds-core.txt $E/I3-seeds-core.txt $OM $NM $OD $ND; echo "seeds-listed-exit=$?"; } > $E/I3-seeds-listed.txt
+   F=app/build/intermediates/packaged_manifests/debugUnitTest/processDebugUnitTestManifest/AndroidManifest.xml
+   { for c in receiver.SmsBroadcastReceiver receiver.BootReceiver receiver.PackageReplacedReceiver receiver.BackupBroadcastReceiver compat.SmsReceiver compat.MmsReceiver; do echo "$c=$(grep -c "android:name=\"com.zegoggles.smssync.$c\"" $F)"; done
+     git grep -nE 'sendBroadcast|sendOrderedBroadcast|sendStickyBroadcast|PendingIntent.getBroadcast|LocalBroadcast' HEAD -- app/src; echo "sends-exit=$?"; } > $E/I3-unit-test-manifest.txt
+   ```
+   → the hashes `189d9a3a…`, `888414dd…` (I2's, always; row D107), `f3ea219f…`, `d9276032…` (I3's; if D108 repeated G(3),
+   the two new values are recorded instead and are not compared with these: EV-B has then written `I3-classes.dex` anew); nine `LISTED` lines, `changed=9 refused=0`,
+   `seeds-listed-exit=0` (row D42); six `=1` and `sends-exit=1`. A receiver count other than 1 is recorded: the cause named in
+   A5 is then not confirmed. A send that is found is reported before CM(3).
 2. Checks into `$E/I3-checks.txt` (appended to CK): `grep -n "classpath 'com.android.tools.build:gradle:" build.gradle`;
    for each of the three `jacocoClassRootPaths` directories, `find app/build/<dir> -name '*.class' | wc -l` (each above
    0, AC-8 (b)); `grep -E "^com\.zegoggles\.smssync\.receiver " $E/I3-coverage.txt` (ratio above 0.50, AC-8 (d)); the
@@ -2335,7 +2627,7 @@ step 4.
 4. Every AGP-originated line of `I3-warnings.txt` is listed in the log as debt (AC-8 (f)).
 5. Every I3 difference in CMP (APK entries, `t` per package, the `agp-default` R8 section, lint rule IDs) is classified
    in the log against Q-13 to Q-17's behaviour-change and default-value entries, entry by entry; a difference no entry
-   explains stops (D44). The defaults the build sets explicitly cannot move (2.8).
+   explains stops (D44), except where D39, D41, D42 or D43 as amended by A5 decides. The defaults the build sets explicitly cannot move (2.8).
    **Rows:** D51, D55 to D57, D27 to D53 (F1 by D35), D42, D43. **Must hold:** gates green; class roots non-empty after
    `clean`; manifests equal `<p>`; R8-1 to R8-4 hold and only the `agp-default` section changed (2.10, ruling SC-P1);
    `receiver` above 0.50; every package at or above its floor.
@@ -2591,7 +2883,7 @@ Shorthands (bash brace expansion gives explicit paths; `$W` = `sdlc/artifacts/bu
 |--------|---------|-------|
 | I1 | `U-071 S2-I1: Gradle wrapper 9.9.2 (Windows launcher block re-applied)` | `gradle/wrapper/gradle-wrapper.properties`; `gradle/wrapper/gradle-wrapper.jar`; `gradlew` (staged only if changed: expected unchanged, CM step 4 records it, row D99); `gradlew.bat`; LOG; `$W/evidence/compatibility-record.md`; TOOLS (10); I0SET (40); STD(1) (28); `$W/evidence/I1-{wrapper-run1.txt,gradle-version-run1.txt,wrapper-run2.txt,gradle-version.txt,wrapper.txt,dist-proof.txt}`; the first attempt's `$W/evidence/{I0-probe-attempt1.txt,I1-wrapper-run1-attempt1.txt,I1-gradle-version-run1-attempt1.txt}` (Amendment A4). 93 files listed, 92 staged if `gradlew` is unchanged; plus `gradle/verification-metadata.xml` and VM(1) only if row D25 fired |
 | I2 | `U-071 S2-I2: KSP 2.3.14` | `build.gradle`; `gradle/verification-metadata.xml`; LOG; STD(2); VM(2); `$W/evidence/I2-uptodate.txt` — **no commit** under row D54 |
-| I3 | `U-071 S2-I3: Android Gradle Plugin 9.5.2` | `build.gradle`; `gradle/verification-metadata.xml`; LOG; STD(3); VM(3); `$W/evidence/I3-{lint.txt,lint-ids.txt}`; plus `$W/evidence/I2-moved.txt` under D54; plus `app/build.gradle` under D55 or D56 |
+| I3 | `U-071 S2-I3: Android Gradle Plugin 9.5.2` | `build.gradle`; `gradle/verification-metadata.xml`; LOG; STD(3) (28); VM(3) (4); `$W/evidence/I3-{lint.txt,lint-ids.txt}`; Amendment A5: `$W/evidence/tools/r8_check.py`, `$W/evidence/I3-{seeds-listed.txt,unit-test-manifest.txt,compare-attempt1.txt}` (41 files); plus `$W/evidence/I2-moved.txt` under D54; plus `app/build.gradle` under D55 or D56 |
 | I4 | `U-071 S2-I4: Hilt 2.60.1 (plugin, runtime, compiler, testing)` | `build.gradle`; `app/build.gradle`; `gradle/verification-metadata.xml`; LOG; STD(4); VM(4); `$W/evidence/I4-{kotlinc.txt,kotlinc-summary.txt,deps-releaseRuntime.txt,deps-releaseRuntime-tree.txt}` |
 | I5 | `U-071 S2-I5: Kotlin 2.4.21 (plugin and stdlib)` (under D54: `U-071 S2-I5: Kotlin 2.4.21 and KSP 2.3.14 (KSP moved from I2)`) | `build.gradle`; `app/build.gradle`; `gradle/verification-metadata.xml`; LOG; STD(5); VM(5); `$W/evidence/I5-{kotlinc.txt,kotlinc-summary.txt,deps-releaseRuntime.txt,deps-releaseRuntime-tree.txt,uptodate.txt}`; `$W/evidence/mutation-log.md`; `$W/evidence/mutations/{M-1a,M-1b,M-2a,M-2b,M-3a,M-3b}-{run,cases,message}.txt` (18 files); plus the four Risk 9 files under D58 |
 | I6 | `U-071 S2-I6: androidx.hilt 1.4.0` | `app/build.gradle`; `gradle/verification-metadata.xml`; LOG; STD(6); VM(6); `$W/evidence/I6-{deps-releaseRuntime.txt,deps-releaseRuntime-tree.txt}` |
@@ -2684,12 +2976,12 @@ developer (8, item H-3).
 | D36 | An error outside D34, D35 and every other row | Stop; SA amendment |
 | D37 | A test fails at a gate | Record the case and message verbatim; stop; never edit or skip a test (Scope Concern 4); TLS cases go to D72. At I7 the report names Robolectric 4.18.1's "content providers are now installed for lazily created applications" (supplement Q-8) as a candidate cause when an application-context test changes (plan-review O-11) |
 | D38 | `jacocoTestCoverageVerification` fails or a package is `BELOW` | Stop; never edit a floor; report with `I<k>-coverage.txt` and the `jacoco-classes` diff; a coverage-restoring test is an SA amendment (AC-20 (c)) |
-| D39 | Coverage changed but every package above its floor | Record the per-class difference; `activity` alternation (2.6) is noise; any other change is explained from per-class/per-line evidence or reported |
+| D39 | Coverage changed but every package above its floor | **Amendment A5, ruling 131 (decision appendix, Record 37), as corrected on 2026-12-22:** `cov-diff` decides against `<p>`. A covered count that falls, a changed total, a class gone or new, and a covered line that turns uncovered (`LINE-LOST`, also when another line of the same class is gained and the count is equal) or is no longer counted (`LINE-GONE`): stop (D40). A covered count that rises with equal totals: not a stop; the log gets the classes, the lines and what is known of the cause, marked established or inferred. In `activity` falls that together make at most 10 lines are noise (2.6), whatever other classes gain; more is a stop. **Exceptions, each written into the log line by line:** (1) D60's one line in `worker`; (2) where 2.9 allows a changed total "explained by" the raised component (I3 to I6, I12), `TOTAL` and `LINE-GONE` entries so explained. This matters most at I5: a new Kotlin compiler can stop emitting code for a line (U-060 saw that in the root package with Kotlin 2.3), only in `.kt` files. `LINE-LOST` and `FELL` stay a stop there too: the line still has code and no test runs it any more, which a moved line number does not explain by itself; the SA or orchestrator decides with the lines. A rise never changes a floor |
 | D40 | Class inventory or a package's `t` changed outside what 2.9 allows | Stop and report. At I12 (AC-14): an inventory change stops (D79); a `t` change with an equal inventory is recorded with the per-class lines and Q-11, and stops only through D38 (R19) |
-| D41 | A merged or packaged manifest differs from `<p>`, or an invariant count is wrong | Stop and investigate; report (AC-21 (a)). If the invariant line is already not the expected one at I0 (for example the BUG-029 fix changed the `SystemForegroundService` entry before `<start>`), stop at I0: the SA re-derives the expected values from I0 before I1 |
-| D42 | R8-1's four-prefix `kept-names.txt` differs from `<p>`; R8-2 `not-identity` above 0; R8-3 `seeds-core.txt` differs from `<p>`; an R8-4 rule `FAIL`; or a `kept-names-all.txt` difference outside the four prefixes not traced to the raised component's allowed section | Stop and report (AC-21 (b); contract-verification B-1); also when `manifest-classes-in-mapping` falls below `<p>`'s. **Ruling 58 (SC-P6):** a `seeds-core.txt vs <p>` difference at I4, I5 or I6 is accepted and recorded when (a) `r8_check.py seeds-diff` prints `MATCH` for every added or removed line — at I4 and I6 the Dagger/Hilt patterns of 2.10 R8-3 (on the simple class name; a class of `com.zegoggles.smssync.` also with its source under a generated root), at I5 only the Kotlin compiler-generated members; (b) each changed line is written into the log with the pattern it matched; (c) R8-1 (four prefixes and the traced rule for the others), R8-2 and R8-4 hold; (d) no line is `FORBIDDEN` (nothing under `com.google.crypto.tink.`, no worker-constructor line, Kotlin's synthetic constructor with `DefaultConstructorMarker` included). A removed (`-`) line of a generated class the raised component no longer generates shows its source through `<p>`'s KSP file list (`--prev-ksp`, plan-review O-21); a class of the Hilt component sources, which that list does not hold, stays `NOT-GENERATED` and stops (stricter than the ruling, accepted). Lines under `androidx.work.`, `androidx.core.app.`, `androidx.profileinstaller.` and `androidx.room.` are never accepted, nor non-`com.zegoggles.smssync.` lines at I5 (contract-verification O-16). Anything else stops. **At I3** a `seeds-core` difference is outside ruling 58: stop and report with the changed lines; the orchestrator decides (plan-review O-16) |
+| D41 | A merged manifest differs from `<p>` as text (`merged-*(text)`, CRLF read as LF; a difference in bytes only is recorded: Amendment A5), a packaged manifest differs, or an invariant count is wrong | Stop and investigate; report (AC-21 (a)). If the invariant line is already not the expected one at I0 (for example the BUG-029 fix changed the `SystemForegroundService` entry before `<start>`), stop at I0: the SA re-derives the expected values from I0 before I1 |
+| D42 | R8-1's four-prefix `kept-names.txt` differs from `<p>`; R8-2 `not-identity` above 0; R8-3 `seeds-core.txt` differs from `<p>`; an R8-4 rule `FAIL`; or a `kept-names-all.txt` difference outside the four prefixes not traced to the raised component's allowed section | Stop and report (AC-21 (b); contract-verification B-1); also when `manifest-classes-in-mapping` falls below `<p>`'s. **Ruling 58 (SC-P6):** a `seeds-core.txt vs <p>` difference at I4, I5 or I6 is accepted and recorded when (a) `r8_check.py seeds-diff` prints `MATCH` for every added or removed line — at I4 and I6 the Dagger/Hilt patterns of 2.10 R8-3 (on the simple class name; a class of `com.zegoggles.smssync.` also with its source under a generated root), at I5 only the Kotlin compiler-generated members; (b) each changed line is written into the log with the pattern it matched; (c) R8-1 (four prefixes and the traced rule for the others), R8-2 and R8-4 hold; (d) no line is `FORBIDDEN` (nothing under `com.google.crypto.tink.`, no worker-constructor line, Kotlin's synthetic constructor with `DefaultConstructorMarker` included). A removed (`-`) line of a generated class the raised component no longer generates shows its source through `<p>`'s KSP file list (`--prev-ksp`, plan-review O-21); a class of the Hilt component sources, which that list does not hold, stays `NOT-GENERATED` and stops (stricter than the ruling, accepted). Lines under `androidx.work.`, `androidx.core.app.`, `androidx.profileinstaller.` and `androidx.room.` are never accepted, nor non-`com.zegoggles.smssync.` lines at I5 (contract-verification O-16). Anything else stops. **At I3** a `seeds-core` difference is outside ruling 58: stop and report with the changed lines; the orchestrator decides (plan-review O-16). **I3 condition (Amendment A5; ruling 130, decision appendix, Record 37):** the difference is accepted and recorded when (a) `r8_check.py seeds-listed` exits 0: no line removed; every added line is an abstract method of a class that is a seed and keeps its name in both builds, is present in both mappings under the same short name and in both release dex files with the same flags and no code, and is not in an app or Tink class; (b) `configuration-norm vs I2` ends `ALL EQUAL`, so no rule changed; (c) R8-1 (both name lists), R8-2 and R8-4 hold; (d) each line is in the log with its short name and the rule that keeps its class (A5 table). Any other line stops |
 | D43 | The normalised `configuration.txt` (R8-6) differs from `<p>` | **Ruling SC-P1 (Record 19 ruling 48):** accept and record when `kept-names.txt vs <p>` is `exit=0`, R8-2 to R8-4 hold, and every added or removed rule lies in the section 2.10 (R8-5) allows for this increment — `agp-default:proguard-android-optimize.txt` at I3, `lib:hilt-android/proguard.txt` or Dagger's `jar-rules:lib/META-INF/com.android.tools/r8/r8.pro` (changed or added, shown in the resolved `dagger-2.60.1.jar`) at I4, a `jar-rules:` section changed **or added** and shown inside the resolved `kotlin-stdlib-2.4.21.jar` at I5, `lib:hilt-work/proguard.txt` or a section changed or added from a resolved androidx.hilt 1.4.0 artifact at I6 (ruling 48 as restated for plan-review O-14: a section new or changed that comes from the raised component's jar is inside the ruling) — each rule and its source section and jar written into the log. Any other difference (another section, an `aapt` change, a section added or removed that the raised component's jar does not carry, a difference at I1, I2, I7 to I12 or I14) stops. The comparison against I0 then carries the accepted difference forward and is not a new stop |
-| D44 | APK entry lists differ (or, at I3, any other CMP difference 2.9 allows only "explained by AGP") | Record; each entry explained by the increment's component (2.9) — at I3 by an entry of Q-13 to Q-17 named in the log, as 2.11 lays out (repackaging renames `META-INF/services/<obfuscated>` entries; D101); an unexplained entry stops |
+| D44 | APK entry lists differ (or, at I3, any other CMP difference 2.9 allows only "explained by AGP") | Record; each entry explained by the increment's component (2.9) — at I3 by an entry of Q-13 to Q-17 named in the log, as 2.11 lays out (repackaging renames `META-INF/services/<obfuscated>` entries; D101); an unexplained entry stops. Coverage is judged by D39 and D40, seeds by D42, manifests by D41 and R8 rules by D43, not by this row (Amendment A5) |
 | D45 | `so` ≠ 0 | Stop |
 | D46 | A class-file major other than 61, 61, 52 | Stop (AC-15); record the forcing error if any |
 | D47 | The KSP list differs where 2.9 says "=" | Stop and report; at I4 each difference is explained or the story stops |
@@ -2752,10 +3044,13 @@ developer (8, item H-3).
 | D104 | A dependency already on file is downloaded again (the cache expires after about 30 idle days) and verification accepts it | Not a stop (ruling 81). A verification failure outside a writer pass is a stop: D32, a mismatch D33 (at I1 too), otherwise D36. The one exception is a *missing* entry at I1, which D25 handles by a writer pass |
 | D105 | `attempt1-kept-exit` is not 0 at the resumption of session A (4.R) | Stop before any Gradle run: a record of the first attempt was changed or lost, and with it the only record of the download |
 | D106 | `rs` prints anything but `rs-ok <n>` | Stop; report its line. No other restore command is tried |
+| D107 | At the resumption of session B a kept I2 file (`mapping.txt`, `I2-classes.dex`) is missing or has another hash | Do not build one again. Report it: the orchestrator decides whether Amendment A5's own run on those files (self-test row 9, with their hashes) stands as the evidence for D42 |
+| D108 | At the resumption of session B a line of the state check is `FAIL` | `build.gradle`, `verification`, `porcelain`, `index` or `committed-evidence`: stop and report; on the orchestrator's word `rs build.gradle gradle/verification-metadata.xml` and I3 from step 1. Only `evidence` or an `app/build` line: repeat G(3), EV-T(3), EV-B(3) (one Gradle run; not WP(3)), then go on; I3 step 1a then expects new I3 hashes |
+| D109 | `cov-diff` prints `LINES-NOT-COMPARED`: a `jacoco.xml` copy of this or the previous increment is not in the work folder | Stop and report. The line comparison is part of ruling 131's check; the class counts alone do not replace it. The orchestrator decides (a gate run at the previous commit would be needed to make the report again) |
 
 ## 7. Session Plan
 
-Seven developer sessions (session A in two parts, Amendment A4), each ending at a clean hand-over state: every increment it touched committed, nothing
+Eight developer sessions (A and B in two parts each, Amendments A4 and A5), each ending at a clean hand-over state: every increment it touched committed, nothing
 half-edited, no mutation or probe in place, `gradle/verification-metadata.xml` equal to HEAD, no build in progress, and the
 log's last line naming the next step ("Next: I<k> step 1"). Each session after the first starts with 4.R.
 
@@ -2763,13 +3058,15 @@ log's last line naming the next step ("Next: I<k> step 1"). Each session after t
 |---------|------------|-----------------------|------------------|--------------------------|
 | A, first part (done) | I0, I1 to step 4 | 8 run | done | Stopped on D18, 2026-12-23 |
 | A, resumed (Amendment A4) | the probe of I0, I1, I2 | 10 + 1 resume VER | about 1 h | Baseline and the two changes AGP 9.5 needs first; ends on a Gradle 9.9.2 + KSP 2.3.14 tree |
-| B | I3, I4 | 10 + 1 resume VER | about 1 h 45 min | AGP is the largest dependency change (G1, G5, A13, C-1/C-2; the `agp-default` section accepted under SC-P1 if it changes) |
+| B, first part (done) | I3 to CMP(3) | 4 run (WP, ENF, G, resume VER) | done | Stopped on D41 to D44, 2026-12-23 |
+| B2, resumed (Amendment A5) | rest of I3, I4 | 7 + 1 resume VER | about 1 h | AGP is the largest dependency change (G1, G5, A13, C-1/C-2; the `agp-default` section accepted under SC-P1 if it changes) |
 | C | I5 | 13 + 1 | about 2 h | Kotlin plus six mutations: the session must not end with an `APPLYING` entry |
 | D | I6, I7 | 11 + 1 | about 1 h 45 min | androidx.hilt and Robolectric: the TLS and probe work needs a fresh context |
 | E | I8, I9, I10, I11 | 12 + 1 | about 1 h 45 min | Four low-risk bumps of the same shape |
 | F | I12, I13, I14 | 10 + 1 | about 1 h 45 min | JaCoCo last among build changes, then CI, documents and the final checks |
 
-**Totals (Amendment A4):** 74 Gradle runs in the increments plus one VER at each of six resumptions = **80**, over seven
+**Totals (Amendment A5):** 74 Gradle runs in the increments plus one VER at each of seven resumptions = **81**, over eight
+sessions; one G more if D108 asks for it. A5 adds only the resumption of session B. **Before that (Amendment A4):** 74 Gradle runs in the increments plus one VER at each of six resumptions = **80**, over seven
 sessions. A4 adds four runs to the earlier 71 + 5 = 76: the probe, W1 and the VER of I1 step 4 are repeated, and session A
 is resumed. `dist_proof.py` is not a Gradle run (it takes a few seconds). Measured in session A: G 166 s, so a G run may well
 end in the foreground; the estimates below are upper values and no step depends on them (iteration 1: 63 and 6). Amendment A3 adds a flag to WP, not a run: the counts stand. Estimates: G about 9 to 11 min (with `clean`), WP 13 to 18 min (13 min 36 s without the refresh on 2026-12-22; a dry run took 1 min 48 s with it and 1 min 4 s without; more at I1 to I3, where much is fetched), ENF 2 to 3, UTD 1 to 2, L 3,
@@ -2884,6 +3181,7 @@ end earlier at any increment boundary.
 | R22 | An I3 difference from repackaging (Q-13) is misread as a lost keep, or a real lost keep is waved as repackaging | Low / High | 2.11 separates the two by check: identity lines, seeds and the closure are unaffected by repackaging, so any change there is a stop; only obfuscated names, mapping lines and `META-INF/services/<obfuscated>` entries are explained | D42, D101 |
 | R21 | A Gradle run is cut off at the tool limit instead of being backgrounded | Low / Medium | 4.L: the log's `exit=` line decides; one re-run in a later session | D93 |
 | R23 | The forced refresh brings in something unrelated: a version range of a transitive dependency resolves higher, or an artifact on file is served with other bytes (Amendment A3) | Low / High (supply chain) | Group review, `also-trust=0`, resolved-version comparisons; G and CMP run after the refresh, so a changed library shows there | D30, D31, D103 |
+| R24 | From I3 on the unit tests run with the app's own receivers in Robolectric's manifest (Amendment A5): a test could pass or fail because a manifest receiver answers a broadcast | Low / Medium | Neither the app nor its tests send a broadcast (`sends-exit=1`); equal case list and results; only two constructor lines newly run | I3 step 1a, D39, D37 |
 
 ### 9.4 Out of scope
 
@@ -3013,7 +3311,7 @@ restore at API 24. REQ-015 AC-17 is met in full only with both.
 | Attribute | How this story serves it |
 |-----------|--------------------------|
 | Functional suitability | No production behaviour changes (no `app/src/main` edit expected); correctness is guarded by the unchanged suite, the case list equal at every increment, the F-1 rule and six mutations (I5), U-066's exact-list tests (I7) and the manifest invariants of CNTR-005 and BUG-016 (2.9) |
-| Performance efficiency | Runtime: none expected (R8 input and kept names compared at every increment). Build: 74 Gradle runs in the increments plus six resume checks (80) over seven sessions, the long ones backgrounded by the harness (4.L); Robolectric 4.18.1 may fetch new `android-all` jars; the verification file grows by an expected several hundred entries; test sandboxes stay at SDK 29 (D6), so no new per-fork memory for a higher level |
+| Performance efficiency | Runtime: none expected (R8 input and kept names compared at every increment). Build: 74 Gradle runs in the increments plus seven resume checks (81) over eight sessions, the long ones backgrounded by the harness (4.L); Robolectric 4.18.1 may fetch new `android-all` jars; the verification file grows by an expected several hundred entries; test sandboxes stay at SDK 29 (D6), so no new per-fork memory for a higher level |
 | Compatibility | Co-existence with the toolchain the later stories and the Thunderbird libraries need (AGP 9.5 for compileSdk 37, Kotlin 2.4 for Part B); interoperability of Gradle/AGP/KGP outside the vendors' joint ranges is recorded as G1 to G6 with detectors; the debug build installs over the configured app (IC-4) |
 | Usability | Not applicable to this story's scope (no UI or user-facing text changes) |
 | Reliability | Recoverability: one commit per increment, revert newest-first (D19), the wrapper block restored with a reverted wrapper commit; fault tolerance of the process: write-ahead lines, single-path restores, the resume protocol; maturity: gates and fitness checks at every step |
@@ -3089,14 +3387,14 @@ restore at API 24. REQ-015 AC-17 is met in full only with both.
 
 ## Verdict
 
-**PASS (iteration 3 with Amendments A1 to A4).** The story can be built as written, after U-068, U-069, U-070,
+**PASS (iteration 3 with Amendments A1 to A5; D42's I3 condition and D39 are ruled: rulings 130 and 131, decision appendix, Record 37).** The story can be built as written, after U-068, U-069, U-070,
 U-075, U-080, U-074 and U-079. The supplement supplies Q-1 to Q-17 in the ruled form (Q-18 optional, not fetched); 2.11 states what Q-13 and
 Q-14 change at I3 and which differences are recorded or stop. Ruling 58 is carried with a checker mode that lists every
 changed seeds line with its pattern (D42, 2.10). Every fact the plan relies on was read in this
 session from committed blobs, the research and its supplement, the design, the earlier stories' plans, logs and
 evidence, the current build outputs (read-only), or the local caches (L1 to L27); every fact that needs Gradle, AGP,
 Kotlin, KSP, Hilt, Robolectric, JaCoCo, R8, lint or a device is a `needs_check` with its step and decision rows (N1 to
-N22; D1 to D106), and the plausible-only claims (P2 to P6) carry no step. Every finding of the three gates is taken up
+N22; D1 to D109), and the plausible-only claims (P2 to P6) carry no step. Every finding of the three gates is taken up
 (Iteration 2 and Iteration 3 tables; one depth-check could-item, dropping ENF, declined with the design's reason).
 Iteration 3 read no build output under `app/build` (another agent's Gradle run was live); the release-dex worker-name
 count is therefore not verified and is record-only. The plan:
@@ -3112,7 +3410,7 @@ count is therefore not verified and is record-only. The plan:
 - applies D5 at every dependency increment with the U-060 proof as arbiter, never `diff`;
 - re-runs U-067's six mutations at I5 under a write-ahead protocol that tolerates U-070's and U-074's later tests;
 - states coverage margins from measured values, including the `worker` package's one spare line at floor 0.90;
-- plans seven sessions with clean boundaries, a resume check against this story's newest commit, and a procedure for
+- plans eight sessions with clean boundaries, a resume check against this story's newest commit, and a procedure for
   runs longer than the tool limit.
 SC-P1 to SC-P8 are ruled and carried. No scope concern is open; the orchestrator may be asked for a decision only on a
 `seeds-core` difference at I3 or an R8 difference at I3 that 2.11 does not explain.
@@ -3126,5 +3424,5 @@ artifact_path: "sdlc/artifacts/build/sprints/sprint-025/U-071/plan.md"
 story_status: "in-progress"
 current_build_phase: "planning"
 errors: []
-notes: "Amendment A4 (2026-12-22, during implementation): I1 step 4 and D18 decide on dist_proof.py (the wrapper jar's own check, run offline) instead of a hash of an archive the wrapper deletes; the first attempt's three files are kept by name and hash; every restore of a build file goes through rs; the probe compiles and is repeated on the start state; 80 Gradle runs, seven sessions. Amendment A3 (2026-12-22): unzip replaced by r8_check.py zip-list and zip-read (ruling 100); writer passes use --refresh-dependencies (ruling 84) with an also-trust=0 check; verification baseline 808/1468/3/0; accepted re-downloads (ruling 81) and idle daemons (ruling 96) are not stops; start state updated for U-075, U-080, U-074 and U-079, all anchors match once on the predicted text; IC-6 not run by the owner's decision; self-test in the A3 section. A3 correction (2026-12-22): plan-review B-9 fixed (tool outputs removed before each use in 2.10, EV-B, EV-T and I7 step 6), O-26 to O-29 and contract-verification O-17, O-19, O-21 taken, r8_check.py blob stated; SC-P7 and SC-P8 ruled, none open. Amendment A2 (ruling 65): B-8 fixed (r8_check.py section writes LF; the jar side keeps tr -d '\\r'); B-8 reproduced with the A1 tool (exit=1) and fixed with the A2 tool (exit=0) on U-068's committed configuration against the cached dagger-2.59.2.jar; every A1/A2 command self-tested end to end in Git Bash (13 cases) and every other Python-vs-shell comparison listed with its line endings (no further false stop found; one fresh-checkout note recorded). Amendment A1 (ruling 64): plan-review B-7 fixed with contract-verification O-13 (r8_check.py services; I<k>-services.txt at every increment; PAIR lines in original names equal at I0, <p> and I3, a difference stops); plan-review O-21 to O-24 and contract-verification O-14 to O-16 and the :1638 note taken up, none declined; tools re-tested in scratch on synthetic APKs, mappings and seeds inputs and on U-068's committed configuration; no build output read. Iteration 3: plan-review B-6 (ruling 58) and O-12 to O-18, contract-verification O-6 to O-12, the depth check's should-items and four of its five could-items taken up (Iteration 3 table); dropping ENF declined (design D5 step 6 binds it). r8_check.py gains seeds-diff and closure counts, re-tested on U-068's committed configuration evidence and synthetic seeds inputs in scratch. Q-13 to Q-17 carried (2.11: repackaging and the -keepattributes wildcard at I3; no -dontrepackage or keep rule). BUG-029 fix story placed before this story at I0. No new quote item needed (Q-18 optional). 71 Gradle runs in the increments plus 5 resume checks (76), six sessions, unchanged. No Gradle, build, test, device or network step was run in planning; no build output was read in iteration 3."
+notes: "Amendment A5 (2026-12-22, during implementation): I3's four stops analysed; r8_check.py reads AGP 9.5's headers (28 of 28 sections equal) and gains same-text, cov-diff and seeds-listed (blob e51fd0a2); D42's I3 condition and D39's coverage rule are adopted (rulings 130 and 131, Record 37); A5 correction: plan-review B-10 and O-34 to O-38 taken; session B resumes at CMP(3) without repeating WP and G; 81 Gradle runs, eight sessions. Amendment A4 (2026-12-22, during implementation): I1 step 4 and D18 decide on dist_proof.py (the wrapper jar's own check, run offline) instead of a hash of an archive the wrapper deletes; the first attempt's three files are kept by name and hash; every restore of a build file goes through rs; the probe compiles and is repeated on the start state; 80 Gradle runs, seven sessions. Amendment A3 (2026-12-22): unzip replaced by r8_check.py zip-list and zip-read (ruling 100); writer passes use --refresh-dependencies (ruling 84) with an also-trust=0 check; verification baseline 808/1468/3/0; accepted re-downloads (ruling 81) and idle daemons (ruling 96) are not stops; start state updated for U-075, U-080, U-074 and U-079, all anchors match once on the predicted text; IC-6 not run by the owner's decision; self-test in the A3 section. A3 correction (2026-12-22): plan-review B-9 fixed (tool outputs removed before each use in 2.10, EV-B, EV-T and I7 step 6), O-26 to O-29 and contract-verification O-17, O-19, O-21 taken, r8_check.py blob stated; SC-P7 and SC-P8 ruled, none open. Amendment A2 (ruling 65): B-8 fixed (r8_check.py section writes LF; the jar side keeps tr -d '\\r'); B-8 reproduced with the A1 tool (exit=1) and fixed with the A2 tool (exit=0) on U-068's committed configuration against the cached dagger-2.59.2.jar; every A1/A2 command self-tested end to end in Git Bash (13 cases) and every other Python-vs-shell comparison listed with its line endings (no further false stop found; one fresh-checkout note recorded). Amendment A1 (ruling 64): plan-review B-7 fixed with contract-verification O-13 (r8_check.py services; I<k>-services.txt at every increment; PAIR lines in original names equal at I0, <p> and I3, a difference stops); plan-review O-21 to O-24 and contract-verification O-14 to O-16 and the :1638 note taken up, none declined; tools re-tested in scratch on synthetic APKs, mappings and seeds inputs and on U-068's committed configuration; no build output read. Iteration 3: plan-review B-6 (ruling 58) and O-12 to O-18, contract-verification O-6 to O-12, the depth check's should-items and four of its five could-items taken up (Iteration 3 table); dropping ENF declined (design D5 step 6 binds it). r8_check.py gains seeds-diff and closure counts, re-tested on U-068's committed configuration evidence and synthetic seeds inputs in scratch. Q-13 to Q-17 carried (2.11: repackaging and the -keepattributes wildcard at I3; no -dontrepackage or keep rule). BUG-029 fix story placed before this story at I0. No new quote item needed (Q-18 optional). 71 Gradle runs in the increments plus 5 resume checks (76), six sessions, unchanged. No Gradle, build, test, device or network step was run in planning; no build output was read in iteration 3."
 ---

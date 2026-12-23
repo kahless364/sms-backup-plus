@@ -57,8 +57,8 @@ pipeline: ''
 domain: modernization
 requirement_source: authored
 alignment_audit: passed
-updated_at: '2026-12-23T02:04:48.410Z'
-current_build_phase: review
+updated_at: '2026-12-23T02:42:16.340Z'
+current_build_phase: implementation
 ---
 
 # U-071: Move the Build Toolchain, the Test Tooling and the CI Action Versions to the Latest Stable Release of Each
@@ -393,6 +393,15 @@ Risks (design Risks 3, 5, 6, 7, 8, 9, 10, 12, 13): (1) the Gradle/AGP/Kotlin set
 - **AC-17 (a)'s restore command is replaced** by the plan's function `rs` for every restore from HEAD: the old form restored a file with other line endings, which git then lists as modified. `rs` restores the same single file and also refreshes git's index entry for it. QA does not read this as a deviation.
 - **The provider probe** prints `Provider.toString()`; the earlier text did not compile against the platform jar. It is repeated at the start state before the wrapper changes. It does not show a changed Conscrypt version, because the cached library always reports "1.0": for that, the dependency report of the Robolectric increment is the evidence (plan review, observation O-31).
 - **Counts:** 80 Gradle runs in seven sessions (session A in two parts), where the plan's older text says 71 and six.
+
+**Amendment A5 (2026-12-22, during implementation, with its correction) and its re-checks: plan review FAIL on one point of the new coverage check, PASS after the correction.** Decision appendix, Record 37 (rulings 128, 130, 131) and Record 38 (ruling 133). Sessions A is complete and committed (Gradle 9.9.2, KSP 2.3.14). Session B applied the Android Gradle Plugin 9.5.2: the gate passes (881 tests, 0 failures, 2 skipped) and the verification proof holds; the comparison with the previous increment stopped on four rows, none of them a defect of the build. What binds the developer and QA in addition to the plan's text:
+
+- **The shrinker's seeds at the plugin increment (ruling 130):** nine added lines, all abstract methods of WorkManager classes, are accepted under the plan's four conditions; they are in both release dex files, identical, and no keep rule names them. Why the newer shrinker lists them is not established.
+- **Coverage at every increment (ruling 131):** a covered count that falls, a total that changes, a covered line that turns uncovered, or a class that appears or disappears is a stop except where the plan already allows it; a rise with equal totals is recorded with its lines and its cause, marked established or inferred. At the plugin increment two receiver constructors became covered; the cause is inferred (the app's receivers are again in the manifest the unit tests read).
+- **Merged manifests are compared as text** (the plugin writes other line endings), and the shrinker-configuration comparison reads the plugin's new section headers; with the corrected tool all 28 sections equal the previous increment's.
+- **One work folder for the whole story (ruling 133; plan review, observation O-39).** Every session uses the work folder that session A created; where the plan's sections 4.0 and 4.R still say that a new session gets a new folder, this note prevails. At the start of every increment, before any edit, the developer checks that the previous increment's coverage report is in that folder and that the plan's class-lines tool, run on it, reproduces the previous increment's committed class-lines evidence. If it is missing or differs, the tree is still the previous commit's: one gate run there makes the report again (copied into the work folder; the evidence step is not run, so that committed evidence is not overwritten), and the log says so.
+- **The resumption** continues from the comparison step on the tree the stopped session left, after the plan's nine state checks, without repeating the writer pass and the gate.
+- **Counts:** 81 Gradle runs in eight sessions.
 
 ## Review Findings
 <!-- Summarized from workspace artifacts -->

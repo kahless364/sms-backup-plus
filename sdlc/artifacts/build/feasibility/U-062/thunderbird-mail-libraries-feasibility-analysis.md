@@ -2831,3 +2831,13 @@ Recorder: Orchestrator.
 **Open for the product owner, not blocking:** the two questions of BUG-032; BUG-034; the two wording corrections of story U-078 (told); PO-E, PO-F, PO-H, PO-L.
 
 Recorder: Orchestrator.
+
+### Record 38 — 2026-12-22 (the toolchain story resumes at the plugin increment)
+
+The plan of story U-071 has Amendment A5 with one correction; the plan reviewer confirmed the planner's analysis independently (among other things with the SDK's own tool on both release dex files), failed the first form of the new coverage check, and passed the corrected one. Session B resumes at the comparison step.
+
+| # | Subject | Question | Ruling | On whose recommendation | To reverse it |
+|---|---------|----------|--------|-------------------------|---------------|
+| 133 | U-071, the work folder | The amended comparison reads the previous increment's coverage report from the developer's work folder, while two older sections of the plan say a new session gets a new folder | One work folder for the whole story, the one session A created; a note in the story prevails over the two older sections, which the planner corrects with the next amendment. Before any edit of an increment the developer checks that the previous increment's report is there and reproduces the committed evidence; if not, one gate run on the still unchanged tree makes it again | Plan-review gate (observation O-39) | Not applicable |
+
+Recorder: Orchestrator.
