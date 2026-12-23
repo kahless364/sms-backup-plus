@@ -1,0 +1,119 @@
+$ date -u +%Y-%m-%dT%H:%M:%SZ; git rev-parse HEAD; git rev-parse --abbrev-ref HEAD
+2026-12-23T19:18:55Z
+ed66d4b4605d82fa89463165aa9f1fe02ec18f08
+sdlc/modernization-plan
+$ git merge-base --is-ancestor $PLAN_HEAD HEAD; echo "plan-head-ancestor-exit=$?"
+plan-head-ancestor-exit=0
+$ git log --oneline $PLAN_HEAD..HEAD -- app
+d155b053 U-072 S3-I3: Robolectric level recorded, documents name compileSdk 37
+6052d3e9 U-072 S3-I2: lint baseline refreshed at compileSdk 37
+138d21c4 U-072 S3-I1: compileSdkVersion 37
+1093dc21 U-071 S2-I14 fix: coverage notes and test comments state what is true on the new toolchain
+d39a5592 U-071 S2-I14: version comments and code-location for the new toolchain
+98ccb6cb U-071 S2-I12: JaCoCo 0.8.16
+9c5eb2db U-071 S2-I11: auto-service 1.1.1
+de7b261b U-071 S2-I10: GreenMail 2.1.15
+4d1fa222 U-071 S2-I9: Truth 1.4.5
+e4fe1917 U-071 S2-I8: Mockito 5.24.0
+fb0ab950 U-071 S2-I7: Robolectric 4.18.1
+b5bfe97d U-071 S2-I7a: TLS tests independent of the provider's old protocol versions
+80b55ec5 U-071 S2-I6: androidx.hilt 1.4.0
+b825ef9f U-071 S2-I5: Kotlin 2.4.21 (plugin and stdlib)
+98611c40 U-071 S2-I4: Hilt 2.60.1 (plugin, runtime, compiler, testing)
+9d4e48bf U-079: an SMS row with a binary value in its address or body no longer stops every backup (BUG-031 item 1)
+fa01fd7a U-074: a cancelled or system-stopped backup or restore is no longer reported as a failure (BUG-024)
+818ebb06 U-080: the 200-backup record-size test runs on in-memory preferences (98 s -> 5 s)
+e38da720 U-075: automatic backups no longer ask for the foreground, so they run when the app is off screen (BUG-029)
+9d33d826 U-070: six follow-up tests for overlapping runs and three untested guards (code review M-2, L-3)
+20035bfb U-070: an SMS that becomes visible after later ones were backed up is backed up, exactly once (BUG-021)
+$ grep -n '^status' sdlc/artifacts/build/sprints/sprint-024/U-070-*.md sdlc/artifacts/build/sprints/sprint-024/U-075-*.md sdlc/artifacts/build/sprints/sprint-025/U-074-*.md sdlc/artifacts/build/sprints/sprint-025/U-071-*.md sdlc/artifacts/build/sprints/sprint-025/U-072-*.md sdlc/artifacts/build/sprints/sprint-025/U-077-*.md
+sdlc/artifacts/build/sprints/sprint-024/U-070-late-visible-sms-are-backed-up.md:3:status: done
+sdlc/artifacts/build/sprints/sprint-024/U-075-automatic-backup-runs-when-the-app-is-off-screen.md:3:status: done
+sdlc/artifacts/build/sprints/sprint-025/U-074-cancelled-run-is-not-reported-as-a-failure.md:3:status: done
+sdlc/artifacts/build/sprints/sprint-025/U-071-build-toolchain-and-test-tooling-latest-stable.md:3:status: done
+sdlc/artifacts/build/sprints/sprint-025/U-072-compilesdk-37.md:3:status: done
+sdlc/artifacts/build/sprints/sprint-025/U-077-sms-received-receiver-removed.md:3:status: in-progress
+$ git status --porcelain --untracked-files=all -- app build.gradle settings.gradle gradle gradle.properties gradlew gradlew.bat; echo "porcelain-end"
+porcelain-end
+$ git diff --stat 74b31759 HEAD -- app/src/main/java/com/zegoggles/smssync/scheduler/; echo "s3-end"
+s3-end
+$ for p in $WMS $BS; do echo "$(git rev-parse HEAD:$p) $(git hash-object $p) $p"; done
+0194308cfcf9ff34effaf08c7990c087b0bedcbd 0194308cfcf9ff34effaf08c7990c087b0bedcbd app/src/main/java/com/zegoggles/smssync/scheduler/WorkManagerScheduler.kt
+17522557542ea87ffdec31505328741ba6e919bb 17522557542ea87ffdec31505328741ba6e919bb app/src/main/java/com/zegoggles/smssync/scheduler/BackupScheduler.java
+$ python -I -X utf8 $TL/u076_edits.py . start > $WORK/logs/I0-anchors.txt; echo "anchors-exit=$?"; cat $WORK/logs/I0-anchors.txt
+anchors-exit=0
+ok W1 old=1
+ok W2 old=1
+ok W3 old=1
+ok W4 old=1
+ok W5 old=1
+ok W6 old=1
+ok B1 old=1
+ok B2 old=1
+ok B3 old=1
+ok B4 old=1
+RESULT mode=start mismatches=0
+$ grep -n -E "work-runtime-ktx|work-testing|kotlin-stdlib|robolectric:|mockito-core|google.truth|toolVersion" app/build.gradle
+116:    // U-057/U-071: kotlin-stdlib matches the Kotlin Gradle plugin (2.4.21).
+117:    implementation 'org.jetbrains.kotlin:kotlin-stdlib:2.4.21'
+133:    // WorkManagerScheduler (work-runtime-ktx:2.9.1 below) is now the sole scheduler.
+154:    // work-testing is testImplementation only (WorkManagerTestInitHelper + SynchronousExecutor).
+155:    implementation 'androidx.work:work-runtime-ktx:2.9.1'
+156:    testImplementation 'androidx.work:work-testing:2.9.1'
+160:    testImplementation 'org.robolectric:robolectric:4.18.1' // U-071: runs SDK 24 to 37 (sandbox ASM 9.11.1). U-068: no test is configured below the minSdk of 24.
+161:    testImplementation "com.google.truth:truth:1.4.5"
+162:    // mockito-all (fat-jar, 2015) replaced with mockito-core 5.x (AC-3)
+163:    testImplementation 'org.mockito:mockito-core:5.24.0' // U-071: bundles ByteBuddy 1.17.7 (Java 25)
+164:    // byte-buddy and objenesis pulled transitively by mockito-core 5.x
+212:    toolVersion = "0.8.16" // U-071: officially supports class files up to Java 27 (JaCoCo change history)
+$ git grep -h "@Test" HEAD -- 'app/src/test/**/*.java' 'app/src/test/**/*.kt' | grep -c "@Test"
+881
+$ git grep -nE '^\s*@Ignore(\s|\(|$)' HEAD -- 'app/src/test/**/*.java' 'app/src/test/**/*.kt'
+HEAD:app/src/test/java/com/zegoggles/smssync/AppTest.java:13:    @Ignore @Test public void shouldGetVersionName() throws Exception {
+HEAD:app/src/test/java/com/zegoggles/smssync/preferences/AuthPreferencesTest.java:1079:    @Ignore("Robolectric 4.12.x does not shadow AndroidKeyStore JCA provider — " +
+$ git grep -n -e "scheduleBootup" -e "scheduleRegular" HEAD -- app/src/main
+HEAD:app/src/main/java/com/zegoggles/smssync/App.java:377:            scheduler.scheduleRegular();
+HEAD:app/src/main/java/com/zegoggles/smssync/receiver/BootReceiver.java:33:        getScheduler(context).scheduleBootup();
+HEAD:app/src/main/java/com/zegoggles/smssync/scheduler/BackupScheduler.java:68:    ScheduledJob scheduleRegular();
+HEAD:app/src/main/java/com/zegoggles/smssync/scheduler/BackupScheduler.java:92:    ScheduledJob scheduleBootup();
+HEAD:app/src/main/java/com/zegoggles/smssync/scheduler/WorkManagerScheduler.kt:170:    override fun scheduleRegular(): ScheduledJob? {
+HEAD:app/src/main/java/com/zegoggles/smssync/scheduler/WorkManagerScheduler.kt:172:            Log.w(TAG, "WorkManagerScheduler.scheduleRegular: blocked — encryption degraded, credentials in plaintext")
+HEAD:app/src/main/java/com/zegoggles/smssync/scheduler/WorkManagerScheduler.kt:176:            Log.d(TAG, "WorkManagerScheduler.scheduleRegular: skipped (autoBackup disabled)")
+HEAD:app/src/main/java/com/zegoggles/smssync/scheduler/WorkManagerScheduler.kt:199:        Log.d(TAG, "WorkManagerScheduler.scheduleRegular: enqueued REGULAR with " +
+HEAD:app/src/main/java/com/zegoggles/smssync/scheduler/WorkManagerScheduler.kt:262:    override fun scheduleBootup(): ScheduledJob? {
+HEAD:app/src/main/java/com/zegoggles/smssync/scheduler/WorkManagerScheduler.kt:264:            Log.w(TAG, "WorkManagerScheduler.scheduleBootup: blocked — encryption degraded, credentials in plaintext")
+HEAD:app/src/main/java/com/zegoggles/smssync/scheduler/WorkManagerScheduler.kt:268:            Log.d(TAG, "WorkManagerScheduler.scheduleBootup: autoBackup disabled, cancelling all")
+HEAD:app/src/main/java/com/zegoggles/smssync/scheduler/WorkManagerScheduler.kt:283:        Log.d(TAG, "WorkManagerScheduler.scheduleBootup: enqueued bootup REGULAR with " +
+$ git grep -n '"BOOT"' HEAD -- app/src/main > $WORK/logs/I0-boot-literal.txt; echo "boot-literal-exit=$?"
+boot-literal-exit=1
+$ git grep -n -E "SucceedingSeedWorker|WorkManagerSchedulerRegularBootTest|U076LibraryProbeTest" HEAD -- app > $WORK/logs/I0-names.txt; echo "names-exit=$?"
+names-exit=1
+$ grep -n -A8 -E "smssync\.(scheduler|receiver)\*'\]" app/build.gradle
+533:            includes = ['com.zegoggles.smssync.receiver*']
+534-            limit {
+535-                counter = 'LINE'
+536-                value = 'COVEREDRATIO'
+537-                minimum = 0.50 // MEASURED 53.4%; U-060: 50.0% (29/58); U-071: 69.0% (40/58) — TODO: raise to 70%
+538-            }
+539-        }
+540-
+541-        // Rule 12: scheduler — WorkManager schedule/cancel logic.
+--
+545:            includes = ['com.zegoggles.smssync.scheduler*']
+546-            limit {
+547-                counter = 'LINE'
+548-                value = 'COVEREDRATIO'
+549-                minimum = 0.60 // MEASURED 62.2% — TODO: raise to 70%
+550-            }
+551-        }
+552-
+553-        // Rule 13: tasks — legacy async task stubs (0% coverage).
+$ grep -v '^#' gradle/gradle-daemon-jvm.properties
+toolchainVersion=25
+$ git status --porcelain --untracked-files=all -- sdlc/artifacts/design sdlc/artifacts/requirements sdlc/artifacts/build/change-records | cut -c4- | while read -r p; do sha256sum "$p"; done > $WORK/logs/others-I0.txt; cat $WORK/logs/others-I0.txt
+$ git status --porcelain --untracked-files=all
+?? sdlc/.skill-context.json
+?? sdlc/artifacts/build/sprints/sprint-025/U-076/evidence/tools/u076_edits.py
+?? sdlc/artifacts/build/sprints/sprint-025/U-076/evidence/tools/u076_sets.py
+?? sdlc/artifacts/build/sprints/sprint-025/U-076/evidence/tools/ui_find.py
+?? sdlc/artifacts/build/sprints/sprint-025/U-076/evidence/tools/workdb_rows.py

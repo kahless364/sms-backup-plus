@@ -1,0 +1,46 @@
+HEAD ed66d4b4605d82fa89463165aa9f1fe02ec18f08 2026-12-23T19:43:04Z
+head-ok
+index-clean
+$ git diff --name-only START -- app/src/main
+app/src/main/java/com/zegoggles/smssync/scheduler/BackupScheduler.java
+app/src/main/java/com/zegoggles/smssync/scheduler/WorkManagerScheduler.kt
+$ git status --porcelain --untracked-files=all -- app
+ M app/src/main/java/com/zegoggles/smssync/scheduler/BackupScheduler.java
+ M app/src/main/java/com/zegoggles/smssync/scheduler/WorkManagerScheduler.kt
+?? app/src/test/java/com/zegoggles/smssync/service/WorkManagerSchedulerRegularBootTest.kt
+hunks-exit=0
+RESULT mode=hunks hunks=21 mismatches=0
+must-be-empty-exit=0
+tracked-tests-unchanged-exit=0
+bc397dda565d19272bb8b651b9103a384bfb32be 98f9921ecaa4f33d7b1d16e303a5f93327b59aa63f20c671a3f5f4be764e68ea app/src/main/java/com/zegoggles/smssync/scheduler/WorkManagerScheduler.kt
+bbb2945f5680ff5cb62c26b649907053cc46913a 591807d2d60f2f829310e1e720c716d7845de27b70ac63203a8234a4f22d43b3 app/src/main/java/com/zegoggles/smssync/scheduler/BackupScheduler.java
+$ grep -n OneTimeWorkRequest WMS
+154:        val request = OneTimeWorkRequest.Builder(BackupWorker::class.java)
+399:        val request = OneTimeWorkRequest.Builder(BackupWorker::class.java)
+440:        val request = OneTimeWorkRequest.Builder(BackupWorker::class.java)
+475:        val request = OneTimeWorkRequest.Builder(RestoreWorker::class.java)
+$ callers
+app/src/main/java/com/zegoggles/smssync/App.java:377:            scheduler.scheduleRegular();
+app/src/main/java/com/zegoggles/smssync/receiver/BootReceiver.java:33:        getScheduler(context).scheduleBootup();
+app/src/main/java/com/zegoggles/smssync/scheduler/BackupScheduler.java:72:    ScheduledJob scheduleRegular();
+app/src/main/java/com/zegoggles/smssync/scheduler/BackupScheduler.java:93:     * {@link #scheduleRegular()} does, with the 60-second boot delay as the first-run delay of
+app/src/main/java/com/zegoggles/smssync/scheduler/BackupScheduler.java:105:    ScheduledJob scheduleBootup();
+app/src/main/java/com/zegoggles/smssync/scheduler/WorkManagerScheduler.kt:185:    override fun scheduleRegular(): ScheduledJob? {
+app/src/main/java/com/zegoggles/smssync/scheduler/WorkManagerScheduler.kt:187:            Log.w(TAG, "WorkManagerScheduler.scheduleRegular: blocked — encryption degraded, credentials in plaintext")
+app/src/main/java/com/zegoggles/smssync/scheduler/WorkManagerScheduler.kt:191:            Log.d(TAG, "WorkManagerScheduler.scheduleRegular: skipped (autoBackup disabled)")
+app/src/main/java/com/zegoggles/smssync/scheduler/WorkManagerScheduler.kt:194:        return registerRegular("scheduleRegular", 0L)
+app/src/main/java/com/zegoggles/smssync/scheduler/WorkManagerScheduler.kt:248:     * Otherwise registers the regular periodic backup exactly as [scheduleRegular] does (the same
+app/src/main/java/com/zegoggles/smssync/scheduler/WorkManagerScheduler.kt:263:    override fun scheduleBootup(): ScheduledJob? {
+app/src/main/java/com/zegoggles/smssync/scheduler/WorkManagerScheduler.kt:265:            Log.w(TAG, "WorkManagerScheduler.scheduleBootup: blocked — encryption degraded, credentials in plaintext")
+app/src/main/java/com/zegoggles/smssync/scheduler/WorkManagerScheduler.kt:269:            Log.d(TAG, "WorkManagerScheduler.scheduleBootup: autoBackup disabled, cancelling all")
+app/src/main/java/com/zegoggles/smssync/scheduler/WorkManagerScheduler.kt:273:        return registerRegular("scheduleBootup", BOOT_BACKUP_DELAY_SECS)
+app/src/main/java/com/zegoggles/smssync/scheduler/WorkManagerScheduler.kt:277:     * The one registration path of the regular backup, shared by [scheduleRegular] (no delay) and
+app/src/main/java/com/zegoggles/smssync/scheduler/WorkManagerScheduler.kt:278:     * [scheduleBootup] ([BOOT_BACKUP_DELAY_SECS]); the caller's gates (encryption degraded, auto
+boot-literal-exit=1
+$ @Ignore
+app/src/test/java/com/zegoggles/smssync/AppTest.java:13:    @Ignore @Test public void shouldGetVersionName() throws Exception {
+app/src/test/java/com/zegoggles/smssync/preferences/AuthPreferencesTest.java:1079:    @Ignore("Robolectric 4.12.x does not shadow AndroidKeyStore JCA provider — " +
+@Test count, working tree with --untracked: 913
+docs-new-or-changed-exit=1
+fixed debug APK sha256: f64e77e3d9e6de4008669a598bc9f5a3067f75dadff1a9d95c38b134bc321634
+probe absent

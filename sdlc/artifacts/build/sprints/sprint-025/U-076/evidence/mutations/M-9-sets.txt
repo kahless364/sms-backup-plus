@@ -1,0 +1,2 @@
+FAIL-AS-EXPECTED fallback_itselfFails_logsOnceAndDoesNotLoop type=Platform$ComparisonFailureWithFacts label=ok
+RESULT id=M-9 new-cases=32 expected-fail=1 observed-fail=1 old=25/25 probe=- mismatches=0 verdict=matches

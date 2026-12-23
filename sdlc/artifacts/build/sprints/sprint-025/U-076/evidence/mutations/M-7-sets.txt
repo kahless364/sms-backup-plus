@@ -1,0 +1,4 @@
+FAIL-AS-EXPECTED fallback_autoBackupOffBeforeFallback_enqueuesNothing type=AssertionErrorWithFacts label=ok
+FAIL-AS-EXPECTED fallback_degradedBeforeFallback_enqueuesNothing type=AssertionErrorWithFacts label=ok
+FAIL-AS-EXPECTED fallback_neverBeforeFallback_enqueuesNothing type=AssertionErrorWithFacts label=ok
+RESULT id=M-7 new-cases=32 expected-fail=3 observed-fail=3 old=25/25 probe=- mismatches=0 verdict=matches

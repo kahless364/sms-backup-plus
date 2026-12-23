@@ -1,0 +1,5 @@
+FAIL-AS-EXPECTED never_afterRegistered_cancelsRegular type=AssertionErrorWithFacts label=ok
+FAIL-AS-EXPECTED boot_never_afterRegistered_cancelsRegular type=AssertionErrorWithFacts label=ok
+FAIL-AS-EXPECTED upgrade_neverSeed_boot_cancels type=AssertionErrorWithFacts label=ok
+FAIL-AS-EXPECTED upgrade_neverSeed_regular_cancels type=AssertionErrorWithFacts label=ok
+RESULT id=M-6 new-cases=32 expected-fail=4 observed-fail=4 old=25/25 probe=- mismatches=0 verdict=matches

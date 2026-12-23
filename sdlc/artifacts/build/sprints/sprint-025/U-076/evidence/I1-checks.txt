@@ -1,0 +1,12 @@
+2026-12-23T19:24:08Z
+$ git hash-object $NEWF $PRF
+d37fa56ca079a4d7a1a2acc84741d12453211208
+a2ecf0bc7aa06b6b05a34629babb7c0a567118fc
+expected d37fa56ca079a4d7a1a2acc84741d12453211208 a2ecf0bc7aa06b6b05a34629babb7c0a567118fc
+$ grep -c "@Test" $NEWF $PRF
+app/src/test/java/com/zegoggles/smssync/service/WorkManagerSchedulerRegularBootTest.kt:32
+app/src/test/java/com/zegoggles/smssync/service/U076LibraryProbeTest.kt:6
+$ git status --porcelain --untracked-files=all -- app
+?? app/src/test/java/com/zegoggles/smssync/service/U076LibraryProbeTest.kt
+?? app/src/test/java/com/zegoggles/smssync/service/WorkManagerSchedulerRegularBootTest.kt
+tracked-clean-exit=0

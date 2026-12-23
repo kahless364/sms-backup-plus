@@ -1,0 +1,11 @@
+CLASS com.zegoggles.smssync.scheduler.BackupScheduler covered=0 missed=0
+CLASS com.zegoggles.smssync.scheduler.RestoreSchedulerConfig covered=4 missed=1
+CLASS com.zegoggles.smssync.scheduler.ScheduledJob covered=4 missed=1
+CLASS com.zegoggles.smssync.scheduler.SchedulerObservable covered=0 missed=15
+CLASS com.zegoggles.smssync.scheduler.SchedulerObservable$Observer covered=0 missed=0
+CLASS com.zegoggles.smssync.scheduler.SchedulerState covered=0 missed=7
+CLASS com.zegoggles.smssync.scheduler.WorkManagerScheduler covered=129 missed=24
+CLASS com.zegoggles.smssync.scheduler.WorkManagerScheduler$Companion covered=0 missed=0
+CLASS com.zegoggles.smssync.scheduler.WorkManagerScheduler$WhenMappings covered=0 missed=0
+CLASS com.zegoggles.smssync.scheduler.WorkManagerScheduler_Factory covered=0 missed=0
+PACKAGE com.zegoggles.smssync.scheduler covered=137 total=185 ratio=0.7405 percent=74.1 floor=0.70 ruled_floor=0.70

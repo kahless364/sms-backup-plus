@@ -1,0 +1,13 @@
+FAIL-AS-EXPECTED boot_afterRegisteredRegular_keepsSamePeriodicEntry type=AssertionErrorWithFacts label=ok
+FAIL-AS-EXPECTED boot_afterRegularHasRun_keepsTheSchedule type=AssertionErrorWithFacts label=ok
+FAIL-AS-EXPECTED boot_nothingRegistered_registersPeriodic_wifiOnly type=AssertionErrorWithFacts label=ok
+FAIL-AS-EXPECTED boot_nothingRegistered_registersPeriodic_anyNetwork type=AssertionErrorWithFacts label=ok
+FAIL-AS-EXPECTED boot_overOneTimeSeed_enqueued_registersPeriodic type=AssertionErrorWithFacts label=ok
+FAIL-AS-EXPECTED boot_overOneTimeSeed_cancelled_registersPeriodic type=AssertionErrorWithFacts label=ok
+FAIL-AS-EXPECTED boot_overOneTimeSeed_succeeded_registersPeriodic type=AssertionErrorWithFacts label=ok
+FAIL-AS-EXPECTED inv1_regularAndBoot_sequence1_oneNonTerminalPeriodic type=AssertionErrorWithFacts label=ok
+FAIL-AS-EXPECTED boot_never_minusOne_registersNothing type=AssertionErrorWithFacts label=ok
+FAIL-AS-EXPECTED boot_never_zero_registersNothing type=AssertionErrorWithFacts label=ok
+FAIL-AS-EXPECTED boot_never_afterRegistered_cancelsRegular type=AssertionErrorWithFacts label=ok
+FAIL-AS-EXPECTED upgrade_neverSeed_boot_cancels type=AssertionErrorWithFacts label=ok
+RESULT id=M-1 new-cases=32 expected-fail=12 observed-fail=12 old=25/25 probe=- mismatches=0 verdict=matches

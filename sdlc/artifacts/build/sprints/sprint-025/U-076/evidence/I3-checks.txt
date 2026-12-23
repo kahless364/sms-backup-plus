@@ -1,0 +1,70 @@
+probe deleted; git status --porcelain --untracked-files=all -- app:
+?? app/src/test/java/com/zegoggles/smssync/service/WorkManagerSchedulerRegularBootTest.kt
+d37fa56ca079a4d7a1a2acc84741d12453211208
+ok W1 old=1
+ok W2 old=1
+ok W3 old=1
+ok W4 old=1
+ok W5 old=1
+ok W6 old=1
+ok B1 old=1
+ok B2 old=1
+ok B3 old=1
+ok B4 old=1
+wrote app/src/main/java/com/zegoggles/smssync/scheduler/WorkManagerScheduler.kt sha256=98f9921ecaa4f33d7b1d16e303a5f93327b59aa63f20c671a3f5f4be764e68ea lines=571 eol=crlf
+wrote app/src/main/java/com/zegoggles/smssync/scheduler/BackupScheduler.java sha256=591807d2d60f2f829310e1e720c716d7845de27b70ac63203a8234a4f22d43b3 lines=197 eol=crlf
+RESULT mode=apply mismatches=0 written=2
+apply-exit=0
+ok W1 new=1 old=0
+ok W2 new=1 old=0
+ok W3 new=1 old=0
+ok W4 new=1 old=0
+ok W5 new=1 old=0
+ok W6 new=1 old=0
+ok B1 new=1 old=0
+ok B2 new=1 old=0
+ok B3 new=1 old=0
+ok B4 new=1 old=0
+RESULT mode=fixed mismatches=0
+fixed-exit=0
+bc397dda565d19272bb8b651b9103a384bfb32be
+bbb2945f5680ff5cb62c26b649907053cc46913a
+hunks-exit=0
+ok BackupScheduler.java old=36,1
+ok BackupScheduler.java old=62,2
+ok BackupScheduler.java old=65,1
+ok BackupScheduler.java old=72,1
+ok BackupScheduler.java old=84,1
+ok BackupScheduler.java old=87,1
+ok BackupScheduler.java old=89,1
+ok WorkManagerScheduler.kt old=30,0
+ok WorkManagerScheduler.kt old=41,2
+ok WorkManagerScheduler.kt old=67,3
+ok WorkManagerScheduler.kt old=114,1
+ok WorkManagerScheduler.kt old=161,4
+ok WorkManagerScheduler.kt old=179,23
+ok WorkManagerScheduler.kt old=253,1
+ok WorkManagerScheduler.kt old=255,2
+ok WorkManagerScheduler.kt old=271,0
+ok WorkManagerScheduler.kt old=273,1
+ok WorkManagerScheduler.kt old=276,1
+ok WorkManagerScheduler.kt old=278,1
+ok WorkManagerScheduler.kt old=280,2
+ok WorkManagerScheduler.kt old=283,3
+RESULT mode=hunks hunks=21 mismatches=0
+21	8	app/src/main/java/com/zegoggles/smssync/scheduler/BackupScheduler.java
+134	44	app/src/main/java/com/zegoggles/smssync/scheduler/WorkManagerScheduler.kt
+mutants-exit=0
+ok M-1 old=1
+ok M-2 old=1
+ok M-3 old=1
+ok M-4 old=1
+ok M-5 old=1
+ok M-6 old=1
+ok M-7 old=1
+ok M-8 old=1
+ok M-9 old=1
+RESULT mode=mutants mismatches=0
+ M app/src/main/java/com/zegoggles/smssync/scheduler/BackupScheduler.java
+ M app/src/main/java/com/zegoggles/smssync/scheduler/WorkManagerScheduler.kt
+?? app/src/test/java/com/zegoggles/smssync/service/WorkManagerSchedulerRegularBootTest.kt

@@ -1,0 +1,11 @@
+FAIL-AS-EXPECTED regular_overOneTimeSeed_enqueued_registersPeriodic type=AssertionErrorWithFacts label=ok
+FAIL-AS-EXPECTED regular_overOneTimeSeed_cancelled_registersPeriodic type=AssertionErrorWithFacts label=ok
+FAIL-AS-EXPECTED regular_overOneTimeSeed_succeeded_registersPeriodic type=AssertionErrorWithFacts label=ok
+FAIL-AS-EXPECTED boot_overOneTimeSeed_enqueued_registersPeriodic type=AssertionErrorWithFacts label=ok
+FAIL-AS-EXPECTED boot_overOneTimeSeed_cancelled_registersPeriodic type=AssertionErrorWithFacts label=ok
+FAIL-AS-EXPECTED boot_overOneTimeSeed_succeeded_registersPeriodic type=AssertionErrorWithFacts label=ok
+FAIL-AS-EXPECTED fallback_autoBackupOffBeforeFallback_enqueuesNothing type=Platform$ComparisonFailureWithFacts label=ok
+FAIL-AS-EXPECTED fallback_degradedBeforeFallback_enqueuesNothing type=Platform$ComparisonFailureWithFacts label=ok
+FAIL-AS-EXPECTED fallback_neverBeforeFallback_enqueuesNothing type=Platform$ComparisonFailureWithFacts label=ok
+FAIL-AS-EXPECTED fallback_itselfFails_logsOnceAndDoesNotLoop type=AssertionErrorWithFacts label=ok
+RESULT id=M-2 new-cases=32 expected-fail=10 observed-fail=10 old=25/25 probe=- mismatches=0 verdict=matches

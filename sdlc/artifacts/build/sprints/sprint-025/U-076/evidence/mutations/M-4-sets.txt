@@ -1,0 +1,9 @@
+FAIL-AS-EXPECTED never_minusOne_registersNothing type=AssertionErrorWithFacts label=ok
+FAIL-AS-EXPECTED never_zero_registersNothing type=AssertionErrorWithFacts label=ok
+FAIL-AS-EXPECTED never_afterRegistered_cancelsRegular type=AssertionErrorWithFacts label=ok
+FAIL-AS-EXPECTED boot_never_minusOne_registersNothing type=AssertionErrorWithFacts label=ok
+FAIL-AS-EXPECTED boot_never_zero_registersNothing type=AssertionErrorWithFacts label=ok
+FAIL-AS-EXPECTED boot_never_afterRegistered_cancelsRegular type=AssertionErrorWithFacts label=ok
+FAIL-AS-EXPECTED upgrade_neverSeed_boot_cancels type=AssertionErrorWithFacts label=ok
+FAIL-AS-EXPECTED upgrade_neverSeed_regular_cancels type=AssertionErrorWithFacts label=ok
+RESULT id=M-4 new-cases=32 expected-fail=8 observed-fail=8 old=25/25 probe=- mismatches=0 verdict=matches

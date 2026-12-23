@@ -33,7 +33,7 @@ import com.zegoggles.smssync.service.BackupType;
  * SmsBackupService, App) are routed through this port.
  * U-017: binding flipped from LegacyScheduler to WorkManagerScheduler (Gate G3).
  * <p>
- * <strong>Contract: CNTR-MODERNIZATION-004 v2</strong> — all ten operations below,
+ * <strong>Contract: CNTR-MODERNIZATION-004 v4</strong> — all ten operations below,
  * the {@link ScheduledJob} return type, and the {@link SchedulerObservable} observable
  * state surface are binding clauses of that contract.
  */
@@ -59,17 +59,22 @@ public interface BackupScheduler {
      * Schedules a recurring automatic backup.
      * <p>
      * Network constraint per {@code isWifiOnly()}; exponential backoff (30 s initial,
-     * 300 s cap); REPLACE/UPDATE on a stable unique name. Returns {@code null} if
-     * auto-backup is disabled.
+     * 300 s cap); UPDATE on a stable unique name, re-registered (cancel and re-enqueue) only
+     * when that update fails. Interval = {@code getRegularTimeoutSecs()}; a positive value
+     * below 15 minutes is raised to 15 minutes. A non-positive value ("Never") registers
+     * nothing, cancels an existing regular backup and returns {@code null}
+     * (CNTR-MODERNIZATION-004 v4, Rule 4a). Returns {@code null} if auto-backup is disabled.
      *
-     * @return the enqueued job, or {@code null} if not scheduled
+     * @return the enqueued job, or {@code null} if not scheduled ("Never", auto-backup
+     *         disabled, or encryption degraded)
      */
     @Nullable
     ScheduledJob scheduleRegular();
 
     /**
      * Schedules a recurring content-URI observer over the SMS provider (and the
-     * call-log URI when {@code isCallLogBackupAfterCallEnabled()}).
+     * call-log URI when call-log backup is enabled and
+     * {@code isCallLogBackupAfterCallEnabled()}).
      * <p>
      * Every supported level (minSdk 24) has content-URI triggers, so this call carries no
      * version condition (CNTR-MODERNIZATION-004 v3, INV-4).
@@ -81,12 +86,20 @@ public interface BackupScheduler {
     ScheduledJob scheduleContentTrigger();
 
     /**
-     * Schedules (or cancels) jobs on device boot.
+     * Keeps the regular backup registered on device boot.
      * <p>
      * If {@code !isAutoBackupEnabled()}: calls {@link #cancelAll()} and returns
-     * {@code null}. Otherwise schedules a regular backup with the 60-second boot delay.
+     * {@code null}. Otherwise registers the regular recurring backup exactly as
+     * {@link #scheduleRegular()} does, with the 60-second boot delay as the first-run delay of
+     * a new registration. An existing registration is kept (its schedule once it has run), and
+     * a running regular backup is not cancelled. It never schedules a one-off regular backup and
+     * starts no separate boot backup. A regular schedule of "Never" (a non-positive interval)
+     * registers nothing, cancels an existing regular backup and returns {@code null}
+     * (CNTR-MODERNIZATION-004 v4, Rule 4). Legacy source: {@code BackupJobs.java:86-97}, both
+     * branches.
      *
-     * @return the enqueued job, or {@code null}
+     * @return the registered job, or {@code null} ("Never", auto-backup disabled, or
+     *         encryption degraded)
      */
     @Nullable
     ScheduledJob scheduleBootup();

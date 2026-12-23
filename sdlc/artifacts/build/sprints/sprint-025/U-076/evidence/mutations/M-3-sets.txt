@@ -1,0 +1,6 @@
+FAIL-AS-EXPECTED boot_afterRegisteredRegular_keepsSamePeriodicEntry type=Platform$ComparisonFailureWithFacts label=ok
+FAIL-AS-EXPECTED boot_afterRegularHasRun_keepsTheSchedule type=Platform$ComparisonFailureWithFacts label=ok
+FAIL-AS-EXPECTED boot_overOneTimeSeed_enqueued_registersPeriodic type=Platform$ComparisonFailureWithFacts label=ok
+FAIL-AS-EXPECTED boot_overOneTimeSeed_cancelled_registersPeriodic type=Platform$ComparisonFailureWithFacts label=ok
+FAIL-AS-EXPECTED boot_overOneTimeSeed_succeeded_registersPeriodic type=Platform$ComparisonFailureWithFacts label=ok
+RESULT id=M-3 new-cases=32 expected-fail=5 observed-fail=5 old=25/25 probe=- mismatches=0 verdict=matches

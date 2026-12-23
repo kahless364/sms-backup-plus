@@ -1,0 +1,10 @@
+P-1b cause: java.lang.UnsupportedOperationException: Can't update OneTimeWorker to Periodic Worker. Update operation must preserve worker's type.
+P-3 seed state after the barrier: SUCCEEDED
+P-1b cause: java.lang.UnsupportedOperationException: Can't update OneTimeWorker to Periodic Worker. Update operation must preserve worker's type.
+P-1c after cancel + UPDATE: [6639eee5-4173-42dc-8268-e713154ccdc1 ENQUEUED periodic=true]
+P-1b cause: java.lang.UnsupportedOperationException: Can't update OneTimeWorker to Periodic Worker. Update operation must preserve worker's type.
+P-1a first: id=ccda6ba4-ff9e-4652-851a-b282f2b97d0b gen=0 lastEnqueue=1798053908378 periodCount=0 next=1798053908378 delay=0
+P-1a boot:  id=ccda6ba4-ff9e-4652-851a-b282f2b97d0b gen=1 lastEnqueue=1798053908378 periodCount=0 next=1798053968378 delay=60000
+P-1a again: id=ccda6ba4-ff9e-4652-851a-b282f2b97d0b gen=2 next=1798053908378 delay=0
+P-1d ran:   id=0218e393-fbe1-4b15-a2f2-c334bacfc26b state=ENQUEUED gen=0 lastEnqueue=1798053908519 periodCount=1 next=1798057508519
+P-1d boot:  id=0218e393-fbe1-4b15-a2f2-c334bacfc26b state=ENQUEUED gen=1 lastEnqueue=1798053908519 periodCount=1 next=1798057508519 delay=60000

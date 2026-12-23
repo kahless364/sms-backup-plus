@@ -1,0 +1,44 @@
+=== i-install
+12-23 13:50:21.588  3863  3863 D SMSBackup+: now installed version: 1602
+12-23 13:50:21.591  3863  3863 D SMSBackup+: WorkManagerScheduler.cancelRegular: cancelled REGULAR
+12-23 13:50:21.591  3863  3863 D SMSBackup+: WorkManagerScheduler.cancelAll: cancelled REGULAR + CONTENT_TRIGGER
+12-23 13:50:21.609  3863  3863 D SMSBackup+: WorkManagerScheduler.scheduleRegular: registered REGULAR (UPDATE) with interval=7200s, firstRunDelay=0s, network=CONNECTED
+12-23 13:50:21.610  3863  3863 D SMSBackup+: WorkManagerScheduler.scheduleContentTrigger: enqueued CONTENT_TRIGGER
+12-23 13:50:21.630  3863  3916 W SMSBackup+: WorkManagerScheduler.scheduleRegular: UPDATE failed on REGULAR (UnsupportedOperationException: Can't update OneTimeWorker to Periodic Worker. Update operation must preserve worker's type.); re-registering with CANCEL_AND_REENQUEUE
+12-23 13:50:21.721  3863  3919 D SMSBackup+: BackupWorker.doWork: starting backup, type=REGULAR, attempt=0
+12-23 13:50:21.800  3863  3919 I SMSBackup+: BackupWorker: nothing to backup
+12-23 13:50:21.804  3863  3917 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=0264a729-f9cd-4f39-93b2-2faefc07f636, tags={ com.zegoggles.smssync.service.BackupWorker, REGULAR } ]
+=== i-boot
+12-23 13:52:11.840  3334  3334 I SMSBackup+: bootup
+12-23 13:52:11.861  3334  3334 D SMSBackup+: WorkManagerScheduler.scheduleBootup: registered REGULAR (UPDATE) with interval=7200s, firstRunDelay=60s, network=CONNECTED
+=== ii-brokenboot
+12-23 14:01:15.735  3241  3241 I SMSBackup+: bootup
+12-23 14:01:15.749  3241  3241 D SMSBackup+: WorkManagerScheduler.scheduleBootup: enqueued bootup REGULAR with 60s delay
+=== ii-heal
+12-23 14:01:38.286  3810  3810 D SMSBackup+: now installed version: 1602
+12-23 14:01:38.289  3810  3810 D SMSBackup+: WorkManagerScheduler.cancelRegular: cancelled REGULAR
+12-23 14:01:38.289  3810  3810 D SMSBackup+: WorkManagerScheduler.cancelAll: cancelled REGULAR + CONTENT_TRIGGER
+12-23 14:01:38.297  3810  3810 D SMSBackup+: WorkManagerScheduler.scheduleRegular: registered REGULAR (UPDATE) with interval=7200s, firstRunDelay=0s, network=CONNECTED
+12-23 14:01:38.297  3810  3810 D SMSBackup+: WorkManagerScheduler.scheduleContentTrigger: enqueued CONTENT_TRIGGER
+12-23 14:01:38.306  3810  3839 W SMSBackup+: WorkManagerScheduler.scheduleRegular: UPDATE failed on REGULAR (UnsupportedOperationException: Can't update OneTimeWorker to Periodic Worker. Update operation must preserve worker's type.); re-registering with CANCEL_AND_REENQUEUE
+12-23 14:01:38.350  3810  3841 D SMSBackup+: BackupWorker.doWork: starting backup, type=REGULAR, attempt=0
+12-23 14:01:38.391  3810  3841 I SMSBackup+: BackupWorker: nothing to backup
+12-23 14:01:38.393  3810  3838 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=e31b1b1e-8cc3-426d-bcbb-72e25d1ab147, tags={ com.zegoggles.smssync.service.BackupWorker, REGULAR } ]
+=== iii-never
+12-23 14:02:38.947  3810  3810 D SMSBackup+: WorkManagerScheduler.cancelRegular: cancelled REGULAR
+12-23 14:02:38.947  3810  3810 D SMSBackup+: WorkManagerScheduler.cancelAll: cancelled REGULAR + CONTENT_TRIGGER
+12-23 14:02:38.947  3810  3810 D SMSBackup+: WorkManagerScheduler.scheduleRegular: skipped (regular schedule is Never, regularTimeoutSecs=-1); cancelling REGULAR
+12-23 14:02:38.947  3810  3810 D SMSBackup+: WorkManagerScheduler.cancelRegular: cancelled REGULAR
+12-23 14:02:38.948  3810  3810 D SMSBackup+: WorkManagerScheduler.scheduleContentTrigger: enqueued CONTENT_TRIGGER
+=== iii-boot
+12-23 14:04:09.892  3202  3202 I SMSBackup+: bootup
+12-23 14:04:09.894  3202  3202 D SMSBackup+: WorkManagerScheduler.scheduleBootup: skipped (regular schedule is Never, regularTimeoutSecs=-1); cancelling REGULAR
+12-23 14:04:09.895  3202  3202 D SMSBackup+: WorkManagerScheduler.cancelRegular: cancelled REGULAR
+=== iii-restore
+12-23 14:04:46.736  3202  3202 D SMSBackup+: WorkManagerScheduler.cancelRegular: cancelled REGULAR
+12-23 14:04:46.736  3202  3202 D SMSBackup+: WorkManagerScheduler.cancelAll: cancelled REGULAR + CONTENT_TRIGGER
+12-23 14:04:46.740  3202  3202 D SMSBackup+: WorkManagerScheduler.scheduleRegular: registered REGULAR (UPDATE) with interval=7200s, firstRunDelay=0s, network=CONNECTED
+12-23 14:04:46.740  3202  3202 D SMSBackup+: WorkManagerScheduler.scheduleContentTrigger: enqueued CONTENT_TRIGGER
+12-23 14:04:46.798  3202  3880 D SMSBackup+: BackupWorker.doWork: starting backup, type=REGULAR, attempt=0
+12-23 14:04:46.852  3202  3880 I SMSBackup+: BackupWorker: nothing to backup
+12-23 14:04:46.855  3202  3238 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=590b8e9d-6756-46fc-93d3-18d5a739c612, tags={ com.zegoggles.smssync.service.BackupWorker, REGULAR } ]

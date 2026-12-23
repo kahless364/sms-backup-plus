@@ -1,0 +1,3 @@
+FAIL-AS-EXPECTED boot_nothingRegistered_registersPeriodic_wifiOnly type=Platform$ComparisonFailureWithFacts label=ok
+FAIL-AS-EXPECTED boot_nothingRegistered_registersPeriodic_anyNetwork type=Platform$ComparisonFailureWithFacts label=ok
+RESULT id=M-8 new-cases=32 expected-fail=2 observed-fail=2 old=25/25 probe=- mismatches=0 verdict=matches

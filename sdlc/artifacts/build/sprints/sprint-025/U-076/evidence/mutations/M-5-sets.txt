@@ -1,0 +1,3 @@
+FAIL-AS-EXPECTED never_zero_registersNothing type=AssertionErrorWithFacts label=ok
+FAIL-AS-EXPECTED boot_never_zero_registersNothing type=AssertionErrorWithFacts label=ok
+RESULT id=M-5 new-cases=32 expected-fail=2 observed-fail=2 old=25/25 probe=- mismatches=0 verdict=matches

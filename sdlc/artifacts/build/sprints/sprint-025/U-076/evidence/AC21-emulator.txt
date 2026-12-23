@@ -1,0 +1,103 @@
+U-076 AC-21: emulator check of the regular backup across restarts (plan section 9)
+
+Run by the orchestrator on 2026-12-23, 19:48Z to 20:06Z, on the uncommitted tree of the story (the developer's final
+state), while the reviews were being written. Text evidence only; raw logs, UI dumps and database copies stayed outside
+the repository; every database copy was deleted straight after its read (at the end only the 16 listing files were left).
+Device times are the device's own clock. The readings of WorkManager's database are in AC21-db-<tag>.txt (the tool's
+lines; ids cut to 8 characters); the log lines of the scheduler are in AC21-log.txt (narrow filter: the scheduler's own
+lines, "bootup", "now installed version", the backup worker's start and "nothing to backup" lines, and WorkManager's
+result lines for the app's own workers; no other app line; security review SR-4).
+
+Device: AVD Pixel_9_Pro (the only one started), ro.build.version.sdk 36.
+Builds: fixed APK sha256 f64e77e3d9e6de4008669a598bc9f5a3067f75dadff1a9d95c38b134bc321634 (the developer's final gate),
+        start APK sha256 bfeda8140111cbf9ba27966a6b7d938d892270b2673e5a31e576b494a73521c6 (story U-072's final build).
+        Both checked before use. Both have versionCode 1602.
+App settings read at the start: enable_auto_sync=true, auto_backup_schedule=7200 (2 h), auto_backup_incoming_schedule=60,
+wifi_only=false, third_party_integration=true. Default SMS app: com.google.android.apps.messaging.
+
+State found (before step i; not a step of the plan): the device had the start build installed and had been cold-started.
+  db pre: regular-entries=1 regular-periodic=0 regular-onetime=1 (the BUG-027 state: a one-time entry under REGULAR).
+
+(i) A cold restart keeps the regular backup: PASS
+  1. D1 = 12-23 13:50:20. `install -r` of the fixed APK -> Success. The package-replaced path ran (log i-install):
+     FALLBACK=1, REFAIL=0: "UPDATE failed on REGULAR (UnsupportedOperationException: Can't update OneTimeWorker to
+     Periodic Worker …)", then the re-registration; the periodic entry's first run started and ended
+     "Worker result SUCCESS" (nothing to back up). So the state found was healed here already (see ii).
+  2. The app opened and left with Home after that run. db i-before: REGULAR id8=0264a729 periodic, interval 7200000 ms,
+     state ENQUEUED, period_count=1, generation=0, run_attempts=0, last_enqueue_ms=1798055421805.
+     SUMMARY regular-entries=1 regular-periodic=1 regular-onetime=0 regular-nonterminal-periodic=1 content-trigger-nonterminal=1.
+  3. Cold start (BOOT_T 12-23 13:51:54). Log since boot (i-boot): BOOTUP=1, BOOT=1 ("scheduleBootup: registered REGULAR
+     (UPDATE) with interval=7200s, firstRunDelay=60s"), FALLBACK=0, REFAIL=0, OLDBOOT=0, no FATAL EXCEPTION.
+     After 150 s: db i-after: REGULAR id8=0264a729 (the same), periodic, interval 7200000 ms, ENQUEUED, period_count=1,
+     generation=1 (one higher), run_attempts=0, last_enqueue_ms=1798055421805 (equal).
+     SUMMARY regular-entries=1 regular-periodic=1 regular-onetime=0 regular-nonterminal-periodic=1 tagged-regular-elsewhere=0.
+     Schedule kept: shown (the registration had run once before the restart; period_count and run_attempts are equal
+     before and after; last_enqueue_ms is equal). initial_delay_ms went from 0 to 60000 (recorded only).
+     Jobs: the system's job list names the app in 22 lines (recorded only). WorkManager's diagnostics ran and list
+     REGULAR and CONTENT_TRIGGER as ENQUEUED (recorded only).
+
+(ii) A phone the earlier build left without a regular backup gets it back: PASS
+  1. `install -r` of the start APK -> Success; cold start.
+     ** Incident, the orchestrator's: ** the device was shut down in the same command as that installation, as the
+     plan's step words it ("Success. COLD."), before the installed file was flushed to the virtual disk. At the next
+     boot the package manager found the APK unreadable ("base.apk is not zip") and listed the app as unavailable; the
+     app's settings record and data directory were kept. The start APK was installed again with `install -r`
+     (Success; the same appId, firstInstallTime 2026-11-11 unchanged; the preferences, the credentials file, the
+     restore position, WorkManager's database and the granted permissions read back as before; nothing was
+     uninstalled or cleared). From then on each shutdown was preceded by `sync` and a wait. The plan's step should
+     say so; this is handed on.
+     Second cold start (BOOT_T 12-23 14:01:00): the start build's boot line appeared (OLDBOOT=1, BOOTUP=1).
+     db ii-broken: REGULAR id8=ef4eb31d one-time (interval 0), ENQUEUED.
+     SUMMARY regular-entries=1 regular-periodic=0 regular-onetime=1 (the BUG-027 state, as expected).
+  2. Without opening the app: D2 = 12-23 14:01:37; `install -r` of the fixed APK -> Success. Log ii-heal: FALLBACK=1,
+     REFAIL=0, PRLOST=0; REG "registered REGULAR (UPDATE) with interval=7200s".
+     db ii-healed: REGULAR id8=e31b1b1e periodic, interval 7200000 ms, ENQUEUED, period_count=1.
+     SUMMARY regular-entries=1 regular-periodic=1 regular-onetime=0 regular-nonterminal-periodic=1 tagged-regular-elsewhere=0.
+
+(iv) Optional: the new registration's first run starts off screen and succeeds: PASS
+     From D2, with the launcher in front and the app never opened: one "starting backup, type=REGULAR" line, one
+     "Worker result SUCCESS … REGULAR" line; "foreground start not allowed" 0; ForegroundServiceStartNotAllowedException 0.
+     The run found nothing to back up, so it made no connection and asked for no foreground service; a run that
+     uploads off screen was not observed here.
+
+(iii) "Never" schedules nothing, and a restart under "Never" registers nothing: PASS (the setting changed and put back; Record 20)
+  1. The selected regular schedule read from the settings screen: "2 h" (NOTED). D3 = 12-23 14:02:35; "Never" chosen.
+     Log iii-never: NEVER_R=1, FALLBACK=0, REFAIL=0. Preference auto_backup_schedule=-1.
+     db iii-never: REGULAR id8=e31b1b1e state CANCELLED.
+     SUMMARY regular-nonterminal=0 tagged-regular-nonterminal=0 content-trigger-nonterminal=1.          Pass (a).
+  2. Home; flush; cold start (BOOT_T 12-23 14:03:57). Log since boot (iii-boot): BOOTUP=1, NEVER_B=1, BOOT=0, REFAIL=0.
+     db iii-boot: SUMMARY regular-nonterminal=0 tagged-regular-nonterminal=0 content-trigger-nonterminal=1.   Pass (b).
+  3. Restore: the settings screen showed "Never" selected; D4 = 12-23 14:04:43; "2 h" chosen.
+     Log iii-restore: REG "registered REGULAR (UPDATE) with interval=7200s", FALLBACK=0, REFAIL=0; the new
+     registration's first run started and ended "Worker result SUCCESS".
+     db iii-restored: REGULAR id8=590b8e9d periodic, interval 7200000 ms, ENQUEUED.
+     SUMMARY regular-nonterminal-periodic=1.                                                              Pass (c).
+     Preferences at the end: auto_backup_schedule=7200, enable_auto_sync=true, wifi_only=false,
+     third_party_integration=true: as at the start.
+  4. UI dump files removed; the database folders hold only their listing files.
+
+End state of the device: the fixed build is installed (lastUpdateTime 2026-12-23 14:01:37; a build of the uncommitted
+tree, whose two production files the story's commit holds unchanged); default SMS app as before; shut down after a flush.
+No FATAL EXCEPTION in any captured log. REFAIL was 0 in every step.
+
+What it shows: on Android 16 a restart keeps the registered regular backup in place (same id, schedule not moved); a
+phone in the BUG-027 state is healed when the fixed build is installed, without the app being opened; "Never" leaves
+nothing registered, on the settings path and after a restart; the setting returns.
+What it does not show: a restart while a regular backup is running; the heal on the boot path (the package-replaced
+event was not lost, so that branch did not occur); Android 11 to 15; the owner's phones; a second and later period
+running on time over days; phone makers' restrictions; an off-screen run that uploads.
+All device results rest on the orchestrator's record.
+
+Addendum, 2026-12-23 (QA's finding 1: the debug APK is not byte-reproducible; does this check cover the code to be committed?)
+  QA's own gate built a debug APK with another SHA-256 than the fixed APK used above, and two of QA's builds of one
+  source differed from each other. The orchestrator compared the fixed APK used above with the APK that Gradle holds
+  for the restored tree (`:app:assembleDebug`, every task up to date; both production files at the blobs to be
+  committed, bc397dda… and bbb2945f…; rebuilt APK sha256 5a9d4b3d6b69187d00e516c3d38bbf57ee8c269a89bab67da170515a656cc5bb):
+  537 entries in each, the same names; 536 equal in size and CRC; the order of the entries in the archive differs.
+  The one entry that differs, classes18.dex, holds the same 102 classes in both; with addresses and index numbers
+  left out, 101 are identical and one differs in one line of debug information: in Hilt's generated class
+  DaggerApp_HiltComponents_SingletonC$SingletonCImpl a parameter is named `app` in one build and `arg0` in the other.
+  No instruction differs. The scheduler's classes are in entries that are byte-equal.
+  So the APK checked on the device and a build of the tree to be committed contain the same code. Why the generated
+  class's parameter name and the entry order change between builds was not established (a clean build against an
+  incremental one is the likely difference); it is handed to BUG-037 and BUG-039.
