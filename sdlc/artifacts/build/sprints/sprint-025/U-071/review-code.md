@@ -3,14 +3,14 @@ artifact_type: review-code
 story_id: "U-071"
 verdict: "PASS"
 agent: "Code Reviewer"
-timestamp: "2026-12-23T08:20:00Z"
+timestamp: "2026-12-23T15:25:13Z"
 blockers: 0
-warnings: 7
+warnings: 3
 ---
 
 # Code Review: U-071
 
-Scope: the fifteen story commits `133f4eea` to `d39a5592` on start commit `2893e6a0`. The comment-only correction and I14b are not reviewed here; a delta check follows.
+Scope: the story's seventeen commits on start commit `2893e6a0`: `133f4eea`, `7e4c3e8c`, `077f03d5`, `98611c40`, `b825ef9f`, `80b55ec5`, `b5bfe97d`, `fb0ab950`, `e4fe1917`, `4d1fa222`, `de7b261b`, `9c5eb2db`, `98ccb6cb`, `93413222` and `d39a5592` (first review), and `1093dc21` and `b83a2ba8` (delta check at the end). The text between here and the delta section is the first review as written; `warnings` in the front matter counts what is open after the delta.
 
 ## Verdict: PASS WITH FINDINGS
 
@@ -134,3 +134,63 @@ The log declares none beyond executed test runs, and the story's device criteria
 - The plan was read in part: its outline, the `fastInit` and hand-over passages, and the uncommitted A10 draft. The amendments were read mainly through the story's notes.
 - Vendor statements in comments were checked against the research files only.
 - The cause in R-2 was not confirmed by a build.
+
+## Delta check, 2026-12-23: commits `1093dc21` and `b83a2ba8`
+
+**Verdict unchanged: PASS WITH FINDINGS.** Both commits do what they say. R-3 to R-6 are resolved. Two new findings, both Informational.
+
+### New findings
+
+| Id | Severity | File:line | Finding | Why it matters | Suggested fix or owner |
+|----|----------|-----------|---------|----------------|------------------------|
+| D-1 | Info | `evidence/tools/comments_only.py:3-6` | The tool can pass some code changes. I ran its `strip` function on small samples. It missed: a blank line or trailing space inside a Java text block; a Unicode newline escape that ends a `//` comment; a changed URL on a later line of a Groovy triple-quoted string; a changed Groovy slashy string containing `//`. It also checks only the files it is given | None of this occurs here: the seven files hold no triple quote, no Unicode escape and no slashy string, and my own scanner agrees. It matters if the tool is reused, for example for BUG-038 | State the limits in the tool, or use it only with a check that these forms are absent |
+| D-2 | Info | `implementation-log.md`, I14b entry, "Lint" | The log says the final pass's lint ids and counts equal I12's and calls them "the last figures of the story". The committed I14b evidence shows only that `:app:lintDebug` failed; the 33 errors and the ids are not in it | The last lint figures a reader can check are those of I12 and I13. Lint is recorded, not gated, and U-072 replaces the baseline | None needed; U-072 should start from `I13-lint-ids.txt` |
+
+- D-1 — Classification: defer-justified — no effect on these commits; concerns later reuse of an evidence tool.
+- D-2 — Classification: defer-justified — lint is not gated and checkable figures exist at I13.
+
+### `1093dc21`, comments only
+
+- **No code changed.** I read the full diff: every changed line is a comment or a trailing comment. My own character scanner, written separately from the tool, finds the same code on both sides of all seven files. Both `minimum` values are unchanged.
+- Nothing under `app/src/main`, `k9mail-vendored`, `build.gradle`, `gradle/` or `.github/` changed.
+- **The new texts are true.**
+  - The coverage notes match `I0-coverage.txt`, `I3-compare.txt` and `I14-coverage.txt`, and mark the manifest as an inferred reason.
+  - The statement that the helper's last check is the only one to notice a removed floor under Conscrypt 2.8.0 matches injection T-1 at I7.
+  - The notes on the test server, the provider and the global state match the code.
+- **Gate:** 881 tests, 0 failures, 2 skipped. Case list, coverage and class lines equal I14's by my comparison. The recorded debug APK hash is I14's.
+
+**Correction to my R-3.** I wrote that the handshake could not complete "since I7a". With the floor removed it had already stopped completing at U-066, whose cipher list has no suite for TLS 1.1; `T-1-before` shows it. The corrected comments are right.
+
+### `b83a2ba8`, the complete verification pass
+
+- **Exactly two entries were added**, `guava-parent-33.6.0-jre.pom` and `guava-parent-33.7.2-jre.pom`. By my own comparison nothing was removed or altered, and the configuration block and trust entries are the same, against both the previous commit and `2893e6a0` (348 added, 0 removed).
+- **The stated origin is right.** The cached POMs of `guava` 33.6.0-jre and 33.7.2-jre each name that `guava-parent` version as `<parent>`. Both checksums equal the cached files. That is not a comparison with published values (H-21).
+- **Gate on the final file:** supported. 881 tests, 0 failures, 2 skipped; cases, coverage and the 452 class lines equal I14's; the recorded debug APK hash is the same.
+- **Step h:** supported. 31 Kotlin warnings, the same lines as I12's in another order; none names `coroutineContext`.
+- The log's limits are stated correctly: no build on an empty cache, 282 POMs unread, no Linux `aapt2`.
+
+### Hand-overs and dated corrections in the log
+
+They state my findings correctly and do not overclaim. R-2 reads "likely cause, named by the code review and not confirmed by a build", and the log says the extract shows only the first half. R-1, R-7 and R-8 match H-6, H-18 and H-19. The corrected H-14 is also right: a refused TLS 1.1 handshake alone would not show the floor.
+
+### Status of the first review's findings
+
+| Id | Status | Home |
+|----|--------|------|
+| R-1 | Hand-over corrected; the Linux entry is still missing | BUG-039 item 6 |
+| R-2 | Open | BUG-037, story U-087 |
+| R-3, R-4, R-5 | Resolved by `1093dc21` | |
+| R-6 | Resolved; the `di` note, untrue before this story, remains | BUG-038 item 11 |
+| R-7 | Open | BUG-039 item 1 |
+| R-8 | Open | BUG-039 item 2 |
+| R-9 | Resolved: `I14-fix-extracts.txt` holds both extracts | |
+| R-10 | Closed: the Javadoc now says why the check must stay | |
+| R-11 | Closed: the additions were judged by origin; a cold-cache build is still unproven | BUG-039 item 6 |
+| R-12 | Open | BUG-039 item 6 |
+| `activity` coverage (section 7) | Open | BUG-039 item 4 |
+
+No open finding is without a home. Two homes have no story yet: BUG-039 proposes U-073 for items 1 and 2, and says itself that U-073's AC-22 does not allow those edits. U-087 states R-2 correctly: it diagnoses first, changes one line, and stops if the inference is wrong.
+
+### Not checked in the delta
+
+Nothing was built or run, and no network was used. APK hashes and gate results are the recorded ones. The orchestrator's open steps (H-21, IC-4, the close) are not counted here.
