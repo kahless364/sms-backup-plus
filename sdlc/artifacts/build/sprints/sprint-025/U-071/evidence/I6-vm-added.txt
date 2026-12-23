@@ -1,0 +1,8 @@
+androidx.hilt:hilt-common:1.4.0
+androidx.hilt:hilt-compiler:1.4.0
+androidx.hilt:hilt-work:1.4.0
+androidx.room:room-compiler-processing:2.8.4
+com.squareup:kotlinpoet:2.0.0
+com.squareup:kotlinpoet-javapoet:2.0.0
+com.squareup:kotlinpoet-jvm:2.0.0
+org.jetbrains.kotlin:kotlin-reflect:2.0.10

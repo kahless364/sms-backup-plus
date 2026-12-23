@@ -1,0 +1,11 @@
+configuration block unchanged: True
+removed-or-altered entries: 0
+added entries: 15
+added components: 8
+  group androidx.hilt: 3
+  group androidx.room: 1
+  group com.squareup: 3
+  group org.jetbrains.kotlin: 1
+proof-exit=0
+61	0	gradle/verification-metadata.xml
+components=934 artifacts=1713 trust=3 also-trust=0

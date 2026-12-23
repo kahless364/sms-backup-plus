@@ -790,3 +790,61 @@ Commit: `U-071 S2-I5: Kotlin 2.4.21 (plugin and stdlib)`, 61 files listed; its i
 - For the final pass (row D112): still only `guava-parent-33.6.0-jre.pom`, brought by I4.
 
 Next: I6 step 1 (a new session starts with 4.R; first `net "$(lastrun)"` and `base I5`)
+
+## Session D: S2-I6, S2-I7 (rulings 138, 144: no run with `--refresh-dependencies`; I7's first downloads may start)
+
+### Resume check (plan 4.R, 2026-12-23T04:32:54Z)
+
+- `work-exit=0`; HEAD `6f878903`; the newest story commit is `b825ef9f` (I5), equal to `LAST`. The two commits since are documents only; nothing before `foreign-on-paths-end` or `porcelain-end`;
+  `vm-clean-exit=0`; two `LOCAL ADDITION` lines; no probe; seven `APPLYING` headings and seven `restored` lines; no Gradle process at all; index clean. The three build files have HEAD's blobs. All eleven tool blobs equal plan 4.0's list.
+- `net "$(lastrun)"` on `M-3b.log`: `net=ok exit=1` (a mutation run, expected to fail), `last-run-net-exit=0`; `again` on it: `again=yes`. `base I5`: `base-ok I5`.
+- VER(`resume-version-d`) 04:33:13Z, 2 s, `exit=0`, `net=ok`: Gradle 9.9.2, the Daemon JVM line citing `gradle/gradle-daemon-jvm.properties`.
+
+I5 commit: `b825ef9f`.
+
+### S2-I6: androidx.hilt 1.4.0 (AC-11)
+
+- Before the edit: `inv_check.py` written with the Write tool, blob `522ea48bfc0a0d8cdf9f4b6edbbc95ce39345cc4` as in plan 4.0; `I5-kclasses.txt` has 125 lines.
+- E6.1 and E6.2 applied.
+
+`net=ok` after every run.
+
+| Step | Started | Duration | Result | Evidence |
+|------|---------|----------|--------|----------|
+| 1 E6.1, E6.2 | | | `app/build.gradle` `2 2` | `I6-checks.txt` |
+| VMP 1 | 04:33Z | | `rs-ok 1`, `vm-pristine-exit=0` | |
+| VMP 2, WP(6) | 04:33:59Z | 242 s | `exit=1`, only `:app:lintDebug` failed (33 errors, 18 filtered, as before); backgrounded (row D53), notice awaited | `I6-writer.txt` |
+| VMP 3, proof | | | configuration block unchanged; 0 removed or altered; 15 added in 8 components; `proof-exit=0`; `trust=3 also-trust=0`; numstat `61 0`; now 934 components, 1,713 artifacts | `I6-vm-proof.txt`, `I6-vm-added.txt` |
+| VMP 4a | | | `cold-meta-exit=0`; `missing=1`, `unread-new=0`: only `guava-parent-33.6.0-jre.pom`, known from I4; I6 adds no gap (row D112) | `I6-cold-meta.txt` |
+| VMP 5, ENF(6) | 04:38:23Z | 15 s | `exit=0` | `I6-enforced.txt` |
+| G(6) | 04:38:46Z | 212 s | `exit=0`; 881 tests, 0 failures, 0 errors, 2 skipped; 18 floors hold; backgrounded (row D53) | `I6-gates.txt`, `I6-warnings.txt`, EV-T, EV-B |
+| CMP(6), CMX(6), CK(6) | 04:42Z | | decided below | `I6-compare.txt`, `I6-kotlin-warnings.txt`, `I6-checks.txt` |
+| 2 DEP(6) release | 04:43:09Z | 15 s | `exit=0`; `TOTAL 84 MULTI 0` | `I6-deps-releaseRuntime.txt`, `…-tree.txt` |
+| 2 DEP(6) test | 04:43:26Z | 15 s | `exit=0`; `TOTAL 135 MULTI 0` | (work folder; not in the commit list) |
+
+**Group review (VMP 4).** Every group is an expected one (row D30 not used); origins read from the module files Gradle resolved.
+
+| Group | Added | Belongs to |
+|-------|-------|-----------|
+| `androidx.hilt` (3) | `hilt-work`, `hilt-common`, `hilt-compiler` 1.4.0 | the raised component |
+| `androidx.room` (1) | `room-compiler-processing` 2.8.4 | named by `hilt-compiler` 1.4.0 |
+| `com.squareup` (3) | `kotlinpoet`, `kotlinpoet-jvm`, `kotlinpoet-javapoet` 2.0.0 | named by `room-compiler-processing` 2.8.4 (`-jvm` is the variant of `kotlinpoet`) |
+| `org.jetbrains.kotlin` (1) | `kotlin-reflect` 2.0.10 | named by `kotlinpoet-jvm` 2.0.0; on the annotation processor's classpath only |
+
+**Comparison with I5 (decides).**
+- Equal: kept names (both lists), `seeds-core` (`changed=0`: ruling 58 not needed), `usage-core`, R8 sections (`ALL EQUAL`: ruling SC-P1 and the jar proof not needed), merged and packaged manifests, KSP list (also equal to I0 and I4), cases, totals, javap 61, 61, 52,
+  `services-pairs` and the `ENTRY` names; 27 manifest classes, `not-identity=0`, all ten `rules` lines `OK`, `min_api: 24`; invariants, `so=0`, nine self-mapped classes, backup descriptor `4 4 2 2`.
+- **APK entries (row D44):** one entry added in each APK, `META-INF/androidx/hilt/hilt-common/LICENSE.txt` (debug 537, release 517 entries). It is in the resolved `hilt-common-1.4.0.jar` (`zip-list`). Explained by androidx.hilt.
+- **Coverage (D39, ruling 131):** `cov-diff-exit=0`, every total equal. `NOISE activity/MainViewModel` 52 to 50 of 110; `LINE-NOISE` `MainViewModel.kt` `:255`, `:256`, two of the ten lines of the known alternation. `activity` 196 of 1,008 (I0 198, lowest allowed 188; `bound-exit=0`). `worker` 10/10 (row D60 not used).
+- **Class inventory (ruling 140):** 437 classes and 125 compiled Kotlin classes, `new 0, gone 0`, `inventory-exit=0`; the exception was not needed.
+- **Compiler warnings (ruling 141):** 31 in WP(6), 31 in WP(5) (main debug 2, main release 2, unit tests 27); no `NEW-WARNING`, no `GONE-WARNING`; `kwarn-exit=0`. No line of `I6-kotlin-warnings.txt` names `coroutineContext` (searched separately, count 0; F-1 rule).
+- `I6-warnings.txt` (Gradle, plugins, javac): the same lines as I5's apart from a temporary file's number in the known manifest-merger warning. No error-class item.
+- Record only: mapping lines, class definitions, method ids and the release dex size equal I5's; the hash of `baseline.prof` changed; debug APK 6,483,126 to 6,486,865 bytes, release 1,966,532 to 1,970,264.
+
+**DEP(6) (AC-17 (e)).** Release and test classpath against I5: only `androidx.hilt:hilt-work` and `:hilt-common`, 1.2.0 to 1.4.0. The 19 S4-owned lines equal I5's and I0's (row D31 not used; N13 settled).
+
+**Step 3 (AC-11).** Both lines read 1.4.0. `WorkManagerSchedulerTest` 25 of 25, `BackupTriggerWorkerTest` 15 of 15 (`ic1_hiltWiring_assistedFactoryIsBoundUnderThePersistedClassName` among them) and all 101 cases of the `BackupWorker…` and `RestoreWorker…` classes `PASS`, with no test file changed. Rows D66, D67 not used.
+
+**Must hold (AC-11):** gates green: yes. The factory path tests pass unmodified: yes. KSP list as I4: yes. No fallback, no forced change.
+
+Commit: `U-071 S2-I6: androidx.hilt 1.4.0`, 40 files listed; its id is recorded in the next entry.

@@ -1,0 +1,19 @@
+2	2	app/build.gradle
+-    implementation 'androidx.hilt:hilt-work:1.2.0'
+-    ksp 'androidx.hilt:hilt-compiler:1.2.0'
++    implementation 'androidx.hilt:hilt-work:1.4.0'
++    ksp 'androidx.hilt:hilt-compiler:1.4.0'
+must-not-change-end
+test-porcelain-end
+probe-present-exit=1
+184:    implementation 'androidx.hilt:hilt-work:1.4.0'
+185:    ksp 'androidx.hilt:hilt-compiler:1.4.0'
+cases service\.WorkManagerSchedulerTest pass=25 not-pass=0
+cases worker\.BackupTriggerWorkerTest pass=15 not-pass=0
+cases [a-z.]*\.(Backup|Restore)Worker[A-Za-z]* pass=101 not-pass=0
+com.zegoggles.smssync.worker.BackupTriggerWorkerTest#ic1_hiltWiring_assistedFactoryIsBoundUnderThePersistedClassName PASS
+ksp-files vs I0 exit=0
+ksp-files vs I4 exit=0
+com.zegoggles.smssync.worker rule=com.zegoggles.smssync.worker* floor=0.90 10/10 ratio=1.0000 spare=1 OK
+s4-owned-versions vs I5 exit=0 lines=19
+worker-coroutineContext=0
