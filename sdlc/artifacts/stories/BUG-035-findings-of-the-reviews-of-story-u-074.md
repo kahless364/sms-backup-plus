@@ -132,6 +132,8 @@ Not done. Item 1's extra is older than this engagement; item 2's retry path was 
 
 **Added by the orchestrator on 2026-12-23 (security review of story U-077, finding SR-2), to item 1:** the same extra that lets another app start a manual backup through the main screen also makes the system ask the user for any permission the app declares, `RECEIVE_SMS` included (`activity/MainActivity.java:526-532`, `:555-557`). Since story U-077 no receiver of the app needs that permission outside a restore.
 
+**Added by the orchestrator on 2026-12-23 (security review of story U-081, finding S-4), to item 1:** nothing limits how often another app can start a backup through the main screen's extra (or through the broadcast, when the third-party-integration setting is on; see BUG-032 item 1). Each start connects to the mail server and sends the login. Story U-081 makes this neither easier nor harder.
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
 

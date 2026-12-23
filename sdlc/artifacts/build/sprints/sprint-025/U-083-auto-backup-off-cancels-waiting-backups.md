@@ -311,6 +311,8 @@ This story's plan was written before U-076's change: it expects the scheduler at
 
 **Orchestrator note, 2026-12-23 (story U-077 closed; QA's finding F-3):** no test covers the conditions in `App.rescheduleJobs()`, the method this story changes; `App.java` changed in U-077 (one line added, three removed, around the component toggles), so quoted lines may have moved. The plan's amendment (ruling 169) takes both into account.
 
+**Orchestrator note, 2026-12-23 (story U-081 closed; its code review F-1 and QA Q-1; binding, with the additions of ruling 169):** U-081's new tests start the backup worker at attempt 4 or later for the manual type only. QA put the old refusal back for automatic backups only and every test passed. This story adds a type check at exactly that place (its rule goes directly above `val runAttempt = runAttemptCount`, which stands once in `BackupWorker.kt`; the file is at blob `e59f4e6dd3293c6f49102c95d4c6c0ef01f201a7` since U-081): its tests therefore include a start at attempt 4 or later for the incoming and for the regular type. Until this story is built, automatic work that the system stopped no longer ends at its fifth start after auto backup is switched off (security review of U-081: BUG-033 is slightly worse meanwhile).
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
 

@@ -403,6 +403,8 @@ Alignment audit: iteration 1 FAIL (four points where the criteria had not taken 
 
 **Handed over by story U-077 at its close (2026-12-23):** every list of "nine self-mapped classes" copied from story U-071's evidence (its `receiver.SmsBroadcastReceiver` entry) has eight after U-077 removed that class.
 
+**Handed over by story U-081 at its close (2026-12-23):** `BackupWorkerRetryCapTest` and `RestoreWorkerRetryCapTest` are the "retry-cap tests of U-081" of this story's AC-23; `setBackoffForSystemInterruptions()` stays off. The helper `WorkerRetry.kt` mirrors the library's backoff (30 s doubled per attempt, capped by the app at 300 s; the library's own maximum is 5 h): no test ties that arithmetic to the library's real delay. One test to consider (U-081's plan, section 9; its code review F-2 names a simpler form): a worker returns a retry under the test WorkManager, and `WorkInfo.nextScheduleTimeMillis` lies 30 s × 2^N after the return. Stops by the system raise the attempt count without a retry being asked for; since U-081 the app does not limit them (security review S-1): the raise observes how the new library counts them.
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
 

@@ -1,6 +1,6 @@
 ---
 type: story
-status: in-progress
+status: done
 sprint: '025'
 artifact_type: user-story
 priority: medium
@@ -48,8 +48,9 @@ title: A backup or restore is never refused at its start; the 300-second retry c
 pipeline: ''
 domain: modernization
 requirement_source: bug:BUG-030
-updated_at: '2026-12-23T04:00:15.314Z'
-current_build_phase: implementation
+updated_at: '2026-12-23T22:07:10.357Z'
+resolution: done
+updated_date: 2026-12-23
 ---
 
 # U-081: A Backup or Restore Is Never Refused at Its Start; the 300-Second Retry Cap Is Applied Only Where a Run Asks for a Retry
@@ -253,8 +254,33 @@ Sprint 025, after U-078 and before U-073 (ruling 93). Order by ruling 119: **U-0
 
 **Orchestrator note, 2026-12-23 (story U-076 closed):** `WorkManagerScheduler.kt` changed in U-076. The two constants this story changes keep their text, but the story's quoted lines moved: `:49-55` is now `:56-62`; `:102` and `:110` are now `:110` and `:118` (code review of U-076). The plan's start checks decide; a quoted line found at another number is recorded, a differing text stops.
 
+**Orchestrator notes at the close, 2026-12-23 (decision appendix, Record 65).** The story is one commit, `59e7eca3`, on start commit `f6f88f67` (the commit that closes story U-078): the two workers, the new helper `WorkerRetry.kt`, one existing test's expectation, three new test files (19 tests; 909 to 928, 0 failures, 2 skipped). No decision row fired; 22 Gradle runs as planned.
+
+- **What changed for the user:** neither worker refuses a start by its attempt number any more, so a backup that Android stopped four times runs at its fifth start. At a mail error a run asks for a retry while the next wait is within the cap of 300 s, and ends with a failure beyond it. Against a mail server that stays down, one-time work (a manual or an incoming backup, a restore) makes five real attempts, at about 0, 30, 90, 210 and 450 s, and then fails (four before, and then a refusal); the regular backup starts a fresh series at its next period. No message is lost on any changed path; the watermark and the restore checkpoint are handled as before.
+- **Failing first and the injections:** 12 of the 19 new tests fail on the unchanged workers for the planned reasons and 7 pass as guards; each of the 19 fails under at least one of the seventeen injected faults, all detected by exactly the planned tests, each restore proven. QA repeated two injections with the planned failing sets.
+- **The stated limitation, confirmed by both reviews and QA:** after four stops by the system the attempt count is already at the cap, so the first real mail error then ends one-time work without a retry. The regular backup is not affected beyond its current period.
+- **Two consequences to know (accepted by rulings 93, 119 and 129; nothing is lost in either):** the number of starts after system stops or process deaths is no longer limited by the app (security review S-1); and with a regular schedule of 30 minutes or 1 hour and about ten stops within one period, WorkManager's own growing wait can leave a gap of up to about two hours where the old code would have started again at the next interval (code review O-1, QA Q-2).
+- **AC-15 (device):** not run, as the plan's section 6.1 states; no real system stop and no real WorkManager run was observed. The behaviour of the attempt count rests on the reading of WorkManager 2.9.1's classes, which the code review repeated.
+- **A point of the orchestrator's review brief that did not match the code:** the four mail-error places have no cancellation rethrow and had none before; the rethrow stands first in the broad catches, which never reach the cap. AC-12 forbids adding calls there, and ruling 129 accepts it.
+- **The story's front matter** does not list the scheduler contract under `integration_contracts`, although ruling 129 accepted adding it; the contract is named throughout the story and the plan.
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
+
+**Closed 2026-12-23.**
+
+| Gate | Verdict | Report | Findings |
+|------|---------|--------|----------|
+| Code review | PASS WITH FINDINGS | `sdlc/artifacts/build/sprints/sprint-025/U-081/review-code.md` | No blocker. The helper is right for every attempt number; the backoff formula, its 5 h maximum and the count reset were confirmed in WorkManager 2.9.1's classes; contract item K-3 is met; none of three traced user cases ends worse than before. F-1 (Low): starts at attempt 4 or later are tested only for the manual type (to U-083, which changes that line). F-2: the suggested test that ties the helper to the library's real delay is not in U-073 (added to its hand-over). F-3 (older): no test asserts what the backup worker returns for a refused login, a missing permission or a failed token refresh |
+| Security review | PASS WITH FINDINGS | `sdlc/artifacts/build/sprints/sprint-025/U-081/review-security.md` | Nothing Critical or High. Retries stay bounded; the helper cannot overflow or throw; no message is lost. S-1 (Low, introduced, accepted by ruling): starts after system stops are no longer limited. S-2 (Medium, older): the login in an exception text is logged once more per series (BUG-041 item 2). S-3 (Low, older): a refused login is retried when the server closes the connection right after refusing it (added to BUG-041). S-4 (Low, older): another app can start backups with no limit on how often (BUG-032 item 1, BUG-035 item 1) |
+| QA | PASS | `sdlc/artifacts/build/sprints/sprint-025/U-081/qa-results.md` | All 18 criteria met, six with a stated reading. Its own gate (928 tests), two of the plan's injections with the planned failing sets, every restore proven. Q-1 (Low): the old refusal put back for automatic backups only passes every test (to U-083). Q-2 (Low): the longer gap after about ten stops with a short regular interval |
+
+**Hand-overs recorded at close (orchestrator; decision appendix, Record 65):**
+
+- **Contract:** the close-out edit X-4 of change record CR-018 is applied (CNTR-MODERNIZATION-004 item K-3 deleted), after the plan's checks on the commit.
+- **To story U-083 (binding, with ruling 169's additions):** tests of a start at attempt 4 or later for the incoming and the regular type; its rule goes directly above `val runAttempt = runAttemptCount`, which stands once in `BackupWorker.kt` at this story's end blob `e59f4e6d…`. Until U-083 is built, automatic work that was stopped no longer ends at its fifth start after auto backup is switched off (BUG-033 is slightly worse meanwhile).
+- **To story U-073 (WorkManager 2.12.0):** the two new test classes are its "retry-cap tests of U-081"; one test to consider that ties the helper's arithmetic to the library's real delay; the stops by the system are observed there.
+- **To BUG-041, BUG-032 and BUG-035:** the security review's older points. **Candidate for story U-086:** tests of what the backup worker returns for a refused login, a missing permission and a failed token refresh.
 
 ## Notes
 

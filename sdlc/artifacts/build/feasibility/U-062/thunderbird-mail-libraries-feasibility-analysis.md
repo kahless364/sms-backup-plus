@@ -3227,3 +3227,23 @@ Recorder: Orchestrator.
 No ruling in this record.
 
 Recorder: Orchestrator.
+
+### Record 65 — 2026-12-23 (story U-081 built and closed)
+
+**Story U-081** (the retry cap of the backup and restore workers counts only runs that asked for a retry; fixes BUG-030). One commit, `59e7eca3`: neither worker refuses a start by its attempt number any more; at a mail error a run asks for a retry while the next wait is within the cap of 300 seconds and ends with a failure beyond it. 19 tests added and one existing test's expectation corrected (909 to 928; 0 failures, 2 skipped). On the unchanged workers 12 of the 19 fail for the planned reasons; seventeen injected faults were each detected by exactly the planned tests, each restore proven. 22 Gradle runs by the developer, as planned; no decision row fired; no repository refused. The story has no device step, by its plan: no real stop by the system was observed, and the behaviour of the attempt count rests on a reading of WorkManager's classes, which the code review repeated.
+
+**Reviews and QA.** Code review and security review: pass with findings, nothing Critical or High. QA: pass, all 18 criteria, with its own gate and two of the plan's injections repeated. Three user cases were traced through the code by the code review and by QA, and none ends worse than before: a regular backup that Android stops four times now runs at its fifth start; a backup against a mail server that is down makes five real attempts (four before) and then fails, and the regular backup starts a fresh series at its next period; a restore that meets a mail error halfway behaves as before (BUG-036 stands).
+
+**Known and accepted, nothing lost in either (rulings 93, 119, 129):** after four stops by the system the first real mail error ends one-time work without a retry; the app no longer limits the number of starts after system stops; with a regular schedule of 30 minutes or 1 hour and about ten stops within one period, WorkManager's own growing wait can leave a gap of up to about two hours.
+
+**A test gap found by QA with a fault of its own, handed to story U-083 (binding):** the new tests start the backup worker at a high attempt number for the manual type only; the old refusal put back for automatic backups alone passes every test. U-083 changes exactly that line.
+
+**Older points of the security review, written into existing records:** the login in an exception text is logged once more per series, and a refused login can be sent again when the server closes the connection right after refusing it (BUG-041); nothing limits how often another app can start a backup (BUG-035, BUG-032).
+
+**At the close:** the contract's item K-3 is deleted (close-out edit X-4 of change record CR-018), after the plan's checks on the commit. Hand-overs are in the files of stories U-083 and U-073.
+
+**Next in sprint 025:** story U-083 (auto backup switched off cancels waiting backups). Its plan is amended first, for the additions of ruling 169 and of this record, and passes its plan review again.
+
+No ruling in this record.
+
+Recorder: Orchestrator.

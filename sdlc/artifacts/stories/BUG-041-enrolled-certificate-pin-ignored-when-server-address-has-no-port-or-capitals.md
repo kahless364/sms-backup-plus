@@ -220,6 +220,11 @@ Item 1: the typed address is parsed in several places with different rules, and 
 ## Implementation Notes
 <!-- Added by agents during build -->
 
+**Added by the orchestrator on 2026-12-23 (security review of story U-081, findings S-2 and S-3; not yet items or criteria of this record, to be taken up when it is planned):**
+
+- **To item 2 (the login in an exception text):** the lines that log that exception are `BackupWorker.kt:157` and `RestoreWorker.kt:188`. Since U-081 a series against an unusable server address makes five runs instead of four before it gives up, so the text is logged once more per series.
+- **A related point, new:** a refused login is final for the workers, unless the server closes the connection right after refusing it; that counts as a mail error, so the wrong password is sent again at each retry, up to five runs per series (four before U-081), and again at each regular period. A provider that locks an account after repeated wrong logins could be provoked by a mistyped password. Found by reading; not reproduced.
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
 
