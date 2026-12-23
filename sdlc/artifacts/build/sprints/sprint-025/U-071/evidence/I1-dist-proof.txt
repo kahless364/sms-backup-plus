@@ -1,0 +1,12 @@
+OK   the jar is the expected one [497c8c2a7e50]
+OK   the properties file pins the published sum
+OK   the properties file names the 9.9.2 archive
+OK   right sum: accepted, unpacked, marker written, archive deleted [refused=False exit=1 unpacked=True marker=True archive-kept=False]
+OK   wrong sum: refused, run fails, nothing unpacked, no marker [refused=True exit=1 unpacked=False marker=False archive-kept=False]
+NOTE no sum: refused=False exit=1 unpacked=True marker=True archive-kept=False (a marker alone does not prove a check)
+OK   the recorded run downloaded the archive and ended with exit=0
+OK   exactly one installed 9.9.2 with a marker, its folder present
+OK   the marker was written during the recorded run [2026-12-23T01:45:55Z]
+NOTE archive kept beside the marker: False
+ALL OK
+proof-exit=0

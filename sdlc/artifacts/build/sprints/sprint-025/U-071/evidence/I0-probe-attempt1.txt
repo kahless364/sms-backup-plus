@@ -1,0 +1,15 @@
+> Task :app:compileDebugUnitTestJavaWithJavac FAILED
+<repo>\app\src\test\java\com\zegoggles\smssync\mail\ssl\U071ProviderProbeTest.java:32: error: cannot find symbol
+  symbol:   method getVersionStr()
+  location: variable p of type Provider
+<repo>\app\src\test\java\com\zegoggles\smssync\mail\ssl\U071ProviderProbeTest.java:37: error: cannot find symbol
+  symbol:   method getVersionStr()
+  location: class Provider
+  <repo>\app\src\test\java\com\zegoggles\smssync\mail\ssl\U071ProviderProbeTest.java:32: error: cannot find symbol
+    symbol:   method getVersionStr()
+    location: variable p of type Provider
+  <repo>\app\src\test\java\com\zegoggles\smssync\mail\ssl\U071ProviderProbeTest.java:37: error: cannot find symbol
+    symbol:   method getVersionStr()
+    location: class Provider
+BUILD FAILED in 21s
+exit=1

@@ -1,0 +1,12 @@
+debug/app-debug entries=536 so=0 dex=23 size=6420947 sha256=8d6da0dd73f6beafd503637e7b4cc753d2af0b640aa6dad9f8b86728146cd473
+release/app-release-unsigned entries=516 so=0 dex=1 size=1942268 sha256=38da062d6a461cbb0963772b8e75f1646bb4a66944d982fc9e3ed47a1569cee0
+mapping-lines=92216 kept-names=48
+self-mapped com.zegoggles.smssync.App=1
+self-mapped com.zegoggles.smssync.activity.MainActivity=1
+self-mapped com.zegoggles.smssync.receiver.SmsBroadcastReceiver=1
+self-mapped com.zegoggles.smssync.receiver.BootReceiver=1
+self-mapped com.zegoggles.smssync.receiver.PackageReplacedReceiver=1
+self-mapped com.zegoggles.smssync.receiver.BackupBroadcastReceiver=1
+self-mapped com.zegoggles.smssync.service.BackupWorker=1
+self-mapped com.zegoggles.smssync.service.RestoreWorker=1
+self-mapped com.zegoggles.smssync.worker.BackupTriggerWorker=1

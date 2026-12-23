@@ -1,0 +1,7 @@
+-	-	gradle/wrapper/gradle-wrapper.jar
+2	2	gradle/wrapper/gradle-wrapper.properties
+2	2	gradlew
+43	13	gradlew.bat
+must-not-change-end
+test-porcelain-end
+probe-present-exit=1

@@ -1,0 +1,23 @@
+621008afc4f5d59357fcf06ffa644dd5aade5e091bdc363742710445f73cdaf8
+official=621008afc4f5d59357fcf06ffa644dd5aade5e091bdc363742710445f73cdaf8
+@@ -3,2 +3,2 @@ distributionPath=wrapper/dists
+-distributionSha256Sum=bafc141b619ad6350fd975fc903156dd5c151998cc8b058e8c1044ab5f7b031f
+-distributionUrl=https\://services.gradle.org/distributions/gradle-9.5.1-bin.zip
++distributionSha256Sum=971fcd7150ca4ba04852c0b2ca0d2d0ab9468e14b03473eab19528809914c76b
++distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.2-bin.zip
+1
+1
+-	-	gradle/wrapper/gradle-wrapper.jar
+2	2	gradlew
+43	13	gradlew.bat
+f17917f8dbe61182b149273ee78090fec1197442c3f38276af907bfa5190db16 *gradlew.bat
+OK   LF-only line endings in the three files
+OK   start lines 117-127 are the LOCAL ADDITION block
+OK   start line 116 is blank
+OK   generated file carries no block
+OK   generated file defines cygwin=false and msys=false
+OK   generated file has the uname case block and its esac
+OK   final = generated + one blank line + the block after the esac at generated line 115
+block sha256 45364f3dcdb5a4a12f728c90e42c3a4f28dd0c4511527c72746feee5880ea760
+daemon-criteria-end
+java-home-set-exit=1

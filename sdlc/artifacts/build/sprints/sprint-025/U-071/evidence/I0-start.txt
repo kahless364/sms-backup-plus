@@ -1,0 +1,170 @@
+2026-12-23T01:33:58Z
+2893e6a097f705142a9fff664a53065e0b705970
+sdlc/modernization-plan
+plan-head-ancestor-exit=0
+2893e6a0 CR-018: scheduler contract CNTR-MODERNIZATION-004 to version 5 (approved, 93 edits applied; independent check pending)
+42595c2b U-079 closed: reviews and QA pass; item 10 added to BUG-031 and to story U-084; BUG-033's wording corrected
+9d4e48bf U-079: an SMS row with a binary value in its address or body no longer stops every backup (BUG-031 item 1)
+50480439 U-074 closed: reviews and QA pass; BUG-024 done; BUG-035 raised for two older findings; Record 34 (rulings 120, 121)
+fa01fd7a U-074: a cancelled or system-stopped backup or restore is no longer reported as a failure (BUG-024)
+07ecd451 Sprint 025, Revision 4: stories U-081, U-083, U-082, U-084 placed as waves 8 to 11, U-073 moves to wave 12; Record 33 (rulings 117 to 119)
+a1d7f080 Stories U-081 to U-084 (retry cap, auto backup off cancels waiting backups, look-back robustness in two parts) and bugs BUG-033, BUG-034
+d0791f9e U-077 plan through its gates (iteration 1 with Amendment A1)
+b39a3970 U-078 plan through its gates (iteration 1 with Amendments A1 and A2); two wording corrections under AC-2
+6ecd646f Decision appendix Record 32 (rulings 112 to 116): sprint 024 completed, U-074 started, two wording corrections, an incident and the scratch rule
+30e47603 Sprint 024 retrospective
+127482b9 U-080 closed: reviews and QA pass; the size test takes 5 s and the full gate about a minute and a half. Sprint 024 completed
+818ebb06 U-080: the 200-backup record-size test runs on in-memory preferences (98 s -> 5 s)
+aaefb4e8 U-075 closed: reviews and QA pass; on the Android 16 emulator an automatic backup now runs with the app off screen
+a39a2ba2 U-071 plan Amendment A3 (a month of changes: no unzip, refreshed writer passes, new start state) through its re-checks
+e38da720 U-075: automatic backups no longer ask for the foreground, so they run when the app is off screen (BUG-029)
+9e9c700e U-080 plan through its gates (iteration 1 with Amendment A1)
+9d2e8273 U-079 plan through its gates (iteration 1 with Amendment A1)
+1c9149cb U-080 plan gate reports (iteration 1); U-079 plan Amendment A1
+c41e97fe U-079: plan-review report (iteration 1, PASS); the accepted limitation completed in the story
+4e2fde75 Record 30 (rulings 100 to 104): the missing unzip, the U-075 build's stops; U-080 plan; U-079 gate reports; BUG-031 item 9
+d74b77a6 U-075 plan Amendment A1 (the test builders' run attempt) with its re-check; U-079 plan, iteration 1
+e1123ecb U-079 and U-080 opened for planning
+9f59dd16 Record 29 (rulings 96 to 99); sprints revised: U-080 after U-075 in sprint 024, U-079 after U-074 in sprint 025
+d4e569a1 U-080 written (ready): the 200-backup record-size test runs on in-memory preferences (test only)
+0250461b U-079 written (ready): a binary value in an SMS row no longer stops backups (early fix for BUG-031, item 1)
+806b0f99 U-070 done: review findings, the delta review of the follow-up tests, a correction to the log; BUG-021 to review
+df78e448 Record 28 (rulings 89 to 95): U-070 through its gates; ruling 74's 'never a loss' corrected; BUG-031 item 8
+9d33d826 U-070: six follow-up tests for overlapping runs and three untested guards (code review M-2, L-3)
+5eb9dedf BUG-031 raised (ready): robustness findings of the U-070 reviews, with the orchestrator's rulings on its four questions
+87a3777d U-076 plan through its gates (iteration 1 with Amendment A1)
+13874b49 U-070: code review, security review and QA reports (all PASS); story marked done by the engine
+e28d83f9 BUG-030 raised (ready): the retry cap refuses a start after four stopped runs
+20035bfb U-070: an SMS that becomes visible after later ones were backed up is backed up, exactly once (BUG-021)
+79cb81a9 U-074 plan through its gates (iteration 1 with Amendment A1); U-076 depth-check report
+e2a9df01 Record 27 (rulings 84 to 88); plan gate reports of U-074 and U-076, iteration 1
+6739a619 Build: add eight missing checksum entries for dependency metadata (verified against Maven Central)
+708c0c40 U-074 and U-076 plans, iteration 1 (complete; gates pending)
+03a8fda0 Record 26: eight product-owner decisions of 2026-12-22; the dependency-checksum gap; rulings 80 to 83
+b51f432d Record 25: work resumed; rulings 77 to 79 (U-074 and U-076 plan drafts; a correction to the device observation record)
+3be0073f Record 24: state at the stop of 2026-11-21 (U-070 built and uncommitted, U-075 ready to build, U-074 and U-076 plan drafts)
+1e85f282 U-074 and U-076 plan drafts (incomplete, saved at the owner's stop; not reviewed, not to be built from)
+2f58f927 U-074 and U-076 opened for planning
+d7423fa3 U-075 plan through its gates (iteration 2)
+f731e70c Sprint 025 revised: U-076, U-077, U-078 placed after U-072 and before U-073; U-074 depends on U-075
+f63a60aa Stories U-076, U-077, U-078 written (ready); Record 23 (rulings 69 to 76); U-075 plan gate reports, iteration 1
+74b31759 CR-017 applied: scheduler contract v4 ("Never", boot path, content-trigger example, SMS receiver)
+acc50c94 U-075 plan (iteration 1) and the orchestrator's rulings on its scope concerns SC-1 to SC-9
+3770b9a4 U-071 plan through its gates (iteration 3 with Amendments A1 and A2); Record 22 (rulings 64 to 68)
+fd70325a U-069 done: code review, security review, QA and the Android 16 emulator check passed; BUG-023 closed
+e40a8f80 Sprint 024 revised: U-075 (fix for BUG-029) added as wave 4 after U-070; sprint 025 start condition updated
+d70afb52 U-075 written (ready): automatic backups run when the app is off screen (fix story for BUG-029)
+d7a69974 U-069: content-trigger worker enqueues the incoming backup through scheduleIncoming() (BUG-023)
+b096514b BUG-029 raised (ready): a backup that starts off screen fails at the foreground start on Android 12+; Record 21
+0c99149e Research: automatic backups that start in the background fail on Android 16 (emulator observation); AGP 9.1-9.5 release-note facts for U-071
+33706a13 U-068: launch check on Android 7.0 passed (new API 24 emulator, allowed by the product owner)
+e130182e Record 20: four product-owner decisions; BUG-027 raised; U-069 plan Amendment A4; U-071 gate reports
+9aa6b76c BUG-025 and BUG-026 raised (ready)
+c9b3954d Research supplement for U-071: Gradle checksums and the vendor pages' compatibility statements (2026-11-21)
+ba8eb9d2 Record 19 (rulings 47 to 53); U-071 plan (iteration 1) with rulings on its scope concerns; U-069 floor correction
+29f30ec5 U-068 done: minSdk 24 passed QA; U-069 cleared to build
+456c3c98 U-069: plan iteration 3 passed plan review (contract verification and depth check passed on iteration 2)
+d73a5377 U-068: code review PASS, security review PASS, launch check on Android 16 passed; U-069 plan iteration 3; measurement of the incoming-backup delay
+677ad6c2 U-068: developer's notes in the story; U-069 plan iteration 2 and its gate reports (plan review FAIL on one count, contract verification PASS, depth check PASS)
+0d490997 U-068 S1-I7: CHANGES, developer and engagement docs, bug-report template for minSdk 24
+2	2	app/build.gradle
+34	0	gradle/verification-metadata.xml
+build-drift-end
+@@ -579 +579 @@ task jacocoTestCoverageVerification(type: JacocoCoverageVerification, dependsOn:
+@@ -586 +586 @@ task jacocoTestCoverageVerification(type: JacocoCoverageVerification, dependsOn:
+app-hunks-end
+@@ -28 +28 @@ the defunct Google Code "SMS Backup" project.
+codeloc-hunks-end
+porcelain-end
+ee06fa7f15c6fbf2046153e239b4da57a3ae7e1d ee06fa7f15c6fbf2046153e239b4da57a3ae7e1d build.gradle
+49946fa0d093ab99296df416791eae9ecf068bfe 49946fa0d093ab99296df416791eae9ecf068bfe app/build.gradle
+bd82f36babb573dcc973f5946a6ca461334a9243 bd82f36babb573dcc973f5946a6ca461334a9243 gradle/wrapper/gradle-wrapper.properties
+b1b8ef56b44f16b14dc800fa8103a6d89abb526f b1b8ef56b44f16b14dc800fa8103a6d89abb526f gradle/wrapper/gradle-wrapper.jar
+63901d88bbadb0ead33359d6811ac685d36afe83 63901d88bbadb0ead33359d6811ac685d36afe83 gradlew
+24c62d56f2d4a91975bd1aa72103d2ec628e449f 24c62d56f2d4a91975bd1aa72103d2ec628e449f gradlew.bat
+5a334ba9a3dbe2c54247553e2edd15df98507e53 5a334ba9a3dbe2c54247553e2edd15df98507e53 gradle/gradle-daemon-jvm.properties
+0f4f011ac10308371ced5e270b0e799b39fdd954 0f4f011ac10308371ced5e270b0e799b39fdd954 .github/workflows/ci.yml
+d0447c33fd5ae15d05e86c133b1be7467aeebbb3 d0447c33fd5ae15d05e86c133b1be7467aeebbb3 gradle/verification-metadata.xml
+b59910c74b8e93d0a7ff5b0039226f6768a8305b b59910c74b8e93d0a7ff5b0039226f6768a8305b sdlc/artifacts/engagement/code-location.md
+523c77a11577ca976ac4c7f2f0896372c883092d 523c77a11577ca976ac4c7f2f0896372c883092d app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+1a6a6209d81609f4c470fa9055cf8f351da2415d 1a6a6209d81609f4c470fa9055cf8f351da2415d app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt
+100755 63901d88bbadb0ead33359d6811ac685d36afe83 0	gradlew
+sdlc/artifacts/build/sprints/sprint-023/U-067-worker-cancellation-checks-use-the-running-coroutine.md:3:status: done
+sdlc/artifacts/build/sprints/sprint-024/U-068-minsdk-24-floor.md:3:status: done
+sdlc/artifacts/build/sprints/sprint-024/U-069-content-trigger-backup-goes-through-the-scheduler.md:3:status: done
+sdlc/artifacts/build/sprints/sprint-024/U-070-late-visible-sms-are-backed-up.md:3:status: done
+sdlc/artifacts/build/sprints/sprint-024/U-080-record-size-test-runs-on-in-memory-preferences.md:3:status: done
+sdlc/artifacts/build/sprints/sprint-025/U-074-cancelled-run-is-not-reported-as-a-failure.md:3:status: done
+sdlc/artifacts/build/sprints/sprint-025/U-079-binary-value-in-an-sms-row-no-longer-stops-backups.md:3:status: done
+sdlc/artifacts/build/change-records/CR-015-cntr-004-content-trigger-pre-api-24-fallback-removed.md:2:status: implemented
+sdlc/artifacts/build/change-records/CR-016-requirements-wording-overtaken-before-des-014-stories.md:2:status: implemented
+u067-fix-ancestor-exit=0
+42595c2b U-079 closed: reviews and QA pass; item 10 added to BUG-031 and to story U-084; BUG-033's wording corrected
+9d4e48bf U-079: an SMS row with a binary value in its address or body no longer stops every backup (BUG-031 item 1)
+50480439 U-074 closed: reviews and QA pass; BUG-024 done; BUG-035 raised for two older findings; Record 34 (rulings 120, 121)
+fa01fd7a U-074: a cancelled or system-stopped backup or restore is no longer reported as a failure (BUG-024)
+127482b9 U-080 closed: reviews and QA pass; the size test takes 5 s and the full gate about a minute and a half. Sprint 024 completed
+818ebb06 U-080: the 200-backup record-size test runs on in-memory preferences (98 s -> 5 s)
+aaefb4e8 U-075 closed: reviews and QA pass; on the Android 16 emulator an automatic backup now runs with the app off screen
+e38da720 U-075: automatic backups no longer ask for the foreground, so they run when the app is off screen (BUG-029)
+9e9c700e U-080 plan through its gates (iteration 1 with Amendment A1)
+9d2e8273 U-079 plan through its gates (iteration 1 with Amendment A1)
+1c9149cb U-080 plan gate reports (iteration 1); U-079 plan Amendment A1
+c41e97fe U-079: plan-review report (iteration 1, PASS); the accepted limitation completed in the story
+d74b77a6 U-075 plan Amendment A1 (the test builders' run attempt) with its re-check; U-079 plan, iteration 1
+e1123ecb U-079 and U-080 opened for planning
+d4e569a1 U-080 written (ready): the 200-backup record-size test runs on in-memory preferences (test only)
+0250461b U-079 written (ready): a binary value in an SMS row no longer stops backups (early fix for BUG-031, item 1)
+806b0f99 U-070 done: review findings, the delta review of the follow-up tests, a correction to the log; BUG-021 to review
+9d33d826 U-070: six follow-up tests for overlapping runs and three untested guards (code review M-2, L-3)
+13874b49 U-070: code review, security review and QA reports (all PASS); story marked done by the engine
+20035bfb U-070: an SMS that becomes visible after later ones were backed up is backed up, exactly once (BUG-021)
+79cb81a9 U-074 plan through its gates (iteration 1 with Amendment A1); U-076 depth-check report
+708c0c40 U-074 and U-076 plans, iteration 1 (complete; gates pending)
+1e85f282 U-074 and U-076 plan drafts (incomplete, saved at the owner's stop; not reviewed, not to be built from)
+2f58f927 U-074 and U-076 opened for planning
+d7423fa3 U-075 plan through its gates (iteration 2)
+acc50c94 U-075 plan (iteration 1) and the orchestrator's rulings on its scope concerns SC-1 to SC-9
+fd70325a U-069 done: code review, security review, QA and the Android 16 emulator check passed; BUG-023 closed
+d70afb52 U-075 written (ready): automatic backups run when the app is off screen (fix story for BUG-029)
+d7a69974 U-069: content-trigger worker enqueues the incoming backup through scheduleIncoming() (BUG-023)
+456c3c98 U-069: plan iteration 3 passed plan review (contract verification and depth check passed on iteration 2)
+0d490997 U-068 S1-I7: CHANGES, developer and engagement docs, bug-report template for minSdk 24
+7c5e6073 U-068 S1-I6: prune the lint baseline entries made stale
+1ba97d95 U-074: restore the pipeline frontmatter field the story text dropped; story finalized (ready)
+9aa84266 U-068 S1-I5: remove the code branches the minSdk 24 floor makes dead
+d93bb508 U-070 plan iteration 2 passed its three gates; U-069 plan (iteration 1) with rulings and two gate reports
+c8e98a7f U-068 S1-I4: minSdk 24; drop the two permissions capped below API 24
+853483e2 U-068 S1-I3: retarget the five tests below SDK 24 to API 24 and Q
+2aad7d70 U-068 S1-I2: unit test for the BACKUP broadcast receiver's opt-in guard
+cf136a2d U-070: plan-review iteration 1 (FAIL on two test-text blockers) and the orchestrator's rulings for iteration 2
+533e9f51 U-068 S1-I1: switch on JUnit XML test reports
+4f041c3f BUG-024 raised (ready): a cancelled backup or restore is logged and reported as a failure
+sdlc/artifacts/build/sprints/sprint-024/U-075-automatic-backup-runs-when-the-app-is-off-screen.md:3:status: done
+sdlc/artifacts/stories/BUG-029-background-backup-fails-at-foreground-start.md:3:status: done
+ .../smssync/mail/transport/MailTransport.java      |   8 +-
+ .../smssync/preferences/DataTypePreferences.java   | 160 ++++++++++++++-
+ .../smssync/preferences/SmsBackupWindow.java       | 223 +++++++++++++++++++++
+ .../smssync/service/BackupItemsFetcher.java        | 137 +++++++++++++
+ .../smssync/service/BackupQueryBuilder.java        |  60 ++++++
+ .../com/zegoggles/smssync/service/BackupWorker.kt  |  42 +++-
+ .../smssync/service/LateVisibleSmsCursor.java      |  61 ++++++
+ .../com/zegoggles/smssync/service/RestoreWorker.kt |  18 +-
+ .../smssync/service/WorkManagerCancelCollector.kt  |   1 +
+ .../smssync/service/WorkerCancellation.kt          |  54 +++++
+ .../zegoggles/smssync/service/WorkerForeground.kt  |  65 ++++++
+ .../smssync/worker/BackupTriggerWorker.kt          |  53 +++--
+ 12 files changed, 830 insertions(+), 52 deletions(-)
+main-drift-end
+6739a619 Build: add eight missing checksum entries for dependency metadata (verified against Maven Central)
+vm-commits-end
+vm-since-base-exit=0
+881
+HEAD:app/src/test/java/com/zegoggles/smssync/AppTest.java:13:    @Ignore @Test public void shouldGetVersionName() throws Exception {
+HEAD:app/src/test/java/com/zegoggles/smssync/preferences/AuthPreferencesTest.java:1079:    @Ignore("Robolectric 4.12.x does not shadow AndroidKeyStore JCA provider — " +
+toolchainVersion=25
+gstate-end
+supplement-exit=0
+caches-on=0
+caches-on=0
+gradle-opts-caches=0
