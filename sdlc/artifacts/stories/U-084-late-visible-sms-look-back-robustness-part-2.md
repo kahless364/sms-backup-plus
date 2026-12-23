@@ -1,0 +1,268 @@
+---
+type: story
+status: ready
+artifact_type: user-story
+priority: medium
+complexity: medium
+parallel_eligible: true
+iteration: 1
+requirements: []
+design_docs: []
+integration_contracts: []
+dependencies:
+  - U-074
+  - U-079
+  - U-081
+  - U-082
+  - U-083
+change_records: []
+related_items:
+  - BUG-031
+  - BUG-010
+  - BUG-021
+  - BUG-032
+  - U-070
+  - U-073
+  - REQ-MODERNIZATION-015
+  - REQ-MODERNIZATION-020
+  - CR-016
+  - DES-MODERNIZATION-014
+platforms: []
+tags:
+  - sms-backup
+  - look-back
+  - watermark
+  - restore
+  - concurrency
+  - duplicate-prevention
+  - logging
+  - bug-fix
+gate_additions: []
+id: U-084
+title: A restore or a Reset that overlaps a backup no longer loses a late SMS, lowers the SMS watermark or selects a row twice, and the look-back's log line and comments are true
+pipeline: ''
+domain: modernization
+requirement_source: bug:BUG-031
+updated_at: '2026-12-23T00:38:44.614Z'
+---
+
+# U-084: A Restore or a Reset That Overlaps a Backup No Longer Loses a Late SMS, Lowers the SMS Watermark or Selects a Row Twice, and the Look-Back's Log Line and Comments Are True
+
+## Story
+As the owner of this private, unpublished SMS Backup+ build (its only user),
+I want a backup to treat every SMS correctly when a restore or a Reset runs at the same moment, and its log to say what really happened to the watermark,
+So that an overlap loses no late SMS and uploads none twice, and I can rely on the log in device checks.
+
+Source: bug BUG-031 (`sdlc/artifacts/stories/BUG-031-late-visible-sms-robustness-findings-of-the-u-070-reviews.md`), with rulings 89, 91 and 92 (decision appendix, Record 28) and ruling 119 (Record 33). The rulings are binding and are not re-decided here.
+
+**Which items of BUG-031 this story carries.** Item 1 is story U-079. Items 2 to 9 are shared by story U-082 and this story, each exactly once:
+
+| Item | Subject | Story |
+|------|---------|-------|
+| 2, 3, 9 and row I-6 of 7 | Failed queries, cursors, Skip on a binary date, fixtures | U-082 |
+| **4** | The restore can lower the watermark; two reads of the watermark in one run | **this story**, AC-1, AC-2 |
+| **5** | An interrupted first restore on a phone without a watermark | **this story**: stays a documented limitation (ruling 89); a comment, AC-5 |
+| **6** | Untrue comments and one misleading log line | **this story**, AC-4, AC-5 |
+| **7, the rows other than I-6** | Smaller observations | **this story**: row I-7 is a comment, AC-5. The bug decides "no action" or "document here" for the others; its table is their record, and nothing in the code changes for them |
+| **8** | A restore during a backup with a per-run limit can lose a late SMS | **this story**, AC-3 |
+
+**BUG-031 can be closed when this story is done,** because U-079 and U-082 are done before it starts.
+
+**Not in this story** (none is an acceptance criterion):
+- **Story U-082:** failed queries, cursors, the unneeded read of the backlog, Skip on a binary date, and the fixture for provider faults.
+- A rule that keeps a backup and a restore, or two backups, from running at the same time (ruling 119, Q-1 of U-082; BUG-032, item 2).
+- The six-hour look-back itself, the record's format, the text of any query, the first run without a watermark, the unlocked first-run marker of -1.
+- The correction of design DES-MODERNIZATION-014, D14 (hand-over, Notes).
+
+## Acceptance Criteria
+
+**Terms.** `<start>` is the commit this story starts from; `<end>` is its last commit. Line references are at commit `b39a3970`, read with `git show b39a3970:<path>`. U-082 changes `Fetcher` and one method of `Prefs` before this story, and U-074, U-081 and U-083 change the workers, so locate every place by its text; the plan re-anchors at `<start>`. Short names, under `app/src/main/java/com/zegoggles/smssync/`: `Fetcher` = `service/BackupItemsFetcher.java`, `Builder` = `service/BackupQueryBuilder.java`, `Prefs` = `preferences/DataTypePreferences.java`, `BW` = `service/BackupWorker.kt`, `RW` = `service/RestoreWorker.kt`.
+
+"The record" is the stored list of SMS already backed up; "the marker" is the preference that says the record is complete; D is the fixtures' base date. *Window query*: the SMS of the six hours below the watermark (`Builder:188`). *Forward query*: the SMS above it (`Builder:104`).
+
+**Red** = the test fails at `<start>` for the reason given. U-082 changes none of these reasons.
+
+### A. Overlapping operations (items 4 and 8)
+
+- [ ] AC-1 (a restore never lowers the watermark; **red**: the raise at `RW:469-471` compares and writes without the record's lock): Given a restore that has read the SMS watermark for its raise, when a backup commits a higher watermark on a second thread before the restore writes, then the watermark ends at the higher value. The test waits for the second thread for a bounded time only: with the fix that thread waits for the lock and finishes afterwards. A hook on the same thread would prove nothing, because the lock can be re-entered by it. Test `restoreRaise_overlappingBackup`.
+- [ ] AC-2 (one run, one watermark; **red**: after a Reset between the two reads, at `Fetcher:51` and `Builder:113`, the run uploads every SMS, and those of the window twice): Given watermark D, two recorded SMS and one late SMS within six hours below D, and one new SMS above D, when a Reset happens at the start of the window query, then that run uploads the late SMS and the new one exactly once each, and neither of the recorded ones. The window query and the forward query of a run use the same watermark value. The next run uploads the two recorded SMS once each, because the Reset has emptied the record and they lie within six hours below the new watermark. Test `resetBetweenTheQueries`. The changed outcome is described under "Changed on purpose".
+- [ ] AC-3 (a restore during a backup with a per-run limit; **red**: the old rows use up the limit and the late SMS is never uploaded; item 8): Given a per-run limit of 2, watermark D, SMS at D minus 5 h and D minus 5 h plus 1 min that are uploaded and recorded, and a late SMS at D minus 4 h, when a restore during the backup raises the watermark by 3 h and prunes the record, then over this run and the next one the late SMS is uploaded exactly once, the two old SMS are not uploaded again, and no restored SMS is uploaded. A further run makes no transport call. Two cases: the restore at the start of the forward query, and at the start of the window query. Tests `restorePrunes_duringForwardQuery_lateSmsUploaded`, `restorePrunes_duringWindowQuery_lateSmsUploaded`.
+
+### B. The log and the comments are true (items 5, 6 and 7)
+
+- [ ] AC-4 (the log line; **red** for the late SMS):
+  - After an upload that leaves the stored SMS watermark at the confirmed date, the line is today's, character for character: `BackupWorker: watermark advanced for SMS to <date>` (`BW:443`).
+  - After the upload of a late SMS that line does not appear. The line is `BackupWorker: append confirmed for SMS dated <date>, watermark stays at <stored>`.
+  - MMS and call log keep today's line in every case.
+  - All at `Log.DEBUG`, tag `SMSBackup+`, dates only. Test `logLine_lateSms`, with one SMS that advances the watermark, one late SMS and one call.
+- [ ] AC-5 (comments, checked by reading; the reviewer ticks each row):
+
+  | Place | What the comment must say |
+  |-------|---------------------------|
+  | `BW:71`, `:303`, `:308`, `:404`, `:432` | the step after the upload is `setMaxSyncedDateAfterAppend`, not `setMaxSyncedDate` |
+  | `BW:429-430`, `:436-438` | for SMS the watermark becomes the higher of the stored and the confirmed date |
+  | `Fetcher:66-68` | what protects a row that a restore inserts at the same time, as true after AC-2 and AC-3; the word "never" only if it holds |
+  | `Fetcher:51-55` | item 5: without a watermark the record is not consulted, so an interrupted first restore can cause one duplicate; the two reasons why that is kept (BUG-031, Item 5) |
+  | `mail/transport/K9MailTransport.java:203-205` | item 7, row I-7: for SMS the caller uses the returned date as the lower bound of the new watermark |
+  | `mail/MessageConverter.java:231-232` | the text `[BLOB]` is also used by `SmsBackupWindow.entryOf` and must stay equal to it (left to this story by ruling 103) |
+
+  In `K9MailTransport.java` and `MessageConverter.java` only comment lines change.
+
+### C. Tests and proof
+
+- [ ] AC-6 (failing first): The tests are written and run before the production edit, in a new file (working name `app/src/test/java/com/zegoggles/smssync/service/SmsRecordOverlapTest.kt`). Each fails for the reason in its criterion, not on a compile or fixture error. The overlaps use the `beforeQuery` hook of `ProviderDouble` (`LateVisibleSmsFixtures.kt:111`); the hook on the preferences that AC-1 needs is part of the new file. The output is kept in the story's evidence folder, and the implementation log lists every test with its label.
+- [ ] AC-7 (each new test detects something): Each injection below is applied alone by the protocol of story U-070's plan, section I8 (hash first, a write-ahead `APPLYING` line with the expected failing set, one edit, one targeted run, restore from the saved copy, hash and `git status --porcelain -- app/src/main` checked, a `restored` line), and recorded in `mutation-log.md`. No injection is present at a gate, a review or a commit. The plan derives the complete failing set of each row beforehand. Met when every injection is detected and every new test fails under at least one.
+
+  | Id | Injection (one change) | Must fail at least |
+  |----|------------------------|--------------------|
+  | M-G1 | the restore's raise is taken out of the lock | AC-1 |
+  | M-G2 | the forward query reads the watermark again | AC-2 |
+  | M-G3 | the rows are compared with the later read of the record only | AC-3, both cases |
+  | M-G4 | the rows are compared with the first read of the record only | AC-3, a restored SMS is uploaded |
+  | M-G5 | today's log line is written in every case | AC-4 |
+  | M-G6 | the new log line is written for every SMS | AC-4 |
+
+- [ ] AC-8 (nothing else breaks): Every existing test passes unedited, in particular the tests of story U-070 (`LateVisibleSmsBackupTest`, `LateVisibleSmsRegressionTest`, `LateVisibleSmsSkipResetRestoreTest`, `LateVisibleSmsOverlapAndGuardsTest`, `BackupQueryBuilderWindowTest`, `SmsBackupWindowTest`, `SmsBackupRecordSizeTest`), of stories U-079 and U-082, `BackupItemsFetcherTest`, `BackupQueryBuilderTest`, `BackupWorkerWatermarkTest`, `BackupWorkerIntegrationTest` and the restore tests. `git diff --name-status <start> <end> -- app/src/test` lists added files only.
+- [ ] AC-9 (the mutation targets of story U-070 keep their text): At `<start>` and at `<end>`, each of these whole lines, with its indentation, occurs exactly once in `BackupWorker.kt`: `val confirmedMaxDate: Long = transport.appendMessages(folder, result)`, `if (cursor.type == DataType.SMS) {`, `if (type == DataType.SMS) {`. The same holds in `RestoreWorker.kt` for `preferences.dataTypePreferences.recordRestoredSms(values)` and `val uri = ctx.contentResolver.insert(Consts.SMS_PROVIDER, values)`, and the first still stands before the second. Counted with `git show <commit>:<path> | grep -c -x -F -- '<line>'`.
+
+### D. Scope and gates
+
+- [ ] AC-10 (scope): `git diff --name-only <start> <end> -- app/src/main` lists exactly `Fetcher`, `Builder`, `Prefs`, `BW`, `RW`, `mail/transport/K9MailTransport.java` and `mail/MessageConverter.java`. In `RW` only the raise at `:469-472` changes; in `BW` only the log statement and comments. `git diff --name-only <start> <end> -- build.gradle app/build.gradle k9mail-vendored settings.gradle gradle sdlc/artifacts/design sdlc/artifacts/requirements` prints nothing. There is no new preference key.
+- [ ] AC-11 (test counts, REQ-MODERNIZATION-015 AC-13 as amended by CR-016): `git grep -h "@Test" <commit> -- 'app/src/test/**/*.java' 'app/src/test/**/*.kt' | grep -c "@Test"` is recorded at `<start>` with that commit's id and at the end with the story's last commit. The difference equals this story's new tests, each listed by name; tests from other changes are listed separately and not counted. No fixed count is stated here.
+- [ ] AC-12 (gate): `./gradlew --console=plain :app:assembleDebug :app:testDebugUnitTest :app:jacocoTestCoverageVerification :app:assembleRelease :app:jacocoTestReport` exits 0 at `<start>` and at the end, with 0 failed tests and no more skipped tests than at `<start>`. No coverage floor is lowered and no test is `@Ignore`d.
+- [ ] AC-13 (device: none): The QA record says "not run: not reachable". An overlap within one query cannot be produced on the emulator on purpose. No device step replaces it, and it is not reported as passed.
+
+### Integration Criteria
+
+- [ ] IC-1 (no signature that an existing caller or test uses changes): New methods stand beside the old ones, in `Prefs` and in `Builder`. `buildQueryForDataType` keeps its signature. Checked by `:app:assembleDebug` and AC-8.
+- [ ] IC-2 (one way to raise the SMS watermark outside a first run): `git grep -n "setMaxSyncedDate(DataType.SMS" <end> -- app/src/main` finds only the first-run marker in `BW` (`:270` at `b39a3970`). `RW` calls the new locked method.
+- [ ] IC-3 (BUG-031 is complete): The implementation log lists items 1 to 9 of the bug, each with the story and the criterion that carries it, before the bug is closed.
+
+## Affected Code
+
+| File | Current Behavior | Change |
+|------|-----------------|--------|
+| `app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java` (`:45-138`) | The rows are compared with the second read of the record only; the forward query reads its own watermark | Compared with both reads; one watermark per run; two comments |
+| `app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java` (new methods) | - | The locked raise; a consistent reading of watermark and record |
+| `app/src/main/java/com/zegoggles/smssync/service/BackupQueryBuilder.java` (`:104-117`) | The forward query reads the watermark itself | A form that takes the watermark; the query text unchanged |
+| `app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt` (`:469-472`) | Raises the watermark without the lock | Calls the locked method; same value, condition and position |
+| `app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt` (`:443`; comments of AC-5) | One log line for both cases | AC-4, AC-5 |
+| `app/src/main/java/com/zegoggles/smssync/mail/transport/K9MailTransport.java`, `mail/MessageConverter.java` | Comments | AC-5, comment lines only |
+| `app/src/test/java/com/zegoggles/smssync/service/SmsRecordOverlapTest.kt` (new, working name) | - | AC-1 to AC-4 |
+
+## Existing Behavior to Preserve
+
+- Everything story U-070 delivers: a late SMS is uploaded exactly once, within the per-run limit, oldest first; rows already in the record do not count against the limit.
+- Everything story U-082 delivers: failed queries, closed cursors, no unneeded read of the forward rows, Skip.
+- Upload first, then save (BUG-010). The SMS watermark, the record and the marker are written in one commit.
+- The first run without a watermark is as before (REQ-MODERNIZATION-020 AC-17).
+- The text of every query, and the number of queries.
+- The restore writes a row's entry before the insert and raises the watermark after it, only to a higher date (REQ-MODERNIZATION-020 AC-16).
+- A Reset while no backup is running: the next backup is a first run again (REQ-MODERNIZATION-020 AC-15).
+- No address or message text in a log line, an exception message or a preference.
+
+### Changed on purpose: a Reset that lands during a running backup
+Accepted by ruling 119 (Q-3 of U-082). **QA does not read this as a regression.**
+
+| The Reset lands | Until now | After this story |
+|-----------------|-----------|------------------|
+| between the run's two readings of the watermark (within milliseconds) | that run uploads every SMS on the phone, and those of the last six hours twice | that run uploads only what it had come for, once |
+| later in the run, before an SMS is uploaded | that run uploads only what it had selected | unchanged |
+
+In both rows the upload after the Reset stores a watermark again. The next backup then uploads the SMS of the six hours below it once more, because the Reset has emptied the record, and older SMS are not uploaded again. To have everything uploaded again, press Reset while no backup is running. If the running backup uploads no SMS after the Reset, the Reset has its full effect. This table is derived from the code at `b39a3970`; AC-2 tests its first row.
+
+## Verification Steps
+
+Run Gradle in a shell without `MSYS_NO_PATHCONV`.
+
+1. **Start conditions** (Technical Context). Record `<start>`, the count (AC-11) and the text counts (AC-9). Run the gate (AC-12).
+2. **Failing first (AC-6).** Write the tests; run the new class on the unchanged code. Read the reason of each failure.
+3. **Fix** in two parts, with a green run after each: overlaps (AC-1 to AC-3), log and comments (AC-4, AC-5).
+4. **Regression (AC-8).** Run the named existing test classes.
+5. **Injections (AC-7)**, one at a time. Read `mutation-log.md`: each entry has its write-ahead line, its failing tests and its `restored` line.
+6. **End.** Gate (AC-12), then the commands of AC-8 to AC-11 and IC-2. Commands that name `<end>` run on the committed state; before the commit the working-tree form is used and stated as such.
+7. **Read** the production diff against AC-5 and AC-10, write the list of IC-3, and record AC-13.
+
+## Platform Work Breakdown
+
+| Platform | Scope | Agent |
+|----------|-------|-------|
+| Android (Java and Kotlin production code; Kotlin tests with Robolectric) | The fixes, the tests, the injections, the gates | Developer |
+| Design text | DES-MODERNIZATION-014, D14 (hand-over, Notes) | Orchestrator |
+| Device | None (AC-13) | - |
+
+## Technical Context
+
+### Item 4 and item 6
+BUG-031, "Suggested Approach", "Per item", governs both. A locked raise in `Prefs`, which writes only a higher date; one watermark for both queries of a run. For the log line, the stored SMS watermark is compared with the confirmed date, for SMS only, because the stored MMS date is in seconds (`Prefs:68-69`).
+
+### Item 8: how the loss happens, and the ruled fix
+**The loss** (read at `b39a3970`). The run reads the record twice: before the queries, to size the limit (`Fetcher:83`), and after them, to filter the rows (`:106`). The restore raises the watermark after one insert (`RW:471`) and prunes the record against it before the next (`Prefs:198`). If that falls between the two reads, rows the first read still held look late, use up the limit and are uploaded again. The real late SMS is then more than six hours below the raised watermark.
+
+**The fix (ruling 119).** The rows are compared with both reads together: a row that was recorded when the run began, or is recorded now, is never late. The watermark and the record are read as one consistent pair at the start of the run. Restored rows are still recognised by the second read.
+
+**Assessed and not chosen: no backup while a restore runs, and the reverse** (BUG-031 asks to assess it first). One of the two would have to wait or give up. A restore can run for hours, and a first backup too. A backup that asks for a retry instead would run into the retry cap of story U-081. It would also need a rule in the scheduler contract. It can still be decided with BUG-032, item 2.
+
+**What stays.**
+- If more genuinely late SMS wait than the limit allows, and a restore raises the watermark by hours at that moment, those left for the next run can fall out of the six hours. That is the accepted limit of the look-back, measured from the watermark (ruling 91). It also happens when the restore runs just after the backup.
+- If a restore raises the watermark between the two queries, the forward query still selects from the lower value. The restored rows are in the second read and are dropped; one whose entry was already pruned could be uploaded once. Decision DP-5 of story U-070 prefers that duplicate to a loss.
+
+### Start conditions (each with a stop rule)
+1. **Stories U-074, U-079, U-081, U-083 and U-082 are done and committed.** U-082 has rewritten parts of the method this story changes; the others have changed `BW`, `RW` and the reader in `SmsBackupWindow.java`. If one is not closed, stop and report.
+2. **The places are as described:** `Fetcher` still reads the record once before and once after the queries; `Builder` still reads the watermark in the forward query; `RW` still compares and writes the raise directly after the insert; `BW` still has one `watermark advanced` line. If one differs, stop for a re-anchoring amendment.
+3. **No other story is being built** from this story's start to its commit, and the gate is green at `<start>`. If not, stop and report.
+
+### Plan obligations (not verified when this story was written)
+- **P-1.** Read `LateVisibleSmsOverlapAndGuardsTest.kt` against the new behaviour. Its restore test allows each phone row one or two uploads and no upload of a restored row (`:142-172`), so it should pass unedited. Its comment on the accepted duplicate then describes a case that no longer occurs; the comment is recorded, not edited.
+- **P-2.** Establish that the hook of AC-1 (a preferences wrapper that starts the second thread when the restore reads the watermark) fails on the unlocked code in every run, not only in most. The follow-up tests of story U-070 needed in-memory preferences for that (`LateVisibleSmsOverlapAndGuardsTest.kt:180-182`).
+- **P-3.** For AC-3, derive the red result by hand for both cases. The bug's probe ran only the first one, and its code was removed. If the second case is not red at `<start>`, label it a guard and say why.
+- **P-4.** Say whether a test can reach a restore that falls between the reading of the watermark and the first reading of the record (`Fetcher:51`, `:83`). If the preferences hook of AC-1 can do it, add the test; if not, the consistent pair is proved by reading and recorded so.
+- **P-5.** Confirm that U-082's test `forwardRowsNotRead` still holds when the rows are compared with both reads.
+
+### Implementation constraints
+- No agent calls the external programs `diff` or `cmp`; comparisons use `git diff --no-index` or `sha256sum` (decision appendix, Record 18). Scratch work stays outside the repository behind a guard (ruling 116). A re-download that Gradle's verification accepts is not a stop; a verification failure always is (ruling 81).
+- No existing test file is edited, no dependency changes, no production seam is added only for a test. The developer commits nothing.
+
+### Planned size
+5 tests (all red; a sixth if P-4 allows it), 6 failure injections, about 12 Gradle runs (two gates, one red run, two green runs, one regression run, six injections): one to two developer sessions. A safe place to stop is after the green runs, before the first injection. The plan's figures govern.
+
+### Placement
+Sprint 025, after U-078 and before U-073. Order by ruling 119: U-081, U-083, U-082, **U-084**.
+
+## Supporting Documentation
+
+- Bug: `sdlc/artifacts/stories/BUG-031-late-visible-sms-robustness-findings-of-the-u-070-reviews.md` (items 4 to 8; "Orchestrator rulings"; "Suggested Approach"; its AC-9 and AC-10 and the matching parts of its AC-15, which this story replaces).
+- First part: `sdlc/artifacts/stories/U-082-late-visible-sms-look-back-robustness.md`.
+- `sdlc/artifacts/build/sprints/sprint-025/U-079/plan.md` (SC-3, the comment in the converter).
+- `sdlc/artifacts/build/sprints/sprint-024/U-070/`: `plan.md` (2.4 to 2.7, I8), `review-code.md` (M-1, L-2, L-4, I-7), `qa-results.md` (F-5), `evidence/followup-tests-log.md` (the probe of item 8).
+- Decision appendix `sdlc/artifacts/build/feasibility/U-062/thunderbird-mail-libraries-feasibility-analysis.md`: Record 28 (rulings 89, 91, 92, 95), Record 30 (ruling 103), Record 32 (ruling 116), Record 33 (ruling 119).
+- REQ-MODERNIZATION-020 AC-7, AC-10, AC-12, AC-15 to AC-17; REQ-MODERNIZATION-015 AC-13 as amended by CR-016. This story changes no requirement.
+
+## Integration Contract References
+
+None. No port, scheduler, preference key or stored format changes.
+
+## Implementation Notes
+<!-- Added by agents during build -->
+
+## Review Findings
+<!-- Summarized from workspace artifacts -->
+
+## Notes
+
+### Rulings (orchestrator, 2026-12-22; decision appendix, Record 33, ruling 119)
+The questions were asked in story U-082, before the split.
+- **Q-1 (item 8):** yes; the rows are compared with both reads of the record (AC-3).
+- **Q-2 (item 9):** carried by U-082.
+- **Q-3 (a Reset during a running backup):** the changed outcome is accepted ("Changed on purpose", AC-2).
+- **Q-4 (the split):** two stories, U-082 and this one.
+- **Q-5 (the order):** U-081, U-083, U-082, U-084; all after U-078 and before U-073.
+
+No question is open.
+
+### Hand-over to the orchestrator
+DES-MODERNIZATION-014, D14, Run A, outcome "Measured not affected" (`:1452`) reads the line "watermark advanced" as proof that the watermark had not passed the message. After this story there are two lines: "watermark advanced" means the released row carries a later date, and "watermark stays" means the watermark had passed it. The design should name both and say which build Run A uses (ruling 95; BUG-031, "Hand-over to the orchestrator: design D14"). Step M3 (`:1407`) and condition (iii) (`:1443`) need no new wording; the line numbers cited there have moved.
+
+### Not verified
+1. Nothing was run for this story. "Red" is derived from the code at `b39a3970`; AC-6 is where it is proved.
+2. The fix of item 8 and the table on the Reset were checked by following the code by hand, not by a test.
