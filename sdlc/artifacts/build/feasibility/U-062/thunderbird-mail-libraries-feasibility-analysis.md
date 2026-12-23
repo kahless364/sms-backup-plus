@@ -3084,3 +3084,24 @@ Recorder: Orchestrator.
 No ruling in this record.
 
 Recorder: Orchestrator.
+
+### Record 58 — 2026-12-23 (story U-071's device run after the close: backup and restore on Android 16, launch at API 24; BUG-040)
+
+**The device run IC-5 of story U-071 is made** (`evidence/IC5-devices.txt` of the story; allowed by Record 20, given to the orchestrator by ruling 57), with the final debug build of the story's last commit.
+
+- **Android 16 virtual device (`Pixel_9_Pro`):** a manual backup that uploads (one test SMS added on the device for it: login, one message sent, success in about four seconds) and a manual restore (the default-SMS role taken through the system's dialog, 33 messages found on the server, success in about eight seconds, nothing to insert because nothing was missing) both completed with none of the watched errors. The default SMS app at the end is the one from before, and all settings read as before. The third-party-integration setting was switched off for the run and back on (ruling 165). The automatic backup was left on, so two scheduled runs happened with the app on screen; both succeeded with nothing to back up.
+- **API 24 virtual device (`Pixel_API_24`), launch only:** the build installs over the app and starts at the minimum level with none of the watched errors. A backup and a restore there still need the owner, who alone enters the password.
+- **What this gives the requirement:** AC-17 of REQ-MODERNIZATION-015 is met for Android 16 and, at the floor, for the launch only. Hosted CI (AC-18) is still not run. All device results rest on the orchestrator's record.
+
+**Two findings of the run are behaviour of the app as it is, not of the toolchain** (story U-071 changed no app source). They are bug record **BUG-040** (medium, ready):
+
+1. When the app gives the default-SMS role back after a restore, Android removes its role permissions and kills the app's process. The restore has ended by then and its result is saved, but the app leaves the screen a second later and the finished state is not shown. The way of giving the role back dates from 2019. By reading, not run: a cancelled restore is treated the same way and could be cut off; reopening the app while an interrupted restore is rerun could do the same. Read on the device afterwards: the app still holds the permission to read SMS, so SMS backups are not blocked by it.
+2. This restore resumed from a position that an earlier, unfinished restore had left, and did not examine the first five of the 33 messages. Nothing was missing here. The position is an index into a list that every run fetches anew, so messages can be left out after deletions or a changed folder; the record lists eight such cases, all derived by reading. A second restore gets them back, but the user is not told.
+
+**For the owner (BUG-040, Q-1 and Q-2):** what should happen at the end of a restore, and whether a restore the user starts should always begin at the first message. **For the orchestrator, when its story is planned:** clearing the position on a new restore goes against story U-016's rule that it is kept after a cancel, so it needs a change record; BUG-018 and BUG-036 change the same code.
+
+**Next:** story U-072 (compileSdk 37), session A.
+
+No ruling in this record.
+
+Recorder: Orchestrator.

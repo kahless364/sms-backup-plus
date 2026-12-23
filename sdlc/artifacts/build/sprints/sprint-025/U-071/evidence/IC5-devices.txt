@@ -1,0 +1,120 @@
+U-071 IC-5: backup and restore of the final build on the Android 16 virtual device, and the launch on the API 24 virtual device
+(plan section 10.2; Record 20 of the decision appendix; ruling 57; run after the story's close, Record 57)
+
+Run by the orchestrator on 2026-12-23, 16:18Z to 16:27Z. Text evidence only; raw logs stay in the story's work folder.
+No account name, no host name and no message body is recorded here; device times are the devices' own clocks.
+Build: the debug APK of the story's last commit b83a2ba8, sha256 = 69c5d65fee73a6f88518e05fe0f6f399027ca00b2530928cdb84eaebf4682b1f
+(installed on Pixel_9_Pro by the launch check IC-4 the same day, lastUpdateTime 2026-12-23 10:10:36; installed on the
+API 24 device in this run).
+
+Deviations from the plan's text, each inside what the owner allowed (Record 20; the owner's statement that SMS on this
+virtual device may be added):
+  a. The third-party-integration setting was on. It was switched off before the run and back on after it (ruling 165).
+  b. The first manual backup found nothing to back up, so it made no connection. One test SMS was then added on the
+     virtual device (`emu sms send`) and the manual backup was started again, to show a backup that uploads.
+  c. The automatic backup is on, on this device, and was not touched (the plan forbids toggling it). So two scheduled
+     runs happened during the check, both with the app on screen: the regular one right after the first manual run,
+     and the incoming-SMS one 60 s after the test SMS. Both ended with success and nothing to back up.
+
+A. Pixel_9_Pro (Android 16)
+
+1. Identity: one device; `emu avd name` -> Pixel_9_Pro; ro.build.version.sdk -> 36. versionCode=1602.
+   Settings read before the run (values the run could touch): third_party_integration=true, enable_auto_sync=true,
+   wifi_only=false, backup_sms=true, backup_mms=true, backup_calllog=false, restore_sms=true, restore_calllog=true,
+   confirm_action=false, max_items_per_sync=-1, max_items_per_restore=500, restore_starred_only=false.
+   Default SMS app: com.google.android.apps.messaging. SMS rows on the device: 32.
+   Setting a.: switched off in the app (Auto backup settings); the file reads third_party_integration=false.
+   App process 3317; device time T = 12-23 10:20:14.
+
+2. Manual backup, first press (10:20): "enqueued MANUAL", foreground service started, "nothing to backup",
+   WorkManager: Worker result SUCCESS (tags BackupWorker, MANUAL). No connection was made.
+   Right after it the regular run: "starting backup, type=REGULAR", "nothing to backup", Worker result SUCCESS.
+
+   Manual backup with one new SMS (10:21:02 the SMS arrives, rows 32 -> 33; 10:21:07 BACKUP pressed):
+     10:21:07.670 starting backup, type=MANUAL, attempt=0
+     10:21:07.691 starting backup (1 messages)          state LOGIN
+     10:21:08.831 sending 1 SMS message(s) to server    state CALC, then BACKUP
+     10:21:11.735 backup complete, backedUp=1; the watermark for SMS advanced
+     10:21:11.738 Worker result SUCCESS (BackupWorker, MANUAL); state FINISHED_BACKUP; foreground service stopped
+   4.1 s from start to result. The main screen afterwards: "Last item backed up: Dec 23, 2026 10:21:02 AM".
+   10:21:12 the content trigger fired and enqueued the incoming backup with a delay of 60 s;
+   10:22:12 "starting backup, type=INCOMING", "nothing to backup", Worker result SUCCESS.
+
+3. Manual restore (10:22:53 RESTORE pressed):
+   The system's dialog "Set SMS Backup+ as your default SMS app?" appeared (current default: Messages). SMS Backup+ was
+   chosen and "Set as default" pressed; 10:23:11 the role was granted (role holders: the app) and the app got the result.
+     10:23:11.594 RestoreWorker: starting restore, attempt=0     state LOGIN, then CALC
+     10:23:14.475 Found 33 msgs (SMS folder); 10:23:16.221 Found 0 msgs (second folder)
+     10:23:16.224 checkpoint store read(RESTORE) = 4; "resuming from checkpoint=4"
+     10:23:16.3 to 10:23:19.8 state RESTORE, count 6 to 33 of 33
+     10:23:19.787 RestoreWorker: finished (restored=0, uids=28); checkpoint cleared
+     10:23:19.793 Worker result SUCCESS (RestoreWorker, RESTORE); state FINISHED_RESTORE; foreground service stopped
+   8.2 s from start to result. Nothing was inserted (restored=0): every message examined was already on the device.
+   SMS rows afterwards: 33 (no duplicate).
+   The role hand-back: 10:23:19.794 "restoring SMS provider null"; the app releases the role by disabling its
+   SMS-deliver receiver (its way on Android 10 and later). 10:23:20.830 the system: the app "no longer qualifies for the
+   role", removed; "Adding package as default/fallback role holder: com.google.android.apps.messaging".
+   Default SMS app at the end: com.google.android.apps.messaging, equal to before. No dialog was shown for the hand-back.
+
+4. Setting a. switched back on. All twelve settings of step 1 read again: equal. Device shut down.
+
+Log of the whole run (11,643 lines; 1,863 of the app's two processes 3317 and 4295), counts on the app / on the whole log:
+     FATAL EXCEPTION                               0 / 0
+     Hilt                                          0 / 0
+     dagger                                        0 / 0
+     IllegalArgumentException                      0 / 1   (another process, the system's alarm manager)
+     SecurityException                             0 / 2   (another process: Google's messaging app)
+     ForegroundServiceStartNotAllowedException     0 / 0
+   Worker results of the app: 6 SUCCESS (MANUAL, REGULAR, MANUAL, CONTENT_TRIGGER, INCOMING, RESTORE); 0 FAILURE, 0 RETRY.
+
+Seen in this run and not caused by this story (no app source changed in U-071); handed on as a bug record:
+  F-1. When the app releases the SMS role after a restore, the system kills the app's process:
+       10:23:20.835 "Killing 3317:com.zegoggles.smssync (adj 0): permissions revoked". The app left the screen one second
+       after the restore's result (the launcher was in front; `pidof` returned nothing). The restore itself had ended
+       with success. The mechanism is the platform's (the role's permissions are revoked); it was not compared on an
+       older build of the app.
+  F-2. The restore resumed from a checkpoint (4) that an earlier, unfinished restore had left, and did not examine the
+       first five of the 33 messages (uids=28). Here nothing was missing on the device, so nothing was lost. BUG-018
+       named this possibility from the code; this is the first time it is seen on a device.
+  F-3. "restoring SMS provider null": the app had no record of which app held the role before. On Android 10 and later
+       it does not use that value.
+  Recorded figure, not a criterion: after F-1 the app was started again from a stopped process:
+       `am start -W` -> Status: ok, LaunchState: COLD, TotalTime: 759 (debug build; one figure; no earlier build compared).
+  StrictMode notices of the app in this run: 12 (not compared with earlier builds; noted in story U-087).
+
+B. Pixel_API_24 (Android 7.0), launch only
+
+1. Identity: one device; `emu avd name` -> Pixel_API_24; ro.build.version.sdk -> 24.
+   The app was installed (versionCode 1602, first installed 2026-11-21, last updated 2026-12-22 17:40:34), with no
+   account configured (connected=false), third_party_integration=false, enable_auto_sync=false.
+2. `install -r` of the APK above -> Success; lastUpdateTime 2026-12-23 10:26:36; versionCode=1602.
+   The system started process 3410 of the new build for the app's package-replaced receiver.
+3. `am start -W -n com.zegoggles.smssync/.activity.MainActivity` -> Status: ok; TotalTime: 201 (the process was running;
+   not a cold start). `pidof` -> 3410. Focus: MainActivity. The main screen shows "Idle", "Last item backed up: never",
+   "IMAP settings: Not configured". No permission prompt appeared (the app was installed before; nothing was tapped).
+4. Log from before the installation (517 lines; 29 of process 3410), counts on the app / on the whole log:
+     FATAL EXCEPTION, Hilt, dagger, IllegalArgumentException, SecurityException,
+     ForegroundServiceStartNotAllowedException, NoClassDefFoundError, NoSuchMethodError, VerifyError: all 0 / 0.
+   The new process logged WorkManager's scheduler, the two receivers disabled (automatic backup is off), the regular
+   schedule and the content trigger cancelled, and "CredentialMigrationGate: migration gate signalled".
+   Device shut down. Nothing was uninstalled or cleared on either device.
+
+C. Pixel_9_Pro, read-only look after the restore (16:31Z, for BUG-040's open question; nothing started, nothing changed)
+
+   `dumpsys package` of the app: READ_SMS granted, WRITE_SMS granted, READ_CONTACTS granted, POST_NOTIFICATIONS granted;
+   RECEIVE_SMS, SEND_SMS, RECEIVE_MMS, READ_CALL_LOG and WRITE_CALL_LOG not granted. App-ops: READ_SMS allow;
+   RECEIVE_SMS, SEND_SMS, READ_CALL_LOG, WRITE_CALL_LOG ignore. Disabled component: the SMS-deliver receiver
+   (compat.SmsReceiver). Default SMS app: com.google.android.apps.messaging.
+   So after the role removal the app can still read SMS and contacts. Which of the not-granted permissions the role
+   removal took away, and which were never granted on this device (call log backup is off here), was not established:
+   no reading from before the restore exists. No backup was run after the restore.
+
+Result
+  IC-5 on Android 16: met. A manual backup that uploads and a manual restore complete on the new toolchain's build,
+  with none of the watched errors; the default SMS app at the end equals the one before; the settings are as found.
+  IC-5 at API 24: launch only. The build installs over the app and starts at the floor with none of the watched errors.
+Not shown and not claimed: a backup or a restore at API 24 (the account there needs the owner, who alone enters the
+password); a restore that inserts messages (nothing was missing); MMS and call log; the release build; a physical
+phone; hosted CI (IC-6: no pull request). REQ-MODERNIZATION-015 AC-17 is therefore met for Android 16 and, at the
+floor, for the launch only.
+All device results rest on the orchestrator's record.
