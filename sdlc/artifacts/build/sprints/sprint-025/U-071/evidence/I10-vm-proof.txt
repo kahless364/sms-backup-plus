@@ -1,0 +1,14 @@
+configuration block unchanged: True
+removed-or-altered entries: 0
+added entries: 19
+added components: 13
+  group com.fasterxml: 1
+  group com.fasterxml.jackson: 2
+  group com.icegreen: 3
+  group jakarta.activation: 1
+  group jakarta.mail: 1
+  group org.bouncycastle: 1
+  group org.eclipse.angus: 4
+proof-exit=0
+81	0	gradle/verification-metadata.xml
+components=987 artifacts=1804 trust=3 also-trust=0

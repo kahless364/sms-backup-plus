@@ -1,0 +1,6 @@
+PAIR java.nio.charset.spi.CharsetProvider (unmapped) -> com.beetstra.jutf7.CharsetProvider
+PAIR kotlinx.coroutines.CoroutineExceptionHandler -> kotlinx.coroutines.android.AndroidExceptionPreHandler
+PAIR kotlinx.coroutines.internal.MainDispatcherFactory -> kotlinx.coroutines.android.AndroidDispatcherFactory
+ENTRY java.nio.charset.spi.CharsetProvider = java.nio.charset.spi.CharsetProvider (unmapped)
+ENTRY wh = kotlinx.coroutines.CoroutineExceptionHandler
+ENTRY x20 = kotlinx.coroutines.internal.MainDispatcherFactory

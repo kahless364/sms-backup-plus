@@ -1,0 +1,13 @@
+com.fasterxml:oss-parent:79
+com.fasterxml.jackson:jackson-bom:2.22.4
+com.fasterxml.jackson:jackson-parent:2.22
+com.icegreen:greenmail:2.1.15
+com.icegreen:greenmail-junit4:2.1.15
+com.icegreen:greenmail-parent:2.1.15
+jakarta.activation:jakarta.activation-api:2.1.4
+jakarta.mail:jakarta.mail-api:2.1.5
+org.bouncycastle:bc-jdk18on-bom:1.86.2
+org.eclipse.angus:all:2.0.5
+org.eclipse.angus:angus-activation:2.0.3
+org.eclipse.angus:angus-activation-project:2.0.3
+org.eclipse.angus:jakarta.mail:2.0.5

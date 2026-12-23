@@ -1146,3 +1146,52 @@ I8 commit: `e4fe1917694306baa1cccd8facc9b5d78f42df8d` (37 files staged).
 Commit: `U-071 S2-I9: Truth 1.4.5`, 37 files listed; its id is recorded in the next entry.
 
 Next: I10 step 1
+
+### S2-I10: GreenMail 2.1.15 (AC-13)
+
+I9 commit: `4d1fa222482c8d9baf02a61764e544d04a031519` (37 files staged).
+
+- Before the edit, 06:46Z: `base-ok I9`; the class list `I9-kclasses.txt` has 125 lines.
+
+`net=ok` after every run. WP(10) fetched GreenMail's files and the new closure (cache dates 06:47Z).
+
+| Step | Started | Duration | Result | Evidence |
+|------|---------|----------|--------|----------|
+| E10 | | | `greenmail-junit4` 2.1.3 to 2.1.15; `app/build.gradle` `1 1` | `I10-checks.txt` |
+| VMP 1 | 06:46Z | | `rs-ok 1`, `vm-pristine-exit=0` | |
+| VMP 2, WP(10) | 06:46:44Z | 166 s | `exit=1`, only `:app:lintDebug` failed (33 errors, 18 filtered, as before); 881 tests, 0 failures; ended in the foreground | `I10-writer.txt` |
+| VMP 3, proof | | | configuration block unchanged; 0 removed or altered; 19 added in 13 components, 12 of them new; `proof-exit=0`; `trust=3 also-trust=0`; numstat `81 0`; now 987 components, 1,804 artifacts | `I10-vm-proof.txt`, `I10-vm-added.txt` |
+| VMP 4a | | | `cold-meta-exit=0`; `missing=2`, `unread-new=0`: **one gap fewer** (row D112, below) | `I10-cold-meta.txt` |
+| VMP 5, ENF(10) | 06:49:49Z | 15 s | `exit=0` | `I10-enforced.txt` |
+| G(10) | 06:50:12Z | 189 s | `exit=0`; 881 tests, 0 failures, 0 errors, 2 skipped; 18 floors hold; backgrounded (row D53), notice awaited | `I10-gates.txt`, `I10-warnings.txt`, EV-T, EV-B |
+
+**Group review (VMP 4).** Origins read from the POMs Gradle resolved.
+
+| Group | Added | Belongs to |
+|-------|-------|-----------|
+| `com.icegreen` (3) | `greenmail-junit4`, `greenmail` 2.1.15; `greenmail-parent` 2.1.15 (`.pom` only) | the raised component |
+| `org.eclipse.angus` (4) | `jakarta.mail` 2.0.5 and its parent `all` 2.0.5 (`.pom` only); `angus-activation` 2.0.3 and its parent `angus-activation-project` 2.0.3 (`.pom` only) | expected; dependencies of `greenmail` with the versions of `greenmail-parent` |
+| `jakarta.mail` (1), `jakarta.activation` (1) | `jakarta.mail-api` 2.1.5; `jakarta.activation-api` 2.1.4 | expected; the same |
+| `com.fasterxml.jackson` (2), `com.fasterxml` (1) | `jackson-bom` 2.22.4, `jackson-parent` 2.22, `oss-parent` 79 (each `.pom` only) | **flagged, row D30**, recorded and flagged as metadata-only additions outside the increment: `greenmail-parent` 2.1.15 imports the BOM, the other two are its parents. No Jackson code artifact is added |
+| `org.bouncycastle` (1) | the `.pom` of `bc-jdk18on-bom` 1.86.2, added to a component already on file | **flagged, row D30**, the same kind: `greenmail-parent` 2.1.15 imports this BOM too |
+
+`slf4j-api` stays at 1.7.36, which was on file.
+
+**For the final pass (row D112).** I7's gap `bc-jdk18on-bom-1.86.2.pom` is closed: Gradle's own writer added the file here. Two gaps are left: `guava-parent-33.6.0-jre.pom` (I4) and `guava-parent-33.7.2-jre.pom` (I7). I10 adds none.
+
+**Integration test (AC-13, row D77 not used).** All 9 cases of `BackupImapStoreDelegateIntegrationTest`, the only class that uses GreenMail, `PASS`; the file is unmodified. All 82 cases of the TLS classes (`DefaultTrustedSocketFactory*` 58, `PinnedCertificateSocketFactory*` 24) `PASS`: row D72 not used.
+
+**Comparison with I9 (decides).**
+- Equal: kept names (both lists), `seeds-core` (`changed=0`), `usage-core`, R8 sections (`ALL EQUAL`), merged manifests (bytes too) and packaged ones, both APK entry lists and the `ENTRY` names, KSP list, cases, totals, javap 61, 61, 52, `services-pairs`; 27 manifest classes, `not-identity=0`, `rules-exit=0`,
+  `min_api: 24`; invariants, `so=0`, nine self-mapped classes, backup descriptor `4 4 2 2`. Against I0 only the differences accepted at I3 to I6.
+- **Coverage (D39, ruling 131):** `cov-diff-exit=0`, every total equal. `NOISE activity/MainViewModel` 52 to 51 of 110; `LINE-NOISE` `MainViewModel.kt:266`, one of the ten lines of the known alternation (2.6). `activity` 197 of 1,008 (I0 198, lowest allowed 188; `bound-exit=0`). `worker` 10/10.
+- **Class inventory:** 437 classes, 125 compiled Kotlin classes, `new 0, gone 0`, `inventory-exit=0`.
+- **Compiler warnings (ruling 141):** 31 in WP(10), 31 in WP(9) (main debug 2, main release 2, unit tests 27); no `NEW-WARNING`, no `GONE-WARNING`; `kwarn-exit=0`. No line of `I10-kotlin-warnings.txt` names `coroutineContext` (searched separately, count 0).
+- `I10-warnings.txt`: I9's lines apart from a temporary file's number. No error-class item.
+- Record only: `I10-r8.txt` equals I9's line for line; APK sizes and mapping lines equal; only the release APK's hash differs. No DEP run is planned here (as at I8).
+
+**Must hold (AC-13):** gates green: yes. One component changed: yes. All comparison cells equal but for the known noise: yes. No test file changed; count with `--untracked` 881. No fallback.
+
+Commit: `U-071 S2-I10: GreenMail 2.1.15`, 37 files listed; its id is recorded in the next entry.
+
+Next: I11 step 1
