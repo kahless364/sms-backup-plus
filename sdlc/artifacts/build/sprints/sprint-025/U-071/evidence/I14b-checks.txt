@@ -1,0 +1,18 @@
+cases.txt vs I14 exit=0
+junit-totals.txt vs I14 exit=0
+jacoco-classes.txt vs I14 exit=0
+jacoco-packages.txt vs I14 exit=0
+coverage.txt vs I14 exit=0
+coverage vs I14:
+coverage-not-accepted=0
+cov-diff-exit=0
+activity covered: I0=198 now=198 lowest=188
+bound-exit=0
+class inventory vs I14:
+classes 452 -> 452, compiled Kotlin classes 125 -> 125, new 0, gone 0
+inventory-exit=0
+classes 432 -> 452, with a line counter 331 -> 331
+final-inventory-exit=0
+I14: sha256=69c5d65fee73a6f88518e05fe0f6f399027ca00b2530928cdb84eaebf4682b1f debug/app-debug.apk
+69c5d65fee73a6f88518e05fe0f6f399027ca00b2530928cdb84eaebf4682b1f *app/build/outputs/apk/debug/app-debug.apk
+53e748fb504fb11b0d9942f75a33cd6e48c4f2e48a965fe4628b9e80a3bdf023 *app/build/outputs/apk/release/app-release-unsigned.apk

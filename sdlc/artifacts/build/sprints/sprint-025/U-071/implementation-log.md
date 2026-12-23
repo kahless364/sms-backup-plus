@@ -1,10 +1,10 @@
 ---
 artifact_type: implementation-log
 story_id: "U-071"
-verdict: ""                        # set when the story's last increment is done: that is I14b (Amendment A9); sessions A to G
+verdict: "PASS"                    # set at the story's last increment, I14b (Amendment A9); sessions A to I
 agent: "Developer"
-timestamp: "2026-12-23T08:01:46Z"
-files_changed: 14                  # against the start commit, without this story's own records
+timestamp: "2026-12-23T15:20:48Z"
+files_changed: 16                  # against the start commit, without this story's own records
 files_created: 1                   # the test helper OldVersionTestTlsProvider.java
 tests_added: 0
 tests_passing: 879
@@ -1778,3 +1778,76 @@ Commit: `U-071 S2-I14 fix: coverage notes and test comments state what is true o
 - During the session the story file of U-072 changed in the checkout (not by this session); it is not staged here.
 
 Next: I14b step a, which waits for the orchestrator's brief that names the complete pass (a new session starts with 4.R; first `net "$(lastrun)"` and `base I14`)
+
+## Session I: S2-I14b (Amendments A9, A10, A11; rulings 136, 138, 156, 164; the brief names the complete pass)
+
+### Resume check (plan 4.R, 2026-12-23T15:12:41Z)
+
+- `work-exit=0`; HEAD `cfcf9877`; the newest story commit is `1093dc21` (I14 fix), equal to `LAST`. The five commits since are documents only; nothing before `foreign-on-paths-end` or `porcelain-end`; `vm-clean-exit=0`; two `LOCAL ADDITION` lines; no probe; seven and seven lines in the
+  mutation log, six and six in the TLS injection log; no Gradle process; index clean. All fourteen tool blobs equal the plan's.
+- `lastrun` names `I14-fix-gates.log`: `net=ok exit=0`, `last-run-net-exit=0`; `base-ok I14`, `base-ok I12`; I12's writer log is in the work folder. No file of I14b and no `wpf-` line existed before this session.
+- `app/build` held a debug APK with I14's SHA-256 and a release APK with a hash that is not the one of the fix commit's gate, so a build ran after that gate outside this story's sessions (its raw log is not in the work folder). It changes nothing here: the pass and the gate both start with `clean`.
+- VER(`resume-version-i`) 15:12:55Z, 2 s, `exit=0`, `net=ok`: Gradle 9.9.2, the Daemon JVM line citing `gradle/gradle-daemon-jvm.properties`.
+
+### S2-I14b: the complete dependency verification pass (AC-17 (b), (f), (h))
+
+I14 fix commit: `1093dc21`.
+
+The orchestrator's brief for this session, quoted (step a), and the lines the pass writes itself:
+
+- wpf-brief 2026-12-23 "The orchestrator orders the one complete dependency verification pass of story U-071 (I14b step c, the Gradle run WPF with `--refresh-dependencies`) to be run in this session, once, on 2026-12-23 after 15:08:35Z."
+
+- wpf-started 2026-12-23T15:13:38Z
+
+- wpf-ended 2026-12-23T15:16:51Z exit=1 net=ok
+
+The guard, before the start (15:13:28Z) and again in the command itself: `quiet-ok hours=12`, `wpf=yes`; the last contact it read was the refusal of I4 (03:08:35Z). `vm-pristine-exit=0`. The pass ran once. Only it carried `--refresh-dependencies`.
+
+| Step | Started | Duration | Result | Evidence |
+|------|---------|----------|--------|----------|
+| b state before | 15:13:28Z | | the two known `MISSING` lines, `components=993`, `missing=2`, `new-components=185 unread-new=0` | `I14-cold-meta.txt` (`before`) |
+| c WPF | 15:13:38Z to 15:16:51Z | 193 s | `exit=1`, `net=ok`; the only failed task is `:app:lintDebug` (pre-existing); 881 tests, 0 failures, 0 errors, 2 skipped; backgrounded (row D53), notice awaited | `I14-final-writer.txt` |
+| d proof | | | configuration block unchanged; 0 removed or altered; **2 added**, `proof-exit=0`; `10 0`; `components=995 artifacts=1816 trust=3 also-trust=0`; two `KNOWN-GAP` lines, no `ATTRIBUTE` line, `final-added-exit=0` | `I14-final-vm-proof.txt`, `I14-final-vm-added.txt` |
+| f state after | | | `missing=0`, `components=995`, `new-components=187 unread-new=0` (row D112) | `I14-cold-meta.txt` (`after`) |
+| g ENF(14) | 15:17:26Z | 12 s | `exit=0`, `net=ok` | `I14-final-enforced.txt` |
+| g G(14b) | 15:17:45Z | 130 s | `exit=0`, `net=ok`; **881 tests, 0 failures, 0 errors, 2 skipped**; every package at or above its floor (18 rules) | `I14b-gates.txt`, `I14b-warnings.txt`, `I14b-junit-totals.txt`, `I14b-coverage.txt` |
+| h compiler warnings | | | against I12's writer log: 31 and 31 (2 debug, 2 release, 27 unit tests), no `NEW-WARNING`, no `GONE-WARNING`, `errors=0`, `kwarn-exit=0`; `coroutineContext` 0 | `I14-kotlin-warnings.txt` |
+| i end proof against `<start>` | | | configuration block unchanged; 0 removed or altered; 348 added in 187 components; `proof-exit=0`; trust 3 and also-trust 0 on both sides | `I14b-vm-proof.txt`, `I14b-vm-added.txt` |
+| i final checks | | | as expected in every point, below | `I14b-final-checks.txt` |
+| i hygiene scan, in batches | | | `scan-exit=0`, `files=583 ok=583 other=0` | `I14b-scan.txt` |
+
+**The added entries (step e): found by the final pass.** Two, both metadata, both expected (D119 not used):
+
+| Added entry | Asked for by (cached POM, its `<parent>` block, line 6 on) | Increment that brought the component |
+|-------------|-------------------------------------------------------------|--------------------------------------|
+| `com.google.guava:guava-parent:33.6.0-jre`, `guava-parent-33.6.0-jre.pom` | `guava-33.6.0-jre.pom`: `<groupId>com.google.guava</groupId> <artifactId>guava-parent</artifactId> <version>33.6.0-jre</version>` | I4 (`I4-vm-added.txt` lists `com.google.guava:guava:33.6.0-jre`) |
+| `com.google.guava:guava-parent:33.7.2-jre`, `guava-parent-33.7.2-jre.pom` | `guava-33.7.2-jre.pom`: `<groupId>com.google.guava</groupId> <artifactId>guava-parent</artifactId> <version>33.7.2-jre</version>` | I7 (`I7-vm-added.txt` lists `com.google.guava:guava:33.7.2-jre`) |
+
+The SHA-256 values are the writer's own and equal those of the two files in the local cache; the comparison with the published values is H-21. No `.jar`, `.aar`, `.klib` or `.exe` entry, no changed checksum, no lost entry.
+
+**Lint (row D113: no stop).** `lint-errors was=33 now=33 exit=1`, no `lint-new-id` line; the ids and counts of the pass's report equal I12's in every line. These are the last figures of the story: 33 errors, 18 filtered by the baseline; against I0 `ObsoleteLintCustomCheck` 0 to 1 and `UseKtx` 2 to 1.
+
+**The gate against I14** (`I14b-checks.txt`). Case list, totals, class lines, packages and coverage are equal (`exit=0` five times). `cov-diff` printed only `coverage-not-accepted=0`, `cov-diff-exit=0`: no class and no line. `activity` 198 of 1,008 (`bound-exit=0`), `preferences` 448 of 547; so neither the noise of
+rulings 131 and 142 nor the exception of ruling 164 was used. Class inventory 452 to 452, `new 0, gone 0`, `inventory-exit=0`; against I0 `final-inventory-exit=0` (row D118 not used). `I14b-warnings.txt` has I14's lines apart from a temporary file's number; no error-class item.
+
+**APKs.** Debug: SHA-256 `69c5d65fee73a6f88518e05fe0f6f399027ca00b2530928cdb84eaebf4682b1f`, **byte-identical to I14's** and the fix commit's. Release (unsigned): `53e748fb504fb11b0d9942f75a33cd6e48c4f2e48a965fe4628b9e80a3bdf023`, another hash, as at every build (A11.4; cause not proven). The build was made before this commit, on the same tree apart from documents and evidence.
+
+**Final checks (step 7 again; row D89 not used).** (ii) 16 subjects in the planned order, before this commit; (iii) no foreign commit on the code paths; (iv) only files of AC-23's list and eight test files, with the blobs of A11.4; (v) `1093dc21` (I14 fix) and `b5bfe97d` (I7a), nothing else; (vi) and (ix) empty; (vii) the four `minimum` lines of A10.4,
+`2 minimum = 0.20` and `2 minimum = 0.50`; (viii) 35, 24, 35, 1602. The files that must not change are equal to `<start>`.
+
+**AC-17:** (b), (f) and (h) are met: the complete pass ran once to its expected end, the full gates ran on its result, and additions only are proven against HEAD and against `<start>`. The sentence of the I14 entry "What I14 leaves open for I14b" is settled by this entry.
+
+**Contract adherence, integration path, runtime claims.** The commit changes no code: the verification file, this log and evidence only. Production and test sources and the build files equal HEAD. Runtime claims: none.
+
+**Not verified:** a build on an empty dependency cache was not made. `cold_meta.py` finds no gap of the known kind any more, but it cannot read 282 POMs that are not in the local cache, and the pass resolved this Windows machine's artifacts only: the hosted Linux runner still lacks its `aapt2` entry (H-6, as corrected). The added checksums
+have not been compared with the published ones (H-21). The rest of I14's list stands: hosted CI, any device, the start time.
+
+Commit: `U-071 S2-I14b: complete dependency verification pass`, 21 files listed; its id is in the hand-off message.
+
+### Hand-over state of session I
+
+- I14b is complete, the 17th commit of the story. Rows fired: D53 (once). No stop row. The lock-file rule (ruling 118) was not needed; ruling 164 was not used. Gradle runs of session I: 4 (VER, WPF, ENF, G); 102 in the whole story.
+- No probe, no mutation, no build in progress. The verification file has 995 components and 1,816 artifacts. `app/build` holds G(14b)'s outputs; IC-4 can use the debug APK named above.
+- The last contact with the repositories by a forced refresh ended at 2026-12-23T15:16:51Z, without a refusal.
+
+The story's implementation is complete. The orchestrator's steps follow: the comparison of the added checksums with the published ones (H-21), the launch check (IC-4), the reviewers' delta checks, and the close.

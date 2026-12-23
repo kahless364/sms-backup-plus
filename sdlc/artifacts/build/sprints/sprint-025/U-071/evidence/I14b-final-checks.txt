@@ -1,0 +1,689 @@
+(i) commits since START
+cfcf9877 Stories U-085 (look-back part 3), U-086 (backups wait for one another), U-087 (Hilt fast-init form) written; Record 55
+eb7f778b BUG-037 (Hilt component lost its fast-init form), BUG-038 (documents and comments out of date), BUG-039 (build and test debts): raised from the reviews and QA of U-071
+01a05d8d U-084 plan through its gates (iteration 1 with Amendments A1 to A6); story gate note
+ef6f3075 U-071: QA results before the complete pass; Record 54 (ruling 164); U-084 story notes after Amendment A6
+d3343493 U-072 plan through its gates (iteration 1 with Amendment A1); story notes (rulings 161, 163)
+1093dc21 U-071 S2-I14 fix: coverage notes and test comments state what is true on the new toolchain
+888b7714 U-071 plan: Amendments A10 and A11 (comment-only fix before the complete pass) through their re-checks; code and security review reports; Record 53 (rulings 160 to 163); story notes for U-072 and U-084
+abddef52 Record 52 (rulings 157 to 159); U-072 story note on the plan's scope concerns; U-071 story bookkeeping
+d39a5592 U-071 S2-I14: version comments and code-location for the new toolchain
+0a37e877 U-071 plan: Amendment A9 (the last increment true to what the increments found; I14 and I14b) through its re-check; Record 51 (ruling 156)
+82d65b4e Record 50 (ruling 155); U-084 story notes after Amendment A4
+04a3a12b U-072: story opened for planning (bookkeeping)
+2527c26f Record 49 (rulings 153, 154); U-071 story notes after thirteen increments
+93413222 U-071 S2-I13: CI workflow on checkout v7, setup-java v6, cache v6
+98ccb6cb U-071 S2-I12: JaCoCo 0.8.16
+9c5eb2db U-071 S2-I11: auto-service 1.1.1
+27ccb958 Records 47 and 48 (rulings 150 to 152); U-084 story notes after Amendment A3
+de7b261b U-071 S2-I10: GreenMail 2.1.15
+4d1fa222 U-071 S2-I9: Truth 1.4.5
+e4fe1917 U-071 S2-I8: Mockito 5.24.0
+fb0ab950 U-071 S2-I7: Robolectric 4.18.1
+b5bfe97d U-071 S2-I7a: TLS tests independent of the provider's old protocol versions
+ef84f229 U-071 plan: Amendment A8 (the TLS tests repaired before the Robolectric raise) through its re-check; CR-014 applier check confirmed by the plan-review gate
+2fe16ee2 Records 45 and 46 (rulings 148, 149); U-084 story notes after Amendments A1 and A2
+d725beb7 Records 43 and 44 (rulings 145 to 147); U-071 story bookkeeping between sessions
+80b55ec5 U-071 S2-I6: androidx.hilt 1.4.0
+6f878903 U-071 plan: A6 corrections 2 and 3 and Amendment A7 (generated classes, compiler warnings, the activity bound) through their re-checks; Record 42 (ruling 144)
+4a465645 Record 41 (rulings 139 to 143); U-071 story bookkeeping between sessions
+b825ef9f U-071 S2-I5: Kotlin 2.4.21 (plugin and stdlib)
+f4af1f12 U-083 plan through its gates (iteration 1 with Amendment A1); U-084 split ruled (ruling 139); BUG-031 item 12; story bookkeeping
+eddb0982 U-071: story file bookkeeping between sessions
+98611c40 U-071 S2-I4: Hilt 2.60.1 (plugin, runtime, compiler, testing)
+df94dd41 U-071 plan Amendment A6 with its corrections (the repository's rate limit; one point of the final pass's guard still open); Record 40 (rulings 136 to 138)
+6df7393f U-082 plan through its gates (iteration 1 with Amendment A1); lint hand-overs to U-072 and U-073; BUG-031 item 11; Record 39 (rulings 134, 135)
+077f03d5 U-071 S2-I3: Android Gradle Plugin 9.5.2
+52fbf53d U-071 plan Amendment A5 with its correction (the plugin increment's four comparison stops) through its re-checks; Record 38 (ruling 133)
+de3e18b5 U-081 plan through its gates (iteration 1 with Amendment A1); BUG-036 raised; Record 37 (rulings 128 to 132)
+9a455b6b Record 36 (ruling 127): U-071's first session and the amended distribution check; CR-018 implemented
+7e4c3e8c U-071 S2-I2: KSP 2.3.14
+133f4eea U-071 S2-I1: Gradle wrapper 9.9.2 (Windows launcher block re-applied)
+bcfce4a0 U-071 plan Amendment A4 (the distribution check, kept evidence, exact restores, the probe) through its re-check
+9bd8f37e CR-018 implemented: Amendment 1 applied (30 edits), independent check PASS after it; Record 35 (rulings 122 to 126)
+(ii) this story's subjects, in order
+U-071 S2-I1: Gradle wrapper 9.9.2 (Windows launcher block re-applied)
+U-071 S2-I2: KSP 2.3.14
+U-071 S2-I3: Android Gradle Plugin 9.5.2
+U-071 S2-I4: Hilt 2.60.1 (plugin, runtime, compiler, testing)
+U-071 S2-I5: Kotlin 2.4.21 (plugin and stdlib)
+U-071 S2-I6: androidx.hilt 1.4.0
+U-071 S2-I7a: TLS tests independent of the provider's old protocol versions
+U-071 S2-I7: Robolectric 4.18.1
+U-071 S2-I8: Mockito 5.24.0
+U-071 S2-I9: Truth 1.4.5
+U-071 S2-I10: GreenMail 2.1.15
+U-071 S2-I11: auto-service 1.1.1
+U-071 S2-I12: JaCoCo 0.8.16
+U-071 S2-I13: CI workflow on checkout v7, setup-java v6, cache v6
+U-071 S2-I14: version comments and code-location for the new toolchain
+U-071 S2-I14 fix: coverage notes and test comments state what is true on the new toolchain
+(iii)
+foreign-code-end
+(iv)
+.github/workflows/ci.yml
+app/build.gradle
+app/src/test/java/com/zegoggles/smssync/activity/fragments/EnrollmentDialogThemeTest.java
+app/src/test/java/com/zegoggles/smssync/mail/PinnedCertificateSocketFactoryCreateSocketTest.java
+app/src/test/java/com/zegoggles/smssync/mail/ssl/DefaultTrustedSocketFactoryHandshakeTest.java
+app/src/test/java/com/zegoggles/smssync/mail/ssl/DefaultTrustedSocketFactoryHardeningTest.java
+app/src/test/java/com/zegoggles/smssync/mail/ssl/DefaultTrustedSocketFactoryJdkProviderTest.java
+app/src/test/java/com/zegoggles/smssync/mail/ssl/LoopbackTlsTestServer.java
+app/src/test/java/com/zegoggles/smssync/mail/ssl/OldVersionTestTlsProvider.java
+app/src/test/java/com/zegoggles/smssync/mail/ssl/TlsTestFixtures.java
+build.gradle
+gradle/verification-metadata.xml
+gradle/wrapper/gradle-wrapper.jar
+gradle/wrapper/gradle-wrapper.properties
+gradlew
+gradlew.bat
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I0-android-all.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I0-apk-entries-debug.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I0-apk-entries-release.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I0-apk.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I0-backup-descriptor.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I0-cases.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I0-configuration-norm.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I0-configuration.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I0-coverage.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I0-d7.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I0-deps-debugUnitTestRuntime.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I0-deps-releaseRuntime-tree.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I0-deps-releaseRuntime.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I0-gates.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I0-gradle-version.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I0-greps.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I0-jacoco-classes.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I0-jacoco-inventory.json
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I0-jacoco-packages.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I0-javap.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I0-junit-totals.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I0-kept-names-all.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I0-kept-names.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I0-ksp-files.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I0-lint-baseline-count.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I0-lint-ids.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I0-lint.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I0-manifest-debug.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I0-manifest-release.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I0-merged-debug.xml
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I0-merged-release.xml
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I0-oldtext.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I0-probe-attempt1.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I0-probe.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I0-r8.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I0-seeds-core.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I0-services.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I0-start.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I0-usage-core.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I0-vm-counts.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I0-warnings.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I1-apk-entries-debug.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I1-apk-entries-release.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I1-apk.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I1-backup-descriptor.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I1-cases.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I1-checks.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I1-compare.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I1-configuration-norm.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I1-configuration.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I1-coverage.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I1-dist-proof.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I1-gates.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I1-gradle-version-run1-attempt1.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I1-gradle-version-run1.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I1-gradle-version.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I1-jacoco-classes.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I1-jacoco-inventory.json
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I1-jacoco-packages.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I1-javap.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I1-junit-totals.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I1-kept-names-all.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I1-kept-names.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I1-ksp-files.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I1-manifest-debug.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I1-manifest-release.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I1-merged-debug.xml
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I1-merged-release.xml
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I1-r8.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I1-seeds-core.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I1-services.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I1-usage-core.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I1-warnings.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I1-wrapper-run1-attempt1.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I1-wrapper-run1.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I1-wrapper-run2.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I1-wrapper.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I10-apk-entries-debug.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I10-apk-entries-release.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I10-apk.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I10-backup-descriptor.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I10-cases.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I10-checks.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I10-cold-meta.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I10-compare.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I10-configuration-norm.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I10-configuration.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I10-coverage.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I10-enforced.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I10-gates.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I10-jacoco-classes.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I10-jacoco-inventory.json
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I10-jacoco-packages.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I10-javap.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I10-junit-totals.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I10-kept-names-all.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I10-kept-names.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I10-kotlin-warnings.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I10-ksp-files.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I10-manifest-debug.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I10-manifest-release.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I10-merged-debug.xml
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I10-merged-release.xml
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I10-r8.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I10-seeds-core.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I10-services.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I10-usage-core.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I10-vm-added.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I10-vm-proof.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I10-warnings.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I10-writer.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I11-apk-entries-debug.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I11-apk-entries-release.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I11-apk.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I11-backup-descriptor.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I11-cases.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I11-checks.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I11-cold-meta.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I11-compare.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I11-configuration-norm.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I11-configuration.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I11-coverage.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I11-enforced.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I11-gates.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I11-jacoco-classes.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I11-jacoco-inventory.json
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I11-jacoco-packages.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I11-javap.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I11-junit-totals.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I11-kept-names-all.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I11-kept-names.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I11-kotlin-warnings.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I11-ksp-files.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I11-manifest-debug.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I11-manifest-release.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I11-merged-debug.xml
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I11-merged-release.xml
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I11-r8.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I11-seeds-core.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I11-services.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I11-usage-core.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I11-vm-added.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I11-vm-proof.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I11-warnings.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I11-writer.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I12-apk-entries-debug.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I12-apk-entries-release.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I12-apk.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I12-backup-descriptor.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I12-cases.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I12-checks.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I12-cold-meta.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I12-compare.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I12-configuration-norm.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I12-configuration.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I12-coverage.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I12-enforced.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I12-gates.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I12-jacoco-classes.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I12-jacoco-inventory.json
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I12-jacoco-packages.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I12-javap.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I12-junit-totals.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I12-kept-names-all.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I12-kept-names.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I12-kotlin-warnings.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I12-ksp-files.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I12-lint-ids.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I12-lint.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I12-manifest-debug.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I12-manifest-release.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I12-merged-debug.xml
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I12-merged-release.xml
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I12-r8.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I12-seeds-core.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I12-services.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I12-usage-core.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I12-vm-added.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I12-vm-proof.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I12-warnings.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I12-writer.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I13-checks.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I13-ci-coverage.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I13-ci-parity.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I13-lint-ids.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I13-warnings.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I13-yaml.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I14-apk-entries-debug.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I14-apk-entries-release.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I14-apk.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I14-backup-descriptor.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I14-cases.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I14-checks.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I14-compare.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I14-configuration-norm.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I14-configuration.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I14-coverage.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I14-deps-debugUnitTestRuntime.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I14-deps-releaseRuntime-tree.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I14-deps-releaseRuntime.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I14-final-checks.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I14-fix-cases.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I14-fix-checks.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I14-fix-coverage.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I14-fix-extracts.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I14-fix-gates.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I14-fix-jacoco-classes.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I14-fix-jacoco-inventory.json
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I14-fix-jacoco-packages.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I14-fix-junit-totals.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I14-fix-warnings.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I14-gates.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I14-gradle-version.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I14-jacoco-classes.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I14-jacoco-inventory.json
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I14-jacoco-packages.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I14-javap.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I14-junit-totals.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I14-kept-names-all.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I14-kept-names.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I14-ksp-files.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I14-manifest-debug.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I14-manifest-release.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I14-merged-debug.xml
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I14-merged-release.xml
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I14-r8.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I14-scan.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I14-seeds-core.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I14-services.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I14-sweep.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I14-usage-core.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I14-vm-added.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I14-vm-proof.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I14-warnings.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I2-apk-entries-debug.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I2-apk-entries-release.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I2-apk.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I2-backup-descriptor.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I2-cases.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I2-checks.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I2-compare.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I2-configuration-norm.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I2-configuration.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I2-coverage.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I2-enforced.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I2-gates.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I2-jacoco-classes.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I2-jacoco-inventory.json
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I2-jacoco-packages.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I2-javap.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I2-junit-totals.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I2-kept-names-all.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I2-kept-names.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I2-ksp-files.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I2-manifest-debug.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I2-manifest-release.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I2-merged-debug.xml
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I2-merged-release.xml
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I2-r8.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I2-seeds-core.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I2-services.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I2-uptodate.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I2-usage-core.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I2-vm-added.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I2-vm-proof.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I2-warnings.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I2-writer.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I3-apk-entries-debug.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I3-apk-entries-release.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I3-apk.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I3-backup-descriptor.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I3-cases.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I3-checks.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I3-compare-attempt1.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I3-compare.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I3-configuration-norm.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I3-configuration.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I3-coverage.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I3-enforced.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I3-gates.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I3-jacoco-classes.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I3-jacoco-inventory.json
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I3-jacoco-packages.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I3-javap.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I3-junit-totals.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I3-kept-names-all.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I3-kept-names.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I3-ksp-files.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I3-lint-ids.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I3-lint.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I3-manifest-debug.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I3-manifest-release.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I3-merged-debug.xml
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I3-merged-release.xml
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I3-r8.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I3-seeds-core.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I3-seeds-listed.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I3-services.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I3-unit-test-manifest.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I3-usage-core.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I3-vm-added.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I3-vm-proof.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I3-warnings.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I3-writer.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I4-apk-entries-debug.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I4-apk-entries-release.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I4-apk.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I4-backup-descriptor.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I4-cases.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I4-checks.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I4-cold-meta.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I4-compare.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I4-configuration-norm.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I4-configuration.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I4-coverage.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I4-deps-releaseRuntime-tree.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I4-deps-releaseRuntime.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I4-enforced.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I4-gates.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I4-jacoco-classes.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I4-jacoco-inventory.json
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I4-jacoco-packages.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I4-javap.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I4-junit-totals.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I4-kept-names-all.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I4-kept-names.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I4-kotlinc-summary.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I4-kotlinc.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I4-ksp-files.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I4-manifest-debug.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I4-manifest-release.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I4-merged-debug.xml
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I4-merged-release.xml
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I4-r8.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I4-seeds-core.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I4-services.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I4-usage-core.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I4-vm-added.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I4-vm-proof.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I4-warnings.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I4-writer.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I5-apk-entries-debug.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I5-apk-entries-release.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I5-apk.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I5-backup-descriptor.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I5-cases.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I5-checks.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I5-cold-meta.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I5-compare.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I5-configuration-norm.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I5-configuration.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I5-coverage.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I5-deps-releaseRuntime-tree.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I5-deps-releaseRuntime.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I5-enforced.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I5-gates.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I5-jacoco-classes.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I5-jacoco-inventory.json
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I5-jacoco-packages.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I5-javap.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I5-junit-totals.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I5-kept-names-all.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I5-kept-names.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I5-kotlinc-summary.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I5-kotlinc.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I5-ksp-files.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I5-manifest-debug.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I5-manifest-release.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I5-merged-debug.xml
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I5-merged-release.xml
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I5-r8.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I5-seeds-core.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I5-services.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I5-uptodate.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I5-usage-core.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I5-vm-added.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I5-vm-proof.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I5-warnings.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I5-writer.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I6-apk-entries-debug.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I6-apk-entries-release.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I6-apk.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I6-backup-descriptor.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I6-cases.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I6-checks.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I6-cold-meta.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I6-compare.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I6-configuration-norm.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I6-configuration.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I6-coverage.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I6-deps-releaseRuntime-tree.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I6-deps-releaseRuntime.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I6-enforced.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I6-gates.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I6-jacoco-classes.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I6-jacoco-inventory.json
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I6-jacoco-packages.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I6-javap.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I6-junit-totals.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I6-kept-names-all.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I6-kept-names.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I6-kotlin-warnings.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I6-ksp-files.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I6-manifest-debug.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I6-manifest-release.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I6-merged-debug.xml
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I6-merged-release.xml
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I6-r8.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I6-seeds-core.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I6-services.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I6-usage-core.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I6-vm-added.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I6-vm-proof.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I6-warnings.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I6-writer.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I7-T-1-cases.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I7-T-2-cases.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I7-T-3-cases.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I7-T-4-cases.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I7-android-all.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I7-apk-entries-debug.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I7-apk-entries-release.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I7-apk.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I7-backup-descriptor.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I7-cases.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I7-checks.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I7-cold-meta-attempt1.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I7-cold-meta.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I7-compare.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I7-configuration-norm.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I7-configuration.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I7-coverage.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I7-d7.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I7-deps-debugUnitTestRuntime.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I7-deps-releaseRuntime.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I7-enforced.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I7-gates.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I7-jacoco-classes.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I7-jacoco-inventory.json
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I7-jacoco-packages.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I7-javap.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I7-junit-totals.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I7-kept-names-all.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I7-kept-names.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I7-kotlin-warnings.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I7-ksp-files.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I7-manifest-debug.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I7-manifest-release.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I7-merged-debug.xml
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I7-merged-release.xml
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I7-monitor.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I7-probe-attempt1.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I7-probe.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I7-r8.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I7-seeds-core.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I7-services.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I7-usage-core.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I7-vm-added-attempt1.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I7-vm-added.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I7-vm-proof-attempt1.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I7-vm-proof.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I7-warnings.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I7-writer-attempt1.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I7-writer.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I7a-T-1-after-cases.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I7a-T-1-before-cases.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I7a-cases.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I7a-checks.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I7a-coverage.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I7a-gates.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I7a-jacoco-classes.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I7a-jacoco-inventory.json
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I7a-jacoco-packages.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I7a-junit-totals.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I7a-warnings.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I8-apk-entries-debug.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I8-apk-entries-release.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I8-apk.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I8-backup-descriptor.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I8-cases.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I8-checks.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I8-cold-meta.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I8-compare.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I8-configuration-norm.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I8-configuration.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I8-coverage.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I8-enforced.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I8-gates.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I8-jacoco-classes.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I8-jacoco-inventory.json
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I8-jacoco-packages.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I8-javap.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I8-junit-totals.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I8-kept-names-all.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I8-kept-names.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I8-kotlin-warnings.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I8-ksp-files.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I8-manifest-debug.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I8-manifest-release.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I8-merged-debug.xml
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I8-merged-release.xml
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I8-r8.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I8-seeds-core.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I8-services.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I8-usage-core.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I8-vm-added.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I8-vm-proof.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I8-warnings.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I8-writer.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I9-apk-entries-debug.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I9-apk-entries-release.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I9-apk.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I9-backup-descriptor.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I9-cases.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I9-checks.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I9-cold-meta.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I9-compare.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I9-configuration-norm.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I9-configuration.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I9-coverage.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I9-enforced.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I9-gates.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I9-jacoco-classes.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I9-jacoco-inventory.json
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I9-jacoco-packages.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I9-javap.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I9-junit-totals.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I9-kept-names-all.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I9-kept-names.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I9-kotlin-warnings.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I9-ksp-files.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I9-manifest-debug.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I9-manifest-release.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I9-merged-debug.xml
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I9-merged-release.xml
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I9-r8.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I9-seeds-core.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I9-services.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I9-usage-core.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I9-vm-added.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I9-vm-proof.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I9-warnings.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/I9-writer.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/compatibility-record.md
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/mutation-log.md
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/mutations/M-1a-cases.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/mutations/M-1a-message.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/mutations/M-1a-run.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/mutations/M-1b-cases.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/mutations/M-1b-message.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/mutations/M-1b-run.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/mutations/M-2a-cases.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/mutations/M-2a-message.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/mutations/M-2a-run.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/mutations/M-2b-cases.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/mutations/M-2b-message.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/mutations/M-2b-run.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/mutations/M-3a-cases.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/mutations/M-3a-message.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/mutations/M-3a-run.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/mutations/M-3b-cases.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/mutations/M-3b-message.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/mutations/M-3b-run.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/tls-injection-log.md
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/tools/U071ProviderProbeTest.java.txt
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/tools/cold_meta.py
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/tools/comments_only.py
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/tools/cov_floors.py
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/tools/deps_resolved.py
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/tools/dist_proof.py
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/tools/final_check.py
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/tools/gradlew_block.py
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/tools/inv_check.py
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/tools/jacoco_class_lines.py
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/tools/oldtext_check.py
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/tools/r8_check.py
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/tools/scan.py
+sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/tools/vm_proof.py
+sdlc/artifacts/build/sprints/sprint-025/U-071/implementation-log.md
+sdlc/artifacts/engagement/code-location.md
+(v)
+1093dc21
+b5bfe97d
+forbidden-paths-end
+(vi)
+main-diff-end
+(vii)
+-                minimum = 0.20 // MEASURED 23.3%; U-060: 21.9% (16/73) — TODO: raise to 70%
++                minimum = 0.20 // MEASURED 23.3%; U-060: 21.9% (16/73); U-071: 26.8% (19/71) — TODO: raise to 70%
+-                minimum = 0.50 // MEASURED 53.4%; U-060: 50.0% (29/58), zero headroom — TODO: raise to 70%
++                minimum = 0.50 // MEASURED 53.4%; U-060: 50.0% (29/58); U-071: 69.0% (40/58) — TODO: raise to 70%
+floor-lines-end
+(viii)
+21:    compileSdkVersion 35
+24:        minSdkVersion 24
+25:        targetSdkVersion 35
+26:        versionCode 1602
+(ix)
+runtime-libs-end
+test files that differ from START, with blobs
+e95edf88fd25cc83740dc62d6e0f64addc8eb835 app/src/test/java/com/zegoggles/smssync/activity/fragments/EnrollmentDialogThemeTest.java
+1cea4c571799005776f0ae7241d9f93bbdb7c052 app/src/test/java/com/zegoggles/smssync/mail/PinnedCertificateSocketFactoryCreateSocketTest.java
+74e25993a3d644613b034654da4f9494ab5575ca app/src/test/java/com/zegoggles/smssync/mail/ssl/DefaultTrustedSocketFactoryHandshakeTest.java
+3886f8fbf3b2409e1efaf0a1058d40f6a547f552 app/src/test/java/com/zegoggles/smssync/mail/ssl/DefaultTrustedSocketFactoryHardeningTest.java
+5b578be2cdfb4bb585650f6f5cfb0cfc3b29e54a app/src/test/java/com/zegoggles/smssync/mail/ssl/DefaultTrustedSocketFactoryJdkProviderTest.java
+5e42cb96d6ab36d8db499068287fd907263869c3 app/src/test/java/com/zegoggles/smssync/mail/ssl/LoopbackTlsTestServer.java
+9622e2373e08714c0b72732a92a3eff6bef89b88 app/src/test/java/com/zegoggles/smssync/mail/ssl/OldVersionTestTlsProvider.java
+42d7dcc3b5f4f24f088b13a06e2df7376a173a40 app/src/test/java/com/zegoggles/smssync/mail/ssl/TlsTestFixtures.java
+test-files-end
+must-be-equal-to-START-end

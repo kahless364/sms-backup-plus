@@ -1,0 +1,36 @@
+TASK :app:compileDebugKotlin warnings=2
+TASK :app:compileDebugUnitTestKotlin warnings=27
+TASK :app:compileReleaseKotlin warnings=2
+w: :app:compileDebugKotlin app/src/main/java/com/zegoggles/smssync/activity/SmsDefaultRoleHelper.kt:111:26 'fun startActivityForResult(p0: Intent!, p1: Int): Unit' is deprecated. Deprecated in Java.
+w: :app:compileDebugKotlin app/src/main/java/com/zegoggles/smssync/activity/SmsDefaultRoleHelper.kt:116:22 'fun startActivityForResult(p0: Intent!, p1: Int): Unit' is deprecated. Deprecated in Java.
+w: :app:compileDebugUnitTestKotlin app/src/test/java/com/zegoggles/smssync/activity/StatusPreferenceFlowHelperTest.kt:66:62 'static field application: Application!' is deprecated. Deprecated in Java.
+w: :app:compileDebugUnitTestKotlin app/src/test/java/com/zegoggles/smssync/activity/StatusPreferenceFlowHelperTest.kt:80:62 'static field application: Application!' is deprecated. Deprecated in Java.
+w: :app:compileDebugUnitTestKotlin app/src/test/java/com/zegoggles/smssync/preferences/EncryptionDegradedGateTest.kt:57:38 'static field application: Application!' is deprecated. Deprecated in Java.
+w: :app:compileDebugUnitTestKotlin app/src/test/java/com/zegoggles/smssync/service/BackupWorkerIntegrationTest.kt:90:22 Cast is redundant.
+w: :app:compileDebugUnitTestKotlin app/src/test/java/com/zegoggles/smssync/service/BackupWorkerIntegrationTest.kt:157:22 Cast is redundant.
+w: :app:compileDebugUnitTestKotlin app/src/test/java/com/zegoggles/smssync/service/BackupWorkerIntegrationTest.kt:285:22 Cast is redundant.
+w: :app:compileDebugUnitTestKotlin app/src/test/java/com/zegoggles/smssync/service/BackupWorkerLoopCancellationTest.kt:149:22 Cast is redundant.
+w: :app:compileDebugUnitTestKotlin app/src/test/java/com/zegoggles/smssync/service/BackupWorkerTest.kt:40:38 'static field application: Application!' is deprecated. Deprecated in Java.
+w: :app:compileDebugUnitTestKotlin app/src/test/java/com/zegoggles/smssync/service/BackupWorkerTest.kt:60:22 Cast is redundant.
+w: :app:compileDebugUnitTestKotlin app/src/test/java/com/zegoggles/smssync/service/BackupWorkerWatermarkTest.kt:90:22 Cast is redundant.
+w: :app:compileDebugUnitTestKotlin app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsBackupTest.kt:279:22 Cast is redundant.
+w: :app:compileDebugUnitTestKotlin app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsBackupTest.kt:371:22 Cast is redundant.
+w: :app:compileDebugUnitTestKotlin app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt:352:51 Unnecessary safe call on a non-null receiver of type 'Array<(out) String!>'.
+w: :app:compileDebugUnitTestKotlin app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt:446:22 Cast is redundant.
+w: :app:compileDebugUnitTestKotlin app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsOverlapAndGuardsTest.kt:78:22 Cast is redundant.
+w: :app:compileDebugUnitTestKotlin app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsSkipResetRestoreTest.kt:161:18 Cast is redundant.
+w: :app:compileDebugUnitTestKotlin app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsSkipResetRestoreTest.kt:172:129 Cast is redundant.
+w: :app:compileDebugUnitTestKotlin app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerCheckpointTest.kt:114:22 Cast is redundant.
+w: :app:compileDebugUnitTestKotlin app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerCheckpointTest.kt:248:22 Cast is redundant.
+w: :app:compileDebugUnitTestKotlin app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerCheckpointTest.kt:293:52 Cast is redundant.
+w: :app:compileDebugUnitTestKotlin app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerCheckpointTest.kt:307:48 Cast is redundant.
+w: :app:compileDebugUnitTestKotlin app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerIntegrationTest.kt:704:22 Cast is redundant.
+w: :app:compileDebugUnitTestKotlin app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerIntegrationTest.kt:735:22 Cast is redundant.
+w: :app:compileDebugUnitTestKotlin app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerTest.kt:43:38 'static field application: Application!' is deprecated. Deprecated in Java.
+w: :app:compileDebugUnitTestKotlin app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerTest.kt:263:22 Cast is redundant.
+w: :app:compileDebugUnitTestKotlin app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerTest.kt:276:22 Cast is redundant.
+w: :app:compileDebugUnitTestKotlin app/src/test/java/com/zegoggles/smssync/service/WorkManagerSchedulerTest.kt:56:38 'static field application: Application!' is deprecated. Deprecated in Java.
+w: :app:compileReleaseKotlin app/src/main/java/com/zegoggles/smssync/activity/SmsDefaultRoleHelper.kt:111:26 'fun startActivityForResult(p0: Intent!, p1: Int): Unit' is deprecated. Deprecated in Java.
+w: :app:compileReleaseKotlin app/src/main/java/com/zegoggles/smssync/activity/SmsDefaultRoleHelper.kt:116:22 'fun startActivityForResult(p0: Intent!, p1: Int): Unit' is deprecated. Deprecated in Java.
+kotlin-warnings=31 errors=0
+kwarn-exit=0

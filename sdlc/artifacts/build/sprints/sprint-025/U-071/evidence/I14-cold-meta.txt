@@ -1,0 +1,8 @@
+before
+MISSING guava-parent-33.6.0-jre.pom of com.google.guava:guava-parent:33.6.0-jre (named by com.google.guava:guava:33.6.0-jre)
+MISSING guava-parent-33.7.2-jre.pom of com.google.guava:guava-parent:33.7.2-jre (named by com.google.guava:guava:33.7.2-jre)
+new-components=185 unread-new=0
+components=993 poms-read=713 poms-not-in-cache=282 missing=2
+after
+new-components=187 unread-new=0
+components=995 poms-read=713 poms-not-in-cache=282 missing=0
