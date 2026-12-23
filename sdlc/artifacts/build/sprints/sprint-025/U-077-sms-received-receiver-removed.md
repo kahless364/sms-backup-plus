@@ -1,6 +1,6 @@
 ---
 type: story
-status: planned
+status: in-progress
 sprint: '025'
 artifact_type: user-story
 priority: medium
@@ -45,7 +45,7 @@ title: Remove the SMS-received receiver that never gets the system broadcast (th
 pipeline: ''
 domain: modernization
 requirement_source: cr:CR-017
-updated_at: '2026-11-21T18:10:57.277Z'
+updated_at: '2026-12-22T23:48:04.468Z'
 ---
 
 # U-077: Remove the SMS-Received Receiver That Never Gets the System Broadcast, Keep RECEIVE_SMS and the Default-SMS Receiver, So That the Content Trigger Is the One Incoming Path in the Code as in the Contract
@@ -193,6 +193,24 @@ For QA. Gradle in a shell without `MSYS_NO_PATHCONV`, JDK 25 (`./gradlew --versi
 
 ## Implementation Notes
 <!-- Added by agents during build -->
+
+**Orchestrator notes, 2026-12-22 (ruling 113; decision appendix, Record 32): the plan's seven scope concerns are accepted as the planner recommends. Where a ruling departs from a criterion's words, the criterion is read as follows.**
+
+- **IC-3 step 4:** the step waits up to three times 450 seconds with one test SMS before it is "not conclusive" (the plan's Amendment A1), not five minutes: the content trigger fires at most once per fifteen minutes (BUG-025, mechanism 1; seen again in story U-075's device check). The app may be opened with `am start` on its main activity.
+- **IC-1:** `ComponentName` also appears in `compat/SmsReceiver.java`, for that class itself. The criterion's operative part (every hit accounted for) stands.
+- **AC-8, last sentence:** `App` is not among the measured classes, so the root package's coverage figure does not change. The floor check itself is unaffected.
+- **AC-12:** the four deleted test cases are recorded under the general rule of change record CR-016 (D-1), each named with its reason; REQ-MODERNIZATION-015 AC-13's own words cover only deletions under its AC-7 and do not govern this story.
+- **No unit test is added for the manifest** (AC-6 allows new tests only if the coverage criterion needs them). The lasting guards against a leftover or returning manifest entry are lint and the compiler; the plan's failure injection shows that lint reports it.
+- **Stale neighbouring comments stay** (AC-3 and AC-4 forbid touching them); the leftover half-sentence in the contract and six further stale sentences in the contract, two designs and one requirement go with the contract's next change record (version 5).
+- **The change is one commit:** a tree with the manifest entry removed and the toggle in `App` kept would make the app stop at every start.
+
+**Plan gates (2026-12-22): the plan is iteration 1 with Amendment A1. Plan review FAIL at iteration 1 on one point in the orchestrator's device check (a crash of the already running app process could go unseen), PASS after A1. Contract verification PASS at iteration 1; its observations are taken in A1. Depth check PASS with recommendations, all taken.** Decision appendix, Record 32 (rulings 113, 116). Binding on the developer in addition to the plan's text:
+
+- **Planned figures:** two files deleted (the receiver and its test), five edits in three files, four test cases fewer and none added, one check tool, one failure injection on the tree (a leftover manifest entry, which lint must report with a failing exit code), 5 Gradle runs, one session. A device check for the orchestrator.
+- **Start:** the commit that closes story U-076. The plan's first step re-checks every old text and that lint passes at the start; a mismatch is a stop for a re-anchoring amendment.
+- **One commit:** the manifest entry and the toggle in `App` go together. In the plan's edit step the deletions come before the edits, so a refused deletion leaves nothing edited; if a deletion is refused, the developer stops and reports.
+- **Coverage:** the `receiver` package is predicted at 18 of 32 lines (56.25 %) against its floor of 50 %; a failing floor is a stop, not a reason to add a test or lower the floor.
+- **The stored enabled-state record** of the removed component stays on Android 7 to 14 after an update and is dropped on Android 15 and 16 (read in the platform bytecode for 7.0, 8.0, 9, 10, 13 to 16; not read for 7.1, 8.1, 11, 12). It is harmless and cannot be cleaned up; the device check records what Android 16 does.
 
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
