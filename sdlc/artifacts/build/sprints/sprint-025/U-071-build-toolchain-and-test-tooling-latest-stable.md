@@ -1,6 +1,6 @@
 ---
 type: story
-status: review
+status: done
 sprint: '025'
 artifact_type: user-story
 priority: high
@@ -57,8 +57,9 @@ pipeline: ''
 domain: modernization
 requirement_source: authored
 alignment_audit: passed
-updated_at: '2026-12-23T08:13:05.458Z'
-current_build_phase: validation
+updated_at: '2026-12-23T16:17:47.542Z'
+updated_date: 2026-12-23
+resolution: done
 ---
 
 # U-071: Move the Build Toolchain, the Test Tooling and the CI Action Versions to the Latest Stable Release of Each
@@ -463,8 +464,34 @@ Risks (design Risks 3, 5, 6, 7, 8, 9, 10, 12, 13): (1) the Gradle/AGP/Kotlin set
 - **The reviews' findings that stay open after this story** are hand-overs in the plan's section 8 (H-6 and H-14 as corrected, H-16 to H-21): the first hosted CI run stops at dependency verification for want of the Linux `aapt2` entry and then at `lint`; the device check of the TLS floor is reworded (on an Android 11 virtual device, the enabled protocols on sockets from both factories, with the platform-default control in the same run; the system image is installed); the Hilt component's lost fast-init form has a likely cause named by the code review (an eagerly configured compile task in `app/build.gradle`), not confirmed by a build, and becomes a bug with a story of its own; eight Gradle assignments stop working in Gradle 10; `auto-service` is an unused test processor; outdated documents and comments older than this story are listed for a documents item.
 - **The independent comparison of the added checksums (security review SR-1; the owner's rule of 2026-12-22, Record 26):** made by the orchestrator after I14b for every entry added since the start commit, against the value the serving repository publishes, and recorded in `evidence/I14b-published-checksums.txt`. It comes after the entries were added, which deviates from the letter of that rule; the owner is told. A mismatch goes to the owner, and the story does not close on it.
 
+**Orchestrator notes at the close, 2026-12-23 (decision appendix, Records 56 and 57; ruling 165).** The story's seventeen commits are made: I1 to I13, I7a, I14 (`d39a5592`), I14 fix (`1093dc21`) and I14b (`b83a2ba8`).
+
+- **AC-17 (b), the complete pass:** it ran once, on 2026-12-23 from 15:13:38Z to 15:16:51Z, and no repository refused. It added exactly the two expected entries (`guava-parent-33.6.0-jre.pom`, `guava-parent-33.7.2-jre.pom`): 995 components, 1,816 artifacts, nothing removed or altered. The enforced build and the full gate on the result passed (881 tests, 0 failures, 2 skipped); the debug APK is byte-identical to I14's. Not shown: a build on an empty dependency cache, and a build on Linux (the verification file holds `aapt2` for Windows only; BUG-039, item 6).
+- **AC-17, the independent comparison:** The owner's rule of 2026-12-22 (Record 26) asks for an independent comparison of every added checksum before it is added. For this story it was made after the last increment, not before each one: `I14b-published-checksums.txt` compares every entry added since `2893e6a0` with the value its repository publishes. All 348 are equal (240 by SHA-256, 108 by SHA-1 where Maven Central publishes no SHA-256 file). The deviation from the letter of the rule is stated in the record and the owner is told. The security review's limit: the comparison shows that each added file is the file its public repository offers; it does not protect against a repository or a publisher that is itself compromised.
+- **IC-4, the launch check: met, with one deviation (ruling 165).** The pre-check found the third-party-integration setting on. The owner had allowed on 2026-11-21 (Record 20; item PO-G names this setting) that the checks on `Pixel_9_Pro` change it and put it back, so it was switched off before the installation and back on after the log was captured; nothing else was changed. `evidence/IC4-launch.txt`: the final debug build installs over the configured app, starts and initialises on Android 16 with none of the watched errors; no backup started. The start was warm, so no start-time figure exists (BUG-037, story U-087). The device results rest on the orchestrator's record.
+- **IC-5 is allowed and has not been run at the close** (QA's finding Q-4; this corrects the sentence above that it "needs the product owner's decision"): Record 20 allows the backup, the restore with the role hand-over and the setting toggles on `Pixel_9_Pro`, and the API 24 virtual device; ruling 57 gives the run to the orchestrator. It is run after the close and gets a record of its own. Only a backup and a restore on the API 24 device still need the owner, who alone enters the password there. **IC-6** (hosted CI) is not run: there is no pull request, by the owner's decision of 2026-12-22. Until both are run, REQ-MODERNIZATION-015 AC-17 and AC-18 are not met; the story does not wait for them.
+- **Change record CR-014:** the applier's note is added to the record (after part H of Amendment 1) with the plan-review gate's text, which the security review confirmed unchanged on the final state.
+- **Where the open findings go:** the Hilt component's form: BUG-037 and story U-087. Documents and comments older than this story: BUG-038. Build and test debts: BUG-039 (with three additions made at this close: a check of the dependencies against a live advisory database, the cache key of the CI workflow, the loopback listener for the device check of the TLS floor). The device check of the TLS floor as reworded: story U-073's file. Six StrictMode notices seen in the launch check (key store calls on the main thread; not compared with earlier builds): noted in story U-087 for its before-and-after runs.
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
+
+**Closed 2026-12-23.**
+
+| Gate | Verdict | Report | Findings |
+|------|---------|--------|----------|
+| Code review | PASS WITH FINDINGS | `sdlc/artifacts/build/sprints/sprint-025/U-071/review-code.md` (with the delta check of the last two commits) | Nothing Critical or High. The version raises are clean, no gate was loosened, and the one test change kept its assertions. Open, each with a home: R-1 and R-12 (hosted CI stops at dependency verification for want of the Linux `aapt2` entry; BUG-039 item 6), R-2 (likely cause of the Hilt component's changed form; BUG-037, U-087), R-7 (eight Gradle assignments that stop working in Gradle 10; BUG-039 item 1), R-8 (unused test processor; BUG-039 item 2). R-3 to R-6 were corrected by the commit "I14 fix". Delta: D-1 (the comment-only tool would miss three forms of code change, none present), D-2 (the last pass's lint figures are not in committed evidence) |
+| Security review | PASS WITH FINDINGS | `sdlc/artifacts/build/sprints/sprint-025/U-071/review-security.md` (with the delta check) | Nothing Critical, High or Medium open. SR-1 (added checksums not compared with published values) is resolved by the comparison of all 348, with the limit stated in the notes above. SR-2 (the handed-over device check could not show the TLS floor) is reworded; the check itself is not run (U-073). Open and Low: SR-3 to SR-5 and SR-7 (BUG-039 items 6 and 7). SR-9 (no live advisory database consulted) now has a home in BUG-039. CR-014's applier check is confirmed |
+| QA | PASS | `sdlc/artifacts/build/sprints/sprint-025/U-071/qa-results.md` (three parts) | AC-1 to AC-24 and IC-1 to IC-4 met; IC-4 with the deviation of ruling 165, on the orchestrator's record. Its own three gate runs passed with the same 881 cases as at the start; its own failure injection failed exactly the 18 expected cases. Q-1 (five lines of unstable coverage; ruling 164; BUG-039 item 3), Q-3 (a wrong figure in the checksum record; corrected), Q-4 (IC-5 is allowed, not run), Q-5 (the StrictMode notices have no home; now noted in U-087) |
+
+**Hand-overs recorded at close (orchestrator; decision appendix, Records 56 and 57):**
+
+- **To story U-072:** hosted CI has not run on the new toolchain; the first hosted run stops at dependency verification (Linux `aapt2`), then at `lint`.
+- **To story U-073:** the device check of the TLS floor on Android 11 (written into its story file); the Mockito agent warning; the question where BUG-039's items 1 and 2 are built.
+- **To story U-087 (BUG-037):** the Hilt component's lost fast-init form; no cold start-time figure exists from this story.
+- **To the owner:** the comparison of the checksums came after the entries were added; the launch check changed the third-party-integration setting and put it back, under the permission of 2026-11-21.
+- **Still to run for this story's requirement:** IC-5 (backup and restore on a device) and IC-6 (hosted CI).
+
 
 ## Notes
 

@@ -210,6 +210,9 @@ None is created or changed. `CNTR-MODERNIZATION-004` (the scheduler; persisted w
 ## Implementation Notes
 <!-- Added by agents during build -->
 
+**Added by the orchestrator on 2026-12-23, at the close of story U-071:** the launch check of U-071 (`sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/IC4-launch.txt`) gives no cold start-time figure: the system had started the new build's process for the package-replaced receiver before the screen was opened, so the start was warm. A before-and-after run for this story has to stop the process first. The same log shows six StrictMode disk-write notices (about 200 ms each) from the key store calls of the encrypted settings on the main thread; nobody has compared them with earlier builds (QA of U-071, finding Q-5). The before-and-after runs of this story can show whether they are older than the toolchain change.
+
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
 

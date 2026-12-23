@@ -207,6 +207,14 @@ Items 1, 2, 6 and 9 are older than U-071 or follow from the versions as they are
 ## Implementation Notes
 <!-- Added by agents during build -->
 
+**Added by the orchestrator on 2026-12-23, at the close of story U-071 (from the delta checks of its reviews; not yet in the items or criteria above, to be taken up when the items are planned):**
+
+- **With item 6 (hosted CI):** adding the verification file to the cache key does not close the cache finding alone; the prefix `restore-keys` would still restore an older cache, and an unpacked Gradle distribution is not checked again. Also drop `restore-keys`, or do not cache the unpacked distribution (security review of U-071, delta finding SD-3).
+- **With item 6 or story U-073:** the dependencies have not been checked against a live advisory database; the security review knew of no advisory against the versions U-071 brought, from its own knowledge only (finding SR-9, which had no home; SD-4).
+- **With item 8 (the device check of the TLS floor):** the STARTTLS half needs a plain loopback listener on the device, because the socket is layered over a connected plain socket; no TLS server is needed (SD-2).
+- **For BUG-038, if the tool `comments_only.py` is reused:** it would miss a whitespace change inside a Java text block, a Unicode newline that ends a comment, and `//` inside Groovy triple-quoted or slashy strings (code review of U-071, delta finding D-1).
+
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
 

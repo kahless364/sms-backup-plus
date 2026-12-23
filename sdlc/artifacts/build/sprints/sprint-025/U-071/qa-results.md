@@ -1,9 +1,9 @@
 ---
 artifact_type: qa-results
 story_id: "U-071"
-verdict: "FAIL"                    # gate not passed yet: IC-4 has not been run. No criterion was found violated; see the verdict
+verdict: "PASS"                    # with IC-5 and IC-6 open; see the verdict
 agent: "QA Analyst"
-timestamp: "2026-12-23T16:05:00Z"
+timestamp: "2026-12-23T16:14:34Z"
 ac_total: 24
 ac_passed: 24
 ac_failed: 0
@@ -13,17 +13,21 @@ tests_passed: 879
 
 # QA Validation: U-071
 
-## Verdict: NOT YET PASSED. All 24 acceptance criteria are met; IC-4, the launch check, is open
+## Verdict: PASS. AC-1 to AC-24 and IC-1 to IC-4 are met; IC-5 and IC-6 are open, and the story does not wait for them
 
-Final state, judged at HEAD `f7ed4df6` against the start commit `2893e6a0` on 2026-12-23, 15:59 to 16:05 UTC. The first validation (09:14 to 09:28 UTC, HEAD `d3343493`) came before the complete pass; its text stands below, and the criteria tables show the final status.
+Final state, judged at HEAD `1043f6e5` against the start commit `2893e6a0` on 2026-12-23. This is the third part of the validation:
 
-- **Met:** AC-1 to AC-24, IC-1 to IC-3. I14b closes AC-17 (b) and completes AC-24.
-- **Open:** IC-4. It has not been run, so nothing shows that this build installs, starts and initialises Hilt on a device.
-- **Not reached, as the story allows:** IC-5 and IC-6.
-- **My gate on the final state passes:** 881 tests, 0 failures, 0 errors, 2 skipped, every floor held, the expected debug APK.
-- **No defect in the delivered work blocks the story.** The front matter says `FAIL` only because the field knows PASS and FAIL, and an integration criterion of this story is still unverified. Nothing goes back to the developer.
+1. 09:14 to 09:28 UTC, HEAD `d3343493`, before the complete pass.
+2. 15:59 to 16:05 UTC, HEAD `f7ed4df6`: the complete pass and the checksum comparison.
+3. From 16:13 UTC: the launch check, IC-4.
 
-**Can the story close with IC-4 open? In my view, no.** Either the check runs, or the owner decides to do without it and that decision is recorded. The reasons are in the delta section.
+The criteria tables show the final status.
+
+- **Met:** AC-1 to AC-24 and IC-1 to IC-3. IC-4 is met with a stated deviation that the owner's decision covers. IC-4 rests on the orchestrator's record; I saw no raw log.
+- **Open:** IC-5 and IC-6. The story says it does not wait for them. REQ-MODERNIZATION-015 AC-17 and AC-18 are therefore not met yet.
+- **My gate on the delivered code passes:** 881 tests, 0 failures, 0 errors, 2 skipped, every floor held, the expected debug APK. Since that gate only documents and evidence have changed.
+
+**The story can close, in my view.** Before it does, IC-5 needs a correct status: it no longer waits for the owner. I had that wrong in both earlier parts; see "After the launch check".
 
 "Evidence" below means a committed file in `evidence/`. "Own run" and "own check" mean I produced the result. "My two gates" are those of the first validation; the gate on the final state is in the delta section.
 
@@ -61,8 +65,8 @@ Final state, judged at HEAD `f7ed4df6` against the start commit `2893e6a0` on 20
 | IC-1 versions agree | met | Lines as in AC-9 to AC-14. `I14-deps-releaseRuntime.txt` and `I14-deps-debugUnitTestRuntime.txt`: no module at two versions (own check, 83 and 133 modules) |
 | IC-2 entry points | met | Four of my runs were started from Git Bash with no `JAVA_HOME` and no `MSYS_NO_PATHCONV`. `gradlew:117-127` guarded by cygwin or msys. `org.gradle.java.home` is set in no properties, Gradle, wrapper or CI file (SC-P5) |
 | IC-3 CI tasks and YAML | met, within its limits | As AC-15. The parity runs were mostly up to date, so they show that the tasks exist and are reached |
-| IC-4 launch check | **open** | Not run. It stopped at its pre-check on 2026-12-23; the owner was asked. No `IC4-launch.txt` exists |
-| IC-5 backup and restore on devices | not reached | Needs the product owner. REQ-MODERNIZATION-015 AC-17 is therefore not met yet |
+| IC-4 launch check | met, with the deviation of ruling 165 | `evidence/IC4-launch.txt`, checked against the story's wording clause by clause in "After the launch check". The orchestrator's record; not observed by me |
+| IC-5 backup and restore on devices | **open: allowed, not run** | The owner allowed the `Pixel_9_Pro` part and an API 24 device on 2026-11-21 (Record 20), and ruling 57 gives the run to the orchestrator (`plan.md`, section 10.2). REQ-MODERNIZATION-015 AC-17 is not met yet |
 | IC-6 first hosted CI run | not reached | The owner decided against a pull request for now. REQ-MODERNIZATION-015 AC-18 is therefore not met yet |
 
 ## My Runs
@@ -168,7 +172,7 @@ No production component is new. The integration points are the build's own.
 | Component | Entry point | Path | Verified |
 |-----------|-------------|------|----------|
 | Raised plugins | `./gradlew` | `gradlew` → wrapper properties `:3-4` → `build.gradle:10-21` → applied in `app/build.gradle` | yes, own gates |
-| Raised runtime libraries (Hilt, androidx.hilt, stdlib) | `App`, workers | `app/build.gradle:117`, `:182-185` → generated Hilt code → both APKs | yes for build and unit tests; start on a device is IC-4 |
+| Raised runtime libraries (Hilt, androidx.hilt, stdlib) | `App`, workers | `app/build.gradle:117`, `:182-185` → generated Hilt code → both APKs | yes for build and unit tests; start on Android 16 by IC-4 |
 | `OldVersionTestTlsProvider` (test helper) | JUnit | called by the handshake, hardening and pinned test classes | yes, injection T-1 fails through it |
 | CI workflow | pull request or push to `master` | `ci.yml:3-9` → `:50`, `:57` | file and task names only; hosted run is IC-6 |
 
@@ -190,9 +194,9 @@ No production component is new. The integration points are the build's own.
 | | AC-11 | yes | AC-17 |
 | | AC-12 to AC-14 | yes | AC-18 to AC-20 |
 | | AC-15 bytecode, AC-16 CI | yes | AC-21, AC-15 |
-| | AC-17 device, AC-18 first CI run | **not met** | IC-5, IC-6: with the product owner, tracked |
+| | AC-17 device, AC-18 first CI run | **not met** | IC-5: allowed, the orchestrator's to run; IC-6: the owner decided against a pull request for now |
 | DES-MODERNIZATION-014, S2 | I0 to I14 | yes | AC-24 |
-| | I15 device and CI evidence | open | IC-4 to IC-6 |
+| | I15 device and CI evidence | in part | IC-4 done; IC-5, IC-6 open |
 
 ## Findings
 
@@ -208,8 +212,8 @@ No production component is new. The integration points are the build's own.
 ## Open Items and Debts for the Close-out
 
 **Open**
-1. IC-4, launch check: the orchestrator, after the owner's answer.
-2. IC-5, IC-6: the product owner.
+1. IC-5, backup and restore on `Pixel_9_Pro` and the API 24 device: the orchestrator. Only a backup and restore at API 24 still need the owner, who alone enters the password.
+2. IC-6, first hosted CI run: the product owner.
 
 **Hand-overs (plan section 8)**
 
@@ -229,7 +233,8 @@ No production component is new. The integration points are the build's own.
 
 ## What I Did Not Verify
 
-- A build on a cold cache, a hosted CI run, and the app on any device.
+- A build on a cold cache and a hosted CI run.
+- The app on a device: IC-4 is judged from the orchestrator's record.
 - Lint and the CI-parity commands: judged from the committed evidence.
 - Vendor pages and published checksums: compared with the repository's research files only.
 - Injections T-2 to T-4 and the six mutations: judged from their committed case files.
@@ -308,6 +313,8 @@ The log also reports a release APK in `app/build` from an unknown build before t
 
 ### IC-4: what is open, and whether the story can wait for it
 
+*(Written before the check ran; "After the launch check" has the result.)*
+
 **What the stopped attempt leaves: nothing that counts for IC-4.** By the orchestrator's account (Record 54), the app was started once, warm, in the build that was already installed. This story's build was not installed, so the start says nothing about it. I found no committed evidence file of the attempt.
 
 **Why I would not close the story without it:**
@@ -329,27 +336,72 @@ After either, only this one row needs a new look. A pass needs `am start -W` wit
 |----|-------|
 | Q-1 | Settled for this story by ruling 164; debt in BUG-039, item 3 |
 | Q-2 | Resolved; BUG-037, BUG-038 and BUG-039 carry the hand-overs |
-| Q-3 (Info, new) | The checksum record's "39 minutes" is wrong; correct it when the file is next touched |
+| Q-3 (Info) | Resolved: the checksum record now says 34 minutes and gives the times |
+
+### After the launch check
+
+New at HEAD `1043f6e5`: Record 56 with ruling 165, and `evidence/IC4-launch.txt`. No file outside `sdlc/` changed. I ran no Gradle and no device.
+
+**Does the owner's decision cover the changed setting? Yes, I agree with ruling 165.**
+- PO-G in Record 17 names the act itself: "changing the app's third-party-integration setting and putting it back", on the configured Android 16 emulator.
+- The owner answered "Allow all of them" (Record 20). The outcome there reads "setting toggles (restored afterwards)", on `Pixel_9_Pro`, by the orchestrator.
+- That is what was done, on that device, by that person. The device ended as it was found.
+- The story's wording contradicts itself here. It says "no preference is changed" and also that the setting must be off before the run. With the setting found on, both cannot hold. Switching it off serves the purpose the story gives, that no backup can start.
+
+**IC-4 against the story's wording:**
+
+| Clause | Recorded | Judgement |
+|--------|----------|-----------|
+| `Pixel_9_Pro`, API 36, confirmed by name | yes; no other device was running | met |
+| Debug build of the story's last commit | SHA-256 `69c5d65f…2b1f` | met; equal to my own gate's APK, which I checked again |
+| `install -r`, `versionCode` 1602, data kept | `Success`, 1602; settings still there afterwards | met |
+| `am start -W` successful | `Status: ok` for `MainActivity`, `LaunchState: WARM` | met |
+| `pidof` returns a process id | 4312, before and after the start | met |
+| None of the watched errors | 0 in every count, for the app's process and for the whole log | met |
+| Setting off, so that no backup can start | off for the installation and the start; no backup started | met. Auto backup was on, so the setting alone did not guarantee it; the owner also allowed backups there |
+| No preference changed | one setting changed and put back | **deviation**, covered as above |
+| Text evidence only, device shut down | yes | met |
+
+**Judgement: met, with the stated deviation.**
+
+**Why the warm start is enough.** `WARM` means that a process already existed. That process (4312) was started by the system after the installation, from the new build, inside the logged period. So the app's `Application` and its Hilt component were created in a fresh process of this build, and `MainActivity` was then opened in it. The log messages quoted in the record fit the code: `CredentialMigrationGate.java:129`, and the "now installed version" line in `PackageReplacedReceiver.java`.
+
+**The missing cold figure leaves nothing open for this story.** The start time was never a criterion here. It matters only for BUG-037 and story U-087, whose AC-9 asks for counted cold starts before and after the change.
+
+**What rests on the orchestrator's record alone:** everything that happened on the device, including the counts, the restored setting and the absence of a backup. I could check only the APK's hash, the wording of the owner's decision and that the quoted messages exist in the code.
+
+**What IC-4 does not show:** that a backup or a restore completes; that scheduling works beyond the two jobs being queued; any level near API 24; the release build, which alone goes through R8; the start time; a physical phone.
+
+**IC-5: my earlier status was wrong.** I had written that it needs the product owner. Record 20, the same row that covers IC-4's setting, also allows the restore, the default-SMS hand-over and the backups on `Pixel_9_Pro`. It also allows an Android 7.0 image and device. Ruling 57 then says that U-071's device criteria are run by the orchestrator.
+- **It does not block the close.** The story says twice that it does not wait for IC-5, and plan section 10.2 and the log name the orchestrator as the one to run it.
+- **It must not be closed as "not run: needs the product owner's decision".** The true status is "allowed, not run yet".
+- **My advice is to run the `Pixel_9_Pro` part before or soon after the close.** It would show what no other check shows: a backup and a restore completing on the new toolchain's build. If the story closes first, the run needs a home of its own, because a closed story is easily forgotten.
+
+**Findings from this part**
+
+| Id | Severity | Finding | Suggested owner |
+|----|----------|---------|-----------------|
+| Q-4 | Low | IC-5 is allowed since 2026-11-21 and has not been run; the story's note on IC-5 and IC-6 still says it needs a decision | Orchestrator: run it, or give it a record of its own before the close |
+| Q-5 | Info | Six StrictMode disk-write notices, about 200 ms each, from key store calls on the main thread. No app source changed in this story, but whether earlier builds logged the same was not compared, so the cause is open. The app moved its credential migration off the main thread to avoid such writes (BUG-003) | Orchestrator: compare in U-087's before and after runs, or raise a small bug |
 
 ## State of the Checkout
 
-HEAD is `f7ed4df6` and nothing is staged. Gradle wrote only to its build folders, and no Gradle process is running. `app/build` holds my last gate's outputs, among them the debug APK that IC-4 needs. While I worked, `review-security.md` was changed by the security reviewer.
+HEAD is `1043f6e5` and nothing is staged. In this part I changed only this file and ran no build. `app/build` still holds the outputs of my last gate.
 
-After the first validation the SDLC engine had set the story to `done`; that was corrected, and the story reads `review`.
+The SDLC engine has twice set the story to `done` too early (Records 54 and 56), and it was corrected each time. It may do so again after this update. Closing the story remains the orchestrator's step.
 
 ## Phase Completion Report
 ---
 story_id: "U-071"
 phase: "validation"
-verdict: "FAIL"
+verdict: "PASS"
 artifact_path: "sdlc/artifacts/build/sprints/sprint-025/U-071/qa-results.md"
-story_status: "in-progress"
+story_status: "review"
 current_build_phase: "validation"
 ac_passed: 24
 ac_total: 24
 tests_run: 881
 tests_passed: 879
-errors:
-  - "IC-4 (launch check on the virtual device) has not been run; it waits for the owner's answer. No defect was found."
-notes: "Gate not passed yet, only because IC-4 is open. AC-1 to AC-24 and IC-1 to IC-3 are met; IC-5 and IC-6 are not reached, as the story allows. No rework for the developer. PASS follows when IC-4 passes or the owner's decision to do without it is recorded."
+errors: []
+notes: "AC-1 to AC-24 and IC-1 to IC-4 are met; IC-4 with the deviation of ruling 165, on the orchestrator's record. IC-5 and IC-6 are open and the story does not wait for them, so it can close. First correct IC-5's status: the owner allowed it on 2026-11-21 (Record 20, ruling 57), so it is 'allowed, not run yet'."
 ---
