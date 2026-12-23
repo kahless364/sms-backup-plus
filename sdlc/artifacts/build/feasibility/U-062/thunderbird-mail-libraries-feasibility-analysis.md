@@ -2714,3 +2714,25 @@ Recorder: Orchestrator.
 **Next:** the build of story U-080 (test only), the close of sprint 024, then sprint 025 in its order: U-074, U-079, U-071, U-072, U-076, U-077, U-078, U-073.
 
 Recorder: Orchestrator.
+
+### Record 32 — 2026-12-22 (sprint 024 completed; the build of story U-074 started; a reviewer's script altered a tracked file for 37 seconds)
+
+**Sprint 024 is completed.** Story U-080 (test only) is closed: commit `818ebb06`; the 200-backup size test takes about 5 seconds, measured at 98 seconds before (not the five minutes the story expected; the run conditions had changed before the story, and which condition is not on record); a measurement confirmed that 94 % of the old time was spent in real preference-file commits; the full gate now runs in about a minute and a half. The sprint's retrospective is `sdlc/artifacts/build/sprints/sprint-024/retro.md`.
+
+**Sprint 025.** The build of story U-074 started (two sessions). The plans of stories U-077 and U-078 were written and are in their gates; each failed plan review on one point in the orchestrator's device check (a step that could pass on stale or incomplete evidence), and U-078's plan failed contract verification on one untrue README sentence.
+
+**Incident.** While reviewing the plan of story U-077, a gate reviewer ran one scratch script in the repository's folder instead of its scratch folder. From 2026-12-23T00:10:10Z to 00:10:47Z the working-tree manifest lacked one receiver element. The reviewer noticed, restored the file byte for byte and reported it; the orchestrator verified that the file equals the committed one and that nothing else had changed. The baseline gate run of story U-074 was in progress during that window. An earlier, smaller case of the same kind was a planner running a test in another agent's scratch folder (Record 30's period).
+
+**Rulings by the orchestrator under Record 12** (continuing Records 13 to 31):
+
+| # | Subject | Question | Ruling | On whose recommendation | To reverse it |
+|---|---------|----------|--------|-------------------------|---------------|
+| 112 | U-078, the README wording the product owner approved on 2026-12-22 | Its last sentence said that with "Require Wifi" on "a backup also waits for a Wi-Fi connection", directly after "tap Backup to back up at once"; the Backup button has no network constraint | One word is added: "a scheduled backup". True for the incoming, the regular and the boot backup. A backup started by another app is BUG-032's question. The owner is told | Solution Architect (the plan's SC-1); the story's own AC-5 forbids an untrue claim | The owner words the sentence differently |
+| 113 | U-077 plan | Its seven scope concerns | Accepted as the planner recommends; where a ruling departs from a criterion's words the story carries a dated note (IC-3 step 4, IC-1, AC-8, AC-12) | Solution Architect; contract-verification gate | Overrule before the build |
+| 114 | U-078, the same README paragraph | "Up to about 15 minutes later than the incoming schedule" is untrue for the 30-minute and 1-hour settings: each time new messages are noticed the waiting backup is replaced and the full delay starts again | One sentence is added: "With a schedule of 30 minutes or 1 hour, a further message noticed during the wait starts the wait again." The help text in the app is unchanged. The owner is told | Contract-verification gate | The owner words the paragraph differently |
+| 115 | U-074, the baseline gate run during the incident | Whether the run is repeated | No: the developer had already added the story's tests, and nothing is stashed or reset. The statement that the gate is green at the start state rests, besides that run, on QA's gate run of record for story U-080 at commit `818ebb06`, whose `app` tree equals U-074's start commit. The developer records the incident in the log and names any later step that compares against a figure the altered manifest could have affected | Orchestrator | QA of U-074 finds a figure that cannot be trusted: the affected step is repeated |
+| 116 | Scratch work of every agent | How a scratch script is kept out of the repository | Every brief now requires: scratch scripts run with the agent's own scratch folder as the current directory, write only to absolute paths under it, and begin with a guard that stops if the current directory is inside the repository. Gates that run scripts are still allowed during a build; they write nothing in the repository but their report | Orchestrator (two incidents) | Not applicable |
+
+**Open for the product owner, not blocking:** the two wording corrections above (told, may be overruled); the two questions of BUG-032; PO-E, PO-F, PO-H, PO-L as before. **Noted outside any story:** the Greek translation sits in a folder named for a code that is not Greek's, so phones set to Greek show the English text.
+
+Recorder: Orchestrator.
