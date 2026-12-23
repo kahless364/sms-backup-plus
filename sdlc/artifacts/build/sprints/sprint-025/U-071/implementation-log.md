@@ -1451,3 +1451,62 @@ table, so they were there at I11. *Not shown directly:* the unit-test classes, w
 Commit: `U-071 S2-I12: JaCoCo 0.8.16`, 39 files listed; its id is recorded in the next entry.
 
 Next: I13 step 1
+
+### S2-I13: CI workflow (AC-15; IC-3)
+
+I12 commit: `98ccb6cbb45ea4ece85d86969b5a0395be2e3c03` (39 files staged).
+
+- Before the edit: `base-ok I12`; Q-10 is in the supplement (row D83 not used); `ci.yml` and the build files equal HEAD.
+
+| Step | Started | Duration | Result | Evidence |
+|------|---------|----------|--------|----------|
+| 1 E13.1 to E13.5 | | | four `uses:` lines, two comments; `ci.yml` blob `0f4f011a…` to `c6798aea…` | |
+| 2 CK(13) | | | `8 7`; the six hunks `-17 +17`, `-19,2 +19,3`, `-22 +23`, `-27 +28`, `-33 +34`, `-41 +42`; no other build or source file differs | `I13-checks.txt` |
+| 3 CIP, step 1 | 07:28:33Z | 16 s | `exit=1`, `net=ok`; one failed task, `:app:lintDebug` (pre-existing) | `I13-ci-parity.txt`, `I13-warnings.txt`, `I13-lint-ids.txt` |
+| 4 CIP, step 2 | 07:29:13Z | 12 s | `exit=0`, `net=ok` | `I13-ci-coverage.txt` |
+| 5 YAML parse | | | the plan's values in every line (row D82 not used), below | `I13-yaml.txt` |
+
+**Per step of the workflow's first command (AC-15 (g)).**
+
+| Task | Result in the parity run |
+|------|--------------------------|
+| `test` | reached, green: `:app:testDebugUnitTest` `UP-TO-DATE` (its results: 881 tests, 0 failures, 0 errors, 2 skipped); `:k9mail-vendored` has no test source |
+| `lint` | reached: `:app:lintDebug` `FAILED`, 33 errors, 18 filtered; `:k9mail-vendored:lint` and `:metadata:lint` ran without failure |
+| `jacocoTestReport` | reached, `UP-TO-DATE`; its finalizer `jacocoTestCoverageVerification` too |
+| `assembleRelease` | reached, green (`:app` and `:k9mail-vendored`) |
+
+**How fresh this run is.** The plan's command has no `clean`, and `app/build` still held the outputs of G(12) and L(12): 159 of 173 tasks were up to date, and in step 2 all 56. So the two runs show that the commands and tasks exist, are reached and end as expected; they did not run the tests, the coverage check or R8 again. The last
+run of the same tasks from a clean tree is WP(12), on the same app sources and build files: `clean`, then `test`, `lint`, `jacocoTestReport` and `assembleRelease` executed, 183 of 195 tasks, 881 tests, only `:app:lintDebug` failed.
+
+**Lint (row D113: no stop).** `lint-errors was=33 now=33 exit=1`, no `lint-new-id` line; the ids and counts equal I12's and I3's (the table is in the I12 entry), so against I0 again `ObsoleteLintCustomCheck` 0 to 1 and `UseKtx` 2 to 1. The report file is the one L(12) wrote, because the report task was up to date. The failing `lint` step is not
+removed from the workflow; the follow-up is S3, story U-072 (design D17). **It will fail in the hosted CI as well, and without `--continue` the first command stops there:** the steps after it in that command may then not run, and the workflow's next step, the coverage gate, is not reached.
+
+**YAML:** `parser: PyYAML 6.0.2`; `top-level keys: ['True', 'jobs', 'name']` (`on:` read as the YAML 1.1 boolean); `runs-on: ubuntu-22.04`; `uses: ['actions/checkout@v7', 'actions/setup-java@v6', 'actions/cache@v6', 'actions/cache@v6']`; `run:` the `sdkmanager` line and the two `./gradlew` commands, unchanged; `steps: 7`.
+
+**Values relied on.**
+- **AC-15 (c), REQ-MODERNIZATION-015 AC-16:** the AGP 9.5 minimum for the SDK Build Tools is **36.0.0**. Q-4, table values of `https://developer.android.com/build/releases/agp-9-5-0-release-notes` (columns "Minimum version | Default version", fetched 2026-11-21): SDK Build Tools `36.0.0 | 36.0.0`; Gradle `9.6.0 | 9.6.0`; JDK `17 | 17`. The page has no
+  entry for 9.5.2 (gap G5). The `sdkmanager` step stays at 36.0.0.
+- **AC-15 (d), A18:** Q-10, stated fact of `https://github.com/actions/runner-images`, fetched 2026-11-21: `ubuntu-22.04` is listed without a deprecation note. Not read again here.
+- **AC-15 (a):** Q-10: latest releases checkout v7.0.1, setup-java v6.3.0, cache v6.1.0; the pin style (major tag) is kept.
+- **AC-15 (e), (h):** triggers, `runs-on`, the three commands, cache keys and paths are unchanged.
+
+**What IC-3 proves and what it does not.** It proves that the workflow file parses, that every task it calls (`test`, `lint`, `jacocoTestReport`, `assembleRelease`, `:app:jacocoTestCoverageVerification`) exists on the new toolchain, and that the local parity run reaches each. It does **not** prove that the Linux runner builds the project
+(`org.gradle.jvmargs` in `gradle.properties` carries a Windows-only flag), that the three actions run at their new major versions, or that the `sdkmanager` step works there; `sdkmanager` was not run here. That is IC-6: "not reached (not run: the product owner decided not to open a pull request yet)". The hosted CI has not run on this toolchain; nothing
+was pushed and GitHub was not contacted.
+
+`I13-warnings.txt` holds Gradle's `propName = value` deprecations only; it says nothing about compiler warnings (Amendment A7). No error-class item.
+
+**Must hold (AC-15):** YAML parses: yes. The three commands and the triggers unchanged: yes. The parity run reaches every step: yes. Rows D82 to D85 not used.
+
+**Contract adherence (I12, I13).** The story lists no `integration_contracts`; no contract is reached by these increments. The comparison with I11 shows the entries the contracts rely on unchanged (`I12-compare.txt`, `I12-r8.txt`). **Runtime claims:** none beyond the runs recorded above.
+
+Commit: `U-071 S2-I13: CI workflow on checkout v7, setup-java v6, cache v6`, 8 files listed; its id is recorded in the next entry.
+
+### Hand-over state of session F
+
+- I12 (`98ccb6cb`) and I13 are complete. In effect: Gradle 9.9.2, KSP 2.3.14, AGP 9.5.2, Hilt 2.60.1, Kotlin 2.4.21, androidx.hilt 1.4.0, Robolectric 4.18.1, Mockito 5.24.0, Truth 1.4.5, GreenMail 2.1.15, auto-service 1.1.1, JaCoCo 0.8.16; in the workflow checkout v7, setup-java v6, cache v6. The verification file has 993 components and 1,814 artifacts.
+- Rows fired: D53 (once), D112, D79 with D39 and D40 (accepted by ruling 154), D113 (recorded). Fallbacks: none. The lock-file rule (ruling 118) was not needed. Gradle runs of session F: 7, as planned (VER, WP, ENF, G, L, CIP twice).
+- No probe, no build in progress, verification file equal to HEAD. `app/build` holds the outputs of G(12) and the parity runs. The work folder holds I12's coverage report, class list and writer log. The newest raw log is `I13-ci-coverage.log` (`net=ok exit=0`).
+- **For I14:** `<p>` is I12, whose inventory has 452 classes (ruling 154). The complete pass of I14 step 0 needs the orchestrator's word in that session's brief (ruling 138). Known gaps for it (row D112): `guava-parent-33.6.0-jre.pom` (I4) and `guava-parent-33.7.2-jre.pom` (I7).
+
+Next: I14 step 0 (a new session starts with 4.R; first `net "$(lastrun)"` and `base I12`)

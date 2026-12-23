@@ -1,0 +1,6 @@
+parser: PyYAML 6.0.2
+top-level keys: ['True', 'jobs', 'name']
+runs-on: ubuntu-22.04
+uses: ['actions/checkout@v7', 'actions/setup-java@v6', 'actions/cache@v6', 'actions/cache@v6']
+run: ['"$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "build-tools;36.0.0"', './gradlew test lint jacocoTestReport assembleRelease', './gradlew :app:jacocoTestCoverageVerification']
+steps: 7

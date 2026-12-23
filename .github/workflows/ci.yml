@@ -14,23 +14,24 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
-      # Gradle 9.5 / AGP 9.0 run on JDK 17+; this project builds and tests on JDK 25, declared in
-      # gradle/gradle-daemon-jvm.properties. AGP 9.0 requires SDK Build Tools >= 36.0.0.
+      # Gradle 9.9 / AGP 9.5 run on JDK 17+; this project builds and tests on JDK 25, declared in
+      # gradle/gradle-daemon-jvm.properties. AGP 9.5's SDK Build Tools minimum and default is 36.0.0
+      # (developer.android.com/build/releases/agp-9-5-0-release-notes).
       - name: Set up JDK 25
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           java-version: '25'
           distribution: 'temurin'
 
-      # AGP 9.0 needs Build Tools 36.0.0 (the runner image ships it today; this guards against image drift).
+      # AGP 9.5 needs Build Tools 36.0.0, its minimum and default (this step guards against runner-image drift).
       - name: Install Android SDK Build Tools 36.0.0
         run: |
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "build-tools;36.0.0"
 
       - name: Cache Gradle wrapper
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.gradle/wrapper
           key: gradle-wrapper-${{ hashFiles('gradle/wrapper/gradle-wrapper.properties') }}
@@ -38,7 +39,7 @@ jobs:
             gradle-wrapper-
 
       - name: Cache Gradle caches
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.gradle/caches
           key: gradle-caches-${{ hashFiles('**/*.gradle*', 'gradle/wrapper/gradle-wrapper.properties') }}
