@@ -224,6 +224,8 @@ Item 1: the app holds the role only for the restore and gives it up by disabling
 
 **Added by the orchestrator on 2026-12-23, after the record was written (a read-only look at the same virtual device, `sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/IC5-devices.txt`, part C):** after the restore and the role removal the app still holds READ_SMS, WRITE_SMS and READ_CONTACTS (granted; app-op READ_SMS "allow"), so it can still read SMS for a backup. RECEIVE_SMS, SEND_SMS, RECEIVE_MMS, READ_CALL_LOG and WRITE_CALL_LOG are not granted; whether the role removal took them away or they were never granted on this device (call log backup is off there) is not established, because no reading from before the restore exists. No backup was run after the restore. This answers part of the first point under "Not verified"; a story on this record should read the permissions before and after a restore, with call log backup on.
 
+**Added by the orchestrator on 2026-12-23 (security review of story U-072, finding SR-2; bug record BUG-042):** AC-8 of this record relies on the backup descriptor to keep the restore checkpoint from travelling to another phone. On Android 12 and later a device-to-device transfer does not use that descriptor (the app has no data-extraction rules), so the assumption holds for cloud backup only. A story on this record takes BUG-042 into account.
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
 

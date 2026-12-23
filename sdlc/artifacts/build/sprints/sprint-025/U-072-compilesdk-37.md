@@ -1,6 +1,6 @@
 ---
 type: story
-status: in-progress
+status: done
 sprint: '025'
 artifact_type: user-story
 priority: high
@@ -48,8 +48,9 @@ pipeline: ''
 domain: modernization
 requirement_source: authored
 alignment_audit: passed
-updated_at: '2026-12-23T08:22:25.072Z'
-current_build_phase: implementation
+updated_at: '2026-12-23T19:11:09.620Z'
+resolution: done
+updated_date: 2026-12-23
 ---
 
 # U-072: Raise compileSdkVersion to 37 (Build Only)
@@ -293,8 +294,32 @@ None is created or revised by this story, and none is changed by a compile-level
 
 **Orchestrator note, 2026-12-23 (ruling 167; decision appendix, Record 60): S3-I2 is committed (`6052d3e9`); lint is green at compileSdk 37.** The baseline has 51 entries (26 before): the 33 added ones are findings that existed at compileSdk 35 already and kept lint red since story U-071; none appears only at 37 and none is in the three forbidden categories. Four of them are in the pinned-certificate trust code and are named in the log for the security review. One entry's path was cut as rulings 159 and 161 say, and lint's own run still matches it. **Edit E3b, line 82 of `code-location.md` (ruling 167):** the baselined version finding is about the Gradle wrapper, not the Android plugin, so the line reads: "> Lint state: `:app:lintDebug` passed when U-072 refreshed `app/lint-baseline.xml`. A new Gradle release can turn it red without a change here: one baselined finding (`AndroidGradlePluginVersion`) names the newest Gradle version, 9.9.4 when it was written." The plan's blob for that file after the edit does not apply.
 
+**Orchestrator notes at the close, 2026-12-23 (decision appendix, Record 61).** The story's four commits are made: S3-I1 (`138d21c4`), S3-I2 (`6052d3e9`), S3-I3 (`d155b053`), S3-I4 (`26785e49`); 18 Gradle runs, as planned.
+
+- **The SDK 37 probe (AC-8):** made in a scratch copy; the checkout's fingerprint is equal before and after. Of the 610 cases that follow the default level, 597 pass at SDK 37, 2 are skipped and 11 fail; the 11 are one class, `DefaultTrustedSocketFactoryJdkProviderTest`, which Robolectric refuses to set up above SDK 36 (`@LooperMode(LEGACY)`; `evidence/I3-probe-failure-extract.txt`), so no test body of it ran. 252 cases kept their pinned level and 19 use no Android level. The JVM flag was not needed. The default stays 29.
+- **CI (AC-9):** both commands of the workflow pass locally from a clean tree, without `--continue` (ruling 163). The hosted run is not reached (no pull request, the owner's decision of 2026-12-22); the first hosted run is expected to stop at dependency verification for want of the Linux `aapt2` entry (BUG-039, item 6).
+- **IC-3 (optional):** `evidence/IC3-launch.txt`: the final debug build installs and starts on the Android 16 virtual device with none of the watched errors; with `evidence/I1-D8-api24-launch.txt` (Android 7.0) both ends of the supported range are launched. The device results rest on the orchestrator's record.
+- **Deviation from SC-6, the orchestrator's:** SC-6 says the orchestrator pushes after the reviews. The four commits were pushed as each session ended, before the reviews (QA's finding F-2). The reviews asked for no change to the commits, so nothing had to be rewritten.
+- **An error of the orchestrator's brief for session B** cost one round: it turned the plan's row for a transform path in the baseline into a plain stop (Record 60).
+- **Where the open findings go:** the lint cure, the Gradle version question, the test that asserts nothing, the test class that cannot run above SDK 36, the unexplained baseline entries of the trust code, Robolectric's jars outside verification, the nearly empty sync log and the weak spots of this story's tools: BUG-039 (additions of this date). Texts made untrue: BUG-038 (additions of this date). The contradiction between the lint cure and story U-073's criteria, and `app/build.gradle:153`: story U-073's file. Two weaknesses of the app that the security review found by reading, both older than this story: BUG-041 (an enrolled pin can be ignored; a mistyped address can put the password into the device log) and BUG-042 (backup exclusions do not cover a device-to-device transfer on Android 12 and later).
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
+
+**Closed 2026-12-23.**
+
+| Gate | Verdict | Report | Findings |
+|------|---------|--------|----------|
+| Code review | PASS WITH FINDINGS | `sdlc/artifacts/build/sprints/sprint-025/U-072/review-code.md` | Nothing Critical or High; none asks for a change to the four commits. Ruling 166 confirmed with the reviewer's own dex reader: the 111 added debug classes are exactly the platform classes new since 35 that are non-final or throwable; the release change is the same call on the same object, valid since API 1, and the changed interface order predicts exactly these two instructions (the cause stays an inference). R-1 (Medium): the lint cure handed to U-073 contradicts that story's AC-19 and AC-22. R-2: the probe's failure text was in the log only (extract added at the close). R-3: the sync log is nearly empty since U-049. R-4: two test lines assert nothing. R-5: three hand-overs without a firm home (given homes at the close). R-6: four weak spots of the check tools, none of which affected this story |
+| Security review | PASS WITH FINDINGS | `sdlc/artifacts/build/sprints/sprint-025/U-072/review-security.md` | Nothing Critical or High; the story changed no app code. Hiding the four trust-manager findings from lint is acceptable: the pinned factory compares the SHA-256 of the whole certificate on every connection; the enrolment trust manager accepts any certificate by design and sends no data; lint matches a baseline entry by id, message and file, so a new trust manager in another file would be reported. The 111 placeholder classes cannot replace a platform class. Two Medium weaknesses of the app, older than this story, found by reading and not reproduced: SR-1 (BUG-041) and SR-2 (BUG-042). Low: SR-3 (no reason beside the hidden entries), SR-4 (Robolectric's jars outside verification) |
+| QA | PASS | `sdlc/artifacts/build/sprints/sprint-025/U-072/qa-results.md` | All 13 acceptance criteria met, eight with a stated reading; IC-1 and IC-2 met, IC-3 met on the orchestrator's record. Its own gate at the last commit: 881 tests, 0 failures, 2 skipped; its own lint run: 51 of 51 baseline entries matched; its debug APK reproduces the recorded hash byte for byte. Ruling 166 confirmed with its own script (one of 18,400 release methods differs; 111 unreferenced stubs in the debug APK). F-1 (Medium): as R-1. F-2: the push came before the reviews (SC-6). F-3: `k9mail-vendored/build.gradle:20` is now untrue. F-4: JaCoCo counts no line of `MainActivity` |
+
+**Hand-overs recorded at close (orchestrator; decision appendix, Record 61):**
+
+- **To story U-073:** `app/build.gradle:153`; the `ObsoleteLintCustomCheck` entry after the Lifecycle raise; the contradiction between the proposed lint cure and its AC-19 and AC-22, to be ruled when it is planned; the Gradle 9.9.4 question.
+- **To the targetSdk story (no file yet) and BUG-039:** the test class that cannot run above SDK 36; the figures of the SDK 37 probe.
+- **To Part B (the mail-library migration):** the JVM flag `--add-opens=java.base/jdk.internal.access=ALL-UNNAMED` was not needed by the cases that ran at SDK 37.
+- **To the owner:** BUG-041 and BUG-042 with their questions; the nearly empty sync log; hosted CI has still not run.
 
 ## Notes
 

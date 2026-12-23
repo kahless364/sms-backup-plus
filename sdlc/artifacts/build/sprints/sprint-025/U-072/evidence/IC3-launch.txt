@@ -1,0 +1,48 @@
+U-072 IC-3 (optional; the orchestrator's): launch of the story's final debug build on the Android 16 virtual device
+
+Run by the orchestrator on 2026-12-23, 18:57Z to 19:01Z, after the story's last commit 26785e49.
+Text evidence only; the raw log stays outside the repository. Device times are the device's own clock.
+Build: the debug APK of the final gate (compileSdk 37, targetSdk 35),
+  sha256 = bfeda8140111cbf9ba27966a6b7d938d892270b2673e5a31e576b494a73521c6
+  (byte-identical at S3-I1, S3-I2, S3-I3 and S3-I4; the same file that was launched on the API 24 device for
+  ruling 166, I1-D8-api24-launch.txt).
+
+As in story U-071's launch check (ruling 165; the owner's decision of 2026-11-21, Record 20): the app's
+third-party-integration setting was on; it was switched off in the app's own settings screen before the installation
+and switched back on after the log was captured. Nothing else was changed.
+
+1. Identity: one device; `emu avd name` -> Pixel_9_Pro; ro.build.version.sdk -> 36.
+   Installed before: versionCode 1602, lastUpdateTime 2026-12-23 10:10:36 (story U-071's final build, compileSdk 35).
+   Read: third_party_integration=true, enable_auto_sync=true, wifi_only=false. Default SMS app: com.google.android.apps.messaging.
+   Recorded figure, not a criterion: the installed build (U-071's) was started from a stopped process right after the
+   device's boot: `am start -W` -> Status: ok, LaunchState: COLD, TotalTime: 3771 (first start after boot; not comparable
+   with the 759 ms of U-071's IC-5 record, which was not the first start after a boot).
+   The setting switched off; pre-check: count of name="third_party_integration" value="true" -> 0.
+   Device time T = 12-23 12:59:40.
+2. `install -r` -> Success; lastUpdateTime 2026-12-23 12:59:47; versionCode 1602 (data kept).
+   The system stopped the old process ("installPackageLI") and started process 3953 of the new build for the app's
+   package-replaced receiver.
+3. `am start -W -n com.zegoggles.smssync/.activity.MainActivity` -> Status: ok; LaunchState: WARM; TotalTime: 889.
+   `pidof` -> 3953, before and after. Focus: MainActivity.
+4. Log from T to the end of the check (3,285 lines; 644 of process 3953), counts on the app's process / on the whole log:
+     FATAL EXCEPTION                               0 / 0
+     Hilt, dagger                                  0 / 0
+     IllegalArgumentException                      0 / 0
+     SecurityException                             0 / 0
+     ForegroundServiceStartNotAllowedException     0 / 0
+     NoClassDefFoundError                          0 / 0
+     VerifyError                                   0 / 0
+   (and, in the part up to the start: NoSuchMethodError, IncompatibleClassChangeError, "hpke", "EchConfig": 0 / 0)
+   The new process logged the same start lines as U-071's build: the two receivers enabled, "now installed version:
+   1602", the regular backup cancelled and enqueued again (interval 7200 s, network CONNECTED), the content trigger
+   enqueued, "CredentialMigrationGate: migration gate signalled"; on the main screen state INITIAL. No backup started
+   (no worker result line). StrictMode notices of the app: 6, as in U-071's launch check.
+5. The setting switched back on; read: third_party_integration=true, enable_auto_sync=true, wifi_only=false, as found.
+   `emu kill`; no device listed afterwards. Nothing was uninstalled or cleared.
+
+Result: IC-3 met. The build at compileSdk 37 installs over the configured app and starts and initialises on Android 16
+with none of the watched errors; nothing named or loaded one of the 111 stub classes of ruling 166.
+Not shown and not claimed: a backup or a restore on this build (not run; the app's code is unchanged since U-071's
+device run, and the release APK differs from U-071's in two instructions that this debug APK does not have); the
+release build on a device; Android 8 to 15; a physical phone.
+The device results rest on the orchestrator's record.

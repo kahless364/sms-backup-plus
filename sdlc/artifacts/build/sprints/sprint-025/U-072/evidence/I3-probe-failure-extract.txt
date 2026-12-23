@@ -1,0 +1,34 @@
+U-072 S3-I3: extract from the SDK 37 probe's raw reports (added by the orchestrator at the close, 2026-12-23,
+for the code review's finding R-2: the failure text and the download's checksums were in the log only)
+
+Source: the JUnit report of the one failing class and the probe's download record, both kept in the story's work
+folder by the developer session; nothing was run again. Host name and paths left out.
+
+1. The failing class (run I3-probe2, the suite at the default level 37 in the scratch copy):
+   testsuite com.zegoggles.smssync.mail.ssl.DefaultTrustedSocketFactoryJdkProviderTest
+   tests=11 skipped=0 failures=11 errors=0 timestamp=2026-12-23T18:41:27.933Z time=4.25
+   All 11 cases carry the same failure:
+     type    java.lang.IllegalStateException
+     message java.lang.IllegalStateException: LEGACY LooperMode is not supported on SDKs > Baklava
+   First lines of the stack, equal in kind for each case:
+     at com.google.common.base.Preconditions.checkState(Preconditions.java:535)
+     at org.robolectric.shadows.ShadowLegacyLooper.__constructor__(ShadowLegacyLooper.java:101)
+     at android.os.Looper.<init>(Looper.java:497)
+     at android.os.Looper.prepare(Looper.java:155)
+     at android.os.Looper.prepareMainLooper(Looper.java:167)
+     at org.robolectric.android.internal.AndroidTestEnvironment.setUpApplicationState(AndroidTestEnvironment.java:260)
+     at org.robolectric.RobolectricTestRunner.beforeTest(RobolectricTestRunner.java:333)
+     at org.robolectric.internal.SandboxTestRunner.runInSandbox(SandboxTestRunner.java:451)
+   The failure is raised in Robolectric's set-up of the test environment (`beforeTest`), before a test body runs.
+   The class is annotated `@LooperMode(LEGACY)`.
+
+2. The download (run I3-probe1), four files of one artifact from repo.maven.apache.org/maven2:
+     android-all-instrumented-17-robolectric-16653203-i7.jar          248937044 bytes
+     android-all-instrumented-17-robolectric-16653203-i7.jar.sha512   128 bytes
+     android-all-instrumented-17-robolectric-16653203-i7.pom          1391 bytes
+     android-all-instrumented-17-robolectric-16653203-i7.pom.sha512   128 bytes
+   SHA-512 of the jar, computed and published, equal:
+     4f3f5dfe017d905949e5c1c1efaf77e9207032d156178a390f8e9f5079a82165b10368fcabd0ffef8b8960a50d1acbd442da10b43fa0564b9cff469308ce4ace
+   SHA-512 of the pom, computed and published, equal:
+     a0a92f902613e4ad5826cfb219d3ac83150946b5747af15c8e5d1a1fca27f9b76a53a04d8680033ba6a1f25112bd17d97e8650d688b9b4d075f065f637f9bb79
+   The published checksums come from the same host as the files (security review SR-4).

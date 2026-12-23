@@ -216,6 +216,15 @@ Not done beyond the items: later stories changed versions, libraries and coverag
 ## Implementation Notes
 <!-- Added by agents during build -->
 
+**Added by the orchestrator on 2026-12-23, at the close of story U-072 (texts that the raise to compileSdk 37 made untrue or that its reviews found; to be counted when the items are planned):**
+
+- `k9mail-vendored/build.gradle:20` says its compile level 35 "matches host project"; the host project is at 37 since U-072 (code review R-5 (b), QA F-3).
+- `app/build.gradle:153` says WorkManager 2.9.1 "is compatible with compileSdk 35" (ruled to story U-073, which raises that library; ruling 159).
+- `DEVELOPMENT.md:57` and `:60` to `:62` still name targetSdk 29, platform 29 and Build Tools 29.0.2 (needed: `platforms;android-37.0`, `build-tools;36.0.0`).
+- `.travis.yml:5-6` names Build Tools 29.0.2 and `android-29`; the file is a leftover of a CI service the project no longer uses (code review R-5 (c)).
+- `sdlc/artifacts/engagement/code-location.md:8` holds the absolute path of one checkout (no user name); older than U-072 (its developer's hygiene scan).
+- `sdlc/artifacts/engagement/code-location.md:82` (written by U-072, ruling 167) becomes untrue again when the lint finding it names is cured.
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
 
