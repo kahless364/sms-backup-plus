@@ -57,8 +57,8 @@ pipeline: ''
 domain: modernization
 requirement_source: authored
 alignment_audit: passed
-updated_at: '2026-12-23T03:17:10.325Z'
-current_build_phase: implementation
+updated_at: '2026-12-23T03:38:36.791Z'
+current_build_phase: review
 ---
 
 # U-071: Move the Build Toolchain, the Test Tooling and the CI Action Versions to the Latest Stable Release of Each
