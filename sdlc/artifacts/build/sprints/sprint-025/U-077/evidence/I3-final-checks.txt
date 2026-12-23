@@ -1,0 +1,61 @@
+2026-12-23T20:37:33Z
+ok  E1-element found=0 expected=0 app/src/main/AndroidManifest.xml
+ok  K-permission found=1 expected=1 app/src/main/AndroidManifest.xml
+ok  K-deliver-receiver found=1 expected=1 app/src/main/AndroidManifest.xml
+ok  K-boot-receiver found=1 expected=1 app/src/main/AndroidManifest.xml
+ok  N-receivers found=5 expected=5 app/src/main/AndroidManifest.xml
+ok  N-permissions found=20 expected=20 app/src/main/AndroidManifest.xml
+ok  E2-import found=0 expected=0 app/src/main/java/com/zegoggles/smssync/App.java
+ok  E3-comment-old found=0 expected=0 app/src/main/java/com/zegoggles/smssync/App.java
+ok  E3-comment-new found=1 expected=1 app/src/main/java/com/zegoggles/smssync/App.java
+ok  E4-toggle found=0 expected=0 app/src/main/java/com/zegoggles/smssync/App.java
+ok  K-boot-toggle found=1 expected=1 app/src/main/java/com/zegoggles/smssync/App.java
+ok  N-toggles found=1 expected=1 app/src/main/java/com/zegoggles/smssync/App.java
+ok  K-callers found=2 expected=2 app/src/main/java/com/zegoggles/smssync/App.java
+ok  E5-sites-old found=0 expected=0 app/src/main/java/com/zegoggles/smssync/scheduler/BackupScheduler.java
+ok  E5-sites-new found=1 expected=1 app/src/main/java/com/zegoggles/smssync/scheduler/BackupScheduler.java
+ok  D1-class found=False expected=False app/src/main/java/com/zegoggles/smssync/receiver/SmsBroadcastReceiver.java
+ok  D2-test found=False expected=False app/src/test/java/com/zegoggles/smssync/receiver/SmsBroadcastReceiverTest.java
+RESULT mode=fixed files=306 mismatches=0
+text-exit=0
+sha-exit=0
+c1f18f623687594ded974bed3f499c321c42389b
+474f54a6d800c2e814934df3ae3c74e28551c2f6
+c804cb4701f9f645036d4d76f0258a7f30cdf861
+ M app/src/main/AndroidManifest.xml
+ M app/src/main/java/com/zegoggles/smssync/App.java
+ D app/src/main/java/com/zegoggles/smssync/receiver/SmsBroadcastReceiver.java
+ M app/src/main/java/com/zegoggles/smssync/scheduler/BackupScheduler.java
+ D app/src/test/java/com/zegoggles/smssync/receiver/SmsBroadcastReceiverTest.java
+porcelain-end
+BackupBroadcastReceiver.java
+BootReceiver.java
+PackageReplacedReceiver.java
+app/src/main/java/com/zegoggles/smssync/receiver/SmsBroadcastReceiver.java
+app/src/test/java/com/zegoggles/smssync/receiver/SmsBroadcastReceiverTest.java
+app/src/main/AndroidManifest.xml
+app/src/main/java/com/zegoggles/smssync/App.java
+app/src/main/java/com/zegoggles/smssync/receiver/SmsBroadcastReceiver.java
+app/src/main/java/com/zegoggles/smssync/scheduler/BackupScheduler.java
+main-end
+app/src/test/java/com/zegoggles/smssync/receiver/SmsBroadcastReceiverTest.java
+test-end
+must-be-empty-end
+baseline-end
+documents-end
+commits-end
+references-exit=1
+app/src/main/java/com/zegoggles/smssync/App.java:23:import android.content.ComponentName;
+app/src/main/java/com/zegoggles/smssync/App.java:366:            new ComponentName(this, component),
+app/src/main/java/com/zegoggles/smssync/compat/SmsReceiver.java:5:import android.content.ComponentName;
+app/src/main/java/com/zegoggles/smssync/compat/SmsReceiver.java:94:        ComponentName receiver = new ComponentName(context, SmsReceiver.class);
+app/src/main/java/com/zegoggles/smssync/compat/SmsReceiver.java:101:        ComponentName receiver = new ComponentName(context, SmsReceiver.class);
+registrations-end
+app/src/main/java/com/zegoggles/smssync/scheduler/BackupScheduler.java:56:    ScheduledJob scheduleIncoming();
+app/src/main/java/com/zegoggles/smssync/scheduler/WorkManagerScheduler.kt:142:    override fun scheduleIncoming(): ScheduledJob? {
+app/src/main/java/com/zegoggles/smssync/worker/BackupTriggerWorker.kt:41: * - Stage 2: this worker enqueues the delayed incoming backup via scheduleIncoming()
+app/src/main/java/com/zegoggles/smssync/worker/BackupTriggerWorker.kt:60:        // Read for the log line only; scheduleIncoming() reads the preferences itself and decides.
+app/src/main/java/com/zegoggles/smssync/worker/BackupTriggerWorker.kt:68:        scheduler.scheduleIncoming()
+incoming-end
+909
+a9c0e3966e54cf9c8568549086e6227aaea2fb813abb9a63c319544a32f028ce

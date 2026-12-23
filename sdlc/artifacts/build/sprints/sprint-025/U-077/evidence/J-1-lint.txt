@@ -1,0 +1,4 @@
+        id="MissingClass"
+        severity="Error"
+        message="Class referenced in the manifest, `com.zegoggles.smssync.receiver.SmsBroadcastReceiver`, was not found in the project or the libraries"
+        category="Correctness"

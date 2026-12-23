@@ -1,0 +1,26 @@
+=== start
+12-23 14:41:44.374  3448  3448 V SMSBackup+: enableOrDisableComponent(true, BootReceiver)
+12-23 14:41:44.399  3448  3448 D SMSBackup+: now installed version: 1602
+12-23 14:41:44.400  3448  3448 V SMSBackup+: autoBackupSettingsChanged()
+12-23 14:41:44.400  3448  3448 V SMSBackup+: enableOrDisableComponent(true, BootReceiver)
+12-23 14:41:44.402  3448  3448 D SMSBackup+: WorkManagerScheduler.cancelRegular: cancelled REGULAR
+12-23 14:41:44.403  3448  3448 D SMSBackup+: WorkManagerScheduler.cancelAll: cancelled REGULAR + CONTENT_TRIGGER
+12-23 14:41:44.438  3448  3448 D SMSBackup+: WorkManagerScheduler.scheduleRegular: registered REGULAR (UPDATE) with interval=7200s, firstRunDelay=0s, network=CONNECTED
+12-23 14:41:44.439  3448  3448 D SMSBackup+: WorkManagerScheduler.scheduleContentTrigger: enqueued CONTENT_TRIGGER
+12-23 14:41:44.662  3448  3515 D SMSBackup+: BackupWorker.doWork: starting backup, type=REGULAR, attempt=0
+12-23 14:41:45.102  3448  3515 I SMSBackup+: BackupWorker: nothing to backup
+12-23 14:41:45.118  3448  3500 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=a079f6c2-41ba-4179-8d4e-393d963b9547, tags={ com.zegoggles.smssync.service.BackupWorker, REGULAR } ]
+=== incoming
+12-23 14:42:23.437  3448  3923 D SMSBackup+: BackupTriggerWorker.doWork: content-URI trigger fired; enqueueing delayed incoming backup with initialDelay=60s
+12-23 14:42:23.439  3448  3923 D SMSBackup+: WorkManagerScheduler.scheduleIncoming: enqueued INCOMING with delay=60s, network=CONNECTED
+12-23 14:42:23.451  3448  3484 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=63c850f0-9995-45bb-98e7-a776f4fca535, tags={ com.zegoggles.smssync.worker.BackupTriggerWorker, CONTENT_TRIGGER } ]
+12-23 14:43:44.248  3448  3515 D SMSBackup+: BackupWorker.doWork: starting backup, type=INCOMING, attempt=0
+12-23 14:43:44.293  3448  3515 I SMSBackup+: BackupWorker: starting backup (1 messages)
+12-23 14:43:45.574  3448  3515 V SMSBackup+: BackupWorker: sending 1 SMS message(s) to server.
+12-23 14:43:47.967  3448  3515 D SMSBackup+: BackupWorker: watermark advanced for SMS to 1798058533108
+12-23 14:43:47.968  3448  3515 I SMSBackup+: BackupWorker: backup complete, backedUp=1
+12-23 14:43:47.970  3448  3484 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=2f3d3d1e-aa08-4186-b3c5-4484c8ca6f16, tags={ com.zegoggles.smssync.service.BackupWorker, INCOMING } ]
+=== reboot
+12-23 14:44:49.028  3266  3266 V SMSBackup+: enableOrDisableComponent(true, BootReceiver)
+12-23 14:44:49.048  3266  3266 I SMSBackup+: bootup
+12-23 14:44:49.074  3266  3266 D SMSBackup+: WorkManagerScheduler.scheduleBootup: registered REGULAR (UPDATE) with interval=7200s, firstRunDelay=60s, network=CONNECTED

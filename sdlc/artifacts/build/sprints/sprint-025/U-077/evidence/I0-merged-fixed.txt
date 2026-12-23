@@ -1,0 +1,20 @@
+BAD I0-merged-debug.xml lines-with-the-class found=1 expected=0
+BAD I0-merged-debug.xml lines-with-SMS_RECEIVED found=1 expected=0
+ok  I0-merged-debug.xml RECEIVE_SMS found=1 expected=1
+BAD I0-merged-debug.xml receivers-of-the-app found=6 expected=5
+ok  I0-merged-debug.xml receiver.BootReceiver found=[('android.intent.action.BOOT_COMPLETED', 'false', None)] expected=[('android.intent.action.BOOT_COMPLETED', 'false', None)]
+ok  I0-merged-debug.xml receiver.PackageReplacedReceiver found=[('android.intent.action.MY_PACKAGE_REPLACED', 'false', None)] expected=[('android.intent.action.MY_PACKAGE_REPLACED', 'false', None)]
+ok  I0-merged-debug.xml receiver.BackupBroadcastReceiver found=[('com.zegoggles.smssync.BACKUP', 'true', None)] expected=[('com.zegoggles.smssync.BACKUP', 'true', None)]
+ok  I0-merged-debug.xml compat.SmsReceiver found=[('android.provider.Telephony.SMS_DELIVER', 'true', 'android.permission.BROADCAST_SMS')] expected=[('android.provider.Telephony.SMS_DELIVER', 'true', 'android.permission.BROADCAST_SMS')]
+ok  I0-merged-debug.xml compat.MmsReceiver found=[('android.provider.Telephony.WAP_PUSH_DELIVER', 'true', 'android.permission.BROADCAST_WAP_PUSH')] expected=[('android.provider.Telephony.WAP_PUSH_DELIVER', 'true', 'android.permission.BROADCAST_WAP_PUSH')]
+RESULT mode=fixed I0-merged-debug.xml mismatches=3
+BAD I0-merged-release.xml lines-with-the-class found=1 expected=0
+BAD I0-merged-release.xml lines-with-SMS_RECEIVED found=1 expected=0
+ok  I0-merged-release.xml RECEIVE_SMS found=1 expected=1
+BAD I0-merged-release.xml receivers-of-the-app found=6 expected=5
+ok  I0-merged-release.xml receiver.BootReceiver found=[('android.intent.action.BOOT_COMPLETED', 'false', None)] expected=[('android.intent.action.BOOT_COMPLETED', 'false', None)]
+ok  I0-merged-release.xml receiver.PackageReplacedReceiver found=[('android.intent.action.MY_PACKAGE_REPLACED', 'false', None)] expected=[('android.intent.action.MY_PACKAGE_REPLACED', 'false', None)]
+ok  I0-merged-release.xml receiver.BackupBroadcastReceiver found=[('com.zegoggles.smssync.BACKUP', 'true', None)] expected=[('com.zegoggles.smssync.BACKUP', 'true', None)]
+ok  I0-merged-release.xml compat.SmsReceiver found=[('android.provider.Telephony.SMS_DELIVER', 'true', 'android.permission.BROADCAST_SMS')] expected=[('android.provider.Telephony.SMS_DELIVER', 'true', 'android.permission.BROADCAST_SMS')]
+ok  I0-merged-release.xml compat.MmsReceiver found=[('android.provider.Telephony.WAP_PUSH_DELIVER', 'true', 'android.permission.BROADCAST_WAP_PUSH')] expected=[('android.provider.Telephony.WAP_PUSH_DELIVER', 'true', 'android.permission.BROADCAST_WAP_PUSH')]
+RESULT mode=fixed I0-merged-release.xml mismatches=3

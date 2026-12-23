@@ -1,0 +1,64 @@
+2026-12-23T20:32:57Z
+ok  E1-element found=0 expected=0 app/src/main/AndroidManifest.xml
+ok  K-permission found=1 expected=1 app/src/main/AndroidManifest.xml
+ok  K-deliver-receiver found=1 expected=1 app/src/main/AndroidManifest.xml
+ok  K-boot-receiver found=1 expected=1 app/src/main/AndroidManifest.xml
+ok  N-receivers found=5 expected=5 app/src/main/AndroidManifest.xml
+ok  N-permissions found=20 expected=20 app/src/main/AndroidManifest.xml
+ok  E2-import found=0 expected=0 app/src/main/java/com/zegoggles/smssync/App.java
+ok  E3-comment-old found=0 expected=0 app/src/main/java/com/zegoggles/smssync/App.java
+ok  E3-comment-new found=1 expected=1 app/src/main/java/com/zegoggles/smssync/App.java
+ok  E4-toggle found=0 expected=0 app/src/main/java/com/zegoggles/smssync/App.java
+ok  K-boot-toggle found=1 expected=1 app/src/main/java/com/zegoggles/smssync/App.java
+ok  N-toggles found=1 expected=1 app/src/main/java/com/zegoggles/smssync/App.java
+ok  K-callers found=2 expected=2 app/src/main/java/com/zegoggles/smssync/App.java
+ok  E5-sites-old found=0 expected=0 app/src/main/java/com/zegoggles/smssync/scheduler/BackupScheduler.java
+ok  E5-sites-new found=1 expected=1 app/src/main/java/com/zegoggles/smssync/scheduler/BackupScheduler.java
+ok  D1-class found=False expected=False app/src/main/java/com/zegoggles/smssync/receiver/SmsBroadcastReceiver.java
+ok  D2-test found=False expected=False app/src/test/java/com/zegoggles/smssync/receiver/SmsBroadcastReceiverTest.java
+RESULT mode=fixed files=306 mismatches=0
+text-exit=0
+ok  S-1 manifest entry back: found by E1-element, K-boot-receiver, MENTION, N-receivers
+ok  S-2 toggle left behind: found by E4-toggle, K-boot-toggle, MENTION, N-toggles
+ok  S-3 import left behind: found by E2-import, MENTION
+ok  S-4 class left behind: found by D1-class, MENTION
+ok  S-5 test left behind: found by D2-test, MENTION
+ok  S-6 permission removed: found by K-permission, N-permissions
+ok  S-7 default-SMS receiver removed: found by K-deliver-receiver, N-receivers
+ok  S-8 boot toggle removed too: found by K-boot-toggle, N-toggles
+ok  S-9 boot receiver removed instead: found by K-boot-receiver, N-receivers
+ok  S-10 name left in the javadoc: found by E5-sites-new, E5-sites-old, MENTION
+RESULT inject slips=10 all found as expected
+inject-exit=0
+c1f18f623687594ded974bed3f499c321c42389b
+474f54a6d800c2e814934df3ae3c74e28551c2f6
+c804cb4701f9f645036d4d76f0258a7f30cdf861
+0	9	app/src/main/AndroidManifest.xml
+1	3	app/src/main/java/com/zegoggles/smssync/App.java
+0	111	app/src/main/java/com/zegoggles/smssync/receiver/SmsBroadcastReceiver.java
+1	1	app/src/main/java/com/zegoggles/smssync/scheduler/BackupScheduler.java
+0	78	app/src/test/java/com/zegoggles/smssync/receiver/SmsBroadcastReceiverTest.java
+@@ -132,9 +131,0 @@
+-        <receiver android:name=".receiver.SmsBroadcastReceiver"
+-                  android:enabled="true"
+-                  android:exported="false"
+-                  android:permission="android.permission.BROADCAST_SMS">
+-            <intent-filter>
+-                <action android:name="android.provider.Telephony.SMS_RECEIVED"/>
+-            </intent-filter>
+-        </receiver>
+@@ -46 +45,0 @@ import com.zegoggles.smssync.receiver.BootReceiver;
+-import com.zegoggles.smssync.receiver.SmsBroadcastReceiver;
+@@ -255 +254 @@ public class App extends Application implements Configuration.Provider {
+-        // U-017: SmsBroadcastReceiver / BootReceiver enable/disable logic simplified:
++        // U-017: BootReceiver enable/disable logic simplified:
+@@ -359 +357,0 @@ public class App extends Application implements Configuration.Provider {
+-        enableOrDisableComponent(enabled, SmsBroadcastReceiver.class);
+@@ -32 +32 @@ import com.zegoggles.smssync.service.BackupType;
+- * All call sites (BackupBroadcastReceiver, BootReceiver, SmsBroadcastReceiver,
++ * All call sites (BackupBroadcastReceiver, BootReceiver,
+ M app/src/main/AndroidManifest.xml
+ M app/src/main/java/com/zegoggles/smssync/App.java
+ D app/src/main/java/com/zegoggles/smssync/receiver/SmsBroadcastReceiver.java
+ M app/src/main/java/com/zegoggles/smssync/scheduler/BackupScheduler.java
+ D app/src/test/java/com/zegoggles/smssync/receiver/SmsBroadcastReceiverTest.java

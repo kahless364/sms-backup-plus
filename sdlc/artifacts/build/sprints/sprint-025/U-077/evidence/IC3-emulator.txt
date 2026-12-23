@@ -1,0 +1,61 @@
+U-077 IC-3: device check after the removal of the SMS-received receiver (plan section 10)
+
+Run by the orchestrator on 2026-12-23, 20:40Z to 20:46Z, on the uncommitted tree of the story (the developer's final
+state), while the reviews were being written; no Gradle run was in progress. Text evidence only; raw dumps stayed outside
+the repository. Device times are the device's own clock. The log extract IC3-log.txt holds only the app's scheduler,
+trigger, backup-worker and component lines and WorkManager's result lines for the app's own workers (a narrow filter;
+security review SR-1: no line that could hold a phone number or a server name).
+
+Device: AVD Pixel_9_Pro (the only one started), ro.build.version.sdk 36.
+Builds: end APK sha256 a9c0e3966e54cf9c8568549086e6227aaea2fb813abb9a63c319544a32f028ce (the developer's final gate);
+        installed before: story U-076's fixed build (versionCode 1602, lastUpdateTime 2026-12-23 14:01:37), which has
+        the receiver; so the start APK was not needed. Both hashes checked against the hand-off.
+App settings (read, not changed): enable_auto_sync=true, auto_backup_schedule=7200, auto_backup_incoming_schedule=60,
+wifi_only=false, third_party_integration=true (left on: this check sends no broadcast to the app).
+
+1. Before (`u077_check.py pkg before`): exit 0, "as expected".
+   resolver: compat.SmsReceiver 1, receiver.BootReceiver 1, receiver.SmsBroadcastReceiver 1.
+   persisted-state SmsBroadcastReceiver: enabled-list=True disabled-list=False. BootReceiver: enabled-list=True.
+   RECEIVE_SMS granted: false.
+2. Upgrade: D1 = 12-23 14:41:37; MARK-A written; `install -r` of the end APK -> Success.
+3. Start: the wait for the first `enableOrDisableComponent(…, BootReceiver)` line ended 0;
+   `am start -W` -> Status: ok (WARM, 785 ms); MainActivity on top. G = 12-23 14:41:51; MARK-B written.
+   Log since D1: MARK-A found (1). `u077_check.py log`, process 3448: app-lines=16 crash-by-name=0 fatal=0
+   unable-to-instantiate=0 class-not-found=0 component-does-not-exist=0 toggle-of-the-receiver=0 toggle-boot=2.
+   RESULT clean, exit 0.                                                                               PASS
+   (The package-replaced path of the new build registered the regular backup by an in-place update and its run
+   ended "Worker result SUCCESS"; IC3-log.txt.)
+4. Incoming SMS, off screen: Home pressed; the app's process running (3448).
+   H = 12-23 14:42:12; one test SMS sent to the virtual device ("U-077 test", from a made-up number).
+   The content trigger fired at TT = 12-23 14:42:23.437 (11 s after the SMS; first wait, exit 0) and enqueued the
+   incoming backup with a delay of 60 s. The result line appeared (wait exit 0).
+   Log since G: MARK-B found (1). `u077_check.py log`: app-lines=15 crash-by-name=0 fatal=0 unable-to-instantiate=0
+   class-not-found=0 component-does-not-exist=0 toggle-of-the-receiver=0 trigger=1 enqueued-incoming=1. RESULT clean.
+   The run (U-075's tool `ac12_run.py`, INCOMING, after TT): start 14:43:44.248, result=SUCCESS, backedUp=1,
+   watermark=1, nothing=0, unrecoverable=0, refused-warn=0, defect=0, svc-refusal=0.
+   The launcher was in front during the run.                                                           PASS
+5. After (`u077_check.py pkg after`): exit 0, "as expected".
+   resolver: compat.SmsReceiver 1, receiver.BootReceiver 1 (the removed receiver is not in the resolver table).
+   persisted-state SmsBroadcastReceiver: enabled-list=False disabled-list=False (the stored state is gone).
+   BootReceiver: enabled-list=True. RECEIVE_SMS granted: false. lastUpdateTime 2026-12-23 14:41:38 (later than in 1).
+   Log since G: MARK-B found (1); RESULT clean, the same counts as in 4.                               PASS
+6. Restart: `adb reboot`; the device disconnected (gone-exit=0) and booted (exit 0). The boot-time scheduling line
+   appeared (exit 0); `am start -W` -> Status: ok (WARM, 854 ms).
+   `u077_check.py log` on the log since boot, process 3266: app-lines=6 crash-by-name=0 fatal=0
+   unable-to-instantiate=0 class-not-found=0 component-does-not-exist=0 toggle-of-the-receiver=0 toggle-boot=1 bootup=1.
+   RESULT clean, exit 0. "scheduleBootup: registered REGULAR (UPDATE) with interval=7200s, firstRunDelay=60s".   PASS
+
+Code review R-3 says the tool prints "RESULT clean" even when no expected line appeared; the counts above were read
+one by one as the plan's pass conditions ask (toggle-boot, trigger, enqueued-incoming, bootup each at least 1 where
+required; component-does-not-exist 0 everywhere).
+
+End state: the end build is installed; settings as found; default SMS app com.google.android.apps.messaging; the
+device holds 34 SMS (one more than before: the test SMS, which the incoming backup uploaded to the mail account).
+The device was flushed and shut down. Nothing was uninstalled or cleared; no setting, permission or standby bucket
+was changed.
+
+What it shows: on Android 16 the build without the receiver installs over a build that had it, starts and restarts
+without an error; no call names the removed component; its stored enabled state is dropped by the system; an incoming
+SMS is still backed up automatically with the app off screen, by the content trigger and the incoming worker.
+What it does not show: a release build on a device; Android 7 to 15; the owner's phones; a restore while an SMS arrives.
+All device results rest on the orchestrator's record.

@@ -43,7 +43,6 @@ import com.zegoggles.smssync.compat.GooglePlayServices;
 import com.zegoggles.smssync.preferences.CredentialMigrationGate;
 import com.zegoggles.smssync.preferences.Preferences;
 import com.zegoggles.smssync.receiver.BootReceiver;
-import com.zegoggles.smssync.receiver.SmsBroadcastReceiver;
 import com.zegoggles.smssync.scheduler.BackupScheduler;
 import com.zegoggles.smssync.service.state.SyncStateRepository;
 import dagger.hilt.android.HiltAndroidApp;
@@ -252,7 +251,7 @@ public class App extends Application implements Configuration.Provider {
         // construction here. App.getScheduler(context) returns this Hilt-managed instance
         // until U-049 migrates remaining callers to direct @Inject BackupScheduler.
 
-        // U-017: SmsBroadcastReceiver / BootReceiver enable/disable logic simplified:
+        // U-017: BootReceiver enable/disable logic simplified:
         // WorkManagerScheduler owns all scheduling; legacy GCM/AlarmManager toggle removed.
         // Receivers remain enabled (WorkManager does not need manual component toggling).
         setBroadcastReceiversEnabled(preferences.isAutoBackupEnabled());
@@ -356,7 +355,6 @@ public class App extends Application implements Configuration.Provider {
     }
 
     private void setBroadcastReceiversEnabled(boolean enabled) {
-        enableOrDisableComponent(enabled, SmsBroadcastReceiver.class);
         enableOrDisableComponent(enabled, BootReceiver.class);
     }
 

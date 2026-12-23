@@ -1,0 +1,112 @@
+2026-12-23T20:26:51Z
+8dd46174c7df4159a6fe366754a474f08493cc74
+plan-head-ancestor-exit=0
+6c3586c0 U-076: the regular backup stays registered across a restart, a leftover one-time entry under REGULAR is replaced, and "Never" schedules nothing (BUG-027, BUG-026)
+d155b053 U-072 S3-I3: Robolectric level recorded, documents name compileSdk 37
+6052d3e9 U-072 S3-I2: lint baseline refreshed at compileSdk 37
+138d21c4 U-072 S3-I1: compileSdkVersion 37
+b83a2ba8 U-071 S2-I14b: complete dependency verification pass
+1093dc21 U-071 S2-I14 fix: coverage notes and test comments state what is true on the new toolchain
+d39a5592 U-071 S2-I14: version comments and code-location for the new toolchain
+98ccb6cb U-071 S2-I12: JaCoCo 0.8.16
+9c5eb2db U-071 S2-I11: auto-service 1.1.1
+de7b261b U-071 S2-I10: GreenMail 2.1.15
+4d1fa222 U-071 S2-I9: Truth 1.4.5
+e4fe1917 U-071 S2-I8: Mockito 5.24.0
+fb0ab950 U-071 S2-I7: Robolectric 4.18.1
+b5bfe97d U-071 S2-I7a: TLS tests independent of the provider's old protocol versions
+80b55ec5 U-071 S2-I6: androidx.hilt 1.4.0
+b825ef9f U-071 S2-I5: Kotlin 2.4.21 (plugin and stdlib)
+98611c40 U-071 S2-I4: Hilt 2.60.1 (plugin, runtime, compiler, testing)
+077f03d5 U-071 S2-I3: Android Gradle Plugin 9.5.2
+7e4c3e8c U-071 S2-I2: KSP 2.3.14
+133f4eea U-071 S2-I1: Gradle wrapper 9.9.2 (Windows launcher block re-applied)
+9d4e48bf U-079: an SMS row with a binary value in its address or body no longer stops every backup (BUG-031 item 1)
+fa01fd7a U-074: a cancelled or system-stopped backup or restore is no longer reported as a failure (BUG-024)
+sdlc/artifacts/build/sprints/sprint-024/U-080-record-size-test-runs-on-in-memory-preferences.md:3:status: done
+sdlc/artifacts/build/sprints/sprint-025/U-074-cancelled-run-is-not-reported-as-a-failure.md:3:status: done
+sdlc/artifacts/build/sprints/sprint-025/U-079-binary-value-in-an-sms-row-no-longer-stops-backups.md:3:status: done
+sdlc/artifacts/build/sprints/sprint-025/U-071-build-toolchain-and-test-tooling-latest-stable.md:3:status: done
+sdlc/artifacts/build/sprints/sprint-025/U-072-compilesdk-37.md:3:status: done
+sdlc/artifacts/build/sprints/sprint-025/U-076-regular-backup-survives-a-restart-and-never-schedules-nothing.md:3:status: done
+porcelain-end
+4d7576f65807fd4773452a24689bc241e60e9225
+0d761d17ba2a44d9f76b6cc414fe0de7c249fbcc
+bbb2945f5680ff5cb62c26b649907053cc46913a
+b67a8dce742d4ecbfd6f6a1752a3b653804bd4c5
+9015ee141d6cb0625449a572c0d62bddcda99307
+ok  E1-element found=1 expected=1 app/src/main/AndroidManifest.xml
+ok  K-permission found=1 expected=1 app/src/main/AndroidManifest.xml
+ok  K-deliver-receiver found=1 expected=1 app/src/main/AndroidManifest.xml
+ok  K-boot-receiver found=0 expected=0 app/src/main/AndroidManifest.xml
+ok  N-receivers found=6 expected=6 app/src/main/AndroidManifest.xml
+ok  N-permissions found=20 expected=20 app/src/main/AndroidManifest.xml
+ok  E2-import found=1 expected=1 app/src/main/java/com/zegoggles/smssync/App.java
+ok  E3-comment-old found=1 expected=1 app/src/main/java/com/zegoggles/smssync/App.java
+ok  E3-comment-new found=0 expected=0 app/src/main/java/com/zegoggles/smssync/App.java
+ok  E4-toggle found=1 expected=1 app/src/main/java/com/zegoggles/smssync/App.java
+ok  K-boot-toggle found=0 expected=0 app/src/main/java/com/zegoggles/smssync/App.java
+ok  N-toggles found=2 expected=2 app/src/main/java/com/zegoggles/smssync/App.java
+ok  K-callers found=2 expected=2 app/src/main/java/com/zegoggles/smssync/App.java
+ok  E5-sites-old found=1 expected=1 app/src/main/java/com/zegoggles/smssync/scheduler/BackupScheduler.java
+ok  E5-sites-new found=0 expected=0 app/src/main/java/com/zegoggles/smssync/scheduler/BackupScheduler.java
+ok  D1-class found=True expected=True app/src/main/java/com/zegoggles/smssync/receiver/SmsBroadcastReceiver.java
+ok  D2-test found=True expected=True app/src/test/java/com/zegoggles/smssync/receiver/SmsBroadcastReceiverTest.java
+ok  MENTION found=2 expected=2 app/src/main/AndroidManifest.xml
+ok  MENTION found=3 expected=3 app/src/main/java/com/zegoggles/smssync/App.java
+ok  MENTION found=3 expected=3 app/src/main/java/com/zegoggles/smssync/receiver/SmsBroadcastReceiver.java
+ok  MENTION found=1 expected=1 app/src/main/java/com/zegoggles/smssync/scheduler/BackupScheduler.java
+ok  MENTION found=8 expected=8 app/src/test/java/com/zegoggles/smssync/receiver/SmsBroadcastReceiverTest.java
+RESULT mode=start files=308 mismatches=0
+text-start-exit=0
+text-fixed-exit=1
+RESULT mode=fixed files=308 mismatches=18
+RESULT entries=51 naming-the-receiver=0
+baseline-exit=0
+HEAD:app/src/main/AndroidManifest.xml:132:        <receiver android:name=".receiver.SmsBroadcastReceiver"
+HEAD:app/src/main/AndroidManifest.xml:137:                <action android:name="android.provider.Telephony.SMS_RECEIVED"/>
+HEAD:app/src/main/java/com/zegoggles/smssync/App.java:46:import com.zegoggles.smssync.receiver.SmsBroadcastReceiver;
+HEAD:app/src/main/java/com/zegoggles/smssync/App.java:255:        // U-017: SmsBroadcastReceiver / BootReceiver enable/disable logic simplified:
+HEAD:app/src/main/java/com/zegoggles/smssync/App.java:359:        enableOrDisableComponent(enabled, SmsBroadcastReceiver.class);
+HEAD:app/src/main/java/com/zegoggles/smssync/receiver/SmsBroadcastReceiver.java:44:public class SmsBroadcastReceiver extends BroadcastReceiver {
+HEAD:app/src/main/java/com/zegoggles/smssync/receiver/SmsBroadcastReceiver.java:45:    private static final String SMS_RECEIVED = "android.provider.Telephony.SMS_RECEIVED";
+HEAD:app/src/main/java/com/zegoggles/smssync/receiver/SmsBroadcastReceiver.java:51:        if (SMS_RECEIVED.equals(intent.getAction())) {
+HEAD:app/src/main/java/com/zegoggles/smssync/scheduler/BackupScheduler.java:32: * All call sites (BackupBroadcastReceiver, BootReceiver, SmsBroadcastReceiver,
+HEAD:app/src/test/java/com/zegoggles/smssync/receiver/SmsBroadcastReceiverTest.java:19:public class SmsBroadcastReceiverTest {
+HEAD:app/src/test/java/com/zegoggles/smssync/receiver/SmsBroadcastReceiverTest.java:25:    SmsBroadcastReceiver receiver;
+HEAD:app/src/test/java/com/zegoggles/smssync/receiver/SmsBroadcastReceiverTest.java:30:        receiver = new SmsBroadcastReceiver() {
+HEAD:app/src/test/java/com/zegoggles/smssync/receiver/SmsBroadcastReceiverTest.java:47:        receiver.onReceive(context, new Intent().setAction("android.provider.Telephony.SMS_RECEIVED"));
+HEAD:app/src/test/java/com/zegoggles/smssync/receiver/SmsBroadcastReceiverTest.java:54:        receiver.onReceive(context, new Intent().setAction("android.provider.Telephony.SMS_RECEIVED"));
+HEAD:app/src/test/java/com/zegoggles/smssync/receiver/SmsBroadcastReceiverTest.java:61:        receiver.onReceive(context, new Intent().setAction("android.provider.Telephony.SMS_RECEIVED"));
+HEAD:app/src/test/java/com/zegoggles/smssync/receiver/SmsBroadcastReceiverTest.java:68:        receiver.onReceive(context, new Intent().setAction("android.provider.Telephony.SMS_RECEIVED"));
+HEAD:app/src/test/java/com/zegoggles/smssync/receiver/SmsBroadcastReceiverTest.java:76:        // U-017: isUseOldScheduler() mock removed — SmsBroadcastReceiver no longer checks it.
+references-end
+HEAD:app/src/main/java/com/zegoggles/smssync/App.java:23:import android.content.ComponentName;
+HEAD:app/src/main/java/com/zegoggles/smssync/App.java:368:            new ComponentName(this, component),
+HEAD:app/src/main/java/com/zegoggles/smssync/compat/SmsReceiver.java:5:import android.content.ComponentName;
+HEAD:app/src/main/java/com/zegoggles/smssync/compat/SmsReceiver.java:94:        ComponentName receiver = new ComponentName(context, SmsReceiver.class);
+HEAD:app/src/main/java/com/zegoggles/smssync/compat/SmsReceiver.java:101:        ComponentName receiver = new ComponentName(context, SmsReceiver.class);
+HEAD:app/src/main/java/com/zegoggles/smssync/receiver/SmsBroadcastReceiver.java:19:import android.content.ComponentName;
+registrations-end
+HEAD:app/src/main/java/com/zegoggles/smssync/receiver/SmsBroadcastReceiver.java:60:            getScheduler(context).scheduleIncoming();
+HEAD:app/src/main/java/com/zegoggles/smssync/scheduler/BackupScheduler.java:56:    ScheduledJob scheduleIncoming();
+HEAD:app/src/main/java/com/zegoggles/smssync/scheduler/WorkManagerScheduler.kt:142:    override fun scheduleIncoming(): ScheduledJob? {
+HEAD:app/src/main/java/com/zegoggles/smssync/worker/BackupTriggerWorker.kt:41: * - Stage 2: this worker enqueues the delayed incoming backup via scheduleIncoming()
+HEAD:app/src/main/java/com/zegoggles/smssync/worker/BackupTriggerWorker.kt:60:        // Read for the log line only; scheduleIncoming() reads the preferences itself and decides.
+HEAD:app/src/main/java/com/zegoggles/smssync/worker/BackupTriggerWorker.kt:68:        scheduler.scheduleIncoming()
+incoming-end
+HEAD:app/src/main/AndroidManifest.xml:6
+HEAD:app/src/main/AndroidManifest.xml:20
+913
+4
+533:            includes = ['com.zegoggles.smssync.receiver*']
+534-            limit {
+535-                counter = 'LINE'
+536-                value = 'COVEREDRATIO'
+537-                minimum = 0.50 // MEASURED 53.4%; U-060: 50.0% (29/58); U-071: 69.0% (40/58) — TODO: raise to 70%
+538-            }
+539-        }
+Picked up JAVA_TOOL_OPTIONS:  -Djava.nio.channels.spi.SelectorProvider=sun.nio.ch.WindowsSelectorProvider -Djdk.net.unixdomain.tmpdir=/nonexistent
+No Gradle daemons are running.
+
+Only Daemons for the current Gradle version are displayed. For more on this, please refer to https://docs.gradle.org/9.9.2/userguide/gradle_daemon.html#sec:status in the Gradle documentation.

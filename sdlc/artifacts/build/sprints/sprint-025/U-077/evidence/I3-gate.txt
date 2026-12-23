@@ -1,0 +1,19 @@
+> Task :app:compileDebugKotlin UP-TO-DATE
+> Task :app:compileDebugJavaWithJavac UP-TO-DATE
+> Task :app:compileDebugNavigationResources UP-TO-DATE
+> Task :app:compileReleaseNavigationResources UP-TO-DATE
+> Task :app:assembleDebug
+> Task :app:compileReleaseKotlin
+> Task :app:compileDebugUnitTestKotlin
+> Task :app:compileReleaseJavaWithJavac
+> Task :app:compileDebugUnitTestJavaWithJavac
+> Task :app:testDebugUnitTest
+> Task :app:jacocoTestReport
+> Task :app:jacocoTestCoverageVerification
+> Task :app:compileReleaseArtProfile
+> Task :app:lintVitalAnalyzeRelease
+> Task :app:lintVitalReportRelease UP-TO-DATE
+> Task :app:lintVitalRelease
+> Task :app:assembleRelease
+BUILD SUCCESSFUL in 1m 53s
+exit=0

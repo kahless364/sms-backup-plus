@@ -1,0 +1,7 @@
+CLASS BackupBroadcastReceiver 10/11
+CLASS BootReceiver 8/10
+CLASS PackageReplacedReceiver 1/11
+CLASS SmsBroadcastReceiver 21/26
+PACKAGE receiver 40/58 = 0.6897
+EXPECTED after the deletion (40 - 21) / (58 - 26) = 19/32 = 0.5938
+RESULT mode=start floor=0.50 met spare-lines=3 class-present=True

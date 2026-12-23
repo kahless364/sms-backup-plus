@@ -129,15 +129,6 @@
             tools:replace="android:foregroundServiceType" />
         <!-- U-017: SmsJobService deleted (Firebase JobDispatcher removed). -->
 
-        <receiver android:name=".receiver.SmsBroadcastReceiver"
-                  android:enabled="true"
-                  android:exported="false"
-                  android:permission="android.permission.BROADCAST_SMS">
-            <intent-filter>
-                <action android:name="android.provider.Telephony.SMS_RECEIVED"/>
-            </intent-filter>
-        </receiver>
-
         <receiver android:name=".receiver.BootReceiver"
                   android:enabled="true"
                   android:exported="false">

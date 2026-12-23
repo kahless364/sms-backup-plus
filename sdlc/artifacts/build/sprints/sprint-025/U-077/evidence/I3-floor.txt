@@ -1,0 +1,5 @@
+CLASS BackupBroadcastReceiver 10/11
+CLASS BootReceiver 8/10
+CLASS PackageReplacedReceiver 1/11
+PACKAGE receiver 19/32 = 0.5938
+RESULT mode=fixed floor=0.50 met spare-lines=3 class-present=False

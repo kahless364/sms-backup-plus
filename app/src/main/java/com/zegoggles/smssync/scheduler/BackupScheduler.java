@@ -29,7 +29,7 @@ import com.zegoggles.smssync.service.BackupType;
  * here. Android-specific construction lives entirely in the adapters
  * ({@code WorkManagerScheduler}).
  * <p>
- * All call sites (BackupBroadcastReceiver, BootReceiver, SmsBroadcastReceiver,
+ * All call sites (BackupBroadcastReceiver, BootReceiver,
  * SmsBackupService, App) are routed through this port.
  * U-017: binding flipped from LegacyScheduler to WorkManagerScheduler (Gate G3).
  * <p>

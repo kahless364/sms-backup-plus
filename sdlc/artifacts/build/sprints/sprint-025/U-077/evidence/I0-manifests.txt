@@ -1,0 +1,45 @@
+ok  I0-merged-debug.xml lines-with-the-class found=1 expected=1
+ok  I0-merged-debug.xml lines-with-SMS_RECEIVED found=1 expected=1
+ok  I0-merged-debug.xml RECEIVE_SMS found=1 expected=1
+ok  I0-merged-debug.xml receivers-of-the-app found=6 expected=6
+ok  I0-merged-debug.xml receiver.BootReceiver found=[('android.intent.action.BOOT_COMPLETED', 'false', None)] expected=[('android.intent.action.BOOT_COMPLETED', 'false', None)]
+ok  I0-merged-debug.xml receiver.PackageReplacedReceiver found=[('android.intent.action.MY_PACKAGE_REPLACED', 'false', None)] expected=[('android.intent.action.MY_PACKAGE_REPLACED', 'false', None)]
+ok  I0-merged-debug.xml receiver.BackupBroadcastReceiver found=[('com.zegoggles.smssync.BACKUP', 'true', None)] expected=[('com.zegoggles.smssync.BACKUP', 'true', None)]
+ok  I0-merged-debug.xml compat.SmsReceiver found=[('android.provider.Telephony.SMS_DELIVER', 'true', 'android.permission.BROADCAST_SMS')] expected=[('android.provider.Telephony.SMS_DELIVER', 'true', 'android.permission.BROADCAST_SMS')]
+ok  I0-merged-debug.xml compat.MmsReceiver found=[('android.provider.Telephony.WAP_PUSH_DELIVER', 'true', 'android.permission.BROADCAST_WAP_PUSH')] expected=[('android.provider.Telephony.WAP_PUSH_DELIVER', 'true', 'android.permission.BROADCAST_WAP_PUSH')]
+RESULT mode=start I0-merged-debug.xml mismatches=0
+ok  I0-merged-release.xml lines-with-the-class found=1 expected=1
+ok  I0-merged-release.xml lines-with-SMS_RECEIVED found=1 expected=1
+ok  I0-merged-release.xml RECEIVE_SMS found=1 expected=1
+ok  I0-merged-release.xml receivers-of-the-app found=6 expected=6
+ok  I0-merged-release.xml receiver.BootReceiver found=[('android.intent.action.BOOT_COMPLETED', 'false', None)] expected=[('android.intent.action.BOOT_COMPLETED', 'false', None)]
+ok  I0-merged-release.xml receiver.PackageReplacedReceiver found=[('android.intent.action.MY_PACKAGE_REPLACED', 'false', None)] expected=[('android.intent.action.MY_PACKAGE_REPLACED', 'false', None)]
+ok  I0-merged-release.xml receiver.BackupBroadcastReceiver found=[('com.zegoggles.smssync.BACKUP', 'true', None)] expected=[('com.zegoggles.smssync.BACKUP', 'true', None)]
+ok  I0-merged-release.xml compat.SmsReceiver found=[('android.provider.Telephony.SMS_DELIVER', 'true', 'android.permission.BROADCAST_SMS')] expected=[('android.provider.Telephony.SMS_DELIVER', 'true', 'android.permission.BROADCAST_SMS')]
+ok  I0-merged-release.xml compat.MmsReceiver found=[('android.provider.Telephony.WAP_PUSH_DELIVER', 'true', 'android.permission.BROADCAST_WAP_PUSH')] expected=[('android.provider.Telephony.WAP_PUSH_DELIVER', 'true', 'android.permission.BROADCAST_WAP_PUSH')]
+RESULT mode=start I0-merged-release.xml mismatches=0
+merged-exit=0
+ok  I0-packaged-debug.txt SmsBroadcastReceiver found=1 expected=1
+ok  I0-packaged-debug.txt SMS_RECEIVED found=1 expected=1
+ok  I0-packaged-debug.txt RECEIVE_SMS found=1 expected=1
+ok  I0-packaged-debug.txt SMS_DELIVER found=1 expected=1
+ok  I0-packaged-debug.txt receiver.BootReceiver found=1 expected=1
+ok  I0-packaged-debug.txt receiver.PackageReplacedReceiver found=1 expected=1
+ok  I0-packaged-debug.txt receiver.BackupBroadcastReceiver found=1 expected=1
+ok  I0-packaged-debug.txt compat.SmsReceiver found=1 expected=1
+ok  I0-packaged-debug.txt compat.MmsReceiver found=1 expected=1
+ok  I0-packaged-release.txt SmsBroadcastReceiver found=1 expected=1
+ok  I0-packaged-release.txt SMS_RECEIVED found=1 expected=1
+ok  I0-packaged-release.txt RECEIVE_SMS found=1 expected=1
+ok  I0-packaged-release.txt SMS_DELIVER found=1 expected=1
+ok  I0-packaged-release.txt receiver.BootReceiver found=1 expected=1
+ok  I0-packaged-release.txt receiver.PackageReplacedReceiver found=1 expected=1
+ok  I0-packaged-release.txt receiver.BackupBroadcastReceiver found=1 expected=1
+ok  I0-packaged-release.txt compat.SmsReceiver found=1 expected=1
+ok  I0-packaged-release.txt compat.MmsReceiver found=1 expected=1
+packaged-exit=0
+ok  app-debug.apk dex=23 SmsBroadcastReceiver=True expected=True BootReceiver=True expected=True
+ok  app-release-unsigned.apk dex=1 SmsBroadcastReceiver=True expected=True BootReceiver=True expected=True
+apk-exit=0
+debug class=1 action=1 permission=1
+release class=1 action=1 permission=1
