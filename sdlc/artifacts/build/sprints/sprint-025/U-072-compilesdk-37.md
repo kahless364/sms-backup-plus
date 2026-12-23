@@ -1,6 +1,6 @@
 ---
 type: story
-status: planned
+status: in-progress
 sprint: '025'
 artifact_type: user-story
 priority: high
@@ -48,7 +48,7 @@ pipeline: ''
 domain: modernization
 requirement_source: authored
 alignment_audit: passed
-updated_at: '2026-11-21T10:53:31.998Z'
+updated_at: '2026-12-23T07:32:19.343Z'
 ---
 
 # U-072: Raise compileSdkVersion to 37 (Build Only)
