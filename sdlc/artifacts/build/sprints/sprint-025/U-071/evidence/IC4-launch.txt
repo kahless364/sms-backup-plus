@@ -1,0 +1,59 @@
+U-071 IC-4: launch check of the final build on the Android 16 virtual device (plan section 10.1; increment S2-I15)
+
+Run by the orchestrator on 2026-12-23, 16:08Z to 16:12Z. Text evidence only; raw logs stay in the story's work folder.
+Build: the debug APK of the story's last commit b83a2ba8 (the gate G(14b) and QA's own gate built the same file).
+  sha256 = 69c5d65fee73a6f88518e05fe0f6f399027ca00b2530928cdb84eaebf4682b1f
+  equal to I14b-checks.txt and to I14's value (I14-apk.txt), compared before the installation.
+
+One deviation from the plan's text, by ruling 165 (decision appendix, Record 56):
+  The pre-check found the app's third-party-integration setting on. The plan says to stop and ask the owner (design item PO-3).
+  The owner answered that item on 2026-11-21 (Record 20: on this device the checks may change that setting and put it back).
+  So the setting was switched off in the app's own settings screen before the installation, and switched back on after the
+  log was captured. Against "no preference is changed, nothing is tapped": this one setting was changed and restored, by
+  four taps and two Back presses in the app (main screen > Auto backup settings > the checkbox). Nothing else was changed.
+
+Earlier attempt, same day (Record 54): the check stopped at this pre-check. By the orchestrator's mistake one start of the
+build that was then installed had already run (a warm start; nothing installed, no setting changed, no crash). It is not
+part of this evidence.
+
+1. Devices: the list of virtual devices contains Pixel_9_Pro; no device was running; only Pixel_9_Pro was started.
+2. Identity: one device, emulator-5554; `emu avd name` -> Pixel_9_Pro; ro.build.version.sdk -> 36.
+3. Pre-check (read-only): count of name="third_party_integration" value="true" -> 1.
+   Also read: enable_auto_sync=true, wifi_only=false. Installed: versionCode=1602, versionName=1.6.0-BETA2,
+   lastUpdateTime 2026-12-22 17:04:01 (a build of this branch, made during this story; not a build from before the story).
+   Ruling 165: opened the installed build (Status: ok, LaunchState: WARM, TotalTime: 533), Auto backup settings,
+   tapped the checkbox "3rd party integration": shown unchecked; the file reads third_party_integration=false.
+   Pre-check repeated -> 0. enable_auto_sync and wifi_only unchanged.
+4. Before the installation: versionCode=1602; device time T = 12-23 10:10:29.000 (device clock).
+5. `install -r` of the APK above -> Success. lastUpdateTime 2026-12-23 10:10:36; versionCode=1602 (data kept).
+   The system stopped the old process (3509, "installPackageLI") and at 10:10:37.270 started process 4312 of the new
+   build for the app's own package-replaced receiver.
+6. `am start -W -n com.zegoggles.smssync/.activity.MainActivity` -> Status: ok; LaunchState: WARM; TotalTime: 515; WaitTime: 518.
+   `pidof com.zegoggles.smssync` -> 4312, before and after the start. Focus: MainActivity.
+   Recorded figure, not a criterion: the start was WARM, because the system had already started the new build's process
+   for the receiver. No COLD start was measured and no comparison with an earlier build is made (the plan compares two
+   COLD starts only). So this check says nothing about the start time (plan R27; BUG-037; story U-087).
+7. Log from T to the end of the check (3,253 lines; 644 of process 4312), counts on the app's process / on the whole log:
+     FATAL EXCEPTION                               0 / 0
+     Hilt                                          0 / 0
+     dagger                                        0 / 0
+     IllegalArgumentException                      0 / 0
+     SecurityException                             0 / 0
+     ForegroundServiceStartNotAllowedException     0 / 0
+   What the new build's process logged at its start (10:10:37.8): WorkManager's scheduler created; the two receivers
+   enabled; MY_PACKAGE_REPLACED received, "now installed version: 1602"; the regular backup cancelled and enqueued again
+   (interval 7200 s, network CONNECTED) and the content trigger enqueued; "CredentialMigrationGate: migration gate
+   signalled". On the main screen: state INITIAL, 0 items. No backup started during the check (no service or worker
+   line; the state stayed INITIAL), although the automatic backup is on.
+   Seen and not judged here: six StrictMode notices (DiskWriteViolation, about 200 ms each) from the key store calls of
+   the encrypted settings on the main thread. The debug build logs them; whether earlier builds logged the same was not
+   compared.
+8. After the log capture (ruling 165): Auto backup settings, tapped the checkbox: shown checked; the file reads
+   third_party_integration=true, enable_auto_sync=true, wifi_only=false, as found. The counts of step 7 include this
+   period. `emu kill`; no device listed afterwards.
+
+Result: IC-4 met as the story words it, with the deviation above: the build of the new toolchain installs over the
+configured app, starts, and initialises (the Application and its Hilt component, WorkManager, the scheduler) on
+Android 16, with none of the watched errors.
+Not shown and not claimed: that a backup or a restore completes; scheduling beyond the two enqueue lines; any Android
+level near the floor (API 24); the release build; the start time; behaviour on a physical device.
