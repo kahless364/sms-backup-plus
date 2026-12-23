@@ -1,6 +1,6 @@
 ---
 type: story
-status: planned
+status: in-progress
 sprint: '025'
 artifact_type: user-story
 priority: medium
@@ -48,7 +48,7 @@ title: A backup or restore is never refused at its start; the 300-second retry c
 pipeline: ''
 domain: modernization
 requirement_source: bug:BUG-030
-updated_at: '2026-12-23T00:42:37.421Z'
+updated_at: '2026-12-23T02:22:26.628Z'
 ---
 
 # U-081: A Backup or Restore Is Never Refused at Its Start; the 300-Second Retry Cap Is Applied Only Where a Run Asks for a Retry
@@ -233,6 +233,22 @@ Sprint 025, after U-078 and before U-073 (ruling 93). Order by ruling 119: **U-0
 
 ## Implementation Notes
 <!-- Added by agents during build -->
+
+**Orchestrator notes, 2026-12-22 (ruling 129; decision appendix, Record 37): the plan's six scope concerns are accepted as the planner recommends.**
+
+- **Contract version.** This story is built against CNTR-MODERNIZATION-004 version 5 (change record CR-018, implemented 2026-12-22). Where this story's text cites version 4, read version 5: INV-3, Error Handling, and item K-3 of the list "Code not yet at v5", which this story closes (close-out edit X-4 of CR-018).
+- **A stopped run can still write the cap line.** If the system's stop surfaces as a mail exception at attempt 4 or later, the run writes the cap line and returns a failure that WorkManager ignores. The contract accepts it, and AC-12 forbids the extra call that would prevent it.
+- **At attempt 4 the log says "retrying" and then "backoff cap exceeded"** (AC-6 keeps the first line).
+- **Comments that become imprecise in files this story may not touch** go to story U-083 (the comment block of `WorkManagerScheduler.kt`) and story U-084 (two test files).
+- **Planned size:** 19 new tests in two classes and a file of shared helpers, 17 failure injections (four of them re-runs of earlier stories' injections), 22 Gradle runs, one session.
+
+**Plan gates (2026-12-22): plan review PASS, contract verification PASS, depth check PASS with recommendations, all at iteration 1; Amendment A1 takes every recommendation and observation and changes text and commands only (the five new files, the nine edits and the 17 injection edits are byte-equal to iteration 1).** Binding on the developer in addition to the plan's text:
+
+- **Start:** the commit that closes story U-078. The plan's first step re-checks every old text; a mismatch is a stop for a re-anchoring amendment.
+- **When WorkManager ignores a capped result.** Only if the system's stop came before the run returned. If the mail error came first, the failure is applied and one-time work ends. This can only happen to incoming and regular backups, which have a network constraint.
+- **Who is told.** A capped manual backup or restore shows "Error" on the screen that started it, without the reason; a capped automatic backup is shown nowhere (BUG-032, item 4).
+- **The coverage step** finds the helper by its source file name and stops only if no class of that file is listed. The injection count is 17 plus the number of repeats under the lock-file rule (ruling 118).
+- **Outside this story:** a restore that loses its mail connection part-way skips the remaining messages and reports success (BUG-036). No retry is asked for there, so this story does not change it.
 
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
