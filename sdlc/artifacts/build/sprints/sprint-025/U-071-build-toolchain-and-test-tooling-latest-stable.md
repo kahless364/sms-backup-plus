@@ -57,8 +57,8 @@ pipeline: ''
 domain: modernization
 requirement_source: authored
 alignment_audit: passed
-updated_at: '2026-12-23T05:42:11.305Z'
-current_build_phase: review
+updated_at: '2026-12-23T07:38:39.795Z'
+current_build_phase: implementation
 ---
 
 # U-071: Move the Build Toolchain, the Test Tooling and the CI Action Versions to the Latest Stable Release of Each
@@ -441,6 +441,17 @@ Risks (design Risks 3, 5, 6, 7, 8, 9, 10, 12, 13): (1) the Gradle/AGP/Kotlin set
 - **Coverage of the `activity` package** alternated between 188 and 198 covered lines across the gates (the same ten lines of `MainViewModel` and its collector, covered in one run and not in the next); it never fell below the bound of ruling 142.
 - **Mockito's warning that it attaches its agent to the running JVM** is still in the test output (four JUnit XML files per gate) on Mockito 5.24.0; the plan's search of the gate log cannot see it. The debt remains and is stated in the final lists.
 - **The CI workflow (IC-3):** the local parity runs show that the file parses and that each Gradle task the workflow names exists and is reached on the new toolchain; they ran mostly up to date, and the last clean run of the same tasks is I12's first pass. Hosted CI has not run (no pull request). On a hosted run the `lint` step is expected to fail on the same 33 errors as locally and, without `--continue`, to stop the job before the coverage step: story U-072 is the planned follow-up.
+
+**Amendment A9 (2026-12-23, before the last increment): plan review PASS.** Decision appendix, Record 51 (ruling 156). The planner walked the last increment against the committed evidence and corrected three steps that would have stopped falsely and eight that would have passed blindly. The last increment is two commits (ruling 156): **I14**, the documents, the final gates and checks, which needs no network; and **I14b**, the one complete verification pass with a forced refresh, not before 2026-12-23T15:08:35Z and only in a session whose brief names it. If the repository refuses the pass, only AC-17 (b) and the proof for a cold dependency cache stay open. How the criteria are read at the end:
+
+- **AC-14:** "The JaCoCo class inventory equals the I11 inventory" is read as ruling 154 states it: the 331 classes that carry a line counter are the same, and the 15 classes listed in addition are compiler-generated (synthetic), carry no counter and were in the build before.
+- **AC-16 (c):** One hit is expected beyond the list of the criterion: `OldVersionTestTlsProvider.java:34`, the test helper of commit I7a, which says up to which Robolectric version the older provider was in use.
+- **AC-17 (b):** The one complete writer pass with `--refresh-dependencies` runs after the I14 commit and is committed as I14b, with the full gates run again on its result. It is expected to add exactly two metadata entries that the warm passes could not see (`guava-parent-33.6.0-jre.pom` and `guava-parent-33.7.2-jre.pom`); a pass that adds nothing, leaves one of them out, adds a code artifact or changes an existing checksum is a stop.
+- **AC-20 (b):** At the end of the story the inventory and the coverage are compared with I12, the last increment that changed the build; for the package `activity` the comparison with I0 uses the bound of ruling 142 (not more than ten covered lines below I0's 198), not equality.
+- **AC-20 (d):** Against I0 the report lists 20 more classes and none fewer: five that the Kotlin 2.4.21 compiler generates (ruling 140) and 15 that JaCoCo 0.8.16 no longer leaves out (ruling 154). They are the classes the toolchain itself explains; none has a line counter. `I14-checks.txt` names each with its ruling.
+- **AC-24:** I14 consists of two commits, I14 (documents, final gates and checks) and I14b (the complete verification pass), as I7 consists of I7a and I7.
+- **Hand-overs:** the Mockito self-attach debt goes to story U-073 (the plan's H-15; it is older than this story: the same warning is in the reports of Mockito 5.18.0). To story U-072 (H-6): hosted CI has not run on the new toolchain; when it does, the workflow's first command is expected to fail at `lint` with the same 33 errors as locally and, having no `--continue`, to stop before the coverage step; and, until I14b is committed, a hosted run on a cold cache would stop even earlier, at dependency verification. The launch check on the virtual device (IC-4) is the orchestrator's after the last commit; it is evidence, not a criterion (AC-24).
+- **Open for an owner (plan-review observations, outside AC-16):** `DEVELOPMENT.md` is out of date in more places than this story corrects (JDK 17, AGP 8.x, SDK 29, Build Tools 29.0.2), and no document explains dependency verification or how to add a dependency without a forced refresh; `code-location.md:82` says `:app:lintDebug` fails, which story U-072 makes untrue.
 
 ## Review Findings
 <!-- Summarized from workspace artifacts -->

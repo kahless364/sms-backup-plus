@@ -6,20 +6,145 @@ gate_id: "plan-review"
 checkpoint: plan-gate
 verdict: PASS
 iteration: 3
-amendment: "A8 (re-check, 2026-12-23 UTC, during implementation)"
+amendment: "A9 (re-check, 2026-12-23 UTC, before I14)"
 agent: "Solution Architect (separate instance, plan-review)"
-timestamp: "2026-12-23T05:52:48Z"
+timestamp: "2026-12-23T07:50:10Z"
 artifact_reviewed: "sdlc/artifacts/build/sprints/sprint-025/U-071/plan.md"
-base_commit: "2fe16ee2"
+base_commit: "82d65b4e"
 blockers: 0
-observations: 2
+observations: 4
 ---
 
 # Gate Report: gate-result — U-071
 
 ## Gate: plan-review @ plan-gate
 
-## Verdict: PASS (iteration 3, Amendment A8 re-check)
+## Verdict: PASS (iteration 3, Amendment A9 re-check)
+
+## Summary (Amendment A9)
+
+I reviewed Amendment A9 and every other change of the uncommitted plan (SHA-256 prefix `87b4490a4e1b9d8c`) against HEAD `82d65b4e`. Scope is ruling 73 with the coordinator's additions.
+
+**Result.** I14 can start now; it needs neither the network nor the waiting time. I14b can follow from 2026-12-23T15:08:35Z, when the session's brief names it. I found no path to a second forced-refresh run or to repeating a refused run without the orchestrator's decision, and no final check that passes blindly or stops on something a ruling accepted. No blocker is open; four low observations.
+
+**How I checked.** The tool and the shell functions were extracted from the plan's text. I14's edits and searches ran on a scratch clone of HEAD, the modes of `final_check.py` on the committed evidence and on altered copies. In the work folder I read I12's and the first I7 attempt's reports, and raw logs. No Gradle, no network.
+
+### Checks
+
+**1. The order.**
+- **I14 reads nothing that only the pass produces.** The compiler-warning check was the one such step and is now in I14b. The end proof in step 4 works on I12's file.
+- **I14b is executable in order:** brief line, guard, state before, pass, proof, attribution, state after, enforced run, gate, warnings, final checks, commit.
+- **The guard, on copies of the real log:**
+
+| Log | Result |
+|-----|--------|
+| as it is | refused: no brief line of today |
+| a brief line of today, at 07:47Z | `quiet-NOT-YET earliest=2026-12-23T15:08:35Z` |
+| yesterday's brief line | refused |
+| a start without an end, then a new brief | refused (D114) |
+| a start and an end, brief older than both | refused |
+| the raw log of a pass still there | refused; `again` on that log refuses too |
+
+- **The time limit** opens exactly at 15:08:35Z (15:08:34Z is refused).
+- **After a refusal:** the verification file is restored, the log keeps start, end and contact time, and the session ends. A new attempt needs a new brief. I agree with the planner on what stays open: AC-17 (b) and with it the cold-cache proof (R25). The compiler warnings are then not read again, which is sound: after I12 only comments, documents and the CI file change.
+
+**2. `final_check.py`.** Blob `868d904b0339c7ba3ae607224ea9c283ff282386`; it only reads.
+
+| Mode | Accepted | Stopped (exit 1) |
+|------|----------|------------------|
+| `inventory` | I0 against I12: 5 classes of ruling 140 and 15 of ruling 154, 432 to 452, counters 331 to 331 | a new class with a counter; a 21st without a ruling; a class gone, with or without a counter; a ruled class with a counter, or gone; a changed line total; a counter lost or gained; an empty list |
+| `mockito` | the real 94 reports: 4 with the text; none found beside a control that has it | no text in the control (`BLIND`), also when the text was found; an empty folder |
+| `added` | both known gaps; the same with a further `.pom` or `.module` (`ATTRIBUTE`) | nothing added; one gap left; a `.jar`, `.aar` or `.klib`; a changed checksum; a second checksum; a dropped component; a dropped entry |
+
+- A lost covered line is not this tool's task: `cov-diff` against I12 finds it.
+- **The two known gaps** are exactly the `MISSING` lines of `I12-cold-meta.txt`. `cold_meta.py` against the start commit's file gives the expected `missing=2`, `new-components=185 unread-new=0`; with both entries added, 995 components and `missing=0`.
+- **"More metadata allowed" is tight enough.** It covers new `.pom` and `.module` entries only. A changed or dropped entry is stopped by this tool and by `vm_proof.py`. An added trust rule passes this tool but not `vm_proof.py`, and I14b step d requires both. A second checksum passes `vm_proof.py` but not this tool, nor the `also-trust=0` count.
+
+**3. The expected values, against HEAD.**
+
+| Step | Found |
+|------|-------|
+| 2 a | I12 against itself with the committed tools: `new 0, gone 0`, `inventory-exit=0`, no coverage difference |
+| 2 b | `I12-compare.txt` has eight `vs I0 exit=1` lines: both merged manifests (text equal), `seeds-core`, `usage-core`, both `apk-entries`, `jacoco-inventory.json`, `jacoco-classes.txt` |
+| 2, `activity` | 198 is read from `I0-coverage.txt`; the bound gives 188 |
+| 5 | the sweep on the edited clone gives the seven lines named, with `OldVersionTestTlsProvider.java:34`; AC-22 (a) gives 1, 4, 14, 5; no `org.gradle.java.home` outside documents |
+| 6 | 881 |
+| 7 | 14 subjects; no foreign commit; under (v) `b5bfe97d` alone; the other searches as expected |
+| 7, tests | I7a's six files, each at A8.3's blob, are the only difference under `app/src/test` since the start commit |
+| 8 | 518 files, 518 `OK`, exit 0; one planted path: exit 123 and one line that is not `OK` |
+| I14b h | `coroutineContext` 0 beside 31 warnings (2, 2 and 27) |
+
+- `lastrun` with the corrected pattern finds a `T-4.log`; on the real folder it names `I13-ci-coverage.log`, with `net=ok`. O-50, O-51, O-52 and O-54 are taken.
+
+**4. The edits E14.1 to E14.15.** Every old text occurs exactly once; numstat `9 9`, `8 8`, `3 3`; every changed line of the build files holds a comment. The new texts agree with the build files, with the resolved versions (ASM 9.11.1, Byte Buddy 1.17.7) and with the statements quoted in the compatibility record. No comment that names a replaced toolchain version is left; the measured notes of U-060 and U-061 beside the coverage floors are dated history. Nothing claims that CI has run.
+
+**5. Lists and numbers.**
+- I expanded the file lists: 43 for I14, 21 for I14b.
+- 57 + 14 + 13 + 7 = 91 runs made; 5 for I14 and 3 for I14b make 99, or 100 with a session of its own.
+- D118 and D119 can be reached and end in a stop.
+- H-6 is right about `lint` failing first without `--continue` (see O-55). H-15's four reports are in the log for Mockito 5.24.0 too. H-14 is as reviewed.
+- The hand-off names the last commit, and the APK's hash comes from the last gate, after which nothing is built.
+
+**6. The readings.** None weakens a criterion beyond the rulings.
+
+| Reading | Basis |
+|---------|-------|
+| AC-14 | ruling 154, same conditions |
+| AC-16 (c) | the criterion itself allows "any other hit is explained" |
+| AC-17 (b) | ruling 156; the pass still has to run before the story closes, or the orchestrator rules on the gap (D114) |
+| AC-20 (b) | the criterion asks for the comparison with the previous increment; the bound is ruling 142's and holds for `activity` only |
+| AC-20 (d) | "classes the toolchain itself explains" is the criterion's own exception; rulings 140 and 154 name them |
+| AC-24 | ruling 156 |
+
+Drop the words "(needs A9-R1)" when the texts are copied into the story.
+
+**7.** I0 to I13, 4.M, 4.P and 4.R are unchanged against HEAD's plan. The hygiene scan of the plan is clean.
+
+### Blockers
+
+None.
+
+### Observations
+
+- **O-55 (H-6, until I14b is committed).** A hosted run on a cold cache would stop earlier than `lint`: at dependency verification, for the two missing `guava-parent` files. If I14b stays open, add that sentence to H-6. After I14b the text is right as it stands.
+- **O-56 (two small gaps in I14b's stops).** D119 does not say what happens to the verification file in the tree; D114 does. Add: copy it to the work folder, then `rs gradle/verification-metadata.xml`. Step h expects no `NEW-WARNING`, while CMX's text records one as debt. Since no source changes after I12, treat a new warning there as a stop and report.
+- **O-57 (`DEVELOPMENT.md` is out of date, and H-8 names only part of it).** Besides `:25-30` and `:49`, these are untrue at HEAD: `:5-17` (JDK 17, AGP 8.x), `:19-45` (installing JDK 17), `:56-57` and `:60-63` (SDK 29, Build Tools 29.0.2), and the upgrade history that ends at AGP 8.7.3. This is older than U-071 and outside AC-16, so it does not hold up I14, but it needs an owner. Neither the README, `DEVELOPMENT.md`, `CLAUDE.md` nor the engagement documents say anything about dependency verification or how to add a dependency without a forced refresh.
+- **O-58 (for U-072).** `code-location.md:82` says that `:app:lintDebug` fails. It becomes untrue once U-072 refreshes the baseline, and U-072's AC-12 allows only the `compileSdk / targetSdk` row in that file. U-072's plan should ask for that line as well.
+
+### Lines story U-072 must expect after I14
+
+I14 changes no line number in these files.
+
+| File | Line | Text after I14 |
+|------|------|----------------|
+| `code-location.md` | `:27` | `\| compileSdk / targetSdk \| 35 \|` (unchanged; U-072's row) |
+| | `:25`, `:26`, `:29` | new texts of E14.13 to E14.15; `:29` reads "36.0.0 (AGP 9.5's minimum and default; no `buildToolsVersion` is declared)" |
+| | `:82` | "Known baseline state (U-060): `:app:lintDebug` fails …" (O-58) |
+| `DEVELOPMENT.md` | `:56`, `:57` | `compileSdkVersion` 29 and `targetSdkVersion` 29, untouched by U-071 |
+| `app/build.gradle` | `:21`, `:24`, `:25`, `:26` | `compileSdkVersion 35`, `minSdkVersion 24`, `targetSdkVersion 35`, `versionCode 1602` |
+| | `:153` | comment "2.9.1 is compatible with compileSdk 35 + minSdk 24" |
+| `.github/workflows/ci.yml` | `:28`, `:29`, `:31` | comment "AGP 9.5 needs Build Tools 36.0.0 …", the step's name, the `sdkmanager` command; one line later than U-072's story says, since I13 |
+| `robolectric.properties` | `:1-8` | unchanged: the comment still says that `sdk=29` matches `compileSdkVersion` |
+
+### Not checked
+
+I14 and I14b themselves; whether the pass adds exactly the two files (derived from cached POMs, as the plan says); the Gradle and AGP statements on the vendors' pages (taken from the compatibility record); `app/build`; any device.
+
+## Phase Completion Report (Amendment A9)
+
+---
+story_id: "U-071"
+phase: "plan-gate/plan-review"
+verdict: "PASS"
+artifact_path: "sdlc/artifacts/build/sprints/sprint-025/U-071/plan-review.md"
+story_status: "in-progress"
+current_build_phase: "implementation"
+errors: []
+---
+
+# Amendment A8 record (superseded by the Amendment A9 re-check above)
+
+## Verdict: PASS (iteration 3, Amendment A8 re-check, superseded)
 
 ## Summary (Amendment A8)
 
@@ -116,7 +241,7 @@ None.
 
 The Robolectric runner; Temurin; the case `PinnedCertificateSocketFactoryExpiryTest` with the edited fixture; the planner's four further mutations (I ran one of them, the default handling on the direct shape only: 10 failures, as stated); any device; `app/build`; the raw logs in the work folder.
 
-## Phase Completion Report (Amendment A8)
+## Phase Completion Report (Amendment A8, superseded)
 
 ---
 story_id: "U-071"
