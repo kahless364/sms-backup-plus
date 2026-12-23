@@ -1,0 +1,239 @@
+---
+type: bug
+status: ready
+artifact_type: bug
+severity: low
+priority: medium
+complexity: medium
+parallel_eligible: true
+iteration: 1
+requirements:
+  - REQ-MODERNIZATION-015
+design_docs: []
+integration_contracts: []
+dependencies: []
+related_items:
+  - U-071
+  - U-072
+  - U-073
+  - BUG-037
+  - BUG-038
+  - CNTR-MODERNIZATION-001
+platforms: []
+tags:
+  - build
+  - tests
+  - coverage
+  - ci
+  - tls
+  - review-findings
+id: BUG-039
+title: Build and test debts handed over by story U-071
+domain: build
+origin: code-review
+updated_at: '2026-12-23T09:39:17.799Z'
+---
+
+# BUG-039: Build and test debts handed over by story U-071
+
+## Description
+
+Story U-071 (the toolchain raise) passed its code review, security review and QA with findings and handed over debts that were recorded only in its own files (`qa-results.md`, Q-2). They are collected here. None is a known fault of the app. Line numbers are those of HEAD. Each item says what is established, what is inferred and what is not verified.
+
+### Item 1: eight Groovy assignments of the form `name value` stop working in Gradle 10
+
+- **Place:** `build.gradle:35` (`maven { url … }`); `app/build.gradle:20` (`namespace`), `:44` (`buildConfig`), `:55` (`signingConfig`), `:67` (`warningsAsErrors`), `:68` (`baseline`); `k9mail-vendored/build.gradle:51` (`namespace`), `:91` (`abortOnError`).
+- **What is wrong:** Gradle reports them as deprecated and "scheduled to be removed in Gradle 10"; they need `name = value`.
+- **Why it matters:** the build will not configure on Gradle 10. It is the only deprecation in the final gate that breaks the build scripts at that version (plan H-18; `review-code.md`, R-7). Established by the gate log (QA counted eight); not tried on Gradle 10.
+- **Done when:** a gate run with `--warning-mode all` prints none of the eight.
+- **Proposed owner:** the story that raises Gradle to 10, or U-073 if it edits these files anyway.
+
+### Item 2: `auto-service` is a test annotation processor that no source uses
+
+- **Place:** `app/build.gradle:166` (`testAnnotationProcessor 'com.google.auto.service:auto-service:1.1.1'`).
+- **What is wrong:** `@AutoService` occurs in no source (`git grep` at HEAD outside `sdlc/`: no hit).
+- **Why it matters:** an unused dependency has to be raised and verified each time (`review-code.md`, R-8).
+- **Done when:** the line is removed and the full gate passes with the same case list. Its entries in the verification file may stay.
+- **Proposed owner:** U-073 (plan H-19).
+
+### Item 3: coverage of five lines in `CredentialMigrationGate.java` changes between runs of the same tree
+
+- **Place:** `app/src/main/java/com/zegoggles/smssync/preferences/CredentialMigrationGate.java:157`, `:164`, `:165`, `:172`, `:173`: what runs after a caller has found the gate not yet open. Its test is `app/src/test/java/com/zegoggles/smssync/preferences/CredentialMigrationGateTest.java`.
+- **What is wrong (established):** two runs of the same tree covered 443 and 448 of 547 lines in the `preferences` package (`qa-results.md`, Q-1).
+- **Cause (inferred, not proven):** thread timing in the test: a consumer thread sometimes reaches the gate after it has been opened.
+- **Why it matters:** a comparison of coverage between two runs reports a fall that is no change. Ruling 164 accepts exactly these five lines for U-071's complete pass only. The floor is far away (0.65; 0.8099 in the lower run).
+- **Done when:** the cause is established and the test covers the five lines in every run, or the reason why it cannot is recorded. QA's suggestion: a test that waits for the consumer to be inside the gate.
+- **Proposed owner:** no source names one. Suggested: U-073.
+
+### Item 4: the `activity` package's coverage alternates between 188 and 198 lines
+
+- **Place:** ten lines of `app/src/main/java/com/zegoggles/smssync/activity/MainViewModel.kt` (`:203-206`, `:209`, `:213`, `:246`, `:255`, `:256`, `:266`), with its collector `MainViewModel$observeBackupWork$1$1`.
+- **What the evidence shows (established):** of 1,008 lines, I0 to I3 cover 198; I4 188; I5 198; I6 196; I7 188; I7a to I9 198; I10 197; I11 to the commit "I14 fix" 198 (`evidence/I*-jacoco-packages.txt`). The lines that differ are among the ten named (implementation log, I4, I5, I6, I7, I10, I11 entries). Totals never change.
+- **Cause (inferred, not proven):** timing: whether the collector runs before the test ends (`review-code.md`, section 7).
+- **Why it matters:** every strict comparison trips on it, and U-071 needed two rulings: 131 (up to ten lines in this package are noise) and 142 (but never more than ten below the baseline). The floor is far away (0.10; 97 spare lines at 198).
+- **Done when:** a test waits for the collector and the ten lines are covered in every run, or the reason why that cannot be done is recorded.
+- **Proposed owner:** no source names one. Suggested: with item 3.
+
+### Item 5: the test helper `WorkerLogsKt` moved from 7 to 5 covered branches of 8
+
+- **Place:** `app/src/test/java/com/zegoggles/smssync/service/WorkerLogs.kt:15`.
+- **What is observed (established):** every report from I0 to I11 reads 7 of 8 branches; at the JaCoCo increment (I12) it reads 5 of 8, instructions 31 of 35 instead of 33. Lines stay 3 of 3 (implementation log, I12 entries).
+- **Cause (inferred, not tested):** timing, not JaCoCo: the two lost branches are the "true" side of the `startsWith` filter, which runs only if the credential migration's background thread writes its warning inside a test's window. No further run was made to see whether 7 comes back.
+- **Why it matters:** little: no row or floor reads branches. It is the same kind of timing dependence as items 3 and 4, from the same background migration as item 3 (the last point is inferred).
+- **Done when:** the cause is confirmed by runs, or a test makes the filter's both sides run every time.
+- **Proposed owner:** no source names one. Suggested: with item 3.
+
+### Item 6: hosted CI, for the item that opens the first pull request
+
+No pull request has been opened, by the product owner's decision of 2026-12-22 (decision appendix, Record 26), so **this item needs the product owner.** Hosted CI has not run on the new toolchain.
+
+- **First stop (established from the files; the run itself not made):** `gradle/verification-metadata.xml:1347-1354` lists `aapt2` 9.5.2 for Windows only, and the runner is `ubuntu-22.04` (`.github/workflows/ci.yml:13`). The first hosted run is expected to stop at dependency verification (plan H-6; `review-code.md`, R-1; `review-security.md`, SR-5).
+  - **How to add the entry:** by the owner's rule of 2026-12-22: compare the Linux jar's checksum with the value Google's repository publishes, then add it, additions only, in a commit of its own. A new plugin version needs a new entry each time.
+  - **How not:** not by switching verification off, not by trusting the group, not by writing or regenerating the file in CI.
+  - **A way, untested** (story U-072's plan, A1.4): in a scratch copy, one writer run without a forced refresh with `-Pandroid.aapt2Platform=linux` on a task that needs `aapt2`; accept only if exactly `aapt2-9.5.2-16666295-linux.jar` is added.
+- **Second stop:** `lint`, with the 33 known errors (`ci.yml:50`, no `--continue`). Story U-072 refreshes the lint baseline. After that, run both workflow commands once from a clean tree without `--continue`.
+- **Unproven until a hosted run** (`review-code.md`, R-12): the Windows-only selector class in `org.gradle.jvmargs` (`gradle.properties:20`) with the full Android build on Linux; the three action majors (checkout v7, setup-java v6, cache v6; `ci.yml:17`, `:23`, `:34`, `:42`); the `sdkmanager` step (`ci.yml:29-31`).
+- **To decide in the same item** (security review):
+  - the actions are pinned by major tag, which their publisher can move (SR-3);
+  - the workflow has no `permissions:` key, so the token has the repository's default rights; proposed: `permissions: contents: read` (SR-3);
+  - the cache key leaves out `gradle/verification-metadata.xml`, and the caches hold the unpacked Gradle distribution (`ci.yml:33-47`) (SR-4). This is older than U-071.
+- **Done when:** a hosted run on a cold cache passes, and the three decisions are recorded.
+- **Proposed owner:** the item that opens the first pull request; the lint part U-072.
+
+### Item 7: the TLS tests' other injections were not repeated on the new provider
+
+- **Place:** the TLS tests under `app/src/test/java/com/zegoggles/smssync/mail/`, run on Robolectric 4.18.1 with Conscrypt 2.8.0.
+- **What is missing:** U-071 repeated the failure injections for protocols and cipher suites only. Those for trust, host name, pin and expiry were last made in U-063 to U-065 on Conscrypt 2.5.2 (`review-security.md`, SR-7).
+- **Why it matters:** not shown that these tests still turn red on the new provider. The risk is small: the tests are unedited, pass, and assert the app's own exception types and texts.
+- **Done when:** one injection each for trust, host name, pin and expiry turns the tests red that the earlier mutation logs name, and the source is restored and shown to be so.
+- **Proposed owner:** U-073, or the library swap if it comes first (plan H-20).
+
+### Item 8: the device check of the TLS floor
+
+- **Place:** the app's two socket factories (default and pinned), both shapes (implicit TLS and STARTTLS); CNTR-MODERNIZATION-001.
+- **What is missing:** nobody has read the enabled protocols of the app's own sockets on a device since the floor was added (`review-security.md`, SR-2 and "Residual risk").
+- **The check** (plan H-14, as reworded): on an **Android 11 (API 30)** virtual device, `getEnabledProtocols()` on all four sockets gives exactly TLS 1.2 and TLS 1.3. **Control, same device, same run:** a socket of the platform's default factory lists TLS 1.0 and 1.1 as well; if it does not, the check is not counted. A refused TLS 1.1 handshake alone does not show the floor: it is refused with the floor removed too, because the allowed cipher list has no suite for TLS 1.1.
+- **What it needs:** a small test that runs on the device (the repository has none) and a new virtual device; no account, no message, no server. The Android 11 system image is already installed (plan, H-14, seen 2026-12-23).
+- **Why it matters:** Android 11 is the oldest version the owner's phones run, and its platform still switches the two old versions on.
+- **Done when:** the check and its control are run and recorded.
+- **Proposed owner:** U-073, or the library swap.
+
+### Item 9: Mockito attaches its agent to the running JVM
+
+- **Place:** the unit-test task in `app/build.gradle`; `testImplementation 'org.mockito:mockito-core:5.24.0'` at `:163`.
+- **What is observed (established):** four JUnit XML files of a full run hold the text "Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK." The same on 5.18.0 as on 5.24.0, so older than U-071. The gate log does not show it. At I11 the four were the reports of `MainViewModelTest`, `TokenRefresherTest`, `CalendarAccessorPost40Test` and `ContactAccessorTest`.
+- **Why it matters:** nothing fails on JDK 25; a later JDK that forbids the attach would break these tests.
+- **The fix:** a `-javaagent` argument for the unit-test task that points to the resolved `mockito-core` jar (that Mockito documents this form is recalled, not looked up).
+- **Done when:** a search of **all** `TEST-*.xml` files finds the text no more, and the same search still finds it in a report that has it.
+- **Proposed owner:** U-073 (plan H-15; ruling 156).
+
+## Steps to Reproduce
+
+1. Item 1: run the gate with `--warning-mode all` and read the deprecations.
+2. Items 3 to 5: run the unit tests with the JaCoCo report several times on one tree and compare. The change does not appear on demand.
+3. Item 9: run the unit tests and search all `TEST-*.xml` files for "self-attaching".
+4. Items 2, 6, 7 and 8 are visible in the files named or are checks not yet made.
+
+## Expected Behavior
+
+The build configures on the next Gradle major version, declares no unused dependency, gives the same coverage for the same tree, passes on a hosted runner, and its TLS protections are shown both by the tests and on a device.
+
+## Actual Behavior
+
+As described per item.
+
+## Evidence
+
+- `sdlc/artifacts/build/sprints/sprint-025/U-071/plan.md`: section 8 (H-6, H-14, H-15, H-18 to H-20), A11.
+- The same folder: `review-code.md` (R-1, R-7, R-8, R-12, section 7), `review-security.md` (SR-2 to SR-5, SR-7), `qa-results.md` (Q-1, Q-2, "Open Items and Debts"), `implementation-log.md` (I4 to I14 fix), `evidence/I*-jacoco-packages.txt`.
+- Decision appendix (`sdlc/artifacts/build/feasibility/U-062/thunderbird-mail-libraries-feasibility-analysis.md`): rulings 131, 142, 156, 164.
+
+## Acceptance Criteria
+
+The "Done when" line of each item is its criterion; the story that takes an item carries it over.
+
+- [ ] AC-1 (item 1): no such deprecation is printed.
+- [ ] AC-2 (item 2): the line is gone, same case list.
+- [ ] AC-3 (items 3 to 5): the figures are the same in repeated runs of one tree, or the reason is recorded.
+- [ ] AC-4 (item 6): a hosted run passes on a cold cache; verification is not weakened; the three decisions are recorded.
+- [ ] AC-5 (item 7): the four injections turn their tests red.
+- [ ] AC-6 (item 8): the device check and its control are recorded.
+- [ ] AC-7 (item 9): the warning is in no `TEST-*.xml` file.
+- [ ] AC-8: existing tests pass, no coverage floor is lowered, no check is switched off.
+
+### Integration Criteria (if fix modifies component boundaries)
+
+- [ ] IC-1: none expected; no component boundary changes.
+
+## Impact Analysis
+
+Build scripts, test code, the CI workflow and the verification file. No item needs a change of the app's code. Item 6 changes what runs on a hosted runner; items 7 and 8 change nothing that ships.
+
+## Suggested Approach
+
+Advisory. Carry each item with the story named under "Where the items go". Items 3 to 5 are best taken together, since all three look like timing in tests.
+
+## Affected Code
+
+| File | Current Behavior | Change |
+|------|-----------------|--------|
+| `build.gradle`, `app/build.gradle`, `k9mail-vendored/build.gradle` | Items 1, 2, 9 | `name = value`; remove the processor; add the agent argument |
+| `CredentialMigrationGateTest.java`, `MainViewModelTest.kt`, `WorkerLogs.kt` | Coverage depends on timing | Tests wait for what they cover |
+| `.github/workflows/ci.yml`, `gradle/verification-metadata.xml` | Item 6 | Linux entry; permissions, pins and cache key as decided |
+| A new on-device test | None exists | Item 8 |
+
+## Existing Behavior to Preserve
+
+- The TLS floor, the cipher list and the trust, host-name and pin checks, and the tests that guard them.
+- Dependency verification stays on, and its file changes by additions only.
+- The coverage floors.
+
+## Verification Steps
+
+Written with the story that takes each item.
+
+## Root Cause Analysis
+
+Items 1, 2, 6 and 9 are older than U-071 or follow from the versions as they are. For items 3 to 5 the cause is inferred, as said per item. Items 7 and 8 are checks not made, not defects shown.
+
+## Technical Context
+
+- Gradle 9.9.2, AGP 9.5.2, JDK 25, Robolectric 4.18.1 with Conscrypt 2.8.0, Mockito 5.24.0, JaCoCo 0.8.16.
+
+## Supporting Documentation
+
+- Story U-071; CNTR-MODERNIZATION-001 (TLS socket factories); REQ-MODERNIZATION-015.
+
+## Implementation Notes
+<!-- Added by agents during build -->
+
+## Review Findings
+<!-- Summarized from workspace artifacts -->
+
+## Notes
+
+- Severity low: no fault of the app is known; these are risks for later raises, for the first hosted run and for the strength of the checks.
+
+### Where the items go
+
+| Item | Owner as the sources propose it |
+|------|---------------------------------|
+| 1 Gradle 10 assignments | the Gradle 10 story, or U-073 if it edits these files |
+| 2 `auto-service` | U-073 |
+| 3 `preferences` coverage | none named (ruling 164 records it as a debt); suggested U-073 |
+| 4 `activity` coverage | none named; suggested with item 3 |
+| 5 `WorkerLogsKt` branches | none named; suggested with item 3 |
+| 6 hosted CI | the item that opens the first pull request (needs the product owner); the lint part U-072 |
+| 7 TLS injections | U-073, or the library swap |
+| 8 TLS device check | U-073, or the library swap |
+| 9 Mockito agent | U-073 (ruling 156) |
+
+Items 7 to 9 are recorded here so that they are not lost, and are carried by the named story when it is planned.
+
+**Scope concern:** story U-073 as written does not cover these. Its AC-22 limits `app/build.gradle` to the ten library lines and their comments, with no toolchain line, and it mentions neither the TLS check nor Mockito's agent. Taking items 1, 2 or 9, or items 7 and 8, needs an addition to that story or a story of their own.
+
+### Not verified
+
+- A hosted run; a build on Gradle 10; any TLS behaviour on a device.
+- The causes of items 3, 4 and 5.
+- The comparison of the 346 added checksums with published values is not part of this record: it is the orchestrator's (plan H-21), and by Record 54 its first part is done.
