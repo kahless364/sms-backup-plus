@@ -1,0 +1,8 @@
+FAIL BackupWorkerRetryCapTest.ownRetry_withinCap_retries_p1 [com.google.common.truth.Platform$ComparisonFailureWithFacts] com.google.common.truth.Platform$ComparisonFailureWithFacts: end of the run at attempt 3 / expected: retry / but was : failure(backoff_cap_exceeded)
+FAIL BackupWorkerRetryCapTest.ownRetry_withinCap_retries_p2 [com.google.common.truth.Platform$ComparisonFailureWithFacts] com.google.common.truth.Platform$ComparisonFailureWithFacts: end of the run at attempt 3 / expected: retry / but was : failure(backoff_cap_exceeded)
+FAIL RestoreWorkerRetryCapTest.ownRetry_withinCap_retries_p3 [com.google.common.truth.Platform$ComparisonFailureWithFacts] com.google.common.truth.Platform$ComparisonFailureWithFacts: end of the run at attempt 3 / expected: retry / but was : failure(backoff_cap_exceeded)
+FAIL RestoreWorkerRetryCapTest.ownRetry_withinCap_retries_p4 [com.google.common.truth.Platform$ComparisonFailureWithFacts] com.google.common.truth.Platform$ComparisonFailureWithFacts: end of the run at attempt 3 / expected: retry / but was : failure(backoff_cap_exceeded)
+FAIL BackupWorkerTest.inv3_backoffCap_atAttempt3_doesNotCapYet [com.google.common.truth.AssertionErrorWithFacts] com.google.common.truth.AssertionErrorWithFacts: expected not to be: backoff_cap_exceeded
+FAIL RestoreWorkerTest.inv3_backoffCap_atAttempt3_doesNotCapYet [com.google.common.truth.AssertionErrorWithFacts] com.google.common.truth.AssertionErrorWithFacts: expected not to be: backoff_cap_exceeded
+RESULT run=M-R8 cases=77 failed=6 expected=6 matches
+cases-exit=0

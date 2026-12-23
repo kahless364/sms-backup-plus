@@ -147,15 +147,7 @@ class RestoreWorker @AssistedInject constructor(
         // user left; the restore then continues without the notification (WorkerForeground.kt).
         setForegroundOrContinue(createRestoreForegroundInfo(), TAG, "RestoreWorker")
 
-        // INV-3 backoff cap: cap effective retry delay at 300s (same logic as BackupWorker)
         val runAttempt = runAttemptCount
-        if (runAttempt > 0) {
-            val effectiveDelaySecs = WorkManagerScheduler.BACKOFF_INITIAL_SECS shl runAttempt
-            if (effectiveDelaySecs > WorkManagerScheduler.BACKOFF_MAX_SECS) {
-                Log.w(TAG, "RestoreWorker: backoff cap exceeded at attempt $runAttempt; returning failure")
-                return Result.failure(workDataOf(KEY_FAILURE_REASON to "backoff_cap_exceeded"))
-            }
-        }
 
         val ctx = applicationContext
         // U-024: preferences, authPreferences are now @AssistedInject-injected fields.
@@ -194,7 +186,7 @@ class RestoreWorker @AssistedInject constructor(
         } catch (e: MailException) {
             // U-026: MailException replaces MessagingException
             Log.w(TAG, "RestoreWorker: MailException — retrying", e)
-            Result.retry()
+            retryOrGiveUp(TAG, "RestoreWorker")
         } catch (e: Exception) {
             rethrowIfCancelled(e, TAG, "RestoreWorker", logCancel = true)
             Log.e(TAG, "RestoreWorker: unrecoverable error", e)
@@ -269,7 +261,7 @@ class RestoreWorker @AssistedInject constructor(
             // U-026: MailException replaces k-9 MessagingException
             Log.e(TAG, "RestoreWorker: MailException", e)
             updateAllThreadsIfAnySmsRestored(ctx)
-            return Result.retry()
+            return retryOrGiveUp(TAG, "RestoreWorker")
         } catch (e: IllegalStateException) {
             rethrowIfCancelled(e, TAG, "RestoreWorker.executeRestore")
             Log.e(TAG, "RestoreWorker: IllegalStateException (possible memory)", e)

@@ -1,0 +1,3 @@
+FAIL BackupWorkerIntegrationTest.doWork_backoffCapExceeded_returnsFailureWithReason [com.google.common.truth.AssertionErrorWithFacts] com.google.common.truth.AssertionErrorWithFacts: value of            : runBlocking$default(...) / expected instance of: androidx.work.ListenableWorker.Result.Failure / but was instance of : androidx.work.ListenableWorker.Result.Success / with value          : Success {mOutputData=Data {backed_up : 0
+RESULT run=OLD cases=27 failed=1 expected=1 matches
+cases-exit=0

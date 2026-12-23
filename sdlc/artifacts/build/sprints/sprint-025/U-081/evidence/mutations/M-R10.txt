@@ -1,0 +1,3 @@
+FAIL BackupWorkerRetryCapTest.cancelledRun_atAttempt4_endsCancelled [com.google.common.truth.Platform$ComparisonFailureWithFacts] com.google.common.truth.Platform$ComparisonFailureWithFacts: end of the run at attempt 4 / expected: cancelled / but was : failure(backoff_cap_exceeded)
+RESULT run=M-R10 cases=77 failed=1 expected=1 matches
+cases-exit=0

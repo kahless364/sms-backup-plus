@@ -44,7 +44,6 @@ import com.zegoggles.smssync.mail.transport.XOAuth2FailedException
 import com.zegoggles.smssync.preferences.AuthPreferences
 import com.zegoggles.smssync.preferences.DataTypePreferences
 import com.zegoggles.smssync.preferences.Preferences
-import com.zegoggles.smssync.scheduler.WorkManagerScheduler
 import com.zegoggles.smssync.service.exception.RequiresLoginException
 import androidx.work.ListenableWorker
 import androidx.work.WorkerFactory
@@ -75,9 +74,9 @@ import kotlinx.coroutines.currentCoroutineContext
  * replacing the Otto App.post(BackupState) path (AC-6).
  *
  * INV-3 backoff cap: WorkManager's MAX_BACKOFF_MILLIS is ~5 hours. Per CNTR-MODERNIZATION-004
- * §INV-3, the 300s cap is enforced at the worker: once effective exponential backoff would
- * exceed [WorkManagerScheduler.BACKOFF_MAX_SECS], worker returns Result.failure().
- * Effective delay at attempt N = BACKOFF_INITIAL_SECS * 2^N. Cap exceeded when N >= 4
+ * §INV-3 (v5), the 300s cap is applied where a run asks for a retry and never refuses a start:
+ * [retryOrGiveUp] (WorkerRetry.kt) returns the retry, or Result.failure() when WorkManager would
+ * delay it by more than 300s. The delay after attempt N is 30s * 2^N, so that is from N = 4 on
  * (30 * 16 = 480 > 300).
  *
  * U-024: Annotated @HiltWorker with @AssistedInject constructor. @Assisted Context and
@@ -127,19 +126,7 @@ class BackupWorker @AssistedInject constructor(
             setForegroundOrContinue(createBackupForegroundInfo(), TAG, "BackupWorker")
         }
 
-        // INV-3 backoff cap: cap effective retry delay at 300s.
-        // At attempt N, effective delay = 30 * 2^N seconds.
-        // N=0: 30s, N=1: 60s, N=2: 120s, N=3: 240s, N=4: 480s → cap exceeded.
         val runAttempt = runAttemptCount
-        if (runAttempt > 0) {
-            val effectiveDelaySecs = WorkManagerScheduler.BACKOFF_INITIAL_SECS shl runAttempt
-            if (effectiveDelaySecs > WorkManagerScheduler.BACKOFF_MAX_SECS) {
-                Log.w(TAG, "BackupWorker: backoff cap exceeded at attempt $runAttempt " +
-                        "(effective=${effectiveDelaySecs}s > max=${WorkManagerScheduler.BACKOFF_MAX_SECS}s); " +
-                        "returning failure to prevent further retries beyond 300s cap")
-                return Result.failure(workDataOf(KEY_FAILURE_REASON to "backoff_cap_exceeded"))
-            }
-        }
 
         val ctx = applicationContext
         // U-024: preferences and authPreferences are now @AssistedInject-injected fields;
@@ -168,7 +155,7 @@ class BackupWorker @AssistedInject constructor(
         } catch (e: MailException) {
             // U-026: MailException replaces MessagingException
             Log.w(TAG, "BackupWorker: MailException — retrying", e)
-            Result.retry()
+            retryOrGiveUp(TAG, "BackupWorker")
         } catch (e: Exception) {
             rethrowIfCancelled(e, TAG, "BackupWorker", logCancel = true)
             Log.e(TAG, "BackupWorker: unrecoverable error", e)
@@ -284,7 +271,7 @@ class BackupWorker @AssistedInject constructor(
         } catch (e: MailException) {
             // U-026: MailException replaces k-9 MessagingException
             Log.w(TAG, "BackupWorker: MailException — retrying", e)
-            Result.retry()
+            retryOrGiveUp(TAG, "BackupWorker")
         } catch (e: SecurityException) {
             Log.w(TAG, "BackupWorker: SecurityException (missing permission)", e)
             Result.failure(workDataOf(KEY_FAILURE_REASON to "missing_permission"))

@@ -1,0 +1,81 @@
+ok  E-1 old found=0 expected=0 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  E-2 old found=0 expected=0 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  E-2 new found=1 expected=1 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  E-3 old found=0 expected=0 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  E-3 new found=1 expected=1 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  E-4 old found=0 expected=0 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  E-4 new found=1 expected=1 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  E-5 old found=0 expected=0 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  E-5 new found=1 expected=1 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  E-6 old found=0 expected=0 app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt
+ok  E-6 new found=1 expected=1 app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt
+ok  E-7 old found=0 expected=0 app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt
+ok  E-7 new found=1 expected=1 app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt
+ok  E-8 old found=0 expected=0 app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt
+ok  E-8 new found=1 expected=1 app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt
+ok  E-9 old found=0 expected=0 app/src/test/java/com/zegoggles/smssync/service/BackupWorkerIntegrationTest.kt
+ok  E-9 new found=1 expected=1 app/src/test/java/com/zegoggles/smssync/service/BackupWorkerIntegrationTest.kt
+ok  retry BW found=0 expected=0 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  retry RW found=0 expected=0 app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt
+ok  reason BW found=0 expected=0 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  reason RW found=0 expected=0 app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt
+ok  key BW found=1 expected=1 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  key RW found=1 expected=1 app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt
+ok  RW import found=1 expected=1 app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt
+ok  start line BW found=1 expected=1 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  start line RW found=1 expected=1 app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt
+ok  mail line BW found=2 expected=2 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  mail line P3 found=1 expected=1 app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt
+ok  mail line P4 found=1 expected=1 app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt
+ok  AC-12 BW found=1 expected=1 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  AC-12 RW found=4 expected=4 app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt
+ok  AC-12 first BW found=1 expected=1 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  AC-12 first RW found=1 expected=1 app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt
+ok  AC-12 ISE RW found=3 expected=3 app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt
+ok  M-1 BW found=1 expected=1 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  M-2 RW found=1 expected=1 app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt
+ok  M-L11 found=1 expected=1 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  M-L20 found=1 expected=1 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  M-L22 found=1 expected=1 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  constant 30 found=1 expected=1 app/src/main/java/com/zegoggles/smssync/scheduler/WorkManagerScheduler.kt
+ok  constant 300 found=1 expected=1 app/src/main/java/com/zegoggles/smssync/scheduler/WorkManagerScheduler.kt
+ok  U-074 helper found=1 expected=1 app/src/main/java/com/zegoggles/smssync/service/WorkerCancellation.kt
+ok  FX harness found=1 expected=1 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt
+ok  FX sms found=1 expected=1 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt
+ok  FX transport found=1 expected=1 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt
+ok  FX hooks found=1 expected=1 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt
+ok  FX items found=1 expected=1 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt
+ok  FX store found=1 expected=1 app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerCheckpointTest.kt
+ok  exists=True expected=True app/src/main/java/com/zegoggles/smssync/service/WorkerRetry.kt
+ok  exists=True expected=True app/src/test/java/com/zegoggles/smssync/service/RetryCapFixtures.kt
+ok  exists=True expected=True app/src/test/java/com/zegoggles/smssync/service/BackupWorkerRetryCapTest.kt
+ok  exists=True expected=True app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerRetryCapTest.kt
+RESULT mode=end mismatches=0
+text-exit=0
+clean=yes
+e59f4e6dd3293c6f49102c95d4c6c0ef01f201a7
+e85596146031b02dabf471fa76d075821ace3616
+ae5fc6aa8ce74874a9f942ea973640f10f9d42c2
+104a39b8e750fcf60e85c371996d24356866a472
+d4650cb79c309de49f1077a4ae1dd150ad376e84
+9fe80a30fa421f6e0549b0509c0b34b037eecdf4
+247b77f7a1b84ad020fdc7e08ac249b326f5f30e
+ M app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ M app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt
+ M app/src/test/java/com/zegoggles/smssync/service/BackupWorkerIntegrationTest.kt
+?? app/src/main/java/com/zegoggles/smssync/service/WorkerRetry.kt
+?? app/src/test/java/com/zegoggles/smssync/service/BackupWorkerRetryCapTest.kt
+?? app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerRetryCapTest.kt
+?? app/src/test/java/com/zegoggles/smssync/service/RetryCapFixtures.kt
+app/src/test/java/com/zegoggles/smssync/service/BackupWorkerIntegrationTest.kt
+changed-tests-end
+must-be-empty-end
+no-commit-end
+app/src/main/java/com/zegoggles/smssync/service/WorkerRetry.kt:27:    if (delaySecs <= WorkManagerScheduler.BACKOFF_MAX_SECS) return ListenableWorker.Result.retry()
+app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt:158:            retryOrGiveUp(TAG, "BackupWorker")
+app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt:274:            retryOrGiveUp(TAG, "BackupWorker")
+app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt:189:            retryOrGiveUp(TAG, "RestoreWorker")
+app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt:264:            return retryOrGiveUp(TAG, "RestoreWorker")
+app/src/main/java/com/zegoggles/smssync/service/WorkerRetry.kt:24:internal fun ListenableWorker.retryOrGiveUp(tag: String, site: String): ListenableWorker.Result {
+ignore-exit=1
+928

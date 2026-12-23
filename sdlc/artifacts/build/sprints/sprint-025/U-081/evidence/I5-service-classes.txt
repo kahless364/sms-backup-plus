@@ -1,0 +1,4 @@
+CLASS com.zegoggles.smssync.service.BackupWorker covered=166 missed=16
+CLASS com.zegoggles.smssync.service.RestoreWorker covered=217 missed=42
+CLASS com.zegoggles.smssync.service.WorkerRetryKt covered=4 missed=0
+PACKAGE com.zegoggles.smssync.service covered=1176 total=1342 ratio=0.8763 percent=87.6 floor=0.85 ruled_floor=0.85

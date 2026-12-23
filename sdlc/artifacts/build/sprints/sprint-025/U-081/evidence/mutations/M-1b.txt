@@ -1,0 +1,6 @@
+FAIL BackupWorkerRetryCapTest.cancelledRun_atAttempt4_endsCancelled [com.google.common.truth.Platform$ComparisonFailureWithFacts] com.google.common.truth.Platform$ComparisonFailureWithFacts: end of the run at attempt 4 / expected: cancelled / but was : success
+FAIL BackupWorkerRetryCapTest.stoppedRun_thenAttempt4_continuesAboveTheWatermark [com.google.common.truth.Platform$ComparisonFailureWithFacts] com.google.common.truth.Platform$ComparisonFailureWithFacts: end of the stopped run / expected: cancelled / but was : success
+FAIL BackupWorkerCancelledRunTest.doWork_cancelledDuringSecondAppend_endsCancelledWithoutErrorLine [com.google.common.truth.AssertionErrorWithFacts] com.google.common.truth.AssertionErrorWithFacts: doWork() ends by throwing a CancellationException / value of            : getThrown() / expected instance of: CancellationException / but was             : null
+FAIL BackupWorkerLoopCancellationTest.backupCursors_cancelledAfterSecondAppend_stopsAtNextPass [com.google.common.truth.Platform$ComparisonFailureWithFacts] com.google.common.truth.Platform$ComparisonFailureWithFacts: expected: 2 / but was : 4
+RESULT run=M-1b cases=77 failed=4 expected=4 matches
+cases-exit=0

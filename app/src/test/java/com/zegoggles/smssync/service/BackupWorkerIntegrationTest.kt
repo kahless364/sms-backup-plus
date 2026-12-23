@@ -167,15 +167,18 @@ class BackupWorkerIntegrationTest {
     // =========================================================================
 
     /**
-     * INV-3: At attempt 4, effective delay = 30 * 2^4 = 480s > 300s.
-     * The worker returns [Result.failure] with reason "backoff_cap_exceeded" without
-     * calling the transport at all.
+     * INV-3: At attempt 4, the delay of a retry = 30 * 2^4 = 480s > 300s.
+     * The run ends in a [MailException], so it asks for a retry, and the worker returns
+     * [Result.failure] with reason "backoff_cap_exceeded" instead of the retry.
      *
-     * Exercises the INV-3 early-return branch in [BackupWorker.doWork].
+     * U-081: exercises the cap at the MailException catch of [BackupWorker.doWork].
      */
     @Test
     fun doWork_backoffCapExceeded_returnsFailureWithReason() {
-        // Transport is irrelevant; cap check runs before any transport call
+        // All backup types off: getEnabledBackupTypes() throws MailException, so the run asks for a retry
+        dataTypePreferences.setBackupEnabled(false, DataType.SMS)
+        dataTypePreferences.setBackupEnabled(false, DataType.MMS)
+        dataTypePreferences.setBackupEnabled(false, DataType.CALLLOG)
         val transport = ThrowingMailTransport()
         val worker = buildWorkerWithTransport(transport, runAttemptCount = 4)
 

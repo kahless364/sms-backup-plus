@@ -1,0 +1,5 @@
+FAIL RestoreWorkerRetryCapTest.ownRetry_beyondCap_fails_p4_attempt4 [com.google.common.truth.Platform$ComparisonFailureWithFacts] com.google.common.truth.Platform$ComparisonFailureWithFacts: checkSettings calls / expected: 1 / but was : 0
+FAIL RestoreWorkerRetryCapTest.start_afterManyAttempts_restores [com.google.common.truth.Platform$ComparisonFailureWithFacts] com.google.common.truth.Platform$ComparisonFailureWithFacts: end of the run at attempt 4 / expected: success / but was : failure(backoff_cap_exceeded)
+FAIL RestoreWorkerRetryCapTest.cancelledRun_atAttempt4_endsCancelled [com.google.common.truth.Platform$ComparisonFailureWithFacts] com.google.common.truth.Platform$ComparisonFailureWithFacts: end of the run at attempt 4 / expected: cancelled / but was : failure(backoff_cap_exceeded)
+RESULT run=M-R2 cases=77 failed=3 expected=3 matches
+cases-exit=0

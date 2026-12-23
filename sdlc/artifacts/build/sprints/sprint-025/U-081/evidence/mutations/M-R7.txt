@@ -1,0 +1,6 @@
+FAIL BackupWorkerRetryCapTest.ownRetry_beyondCap_fails_p2_attempt64 [com.google.common.truth.Platform$ComparisonFailureWithFacts] com.google.common.truth.Platform$ComparisonFailureWithFacts: end of the run at attempt 64 / value of: getEnd() / expected: failure(backoff_cap_exceeded) / but was : retry
+FAIL BackupWorkerRetryCapTest.ownRetry_beyondCap_fails_p1_attempt64 [com.google.common.truth.Platform$ComparisonFailureWithFacts] com.google.common.truth.Platform$ComparisonFailureWithFacts: end of the run at attempt 64 / value of: getEnd() / expected: failure(backoff_cap_exceeded) / but was : retry
+FAIL RestoreWorkerRetryCapTest.ownRetry_beyondCap_fails_p4_attempt64 [com.google.common.truth.Platform$ComparisonFailureWithFacts] com.google.common.truth.Platform$ComparisonFailureWithFacts: end of the run at attempt 64 / value of: getEnd() / expected: failure(backoff_cap_exceeded) / but was : retry
+FAIL RestoreWorkerRetryCapTest.ownRetry_beyondCap_fails_p3_attempt64 [com.google.common.truth.Platform$ComparisonFailureWithFacts] com.google.common.truth.Platform$ComparisonFailureWithFacts: end of the run at attempt 64 / value of: getEnd() / expected: failure(backoff_cap_exceeded) / but was : retry
+RESULT run=M-R7 cases=77 failed=4 expected=4 matches
+cases-exit=0
