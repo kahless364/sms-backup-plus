@@ -1,11 +1,11 @@
 ---
 artifact_type: qa-results
 story_id: "U-071"
-verdict: "PASS"                    # in the sense of the verdict line below
+verdict: "FAIL"                    # gate not passed yet: IC-4 has not been run. No criterion was found violated; see the verdict
 agent: "QA Analyst"
-timestamp: "2026-12-23T09:28:00Z"
+timestamp: "2026-12-23T16:05:00Z"
 ac_total: 24
-ac_passed: 23
+ac_passed: 24
 ac_failed: 0
 tests_run: 881
 tests_passed: 879
@@ -13,16 +13,19 @@ tests_passed: 879
 
 # QA Validation: U-071
 
-## Verdict: PASS for everything verifiable before I14b; AC-17 (b) and IC-4 open
+## Verdict: NOT YET PASSED. All 24 acceptance criteria are met; IC-4, the launch check, is open
 
-Judged at HEAD `d3343493`, start commit `2893e6a0`, on 2026-12-23, 09:14 to 09:28 UTC.
+Final state, judged at HEAD `f7ed4df6` against the start commit `2893e6a0` on 2026-12-23, 15:59 to 16:05 UTC. The first validation (09:14 to 09:28 UTC, HEAD `d3343493`) came before the complete pass; its text stands below, and the criteria tables show the final status.
 
-- 23 of 24 acceptance criteria are met. AC-17 is met except (b), which is open by design until I14b, together with the proof for a cold dependency cache.
-- IC-1 to IC-3 are met. IC-4 is open. IC-5 and IC-6 are not reached.
-- My own gate on the committed tree passes: 881 tests, 0 failures, 0 errors, 2 skipped. The debug APK has the expected SHA-256.
-- **One new finding needs a decision before I14b (Q-1):** five covered lines in the `preferences` package come and go between runs of the same tree. I14b's coverage check has no exception for that package, so it can stop falsely.
+- **Met:** AC-1 to AC-24, IC-1 to IC-3. I14b closes AC-17 (b) and completes AC-24.
+- **Open:** IC-4. It has not been run, so nothing shows that this build installs, starts and initialises Hilt on a device.
+- **Not reached, as the story allows:** IC-5 and IC-6.
+- **My gate on the final state passes:** 881 tests, 0 failures, 0 errors, 2 skipped, every floor held, the expected debug APK.
+- **No defect in the delivered work blocks the story.** The front matter says `FAIL` only because the field knows PASS and FAIL, and an integration criterion of this story is still unverified. Nothing goes back to the developer.
 
-"Evidence" below means a committed file in `evidence/`. "Own run" and "own check" mean I produced the result.
+**Can the story close with IC-4 open? In my view, no.** Either the check runs, or the owner decides to do without it and that decision is recorded. The reasons are in the delta section.
+
+"Evidence" below means a committed file in `evidence/`. "Own run" and "own check" mean I produced the result. "My two gates" are those of the first validation; the gate on the final state is in the delta section.
 
 ## Acceptance Criteria Results
 
@@ -44,21 +47,21 @@ Judged at HEAD `d3343493`, start commit `2893e6a0`, on 2026-12-23, 09:14 to 09:2
 | AC-14 JaCoCo | met, read by ruling 154 | `app/build.gradle:212`. `I11-coverage.txt` and `I12-coverage.txt` are byte-identical. I read the flags of the 15 additional class files in my own build: all 15 synthetic, none with a counter |
 | AC-15 CI workflow | met | `.github/workflows/ci.yml:17`, `:23`, `:34`, `:42` (v7, v6, v6, v6); comments `:19-21`, `:28`; `:31` Build Tools 36.0.0; `:13` runner; `:50`, `:57` commands and `:3-9` triggers unchanged in the diff. Parsed with PyYAML 6.0.2 (own check). Parity: `I13-ci-parity.txt` (`exit=1`, only `:app:lintDebug`), `I13-ci-coverage.txt` (`exit=0`) |
 | AC-16 documentation | met; (b) with ruling 158, (c) with the A9 note | `code-location.md:25`, `:26`, `:29` equal the build files. Own sweep: the seven expected hits and no other. Both build-file edits of I14 are comments only (own check). `.claude/CLAUDE.md` unchanged. No sentence claims a CI run |
-| **AC-17** dependency verification | **(a) and (c) to (i) met; (b) open until I14b** | See "Dependency verification" below. `gradle/verification-metadata.xml:3-10` |
+| AC-17 dependency verification | met; (b) as Amendments A6 and A9 read it, (c) for auto-service by ruling 152 | `gradle/verification-metadata.xml:3-10`. Point by point in the delta section. A build on an empty cache was not made; no criterion asks for it |
 | AC-18 gates | met | Own gate, twice, `exit=0`. `I<k>-gates.txt` for I0 to I14-fix all `exit=0`, 881/0/0/2. Lint recorded at I0, I3, I12. Lint files unchanged. Own `--version`: Gradle 9.9.2, Daemon JVM line cites `gradle/gradle-daemon-jvm.properties` |
 | AC-19 test count | met | Own count: 881 at the start, 881 at HEAD; Gradle's total 881. Case lists are equal at every increment and in both of my gates. No `@Test`, `@Ignore` or `Assume` line was added or removed |
 | AC-20 coverage floors | met; readings A9, A10, rulings 140, 142, 154 | `app/build.gradle:340-592`: 18 rules, patterns and minimums equal at both commits (own parse). Every package at or above its floor in both of my gates. `receiver` 0.6897, `scheduler` 0.7405. See finding Q-1 |
 | AC-21 fitness checks | met; ruling 130 and the accepted differences | See "Behaviour preserved". Compared from my own build, not from the developer's comparison files |
 | AC-22 latest stable, no pre-release | met | Own search: only `app/build.gradle:136` (story S4's) and three comments; no `SNAPSHOT`; no `buildToolsVersion`; JUnit 4.13.2 at `:159` |
 | AC-23 what must not change | met; eight test files as Amendments A8, A10, A11 read it | `git diff --stat` empty for every listed file, `app/src/main` and `k9mail-vendored`. Other than evidence, only listed files changed. The other `sdlc/` files in the range belong to the orchestrator's commits. No foreign commit touches a code path |
-| AC-24 order and attribution | met so far; I14b is still to come | 16 story commits in the planned order, one component each, no merge (own listing with `--numstat` per commit) |
+| AC-24 order and attribution | met; I14 is three commits, as Amendments A10 and A11 read it | 17 story commits in the planned order, `133f4eea` to `b83a2ba8`, no merge, no foreign commit on a code path (own listing) |
 
 | IC | Status | Evidence, and how I checked it |
 |----|--------|--------------------------------|
 | IC-1 versions agree | met | Lines as in AC-9 to AC-14. `I14-deps-releaseRuntime.txt` and `I14-deps-debugUnitTestRuntime.txt`: no module at two versions (own check, 83 and 133 modules) |
 | IC-2 entry points | met | Four of my runs were started from Git Bash with no `JAVA_HOME` and no `MSYS_NO_PATHCONV`. `gradlew:117-127` guarded by cygwin or msys. `org.gradle.java.home` is set in no properties, Gradle, wrapper or CI file (SC-P5) |
 | IC-3 CI tasks and YAML | met, within its limits | As AC-15. The parity runs were mostly up to date, so they show that the tasks exist and are reached |
-| IC-4 launch check | **open (by design)** | Not run; the orchestrator's. Nothing here shows that the app starts on a device |
+| IC-4 launch check | **open** | Not run. It stopped at its pre-check on 2026-12-23; the owner was asked. No `IC4-launch.txt` exists |
 | IC-5 backup and restore on devices | not reached | Needs the product owner. REQ-MODERNIZATION-015 AC-17 is therefore not met yet |
 | IC-6 first hosted CI run | not reached | The owner decided against a pull request for now. REQ-MODERNIZATION-015 AC-18 is therefore not met yet |
 
@@ -150,9 +153,9 @@ The release classpath row compares two committed evidence files; I did not run t
 - The text diff has one `-` line: the root element, whose schema name moved from 1.3 to 1.4. That is Gradle's writer, not an entry.
 - My gates ran with verification enforced and passed, on a warm cache.
 
-**Not proven before I14b:** a build on a cold cache. Two files are known to be missing, `guava-parent-33.6.0-jre.pom` and `guava-parent-33.7.2-jre.pom`; I confirmed that neither is in the file. The tool that found them could not read 282 POMs that were not in the cache (`I12-cold-meta.txt`), so "exactly two" is a forecast.
+*(First validation; the delta section has the final state.)* **Not proven before I14b:** a build on a cold cache. Two files are known to be missing, `guava-parent-33.6.0-jre.pom` and `guava-parent-33.7.2-jre.pom`; I confirmed that neither is in the file. The tool that found them could not read 282 POMs that were not in the cache (`I12-cold-meta.txt`), so "exactly two" is a forecast.
 
-**Open, owner: the orchestrator, after I14b (SR-1, H-21):** the added checksums were not compared with published values.
+*(First validation; since done.)* **Open, owner: the orchestrator, after I14b (SR-1, H-21):** the added checksums were not compared with published values.
 
 ## Lint
 
@@ -184,30 +187,29 @@ No production component is new. The integration points are the build's own.
 |-------------|------------|---------|----------|
 | REQ-MODERNIZATION-015 | AC-1 to AC-4 | yes | AC-2 to AC-5 above |
 | | AC-5 to AC-10 | not this story | story U-068 |
-| | AC-11 | open in part | AC-17 (b), I14b |
+| | AC-11 | yes | AC-17 |
 | | AC-12 to AC-14 | yes | AC-18 to AC-20 |
 | | AC-15 bytecode, AC-16 CI | yes | AC-21, AC-15 |
 | | AC-17 device, AC-18 first CI run | **not met** | IC-5, IC-6: with the product owner, tracked |
-| DES-MODERNIZATION-014, S2 | I0 to I14 | yes, except I14b | AC-24 |
+| DES-MODERNIZATION-014, S2 | I0 to I14 | yes | AC-24 |
 | | I15 device and CI evidence | open | IC-4 to IC-6 |
 
 ## Findings
 
-**Q-1 (Medium, decide before I14b): coverage of `preferences` is not stable between runs of the same tree.**
+**Q-1 (settled by ruling 164; the debt is BUG-039, item 3): coverage of `preferences` is not stable between runs of the same tree.**
 - Run 3 covers 443 of 547 lines; run 5 and every committed gate cover 448. The five lines are `CredentialMigrationGate.java:157`, `:164`, `:165`, `:172`, `:173`, where a thread waits for the credential migration.
 - The class and its test are unchanged in this story, and the APK is byte-identical, so this is not a change in the app. The likely cause is timing: in `CredentialMigrationGateTest` a consumer thread sometimes reaches the gate after it has been opened. I inferred that from the test; I did not prove it.
 - The floor is far away (0.65; 0.8099 in the lower run, 87 lines to spare), so AC-20 holds.
 - **Why it matters now:** plan step I14b (g) requires `cov-diff` against I14 with exit 0. The noise exception of ruling 142 covers `activity` only. I ran the tool on my two reports: it prints `FELL` and exits 1.
 - **Suggested:** rule on these five lines before I14b, and give the test a home in a later story. A test that waits for the consumer to be inside the gate would end it.
 
-**Q-2 (Low): the hand-overs exist only in this story's own files.** I searched the story files of U-072 to U-084 and the bug records for H-6 and H-14 to H-21 and found none. U-072 mentions the Linux `aapt2` entry in its own words (`:275`). The bug for H-17 is not raised yet. They should be copied before U-071 closes.
+**Q-2 (resolved: BUG-037, BUG-038 and BUG-039 now carry them): the hand-overs exist only in this story's own files.** I searched the story files of U-072 to U-084 and the bug records for H-6 and H-14 to H-21 and found none. U-072 mentions the Linux `aapt2` entry in its own words (`:275`). The bug for H-17 is not raised yet. They should be copied before U-071 closes.
 
 ## Open Items and Debts for the Close-out
 
-**Open by design**
-1. AC-17 (b), I14b and the cold-cache proof; not before 15:08 UTC. Then a delta check by QA.
-2. IC-4, launch check: the orchestrator.
-3. IC-5, IC-6: the product owner.
+**Open**
+1. IC-4, launch check: the orchestrator, after the owner's answer.
+2. IC-5, IC-6: the product owner.
 
 **Hand-overs (plan section 8)**
 
@@ -216,14 +218,14 @@ No production component is new. The integration points are the build's own.
 | H-6 | First hosted CI run: Linux `aapt2` entry, then lint; workflow rights and cache keys | the item that opens the first pull request; the lint part U-072 |
 | H-14 | Device check of the TLS floor on Android 11 | U-073 or the library swap |
 | H-15 | Mockito attaches its agent to the running JVM; four XML files in my gate too | U-073 |
-| H-16 | Outdated documents and comments | a documents item, not raised; two rows U-072 |
-| H-17 | Hilt's lost `fastInit` form | a bug with its own story, not raised |
+| H-16 | Outdated documents and comments | BUG-038; two rows U-072 |
+| H-17 | Hilt's lost `fastInit` form | BUG-037, story U-087 |
 | H-18 | Eight Gradle assignments that stop working in Gradle 10; my gate log shows eight | the Gradle 10 story or U-073 |
 | H-19 | Unused `auto-service` | U-073 |
 | H-20 | Failure injections for trust, host name, pin and expiry on Conscrypt 2.8.0 | U-073 or the library swap |
-| H-21 | Added checksums against published values | the orchestrator, after I14b |
+| H-21 | Added checksums against published values | done, `I14b-published-checksums.txt` |
 
-**Other debts:** 31 compiler warnings; the note for CR-014; `activity` coverage alternating by ten lines; Q-1 and Q-2 above.
+**Other debts:** 31 compiler warnings; the note for CR-014. The other hand-overs in the table are items 1, 2 and 6 to 9 of BUG-039; the two places of unstable coverage are its items 3 and 4.
 
 ## What I Did Not Verify
 
@@ -234,24 +236,120 @@ No production component is new. The integration points are the build's own.
 - The plan was read in the parts the criteria need, not in full.
 - The start commit was not rebuilt; its state is known from the `I0-` evidence and from git.
 
+## Delta Validation, 2026-12-23: the complete pass and the checksum comparison
+
+HEAD `f7ed4df6`. New since the first validation: `b83a2ba8` (I14b) and `f7ed4df6` (checksum record). `1093dc21` is unchanged.
+
+### My gate on the final state
+
+One Gradle run, the same command as run 3 (it includes `assembleRelease` and the coverage report), with verification enforced, no refresh and no writer mode. 16:00:34 to 16:02:48 UTC, `exit=0`.
+
+| Check | Result |
+|-------|--------|
+| Tests | 881, 0 failures, 0 errors, 2 skipped (the same two) |
+| Cases | equal to `I0-cases.txt` and `I14b-cases.txt`, result by result |
+| Coverage | class lines and packages equal to `I14b-jacoco-classes.txt` and `I14b-coverage.txt`; all 18 rules held |
+| Q-1 lines | covered this time (`preferences` 448 of 547), so ruling 164 was not needed |
+| Debug APK | `69c5d65fee73a6f88518e05fe0f6f399027ca00b2530928cdb84eaebf4682b1f`, as expected |
+| Release APK (unsigned) | `c2d8c2f8…eb0b`; it names HEAD's commit id, which explains the new hash |
+| Repository contact | no download and no refusal in the log. My search for `403` hit only stack-trace lines `SandboxTestRunner.java:403` |
+
+**One observation, not a finding.** The log holds six Android notices "A resource was acquired … but never released", for WorkManager's in-memory test database opened in `WorkManagerSchedulerTest.setUp`. My two earlier gate logs do not show them, but the test reports of all three runs do, and so does evidence of story U-070. Whether they reach the main log probably depends on when memory is cleaned up. No test is affected.
+
+### AC-17, point by point
+
+| Point | Result | How I checked it |
+|-------|--------|------------------|
+| (a) no leftovers of failed attempts | met | Every added entry is explained by a raise or its closure; the first attempt at I7 left nothing at HEAD |
+| (b) writer passes; one complete pass with a forced refresh | met | `I14-final-writer.txt`: `exit=1`, only `:app:lintDebug` failed. Its effect is visible: it added the two files the warm passes had missed, and `I14-cold-meta.txt` goes from `missing=2` to `missing=0` |
+| (c) additions only | met | Own comparison of the parsed files, below; `I14-final-vm-proof.txt`, `I14b-vm-proof.txt` |
+| (d) additions reviewed by group | met | The log's group reviews. For the two new entries I read the cached POMs: `guava` 33.6.0-jre and 33.7.2-jre each name that `guava-parent` version as parent |
+| (e) release classpath | met | As in the first validation; I14b changes no dependency |
+| (f) enforced run, then full gates on the final file | met | `I14-final-enforced.txt` and `I14b-gates.txt`, both `exit=0`, and my own gate |
+| (g) nothing deleted or regenerated | met | 0 entries gone |
+| (h) end state against the start | met | Configuration block byte-identical; the same two trust patterns; no `also-trust`; every added entry has one SHA-256 of origin "Generated by Gradle" |
+| (i) artifacts outside verification recorded | met | `I7-android-all.txt`, `I1-dist-proof.txt`, the CI and SDK statements in the log |
+
+**My own count of the verification file:**
+
+| Commit | Components | Artifacts |
+|--------|------------|-----------|
+| `2893e6a0` | 808 | 1,468 |
+| `1093dc21` | 993 | 1,814 |
+| `b83a2ba8` and HEAD | 995 | 1,816 |
+
+- From the start to HEAD: **348 added, 0 gone, 0 changed**.
+- From `1093dc21` to HEAD: only the two `guava-parent` `.pom` entries of `b83a2ba8`. Outside `sdlc/` no other file changed.
+
+**The limit that remains.** No build on an empty dependency cache was made. The two known gaps are closed, but the tool still cannot read 282 POMs, and the pass covers Windows files only. The Linux `aapt2` entry is missing (BUG-039, item 6).
+
+### AC-24
+
+17 story commits: I1 to I6, I7a, I7 to I13, then I14 as `d39a5592`, `1093dc21` and `b83a2ba8`. They are in the planned order, with no merge. No other commit in the range touches a file outside `sdlc/`. The eight test files have the blobs of the first validation.
+
+### The checksum record
+
+- **It is what the story's note for AC-17 says** (plan A11.7, point 6): it covers every entry added since `2893e6a0` and states openly that the comparison came after the entries, not before.
+- **The rows match my own count:** 348 rows, all different, and exactly the set of entries I found added. The totals are right: 104 SHA-256 on Google's repository, 136 SHA-256 and 108 SHA-1 on Maven Central.
+- **The pinned side holds:** for all 348 entries the local cache has a file with exactly that SHA-256. The module file of `guava` 33.7.2-jre does name the other path for `guava-33.7.2-android.jar`.
+- **Not checkable offline:** the published values themselves. The record gives `equal` per row, not the values. That half rests on the orchestrator's record.
+- **One wrong figure:** "39 minutes after the complete pass ended". The pass ended at 15:16:51Z, and the queries ran from 15:50:33Z to 15:57:20Z, so 34 to 40 minutes. The security review says the same (SD-1). It changes no result.
+
+### What the I14b log says that the committed evidence does not show
+
+I agree with the code review's D-2: the pass's lint ids and counts are not in the evidence. The last figures a reader can check are those of I13. Lint is recorded, not gated, so no criterion depends on it. Four more points rest on the log alone:
+
+1. That the pass's command carried `--refresh-dependencies`. The evidence file does not show the command; the two entries it found support it.
+2. That it ran once and no repository refused.
+3. The pass's own 881 tests. The gates after it show the same result.
+4. That the SHA-256 of the two new entries equal those of the cached files. I checked this myself, and it holds.
+
+The log also reports a release APK in `app/build` from an unknown build before the session. My first validation left its last build there, which is the likely source.
+
+### IC-4: what is open, and whether the story can wait for it
+
+**What the stopped attempt leaves: nothing that counts for IC-4.** By the orchestrator's account (Record 54), the app was started once, warm, in the build that was already installed. This story's build was not installed, so the start says nothing about it. I found no committed evidence file of the attempt.
+
+**Why I would not close the story without it:**
+- The story lists IC-4 as a criterion of its own, inside the owner's standing permission. "The story does not wait" is said of IC-5 and IC-6 only. The A9 note calls the launch check "evidence, not a criterion", but it reads AC-24 there; it does not withdraw IC-4.
+- It is the only check on a real Android system. Every other result comes from the build or from Robolectric.
+- This story changed what runs at start: Hilt's generated component has another form (BUG-037), and the release code comes from a newer R8. The unit tests support the first and do not run the second. IC-4 itself uses the debug build, so it covers the first point only.
+
+**What argues the other way:** no app source changed, the manifests and kept names are equal, all tests pass, and the app is private. A launch failure is unlikely. So the open point is small, but it is a decision, not something to pass over.
+
+**Ways to settle it, for the owner:**
+1. Allow the integration setting to be switched off for the check and restored after it, or allow the check with the setting on.
+2. Decide to do without IC-4 for this story. Then it is recorded as not run by the owner's decision, like IC-5, and the results say so.
+
+After either, only this one row needs a new look. A pass needs `am start -W` with `Status: ok`, a process id, and zero counts of the listed exceptions, on the debug APK above.
+
+### Findings after the delta
+
+| Id | State |
+|----|-------|
+| Q-1 | Settled for this story by ruling 164; debt in BUG-039, item 3 |
+| Q-2 | Resolved; BUG-037, BUG-038 and BUG-039 carry the hand-overs |
+| Q-3 (Info, new) | The checksum record's "39 minutes" is wrong; correct it when the file is next touched |
+
 ## State of the Checkout
 
-HEAD is `d3343493`, nothing is staged, and no code, build or test file differs from HEAD. No Gradle process is running. `app/build` holds run 5's outputs, built from HEAD's sources.
+HEAD is `f7ed4df6` and nothing is staged. Gradle wrote only to its build folders, and no Gradle process is running. `app/build` holds my last gate's outputs, among them the debug APK that IC-4 needs. While I worked, `review-security.md` was changed by the security reviewer.
 
-**The story now says `done`, and that is wrong.** About two seconds after I wrote this file, the SDLC engine reacted to its `PASS`: it set U-071 to `status: done` and `resolution: done`, removed `current_build_phase`, and changed the story's row in `sprint-plan.md` to `done`. I14b and IC-4 are still open. I did not edit those two files, because this one is the only file I may write. **The orchestrator should set both back before the next commit.**
-
-The story file of U-084 also changed while I worked (its Amendment A6 text). That was not done by me.
+After the first validation the SDLC engine had set the story to `done`; that was corrected, and the story reads `review`.
 
 ## Phase Completion Report
 ---
 story_id: "U-071"
 phase: "validation"
-verdict: "PASS"
+verdict: "FAIL"
 artifact_path: "sdlc/artifacts/build/sprints/sprint-025/U-071/qa-results.md"
 story_status: "in-progress"
 current_build_phase: "validation"
-ac_passed: 23
+ac_passed: 24
 ac_total: 24
-errors: []
-notes: "PASS for everything verifiable before I14b; AC-17 (b) with the cold-cache proof and IC-4 are open, IC-5 and IC-6 not reached. Before I14b, rule on finding Q-1: five covered lines in the preferences package vary between runs, and I14b's cov-diff check would stop on them. The SDLC engine set the story to done when this file was written; set it back."
+tests_run: 881
+tests_passed: 879
+errors:
+  - "IC-4 (launch check on the virtual device) has not been run; it waits for the owner's answer. No defect was found."
+notes: "Gate not passed yet, only because IC-4 is open. AC-1 to AC-24 and IC-1 to IC-3 are met; IC-5 and IC-6 are not reached, as the story allows. No rework for the developer. PASS follows when IC-4 passes or the owner's decision to do without it is recorded."
 ---

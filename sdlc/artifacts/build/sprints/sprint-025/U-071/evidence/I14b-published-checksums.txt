@@ -6,7 +6,7 @@ Offline half: added=348 gone=0 changed=0; for every added entry a file in the lo
 Network half: only the small checksum files beside each artifact were fetched (path + .sha256, and path + .sha1 where no .sha256 is published),
 one request at a time with a pause of one second, from the repositories the build declares:
   google  = dl.google.com/dl/android/maven2 (asked on 2026-12-23)
-  central = repo.maven.apache.org/maven2 (asked on 2026-12-23 between 15:50:33Z and 15:57:20Z, and one entry afterwards; 39 minutes after the complete pass ended)
+  central = repo.maven.apache.org/maven2 (asked on 2026-12-23 between 15:50:33Z and 15:57:20Z, and one entry at 16:00Z; the first request 34 minutes after the complete pass ended at 15:16:51Z)
 Kind sha256: the published SHA-256 equals the entry itself. Kind sha1: the repository publishes no .sha256 for the file; the published
 SHA-1 equals the SHA-1 of the cached file whose SHA-256 is the entry (the weaker proof).
 The repository in column 3 is the one whose published value matched; the build itself does not say which repository served a file.
