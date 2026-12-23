@@ -151,7 +151,6 @@
   <string name="ui_auto_backup_schedule_desc">Wanneer sms\'en moeten geback-upt worden</string>
 
   <string name="ui_auto_backup_incoming_schedule_label">Inkomend rooster</string>
-  <string name="ui_auto_backup_incoming_schedule_desc">Wanneer inkomende sms\'en geback-upt moeten worden (na ontvangst)</string>
 
   <string name="ui_wifi_only_label">WiFi vereisen</string>
   <string name="ui_wifi_only_desc">Enkel back-uppen indien verbonden met WiFi</string>

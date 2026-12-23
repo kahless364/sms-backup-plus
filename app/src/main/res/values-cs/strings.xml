@@ -110,7 +110,6 @@
   <string name="ui_auto_backup_schedule_desc">Kdy zálohovat SMS</string>
 
   <string name="ui_auto_backup_incoming_schedule_label">Příchozí zprávy</string>
-  <string name="ui_auto_backup_incoming_schedule_desc">Kdy zálohovat příchozí SMS (po přijetí)</string>
 
   <string name="ui_wifi_only_label">Vyžadovat Wifi</string>
   <string name="ui_wifi_only_desc">Zálohovat/obnovovat jen pri připojení přes WiFi</string>

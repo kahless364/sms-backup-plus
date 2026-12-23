@@ -1,0 +1,10 @@
+4983db38e0a473bcf883c22c57eb25b8cfed4759150c5d0f14e2f03398796100 *app/build/outputs/apk/debug/app-debug.apk
+ui_auto_backup_incoming_schedule_desc configurations 1 ['default']
+ui_auto_backup_incoming_schedule_label configurations 25 ['default', 'ca', 'da', 'de', 'sk', 'uk', 'gl', 'nl', 'pl', 'ko', 'sq', 'fr', 'gr', 'sr', 'tr', 'cs', 'es', 'it', 'hu', 'ru', 'sv', 'zh-rCN', 'nb-rNO', 'pt-rPT', 'zh-rTW']
+RESULT mode=apk mismatches=0
+apk-exit=0
+0d0e3593df31a1dbbe25edaf867088605e2e7831865ef4a914de8eb09178dc62 *app/build/outputs/apk/release/app-release-unsigned.apk
+ui_auto_backup_incoming_schedule_desc configurations 1 ['default']
+ui_auto_backup_incoming_schedule_label configurations 25 ['default', 'ca', 'da', 'de', 'sk', 'uk', 'gl', 'nl', 'pl', 'ko', 'sq', 'fr', 'gr', 'sr', 'tr', 'cs', 'es', 'it', 'hu', 'ru', 'sv', 'zh-rCN', 'nb-rNO', 'pt-rPT', 'zh-rTW']
+RESULT mode=apk mismatches=0
+apk-exit=0

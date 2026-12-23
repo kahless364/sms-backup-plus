@@ -1,0 +1,23 @@
+HEAD:app/src/main/java/com/zegoggles/smssync/scheduler/WorkManagerScheduler.kt:125:        private val PERIODIC_MIN_INTERVAL_SECS = TimeUnit.MINUTES.toSeconds(15)
+HEAD:app/src/main/java/com/zegoggles/smssync/scheduler/WorkManagerScheduler.kt:155:            .setConstraints(networkConstraints(BackupType.INCOMING))
+HEAD:app/src/main/java/com/zegoggles/smssync/scheduler/WorkManagerScheduler.kt:157:            .setInitialDelay(timeoutSecs.toLong(), TimeUnit.SECONDS)
+HEAD:app/src/main/java/com/zegoggles/smssync/scheduler/WorkManagerScheduler.kt:162:            .enqueueUniqueWork(BackupType.INCOMING.name, ExistingWorkPolicy.REPLACE, request)
+HEAD:app/src/main/java/com/zegoggles/smssync/scheduler/WorkManagerScheduler.kt:218:            .addContentUriTrigger(Consts.SMS_PROVIDER, true)
+HEAD:app/src/main/java/com/zegoggles/smssync/scheduler/WorkManagerScheduler.kt:301:            .setConstraints(networkConstraints(BackupType.REGULAR))
+HEAD:app/src/main/java/com/zegoggles/smssync/scheduler/WorkManagerScheduler.kt:400:            .setConstraints(Constraints.NONE)
+HEAD:app/src/main/java/com/zegoggles/smssync/scheduler/WorkManagerScheduler.kt:431:    override fun scheduleManual(backupType: BackupType): ScheduledJob? {
+HEAD:app/src/main/java/com/zegoggles/smssync/scheduler/WorkManagerScheduler.kt:441:            .setConstraints(Constraints.NONE)
+HEAD:app/src/main/java/com/zegoggles/smssync/scheduler/WorkManagerScheduler.kt:476:            .setConstraints(Constraints.NONE)
+HEAD:app/src/main/java/com/zegoggles/smssync/scheduler/WorkManagerScheduler.kt:558:                    if (preferences.isWifiOnly) NetworkType.UNMETERED
+HEAD:app/src/main/java/com/zegoggles/smssync/worker/BackupTriggerWorker.kt:68:        scheduler.scheduleIncoming()
+HEAD:app/src/main/java/com/zegoggles/smssync/activity/MainViewModel.kt:143:        val job = scheduler.scheduleManual(backupType)
+HEAD:app/src/main/java/com/zegoggles/smssync/preferences/Defaults.java:15:    public static final int INCOMING_TIMEOUT_SECONDS = 60;
+  <string-array name="auto_backup_incoming_schedule_values">
+    <item>60</item>
+    <item>180</item>
+    <item>1800</item>
+    <item>3600</item>
+    <item>-1</item>
+  </string-array>
+HEAD:app/src/main/res/values/strings.xml:11:  <string name="ui_sync_button_label_idle">Backup</string>
+HEAD:app/src/main/res/values/strings.xml:172:  <string name="ui_wifi_only_label">Require Wifi</string>

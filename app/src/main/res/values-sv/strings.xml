@@ -148,7 +148,6 @@
   <string name="ui_auto_backup_schedule_desc">När SMS ska säkerhetskopieras</string>
 
   <string name="ui_auto_backup_incoming_schedule_label">Inkommande schema</string>
-  <string name="ui_auto_backup_incoming_schedule_desc">När inkommande SMS ska säkerhetskopieras (efter ankomst)</string>
 
   <string name="ui_wifi_only_label">Kräv WiFi</string>
   <string name="ui_wifi_only_desc">Säkerhetskopiera bara när ansluten till WiFi</string>

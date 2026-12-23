@@ -129,7 +129,6 @@
   <string name="ui_auto_backup_schedule_desc">Définir à quelle fréquence les SMS seront sauvegardés.</string>
 
   <string name="ui_auto_backup_incoming_schedule_label">Planification des messages entrants</string>
-  <string name="ui_auto_backup_incoming_schedule_desc">Définir quand les SMS seront sauvegardés après leur réception.</string>
 
   <string name="ui_wifi_only_label">WiFi requis</string>
   <string name="ui_wifi_only_desc">Ne sauvegarder que lorsque l\'appareil est connecté au WiFi</string>

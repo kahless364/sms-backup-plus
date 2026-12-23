@@ -122,7 +122,6 @@
   <string name="ui_auto_backup_schedule_desc">Quando salvare gli SMS</string>
 
   <string name="ui_auto_backup_incoming_schedule_label">Pianificazioni in arrivo</string>
-  <string name="ui_auto_backup_incoming_schedule_desc">Quando salvare gli SMS in arrivo (dopo la ricezione)</string>
 
   <string name="ui_wifi_only_label">Richiedi Wifi</string>
   <string name="ui_wifi_only_desc">Effettuare backup/ripristino solo quando si è connessi al Wifi</string>

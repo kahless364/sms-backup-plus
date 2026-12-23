@@ -1,0 +1,41 @@
+tool-blob=84e23b34dd3ed21d2a1789a214847ac888460722
+2026-12-23T21:00:57Z
+f5318efca61e710c2c7b8fb23ed64e5434e5b6ed
+plan-head-ancestor-exit=0
+sdlc/artifacts/build/sprints/sprint-025/U-071-build-toolchain-and-test-tooling-latest-stable.md:status: done
+sdlc/artifacts/build/sprints/sprint-025/U-072-compilesdk-37.md:status: done
+sdlc/artifacts/build/sprints/sprint-025/U-074-cancelled-run-is-not-reported-as-a-failure.md:status: done
+sdlc/artifacts/build/sprints/sprint-025/U-076-regular-backup-survives-a-restart-and-never-schedules-nothing.md:status: done
+sdlc/artifacts/build/sprints/sprint-025/U-077-sms-received-receiver-removed.md:status: done
+sdlc/artifacts/build/sprints/sprint-025/U-079-binary-value-in-an-sms-row-no-longer-stops-backups.md:status: done
+text-commits-end
+porcelain-end status-exit=0
+files 26 locales 24
+RESULT mode=start mismatches=0
+text-exit=0
+HEAD:CHANGES:21:  * Optionally trigger a backup after incoming/outgoing calls
+HEAD:README.md:308:that any incoming SMS will trigger a backup after 3 minutes. It is a full
+HEAD:README.md:309:backup (including any sent messages). You should set the incoming schedule to a
+HEAD:README.md:311:Gmail shortly after arrival.
+HEAD:app/src/main/res/values/strings.xml:144:  <string name="ui_backup_calllog_after_call_desc">Automatically backup after incoming/outgoing call (uses Incoming schedule).</string>
+HEAD:app/src/main/res/values/strings.xml:169:  <string name="ui_auto_backup_incoming_schedule_label">Incoming schedule</string>
+HEAD:app/src/main/res/values/strings.xml:170:  <string name="ui_auto_backup_incoming_schedule_desc">When to backup incoming SMS (after arrival)</string>
+search1-end
+HEAD:README.md:118:call in seconds followed by the phone number and call type (`incoming` /
+HEAD:README.md:124:    +44123456789 (incoming call)
+HEAD:README.md:130:If you only want to backup specific call types (incoming, outgoint etc.) you can
+HEAD:README.md:180:    * [What's the difference between regular and incoming backup schedule?](#faq-backup-schedule)
+HEAD:README.md:305:#### <a id="faq-backup-schedule">What's the difference between regular and incoming backup schedule?</a>
+HEAD:README.md:307:Incoming backup schedule is used for incoming messages. 3 minutes here means
+HEAD:README.md:308:that any incoming SMS will trigger a backup after 3 minutes. It is a full
+HEAD:README.md:309:backup (including any sent messages). You should set the incoming schedule to a
+HEAD:README.md:310:low value if you want to make sure that incoming SMS show up in
+search2-end
+test-hits-exit=1
+8:    <issue id="MissingTranslation" severity="ignore"/>
+18
+909
+Picked up JAVA_TOOL_OPTIONS:  -Djava.nio.channels.spi.SelectorProvider=sun.nio.ch.WindowsSelectorProvider -Djdk.net.unixdomain.tmpdir=/nonexistent
+No Gradle daemons are running.
+
+Only Daemons for the current Gradle version are displayed. For more on this, please refer to https://docs.gradle.org/9.9.2/userguide/gradle_daemon.html#sec:status in the Gradle documentation.

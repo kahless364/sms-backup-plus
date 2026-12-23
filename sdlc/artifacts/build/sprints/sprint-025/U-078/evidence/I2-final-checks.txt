@@ -1,0 +1,16 @@
+files 26 used ids 227 missing 0
+RESULT mode=end mismatches=0
+end-exit=0
+26
+status-exit=0
+26
+only-modified-exit=1
+must-not-change-end
+app/src/main/res/values/strings.xml:170:  <string name="ui_auto_backup_incoming_schedule_desc">Wait after an SMS arrives before backing up. The backup can start up to about 15 minutes later than this, or longer, for example if you rarely open the app. Open the app to let a held backup run, or tap Backup to back up now.</string>
+app/src/main/res/xml/preferences.xml:198:                android:summary="@string/ui_auto_backup_incoming_schedule_desc"
+CHANGES:21:  * Optionally trigger a backup after incoming/outgoing calls
+README.md:315:later than the incoming schedule. With a schedule of 30 minutes or 1 hour, a
+app/src/main/res/values/strings.xml:144:  <string name="ui_backup_calllog_after_call_desc">Automatically backup after incoming/outgoing call (uses Incoming schedule).</string>
+app/src/main/res/values/strings.xml:169:  <string name="ui_auto_backup_incoming_schedule_label">Incoming schedule</string>
+code-commits-end
+909

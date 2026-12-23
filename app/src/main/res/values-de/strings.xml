@@ -127,7 +127,6 @@
   <string name="ui_auto_backup_schedule_desc">Wann SMS gesichert werden sollen.</string>
 
   <string name="ui_auto_backup_incoming_schedule_label">Zeitplan (eingehend)</string>
-  <string name="ui_auto_backup_incoming_schedule_desc">Wieviele Minuten nach Eintreffen der SMS gesichert werden soll.</string>
 
   <string name="ui_wifi_only_label">WLAN erforderlich</string>
   <string name="ui_wifi_only_desc">Sicherung nur durchführen, wenn WLAN vorhanden ist.</string>

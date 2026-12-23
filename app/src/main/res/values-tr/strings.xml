@@ -148,7 +148,6 @@
   <string name="ui_auto_backup_schedule_desc">SMS\'lerin yedekleme aralığı</string>
 
   <string name="ui_auto_backup_incoming_schedule_label">Mesaj geldiğinde</string>
-  <string name="ui_auto_backup_incoming_schedule_desc">Yeni bir SMS geldiğinde (geldikten sonra)</string>
 
   <string name="ui_wifi_only_label">Wifi Kontrol</string>
   <string name="ui_wifi_only_desc">Sadece Wifi ile bağlanıldığında yedekle/geri yükle</string>

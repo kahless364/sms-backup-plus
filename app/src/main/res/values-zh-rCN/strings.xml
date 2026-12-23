@@ -148,7 +148,6 @@
   <string name="ui_auto_backup_schedule_desc">何时备份短信</string>
 
   <string name="ui_auto_backup_incoming_schedule_label">新信息计划</string>
-  <string name="ui_auto_backup_incoming_schedule_desc">在接收到新信息后的一段时间备份</string>
 
   <string name="ui_wifi_only_label">需要 Wifi</string>
   <string name="ui_wifi_only_desc">仅在连接到 Wifi 网络时才进行备份</string>

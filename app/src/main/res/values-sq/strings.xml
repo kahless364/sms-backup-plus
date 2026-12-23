@@ -90,7 +90,6 @@
   <string name="ui_auto_backup_schedule_label">Planifikim i rregullt</string>
   <string name="ui_auto_backup_schedule_desc">Kur të krijoni kopje rezervë të SMS-ve</string>
   <string name="ui_auto_backup_incoming_schedule_label">Planifikimi i gjurmëve hyrëse</string>
-  <string name="ui_auto_backup_incoming_schedule_desc">Kur të krijoni kopje rezervë të SMS-ve hyrëse (mbas ardhjes)</string>
   <string name="ui_wifi_only_label">Kerkon Wifi</string>
   <string name="ui_wifi_only_desc">Krijoni kopjen rezervë vetëm kur jeni të lidhur me Wifi</string>
   <string name="ui_notifications_label">Njoftimet</string>

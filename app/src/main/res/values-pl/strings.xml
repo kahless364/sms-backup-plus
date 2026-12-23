@@ -84,7 +84,6 @@
     <string name="ui_auto_backup_schedule_label">Harmonogram podstawowy</string>
     <string name="ui_auto_backup_schedule_desc">Kiedy wykonać kopię SMSów</string>
     <string name="ui_auto_backup_incoming_schedule_label">Harmonogram przychodzący</string>
-    <string name="ui_auto_backup_incoming_schedule_desc">Kiedy wykonać kopię przychodzących SMSów (po otrzymaniu)</string>
     <string name="ui_wifi_only_label">Wymagaj połączenia Wifi</string>
     <string name="ui_wifi_only_desc">Wykonuj kopię tylko gdy jesteś połączony przez Wifi</string>
     <string name="ui_notifications_label">Powiadomienia</string>

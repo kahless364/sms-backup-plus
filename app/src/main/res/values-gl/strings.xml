@@ -147,7 +147,6 @@
   <string name="ui_auto_backup_schedule_desc">Cando se copiarán as SMS</string>
 
   <string name="ui_auto_backup_incoming_schedule_label">Programación de entrada</string>
-  <string name="ui_auto_backup_incoming_schedule_desc">Cando se copiarán as SMS entrantes (logo da recepción)</string>
 
   <string name="ui_wifi_only_label">Precisa Wifi</string>
   <string name="ui_wifi_only_desc">Copiar só conectado a unha rede Wifi</string>

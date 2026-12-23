@@ -149,7 +149,6 @@
   <string name="ui_auto_backup_schedule_desc">SMS를 백업할 시간 간격</string>
 
   <string name="ui_auto_backup_incoming_schedule_label">수신 시 스케쥴</string>
-  <string name="ui_auto_backup_incoming_schedule_desc">들어오는 SMS를 백업할 시기 (도착 후부터)</string>
 
   <string name="ui_wifi_only_label">Wifi 필요</string>
   <string name="ui_wifi_only_desc">Wifi 에 연결되었을 때만 백업</string>

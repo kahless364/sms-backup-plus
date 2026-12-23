@@ -129,7 +129,6 @@
   <string name="ui_auto_backup_schedule_desc">Када копирати СМС поруке</string>
 
   <string name="ui_auto_backup_incoming_schedule_label">Распоред за долазне</string>
-  <string name="ui_auto_backup_incoming_schedule_desc">Када копирати долазне СМС поруке (по пристизању)</string>
 
   <string name="ui_wifi_only_label">Захтевај бежични</string>
   <string name="ui_wifi_only_desc">Копирај само при вези на бежични</string>

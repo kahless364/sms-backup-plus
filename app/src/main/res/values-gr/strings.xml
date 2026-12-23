@@ -123,7 +123,6 @@
   <string name="ui_auto_backup_schedule_desc">Πότε να γίνει αποθήκευση SMS</string>
 
   <string name="ui_auto_backup_incoming_schedule_label">Πρόγραμμα εισερχομένων</string>
-  <string name="ui_auto_backup_incoming_schedule_desc">Πότε να κάνεις αποθήκευση εισερχομένων SMS (μετά την άφιξη)</string>
 
   <string name="ui_wifi_only_label">Απαιτεί Wifi</string>
   <string name="ui_wifi_only_desc">Πραγματοποίηση αποθήκευσης μόνο όταν είναι συνδεδεμένο με Wifi</string>

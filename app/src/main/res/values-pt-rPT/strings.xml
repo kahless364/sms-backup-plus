@@ -87,7 +87,6 @@
   <string name="ui_auto_backup_schedule_label">Agendamento da cópia</string>
   <string name="ui_auto_backup_schedule_desc">Quando é feita a cópia regular</string>
   <string name="ui_auto_backup_incoming_schedule_label">Agendamento Itens novos</string>
-  <string name="ui_auto_backup_incoming_schedule_desc">Quando é feita a cópia após a chegada de novas SMS</string>
   <string name="ui_wifi_only_label">Só via Wifi</string>
   <string name="ui_wifi_only_desc">Copiar/restaurar só quando estiver ligado por Wifi</string>
   <string name="ui_notifications_label">Notificações</string>

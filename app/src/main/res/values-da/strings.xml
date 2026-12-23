@@ -123,7 +123,6 @@
   <string name="ui_auto_backup_schedule_desc">Hvor ofte bliver der backed op</string>
 
   <string name="ui_auto_backup_incoming_schedule_label">Interval for indkomne beskeder</string>
-  <string name="ui_auto_backup_incoming_schedule_desc">Hvor hurtigt skal der indkomne beskeder backes op</string>
 
   <string name="ui_wifi_only_label">WiFi krævet</string>
   <string name="ui_wifi_only_desc">Aktiver kun backup over WiFi</string>

@@ -124,7 +124,6 @@
   <string name="ui_auto_backup_schedule_desc">Når meldinger skal sikkerhetskopieres.</string>
 
   <string name="ui_auto_backup_incoming_schedule_label">Innkommende tidsplan</string>
-  <string name="ui_auto_backup_incoming_schedule_desc">Når innkommende meldinger skal sikkerhetskopieres (etter ankomst).</string>
 
   <string name="ui_wifi_only_label">Kun ved trådløst nett</string>
   <string name="ui_wifi_only_desc">Kun sikkerhetskopier når koblet til trådløst nett.</string>

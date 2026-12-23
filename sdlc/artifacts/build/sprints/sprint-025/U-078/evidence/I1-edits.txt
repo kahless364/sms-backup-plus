@@ -1,0 +1,61 @@
+files 26 locales 24
+edited 26
+RESULT mode=apply mismatches=0
+apply-exit=0
+files 26 used ids 227 missing 0
+RESULT mode=end mismatches=0
+end-exit=0
+12	4	README.md
+0	1	app/src/main/res/values-ca/strings.xml
+0	1	app/src/main/res/values-cs/strings.xml
+0	1	app/src/main/res/values-da/strings.xml
+0	1	app/src/main/res/values-de/strings.xml
+0	1	app/src/main/res/values-es/strings.xml
+0	1	app/src/main/res/values-fr/strings.xml
+0	1	app/src/main/res/values-gl/strings.xml
+0	1	app/src/main/res/values-gr/strings.xml
+0	1	app/src/main/res/values-hu/strings.xml
+0	1	app/src/main/res/values-it/strings.xml
+0	1	app/src/main/res/values-ko/strings.xml
+0	1	app/src/main/res/values-nb-rNO/strings.xml
+0	1	app/src/main/res/values-nl/strings.xml
+0	1	app/src/main/res/values-pl/strings.xml
+0	1	app/src/main/res/values-pt-rPT/strings.xml
+0	1	app/src/main/res/values-ru/strings.xml
+0	1	app/src/main/res/values-sk/strings.xml
+0	1	app/src/main/res/values-sq/strings.xml
+0	1	app/src/main/res/values-sr/strings.xml
+0	1	app/src/main/res/values-sv/strings.xml
+0	1	app/src/main/res/values-tr/strings.xml
+0	1	app/src/main/res/values-uk/strings.xml
+0	1	app/src/main/res/values-zh-rCN/strings.xml
+0	1	app/src/main/res/values-zh-rTW/strings.xml
+1	1	app/src/main/res/values/strings.xml
+diff --git a/README.md b/README.md
+index bb5d76e7..e8204ff7 100644
+--- a/README.md
++++ b/README.md
+@@ -308,4 +308,12 @@ Incoming backup schedule is used for incoming messages. 3 minutes here means
+-that any incoming SMS will trigger a backup after 3 minutes. It is a full
+-backup (including any sent messages). You should set the incoming schedule to a
+-low value if you want to make sure that incoming SMS show up in
+-Gmail shortly after arrival.
++that SMS Backup+ waits about 3 minutes after an incoming SMS before it starts a
++backup. It is a full backup (including any sent messages). Set the incoming
++schedule to a low value if you want new messages backed up soon after they
++arrive.
++
++The backup does not always start on time. SMS Backup+ notices new messages at
++most about once every 15 minutes, so a backup can start up to about 15 minutes
++later than the incoming schedule. With a schedule of 30 minutes or 1 hour, a
++further message noticed during the wait starts the wait again. If you rarely
++open SMS Backup+, Android can hold the app's background work for longer.
++Opening the app lets a held backup run; tap Backup to back up at once. With
++"Require Wifi" on, a scheduled backup also waits for a Wi-Fi connection.
+diff --git a/app/src/main/res/values/strings.xml b/app/src/main/res/values/strings.xml
+index b1f4204b..47781ae9 100644
+--- a/app/src/main/res/values/strings.xml
++++ b/app/src/main/res/values/strings.xml
+@@ -170 +170 @@
+-  <string name="ui_auto_backup_incoming_schedule_desc">When to backup incoming SMS (after arrival)</string>
++  <string name="ui_auto_backup_incoming_schedule_desc">Wait after an SMS arrives before backing up. The backup can start up to about 15 minutes later than this, or longer, for example if you rarely open the app. Open the app to let a held backup run, or tap Backup to back up now.</string>

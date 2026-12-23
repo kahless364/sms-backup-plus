@@ -1,0 +1,13 @@
+> Task :app:testDebugUnitTest
+> Task :app:assembleDebug
+> Task :app:jacocoTestReport
+> Task :app:jacocoTestCoverageVerification
+> Task :app:lintVitalAnalyzeRelease
+> Task :app:lintVitalReportRelease
+Lint found no errors or warnings
+51 errors/warnings were listed in the baseline file (<repo>\app\lint-baseline.xml) but not found in the project; perhaps they have been fixed?
+Note: The baseline was created using a different target/variant than it was checked against.
+> Task :app:lintVitalRelease
+> Task :app:assembleRelease
+BUILD SUCCESSFUL in 1m 13s
+exit=0

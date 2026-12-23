@@ -167,7 +167,7 @@
   <string name="ui_auto_backup_schedule_desc">When to backup SMS</string>
 
   <string name="ui_auto_backup_incoming_schedule_label">Incoming schedule</string>
-  <string name="ui_auto_backup_incoming_schedule_desc">When to backup incoming SMS (after arrival)</string>
+  <string name="ui_auto_backup_incoming_schedule_desc">Wait after an SMS arrives before backing up. The backup can start up to about 15 minutes later than this, or longer, for example if you rarely open the app. Open the app to let a held backup run, or tap Backup to back up now.</string>
 
   <string name="ui_wifi_only_label">Require Wifi</string>
   <string name="ui_wifi_only_desc">Only backup when connected to Wifi</string>

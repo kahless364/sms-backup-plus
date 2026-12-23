@@ -1,0 +1,39 @@
+U-078 AC-10: the corrected text on the Android 16 virtual device (plan, "Device check for the orchestrator")
+
+Run by the orchestrator on 2026-12-23, 21:08Z to 21:11Z, on the uncommitted tree of the story (the developer's final
+state), while the reviews were being written; no Gradle run was in progress. Text evidence only: the UI dump, the raw
+log and one screenshot were kept outside the repository and deleted at the end. Device times are the device's own clock.
+
+Device: AVD Pixel_9_Pro (the only one started), ro.build.version.sdk 36; persist.sys.locale empty (the device's
+default language, English). Build type: debug.
+Build: the debug APK of the final gate, sha256 4983db38e0a473bcf883c22c57eb25b8cfed4759150c5d0f14e2f03398796100,
+equal to the app-debug.apk line of I2-apk.txt, checked before the installation.
+
+1. Device found by its AVD name: emulator-5554 Pixel_9_Pro; no other device.
+2. `install -r` -> Success, install-exit=0; lastUpdateTime 2026-12-23 15:09:25 (before: 2026-12-23 14:41:38).
+3. Before opening the app: standby bucket 50; D1 = 12-23 15:09:27. The app opened and left open for 30 seconds.
+   Log since D1 (logcat-exit=0, 9,595 lines), for the record only:
+     12-23 15:09:37.205  BackupWorker.doWork: starting backup, type=REGULAR
+   (the regular backup that the installation re-registers; it found nothing to back up and ended with
+   "Worker result SUCCESS"). No content-trigger line. No FATAL EXCEPTION.
+4. "Auto backup settings" opened from the app's main screen (the entry was enabled: auto backup is on). The dump was
+   taken on this screen only.
+5. The plan's tool on the dump (`u078_text.py ui`):
+     bounds [216,590][619,655]   text Incoming schedule
+     bounds [216,655][1232,908]  text Wait after an SMS arrives before backing up. The backup can start up to about
+                                      15 minutes later than this, or longer, for example if you rarely open the app.
+                                      Open the app to let a held backup run, or tap Backup to back up now.
+     RESULT mode=ui mismatches=0
+   ui-exit=0; the dump removed from the device (device-rm-exit=0).                                         PASS
+6. Is the end of the text visible? Yes: at the default text size (font_scale 1.0, read only) the summary is shown in
+   five lines and its last words, "back up now.", are on screen (looked at on a screenshot, which was then deleted).
+
+No setting was changed, nothing was tapped but the navigation to that screen, no SMS was sent. Settings read at the
+end: enable_auto_sync=true, auto_backup_schedule=7200, auto_backup_incoming_schedule=60, third_party_integration=true,
+as before. The device was flushed and shut down.
+
+What it shows: on Android 16, in English, the settings screen shows the corrected help text in full under the
+unchanged title.
+What it does not show: a phone set to another language (there the title is translated and the help text is the
+English default, by the resource files); other screen sizes and text sizes; the behaviour the text describes.
+The result rests on the orchestrator's record.

@@ -125,7 +125,6 @@
   <string name="ui_auto_backup_schedule_desc">Quan s\'han de copiar els SMS</string>
 
   <string name="ui_auto_backup_incoming_schedule_label">Planificació d\'entrada</string>
-  <string name="ui_auto_backup_incoming_schedule_desc">Quan s\'han de copiar els SMS d\'entrada (després de rebre\'ls)</string>
 
   <string name="ui_wifi_only_label">Requereix connexió sense fils</string>
   <string name="ui_wifi_only_desc">Només es fan còpies si hi ha una connexió sense fils</string>

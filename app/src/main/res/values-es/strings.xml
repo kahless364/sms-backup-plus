@@ -111,7 +111,6 @@
   <string name="ui_auto_backup_schedule_desc">Cuando hacer una copia de los SMS</string>
 
   <string name="ui_auto_backup_incoming_schedule_label">Horario de copia</string>
-  <string name="ui_auto_backup_incoming_schedule_desc">Cuando copiar los SMS (después de la recepcion)</string>
 
   <string name="ui_wifi_only_label">Necesita Wifi</string>
   <string name="ui_wifi_only_desc">Copiar/Retaurar unicamente cuando hay una conexion Wifi</string>

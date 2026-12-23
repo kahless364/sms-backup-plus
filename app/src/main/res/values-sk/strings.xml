@@ -81,7 +81,6 @@
     <string name="ui_auto_backup_schedule_label">Podľa plánu</string>
     <string name="ui_auto_backup_schedule_desc">Kedy zálohovať SMS</string>
     <string name="ui_auto_backup_incoming_schedule_label">Príchodzie správy</string>
-    <string name="ui_auto_backup_incoming_schedule_desc">Kedy zálohovať príchodzie SMS (po prijatí)</string>
     <string name="ui_wifi_only_label">Vyžadovať WiFi</string>
     <string name="ui_wifi_only_desc">Zálohovať/obnovovať len pri pripojení cez WiFi</string>
     <string name="ui_notifications_label">Oznámenie</string>

@@ -122,7 +122,6 @@
   <string name="ui_auto_backup_schedule_desc">Когда сохранять SMS</string>
 
    <string name="ui_auto_backup_incoming_schedule_label">Расписание для входящих SMS</string>
-  <string name="ui_auto_backup_incoming_schedule_desc">Когда сохранять входящие (после получения)</string>
 
   <string name="ui_wifi_only_label">Только по WiFi</string>
   <string name="ui_wifi_only_desc">Сохранять/восстанавливать только по WiFi</string>

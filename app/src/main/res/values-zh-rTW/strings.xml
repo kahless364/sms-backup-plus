@@ -148,7 +148,6 @@
   <string name="ui_auto_backup_schedule_desc">何時備份簡訊</string>
 
   <string name="ui_auto_backup_incoming_schedule_label">新訊息定時計畫</string>
-  <string name="ui_auto_backup_incoming_schedule_desc">在接收到新訊息後一段時間進行備份</string>
 
   <string name="ui_wifi_only_label">需要 Wifi</string>
   <string name="ui_wifi_only_desc">僅在連接到 Wifi 網路時才進行備份</string>

@@ -1,0 +1,8 @@
+> Task :app:lintAnalyzeDebugAndroidTest UP-TO-DATE
+> Task :app:lintAnalyzeDebugUnitTest UP-TO-DATE
+> Task :app:lintAnalyzeDebug
+> Task :app:lintReportDebug
+Lint found no new issues (and 51 errors filtered by baseline lint-baseline.xml)
+> Task :app:lintDebug
+BUILD SUCCESSFUL in 31s
+exit=0

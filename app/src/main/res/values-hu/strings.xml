@@ -130,7 +130,6 @@
   <string name="ui_auto_backup_schedule_desc">Mentés rendszeres ütemezése</string>
 
   <string name="ui_auto_backup_incoming_schedule_label">Bejövő ütemezés</string>
-  <string name="ui_auto_backup_incoming_schedule_desc">Bejövő üzenetek mentésének ütemezése (a beérkezés után)</string>
 
   <string name="ui_wifi_only_label">Csak WiFi-n</string>
   <string name="ui_wifi_only_desc">Mentés csak WiFi-kapcsolat esetén</string>
