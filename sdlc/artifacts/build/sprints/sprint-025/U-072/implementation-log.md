@@ -3,8 +3,8 @@ artifact_type: implementation-log
 story_id: "U-072"
 verdict: ""                        # set at the story's last increment, S3-I4
 agent: "Developer"
-timestamp: "2026-12-23T18:22:07Z"
-files_changed: 1                  # app/build.gradle (S3-I1)
+timestamp: "2026-12-23T18:33:20Z"
+files_changed: 2                  # app/build.gradle (S3-I1), app/lint-baseline.xml (S3-I2)
 files_created: 0
 tests_added: 0
 tests_passing: 879
@@ -311,3 +311,139 @@ Rows fired in session A: D8 (with D10), decided by ruling 166. The lock-file rul
 The commit of S3-I1 is named at the top of the next session's entry. Session A ends here.
 
 Next step: session B, S3-I2 step 1 (after `resume72`; the APK reference is S3-I1, ruling 166 condition 3).
+
+## Session B: S3-I2 (stopped at step 4 on row D20, then continued and committed; see the end of this section)
+
+S3-I1's commit is `138d21c4`. Resume at `9432fc40`: as section 9 expects (the one story commit; nothing before `foreign-end`, `porcelain-end`, `copies-end`; `index exit=0`; one `gradlew`; `tools=ok`; last run `net=ok`; no build).
+Own tools `f32da070…`, `0edb2b24…`; `base-ok I0`, `base-ok I1`. "Before" blob of `app/lint-baseline.xml` is E2's `ff797daa…`.
+
+| Run | Command | Started | Seconds | Result |
+|-----|---------|---------|---------|--------|
+| `I2-pre-lint` | `:app:lintDebug`, old baseline | 18:24:51 | 52 | `net=ok exit=1` (expected) |
+| `I2-update` | `:app:updateLintBaseline` (runs `:app:updateLintBaselineDebug`) | 18:26:13 | 22 | `net=ok exit=0` |
+
+### Step 1: lint at 37 against S3-I0 at 35
+
+33 errors, 18 filtered, 8 baseline entries not found, at both levels. `lintcmp`: twelve `same` lines; no `NEW`, no `GONE`, no `COUNT`. Finding by finding (`I2-findings.txt`):
+```
+findings 33 -> 33: same 33, new 0, gone 0
+findings-exit=0
+```
+So no id and no finding appears only at compileSdk 37.
+
+### Step 2: the three forbidden categories, before any baseline was written
+
+`findings read 35, in the three categories 0`, `three-exit=0`. Row D18 not fired. (The report leaves out baselined findings, so the existing `ExportedReceiver` entry is not in it.)
+
+### Step 4: the account (complete tool output: `I2-baseline-account.txt`)
+
+```
+entries 26 -> 51: unchanged 15, changed 3, removed 8, added 33
+STOP TRANSFORM path in an entry (row D20): ObsoleteLintCustomCheck
+baseline-exit=1
+```
+The count command gives 26 before and 51 after. Refreshed file: blob `997285d79ae3b12199b78343ba7fc5c83d6ac913`, numstat `351 60`.
+
+**REMOVED, 8** (row D19: the number is the planned 8):
+- `NonConstantResourceId` 3, `MainActivity.java:181`, `:184`, `:187`: the `switch` on `R.id` is an `if`/`else` now (`MainActivity.java:212`, `:215`, `:218`; U-059).
+- `GradleDependency` 5. `mockito-core` 5.14.2 and `auto-service` 1.0 are no longer declared (5.24.0 and 1.1.1 are). `annotation` 1.1.0, `preference` 1.1.0 and `core-role` 1.0.0-beta01 are still declared (`app/build.gradle:134` to `:136`), but lint reports no `GradleDependency` finding at 35 or at 37; why is not known (plan 4.3).
+
+**ADDED, 33**, each marked "at 35 too"; no `ONLY AT 37` line: `UnusedResources` 18, `LogTagMismatch` 4, `CheckResult` 2, `CustomX509TrustManager` 2, `TrustAllX509TrustManager` 2, `AndroidGradlePluginVersion` 1, `ObsoleteLintCustomCheck` 1, `StaticFieldLeak` 1, `UseKtx` 1, `UseRequiresApi` 1.
+
+**CHANGED, 3**, all because the manifest moved since the old baseline; for `DataExtractionRules` the line also no longer ends the tag, so the quoted text lost its `>`:
+```
+CHANGED DataExtractionRules AndroidManifest.xml:82 | (message unchanged)
+    line: '96' -> '82'
+    quoted: 'android:fullBackupContent="@xml/backup_descriptor">' -> 'android:fullBackupContent="@xml/backup_descriptor"'
+    the source there reads: android:fullBackupContent="@xml/backup_descriptor"
+CHANGED ExportedReceiver AndroidManifest.xml:157 | Exported receiver does not require permission
+    line: '167' -> '157'
+    the source there reads: <receiver android:name=".receiver.BackupBroadcastReceiver"
+    contract-bound entry (CNTR-005): the same receiver, moved in the manifest
+CHANGED RedundantLabel AndroidManifest.xml:86 | Redundant label can be removed
+    line: '99' -> '86'
+    the source there reads: android:label="@string/app_name"
+```
+("(message unchanged)" stands here for the long message text; the evidence has it.)
+
+`OldTargetApi` is absent because `app/lint.xml:13` sets it to `ignore`. `GradleDependency` is absent because lint does not report it (above). In the refreshed file: `NewApi` and `ForegroundServiceType` 0, `ExportedReceiver` 1. `app/lint.xml` and `app/build.gradle` have no change.
+
+### STOP: row D20
+
+One entry holds a path through a Gradle transform folder, `app/lint-baseline.xml:8`, id `ObsoleteLintCustomCheck`. Its `file` attribute has the form
+`$GRADLE_USER_HOME/caches/9.9.2/transforms/<32 hex digits>/transformed/lifecycle-runtime-ktx-2.6.2/jars/lint.jar`: lint wrote its own variable, so there is no user name or drive in it, and `scan.py` says `OK`; the hashed folder is there. It is the only `transforms` in the file, and none is in a message text.
+
+The plan's row D20 goes on with `check72.py cut` and proves it by lint's next run (rulings 159 (7), 161). This session's brief says for this case "stop and report" and stands above the plan, so **the cut was not made and not tried**, not even on a copy. Steps 5 to 8 were not run, except that the step 5 scan was already made (`OK`).
+
+**Seen beside the account, for the orchestrator (not judged here):** the `AndroidGradlePluginVersion` entry is not about the Android plugin. It reads `A newer version of Gradle than 9.9.2 is available: 9.9.4`, at `../gradle/wrapper/gradle-wrapper.properties:4`. The plan speaks of a new release of the Android Gradle Plugin (F14, Scope Concern 3, A1.4), and so does E3b's prepared text for
+`code-location.md:82` ("A new Android Gradle Plugin release can turn it red"). By this entry it is a new Gradle release that changes the message. S3-I3 step 7 only checks that an entry of this id exists, so it would not notice.
+
+**State left:** the refreshed baseline in the working tree, not staged, not committed; five evidence files of this session and this log entry uncommitted; no copy, no build running. Verification file unchanged (`8659ed49`); no writer pass, no refresh. Rows fired: D20. The lock-file rule was not used; no gate ran, so the known coverage alternation could not show. Gradle runs in session B: 2.
+
+**Not verified:** that lint matches the entry, as written or after a cut; that lint is green with the refreshed baseline; the gate and the APK comparison with S3-I1.
+
+Next step at the stop: the orchestrator's decision on row D20.
+
+### Orchestrator, 2026-12-23: row D20
+
+> The orchestrator's brief for session B said a transform path in the refreshed baseline is 'row D20, stop and report'. That sentence was an error of the brief: row D20 of the plan (rulings 159 (7) and 161) orders the cut of that one attribute and makes step 6 the proof. The session stopped on the brief, reported, and continues with the plan's row by the orchestrator's word. No new ruling.
+
+### Row D20: the cut
+
+`check72.py cut app/lint-baseline.xml`: `paths cut 1, left 0`, `cut-exit=0`. The `file` attribute on line 8 (the 32 digits of the folder name are left out here):
+```
+before: $GRADLE_USER_HOME/caches/9.9.2/transforms/<32 hex digits>/transformed/lifecycle-runtime-ktx-2.6.2/jars/lint.jar
+after:  transformed/lifecycle-runtime-ktx-2.6.2/jars/lint.jar
+```
+Nothing else changed: against the task's own output, copied to the work folder before the cut, `git diff --no-index` shows one line (`1 1`), and that file with the 75 bytes of the prefix taken out is byte-equal to the new one (25,853 to 25,778 bytes).
+Blob `997285d79ae3b12199b78343ba7fc5c83d6ac913` to `08b58cbb8e799ec487073b3c9593ca2f2848bd9a`. The cut must be repeated if the baseline is regenerated while this entry exists (ruling 161).
+
+### Steps 4 to 8 after the cut
+
+| Run | Command | Started | Seconds | Result |
+|-----|---------|---------|---------|--------|
+| `I2-lint` | `:app:lintDebug`, refreshed baseline | 18:29:48 | 18 | `net=ok exit=0` |
+| `I2-gates` | `clean`, the four gates, `:app:jacocoTestReport` | 18:30:18 | 161 | `net=ok exit=0` |
+
+- **Step 4 again:** `entries 26 -> 51: unchanged 15, changed 3, removed 8, added 33`, `baseline-exit=0`. Against the first account only the `STOP TRANSFORM` line is gone and the exit line differs. `I2-baseline-account.txt` holds this second account.
+- **Step 5 again:** `OK app/lint-baseline.xml`.
+- **Step 6, the proof of the cut (IC-2):** no error in the ids; `NOTE LintBaseline: 51 errors were filtered out because they are listed in the baseline file, lint-baseline.xml`; `baseline-entries=51`; no `LintBaselineFixed`. So lint matches the cut entry too. Row D21 not fired.
+- **Step 7:** 881 tests, 0 failures, 0 errors, 2 skipped; count 881; `cov-floors-exit=0`; `cov-diff exit=0`; `activity` 198 (bound 188); 452 class lines; Kotlin 31 warnings and javac none, nothing new. Comparison (`I2-compare.txt`): **`bad=0 good=14`**, the APKs against S3-I1.
+  Both APKs equal S3-I1's in every entry, except the release APK's version-control entry, which differs in the commit id only (`16b6148f` to `9432fc40`, `vcs-exit=0`). Debug SHA-256 `bfeda8140111cbf9ba27966a6b7d938d892270b2673e5a31e576b494a73521c6`, the same as S3-I1's; release `504a80598e103762308fe444ed440dd5b45a30cc8cda9bed1b25541b218d8564`.
+- **Step 8 (`I2-checks.txt`):** only `app/lint-baseline.xml` (`351 60`); `NewApi` and `ForegroundServiceType` 0; `ExportedReceiver` 1; nothing before `suppression-end`.
+- Verification file unchanged (`8659ed49`); no writer pass, no refresh.
+
+**Must hold:** `:app:lintDebug` exits 0: yes.
+
+### For the reviews: what the refreshed baseline now hides
+
+The baseline grows from 26 to 51 entries although lint's findings at 37 equal those at 35 (33 errors, none new). The 33 added entries are findings that already existed at compileSdk 35 and failed lint there (story U-071 left lint red with them). None appears only at 37; none is in `NewApi`, `ExportedReceiver` or `ForegroundServiceType`.
+
+| Id | Count | Place (below `app/src/main/java/com/zegoggles/smssync/` unless named otherwise) |
+|----|-------|-------|
+| `CustomX509TrustManager` | 2 | `activity/fragments/PinCertificateEnrollmentFlow.java:268`, `mail/PinnedCertificateSocketFactory.java:135` |
+| `TrustAllX509TrustManager` | 2 | `activity/fragments/PinCertificateEnrollmentFlow.java:272`, `mail/PinnedCertificateSocketFactory.java:138` |
+| `StaticFieldLeak` | 1 | `activity/fragments/PinCertificateEnrollmentFlow.java:299` |
+| `LogTagMismatch` | 4 | `service/RestoreWorker.kt:487`, `:531`, `:539`, `:570` |
+| `UseKtx` | 1 | `service/RestoreWorker.kt:634` |
+| `UseRequiresApi` | 1 | `activity/ThemeActivity.java:26` |
+| `UnusedResources` | 18 | `app/src/main/res/values/strings.xml:48`, `:52`, `:66`, `:293` to `:302`, `:304` to `:308` |
+| `CheckResult` | 2 | `app/src/test/java/com/zegoggles/smssync/contacts/ContactAccessorTest.java:110`, `:111` |
+| `AndroidGradlePluginVersion` | 1 | `gradle/wrapper/gradle-wrapper.properties:4` |
+| `ObsoleteLintCustomCheck` | 1 | `lint.jar` of `lifecycle-runtime-ktx` 2.6.2 |
+
+**For the security review:** the four `CustomX509TrustManager` and `TrustAllX509TrustManager` entries lie in production code that handles trust decisions. They were visible as lint errors until now; baselining hides them. They are named here, not judged.
+
+**Hand-overs, not judged:**
+- The `AndroidGradlePluginVersion` entry is about the Gradle wrapper, not the Android plugin: `A newer version of Gradle than 9.9.2 is available: 9.9.4`. E3b's prepared text for `code-location.md:82` is therefore inexact; the orchestrator rules its text before session C. Nothing of it was changed here.
+- Lint names Gradle 9.9.4 as newer than the wrapper's 9.9.2, at compileSdk 35 and at 37 alike.
+
+**Not known:** why lint reports no `GradleDependency` finding for the three old dependency versions that are still declared; whether lint would also match the entry with the uncut path (not run).
+
+Contract Adherence: `integration_contracts` is empty. CNTR-MODERNIZATION-005: the baseline's one `ExportedReceiver` entry is still `BackupBroadcastReceiver` (`app/src/main/AndroidManifest.xml:157`), and the packaged manifests are byte-equal to S3-I1's.
+Integration path: `app/build.gradle:68` `baseline file('lint-baseline.xml')` is read by `:app:lintDebug`, which reports the 51 filtered findings from it.
+Runtime Claims: none by this increment; no code of the app changed.
+
+Rows fired in session B: D20. The lock-file rule was not used; the known coverage alternation was not seen (`preferences` and `activity` as at S3-I0). Gradle runs in session B: 4. The commit of S3-I2 is named at the top of the next session's entry. Session B ends here.
+
+Next step: session C, S3-I3 step 1 (after `resume72`, and after the orchestrator's ruling on the text of E3b for `code-location.md:82`).

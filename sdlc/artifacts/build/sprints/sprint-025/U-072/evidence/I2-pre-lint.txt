@@ -1,0 +1,12 @@
+Wrote HTML report to file:///<repo>/app/build/reports/lint-results-debug.html
+Wrote SARIF report to file:///<repo>/app/build/reports/lint-results-debug.sarif
+Lint found 33 errors (and 18 errors filtered by baseline lint-baseline.xml)
+8 errors/warnings were listed in the baseline file (<repo>\app\lint-baseline.xml) but not found in the project; perhaps they have been fixed?
+Lint found 33 errors. First failure:
+Lint found an issue registry (androidx.lifecycle.lint.LifecycleRuntimeIssueRegistry)
+Lint found 33 errors (and 18 errors filtered by baseline lint-baseline.xml). First failure:
+FAILURE: Build failed with an exception.
+> Lint found errors in the project; aborting build.
+  Lint found 33 errors (and 18 errors filtered by baseline lint-baseline.xml). First failure:
+BUILD FAILED in 51s
+exit=1

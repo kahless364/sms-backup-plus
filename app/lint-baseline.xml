@@ -1,5 +1,34 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<issues format="6" by="lint 8.7.3" type="baseline" client="gradle" dependencies="false" name="AGP (8.7.3)" variant="all" version="8.7.3">
+<issues format="6" by="lint 9.5.2" type="baseline" client="gradle" dependencies="false" name="AGP (9.5.2)" variant="all" version="9.5.2">
+
+    <issue
+        id="ObsoleteLintCustomCheck"
+        message="Library lint checks out of date;&#xA;these checks **will be skipped**!&#xA;&#xA;Lint found an issue registry (`androidx.lifecycle.lint.LifecycleRuntimeIssueRegistry`)&#xA;which was compiled against an older version of lint&#xA;than this one. This is usually fine, but not in this&#xA;case; some basic verification shows that the lint&#xA;check jar references (for example) the following API&#xA;which is no longer valid in this version of lint:&#xA;org.jetbrains.kotlin.asJava.elements.KtLightModifierList#getKotlinOrigin(): org.jetbrains.kotlin.psi.KtModifierList&#xA;(Referenced from androidx/lifecycle/lint/LifecycleWhenChecksKt.class)&#xA;&#xA;Therefore, this lint check library is **not** included&#xA;in analysis. This affects the following lint checks:&#xA;`UnsafeLifecycleWhenUsage`,`RepeatOnLifecycleWrongUsage`&#xA;&#xA;Recompile the checks against the latest version, or if&#xA;this is a check bundled with a third-party library, see&#xA;if there is a more recent version available.&#xA;&#xA;Version of Lint API this lint check is using is 14.&#xA;The Lint API version currently running is 16 (8.7+).">
+        <location
+            file="transformed/lifecycle-runtime-ktx-2.6.2/jars/lint.jar"/>
+    </issue>
+
+    <issue
+        id="CheckResult"
+        message="The result of `assertThat` is not used"
+        errorLine1="        assertThat(ids.getIds().contains(123L));"
+        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/test/java/com/zegoggles/smssync/contacts/ContactAccessorTest.java"
+            line="110"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="CheckResult"
+        message="The result of `assertThat` is not used"
+        errorLine1="        assertThat(ids.getRawIds().contains(256L));"
+        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/test/java/com/zegoggles/smssync/contacts/ContactAccessorTest.java"
+            line="111"
+            column="9"/>
+    </issue>
 
     <issue
         id="Range"
@@ -68,36 +97,67 @@
     </issue>
 
     <issue
-        id="NonConstantResourceId"
-        message="Resource IDs will be non-final by default in Android Gradle Plugin version 8.0, avoid using them in switch case statements"
-        errorLine1="            case R.id.menu_about:"
-        errorLine2="                 ~~~~~~~~~~~~~~~">
+        id="LogTagMismatch"
+        message="Mismatched logging levels: when checking `isLoggable` level `VERBOSE`, the corresponding log call should be `Log.v`, not `Log.d`"
+        errorLine1="                Log.d(TAG, &quot;RestoreWorker: skipping item at $currentIndex (dedup or type filter)&quot;)"
+        errorLine2="                    ~">
         <location
-            file="src/main/java/com/zegoggles/smssync/activity/MainActivity.java"
-            line="181"
-            column="18"/>
+            file="src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt"
+            line="487"
+            column="21"/>
+        <location
+            file="src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt"
+            line="486"
+            column="37"
+            message="Conflicting tag"/>
     </issue>
 
     <issue
-        id="NonConstantResourceId"
-        message="Resource IDs will be non-final by default in Android Gradle Plugin version 8.0, avoid using them in switch case statements"
-        errorLine1="            case R.id.menu_reset:"
-        errorLine2="                 ~~~~~~~~~~~~~~~">
+        id="LogTagMismatch"
+        message="Mismatched logging levels: when checking `isLoggable` level `VERBOSE`, the corresponding log call should be `Log.v`, not `Log.d`"
+        errorLine1="            if (Log.isLoggable(TAG, Log.VERBOSE)) Log.d(TAG, &quot;RestoreWorker: skipping failed import at $currentIndex (uid=${handle.uid})&quot;)"
+        errorLine2="                                                      ~">
         <location
-            file="src/main/java/com/zegoggles/smssync/activity/MainActivity.java"
-            line="184"
-            column="18"/>
+            file="src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt"
+            line="531"
+            column="55"/>
+        <location
+            file="src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt"
+            line="531"
+            column="37"
+            message="Conflicting tag"/>
     </issue>
 
     <issue
-        id="NonConstantResourceId"
-        message="Resource IDs will be non-final by default in Android Gradle Plugin version 8.0, avoid using them in switch case statements"
-        errorLine1="            case R.id.menu_view_log:"
-        errorLine2="                 ~~~~~~~~~~~~~~~~~~">
+        id="LogTagMismatch"
+        message="Mismatched logging levels: when checking `isLoggable` level `VERBOSE`, the corresponding log call should be `Log.v`, not `Log.d`"
+        errorLine1="                                    Log.d(TAG, &quot;RestoreWorker: ignoring restore of type: ${importResult.dataType}&quot;)"
+        errorLine2="                                        ~">
         <location
-            file="src/main/java/com/zegoggles/smssync/activity/MainActivity.java"
-            line="187"
-            column="18"/>
+            file="src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt"
+            line="539"
+            column="41"/>
+        <location
+            file="src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt"
+            line="538"
+            column="57"
+            message="Conflicting tag"/>
+    </issue>
+
+    <issue
+        id="LogTagMismatch"
+        message="Mismatched logging levels: when checking `isLoggable` level `VERBOSE`, the corresponding log call should be `Log.v`, not `Log.d`"
+        errorLine1="            if (Log.isLoggable(TAG, Log.VERBOSE)) Log.d(TAG, &quot;RestoreWorker: ignoring call log&quot;)"
+        errorLine2="                                                      ~">
+        <location
+            file="src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt"
+            line="570"
+            column="55"/>
+        <location
+            file="src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt"
+            line="570"
+            column="37"
+            message="Conflicting tag"/>
     </issue>
 
     <issue
@@ -107,63 +167,74 @@
         errorLine2="                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/AndroidManifest.xml"
-            line="99"
+            line="86"
             column="19"/>
     </issue>
 
     <issue
-        id="GradleDependency"
-        message="A newer version of androidx.annotation:annotation than 1.1.0 is available: 1.10.0"
-        errorLine1="    implementation &apos;androidx.annotation:annotation:1.1.0&apos;"
-        errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        id="AndroidGradlePluginVersion"
+        message="A newer version of Gradle than 9.9.2 is available: 9.9.4"
+        errorLine1="distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.2-bin.zip"
+        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="build.gradle"
-            line="94"
-            column="20"/>
+            file="../gradle/wrapper/gradle-wrapper.properties"
+            line="4"
+            column="17"/>
     </issue>
 
     <issue
-        id="GradleDependency"
-        message="A newer version of androidx.preference:preference than 1.1.0 is available: 1.2.1"
-        errorLine1="    implementation &apos;androidx.preference:preference:1.1.0&apos;"
-        errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        id="UseRequiresApi"
+        message="Use `@RequiresApi(26)` instead of `@TargetApi` to propagate the requirement to callers of `setNavBarColor`"
+        errorLine1="    @TargetApi(26)"
+        errorLine2="    ~~~~~~~~~~~~~~">
         <location
-            file="build.gradle"
-            line="95"
-            column="20"/>
+            file="src/main/java/com/zegoggles/smssync/activity/ThemeActivity.java"
+            line="26"
+            column="5"/>
     </issue>
 
     <issue
-        id="GradleDependency"
-        message="A newer version of androidx.core:core-role than 1.0.0-beta01 is available: 1.1.0"
-        errorLine1="    implementation &apos;androidx.core:core-role:1.0.0-beta01&apos;"
-        errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        id="TrustAllX509TrustManager"
+        message="`checkClientTrusted` is empty, which could cause insecure network traffic due to trusting arbitrary TLS/SSL certificates presented by peers"
+        errorLine1="        public void checkClientTrusted(X509Certificate[] chain, String authType) {"
+        errorLine2="                    ~~~~~~~~~~~~~~~~~~">
         <location
-            file="build.gradle"
-            line="96"
-            column="20"/>
+            file="src/main/java/com/zegoggles/smssync/activity/fragments/PinCertificateEnrollmentFlow.java"
+            line="272"
+            column="21"/>
     </issue>
 
     <issue
-        id="GradleDependency"
-        message="A newer version of org.mockito:mockito-core than 5.14.2 is available: 5.23.0"
-        errorLine1="    testImplementation &apos;org.mockito:mockito-core:5.14.2&apos;"
-        errorLine2="                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        id="TrustAllX509TrustManager"
+        message="`checkClientTrusted` is empty, which could cause insecure network traffic due to trusting arbitrary TLS/SSL certificates presented by peers"
+        errorLine1="        public void checkClientTrusted(X509Certificate[] chain, String authType)"
+        errorLine2="                    ~~~~~~~~~~~~~~~~~~">
         <location
-            file="build.gradle"
-            line="103"
+            file="src/main/java/com/zegoggles/smssync/mail/PinnedCertificateSocketFactory.java"
+            line="138"
+            column="21"/>
+    </issue>
+
+    <issue
+        id="CustomX509TrustManager"
+        message="Implementing a custom `X509TrustManager` is error-prone and likely to be insecure. It is likely to disable certificate validation altogether, and is non-trivial to implement correctly without calling Android&apos;s default implementation."
+        errorLine1="    static final class EnrollmentCaptureTrustManager implements X509TrustManager {"
+        errorLine2="                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/zegoggles/smssync/activity/fragments/PinCertificateEnrollmentFlow.java"
+            line="268"
             column="24"/>
     </issue>
 
     <issue
-        id="GradleDependency"
-        message="A newer version of com.google.auto.service:auto-service than 1.0 is available: 1.1.1"
-        errorLine1="    testAnnotationProcessor &apos;com.google.auto.service:auto-service:1.0&apos;"
-        errorLine2="                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        id="CustomX509TrustManager"
+        message="Implementing a custom `X509TrustManager` is error-prone and likely to be insecure. It is likely to disable certificate validation altogether, and is non-trivial to implement correctly without calling Android&apos;s default implementation."
+        errorLine1="    private class PinnedX509TrustManager implements X509TrustManager {"
+        errorLine2="                  ~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="build.gradle"
-            line="106"
-            column="29"/>
+            file="src/main/java/com/zegoggles/smssync/mail/PinnedCertificateSocketFactory.java"
+            line="135"
+            column="19"/>
     </issue>
 
     <issue
@@ -173,7 +244,7 @@
         errorLine2="         ~~~~~~~~">
         <location
             file="src/main/AndroidManifest.xml"
-            line="167"
+            line="157"
             column="10"/>
     </issue>
 
@@ -191,12 +262,221 @@
     <issue
         id="DataExtractionRules"
         message="The attribute `android:fullBackupContent` is deprecated from Android 12 and higher and may be removed in future versions. Consider adding the attribute `android:dataExtractionRules` specifying an `@xml` resource which configures cloud backups and device transfers on Android 12 and higher."
-        errorLine1="                 android:fullBackupContent=&quot;@xml/backup_descriptor&quot;>"
+        errorLine1="                 android:fullBackupContent=&quot;@xml/backup_descriptor&quot;"
         errorLine2="                                            ~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/AndroidManifest.xml"
-            line="96"
+            line="82"
             column="45"/>
+    </issue>
+
+    <issue
+        id="StaticFieldLeak"
+        message="This `AsyncTask` class should be static or leaks might occur (com.zegoggles.smssync.activity.fragments.PinCertificateEnrollmentFlow.FetchCertTask)"
+        errorLine1="    private class FetchCertTask extends AsyncTask&lt;Void, Void, FetchResult> {"
+        errorLine2="                  ~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/zegoggles/smssync/activity/fragments/PinCertificateEnrollmentFlow.java"
+            line="299"
+            column="19"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.notification_general_error` appears to be unused"
+        errorLine1="  &lt;string name=&quot;notification_general_error&quot;>SMSBackup+ error&lt;/string>"
+        errorLine2="          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="48"
+            column="11"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.notification_auth_failure` appears to be unused"
+        errorLine1="  &lt;string name=&quot;notification_auth_failure&quot;>SMSBackup+ login error&lt;/string>"
+        errorLine2="          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="52"
+            column="11"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.notification_missing_permission` appears to be unused"
+        errorLine1="  &lt;string name=&quot;notification_missing_permission&quot; translatable=&quot;false&quot;>@string/status_permission_problem&lt;/string>"
+        errorLine2="          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="66"
+            column="11"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.app_log_skip_backup_already_running` appears to be unused"
+        errorLine1="  &lt;string name=&quot;app_log_skip_backup_already_running&quot;>Skipped because backup already running&lt;/string>"
+        errorLine2="          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="293"
+            column="11"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.app_log_skip_backup_skip_messages` appears to be unused"
+        errorLine1="  &lt;string name=&quot;app_log_skip_backup_skip_messages&quot;>Skip all messages&lt;/string>"
+        errorLine2="          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="294"
+            column="11"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.app_log_skip_backup_no_items` appears to be unused"
+        errorLine1="  &lt;string name=&quot;app_log_skip_backup_no_items&quot;>Skipped (no items found)&lt;/string>"
+        errorLine2="          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="295"
+            column="11"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.app_log_missing_credentials` appears to be unused"
+        errorLine1="  &lt;string name=&quot;app_log_missing_credentials&quot;>Skipped (missing credentials)&lt;/string>"
+        errorLine2="          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="296"
+            column="11"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.app_log_backup_requested` appears to be unused"
+        errorLine1="  &lt;string name=&quot;app_log_backup_requested&quot;>Backup requested (%1$s)&lt;/string>"
+        errorLine2="          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="297"
+            column="11"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.app_log_start_backup` appears to be unused"
+        errorLine1="  &lt;string name=&quot;app_log_start_backup&quot;>Starting backup (%1$s)&lt;/string>"
+        errorLine2="          ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="298"
+            column="11"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.app_log_backup_messages` appears to be unused"
+        errorLine1="  &lt;string name=&quot;app_log_backup_messages&quot;>Backing up (%1$d SMS, %2$d MMS, %3$d call log)&lt;/string>"
+        errorLine2="          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="299"
+            column="11"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.app_log_backup_messages_with_config` appears to be unused"
+        errorLine1="  &lt;string name=&quot;app_log_backup_messages_with_config&quot;>Using config: %1$s&lt;/string>"
+        errorLine2="          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="300"
+            column="11"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.app_log_backup_canceled` appears to be unused"
+        errorLine1="  &lt;string name=&quot;app_log_backup_canceled&quot;>Backup canceled&lt;/string>"
+        errorLine2="          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="301"
+            column="11"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.app_log_backup_finished` appears to be unused"
+        errorLine1="  &lt;string name=&quot;app_log_backup_finished&quot;>Backup finished&lt;/string>"
+        errorLine2="          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="302"
+            column="11"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.app_log_backup_failed_authentication` appears to be unused"
+        errorLine1="  &lt;string name=&quot;app_log_backup_failed_authentication&quot;>Authentication error: %1$s&lt;/string>"
+        errorLine2="          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="304"
+            column="11"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.app_log_backup_failed_general_error` appears to be unused"
+        errorLine1="  &lt;string name=&quot;app_log_backup_failed_general_error&quot;>General error: %1$s&lt;/string>"
+        errorLine2="          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="305"
+            column="11"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.app_log_backup_failed_connectivity` appears to be unused"
+        errorLine1="  &lt;string name=&quot;app_log_backup_failed_connectivity&quot;>Backup skipped, no connectivity&lt;/string>"
+        errorLine2="          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="306"
+            column="11"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.app_log_scheduled_next_sync` appears to be unused"
+        errorLine1="  &lt;string name=&quot;app_log_scheduled_next_sync&quot;>Next backup scheduled for: %1$s&lt;/string>"
+        errorLine2="          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="307"
+            column="11"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.app_log_no_next_sync` appears to be unused"
+        errorLine1="  &lt;string name=&quot;app_log_no_next_sync&quot;>No new backup scheduled&lt;/string>"
+        errorLine2="          ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="308"
+            column="11"/>
     </issue>
 
     <issue
@@ -208,6 +488,17 @@
             file="src/main/res/drawable-anydpi-v26/ic_sms_backup.xml"
             line="2"
             column="1"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `String.toUri` instead?"
+        errorLine1="            ctx.contentResolver.delete(Uri.parse(&quot;content://sms/conversations/-1&quot;), null, null)"
+        errorLine2="                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt"
+            line="634"
+            column="40"/>
     </issue>
 
     <issue

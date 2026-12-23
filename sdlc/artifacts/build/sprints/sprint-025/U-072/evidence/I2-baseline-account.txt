@@ -1,0 +1,85 @@
+REMOVED NonConstantResourceId MainActivity.java:181 | Resource IDs will be non-final by default in Android Gradle Plugin version 8.0, avoid using them in switch case statements
+REMOVED NonConstantResourceId MainActivity.java:184 | Resource IDs will be non-final by default in Android Gradle Plugin version 8.0, avoid using them in switch case statements
+REMOVED NonConstantResourceId MainActivity.java:187 | Resource IDs will be non-final by default in Android Gradle Plugin version 8.0, avoid using them in switch case statements
+REMOVED GradleDependency build.gradle:94 | A newer version of androidx.annotation:annotation than 1.1.0 is available: 1.10.0
+REMOVED GradleDependency build.gradle:95 | A newer version of androidx.preference:preference than 1.1.0 is available: 1.2.1
+REMOVED GradleDependency build.gradle:96 | A newer version of androidx.core:core-role than 1.0.0-beta01 is available: 1.1.0
+REMOVED GradleDependency build.gradle:103 | A newer version of org.mockito:mockito-core than 5.14.2 is available: 5.23.0
+REMOVED GradleDependency build.gradle:106 | A newer version of com.google.auto.service:auto-service than 1.0 is available: 1.1.1
+ADDED AndroidGradlePluginVersion 1 (at compileSdk 35: 1)
+  at 35 too  AndroidGradlePluginVersion gradle-wrapper.properties:4 | A newer version of Gradle than 9.9.2 is available: 9.9.4
+ADDED CheckResult 2 (at compileSdk 35: 2)
+  at 35 too  CheckResult ContactAccessorTest.java:110 | The result of `assertThat` is not used
+  at 35 too  CheckResult ContactAccessorTest.java:111 | The result of `assertThat` is not used
+ADDED CustomX509TrustManager 2 (at compileSdk 35: 2)
+  at 35 too  CustomX509TrustManager PinCertificateEnrollmentFlow.java:268 | Implementing a custom `X509TrustManager` is error-prone and likely to be insecure. It is likely to disable certificate validation altogether, and is non-trivial to implement correctly without calling Android's default implementation.
+  at 35 too  CustomX509TrustManager PinnedCertificateSocketFactory.java:135 | Implementing a custom `X509TrustManager` is error-prone and likely to be insecure. It is likely to disable certificate validation altogether, and is non-trivial to implement correctly without calling Android's default implementation.
+ADDED LogTagMismatch 4 (at compileSdk 35: 4)
+  at 35 too  LogTagMismatch RestoreWorker.kt:487 | Mismatched logging levels: when checking `isLoggable` level `VERBOSE`, the corresponding log call should be `Log.v`, not `Log.d`
+  at 35 too  LogTagMismatch RestoreWorker.kt:531 | Mismatched logging levels: when checking `isLoggable` level `VERBOSE`, the corresponding log call should be `Log.v`, not `Log.d`
+  at 35 too  LogTagMismatch RestoreWorker.kt:539 | Mismatched logging levels: when checking `isLoggable` level `VERBOSE`, the corresponding log call should be `Log.v`, not `Log.d`
+  at 35 too  LogTagMismatch RestoreWorker.kt:570 | Mismatched logging levels: when checking `isLoggable` level `VERBOSE`, the corresponding log call should be `Log.v`, not `Log.d`
+ADDED ObsoleteLintCustomCheck 1 (at compileSdk 35: 1)
+  at 35 too  ObsoleteLintCustomCheck lint.jar: | Library lint checks out of date;
+these checks **will be skipped**!
+
+Lint found an issue registry (`androidx.lifecycle.lint.LifecycleRuntimeIssueRegistry`)
+which was compiled against an older version of lint
+than this one. This is usually fine, but not in this
+case; some basic verification shows that the lint
+check jar references (for example) the following API
+which is no longer valid in this version of lint:
+org.jetbrains.kotlin.asJava.elements.KtLightModifierList#getKotlinOrigin(): org.jetbrains.kotlin.psi.KtModifierList
+(Referenced from androidx/lifecycle/lint/LifecycleWhenChecksKt.class)
+
+Therefore, this lint check library is **not** included
+in analysis. This affects the following lint checks:
+`UnsafeLifecycleWhenUsage`,`RepeatOnLifecycleWrongUsage`
+
+Recompile the checks against the latest version, or if
+this is a check bundled with a third-party library, see
+if there is a more recent version available.
+
+Version of Lint API this lint check is using is 14.
+The Lint API version currently running is 16 (8.7+).
+ADDED StaticFieldLeak 1 (at compileSdk 35: 1)
+  at 35 too  StaticFieldLeak PinCertificateEnrollmentFlow.java:299 | This `AsyncTask` class should be static or leaks might occur (com.zegoggles.smssync.activity.fragments.PinCertificateEnrollmentFlow.FetchCertTask)
+ADDED TrustAllX509TrustManager 2 (at compileSdk 35: 2)
+  at 35 too  TrustAllX509TrustManager PinCertificateEnrollmentFlow.java:272 | `checkClientTrusted` is empty, which could cause insecure network traffic due to trusting arbitrary TLS/SSL certificates presented by peers
+  at 35 too  TrustAllX509TrustManager PinnedCertificateSocketFactory.java:138 | `checkClientTrusted` is empty, which could cause insecure network traffic due to trusting arbitrary TLS/SSL certificates presented by peers
+ADDED UnusedResources 18 (at compileSdk 35: 18)
+  at 35 too  UnusedResources strings.xml:48 | The resource `R.string.notification_general_error` appears to be unused
+  at 35 too  UnusedResources strings.xml:52 | The resource `R.string.notification_auth_failure` appears to be unused
+  at 35 too  UnusedResources strings.xml:66 | The resource `R.string.notification_missing_permission` appears to be unused
+  at 35 too  UnusedResources strings.xml:293 | The resource `R.string.app_log_skip_backup_already_running` appears to be unused
+  at 35 too  UnusedResources strings.xml:294 | The resource `R.string.app_log_skip_backup_skip_messages` appears to be unused
+  at 35 too  UnusedResources strings.xml:295 | The resource `R.string.app_log_skip_backup_no_items` appears to be unused
+  at 35 too  UnusedResources strings.xml:296 | The resource `R.string.app_log_missing_credentials` appears to be unused
+  at 35 too  UnusedResources strings.xml:297 | The resource `R.string.app_log_backup_requested` appears to be unused
+  at 35 too  UnusedResources strings.xml:298 | The resource `R.string.app_log_start_backup` appears to be unused
+  at 35 too  UnusedResources strings.xml:299 | The resource `R.string.app_log_backup_messages` appears to be unused
+  at 35 too  UnusedResources strings.xml:300 | The resource `R.string.app_log_backup_messages_with_config` appears to be unused
+  at 35 too  UnusedResources strings.xml:301 | The resource `R.string.app_log_backup_canceled` appears to be unused
+  at 35 too  UnusedResources strings.xml:302 | The resource `R.string.app_log_backup_finished` appears to be unused
+  at 35 too  UnusedResources strings.xml:304 | The resource `R.string.app_log_backup_failed_authentication` appears to be unused
+  at 35 too  UnusedResources strings.xml:305 | The resource `R.string.app_log_backup_failed_general_error` appears to be unused
+  at 35 too  UnusedResources strings.xml:306 | The resource `R.string.app_log_backup_failed_connectivity` appears to be unused
+  at 35 too  UnusedResources strings.xml:307 | The resource `R.string.app_log_scheduled_next_sync` appears to be unused
+  at 35 too  UnusedResources strings.xml:308 | The resource `R.string.app_log_no_next_sync` appears to be unused
+ADDED UseKtx 1 (at compileSdk 35: 1)
+  at 35 too  UseKtx RestoreWorker.kt:634 | Use the KTX extension function `String.toUri` instead?
+ADDED UseRequiresApi 1 (at compileSdk 35: 1)
+  at 35 too  UseRequiresApi ThemeActivity.java:26 | Use `@RequiresApi(26)` instead of `@TargetApi` to propagate the requirement to callers of `setNavBarColor`
+CHANGED DataExtractionRules AndroidManifest.xml:82 | The attribute `android:fullBackupContent` is deprecated from Android 12 and higher and may be removed in future versions. Consider adding the attribute `android:dataExtractionRules` specifying an `@xml` resource which configures cloud backups and device transfers on Android 12 and higher.
+    line: '96' -> '82'
+    quoted: 'android:fullBackupContent="@xml/backup_descriptor">' -> 'android:fullBackupContent="@xml/backup_descriptor"'
+    the source there reads: android:fullBackupContent="@xml/backup_descriptor"
+CHANGED ExportedReceiver AndroidManifest.xml:157 | Exported receiver does not require permission
+    line: '167' -> '157'
+    the source there reads: <receiver android:name=".receiver.BackupBroadcastReceiver"
+    contract-bound entry (CNTR-005): the same receiver, moved in the manifest
+CHANGED RedundantLabel AndroidManifest.xml:86 | Redundant label can be removed
+    line: '99' -> '86'
+    the source there reads: android:label="@string/app_name"
+entries 26 -> 51: unchanged 15, changed 3, removed 8, added 33
+baseline-exit=0

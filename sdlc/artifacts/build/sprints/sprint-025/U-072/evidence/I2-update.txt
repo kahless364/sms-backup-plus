@@ -1,0 +1,5 @@
+> Task :app:updateLintBaselineDebug
+Lint found an issue registry (androidx.lifecycle.lint.LifecycleRuntimeIssueRegistry)
+> Task :app:updateLintBaseline
+BUILD SUCCESSFUL in 20s
+exit=0
