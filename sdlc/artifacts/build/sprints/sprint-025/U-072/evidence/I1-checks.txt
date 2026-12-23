@@ -1,0 +1,13 @@
+1	1	app/build.gradle
+-    compileSdkVersion 35
++    compileSdkVersion 37
+21:    compileSdkVersion 37
+24:        minSdkVersion 24
+25:        targetSdkVersion 35
+26:        versionCode 1602
+20://   - compileSdkVersion raised from 25 to 35 (matches host project; no source changes).
+52:    compileSdkVersion 35
+203:        options.compilerArgs = ['-Werror', '-Xlint:unchecked']
+app/build.gradle:0
+build.gradle:0
+0

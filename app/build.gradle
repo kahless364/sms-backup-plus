@@ -18,7 +18,7 @@ if (keystorePropertiesFile.exists()) {
 
 android {
     namespace 'com.zegoggles.smssync'
-    compileSdkVersion 35
+    compileSdkVersion 37
     defaultConfig {
         applicationId 'com.zegoggles.smssync'
         minSdkVersion 24

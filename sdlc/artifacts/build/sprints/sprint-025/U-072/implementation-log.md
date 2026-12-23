@@ -1,0 +1,313 @@
+---
+artifact_type: implementation-log
+story_id: "U-072"
+verdict: ""                        # set at the story's last increment, S3-I4
+agent: "Developer"
+timestamp: "2026-12-23T18:22:07Z"
+files_changed: 1                  # app/build.gradle (S3-I1)
+files_created: 0
+tests_added: 0
+tests_passing: 879
+---
+
+# Implementation Log: U-072
+
+- START=16b6148f1daaf2c072f6c025685fe848d9ae21ae
+
+Plan: `sdlc/artifacts/build/sprints/sprint-025/U-072/plan.md` (iteration 1 with Amendment A1). Evidence:
+`sdlc/artifacts/build/sprints/sprint-025/U-072/evidence/`. Raw logs stay in the work folder. "Row D<n>" is a row of the plan's
+section 10. Times are UTC. The log's last line names the next step.
+
+## Session A: S3-I0, S3-I1
+
+### S3-I0 step 1: tools
+
+Extracted from the plan at 2026-12-23T16:35:05Z with the plan's command: `check72.py` `f32da07009778f983e0bc7f1dcc5acdc3fcf1790`,
+`s72.sh` `0edb2b2402ab9385a6b2e3a2647204cf15b98c98`. Both equal section 6.2.
+
+### S3-I0: start conditions (evidence: `I0-start.txt`, `I0-sdk.txt`, `I0-version.txt`; read 2026-12-23T16:35:21Z)
+
+| Condition | Check and result |
+|-----------|------------------|
+| SC-1 U-071 done | `status: done`. Its S2-I14 commits: `d39a5592`, `1093dc21` (fix), `b83a2ba8` (I14b). AGP 9.5.2 (`build.gradle:10`), Robolectric 4.18.1 (`app/build.gradle:160`), Gradle 9.9.2 (`gradle/wrapper/gradle-wrapper.properties:4`); `compileSdkVersion 35` still on `app/build.gradle:21` |
+| SC-2 U-068 done | `status: done`; `minSdkVersion 24` (`app/build.gradle:24`); no test below 24 (`below-24-exit=1`); `reports.junitXml.required = true` (`build.gradle:30`) |
+| SC-3 platform | `platforms/android-37.0` present, `Pkg.Revision=2`, `ApiLevel=37.0`, `android.jar` present; `build-tools/36.0.0` present. Revision 2 confirmed as the newest stable package on 2026-11-21 (research record `2026-11-21-latest-stable-versions.md`, section 4.2, from the vendor's package list; the plan's F2). The command-line tools are installed too (Scope Concern 9); not used |
+| SC-4 start | commit `16b6148f` (the START line above); `@Test` count 881; two `@Ignore` lines (`AppTest.java:13`, `AuthPreferencesTest.java:1079`) |
+| SC-5 nobody else builds | `gstate` empty; nothing before `porcelain-end` |
+| SC-6 commits | one local commit per increment by explicit path, no push (Record 17) |
+| SC-7 device steps | the orchestrator's; none run |
+
+Levels: 35, 24, 35, `versionCode 1602`; vendored module 35; `-Werror` on line 203; no `buildToolsVersion` or `sdkDownload` line. JDK: `toolchainVersion=25`,
+"Daemon JVM" cites `gradle/gradle-daemon-jvm.properties`. All six "before" blobs equal section 5, in HEAD and in the tree. Verification file: 995 components,
+1,816 artifacts (blob `8659ed49`). Lint baseline: 26 entries. `tools=ok`.
+
+### S3-I0: runs
+
+| Run | Command (all through `grun`) | Started | Seconds | Result |
+|-----|------------------------------|---------|---------|--------|
+| `I0-version` | `--version` | 16:35:39 | 1 | `net=ok exit=0` |
+| `I0-wm` | `--warning-mode all clean :app:assembleDebug` | 16:35:49 | 49 | `net=ok exit=0` |
+| `I0-gates` | `clean`, the four gates, `:app:jacocoTestReport` | 16:36:49 | 127 | `net=ok exit=0` |
+| `I0-lint` | `:app:lintDebug` | 16:39:28 | 38 | `net=ok exit=1` (pre-existing, expected) |
+
+### S3-I0: figures (evidence: `I0-*`)
+
+- JUnit: 94 files, 881 tests, 0 failures, 0 errors, 2 skipped. Coverage: `cov-floors-exit=0`, 18 rules; `activity` 198 (bound 188, `bound-exit=0`); `preferences` 448; 452 class lines.
+- Compiler warnings from the gate log: Kotlin 31 (`kwarn-exit=0`), javac none in `:app` main code (`javac-exit=0`). Gradle's own: 7 kinds (`I0-warnings-all.txt`), debt.
+- Debug APK: 537 entries, 23 dex files, no `.so`, SHA-256 `69c5d65fee73a6f88518e05fe0f6f399027ca00b2530928cdb84eaebf4682b1f`, the same as U-071's last. Release APK: 517 entries, 1 dex file, no `.so`,
+  SHA-256 `6c0e818b056aed0317c8177e63553ea59828b2f644b8c93862eb923ff91bf963`. `vcs exit=0`: the version-control entry has the expected form.
+- R8: 48 kept names in the contract prefixes, 28 configuration sections, `rules-exit=0`, `closure-exit=0`, `min_api: 24`; `backup-exclude=4`.
+- Manifest invariants for both variants: `fgs=1 init=0 bbr-exported=1 bbr-action=1 merged-fgs=1 merged-init=0 merged-bbr=2 merged-min=1 merged-target=1`.
+- Lint at 35: 33 errors, 18 filtered, 8 baseline entries not found; the ids equal U-071's last record (`I13-lint-ids.txt`), row D14 not fired. The ids are counted from the XML report
+  `app/build/reports/lint-results-debug.xml`, as the plan says. Command `find app/build -name 'lint-results-debug*'` returned:
+  `app/build/intermediates/lint_intermediate_text_report/debug/lintReportDebug/lint-results-debug.txt`, and `lint-results-debug` as `.html`, `.sarif`, `.txt`, `.xml` under `app/build/reports/`.
+  So a text report exists too, where AC-1 (g) expects it.
+
+No commit for S3-I0. Rows fired: none.
+
+### S3-I1 steps 1 to 3: edit, gate, comparison
+
+E1 applied: `app/build.gradle` `38384de434ed5958e4ac6425f44134cd1106d205` to `c017a4d9b47745f1377db91ea7f61d831743c639`, numstat `1 1`; levels 37, 24, 35, 1602, vendored 35.
+
+`I1-gates` started 16:40:55, ended 16:44:04 (189 s), `net=ok exit=0`: 881 tests, 0 failures, 0 errors, 2 skipped; `cov-floors-exit=0`; Kotlin 31 warnings, `kwarn-exit=0`; `javac-exit=0`; `rules-exit=0`, `closure-exit=0`.
+It compiles at 37 and no compiler warning is new. The verification file is unchanged (`8659ed49`).
+
+Comparison (`I1-compare.txt`): **`bad=4 good=27`, planned `bad=0 good=31`.** The four are `crcdiff-exit=1` and `content-*` for each of the two APKs. All other checks are 0: totals, cases, count, coverage (`activity` 198, no line changed),
+class list 452, kept names, seeds, usage, configuration (`ALL EQUAL`), mapping without header, entry lists, KSP files, services, backup descriptor, merged manifests (byte-equal), packaged manifests (eight `EXPECTED` lines, the four values in each APK), `vcs`, invariants, no `.so`.
+
+### STOP: row D8 (entries differ beyond the manifest)
+
+```
+CHANGED classes22.dex d7ddc1c8 113604 -> 642c5975 129304                    (debug)
+CHANGED assets/dexopt/baseline.prof 7d7f0e6c 1405 -> 3979437d 1400          (release)
+CHANGED classes.dex 28b65d14 2436188 -> 398595ce 2436172                    (release)
+```
+
+APKs at 37: debug SHA-256 `bfeda8140111cbf9ba27966a6b7d938d892270b2673e5a31e576b494a73521c6`, release `13ae5d912666b2710ea9878865334b9f532c1e5357fa1491e467e6f2105c7080`.
+
+Diagnosis with `dexwhy I1` (no Gradle). Outcomes in the terms of 4.1:
+
+**Debug: new outside reference.** 111 new classes, each with one new `<clinit>` (list below); no class or method that was there before is gone or changed. Verbatim references:
+```
++class Landroid/text/style/TtsSpan$SemioticClassBuilder;
++class Ljava/security/spec/NamedParameterSpec;
+```
+
+**Release: changed code, no new outside reference.** Two method references are gone, one method differs. Verbatim:
+```
+-method Lorg/xmlpull/v1/XmlPullParser;->getAttributeCount()I
+-method Lorg/xmlpull/v1/XmlPullParser;->getAttributeValue(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    - invoke-interface {v4}, Lorg/xmlpull/v1/XmlPullParser;.getAttributeCount:()I
+    - invoke-interface {v4, v0, v1}, Lorg/xmlpull/v1/XmlPullParser;.getAttributeValue:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    + invoke-interface {v4}, Landroid/util/AttributeSet;.getAttributeCount:()I
+    + invoke-interface {v4, v0, v1}, Landroid/util/AttributeSet;.getAttributeValue:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+STOP changed code: Luc0; '<init>' '(Landroid/content/res/Resources;I)V'
+```
+
+Facts looked up afterwards, read-only, for the orchestrator's decision:
+- `uc0` is `com.zegoggles.smssync.activity.PreferenceTitles` (`mapping.txt`).
+- `javap`: `XmlResourceParser` extends the same three interfaces at both levels, in another order: `XmlPullParser, AttributeSet, AutoCloseable` at 35; `AttributeSet, AutoCloseable, XmlPullParser` at 37. `AttributeSet` declares both called methods at 35 and at 37.
+- All 111 new debug classes are platform names that are in `android.jar` 37.0 and not in 35. `classes22.dex` held 716 classes with platform names already at 35 (827 now). The one new class whose body was read, `android.app.TaskLocation`, is synthetic and its `<clinit>` only throws `NoClassDefFoundError`.
+
+Not established: the cause of `baseline.prof`'s change; where the two new debug references are used; the bodies of the other 110 classes; and, because the tool cannot see them (plan review A1-O1), any changed static constant, array content or text with ` // `.
+That these are D8/R8 stub classes for newer platform APIs, and a re-chosen interface for the same call, is the developer's reading, not a proof. Nothing is accepted here: the orchestrator decides.
+
+New debug classes (`dexwhy`, the `STOP new:` class lines; the matching `<clinit>` lines left out):
+```
+Landroid/adservices/ondevicepersonalization/ExecuteInIsolatedServiceRequest$OutputSpec;
+Landroid/adservices/ondevicepersonalization/ExecuteInIsolatedServiceRequest;
+Landroid/adservices/ondevicepersonalization/ExecuteInIsolatedServiceResponse;
+Landroid/app/InfeasibleActivityOptionsException;
+Landroid/app/KeyguardManager$DeviceLockedStateListener;
+Landroid/app/Notification$Metric$MetricValue;
+Landroid/app/Notification$ProgressStyle;
+Landroid/app/TaskLocation;
+Landroid/app/appfunctions/AppFunction;
+Landroid/app/appfunctions/AppFunctionException;
+Landroid/app/appfunctions/AppFunctionObservation;
+Landroid/app/appfunctions/AppFunctionObserver;
+Landroid/app/appfunctions/AppFunctionRegistration;
+Landroid/app/appfunctions/AppFunctionService;
+Landroid/app/appsearch/SetBlobVisibilityRequest;
+Landroid/app/backup/FullRestoreDataInput;
+Landroid/app/jank/RelativeFrameTimeHistogram;
+Landroid/app/permissionui/LocationButtonClient;
+Landroid/app/permissionui/LocationButtonProvider;
+Landroid/app/permissionui/LocationButtonProviderFactory;
+Landroid/app/permissionui/LocationButtonSession;
+Landroid/app/privatecompute/DataMigrationToPccService;
+Landroid/app/privatecompute/MigrationException;
+Landroid/app/privatecompute/PccClient;
+Landroid/app/privatecompute/PccService;
+Landroid/app/sdksandbox/sdkprovider/SdkSandboxClientImportanceListener;
+Landroid/content/pm/SigningInfoException;
+Landroid/content/pm/webapp/WebAppInstallRequest;
+Landroid/content/pm/webapp/WebAppQueryRequest;
+Landroid/crypto/hpke/AeadParameterSpec;
+Landroid/crypto/hpke/Hpke;
+Landroid/crypto/hpke/KdfParameterSpec;
+Landroid/crypto/hpke/KemParameterSpec;
+Landroid/crypto/hpke/Message;
+Landroid/crypto/hpke/Recipient$Builder;
+Landroid/crypto/hpke/Recipient;
+Landroid/crypto/hpke/Sender$Builder;
+Landroid/crypto/hpke/Sender;
+Landroid/graphics/RuntimeColorFilter;
+Landroid/graphics/RuntimeXfermode;
+Landroid/graphics/pdf/component/PdfAnnotation;
+Landroid/graphics/pdf/component/PdfPageObject;
+Landroid/graphics/pdf/component/PdfPageTextObjectFont;
+Landroid/hardware/DisplayLuts$Entry;
+Landroid/hardware/camera2/MultiResolutionImageReader$OnActiveOutputSurfacesListener;
+Landroid/hardware/display/VirtualDisplayConfig$BrightnessListener;
+Landroid/hardware/serial/SerialPortListener;
+Landroid/health/connect/ReadMedicalResourcesRequest;
+Landroid/health/connect/datatypes/AlcoholConsumptionRecord;
+Landroid/icu/number/SkeletonSyntaxException;
+Landroid/media/MediaRouter2$DeviceSuggestionsUpdatesCallback;
+Landroid/media/projection/AppContentProjectionService;
+Landroid/media/projection/AppContentProjectionSession;
+Landroid/media/quality/MediaQualityContract;
+Landroid/media/quality/MediaQualityManager$AmbientBacklightCallback;
+Landroid/media/quality/MediaQualityManager$PictureProfileCallback;
+Landroid/media/quality/MediaQualityManager$SoundProfileCallback;
+Landroid/media/tv/ad/TvAdManager$TvAdServiceCallback;
+Landroid/media/tv/ad/TvAdService$Session;
+Landroid/media/tv/ad/TvAdService;
+Landroid/media/tv/ad/TvAdView$OnUnhandledInputEventListener;
+Landroid/media/tv/ad/TvAdView$TvAdCallback;
+Landroid/media/tv/ad/TvAdView;
+Landroid/net/TetheringManager$StartTetheringCallback;
+Landroid/net/TetheringManager$StopTetheringCallback;
+Landroid/net/TetheringManager$TetheringEventCallback;
+Landroid/net/TetheringManager$TetheringRequest$Builder;
+Landroid/net/TetheringManager;
+Landroid/net/dns/HttpsEndpoint;
+Landroid/net/dns/HttpsRecord;
+Landroid/net/http/Proxy$HttpConnectCallback;
+Landroid/net/ssl/EchConfigList;
+Landroid/net/ssl/EchConfigMismatchException;
+Landroid/net/ssl/InvalidEchDataException;
+Landroid/net/wifi/WifiManager$WifiStateChangedListener;
+Landroid/nfc/cardemulation/CardEmulation$NfcEventCallback;
+Landroid/os/Build$VERSION_CODES_FULL;
+Landroid/os/IBinder$FrozenStateChangeCallback;
+Landroid/os/PowerManager$OnThermalHeadroomChangedListener;
+Landroid/os/RemoteCallbackList$Builder$InterfaceDiedCallback;
+Landroid/os/flagging/AconfigPackage;
+Landroid/os/flagging/AconfigStorageReadException;
+Landroid/os/storage/operations/sources/OperationSource;
+Landroid/os/storage/operations/targets/OperationTarget;
+Landroid/ranging/RangingConfig;
+Landroid/ranging/RangingManager$RangingCapabilitiesCallback;
+Landroid/ranging/RangingSession$Callback;
+Landroid/ranging/oob/TransportHandle$ReceiveCallback;
+Landroid/ranging/oob/TransportHandle;
+Landroid/security/advancedprotection/AdvancedProtectionManager$Callback;
+Landroid/service/chooser/ChooserManager;
+Landroid/service/chooser/ChooserSession$StateListener;
+Landroid/service/messaging/AlternativeMessageTransportService;
+Landroid/service/settings/preferences/SettingsPreferenceService;
+Landroid/service/settings/preferences/SettingsPreferenceServiceClient;
+Landroid/telephony/PhoneNumberManager;
+Landroid/telephony/TelephonyCallback$CarrierRoamingNtnListener;
+Landroid/telephony/satellite/SatelliteStateChangeListener;
+Landroid/text/style/TtsSpan$DurationBuilder;
+Landroid/view/BlurRegion;
+Landroid/view/SurfaceControl$JankData;
+Landroid/view/SurfaceControl$OnJankDataListener;
+Landroid/view/SurfaceControl$OnJankDataListenerRegistration;
+Landroid/view/SurfaceControlViewHost$LayoutParams;
+Landroid/view/View$CalledFromWrongThreadListener;
+Landroid/view/accessibility/AccessibilityManager$HighContrastTextStateChangeListener;
+Landroid/view/accessibility/AccessibilityNodeInfo$StructuredDataInfo;
+Landroid/widget/photopicker/EmbeddedPhotoPickerClient;
+Landroid/widget/photopicker/EmbeddedPhotoPickerProvider;
+Landroid/widget/photopicker/EmbeddedPhotoPickerProviderFactory;
+Landroid/widget/photopicker/EmbeddedPhotoPickerSession;
+```
+
+State left: E1 in the working tree, not committed, nothing staged; evidence `I0-*`, `I1-*` (steps 2 and 3) untracked; both APK pairs, mappings and raw logs in the work folder; no scratch copy, no build running. S3-I1 steps 4 to 8 were not run
+(warnings run, SDK listing after, injected warnings, checks, commit). Rows fired: D8 (with D10 pointing to it). The lock-file rule was not used; no coverage alternation was seen. Gradle runs so far: 5.
+
+### D8: further facts for the orchestrator
+
+Ordered by the orchestrator after the stop; nothing is accepted by this section. Read-only: both APK pairs, the mappings, the I1 outputs in `app/build`, `dexdump`, `javap`, the installed platforms. No Gradle, network or device. Full lists: `I1-dexwhy-facts.txt`.
+Method: a scratch script reads each dex file completely and compares every index by the name it stands for: headers, fields, static values, annotations, instructions, array and switch tables, exception ranges, debug data. So it covers what `check72.py code` leaves out (plan review A1-O1).
+Control: in copies in memory, one changed byte in a static value and one in an array table were each reported (1 class); an unchanged copy gave 0.
+
+**A. Debug `classes22.dex`**
+
+1. Shapes. 721 classes at 35, 832 at 37 (the "716" and "827" above count platform names; 5 more are `com.android.tools.r8.*`). By fields, methods and instructions there are 6 shapes: one holds all 111 new and all 716 old platform-named classes (no field, one `<clinit>` that only throws
+   `NoClassDefFoundError`); the other five are one class each, old and unchanged: `DesugarMethodHandlesLookup`, `DesugarVarHandle`, `DesugarVarHandle$0`, `RecordTag`, `annotations.LambdaMethod`. Every class is marked synthetic.
+   With flags, superclass and interfaces included there are 99 shapes at 37, 21 among the new. Of the 111 new: 46 have exactly `TaskLocation`'s header, 36 are plain interfaces, 29 name another superclass or an interface (all listed, A1b). Of the 716 old: 306, 168, 242.
+2. All 721 classes of 35 are at 37, each identical in every compared part; exceptions: none.
+3. `TtsSpan$SemioticClassBuilder` (`since` 21) is the superclass of `TtsSpan$DurationBuilder`. `NamedParameterSpec` (`since` 33) is the superclass of `android.crypto.hpke.AeadParameterSpec`, `KdfParameterSpec`, `KemParameterSpec`. Neither is in an instruction.
+   At 35 **no** old class names a superclass or interface outside the APK that is newer than 24, so there are no three examples: the three `hpke` classes are the first of that kind.
+4. None of the 111 names is in the type ids of any other dex file, at 35 or at 37, nor as text in their string tables at 37; none is used by another class of `classes22.dex`. So there are no referring program classes to name. For comparison, 25 of the 716 old names are in another dex file's type ids.
+5. The file equals `intermediates/global_synthetics_dex/debug/generateDebugGlobalSynthetics/classes.dex`, byte for byte; the task folder is `generateDebugGlobalSynthetics`. No file lies beside it, so nothing to quote.
+6. `since` of the 111: 36: 56; 36.1: 9; 37.0: 46. None is 35 or lower.
+
+**B. Release**
+
+1. Both listings are in the evidence. They differ in two instructions, at 0029 and 0038; the interface named changes, the registers (`{v4}`, `{v4, v0, v1}`) do not. `v4` is the result of `Resources.getXml` at 000f and is not written again before either call. Source: `PreferenceTitles.java:35` (`getAttributeCount`) and `:37` (`getAttributeValue(NS, "key")`).
+   `getAttributeResourceValue` (`:36`) was already called through `AttributeSet` on the same object at 35.
+2. `since`: `AttributeSet` 1, both methods as the class (no own value); `XmlResourceParser` 1, implements `AttributeSet` and `XmlPullParser` (as the class) and `AutoCloseable` (19). `javap` of 29 and 35: `XmlPullParser, AttributeSet, AutoCloseable`; of 37.0: `AttributeSet, AutoCloseable, XmlPullParser`. Both methods are in `AttributeSet` in all three. Levels 24 to 28 rest on the `since` data; no platform below 29 was read.
+3. Header counts, 35 and 37: strings 14109, types 4440, protos 6138, fields 8904, classes 3515, all equal; methods 23086 to 23084. The two method ids gone are the `XmlPullParser` ones; none is new. Defined fields 8668 and methods 19601: none gone, none new. Methods whose instructions differ: exactly one (`check72.py code` says the same: one `changed code`, 31784 members on both sides).
+4. Equal: static values (1065 in 98 classes), the 237 array and switch tables, the string table as a set with counts (14109), annotations, debug data, exception ranges.
+5. `baseline.prof`: magic `pro\0`, version `010\0` in both. File 1405 to 1400 bytes, body decompressed 7863 to 7862. Checksum carried: `28b65d14` and `398595ce`, each the CRC-32 of its `classes.dex` in the archive (not the Adler-32 in the dex header, `91bc0189` and `c50c5755`).
+   246 bytes differ at equal positions (header 5, method list 1, class list 0, bitmap 240), and the body is one byte shorter, because the bitmap holds two bits per method id. Decoded to names, the profiles are equal: hot methods 444, classes 144, startup 443, post-startup 523. This answers "the cause of `baseline.prof`'s change" above.
+   Text profiles below `app/build/intermediates` (no S3-I0 copy exists to compare with): `merged_art_profile/release/mergeReleaseArtProfile/baseline-prof.txt` 703 lines, SHA-256 `973144433ffe82435585000ca89c15baa1c7756e2056f132a926438bef1b8807`;
+   `r8_art_profile/release/minifyReleaseWithR8/baseline-prof.txt` and `combined_art_profile/release/compileReleaseArtProfile/baseline-prof.txt` 668 lines, `ff3dcdb8d5c8e5278cd18a79e3068fb7b2afa1a33145e3133770031f8556f7b7`.
+
+**C.** Debug: 23 dex files, 22 byte-equal, only `classes22.dex` changed. Release: one dex file, changed. Sizes and CRCs are in the evidence.
+
+**Not established:** why the compiler picks the other interface (that the order of the interfaces decides is an inference from `javap`); what an Android 7 to 12 device does with the three `hpke` classes, whose superclass it does not have (nothing found refers to them; not run); names built at run time from parts, which a string search cannot find; the text profiles of S3-I0.
+`I1-dexwhy-facts.txt` is not in `files72 I1`, so `stage72 I1` would leave it out: whether it joins the commit needs a word.
+
+### Ruling 166 (orchestrator, 2026-12-23): row D8 at S3-I1
+
+> The plan predicted that only `AndroidManifest.xml` changes in both APKs. That prediction was wrong in three entries. They are accepted as what they are shown to be in `I1-dexwhy-facts.txt`, and not as 'the new platform':
+> (a) Debug APK, `classes22.dex`, the output of the Android plugin's task `generateDebugGlobalSynthetics` (byte-equal to that task's file): the 721 classes of S3-I0 are all present and identical; 111 classes are added, each marked synthetic, without fields, with one `<clinit>` that only throws `NoClassDefFoundError`, each named after a platform class that exists since API 36, 36.1 or 37.0 and not before; no class of the APK refers to any of them, in a type id or in a string. Two outside references are new, both as superclasses of such stubs only: `android.text.style.TtsSpan$SemioticClassBuilder` (since API 21) and `java.security.spec.NamedParameterSpec` (since API 33, superclass of three `android.crypto.hpke` stubs). The other 22 dex files are byte-equal.
+> (b) Release APK, `classes.dex`: two instructions of `PreferenceTitles.<init>(Resources, int)` (`PreferenceTitles.java:35` and `:37`) call `getAttributeCount()` and `getAttributeValue(String, String)` on the same register, the `XmlResourceParser` that `Resources.getXml` returned, through the interface `android.util.AttributeSet` in place of `org.xmlpull.v1.XmlPullParser`. Both methods, both interfaces and `XmlResourceParser`'s implementing both exist since API 1 (the SDK's `api-versions.xml`); the call on line 36 went through `AttributeSet` already at 35. Two method ids are gone; no class, field or method came or went; the static values, array tables, strings, annotations, debug data and exception ranges are equal.
+> (c) Release APK, `assets/dexopt/baseline.prof`: the decoded profile is the same (444 hot methods, 144 classes, 443 startup, 523 post-startup); its bytes follow the dex file (its checksum, and the bitmap shifted by two method ids).
+> Why this is accepted: nothing that the app's own code or a library's code does has changed. In the debug APK no instruction of any existing class differs and nothing refers to the added classes; on a device that has the real platform class the platform's class is used, on a device that lacks it nothing asks for it. In the release APK the same method is called on the same object with the same arguments; the receiver's class implements both interfaces on every supported level. The orchestrator read the method listing and the source lines, and tested the one point left 'not established' for the stubs on a device: `I1-D8-api24-launch.txt` (the S3-I1 debug APK installs on Android 7.0, is compiled by the installer without an error, and the app starts; nothing loads a stub).
+> Not established, and stated as such: why the shrinker now chooses `AttributeSet` (the changed order of `XmlResourceParser`'s interfaces in `android.jar` 37 is an inference); API 25 to 32 on a device; the call targets on API 24 to 28 rest on the SDK's `since` data and on the API 24 launch of the debug APK, not on the release APK run there; names built at run time.
+> Conditions: (1) `I1-dexwhy-facts.txt`, `I1-D8-api24-launch.txt` (written by the orchestrator; do not edit it) and the scratch script that produced the facts join S3-I1's commit, staged by explicit path beside the plan's list; the script goes to `evidence/tools/` under a name of its own, with its blob stated in the log, after the hygiene scan. (2) In the comparison of S3-I1 with S3-I0 exactly four `bad` lines are the accepted ones: `crcdiff-exit=1` and the `content-*` line for each of the two APKs. Any other `bad` line, a `good` below 27, or a fifth changed entry stops as before. (3) From S3-I2 on the reference for the APK comparisons is S3-I1, as the plan has it: any content difference against S3-I1 beyond what the plan predicts there is row D8 again. (4) AC-5 is read as the story words it: the entry lists are equal, and each content difference is listed and explained. (5) The reviews and QA are asked to check this diagnosis independently; the hand-overs of the log name the points not established.
+
+### S3-I1 steps 4 to 8 (after ruling 166)
+
+| Run | Command | Started | Seconds | Result |
+|-----|---------|---------|---------|--------|
+| `I1-gates` | `clean`, the four gates, `:app:jacocoTestReport` | 16:40:55 | 189 | `net=ok exit=0` |
+| `I1-wm` | `--warning-mode all clean :app:assembleDebug` | 17:37:32 | 47 | `net=ok exit=0` |
+| `I1-inject` | in the copy: `:app:compileDebugJavaWithJavac` | 17:38:44 | 41 | `net=ok exit=1` (wanted) |
+| `I1-newapi` | in the copy: `:app:lintDebug` | 17:39:37 | 57 | `net=ok exit=1` (wanted) |
+
+- Step 3, read again under condition (2): `bad=4 good=27`. The four are `crcdiff-exit=1` and `content-debug exit=1`, `crcdiff-exit=1` and `content-release exit=1`. Changed entries: the manifest in both APKs, `classes22.dex`, `classes.dex`, `baseline.prof`; no other.
+- Step 4: 7 Gradle warnings, no `NEW`, no `GONE`; no new Kotlin warning. No new debt (AC-3: no javac warning came from the platform, no site was fixed). The debug APK of this run has the SHA-256 of the gate's.
+- Step 5: SDK listing equal to S3-I0: nothing was downloaded.
+- Step 6, copy: 513 files, 513 tracked, `git=0 outputs=0 gradlew-cr=0`. javac: `RAN :app:compileDebugJavaWithJavac`; `U072Inject.java:3: warning: [unchecked] …`; `error: warnings found and -Werror specified`. Lint: `STOP NewApi U072Inject.java:3`, the only finding in the three categories.
+  `rmcopy=ok inject`; fingerprint before and after equal.
+- Step 7 (`I1-checks.txt`): one file, `1 1`, the two lines of E1; levels 37, 24, 35, 1602, vendored 35; no `Xlint` or `SuppressWarnings` line.
+- Verification file unchanged (`8659ed49`); no writer pass, no refresh.
+
+**The script of the D8 facts:** `evidence/tools/dex_facts.py`, blob `ff6655ea93ac3dd0800bda58a43476a6542cafd6`. The scratch version was two files and read the APKs and mappings from the work folder; the committed copy is one file and takes every path as an argument (its header says how to call it). The checks are the same text.
+Run once from the repository root without Gradle: 734 of the 738 lines of `I1-dexwhy-facts.txt` are reproduced exactly and no line is added or different. **Four lines are missing:** the "text profile" lines of B5. They describe files of the release build in `app/build`,
+not the APKs, and `clean` in step 4 removed those files; another release build is needed to list them again. Everything read from the APKs is reproduced.
+
+**Must hold:** gates green: yes. "The APKs differ in the manifest's four values only": no; three more entries differ, accepted by ruling 166.
+
+Contract Adherence: `integration_contracts` is empty. CNTR-MODERNIZATION-005 (invariant): the receiver stays exported with `com.zegoggles.smssync.BACKUP` in both packaged manifests (`I1-compare.txt`, `bbr-exported=1 bbr-action=1`).
+Integration path: `app/build.gradle:21` `compileSdkVersion` is read by the Android plugin, which compiles both variants against `android-37.0` (shown by the packaged manifests).
+
+## Runtime Claims
+
+None by this increment: no code of the app changed. The launch on API 24 is the orchestrator's record (`I1-D8-api24-launch.txt`).
+
+Hand-over to the reviews and QA (ruling 166, condition 5): check the D8 diagnosis independently. Not established: why the shrinker now chooses `AttributeSet`; API 25 to 32 on a device; the release APK on API 24 to 28 (the call targets rest on the SDK's `since` data); names built at run time.
+
+Rows fired in session A: D8 (with D10), decided by ruling 166. The lock-file rule was not used; the known coverage alternation was not seen. Gradle runs in session A: 8 (`I0-version`, `I0-wm`, `I0-gates`, `I0-lint` and the four above).
+The commit of S3-I1 is named at the top of the next session's entry. Session A ends here.
+
+Next step: session B, S3-I2 step 1 (after `resume72`; the APK reference is S3-I1, ruling 166 condition 3).

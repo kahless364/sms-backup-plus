@@ -1,0 +1,25 @@
+RAN :app:compileDebugJavaWithJavac
+RAN :k9mail-vendored:compileDebugJavaWithJavac
+:k9mail-vendored:compileDebugJavaWithJavac warning: [options] source value 8 is obsolete and will be removed in a future release
+:k9mail-vendored:compileDebugJavaWithJavac warning: [options] target value 8 is obsolete and will be removed in a future release
+:k9mail-vendored:compileDebugJavaWithJavac warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+:k9mail-vendored:compileDebugJavaWithJavac Note: Some input files use or override a deprecated API.
+:k9mail-vendored:compileDebugJavaWithJavac Note: Recompile with -Xlint:deprecation for details.
+:k9mail-vendored:compileDebugJavaWithJavac Note: Some input files use unchecked or unsafe operations.
+:k9mail-vendored:compileDebugJavaWithJavac Note: Recompile with -Xlint:unchecked for details.
+:k9mail-vendored:compileDebugJavaWithJavac 3 warnings
+:app:compileDebugJavaWithJavac app/src/main/java/com/zegoggles/smssync/U072Inject.java:3: warning: [unchecked] unchecked call to add(E) as a member of the raw type List
+:app:compileDebugJavaWithJavac error: warnings found and -Werror specified
+:app:compileDebugJavaWithJavac Note: Some input files use or override a deprecated API.
+:app:compileDebugJavaWithJavac Note: Recompile with -Xlint:deprecation for details.
+:app:compileDebugJavaWithJavac 1 error
+:app:compileDebugJavaWithJavac 1 warning
+:app:compileDebugJavaWithJavac app/src/main/java/com/zegoggles/smssync/U072Inject.java:3: warning: [unchecked] unchecked call to add(E) as a member of the raw type List
+STOP did not compile: :app:compileReleaseJavaWithJavac
+STOP app javac warning: :app:compileDebugJavaWithJavac app/src/main/java/com/zegoggles/smssync/U072Inject.java:3: warning: [unchecked] unchecked call to add(E) as a member of the raw type List
+STOP app javac warning: :app:compileDebugJavaWithJavac error: warnings found and -Werror specified
+STOP app javac warning: :app:compileDebugJavaWithJavac app/src/main/java/com/zegoggles/smssync/U072Inject.java:3: warning: [unchecked] unchecked call to add(E) as a member of the raw type List
+javac-exit=1
+findings read 37, in the three categories 1
+STOP NewApi U072Inject.java:3 | Call requires API level 26 (current min is 24): `new android.app.NotificationChannel`
+three-exit=1

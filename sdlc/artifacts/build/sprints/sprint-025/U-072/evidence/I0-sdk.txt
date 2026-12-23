@@ -1,0 +1,30 @@
+== platforms
+android-29
+android-34
+android-35
+android-36
+android-36.1
+android-37.0
+== build-tools
+29.0.2
+30.0.3
+33.0.0
+33.0.1
+34.0.0
+35.0.0
+36.0.0
+36.1.0
+== system-images
+android-24
+android-29
+android-30
+android-33
+android-34
+android-35
+android-36
+android-36.1
+android-37.0
+android-VanillaIceCream
+Pkg.Revision=2
+AndroidVersion.ApiLevel=37.0
+android.jar bf1b4387cc7ca94fc6ef684f040d9d16fbf16248e181819f020736ea2053f177

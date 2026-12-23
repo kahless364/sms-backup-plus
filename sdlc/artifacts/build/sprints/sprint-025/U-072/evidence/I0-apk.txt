@@ -1,0 +1,3 @@
+debug entries=537 so=0 dex=23 size=6486865 sha256=69c5d65fee73a6f88518e05fe0f6f399027ca00b2530928cdb84eaebf4682b1f
+release entries=517 so=0 dex=1 size=1970264 sha256=6c0e818b056aed0317c8177e63553ea59828b2f644b8c93862eb923ff91bf963
+mapping-lines=92715 kept-names=48

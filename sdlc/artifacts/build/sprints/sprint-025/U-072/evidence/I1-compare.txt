@@ -1,0 +1,60 @@
+t-I1 vs t-I0 exit=0
+I1-cases.txt vs I0-cases.txt exit=0
+I1-count.txt vs I0-count.txt exit=0
+coverage vs I0:
+coverage-not-accepted=0
+cov-diff exit=0
+activity covered: I0=198 now=198 lowest=188
+bound-exit=0
+bound exit=0
+classes I0 452 I1 452
+I1-kept-names.txt vs I0-kept-names.txt exit=0
+I1-kept-names-all.txt vs I0-kept-names-all.txt exit=0
+I1-seeds-core.txt vs I0-seeds-core.txt exit=0
+I1-usage-core.txt vs I0-usage-core.txt exit=0
+I1-apk-entries-debug.txt vs I0-apk-entries-debug.txt exit=0
+I1-apk-entries-release.txt vs I0-apk-entries-release.txt exit=0
+I1-ksp-files.txt vs I0-ksp-files.txt exit=0
+I1-services.txt vs I0-services.txt exit=0
+I1-backup-descriptor.txt vs I0-backup-descriptor.txt exit=0
+bytes=equal text=equal cr=0/0 lines=383/383
+merged-debug exit=0
+EXPECTED A: http://schemas.android.com/apk/res/android:compileSdkVersion(0x01010572)=35 -> A: http://schemas.android.com/apk/res/android:compileSdkVersion(0x01010572)=37
+EXPECTED A: http://schemas.android.com/apk/res/android:compileSdkVersionCodename(0x01010573)="15" (Raw: "15") -> A: http://schemas.android.com/apk/res/android:compileSdkVersionCodename(0x01010573)="17" (Raw: "17")
+EXPECTED A: platformBuildVersionCode=35 -> A: platformBuildVersionCode=37
+EXPECTED A: platformBuildVersionName=15 -> A: platformBuildVersionName=17
+manifest-exit=0
+packaged-debug exit=0
+CHANGED AndroidManifest.xml 8f8eeb4f 20820 -> 94ee04fb 20820
+CHANGED classes22.dex d7ddc1c8 113604 -> 642c5975 129304
+entries 537 -> 537
+STOP content changed: classes22.dex
+crcdiff-exit=1
+content-debug exit=1
+bytes=equal text=equal cr=0/0 lines=382/382
+merged-release exit=0
+EXPECTED A: http://schemas.android.com/apk/res/android:compileSdkVersion(0x01010572)=35 -> A: http://schemas.android.com/apk/res/android:compileSdkVersion(0x01010572)=37
+EXPECTED A: http://schemas.android.com/apk/res/android:compileSdkVersionCodename(0x01010573)="15" (Raw: "15") -> A: http://schemas.android.com/apk/res/android:compileSdkVersionCodename(0x01010573)="17" (Raw: "17")
+EXPECTED A: platformBuildVersionCode=35 -> A: platformBuildVersionCode=37
+EXPECTED A: platformBuildVersionName=15 -> A: platformBuildVersionName=17
+manifest-exit=0
+packaged-release exit=0
+CHANGED AndroidManifest.xml 1b428add 20768 -> 83036664 20768
+CHANGED assets/dexopt/baseline.prof 7d7f0e6c 1405 -> 3979437d 1400
+CHANGED classes.dex 28b65d14 2436188 -> 398595ce 2436172
+entries 517 -> 517
+STOP content changed: assets/dexopt/baseline.prof
+STOP content changed: classes.dex
+crcdiff-exit=1
+content-release exit=1
+META-INF/version-control-info.textproto: 16b6148f -> 16b6148f
+vcs-exit=0
+vcs exit=0
+ALL EQUAL
+configuration-norm exit=0
+m-I1 vs m-I0 exit=0
+rules exit=0
+closure exit=0
+so so=0 so=0
+I1 debug fgs=1 init=0 bbr-exported=1 bbr-action=1 merged-fgs=1 merged-init=0 merged-bbr=2 merged-min=1 merged-target=1
+I1 release fgs=1 init=0 bbr-exported=1 bbr-action=1 merged-fgs=1 merged-init=0 merged-bbr=2 merged-min=1 merged-target=1

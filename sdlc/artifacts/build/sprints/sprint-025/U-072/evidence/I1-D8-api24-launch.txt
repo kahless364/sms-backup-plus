@@ -1,0 +1,41 @@
+U-072 S3-I1, row D8: launch of the debug APK built at compileSdk 37 on the API 24 virtual device
+(made by the orchestrator for ruling 166, on the one point the dex diagnosis left "not established":
+how a device below API 33 treats the three new stub classes whose superclass it lacks)
+
+Run by the orchestrator on 2026-12-23, 17:33Z to 17:36Z, while the developer session was stopped at row D8.
+Text evidence only; the raw log stays outside the repository. Device times are the device's own clock.
+Build: the debug APK of the S3-I1 gate (compileSdk 37; the tree of commit 16b6148f with edit E1 applied, not yet committed),
+  sha256 = bfeda8140111cbf9ba27966a6b7d938d892270b2673e5a31e576b494a73521c6 (equal to I1-apk.txt).
+
+1. Identity: one device; `emu avd name` -> Pixel_API_24; ro.build.version.sdk -> 24.
+   Installed before: versionCode 1602, lastUpdateTime 2026-12-23 10:26:36 (story U-071's final build, compileSdk 35).
+   third_party_integration is off; no account is configured on this device. Device time T = 12-23 11:34:59.
+2. `install -r` -> Success; lastUpdateTime 2026-12-23 11:35:16; versionCode 1602.
+   The installer compiled the APK: "Running dexopt (dex2oat) on: …base.apk pkg=com.zegoggles.smssync … debuggable=true
+   target-filter=interpret-only"; "dex2oat took 1.606s". dex2oat's only other lines are its usual warnings about methods
+   that "before Android 4.1 … would have incorrectly overridden" a package-private method (libraries, not the stubs).
+3. `am start -W -n com.zegoggles.smssync/.activity.MainActivity` -> Status: ok; TotalTime: 175 (the process was already
+   running for the package-replaced receiver; not a cold start). `pidof` -> 3343. Focus: MainActivity; the main screen
+   shows "Idle", "Last item backed up: never", BACKUP, RESTORE.
+4. Log from T (1,470 lines; 29 of process 3343), counts on the app's process / on the whole log:
+     FATAL EXCEPTION                 0 / 0
+     Hilt, dagger                    0 / 0
+     NoClassDefFoundError            0 / 1   (another app's process, before the installation: android.webkit.TracingController)
+     NoSuchMethodError               0 / 0
+     VerifyError                     0 / 0
+     IncompatibleClassChangeError    0 / 0
+     IllegalArgumentException        0 / 1   (another app's process, before the installation)
+     SecurityException               0 / 0
+     hpke                            0 / 0
+     NamedParameterSpec              0 / 0
+   The app's process logged the same start lines as U-071's build on this device (receivers, "now installed version: 1602",
+   the schedule cancelled because automatic backup is off).
+   Device shut down. Nothing was uninstalled or cleared; no setting was touched; nothing was tapped.
+
+What it shows: on Android 7.0, which has neither the 111 platform classes nor `java.security.spec.NamedParameterSpec`,
+the APK with the 111 additional stub classes installs, is compiled by the installer without an error, and the app starts
+and initialises. Nothing loaded or named one of the stub classes.
+What it does not show: API 25 to 32 (no such device was run); the release APK on a device; a backup or a restore on
+this build (the account on this device is not configured); what would happen if code referred to one of the stubs
+(no program class does: I1-dexwhy-facts.txt, A4).
+The device results rest on the orchestrator's record.

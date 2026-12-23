@@ -1,0 +1,39 @@
+2026-12-23T16:35:21Z
+16b6148f1daaf2c072f6c025685fe848d9ae21ae
+sdlc/modernization-plan
+sdlc/artifacts/build/sprints/sprint-025/U-071-build-toolchain-and-test-tooling-latest-stable.md:3:status: done
+sdlc/artifacts/build/sprints/sprint-024/U-068-minsdk-24-floor.md:3:status: done
+b83a2ba8 U-071 S2-I14b: complete dependency verification pass
+1093dc21 U-071 S2-I14 fix: coverage notes and test comments state what is true on the new toolchain
+d39a5592 U-071 S2-I14: version comments and code-location for the new toolchain
+10:        classpath 'com.android.tools.build:gradle:9.5.2'
+160:    testImplementation 'org.robolectric:robolectric:4.18.1' // U-071: runs SDK 24 to 37 (sandbox ASM 9.11.1). U-068: no test is configured below the minSdk of 24.
+4:distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.2-bin.zip
+21:    compileSdkVersion 35
+24:        minSdkVersion 24
+25:        targetSdkVersion 35
+26:        versionCode 1602
+20://   - compileSdkVersion raised from 25 to 35 (matches host project; no source changes).
+52:    compileSdkVersion 35
+203:        options.compilerArgs = ['-Werror', '-Xlint:unchecked']
+app/build.gradle:0
+build.gradle:0
+below-24-exit=1
+30:        reports.junitXml.required = true
+toolchainVersion=25
+38384de434ed5958e4ac6425f44134cd1106d205 38384de434ed5958e4ac6425f44134cd1106d205 app/build.gradle
+ff797daaccca6c2fd4b02e8a3e4f3b2e8db95349 ff797daaccca6c2fd4b02e8a3e4f3b2e8db95349 app/lint-baseline.xml
+ccf01406a68a112f65e5107b60d8309accc7f8d4 ccf01406a68a112f65e5107b60d8309accc7f8d4 app/src/test/resources/robolectric.properties
+5e57acec91b088ad0c918ca11073de6f8a95128e 5e57acec91b088ad0c918ca11073de6f8a95128e sdlc/artifacts/engagement/code-location.md
+f1b18baab5d2519b4eab281e1cf8f28f70247a7a f1b18baab5d2519b4eab281e1cf8f28f70247a7a DEVELOPMENT.md
+c6798aea191e92a075bf38f15628fdd671e7b3bb c6798aea191e92a075bf38f15628fdd671e7b3bb .github/workflows/ci.yml
+eab301f8b37edda5119f95f6895cbd403f593024 eab301f8b37edda5119f95f6895cbd403f593024 app/lint.xml
+8659ed497cbc63e289e7bc52f5b97912635c4ec6 8659ed497cbc63e289e7bc52f5b97912635c4ec6 gradle/verification-metadata.xml
+881
+HEAD:app/src/test/java/com/zegoggles/smssync/AppTest.java:13:    @Ignore @Test public void shouldGetVersionName() throws Exception {
+HEAD:app/src/test/java/com/zegoggles/smssync/preferences/AuthPreferencesTest.java:1079:    @Ignore("Robolectric 4.12.x does not shadow AndroidKeyStore JCA provider — " +
+components=995 artifacts=1816
+baseline-entries=26
+porcelain-end
+tools=ok
+gstate-end

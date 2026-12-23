@@ -1,0 +1,42 @@
+Properties should be assigned using the 'propName = value' syntax. Setting a property via the Gradle-generated 'propName value' or 'propName(value)' syntax in Groovy DSL has been deprecated. This is scheduled to be removed in Gradle 10. Use assignment ('url = <value>') instead. Consult the upgrading guide for further information: https://docs.gradle.org/9.9.2/userguide/upgrading_version_8.html#groovy_space_assignment_syntax
+	(Run with --stacktrace to get the full stack trace of this deprecation warning.)
+	(Run with --stacktrace to get the full stack trace of this deprecation warning.)
+Properties should be assigned using the 'propName = value' syntax. Setting a property via the Gradle-generated 'propName value' or 'propName(value)' syntax in Groovy DSL has been deprecated. This is scheduled to be removed in Gradle 10. Use assignment ('namespace = <value>') instead. Consult the upgrading guide for further information: https://docs.gradle.org/9.9.2/userguide/upgrading_version_8.html#groovy_space_assignment_syntax
+	(Run with --stacktrace to get the full stack trace of this deprecation warning.)
+	(Run with --stacktrace to get the full stack trace of this deprecation warning.)
+Properties should be assigned using the 'propName = value' syntax. Setting a property via the Gradle-generated 'propName value' or 'propName(value)' syntax in Groovy DSL has been deprecated. This is scheduled to be removed in Gradle 10. Use assignment ('buildConfig = <value>') instead. Consult the upgrading guide for further information: https://docs.gradle.org/9.9.2/userguide/upgrading_version_8.html#groovy_space_assignment_syntax
+	(Run with --stacktrace to get the full stack trace of this deprecation warning.)
+	(Run with --stacktrace to get the full stack trace of this deprecation warning.)
+Properties should be assigned using the 'propName = value' syntax. Setting a property via the Gradle-generated 'propName value' or 'propName(value)' syntax in Groovy DSL has been deprecated. This is scheduled to be removed in Gradle 10. Use assignment ('signingConfig = <value>') instead. Consult the upgrading guide for further information: https://docs.gradle.org/9.9.2/userguide/upgrading_version_8.html#groovy_space_assignment_syntax
+	(Run with --stacktrace to get the full stack trace of this deprecation warning.)
+	(Run with --stacktrace to get the full stack trace of this deprecation warning.)
+Properties should be assigned using the 'propName = value' syntax. Setting a property via the Gradle-generated 'propName value' or 'propName(value)' syntax in Groovy DSL has been deprecated. This is scheduled to be removed in Gradle 10. Use assignment ('warningsAsErrors = <value>') instead. Consult the upgrading guide for further information: https://docs.gradle.org/9.9.2/userguide/upgrading_version_8.html#groovy_space_assignment_syntax
+	(Run with --stacktrace to get the full stack trace of this deprecation warning.)
+	(Run with --stacktrace to get the full stack trace of this deprecation warning.)
+Properties should be assigned using the 'propName = value' syntax. Setting a property via the Gradle-generated 'propName value' or 'propName(value)' syntax in Groovy DSL has been deprecated. This is scheduled to be removed in Gradle 10. Use assignment ('baseline = <value>') instead. Consult the upgrading guide for further information: https://docs.gradle.org/9.9.2/userguide/upgrading_version_8.html#groovy_space_assignment_syntax
+	(Run with --stacktrace to get the full stack trace of this deprecation warning.)
+	(Run with --stacktrace to get the full stack trace of this deprecation warning.)
+Properties should be assigned using the 'propName = value' syntax. Setting a property via the Gradle-generated 'propName value' or 'propName(value)' syntax in Groovy DSL has been deprecated. This is scheduled to be removed in Gradle 10. Use assignment ('namespace = <value>') instead. Consult the upgrading guide for further information: https://docs.gradle.org/9.9.2/userguide/upgrading_version_8.html#groovy_space_assignment_syntax
+	(Run with --stacktrace to get the full stack trace of this deprecation warning.)
+	(Run with --stacktrace to get the full stack trace of this deprecation warning.)
+Properties should be assigned using the 'propName = value' syntax. Setting a property via the Gradle-generated 'propName value' or 'propName(value)' syntax in Groovy DSL has been deprecated. This is scheduled to be removed in Gradle 10. Use assignment ('abortOnError = <value>') instead. Consult the upgrading guide for further information: https://docs.gradle.org/9.9.2/userguide/upgrading_version_8.html#groovy_space_assignment_syntax
+	(Run with --stacktrace to get the full stack trace of this deprecation warning.)
+	(Run with --stacktrace to get the full stack trace of this deprecation warning.)
+Java compiler version 25 has deprecated support for compiling with source/target version 8.
+To suppress this warning, set android.javaCompile.suppressSourceTargetDeprecationWarning=true in gradle.properties.
+Add android.sync.suppressAgpWarnings=JAVA_COMPILE_DEPRECATED_SOURCE_TARGET to the gradle.properties file to suppress this warning.
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+3 warnings
+<repo>\app\src\main\AndroidManifest.xml:126:9-129:61 Warning:
+Problem found: Kotlin compiler: DEPRECATION (id: DEPRECATION, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    'fun startActivityForResult(p0: Intent!, p1: Int): Unit' is deprecated. Deprecated in Java.
+Problem found: Kotlin compiler: DEPRECATION (id: DEPRECATION, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    'fun startActivityForResult(p0: Intent!, p1: Int): Unit' is deprecated. Deprecated in Java.
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.

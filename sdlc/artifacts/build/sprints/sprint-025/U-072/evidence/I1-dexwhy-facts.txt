@@ -1,0 +1,738 @@
+A1 shapes of classes22.dex
+classes: 35=721 37=832 new=111 gone=0
+body shape 1: at37 old=716 new=111; at35=716; static-fields=0 instance-fields=0 static-values=0 annotations=False methods=1
+    <self>-><clinit>()V flags=0x11008 code={'regs': (1, 0, 1), 'ins': ((0, 34, 'Ljava/lang/NoClassDefFoundError;'), (2, 4208, 'Ljava/lang/NoClassDefFoundError;-><init>()V', 0), (5, 39)), 'pay': (), 'tries': ()}
+body shape 2: at37 old=1 new=0; at35=1; static-fields=0 instance-fields=0 static-values=0 annotations=False methods=3
+   classes: Lcom/android/tools/r8/DesugarMethodHandlesLookup;
+    <self>-><init>()V flags=0x11001 code={'regs': (1, 1, 1), 'ins': ((0, 4208, 'Ljava/lang/Object;-><init>()V', 0), (3, 14)), 'pay': (), 'tries': ()}
+    <self>->findVarHandle(Ljava/lang/Class;Ljava/lang/String;Ljava/lang/Class;)Lcom/android/tools/r8/DesugarVarHandle; flags=0x1001 code={'regs': (4, 4, 4), 'ins': ((0, 34, 'Lcom/android/tools/r8/DesugarVarHandle;'), (2, 16496, 'Lcom/android/tools/r8/DesugarVarHandle;-><init>(Ljava/lang/Class;Ljava/lang/String;Ljava/lang/Class;)V', 12816), (5, 17)), 'pay': (), 'tries': ()}
+    <self>->toPrivateLookupIn(Ljava/lang/Class;)<self> flags=0x1001 code={'regs': (2, 2, 0), 'ins': ((0, 17),), 'pay': (), 'tries': ()}
+body shape 3: at37 old=1 new=0; at35=1; static-fields=0 instance-fields=0 static-values=0 annotations=False methods=1
+   classes: Lcom/android/tools/r8/DesugarVarHandle$0;
+    <self>->m(Lsun/misc/Unsafe;Ljava/lang/Object;JLjava/lang/Object;Ljava/lang/Object;)Z flags=0x1009 code={'regs': (7, 6, 6), 'ins': ((0, 1652, 'Lsun/misc/Unsafe;->compareAndSwapObject(Ljava/lang/Object;JLjava/lang/Object;Ljava/lang/Object;)Z', 1), (3, 10), (4, 56, 4), (6, 4370), (7, 271), (8, 16494, 'Lsun/misc/Unsafe;->getObject(Ljava/lang/Object;J)Ljava/lang/Object;', 17185), (11, 12), (12, 20530, 65524), (14, 274), (15, 271)), 'pay': (), 'tries': ()}
+body shape 4: at37 old=1 new=0; at35=1; static-fields=1 instance-fields=4 static-values=0 annotations=False methods=57
+   classes: Lcom/android/tools/r8/DesugarVarHandle;
+    methods: <clinit>()V <init>(Ljava/lang/Class;)V <init>(Ljava/lang/Class;Ljava/lang/String;Ljava/lang/Class;)V arrayRequiringNativeSupport()Ljava/lang/String; boxIntIfPossible(ILjava/lang/Class;)Ljava/lang/Object; boxLongIfPossible(JLjava/lang/Class;)Ljava/lang/Object; compareAndSet(Ljava/lang/Object;II)Z compareAndSet(Ljava/lang/Object;ILjava/lang/Object;Ljava/lang/Object;)Z compareAndSet(Ljava/lang/Object;JJ)Z compareAndSet(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Z compareAndSet([IIII)Z compareAndSet([JIJJ)Z desugarWrongMethodTypeException()Ljava/lang/RuntimeException; get(Ljava/lang/Object;)I get(Ljava/lang/Object;)J get(Ljava/lang/Object;)Ljava/lang/Object; get(Ljava/lang/Object;I)Ljava/lang/Object; get(Ljava/lang/Object;ILjava/lang/Class;)Ljava/lang/Object; get(Ljava/lang/Object;Ljava/lang/Class;)Ljava/lang/Object; get([II)I get([JI)J getUnsafe()Lsun/misc/Unsafe; getVolatile(Ljava/lang/Object;)I getVolatile(Ljava/lang/Object;)J getVolatile(Ljava/lang/Object;)Ljava/lang/Object; getVolatile(Ljava/lang/Object;I)Ljava/lang/Object; getVolatile(Ljava/lang/Object;ILjava/lang/Class;)Ljava/lang/Object; getVolatile(Ljava/lang/Object;Ljava/lang/Class;)Ljava/lang/Object; getVolatile([II)I getVolatile([JI)J releaseFence()V set(Ljava/lang/Object;I)V set(Ljava/lang/Object;ILjava/lang/Object;)V set(Ljava/lang/Object;J)V set(Ljava/lang/Object;Ljava/lang/Object;)V set([III)V set([JIJ)V setRelease(Ljava/lang/Object;I)V setRelease(Ljava/lang/Object;ILjava/lang/Object;)V setRelease(Ljava/lang/Object;J)V setRelease(Ljava/lang/Object;Ljava/lang/Object;)V setRelease([III)V setRelease([JIJ)V setVolatile(Ljava/lang/Object;I)V setVolatile(Ljava/lang/Object;ILjava/lang/Object;)V setVolatile(Ljava/lang/Object;J)V setVolatile(Ljava/lang/Object;Ljava/lang/Object;)V setVolatile([III)V setVolatile([JIJ)V toIntIfPossible(Ljava/lang/Object;Z)I toLongIfPossible(Ljava/lang/Object;Z)J weakCompareAndSet(Ljava/lang/Object;II)Z weakCompareAndSet(Ljava/lang/Object;ILjava/lang/Object;Ljava/lang/Object;)Z weakCompareAndSet(Ljava/lang/Object;JJ)Z weakCompareAndSet(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Z weakCompareAndSet([IIII)Z weakCompareAndSet([JIJJ)Z
+body shape 5: at37 old=1 new=0; at35=1; static-fields=0 instance-fields=0 static-values=0 annotations=False methods=1
+   classes: Lcom/android/tools/r8/RecordTag;
+    <self>-><init>()V flags=0x11004 code={'regs': (1, 1, 1), 'ins': ((0, 4208, 'Ljava/lang/Object;-><init>()V', 0), (3, 14)), 'pay': (), 'tries': ()}
+body shape 6: at37 old=1 new=0; at35=1; static-fields=0 instance-fields=0 static-values=0 annotations=True methods=3
+   classes: Lcom/android/tools/r8/annotations/LambdaMethod;
+    <self>->holder()Ljava/lang/String; flags=0x401 code=None
+    <self>->method()Ljava/lang/String; flags=0x401 code=None
+    <self>->proto()Ljava/lang/String; flags=0x401 code=None
+class access flags at 37 (0x1 public, 0x10 final, 0x200 interface, 0x400 abstract, 0x1000 synthetic):
+   71 new 0x1001 synthetic
+   2 new 0x1011 synthetic
+   38 new 0x1601 synthetic
+   474 old 0x1001 synthetic
+   62 old 0x1011 synthetic
+   1 old 0x1401 synthetic
+   183 old 0x1601 synthetic
+   1 old 0x3601 synthetic
+not synthetic: none
+distinct full shapes at 37 (body, flags, superclass, interfaces): 99 ; among the new: 21
+superclasses of the new:
+   87 Ljava/lang/Object;
+   7 Landroid/app/Service;
+   3 Ljava/lang/Exception;
+   3 Ljava/security/spec/NamedParameterSpec;
+   2 Ljavax/net/ssl/SSLException;
+   1 Landroid/util/AndroidRuntimeException;
+   1 Landroid/app/Notification$Style;
+   1 Landroid/graphics/ColorFilter;
+   1 Landroid/graphics/Xfermode;
+   1 Landroid/health/connect/datatypes/IntervalRecord;
+   1 Ljava/lang/IllegalArgumentException;
+   1 Landroid/view/ViewGroup;
+   1 Ljava/lang/RuntimeException;
+   1 Landroid/text/style/TtsSpan$SemioticClassBuilder;
+interfaces of the new:
+   3 Ljava/lang/AutoCloseable;
+   2 Landroid/os/Parcelable;
+   1 Landroid/view/KeyEvent$Callback;
+A2 old classes:
+  35 classes found at 37 with identical flags, superclass, interfaces, fields, static values, annotations, methods, instructions, tries and debug data: 721 of 721; exceptions: []
+A3 the two references
+  Landroid/text/style/TtsSpan$SemioticClassBuilder; since 21
+    I1 classes22.dex superclass of Landroid/text/style/TtsSpan$DurationBuilder;
+  Ljava/security/spec/NamedParameterSpec; since 33
+    I1 classes22.dex superclass of Landroid/crypto/hpke/AeadParameterSpec;
+    I1 classes22.dex superclass of Landroid/crypto/hpke/KdfParameterSpec;
+    I1 classes22.dex superclass of Landroid/crypto/hpke/KemParameterSpec;
+  716 at 35 (721 classes read): classes naming an outside superclass or interface above API 24: 0; distinct such names 0; names not in the data: []
+  111 new at 37 (111 classes read): classes naming an outside superclass or interface above API 24: 3; distinct such names 1; names not in the data: []
+    Landroid/crypto/hpke/AeadParameterSpec; (since 37.0) superclass Ljava/security/spec/NamedParameterSpec; since 33
+    Landroid/crypto/hpke/KdfParameterSpec; (since 37.0) superclass Ljava/security/spec/NamedParameterSpec; since 33
+    Landroid/crypto/hpke/KemParameterSpec; (since 37.0) superclass Ljava/security/spec/NamedParameterSpec; since 33
+A4 type references to the 111 names from other dex files
+  byte-equal other dex files: 22 of 22
+  names in type ids of another dex: {'I0': 0, 'I1': 0} in none: {'I0': 111, 'I1': 111} same at 35 and 37: True
+  for comparison, the 716 old names in type ids of another dex: 25
+  type ids of classes22.dex itself naming a new class beyond its own definition: []
+A6 since values of the 111: {'36': 56, '37.0': 46, '36.1': 9}
+  not above 35: []
+  716 old: {'25': 3, '26': 68, '27': 8, '28': 99, '29': 86, '30': 106, '31': 128, '32': 4, '33': 52, '34': 112, '35': 50, 'None': 5}
+  36 flags=0x1001 super=Ljava/lang/Object; Landroid/adservices/ondevicepersonalization/ExecuteInIsolatedServiceRequest$OutputSpec;
+  36 flags=0x1001 super=Ljava/lang/Object; Landroid/adservices/ondevicepersonalization/ExecuteInIsolatedServiceRequest;
+  36 flags=0x1001 super=Ljava/lang/Object; Landroid/adservices/ondevicepersonalization/ExecuteInIsolatedServiceResponse;
+  37.0 flags=0x1001 super=Landroid/util/AndroidRuntimeException; Landroid/app/InfeasibleActivityOptionsException;
+  36.1 flags=0x1601 super=Ljava/lang/Object; Landroid/app/KeyguardManager$DeviceLockedStateListener;
+  37.0 flags=0x1001 super=Ljava/lang/Object; Landroid/app/Notification$Metric$MetricValue;
+  36 flags=0x1001 super=Landroid/app/Notification$Style; Landroid/app/Notification$ProgressStyle;
+  37.0 flags=0x1001 super=Ljava/lang/Object; Landroid/app/TaskLocation;
+  37.0 flags=0x1601 super=Ljava/lang/Object; Landroid/app/appfunctions/AppFunction;
+  36 flags=0x1011 super=Ljava/lang/Exception; Landroid/app/appfunctions/AppFunctionException;
+  37.0 flags=0x1601 super=Ljava/lang/Object; Landroid/app/appfunctions/AppFunctionObservation;
+  37.0 flags=0x1601 super=Ljava/lang/Object; Landroid/app/appfunctions/AppFunctionObserver;
+  37.0 flags=0x1601 super=Ljava/lang/Object; Landroid/app/appfunctions/AppFunctionRegistration;
+  36 flags=0x1001 super=Landroid/app/Service; Landroid/app/appfunctions/AppFunctionService;
+  36 flags=0x1001 super=Ljava/lang/Object; Landroid/app/appsearch/SetBlobVisibilityRequest;
+  36.1 flags=0x1001 super=Ljava/lang/Object; Landroid/app/backup/FullRestoreDataInput;
+  36 flags=0x1001 super=Ljava/lang/Object; Landroid/app/jank/RelativeFrameTimeHistogram;
+  37.0 flags=0x1601 super=Ljava/lang/Object; Landroid/app/permissionui/LocationButtonClient;
+  37.0 flags=0x1601 super=Ljava/lang/Object; Landroid/app/permissionui/LocationButtonProvider;
+  37.0 flags=0x1001 super=Ljava/lang/Object; Landroid/app/permissionui/LocationButtonProviderFactory;
+  37.0 flags=0x1601 super=Ljava/lang/Object; Landroid/app/permissionui/LocationButtonSession;
+  37.0 flags=0x1001 super=Landroid/app/Service; Landroid/app/privatecompute/DataMigrationToPccService;
+  37.0 flags=0x1011 super=Ljava/lang/Exception; Landroid/app/privatecompute/MigrationException;
+  37.0 flags=0x1001 super=Ljava/lang/Object; Landroid/app/privatecompute/PccClient;
+  37.0 flags=0x1001 super=Landroid/app/Service; Landroid/app/privatecompute/PccService;
+  36 flags=0x1601 super=Ljava/lang/Object; Landroid/app/sdksandbox/sdkprovider/SdkSandboxClientImportanceListener;
+  36 flags=0x1001 super=Ljava/lang/Exception; Landroid/content/pm/SigningInfoException;
+  37.0 flags=0x1001 super=Ljava/lang/Object; Landroid/content/pm/webapp/WebAppInstallRequest;
+  37.0 flags=0x1001 super=Ljava/lang/Object; Landroid/content/pm/webapp/WebAppQueryRequest;
+  37.0 flags=0x1001 super=Ljava/security/spec/NamedParameterSpec; Landroid/crypto/hpke/AeadParameterSpec;
+  37.0 flags=0x1001 super=Ljava/lang/Object; Landroid/crypto/hpke/Hpke;
+  37.0 flags=0x1001 super=Ljava/security/spec/NamedParameterSpec; Landroid/crypto/hpke/KdfParameterSpec;
+  37.0 flags=0x1001 super=Ljava/security/spec/NamedParameterSpec; Landroid/crypto/hpke/KemParameterSpec;
+  37.0 flags=0x1001 super=Ljava/lang/Object; Landroid/crypto/hpke/Message;
+  37.0 flags=0x1001 super=Ljava/lang/Object; Landroid/crypto/hpke/Recipient$Builder;
+  37.0 flags=0x1001 super=Ljava/lang/Object; Landroid/crypto/hpke/Recipient;
+  37.0 flags=0x1001 super=Ljava/lang/Object; Landroid/crypto/hpke/Sender$Builder;
+  37.0 flags=0x1001 super=Ljava/lang/Object; Landroid/crypto/hpke/Sender;
+  36 flags=0x1001 super=Landroid/graphics/ColorFilter; Landroid/graphics/RuntimeColorFilter;
+  36 flags=0x1001 super=Landroid/graphics/Xfermode; Landroid/graphics/RuntimeXfermode;
+  36.1 flags=0x1001 super=Ljava/lang/Object; Landroid/graphics/pdf/component/PdfAnnotation;
+  36.1 flags=0x1001 super=Ljava/lang/Object; Landroid/graphics/pdf/component/PdfPageObject;
+  36.1 flags=0x1001 super=Ljava/lang/Object; Landroid/graphics/pdf/component/PdfPageTextObjectFont;
+  36 flags=0x1001 super=Ljava/lang/Object; Landroid/hardware/DisplayLuts$Entry;
+  37.0 flags=0x1601 super=Ljava/lang/Object; Landroid/hardware/camera2/MultiResolutionImageReader$OnActiveOutputSurfacesListener;
+  36 flags=0x1601 super=Ljava/lang/Object; Landroid/hardware/display/VirtualDisplayConfig$BrightnessListener;
+  37.0 flags=0x1601 super=Ljava/lang/Object; Landroid/hardware/serial/SerialPortListener;
+  36 flags=0x1001 super=Ljava/lang/Object; Landroid/health/connect/ReadMedicalResourcesRequest;
+  37.0 flags=0x1001 super=Landroid/health/connect/datatypes/IntervalRecord; Landroid/health/connect/datatypes/AlcoholConsumptionRecord;
+  37.0 flags=0x1001 super=Ljava/lang/IllegalArgumentException; Landroid/icu/number/SkeletonSyntaxException;
+  36.1 flags=0x1601 super=Ljava/lang/Object; Landroid/media/MediaRouter2$DeviceSuggestionsUpdatesCallback;
+  37.0 flags=0x1001 super=Landroid/app/Service; Landroid/media/projection/AppContentProjectionService;
+  37.0 flags=0x1001 super=Ljava/lang/Object; Landroid/media/projection/AppContentProjectionSession;
+  36 flags=0x1001 super=Ljava/lang/Object; Landroid/media/quality/MediaQualityContract;
+  36 flags=0x1601 super=Ljava/lang/Object; Landroid/media/quality/MediaQualityManager$AmbientBacklightCallback;
+  36 flags=0x1001 super=Ljava/lang/Object; Landroid/media/quality/MediaQualityManager$PictureProfileCallback;
+  36 flags=0x1001 super=Ljava/lang/Object; Landroid/media/quality/MediaQualityManager$SoundProfileCallback;
+  36 flags=0x1001 super=Ljava/lang/Object; Landroid/media/tv/ad/TvAdManager$TvAdServiceCallback;
+  36 flags=0x1001 super=Ljava/lang/Object; Landroid/media/tv/ad/TvAdService$Session;
+  36 flags=0x1001 super=Landroid/app/Service; Landroid/media/tv/ad/TvAdService;
+  36 flags=0x1601 super=Ljava/lang/Object; Landroid/media/tv/ad/TvAdView$OnUnhandledInputEventListener;
+  36 flags=0x1001 super=Ljava/lang/Object; Landroid/media/tv/ad/TvAdView$TvAdCallback;
+  36 flags=0x1001 super=Landroid/view/ViewGroup; Landroid/media/tv/ad/TvAdView;
+  36 flags=0x1601 super=Ljava/lang/Object; Landroid/net/TetheringManager$StartTetheringCallback;
+  36 flags=0x1601 super=Ljava/lang/Object; Landroid/net/TetheringManager$StopTetheringCallback;
+  36 flags=0x1601 super=Ljava/lang/Object; Landroid/net/TetheringManager$TetheringEventCallback;
+  36 flags=0x1001 super=Ljava/lang/Object; Landroid/net/TetheringManager$TetheringRequest$Builder;
+  36 flags=0x1001 super=Ljava/lang/Object; Landroid/net/TetheringManager;
+  37.0 flags=0x1001 super=Ljava/lang/Object; Landroid/net/dns/HttpsEndpoint;
+  37.0 flags=0x1001 super=Ljava/lang/Object; Landroid/net/dns/HttpsRecord;
+  37.0 flags=0x1601 super=Ljava/lang/Object; Landroid/net/http/Proxy$HttpConnectCallback;
+  37.0 flags=0x1001 super=Ljava/lang/Object; Landroid/net/ssl/EchConfigList;
+  37.0 flags=0x1001 super=Ljavax/net/ssl/SSLException; Landroid/net/ssl/EchConfigMismatchException;
+  37.0 flags=0x1001 super=Ljavax/net/ssl/SSLException; Landroid/net/ssl/InvalidEchDataException;
+  36 flags=0x1601 super=Ljava/lang/Object; Landroid/net/wifi/WifiManager$WifiStateChangedListener;
+  36 flags=0x1601 super=Ljava/lang/Object; Landroid/nfc/cardemulation/CardEmulation$NfcEventCallback;
+  36 flags=0x1001 super=Ljava/lang/Object; Landroid/os/Build$VERSION_CODES_FULL;
+  36 flags=0x1601 super=Ljava/lang/Object; Landroid/os/IBinder$FrozenStateChangeCallback;
+  36 flags=0x1601 super=Ljava/lang/Object; Landroid/os/PowerManager$OnThermalHeadroomChangedListener;
+  36 flags=0x1601 super=Ljava/lang/Object; Landroid/os/RemoteCallbackList$Builder$InterfaceDiedCallback;
+  36 flags=0x1001 super=Ljava/lang/Object; Landroid/os/flagging/AconfigPackage;
+  36 flags=0x1001 super=Ljava/lang/RuntimeException; Landroid/os/flagging/AconfigStorageReadException;
+  37.0 flags=0x1001 super=Ljava/lang/Object; Landroid/os/storage/operations/sources/OperationSource;
+  37.0 flags=0x1001 super=Ljava/lang/Object; Landroid/os/storage/operations/targets/OperationTarget;
+  36 flags=0x1001 super=Ljava/lang/Object; Landroid/ranging/RangingConfig;
+  36 flags=0x1601 super=Ljava/lang/Object; Landroid/ranging/RangingManager$RangingCapabilitiesCallback;
+  36 flags=0x1601 super=Ljava/lang/Object; Landroid/ranging/RangingSession$Callback;
+  36 flags=0x1601 super=Ljava/lang/Object; Landroid/ranging/oob/TransportHandle$ReceiveCallback;
+  36 flags=0x1601 super=Ljava/lang/Object; Landroid/ranging/oob/TransportHandle;
+  36 flags=0x1601 super=Ljava/lang/Object; Landroid/security/advancedprotection/AdvancedProtectionManager$Callback;
+  36.1 flags=0x1001 super=Ljava/lang/Object; Landroid/service/chooser/ChooserManager;
+  36.1 flags=0x1601 super=Ljava/lang/Object; Landroid/service/chooser/ChooserSession$StateListener;
+  37.0 flags=0x1001 super=Landroid/app/Service; Landroid/service/messaging/AlternativeMessageTransportService;
+  36 flags=0x1001 super=Landroid/app/Service; Landroid/service/settings/preferences/SettingsPreferenceService;
+  36 flags=0x1001 super=Ljava/lang/Object; Landroid/service/settings/preferences/SettingsPreferenceServiceClient;
+  36.1 flags=0x1001 super=Ljava/lang/Object; Landroid/telephony/PhoneNumberManager;
+  37.0 flags=0x1601 super=Ljava/lang/Object; Landroid/telephony/TelephonyCallback$CarrierRoamingNtnListener;
+  36 flags=0x1601 super=Ljava/lang/Object; Landroid/telephony/satellite/SatelliteStateChangeListener;
+  36 flags=0x1001 super=Landroid/text/style/TtsSpan$SemioticClassBuilder; Landroid/text/style/TtsSpan$DurationBuilder;
+  37.0 flags=0x1001 super=Ljava/lang/Object; Landroid/view/BlurRegion;
+  36 flags=0x1001 super=Ljava/lang/Object; Landroid/view/SurfaceControl$JankData;
+  36 flags=0x1601 super=Ljava/lang/Object; Landroid/view/SurfaceControl$OnJankDataListener;
+  36 flags=0x1001 super=Ljava/lang/Object; Landroid/view/SurfaceControl$OnJankDataListenerRegistration;
+  37.0 flags=0x1001 super=Ljava/lang/Object; Landroid/view/SurfaceControlViewHost$LayoutParams;
+  37.0 flags=0x1601 super=Ljava/lang/Object; Landroid/view/View$CalledFromWrongThreadListener;
+  36 flags=0x1601 super=Ljava/lang/Object; Landroid/view/accessibility/AccessibilityManager$HighContrastTextStateChangeListener;
+  37.0 flags=0x1001 super=Ljava/lang/Object; Landroid/view/accessibility/AccessibilityNodeInfo$StructuredDataInfo;
+  36 flags=0x1601 super=Ljava/lang/Object; Landroid/widget/photopicker/EmbeddedPhotoPickerClient;
+  36 flags=0x1601 super=Ljava/lang/Object; Landroid/widget/photopicker/EmbeddedPhotoPickerProvider;
+  36 flags=0x1001 super=Ljava/lang/Object; Landroid/widget/photopicker/EmbeddedPhotoPickerProviderFactory;
+  36 flags=0x1601 super=Ljava/lang/Object; Landroid/widget/photopicker/EmbeddedPhotoPickerSession;
+B release classes.dex
+  B3 strings: 14109 -> 14109 (+0)
+  B3 types: 4440 -> 4440 (+0)
+  B3 protos: 6138 -> 6138 (+0)
+  B3 fields: 8904 -> 8904 (+0)
+  B3 methods: 23086 -> 23084 (-2)
+  B3 classes: 3515 -> 3515 (+0)
+  B3 file size 2436188 -> 2436172 ; header adler32 91bc0189 -> c50c5755; map section counts
+     {'0x5': (23086, 23084)}
+  B3 classes gone/new 0 0
+  B3 defined fields: 8668 -> 8668, gone 0, new 0
+  B3 defined methods: 19601 -> 19601, gone 0, new 0
+  DIFF ins Luc0;-><init>(Landroid/content/res/Resources;I)V
+  B3/B4 differing items over all classes and methods: {'method-ins': 1}
+  B4 classes with static values 98 static values 1065 ; payload tables (array, switch) 237 237
+  B4 table str: 14109 -> 14109, gone [], new []
+  B4 table ty: 4440 -> 4440, gone [], new []
+  B4 table pr: 6138 -> 6138, gone [], new []
+  B4 table fi: 8904 -> 8904, gone [], new []
+  B4 table me: 23086 -> 23084, gone ['Lorg/xmlpull/v1/XmlPullParser;->getAttributeCount()I', 'Lorg/xmlpull/v1/XmlPullParser;->getAttributeValue(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;'], new []
+B1 full listing (dexdump) of uc0.<init>
+  lines 50 50
+   0000: const-string v0, "http://schemas.android.com/apk/res/android"
+   0002: invoke-direct {v3}, Ljava/lang/Object;.<init>:()V
+   0005: new-instance v1, Ljava/util/HashMap;
+   0007: invoke-direct {v1}, Ljava/util/HashMap;.<init>:()V
+   000a: iput-object v1, v3, Luc0;.a:Ljava/util/Map;
+   000c: invoke-virtual {v4, v5}, Landroid/content/res/Resources;.getXml:(I)Landroid/content/res/XmlResourceParser;
+   000f: move-result-object v4
+   0010: invoke-interface {v4}, Lorg/xmlpull/v1/XmlPullParser;.next:()I
+   0013: move-result v5
+   0014: const/4 v1, #int 2 // #2
+   0015: const/4 v2, #int 1 // #1
+   0016: if-eq v5, v1, 001a // +0004
+   0018: if-ne v5, v2, 0010 // -0008
+   001a: if-ne v5, v2, 001d // +0003
+   001c: return-void
+   001d: const-string v5, "PreferenceScreen"
+   001f: invoke-interface {v4}, Lorg/xmlpull/v1/XmlPullParser;.getName:()Ljava/lang/String;
+   0022: move-result-object v1
+   0023: invoke-virtual {v5, v1}, Ljava/lang/String;.equals:(Ljava/lang/Object;)Z
+   0026: move-result v5
+   0027: if-eqz v5, 0010 // -0017
+35 0029: invoke-interface {v4}, Lorg/xmlpull/v1/XmlPullParser;.getAttributeCount:()I
+37 0029: invoke-interface {v4}, Landroid/util/AttributeSet;.getAttributeCount:()I
+   002c: move-result v5
+   002d: if-lez v5, 0010 // -001d
+   002f: const-string v5, "title"
+   0031: const/4 v1, #int 0 // #0
+   0032: invoke-interface {v4, v0, v5, v1}, Landroid/util/AttributeSet;.getAttributeResourceValue:(Ljava/lang/String;Ljava/lang/String;I)I
+   0035: move-result v5
+   0036: const-string v1, "key"
+35 0038: invoke-interface {v4, v0, v1}, Lorg/xmlpull/v1/XmlPullParser;.getAttributeValue:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+37 0038: invoke-interface {v4, v0, v1}, Landroid/util/AttributeSet;.getAttributeValue:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+   003b: move-result-object v1
+   003c: if-eqz v5, 0010 // -002c
+   003e: if-eqz v1, 0010 // -002e
+   0040: iget-object v2, v3, Luc0;.a:Ljava/util/Map;
+   0042: invoke-static {v5}, Ljava/lang/Integer;.valueOf:(I)Ljava/lang/Integer;
+   0045: move-result-object v5
+   0046: invoke-interface {v2, v1, v5}, Ljava/util/Map;.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+   0049: goto 0010 // -0039
+   004a: move-exception v3
+   004b: new-instance v4, Ljava/lang/RuntimeException;
+   004d: invoke-direct {v4, v3}, Ljava/lang/RuntimeException;.<init>:(Ljava/lang/Throwable;)V
+   0050: throw v4
+   0051: move-exception v3
+   0052: new-instance v4, Ljava/lang/RuntimeException;
+   0054: invoke-direct {v4, v3}, Ljava/lang/RuntimeException;.<init>:(Ljava/lang/Throwable;)V
+   0057: throw v4
+         catches       : 1
+           0x0010 - 0x0049
+             Ljava/io/IOException; -> 0x0051
+             Lorg/xmlpull/v1/XmlPullParserException; -> 0x004a
+B2 since
+  android/util/AttributeSet since 1 implements []
+     getAttributeCount()I since as the class
+     getAttributeValue(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String; since as the class
+  android/content/res/XmlResourceParser since 1 implements [('android/util/AttributeSet', 'as the class'), ('java/lang/AutoCloseable', '19'), ('org/xmlpull/v1/XmlPullParser', 'as the class')]
+  org/xmlpull/v1/XmlPullParser since 1 implements []
+     getAttributeCount()I since as the class
+     getAttributeValue(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String; since as the class
+  javap 29:
+     public interface android.content.res.XmlResourceParser extends org.xmlpull.v1.XmlPullParser,android.util.AttributeSet,java.lang.AutoCloseable {
+       public abstract java.lang.String getAttributeNamespace(int);
+       public abstract void close();
+     }
+  javap 29:
+     public interface android.util.AttributeSet {
+       public abstract int getAttributeCount();
+       public default java.lang.String getAttributeNamespace(int);
+       public abstract java.lang.String getAttributeName(int);
+       public abstract java.lang.String getAttributeValue(int);
+       public abstract java.lang.String getAttributeValue(java.lang.String, java.lang.String);
+       public abstract java.lang.String getPositionDescription();
+       public abstract int getAttributeNameResource(int);
+       public abstract int getAttributeListValue(java.lang.String, java.lang.String, java.lang.String[], int);
+       public abstract boolean getAttributeBooleanValue(java.lang.String, java.lang.String, boolean);
+       public abstract int getAttributeResourceValue(java.lang.String, java.lang.String, int);
+       public abstract int getAttributeIntValue(java.lang.String, java.lang.String, int);
+       public abstract int getAttributeUnsignedIntValue(java.lang.String, java.lang.String, int);
+       public abstract float getAttributeFloatValue(java.lang.String, java.lang.String, float);
+       public abstract int getAttributeListValue(int, java.lang.String[], int);
+       public abstract boolean getAttributeBooleanValue(int, boolean);
+       public abstract int getAttributeResourceValue(int, int);
+       public abstract int getAttributeIntValue(int, int);
+       public abstract int getAttributeUnsignedIntValue(int, int);
+       public abstract float getAttributeFloatValue(int, float);
+       public abstract java.lang.String getIdAttribute();
+       public abstract java.lang.String getClassAttribute();
+       public abstract int getIdAttributeResourceValue(int);
+       public abstract int getStyleAttribute();
+     }
+  javap 35:
+     public interface android.content.res.XmlResourceParser extends org.xmlpull.v1.XmlPullParser,android.util.AttributeSet,java.lang.AutoCloseable {
+       public abstract java.lang.String getAttributeNamespace(int);
+       public abstract void close();
+     }
+  javap 35:
+     public interface android.util.AttributeSet {
+       public abstract int getAttributeCount();
+       public default java.lang.String getAttributeNamespace(int);
+       public abstract java.lang.String getAttributeName(int);
+       public abstract java.lang.String getAttributeValue(int);
+       public abstract java.lang.String getAttributeValue(java.lang.String, java.lang.String);
+       public abstract java.lang.String getPositionDescription();
+       public abstract int getAttributeNameResource(int);
+       public abstract int getAttributeListValue(java.lang.String, java.lang.String, java.lang.String[], int);
+       public abstract boolean getAttributeBooleanValue(java.lang.String, java.lang.String, boolean);
+       public abstract int getAttributeResourceValue(java.lang.String, java.lang.String, int);
+       public abstract int getAttributeIntValue(java.lang.String, java.lang.String, int);
+       public abstract int getAttributeUnsignedIntValue(java.lang.String, java.lang.String, int);
+       public abstract float getAttributeFloatValue(java.lang.String, java.lang.String, float);
+       public abstract int getAttributeListValue(int, java.lang.String[], int);
+       public abstract boolean getAttributeBooleanValue(int, boolean);
+       public abstract int getAttributeResourceValue(int, int);
+       public abstract int getAttributeIntValue(int, int);
+       public abstract int getAttributeUnsignedIntValue(int, int);
+       public abstract float getAttributeFloatValue(int, float);
+       public abstract java.lang.String getIdAttribute();
+       public abstract java.lang.String getClassAttribute();
+       public abstract int getIdAttributeResourceValue(int);
+       public abstract int getStyleAttribute();
+     }
+  javap 37.0:
+     public interface android.content.res.XmlResourceParser extends android.util.AttributeSet,java.lang.AutoCloseable,org.xmlpull.v1.XmlPullParser {
+       public abstract void close();
+       public abstract java.lang.String getAttributeNamespace(int);
+     }
+  javap 37.0:
+     public interface android.util.AttributeSet {
+       public abstract boolean getAttributeBooleanValue(int, boolean);
+       public abstract boolean getAttributeBooleanValue(java.lang.String, java.lang.String, boolean);
+       public abstract int getAttributeCount();
+       public abstract float getAttributeFloatValue(int, float);
+       public abstract float getAttributeFloatValue(java.lang.String, java.lang.String, float);
+       public abstract int getAttributeIntValue(int, int);
+       public abstract int getAttributeIntValue(java.lang.String, java.lang.String, int);
+       public abstract int getAttributeListValue(int, java.lang.String[], int);
+       public abstract int getAttributeListValue(java.lang.String, java.lang.String, java.lang.String[], int);
+       public abstract java.lang.String getAttributeName(int);
+       public abstract int getAttributeNameResource(int);
+       public default java.lang.String getAttributeNamespace(int);
+       public abstract int getAttributeResourceValue(int, int);
+       public abstract int getAttributeResourceValue(java.lang.String, java.lang.String, int);
+       public abstract int getAttributeUnsignedIntValue(int, int);
+       public abstract int getAttributeUnsignedIntValue(java.lang.String, java.lang.String, int);
+       public abstract java.lang.String getAttributeValue(int);
+       public abstract java.lang.String getAttributeValue(java.lang.String, java.lang.String);
+       public abstract java.lang.String getClassAttribute();
+       public abstract java.lang.String getIdAttribute();
+       public abstract int getIdAttributeResourceValue(int);
+       public abstract java.lang.String getPositionDescription();
+       public abstract int getStyleAttribute();
+     }
+B5 baseline.prof
+  I0 size 1405 magic b'pro\x00' version b'010\x00' dex-files 1 uncompressed 7863 compressed 1388 rest 1388
+    body 7863 key b'classes.dex' classes 144 hot-region 1776 dex-checksum 28b65d14 method-ids 23086; dex header adler32 91bc0189, zip crc32 28b65d14, dex method ids 23086
+    decoded: hot 444 classes 144 startup 443 post-startup 523 bitmap 5772 bytes, needed 5772, left over 0
+  I1 size 1400 magic b'pro\x00' version b'010\x00' dex-files 1 uncompressed 7862 compressed 1383 rest 1383
+    body 7862 key b'classes.dex' classes 144 hot-region 1776 dex-checksum 398595ce method-ids 23084; dex header adler32 c50c5755, zip crc32 398595ce, dex method ids 23084
+    decoded: hot 444 classes 144 startup 443 post-startup 523 bitmap 5771 bytes, needed 5771, left over 0
+  resolved sets equal: hot True classes True startup True post-startup True
+  section starts (hot, classes, bitmap) (27, 1803, 2091) (27, 1803, 2091)
+  differing bytes at equal positions 246 length difference -1 first [8, 9, 10, 11, 12, 1243, 4250, 4251, 4320, 4321, 4324, 4325] last [7833, 7834, 7841]
+  by section: {'header': 5, 'hot': 1, 'classes': 0, 'bitmap': 240}
+  text profile intermediates/combined_art_profile/release/compileReleaseArtProfile/baseline-prof.txt lines 668 sha256 ff3dcdb8d5c8e5278cd18a79e3068fb7b2afa1a33145e3133770031f8556f7b7
+  text profile intermediates/merged_art_profile/release/mergeReleaseArtProfile/baseline-prof.txt lines 703 sha256 973144433ffe82435585000ca89c15baa1c7756e2056f132a926438bef1b8807
+  text profile intermediates/r8_art_profile/release/expandReleaseArtProfileWildcards/baseline-prof.txt lines 683 sha256 e4ee70da5bba1500849f93dcd62c6475817d5a1c74768c19120244316024306b
+  text profile intermediates/r8_art_profile/release/minifyReleaseWithR8/baseline-prof.txt lines 668 sha256 ff3dcdb8d5c8e5278cd18a79e3068fb7b2afa1a33145e3133770031f8556f7b7
+A5 producer of classes22.dex
+  equal: intermediates/global_synthetics_dex/debug/generateDebugGlobalSynthetics/classes.dex byte-equal True ; beside it: []
+C dex entries
+  debug: 23 -> 23, byte-equal 22
+    classes.dex 10831240 d3578887 -> 10831240 d3578887 equal
+    classes2.dex 115936 feb4402f -> 115936 feb4402f equal
+    classes3.dex 1252 2e730f45 -> 1252 2e730f45 equal
+    classes4.dex 29968 20a8bb12 -> 29968 20a8bb12 equal
+    classes5.dex 117556 885fc0e7 -> 117556 885fc0e7 equal
+    classes6.dex 48784 977a214e -> 48784 977a214e equal
+    classes7.dex 21928 29f219a6 -> 21928 29f219a6 equal
+    classes8.dex 40484 f5066411 -> 40484 f5066411 equal
+    classes9.dex 219680 1cdb84d5 -> 219680 1cdb84d5 equal
+    classes10.dex 6832 edbdaaef -> 6832 edbdaaef equal
+    classes11.dex 26404 4bbfab7b -> 26404 4bbfab7b equal
+    classes12.dex 3368 ba397256 -> 3368 ba397256 equal
+    classes13.dex 22020 1e5b2cca -> 22020 1e5b2cca equal
+    classes14.dex 23356 945ec6bf -> 23356 945ec6bf equal
+    classes15.dex 162912 7933feee -> 162912 7933feee equal
+    classes16.dex 3904 cebc0254 -> 3904 cebc0254 equal
+    classes17.dex 42124 443313ca -> 42124 443313ca equal
+    classes18.dex 98272 958e3ad0 -> 98272 958e3ad0 equal
+    classes19.dex 124592 8d42e430 -> 124592 8d42e430 equal
+    classes20.dex 14340 97f7f1a3 -> 14340 97f7f1a3 equal
+    classes21.dex 94168 7f988f7a -> 94168 7f988f7a equal
+    classes22.dex 113604 d7ddc1c8 -> 129304 642c5975 CHANGED
+    classes23.dex 2068224 296a0932 -> 2068224 296a0932 equal
+  release: 1 -> 1, byte-equal 0
+    classes.dex 2436188 28b65d14 -> 2436172 398595ce CHANGED
+A4b the 111 names as text in the string tables of the other 22 debug dex files (descriptor, dotted or slashed name)
+  found: 0
+B1 source lines (app/src/main/java/com/zegoggles/smssync/activity/PreferenceTitles.java) and the mapping of uc0.<init>
+   24     PreferenceTitles(@NonNull Resources resources, @XmlRes int preferenceRes) {
+   25         final XmlResourceParser parser = resources.getXml(preferenceRes);
+   26         try {
+   27             while (true) {
+   28                 int type;
+   29                 do {
+   30                     type = parser.next();
+   31                 } while (type != XmlPullParser.START_TAG && type != XmlPullParser.END_DOCUMENT);
+   32 
+   33                 if (type == XmlPullParser.END_DOCUMENT) {
+   34                     break;
+   35                 } else if (PREFERENCE_SCREEN.equals(parser.getName()) && parser.getAttributeCount() > 0) {
+   36                     final @StringRes int titleRes = parser.getAttributeResourceValue(NS, "title", 0);
+   37                     final String key = parser.getAttributeValue(NS, "key");
+   38                     if (titleRes != 0 && key != null) {
+   39                         titleResources.put(key, titleRes);
+   40                     }
+   41                 }
+   42             }
+   43         } catch (IOException e) {
+   44             throw new RuntimeException(e);
+   45         } catch (XmlPullParserException e) {
+   46             throw new RuntimeException(e);
+   47         }
+   48     }
+  mapping I0
+    com.zegoggles.smssync.activity.PreferenceTitles -> uc0:
+    # {"id":"sourceFile","fileName":"PreferenceTitles.java"}
+    java.util.Map titleResources -> a
+    1:5:void <init>(android.content.res.Resources,int):24:24 -> <init>
+    6:12:void <init>(android.content.res.Resources,int):22:22 -> <init>
+    13:16:void <init>(android.content.res.Resources,int):25:25 -> <init>
+    17:29:void <init>(android.content.res.Resources,int):30:30 -> <init>
+    30:47:void <init>(android.content.res.Resources,int):35:35 -> <init>
+    48:54:void <init>(android.content.res.Resources,int):36:36 -> <init>
+    55:64:void <init>(android.content.res.Resources,int):37:37 -> <init>
+    65:75:void <init>(android.content.res.Resources,int):39:39 -> <init>
+    76:82:void <init>(android.content.res.Resources,int):46:46 -> <init>
+  mapping I1
+    com.zegoggles.smssync.activity.PreferenceTitles -> uc0:
+    # {"id":"sourceFile","fileName":"PreferenceTitles.java"}
+    java.util.Map titleResources -> a
+    1:5:void <init>(android.content.res.Resources,int):24:24 -> <init>
+    6:12:void <init>(android.content.res.Resources,int):22:22 -> <init>
+    13:16:void <init>(android.content.res.Resources,int):25:25 -> <init>
+    17:29:void <init>(android.content.res.Resources,int):30:30 -> <init>
+    30:47:void <init>(android.content.res.Resources,int):35:35 -> <init>
+    48:54:void <init>(android.content.res.Resources,int):36:36 -> <init>
+    55:64:void <init>(android.content.res.Resources,int):37:37 -> <init>
+    65:75:void <init>(android.content.res.Resources,int):39:39 -> <init>
+    76:82:void <init>(android.content.res.Resources,int):46:46 -> <init>
+Negative control of this comparison (copies in memory of the release dex at 35, one byte changed each)
+  static value: classes reported different: 1
+  array-data: classes reported different: 1
+  unchanged copy: classes reported different: 0
+A1b class headers against Landroid/app/TaskLocation; (flags 0x1001, superclass Object, no interface); the body is the same for all named here
+  new: 111; identical header 46; plain interface (0x1601, Object, no superinterface) 36; other 29
+    Landroid/app/InfeasibleActivityOptionsException; flags=0x1001 superclass=Landroid/util/AndroidRuntimeException; interfaces=none
+    Landroid/app/Notification$ProgressStyle; flags=0x1001 superclass=Landroid/app/Notification$Style; interfaces=none
+    Landroid/app/appfunctions/AppFunctionException; flags=0x1011 superclass=Ljava/lang/Exception; interfaces=Landroid/os/Parcelable;
+    Landroid/app/appfunctions/AppFunctionService; flags=0x1001 superclass=Landroid/app/Service; interfaces=none
+    Landroid/app/permissionui/LocationButtonSession; flags=0x1601 superclass=Ljava/lang/Object; interfaces=Ljava/lang/AutoCloseable;
+    Landroid/app/privatecompute/DataMigrationToPccService; flags=0x1001 superclass=Landroid/app/Service; interfaces=none
+    Landroid/app/privatecompute/MigrationException; flags=0x1011 superclass=Ljava/lang/Exception; interfaces=none
+    Landroid/app/privatecompute/PccService; flags=0x1001 superclass=Landroid/app/Service; interfaces=none
+    Landroid/content/pm/SigningInfoException; flags=0x1001 superclass=Ljava/lang/Exception; interfaces=none
+    Landroid/crypto/hpke/AeadParameterSpec; flags=0x1001 superclass=Ljava/security/spec/NamedParameterSpec; interfaces=none
+    Landroid/crypto/hpke/KdfParameterSpec; flags=0x1001 superclass=Ljava/security/spec/NamedParameterSpec; interfaces=none
+    Landroid/crypto/hpke/KemParameterSpec; flags=0x1001 superclass=Ljava/security/spec/NamedParameterSpec; interfaces=none
+    Landroid/graphics/RuntimeColorFilter; flags=0x1001 superclass=Landroid/graphics/ColorFilter; interfaces=none
+    Landroid/graphics/RuntimeXfermode; flags=0x1001 superclass=Landroid/graphics/Xfermode; interfaces=none
+    Landroid/health/connect/datatypes/AlcoholConsumptionRecord; flags=0x1001 superclass=Landroid/health/connect/datatypes/IntervalRecord; interfaces=none
+    Landroid/icu/number/SkeletonSyntaxException; flags=0x1001 superclass=Ljava/lang/IllegalArgumentException; interfaces=none
+    Landroid/media/projection/AppContentProjectionService; flags=0x1001 superclass=Landroid/app/Service; interfaces=none
+    Landroid/media/tv/ad/TvAdService$Session; flags=0x1001 superclass=Ljava/lang/Object; interfaces=Landroid/view/KeyEvent$Callback;
+    Landroid/media/tv/ad/TvAdService; flags=0x1001 superclass=Landroid/app/Service; interfaces=none
+    Landroid/media/tv/ad/TvAdView; flags=0x1001 superclass=Landroid/view/ViewGroup; interfaces=none
+    Landroid/net/ssl/EchConfigMismatchException; flags=0x1001 superclass=Ljavax/net/ssl/SSLException; interfaces=none
+    Landroid/net/ssl/InvalidEchDataException; flags=0x1001 superclass=Ljavax/net/ssl/SSLException; interfaces=none
+    Landroid/os/flagging/AconfigStorageReadException; flags=0x1001 superclass=Ljava/lang/RuntimeException; interfaces=none
+    Landroid/ranging/RangingConfig; flags=0x1001 superclass=Ljava/lang/Object; interfaces=Landroid/os/Parcelable;
+    Landroid/ranging/oob/TransportHandle; flags=0x1601 superclass=Ljava/lang/Object; interfaces=Ljava/lang/AutoCloseable;
+    Landroid/service/messaging/AlternativeMessageTransportService; flags=0x1001 superclass=Landroid/app/Service; interfaces=none
+    Landroid/service/settings/preferences/SettingsPreferenceService; flags=0x1001 superclass=Landroid/app/Service; interfaces=none
+    Landroid/service/settings/preferences/SettingsPreferenceServiceClient; flags=0x1001 superclass=Ljava/lang/Object; interfaces=Ljava/lang/AutoCloseable;
+    Landroid/text/style/TtsSpan$DurationBuilder; flags=0x1001 superclass=Landroid/text/style/TtsSpan$SemioticClassBuilder; interfaces=none
+    plain interfaces: Landroid/app/KeyguardManager$DeviceLockedStateListener; Landroid/app/appfunctions/AppFunction; Landroid/app/appfunctions/AppFunctionObservation; Landroid/app/appfunctions/AppFunctionObserver; Landroid/app/appfunctions/AppFunctionRegistration; Landroid/app/permissionui/LocationButtonClient; Landroid/app/permissionui/LocationButtonProvider; Landroid/app/sdksandbox/sdkprovider/SdkSandboxClientImportanceListener; Landroid/hardware/camera2/MultiResolutionImageReader$OnActiveOutputSurfacesListener; Landroid/hardware/display/VirtualDisplayConfig$BrightnessListener; Landroid/hardware/serial/SerialPortListener; Landroid/media/MediaRouter2$DeviceSuggestionsUpdatesCallback; Landroid/media/quality/MediaQualityManager$AmbientBacklightCallback; Landroid/media/tv/ad/TvAdView$OnUnhandledInputEventListener; Landroid/net/TetheringManager$StartTetheringCallback; Landroid/net/TetheringManager$StopTetheringCallback; Landroid/net/TetheringManager$TetheringEventCallback; Landroid/net/http/Proxy$HttpConnectCallback; Landroid/net/wifi/WifiManager$WifiStateChangedListener; Landroid/nfc/cardemulation/CardEmulation$NfcEventCallback; Landroid/os/IBinder$FrozenStateChangeCallback; Landroid/os/PowerManager$OnThermalHeadroomChangedListener; Landroid/os/RemoteCallbackList$Builder$InterfaceDiedCallback; Landroid/ranging/RangingManager$RangingCapabilitiesCallback; Landroid/ranging/RangingSession$Callback; Landroid/ranging/oob/TransportHandle$ReceiveCallback; Landroid/security/advancedprotection/AdvancedProtectionManager$Callback; Landroid/service/chooser/ChooserSession$StateListener; Landroid/telephony/TelephonyCallback$CarrierRoamingNtnListener; Landroid/telephony/satellite/SatelliteStateChangeListener; Landroid/view/SurfaceControl$OnJankDataListener; Landroid/view/View$CalledFromWrongThreadListener; Landroid/view/accessibility/AccessibilityManager$HighContrastTextStateChangeListener; Landroid/widget/photopicker/EmbeddedPhotoPickerClient; Landroid/widget/photopicker/EmbeddedPhotoPickerProvider; Landroid/widget/photopicker/EmbeddedPhotoPickerSession;
+  old (platform-named): 716; identical header 306; plain interface (0x1601, Object, no superinterface) 168; other 242
+    Landroid/adservices/exceptions/AdServicesException; flags=0x1001 superclass=Ljava/lang/Exception; interfaces=none
+    Landroid/adservices/ondevicepersonalization/IsolatedService; flags=0x1001 superclass=Landroid/app/Service; interfaces=none
+    Landroid/adservices/ondevicepersonalization/IsolatedServiceException; flags=0x1011 superclass=Ljava/lang/Exception; interfaces=none
+    Landroid/adservices/ondevicepersonalization/MutableKeyValueStore; flags=0x1601 superclass=Ljava/lang/Object; interfaces=Landroid/adservices/ondevicepersonalization/KeyValueStore;
+    Landroid/adservices/ondevicepersonalization/OnDevicePersonalizationException; flags=0x1001 superclass=Ljava/lang/Exception; interfaces=none
+    Landroid/app/AuthenticationRequiredException; flags=0x1011 superclass=Ljava/lang/SecurityException; interfaces=Landroid/os/Parcelable;
+    Landroid/app/BackgroundServiceStartNotAllowedException; flags=0x1011 superclass=Landroid/app/ServiceStartNotAllowedException; interfaces=Landroid/os/Parcelable;
+    Landroid/app/ForegroundServiceStartNotAllowedException; flags=0x1011 superclass=Landroid/app/ServiceStartNotAllowedException; interfaces=Landroid/os/Parcelable;
+    Landroid/app/ForegroundServiceTypeException; flags=0x1001 superclass=Landroid/app/ServiceStartNotAllowedException; interfaces=none
+    Landroid/app/InvalidForegroundServiceTypeException; flags=0x1011 superclass=Landroid/app/ForegroundServiceTypeException; interfaces=Landroid/os/Parcelable;
+    Landroid/app/LocaleConfig; flags=0x1001 superclass=Ljava/lang/Object; interfaces=Landroid/os/Parcelable;
+    Landroid/app/MissingForegroundServiceTypeException; flags=0x1011 superclass=Landroid/app/ForegroundServiceTypeException; interfaces=Landroid/os/Parcelable;
+    Landroid/app/Notification$CallStyle; flags=0x1001 superclass=Landroid/app/Notification$Style; interfaces=none
+    Landroid/app/RecoverableSecurityException; flags=0x1011 superclass=Ljava/lang/SecurityException; interfaces=Landroid/os/Parcelable;
+    Landroid/app/ServiceStartNotAllowedException; flags=0x1001 superclass=Ljava/lang/IllegalStateException; interfaces=none
+    Landroid/app/StartForegroundCalledOnStoppedServiceException; flags=0x1011 superclass=Ljava/lang/IllegalStateException; interfaces=Landroid/os/Parcelable;
+    Landroid/app/admin/DelegatedAdminReceiver; flags=0x1001 superclass=Landroid/content/BroadcastReceiver; interfaces=none
+    Landroid/app/admin/DeviceAdminService; flags=0x1001 superclass=Landroid/app/Service; interfaces=none
+    Landroid/app/admin/NetworkEvent; flags=0x1001 superclass=Ljava/lang/Object; interfaces=Landroid/os/Parcelable;
+    Landroid/app/admin/PolicyUpdateReceiver; flags=0x1001 superclass=Landroid/content/BroadcastReceiver; interfaces=none
+    Landroid/app/admin/SystemUpdatePolicy$ValidationFailedException; flags=0x1011 superclass=Ljava/lang/IllegalArgumentException; interfaces=Landroid/os/Parcelable;
+    Landroid/app/admin/UnsafeStateException; flags=0x1011 superclass=Ljava/lang/IllegalStateException; interfaces=Landroid/os/Parcelable;
+    Landroid/app/appsearch/GlobalSearchSession; flags=0x1001 superclass=Ljava/lang/Object; interfaces=Ljava/io/Closeable;
+    Landroid/app/appsearch/PropertyPath; flags=0x1001 superclass=Ljava/lang/Object; interfaces=Ljava/lang/Iterable;
+    Landroid/app/appsearch/SearchResults; flags=0x1001 superclass=Ljava/lang/Object; interfaces=Ljava/io/Closeable;
+    Landroid/app/appsearch/SetSchemaResponse$MigrationFailure; flags=0x1001 superclass=Ljava/lang/Object; interfaces=Landroid/os/Parcelable;
+    Landroid/app/appsearch/exceptions/AppSearchException; flags=0x1001 superclass=Ljava/lang/Exception; interfaces=none
+    Landroid/app/blob/BlobStoreManager$Session; flags=0x1001 superclass=Ljava/lang/Object; interfaces=Ljava/io/Closeable;
+    Landroid/app/sdksandbox/LoadSdkException; flags=0x1011 superclass=Ljava/lang/Exception; interfaces=Landroid/os/Parcelable;
+    Landroid/app/sdksandbox/RequestSurfacePackageException; flags=0x1011 superclass=Ljava/lang/Exception; interfaces=none
+    Landroid/app/slice/SliceProvider; flags=0x1001 superclass=Landroid/content/ContentProvider; interfaces=none
+    Landroid/bluetooth/BluetoothSocketException; flags=0x1001 superclass=Ljava/io/IOException; interfaces=none
+    Landroid/companion/CompanionDeviceService; flags=0x1001 superclass=Landroid/app/Service; interfaces=none
+    Landroid/companion/CompanionException; flags=0x1001 superclass=Ljava/lang/RuntimeException; interfaces=none
+    Landroid/companion/DeviceFilter; flags=0x1601 superclass=Ljava/lang/Object; interfaces=Landroid/os/Parcelable;
+    Landroid/companion/DeviceNotAssociatedException; flags=0x1001 superclass=Ljava/lang/RuntimeException; interfaces=none
+    Landroid/content/res/loader/ResourcesProvider; flags=0x1001 superclass=Ljava/lang/Object; interfaces=Ljava/lang/AutoCloseable; Ljava/io/Closeable;
+    Landroid/credentials/ClearCredentialStateException; flags=0x1001 superclass=Ljava/lang/Exception; interfaces=none
+    Landroid/credentials/CreateCredentialException; flags=0x1001 superclass=Ljava/lang/Exception; interfaces=none
+    Landroid/credentials/GetCredentialException; flags=0x1001 superclass=Ljava/lang/Exception; interfaces=none
+    Landroid/database/CursorWindowAllocationException; flags=0x1001 superclass=Ljava/lang/RuntimeException; interfaces=none
+    Landroid/graphics/ColorSpace$Rgb; flags=0x1001 superclass=Landroid/graphics/ColorSpace; interfaces=none
+    Landroid/graphics/HardwareBufferRenderer; flags=0x1001 superclass=Ljava/lang/Object; interfaces=Ljava/lang/AutoCloseable;
+    Landroid/graphics/ImageDecoder$DecodeException; flags=0x1011 superclass=Ljava/io/IOException; interfaces=none
+    Landroid/graphics/PathIterator; flags=0x1001 superclass=Ljava/lang/Object; interfaces=Ljava/util/Iterator;
+    Landroid/graphics/RuntimeShader; flags=0x1001 superclass=Landroid/graphics/Shader; interfaces=none
+    Landroid/graphics/drawable/AdaptiveIconDrawable; flags=0x1001 superclass=Landroid/graphics/drawable/Drawable; interfaces=Landroid/graphics/drawable/Drawable$Callback;
+    Landroid/graphics/drawable/AnimatedImageDrawable; flags=0x1001 superclass=Landroid/graphics/drawable/Drawable; interfaces=Landroid/graphics/drawable/Animatable2;
+    Landroid/graphics/drawable/ColorStateListDrawable; flags=0x1001 superclass=Landroid/graphics/drawable/Drawable; interfaces=Landroid/graphics/drawable/Drawable$Callback;
+    Landroid/hardware/camera2/CameraExtensionSession; flags=0x1001 superclass=Ljava/lang/Object; interfaces=Ljava/lang/AutoCloseable;
+    Landroid/hardware/camera2/CameraOfflineSession; flags=0x1001 superclass=Landroid/hardware/camera2/CameraCaptureSession; interfaces=none
+    Landroid/hardware/camera2/MultiResolutionImageReader; flags=0x1001 superclass=Ljava/lang/Object; interfaces=Ljava/lang/AutoCloseable;
+    Landroid/hardware/lights/LightsManager$LightsSession; flags=0x1001 superclass=Ljava/lang/Object; interfaces=Ljava/lang/AutoCloseable;
+    Landroid/health/connect/HealthConnectException; flags=0x1001 superclass=Ljava/lang/RuntimeException; interfaces=none
+    Landroid/health/connect/datatypes/InstantRecord; flags=0x1001 superclass=Landroid/health/connect/datatypes/Record; interfaces=none
+    Landroid/health/connect/datatypes/IntervalRecord; flags=0x1001 superclass=Landroid/health/connect/datatypes/Record; interfaces=none
+    Landroid/icu/number/CompactNotation; flags=0x1001 superclass=Landroid/icu/number/Notation; interfaces=none
+    Landroid/icu/number/CurrencyPrecision; flags=0x1001 superclass=Landroid/icu/number/Precision; interfaces=none
+    Landroid/icu/number/FormattedNumber; flags=0x1001 superclass=Ljava/lang/Object; interfaces=Landroid/icu/text/FormattedValue;
+    Landroid/icu/number/FormattedNumberRange; flags=0x1001 superclass=Ljava/lang/Object; interfaces=Landroid/icu/text/FormattedValue;
+    Landroid/icu/number/FractionPrecision; flags=0x1001 superclass=Landroid/icu/number/Precision; interfaces=none
+    Landroid/icu/number/LocalizedNumberFormatter; flags=0x1001 superclass=Landroid/icu/number/NumberFormatterSettings; interfaces=none
+    Landroid/icu/number/LocalizedNumberRangeFormatter; flags=0x1001 superclass=Landroid/icu/number/NumberRangeFormatterSettings; interfaces=none
+    Landroid/icu/number/ScientificNotation; flags=0x1001 superclass=Landroid/icu/number/Notation; interfaces=none
+    Landroid/icu/number/SimpleNotation; flags=0x1001 superclass=Landroid/icu/number/Notation; interfaces=none
+    Landroid/icu/number/UnlocalizedNumberFormatter; flags=0x1001 superclass=Landroid/icu/number/NumberFormatterSettings; interfaces=none
+    Landroid/icu/number/UnlocalizedNumberRangeFormatter; flags=0x1001 superclass=Landroid/icu/number/NumberRangeFormatterSettings; interfaces=none
+    Landroid/icu/text/FormattedValue; flags=0x1601 superclass=Ljava/lang/Object; interfaces=Ljava/lang/CharSequence;
+    Landroid/icu/text/RelativeDateTimeFormatter$FormattedRelativeDateTime; flags=0x1001 superclass=Ljava/lang/Object; interfaces=Landroid/icu/text/FormattedValue;
+    Landroid/icu/util/IllformedLocaleException; flags=0x1001 superclass=Ljava/lang/RuntimeException; interfaces=none
+    Landroid/media/AudioDescriptor; flags=0x1001 superclass=Ljava/lang/Object; interfaces=Landroid/os/Parcelable;
+    Landroid/media/AudioMetadataMap; flags=0x1601 superclass=Ljava/lang/Object; interfaces=Landroid/media/AudioMetadataReadMap;
+    Landroid/media/AudioProfile; flags=0x1001 superclass=Ljava/lang/Object; interfaces=Landroid/os/Parcelable;
+    Landroid/media/LoudnessCodecController; flags=0x1001 superclass=Ljava/lang/Object; interfaces=Ljava/lang/AutoCloseable;
+    Landroid/media/MediaCasException$DeniedByServerException; flags=0x1011 superclass=Landroid/media/MediaCasException; interfaces=none
+    Landroid/media/MediaCasException$InsufficientResourceException; flags=0x1011 superclass=Landroid/media/MediaCasException; interfaces=none
+    Landroid/media/MediaCasException$NotProvisionedException; flags=0x1011 superclass=Landroid/media/MediaCasException; interfaces=none
+    Landroid/media/MediaCasException$ResourceBusyException; flags=0x1011 superclass=Landroid/media/MediaCasException; interfaces=none
+    Landroid/media/MediaCasException$UnsupportedCasException; flags=0x1011 superclass=Landroid/media/MediaCasException; interfaces=none
+    Landroid/media/MediaCasException; flags=0x1001 superclass=Ljava/lang/Exception; interfaces=none
+    Landroid/media/MediaCasStateException; flags=0x1001 superclass=Ljava/lang/IllegalStateException; interfaces=none
+    Landroid/media/MediaCodec$IncompatibleWithBlockModelException; flags=0x1001 superclass=Ljava/lang/RuntimeException; interfaces=none
+    Landroid/media/MediaCodec$InvalidBufferFlagsException; flags=0x1001 superclass=Ljava/lang/RuntimeException; interfaces=none
+    Landroid/media/MediaController2; flags=0x1001 superclass=Ljava/lang/Object; interfaces=Ljava/lang/AutoCloseable;
+    Landroid/media/MediaDrm$SessionException; flags=0x1011 superclass=Ljava/lang/RuntimeException; interfaces=Landroid/media/MediaDrmThrowable;
+    Landroid/media/MediaParser$ParsingException; flags=0x1011 superclass=Ljava/io/IOException; interfaces=none
+    Landroid/media/MediaParser$SeekableInputReader; flags=0x1601 superclass=Ljava/lang/Object; interfaces=Landroid/media/MediaParser$InputReader;
+    Landroid/media/MediaParser$UnrecognizedInputFormatException; flags=0x1011 superclass=Ljava/io/IOException; interfaces=none
+    Landroid/media/MediaPlayer$NoDrmSchemeException; flags=0x1011 superclass=Landroid/media/MediaDrmException; interfaces=none
+    Landroid/media/MediaPlayer$ProvisioningNetworkErrorException; flags=0x1011 superclass=Landroid/media/MediaDrmException; interfaces=none
+    Landroid/media/MediaPlayer$ProvisioningServerErrorException; flags=0x1011 superclass=Landroid/media/MediaDrmException; interfaces=none
+    Landroid/media/MediaRoute2ProviderService; flags=0x1001 superclass=Landroid/app/Service; interfaces=none
+    Landroid/media/MediaSession2; flags=0x1001 superclass=Ljava/lang/Object; interfaces=Ljava/lang/AutoCloseable;
+    Landroid/media/MediaSession2Service; flags=0x1001 superclass=Landroid/app/Service; interfaces=none
+    Landroid/media/audiofx/DynamicsProcessing$BandStage; flags=0x1001 superclass=Landroid/media/audiofx/DynamicsProcessing$Stage; interfaces=none
+    Landroid/media/audiofx/HapticGenerator; flags=0x1001 superclass=Landroid/media/audiofx/AudioEffect; interfaces=Ljava/lang/AutoCloseable;
+    Landroid/media/midi/MidiUmpDeviceService; flags=0x1001 superclass=Landroid/app/Service; interfaces=none
+    Landroid/media/tv/BroadcastInfoRequest; flags=0x1001 superclass=Ljava/lang/Object; interfaces=Landroid/os/Parcelable;
+    Landroid/media/tv/BroadcastInfoResponse; flags=0x1001 superclass=Ljava/lang/Object; interfaces=Landroid/os/Parcelable;
+    Landroid/media/tv/interactive/TvInteractiveAppService$Session; flags=0x1001 superclass=Ljava/lang/Object; interfaces=Landroid/view/KeyEvent$Callback;
+    Landroid/media/tv/interactive/TvInteractiveAppService; flags=0x1001 superclass=Landroid/app/Service; interfaces=none
+    Landroid/media/tv/interactive/TvInteractiveAppView; flags=0x1001 superclass=Landroid/view/ViewGroup; interfaces=none
+    Landroid/net/DnsResolver$DnsException; flags=0x1001 superclass=Ljava/lang/Exception; interfaces=none
+    Landroid/net/IpSecManager$ResourceUnavailableException; flags=0x1011 superclass=Landroid/util/AndroidException; interfaces=none
+    Landroid/net/IpSecManager$SpiUnavailableException; flags=0x1011 superclass=Landroid/util/AndroidException; interfaces=none
+    Landroid/net/SocketKeepalive; flags=0x1001 superclass=Ljava/lang/Object; interfaces=Ljava/lang/AutoCloseable;
+    Landroid/net/eap/EapSessionConfig$EapAkaConfig; flags=0x1001 superclass=Landroid/net/eap/EapSessionConfig$EapMethodConfig; interfaces=none
+    Landroid/net/eap/EapSessionConfig$EapAkaPrimeConfig; flags=0x1001 superclass=Landroid/net/eap/EapSessionConfig$EapAkaConfig; interfaces=none
+    Landroid/net/eap/EapSessionConfig$EapMsChapV2Config; flags=0x1001 superclass=Landroid/net/eap/EapSessionConfig$EapMethodConfig; interfaces=none
+    Landroid/net/eap/EapSessionConfig$EapSimConfig; flags=0x1001 superclass=Landroid/net/eap/EapSessionConfig$EapMethodConfig; interfaces=none
+    Landroid/net/eap/EapSessionConfig$EapTtlsConfig; flags=0x1001 superclass=Landroid/net/eap/EapSessionConfig$EapMethodConfig; interfaces=none
+    Landroid/net/http/CallbackException; flags=0x1001 superclass=Landroid/net/http/HttpException; interfaces=none
+    Landroid/net/http/HttpException; flags=0x1001 superclass=Ljava/io/IOException; interfaces=none
+    Landroid/net/http/InlineExecutionProhibitedException; flags=0x1011 superclass=Ljava/util/concurrent/RejectedExecutionException; interfaces=none
+    Landroid/net/http/NetworkException; flags=0x1001 superclass=Landroid/net/http/HttpException; interfaces=none
+    Landroid/net/http/QuicException; flags=0x1001 superclass=Landroid/net/http/NetworkException; interfaces=none
+    Landroid/net/http/UploadDataProvider; flags=0x1001 superclass=Ljava/lang/Object; interfaces=Ljava/io/Closeable;
+    Landroid/net/ipsec/ike/IkeFqdnIdentification; flags=0x1001 superclass=Landroid/net/ipsec/ike/IkeIdentification; interfaces=none
+    Landroid/net/ipsec/ike/IkeIpv6AddrIdentification; flags=0x1001 superclass=Landroid/net/ipsec/ike/IkeIdentification; interfaces=none
+    Landroid/net/ipsec/ike/IkeSessionParams$IkeAuthDigitalSignLocalConfig; flags=0x1001 superclass=Landroid/net/ipsec/ike/IkeSessionParams$IkeAuthConfig; interfaces=none
+    Landroid/net/ipsec/ike/IkeSessionParams$IkeAuthDigitalSignRemoteConfig; flags=0x1001 superclass=Landroid/net/ipsec/ike/IkeSessionParams$IkeAuthConfig; interfaces=none
+    Landroid/net/ipsec/ike/IkeSessionParams$IkeAuthEapConfig; flags=0x1001 superclass=Landroid/net/ipsec/ike/IkeSessionParams$IkeAuthConfig; interfaces=none
+    Landroid/net/ipsec/ike/IkeSessionParams$IkeAuthPskConfig; flags=0x1001 superclass=Landroid/net/ipsec/ike/IkeSessionParams$IkeAuthConfig; interfaces=none
+    Landroid/net/ipsec/ike/TunnelModeChildSessionParams$ConfigRequestIpv4Address; flags=0x1601 superclass=Ljava/lang/Object; interfaces=Landroid/net/ipsec/ike/TunnelModeChildSessionParams$TunnelModeChildConfigRequest;
+    Landroid/net/ipsec/ike/TunnelModeChildSessionParams$ConfigRequestIpv4DhcpServer; flags=0x1601 superclass=Ljava/lang/Object; interfaces=Landroid/net/ipsec/ike/TunnelModeChildSessionParams$TunnelModeChildConfigRequest;
+    Landroid/net/ipsec/ike/TunnelModeChildSessionParams$ConfigRequestIpv4DnsServer; flags=0x1601 superclass=Ljava/lang/Object; interfaces=Landroid/net/ipsec/ike/TunnelModeChildSessionParams$TunnelModeChildConfigRequest;
+    Landroid/net/ipsec/ike/TunnelModeChildSessionParams$ConfigRequestIpv4Netmask; flags=0x1601 superclass=Ljava/lang/Object; interfaces=Landroid/net/ipsec/ike/TunnelModeChildSessionParams$TunnelModeChildConfigRequest;
+    Landroid/net/ipsec/ike/TunnelModeChildSessionParams$ConfigRequestIpv6Address; flags=0x1601 superclass=Ljava/lang/Object; interfaces=Landroid/net/ipsec/ike/TunnelModeChildSessionParams$TunnelModeChildConfigRequest;
+    Landroid/net/ipsec/ike/TunnelModeChildSessionParams$ConfigRequestIpv6DnsServer; flags=0x1601 superclass=Ljava/lang/Object; interfaces=Landroid/net/ipsec/ike/TunnelModeChildSessionParams$TunnelModeChildConfigRequest;
+    Landroid/net/ipsec/ike/exceptions/IkeException; flags=0x1001 superclass=Ljava/lang/Exception; interfaces=none
+    Landroid/net/ipsec/ike/exceptions/IkeIOException; flags=0x1011 superclass=Landroid/net/ipsec/ike/exceptions/IkeNonProtocolException; interfaces=none
+    Landroid/net/ipsec/ike/exceptions/IkeInternalException; flags=0x1011 superclass=Landroid/net/ipsec/ike/exceptions/IkeNonProtocolException; interfaces=none
+    Landroid/net/ipsec/ike/exceptions/IkeNetworkLostException; flags=0x1011 superclass=Landroid/net/ipsec/ike/exceptions/IkeNonProtocolException; interfaces=none
+    Landroid/net/ipsec/ike/exceptions/IkeNonProtocolException; flags=0x1001 superclass=Landroid/net/ipsec/ike/exceptions/IkeException; interfaces=none
+    Landroid/net/ipsec/ike/exceptions/IkeProtocolException; flags=0x1001 superclass=Landroid/net/ipsec/ike/exceptions/IkeException; interfaces=none
+    Landroid/net/ipsec/ike/exceptions/IkeTimeoutException; flags=0x1011 superclass=Ljava/io/IOException; interfaces=none
+    Landroid/net/ipsec/ike/exceptions/InvalidKeException; flags=0x1011 superclass=Landroid/net/ipsec/ike/exceptions/IkeProtocolException; interfaces=none
+    Landroid/net/ipsec/ike/exceptions/InvalidMajorVersionException; flags=0x1011 superclass=Landroid/net/ipsec/ike/exceptions/IkeProtocolException; interfaces=none
+    Landroid/net/ipsec/ike/exceptions/InvalidSelectorsException; flags=0x1011 superclass=Landroid/net/ipsec/ike/exceptions/IkeProtocolException; interfaces=none
+    Landroid/net/wifi/ScanResult$InformationElement; flags=0x1001 superclass=Ljava/lang/Object; interfaces=Landroid/os/Parcelable;
+    Landroid/net/wifi/WifiManager$LocalOnlyHotspotReservation; flags=0x1001 superclass=Ljava/lang/Object; interfaces=Ljava/lang/AutoCloseable;
+    Landroid/net/wifi/aware/DiscoverySession; flags=0x1001 superclass=Ljava/lang/Object; interfaces=Ljava/lang/AutoCloseable;
+    Landroid/net/wifi/aware/PublishDiscoverySession; flags=0x1001 superclass=Landroid/net/wifi/aware/DiscoverySession; interfaces=none
+    Landroid/net/wifi/aware/SubscribeDiscoverySession; flags=0x1001 superclass=Landroid/net/wifi/aware/DiscoverySession; interfaces=none
+    Landroid/net/wifi/aware/WifiAwareSession; flags=0x1001 superclass=Ljava/lang/Object; interfaces=Ljava/lang/AutoCloseable;
+    Landroid/opengl/EGLImage; flags=0x1001 superclass=Landroid/opengl/EGLObjectHandle; interfaces=none
+    Landroid/opengl/EGLSync; flags=0x1001 superclass=Landroid/opengl/EGLObjectHandle; interfaces=none
+    Landroid/os/CombinedVibration; flags=0x1001 superclass=Ljava/lang/Object; interfaces=Landroid/os/Parcelable;
+    Landroid/os/LimitExceededException; flags=0x1001 superclass=Ljava/lang/IllegalStateException; interfaces=none
+    Landroid/os/PerformanceHintManager$Session; flags=0x1001 superclass=Ljava/lang/Object; interfaces=Ljava/io/Closeable;
+    Landroid/os/UserManager$UserOperationException; flags=0x1001 superclass=Ljava/lang/RuntimeException; interfaces=none
+    Landroid/os/VibrationEffect; flags=0x1001 superclass=Ljava/lang/Object; interfaces=Landroid/os/Parcelable;
+    Landroid/os/strictmode/CleartextNetworkViolation; flags=0x1011 superclass=Landroid/os/strictmode/Violation; interfaces=none
+    Landroid/os/strictmode/ContentUriWithoutPermissionViolation; flags=0x1011 superclass=Landroid/os/strictmode/Violation; interfaces=none
+    Landroid/os/strictmode/CredentialProtectedWhileLockedViolation; flags=0x1011 superclass=Landroid/os/strictmode/Violation; interfaces=none
+    Landroid/os/strictmode/CustomViolation; flags=0x1011 superclass=Landroid/os/strictmode/Violation; interfaces=none
+    Landroid/os/strictmode/DiskReadViolation; flags=0x1011 superclass=Landroid/os/strictmode/Violation; interfaces=none
+    Landroid/os/strictmode/DiskWriteViolation; flags=0x1011 superclass=Landroid/os/strictmode/Violation; interfaces=none
+    Landroid/os/strictmode/ExplicitGcViolation; flags=0x1011 superclass=Landroid/os/strictmode/Violation; interfaces=none
+    Landroid/os/strictmode/FileUriExposedViolation; flags=0x1011 superclass=Landroid/os/strictmode/Violation; interfaces=none
+    Landroid/os/strictmode/ImplicitDirectBootViolation; flags=0x1011 superclass=Landroid/os/strictmode/Violation; interfaces=none
+    Landroid/os/strictmode/IncorrectContextUseViolation; flags=0x1011 superclass=Landroid/os/strictmode/Violation; interfaces=none
+    Landroid/os/strictmode/InstanceCountViolation; flags=0x1001 superclass=Landroid/os/strictmode/Violation; interfaces=none
+    Landroid/os/strictmode/IntentReceiverLeakedViolation; flags=0x1011 superclass=Landroid/os/strictmode/Violation; interfaces=none
+    Landroid/os/strictmode/LeakedClosableViolation; flags=0x1011 superclass=Landroid/os/strictmode/Violation; interfaces=none
+    Landroid/os/strictmode/NetworkViolation; flags=0x1011 superclass=Landroid/os/strictmode/Violation; interfaces=none
+    Landroid/os/strictmode/NonSdkApiUsedViolation; flags=0x1011 superclass=Landroid/os/strictmode/Violation; interfaces=none
+    Landroid/os/strictmode/ResourceMismatchViolation; flags=0x1011 superclass=Landroid/os/strictmode/Violation; interfaces=none
+    Landroid/os/strictmode/ServiceConnectionLeakedViolation; flags=0x1011 superclass=Landroid/os/strictmode/Violation; interfaces=none
+    Landroid/os/strictmode/SqliteObjectLeakedViolation; flags=0x1011 superclass=Landroid/os/strictmode/Violation; interfaces=none
+    Landroid/os/strictmode/UnbufferedIoViolation; flags=0x1011 superclass=Landroid/os/strictmode/Violation; interfaces=none
+    Landroid/os/strictmode/UnsafeIntentLaunchViolation; flags=0x1011 superclass=Landroid/os/strictmode/Violation; interfaces=none
+    Landroid/os/strictmode/UntaggedSocketViolation; flags=0x1011 superclass=Landroid/os/strictmode/Violation; interfaces=none
+    Landroid/os/strictmode/Violation; flags=0x1001 superclass=Ljava/lang/Throwable; interfaces=none
+    Landroid/os/strictmode/WebViewMethodCalledOnWrongThreadViolation; flags=0x1011 superclass=Landroid/os/strictmode/Violation; interfaces=none
+    Landroid/provider/CallLog$Locations; flags=0x1001 superclass=Ljava/lang/Object; interfaces=Landroid/provider/BaseColumns;
+    Landroid/provider/CloudMediaProvider; flags=0x1001 superclass=Landroid/content/ContentProvider; interfaces=none
+    Landroid/provider/MediaStore$DownloadColumns; flags=0x1601 superclass=Ljava/lang/Object; interfaces=Landroid/provider/MediaStore$MediaColumns;
+    Landroid/security/ConfirmationAlreadyPresentingException; flags=0x1001 superclass=Ljava/lang/Exception; interfaces=none
+    Landroid/security/ConfirmationNotAvailableException; flags=0x1001 superclass=Ljava/lang/Exception; interfaces=none
+    Landroid/security/KeyStoreException; flags=0x1001 superclass=Ljava/lang/Exception; interfaces=none
+    Landroid/security/identity/AlreadyPersonalizedException; flags=0x1001 superclass=Landroid/security/identity/IdentityCredentialException; interfaces=none
+    Landroid/security/identity/CipherSuiteNotSupportedException; flags=0x1001 superclass=Landroid/security/identity/IdentityCredentialException; interfaces=none
+    Landroid/security/identity/DocTypeNotSupportedException; flags=0x1001 superclass=Landroid/security/identity/IdentityCredentialException; interfaces=none
+    Landroid/security/identity/EphemeralPublicKeyNotFoundException; flags=0x1001 superclass=Landroid/security/identity/IdentityCredentialException; interfaces=none
+    Landroid/security/identity/IdentityCredentialException; flags=0x1001 superclass=Ljava/lang/Exception; interfaces=none
+    Landroid/security/identity/InvalidReaderSignatureException; flags=0x1001 superclass=Landroid/security/identity/IdentityCredentialException; interfaces=none
+    Landroid/security/identity/InvalidRequestMessageException; flags=0x1001 superclass=Landroid/security/identity/IdentityCredentialException; interfaces=none
+    Landroid/security/identity/MessageDecryptionException; flags=0x1001 superclass=Landroid/security/identity/IdentityCredentialException; interfaces=none
+    Landroid/security/identity/NoAuthenticationKeyAvailableException; flags=0x1001 superclass=Landroid/security/identity/IdentityCredentialException; interfaces=none
+    Landroid/security/identity/SessionTranscriptMismatchException; flags=0x1001 superclass=Landroid/security/identity/IdentityCredentialException; interfaces=none
+    Landroid/security/identity/UnknownAuthenticationKeyException; flags=0x1001 superclass=Landroid/security/identity/IdentityCredentialException; interfaces=none
+    Landroid/security/keystore/BackendBusyException; flags=0x1001 superclass=Ljava/security/ProviderException; interfaces=none
+    Landroid/security/keystore/SecureKeyImportUnavailableException; flags=0x1001 superclass=Ljava/security/ProviderException; interfaces=none
+    Landroid/security/keystore/StrongBoxUnavailableException; flags=0x1001 superclass=Ljava/security/ProviderException; interfaces=none
+    Landroid/security/keystore/UserPresenceUnavailableException; flags=0x1001 superclass=Ljava/security/InvalidKeyException; interfaces=none
+    Landroid/security/keystore/WrappedKeyEntry; flags=0x1001 superclass=Ljava/lang/Object; interfaces=Ljava/security/KeyStore$Entry;
+    Landroid/service/autofill/AutofillService; flags=0x1001 superclass=Landroid/app/Service; interfaces=none
+    Landroid/service/carrier/CarrierMessagingClientService; flags=0x1001 superclass=Landroid/app/Service; interfaces=none
+    Landroid/service/controls/ControlsProviderService; flags=0x1001 superclass=Landroid/app/Service; interfaces=none
+    Landroid/service/credentials/CredentialProviderService; flags=0x1001 superclass=Landroid/app/Service; interfaces=none
+    Landroid/service/quickaccesswallet/QuickAccessWalletService; flags=0x1001 superclass=Landroid/app/Service; interfaces=none
+    Landroid/telecom/CallEndpointException; flags=0x1011 superclass=Ljava/lang/RuntimeException; interfaces=Landroid/os/Parcelable;
+    Landroid/telecom/CallException; flags=0x1011 superclass=Ljava/lang/RuntimeException; interfaces=Landroid/os/Parcelable;
+    Landroid/telecom/CallRedirectionService; flags=0x1001 superclass=Landroid/app/Service; interfaces=none
+    Landroid/telecom/QueryLocationException; flags=0x1011 superclass=Ljava/lang/RuntimeException; interfaces=Landroid/os/Parcelable;
+    Landroid/telephony/CellIdentity; flags=0x1001 superclass=Ljava/lang/Object; interfaces=Landroid/os/Parcelable;
+    Landroid/telephony/MbmsDownloadSession; flags=0x1001 superclass=Ljava/lang/Object; interfaces=Ljava/lang/AutoCloseable;
+    Landroid/telephony/MbmsGroupCallSession; flags=0x1001 superclass=Ljava/lang/Object; interfaces=Ljava/lang/AutoCloseable;
+    Landroid/telephony/MbmsStreamingSession; flags=0x1001 superclass=Ljava/lang/Object; interfaces=Ljava/lang/AutoCloseable;
+    Landroid/telephony/TelephonyManager$CallComposerException; flags=0x1001 superclass=Ljava/lang/Exception; interfaces=none
+    Landroid/telephony/TelephonyManager$ModemErrorException; flags=0x1001 superclass=Landroid/telephony/TelephonyManager$NetworkSlicingException; interfaces=none
+    Landroid/telephony/TelephonyManager$NetworkSlicingException; flags=0x1001 superclass=Ljava/lang/Exception; interfaces=none
+    Landroid/telephony/TelephonyManager$TimeoutException; flags=0x1001 superclass=Landroid/telephony/TelephonyManager$NetworkSlicingException; interfaces=none
+    Landroid/telephony/VisualVoicemailService; flags=0x1001 superclass=Landroid/app/Service; interfaces=none
+    Landroid/telephony/data/ApnSetting; flags=0x1001 superclass=Ljava/lang/Object; interfaces=Landroid/os/Parcelable;
+    Landroid/telephony/ims/ImsException; flags=0x1011 superclass=Ljava/lang/Exception; interfaces=none
+    Landroid/telephony/ims/ImsMmTelManager; flags=0x1001 superclass=Ljava/lang/Object; interfaces=Landroid/telephony/ims/RegistrationManager;
+    Landroid/telephony/mbms/GroupCall; flags=0x1001 superclass=Ljava/lang/Object; interfaces=Ljava/lang/AutoCloseable;
+    Landroid/telephony/mbms/MbmsDownloadReceiver; flags=0x1001 superclass=Landroid/content/BroadcastReceiver; interfaces=none
+    Landroid/telephony/mbms/StreamingService; flags=0x1001 superclass=Ljava/lang/Object; interfaces=Ljava/lang/AutoCloseable;
+    Landroid/text/GraphemeClusterSegmentFinder; flags=0x1001 superclass=Landroid/text/SegmentFinder; interfaces=none
+    Landroid/text/PrecomputedText; flags=0x1001 superclass=Ljava/lang/Object; interfaces=Landroid/text/Spannable;
+    Landroid/text/SegmentFinder$PrescribedSegmentFinder; flags=0x1001 superclass=Landroid/text/SegmentFinder; interfaces=none
+    Landroid/text/WordSegmentFinder; flags=0x1001 superclass=Landroid/text/SegmentFinder; interfaces=none
+    Landroid/text/style/LineBackgroundSpan$Standard; flags=0x1001 superclass=Ljava/lang/Object; interfaces=Landroid/text/style/LineBackgroundSpan; Landroid/text/ParcelableSpan;
+    Landroid/text/style/LineHeightSpan$Standard; flags=0x1001 superclass=Ljava/lang/Object; interfaces=Landroid/text/style/LineHeightSpan; Landroid/text/ParcelableSpan;
+    Landroid/transition/TransitionListenerAdapter; flags=0x1001 superclass=Ljava/lang/Object; interfaces=Landroid/transition/Transition$TransitionListener;
+    Landroid/view/SurfaceControl$Transaction; flags=0x1001 superclass=Ljava/lang/Object; interfaces=Ljava/io/Closeable; Landroid/os/Parcelable;
+    Landroid/view/VerifiedInputEvent; flags=0x1001 superclass=Ljava/lang/Object; interfaces=Landroid/os/Parcelable;
+    Landroid/view/contentcapture/ContentCaptureSession; flags=0x1001 superclass=Ljava/lang/Object; interfaces=Ljava/lang/AutoCloseable;
+    Landroid/view/inputmethod/PreviewableHandwritingGesture; flags=0x1001 superclass=Landroid/view/inputmethod/HandwritingGesture; interfaces=none
+    Landroid/view/inspector/InspectionCompanion$UninitializedPropertyMapException; flags=0x1001 superclass=Ljava/lang/RuntimeException; interfaces=none
+    Landroid/view/inspector/PropertyMapper$PropertyConflictException; flags=0x1001 superclass=Ljava/lang/RuntimeException; interfaces=none
+    Landroid/view/inspector/PropertyReader$PropertyTypeMismatchException; flags=0x1001 superclass=Ljava/lang/RuntimeException; interfaces=none
+    Landroid/view/inspector/StaticInspectionCompanionProvider; flags=0x1001 superclass=Ljava/lang/Object; interfaces=Landroid/view/inspector/InspectionCompanionProvider;
+    Landroid/view/textclassifier/TextClassifierEvent; flags=0x1001 superclass=Ljava/lang/Object; interfaces=Landroid/os/Parcelable;
+    Landroid/view/textclassifier/TextLinks$TextLinkSpan; flags=0x1001 superclass=Landroid/text/style/ClickableSpan; interfaces=none
+    Landroid/widget/inline/InlineContentView; flags=0x1001 superclass=Landroid/view/ViewGroup; interfaces=none
+    Landroid/window/OnBackAnimationCallback; flags=0x1601 superclass=Ljava/lang/Object; interfaces=Landroid/window/OnBackInvokedCallback;
+    Ldalvik/annotation/optimization/CriticalNative; flags=0x1601 superclass=Ljava/lang/Object; interfaces=Ljava/lang/annotation/Annotation;
+    Ldalvik/annotation/optimization/FastNative; flags=0x1601 superclass=Ljava/lang/Object; interfaces=Ljava/lang/annotation/Annotation;
