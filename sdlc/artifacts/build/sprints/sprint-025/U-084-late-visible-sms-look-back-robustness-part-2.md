@@ -44,7 +44,8 @@ title: A restore or a Reset that overlaps a backup no longer loses a late SMS, l
 pipeline: ''
 domain: modernization
 requirement_source: bug:BUG-031
-updated_at: '2026-12-23T03:11:13.103Z'
+updated_at: '2026-12-23T04:00:15.369Z'
+current_build_phase: implementation
 ---
 
 # U-084: A Restore or a Reset That Overlaps a Backup No Longer Loses a Late SMS, Lowers the SMS Watermark or Selects a Row Twice, and the Look-Back's Log Line and Comments Are True
@@ -249,6 +250,16 @@ None. No port, scheduler, preference key or stored format changes.
 **Orchestrator note, 2026-12-22 (decision appendix, Record 35, ruling 124): this story also carries item 10 of BUG-031** (added after this story was written; `sdlc/artifacts/stories/BUG-031-late-visible-sms-robustness-findings-of-the-u-070-reviews.md`): with a per-run limit, rows above the watermark that share a key already in the record are selected and rejected on every run and can keep later SMS from being selected. The plan establishes it by a failing test first (a per-run limit of 1 and two such rows), decides the fix with item 8 (the selection and the two reads of the record), and adds one test that runs the message converter on a real binary cell from an in-memory database, as story U-079's database test does for the key reader. If the plan finds that item 10 makes the story too large for two sessions, it says so as a scope concern before the build.
 
 **Orchestrator note, 2026-12-22 (ruling 135; decision appendix, Record 39): further hand-overs to this story from the plan gates of story U-082.** Where this story's item table and IC-3 list the items of BUG-031 it carries, read them with items 10 and 11 added. (1) **Item 11:** a provider that dies between two pages of rows gives a partial read that looks complete; the planner of U-082 read in the platform's source that the cursor's count is the number the provider sent with the cursor and does not fill a window, so comparing it with the rows actually read is cheap: the plan decides whether that detects the case. (2) A read error during the seed's rows is treated like a failed query. (3) After a failed seeding the marker is looked for again. (4) One line this story anchors on moved in U-082 (the second read of the record; U-082's plan, section 2.5, names it). If these make the story too large for two sessions, the plan says so as a scope concern before the build.
+
+**Orchestrator notes, 2026-12-22 (ruling 139; decision appendix, Record 41): the plan's scope concerns.**
+
+- **The story is split (the plan's SC-1).** This story keeps its own 13 acceptance criteria and item 10 of BUG-031 (the per-run limit and rows that share a key). A third story (U-085, to be written) takes what the two notes above added beyond that: item 11 (a short read taken for a complete one), a read error during the seed's rows, looking for the marker again after a failed seeding, the test that runs the message converter on a real binary cell, and the test comments story U-081 handed over. BUG-031 closes with that story, not with this one. Where this story's text says BUG-031 can be closed when it is done, read: when story U-085 is done.
+- **The comment and log-line corrections stay in this story** (they are its AC-4 and AC-5).
+- **Item 10's fix drops the `LIMIT` of the forward query in one rare state** (while the record holds an entry above the watermark) and applies the per-run limit after filtering; the story's sentence that every query text is preserved is read with this exception. The watermark is not touched by the fix.
+- **Planned size:** 20 edits in seven production files, 10 tests (all failing first), 10 failure injections and six re-runs of story U-070's, 21 Gradle runs in two sessions in one work folder. One method becomes package-private and gains a parameter.
+- **What stays possible after this story, no worse than today:** a restored row dated six hours or more below a watermark the same restore has just raised can be uploaded once more; with a per-run limit it can still displace a late SMS.
+- **Found by the planner, outside this story (BUG-031, item 12):** on a first run with a per-run limit, SMS backup never begins if the oldest SMS are ones the converter rejects and there are at least as many as the limit. Read in the code and seen in the planner's simulation; carried by story U-085.
+- **After this story's commit** the orchestrator corrects design D14 as the plan's hand-over text gives it (by change record).
 
 ## Review Findings
 <!-- Summarized from workspace artifacts -->

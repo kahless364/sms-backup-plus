@@ -49,7 +49,8 @@ title: Switching auto backup off cancels the automatic backups that are waiting 
 pipeline: ''
 domain: modernization
 requirement_source: improvement:po-d-auto-backup-off-cancels-waiting-backups
-updated_at: '2026-12-23T03:11:11.111Z'
+updated_at: '2026-12-23T04:00:15.353Z'
+current_build_phase: implementation
 ---
 
 # U-083: Switching Auto Backup Off Cancels the Automatic Backups That Are Waiting and Lets One That Is Running Finish
@@ -288,6 +289,16 @@ Sprint 025, after U-078 and before U-073 (ruling 82). Order by ruling 119: U-081
 - **Three new test files** instead of two, and 22 Gradle runs instead of about 17; the failing-first run serves as the probe for the two feasibility points (holding a job in the running state; driving the app's settings handler from a test), each with a stop rule.
 - **Out of scope, as the story says:** switching auto backup off and on again while a regular backup is running still stops that backup, because switching on cancels and re-registers. Recorded for the product owner's list; no criterion of this story covers it.
 - **A periodic regular backup that was left to finish stays registered;** each later period starts and ends at once, with one log line and nothing uploaded, until the next settings event or app update.
+
+**Plan gates (2026-12-22): plan review PASS, contract verification PASS, depth check PASS with recommendations, all at iteration 1; Amendment A1 takes every recommendation and observation and changes text and commands only (the new files, the edits, the tool and the 17 injections are byte-equal to iteration 1).** Binding on the developer and on the device step in addition to the plan's text:
+
+- **Start:** the commit that closes story U-081. The plan's first step re-checks every old text against the predicted start (the texts after stories U-076, U-077 and U-081); a mismatch is a stop for a re-anchoring amendment.
+- **Planned size:** eight production edits in four files, two test edits, 25 new tests in three files (10 fail first), 17 failure injections, 22 Gradle runs, one session.
+- **The failing-first run is the probe for both feasibility points;** if the test that holds a regular backup in the running state does not fail on the start code with a cancelled, stopped worker, the plan's row stops the build.
+- **Races that remain, each stated in the plan:** an entry read as waiting can start before its cancel arrives and is then stopped (it began after the switch and would have ended at once); if the switch goes off and on within milliseconds, a late cancel can still stop an incoming backup that has just started; if the process dies before the state is read, the waiting work survives and ends at its next start.
+- **One code comment is slightly inexact by ruling** (it says a run that starts between the reading and the cancel ends at once "anyway", which leaves out the off-and-on case): left as it is, because correcting it would change blobs the gates have checked; it is corrected with the next change to that file.
+- **What the user sees:** a running automatic backup goes on unseen and cannot be cancelled from the screen; the messages of a cancelled waiting backup wait for the next backup.
+- **Device step:** on the route where no trigger fired, auto backup is still on and only the incoming schedule is put back; a missed tap is "not conclusive", never a failure or a pass.
 
 ## Review Findings
 <!-- Summarized from workspace artifacts -->

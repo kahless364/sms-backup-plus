@@ -48,7 +48,8 @@ title: A backup or restore is never refused at its start; the 300-second retry c
 pipeline: ''
 domain: modernization
 requirement_source: bug:BUG-030
-updated_at: '2026-12-23T02:22:26.628Z'
+updated_at: '2026-12-23T04:00:15.314Z'
+current_build_phase: implementation
 ---
 
 # U-081: A Backup or Restore Is Never Refused at Its Start; the 300-Second Retry Cap Is Applied Only Where a Run Asks for a Retry

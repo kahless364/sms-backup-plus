@@ -43,7 +43,8 @@ title: Correct the Incoming schedule help text and the README so that they no lo
 pipeline: ''
 domain: modernization
 requirement_source: bug:BUG-025
-updated_at: '2026-12-22T23:48:06.899Z'
+updated_at: '2026-12-23T04:00:15.285Z'
+current_build_phase: implementation
 ---
 
 # U-078: Correct the Incoming Schedule Help Text and the README So That They No Longer Promise a Backup After the Configured Delay, Admit a Wait of Up to About 15 Minutes or Longer When the App Is Rarely Opened, and Let the Translations Fall Back to the Corrected English

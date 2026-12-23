@@ -43,7 +43,8 @@ title: A failed SMS query is no longer taken for "no SMS", Skip fails cleanly wh
 pipeline: ''
 domain: modernization
 requirement_source: bug:BUG-031
-updated_at: '2026-12-23T02:22:28.745Z'
+updated_at: '2026-12-23T04:00:15.333Z'
+current_build_phase: implementation
 ---
 
 # U-082: A Failed SMS Query Is No Longer Taken for "No SMS", Skip Fails Cleanly When It Cannot Read the Phone's Messages, and the Look-Back Closes Every Cursor It Opens
