@@ -1,6 +1,6 @@
 ---
 type: story
-status: in-progress
+status: done
 sprint: '025'
 artifact_type: user-story
 priority: high
@@ -56,8 +56,9 @@ title: Keep the regular backup registered across a phone restart, re-register it
 pipeline: ''
 domain: modernization
 requirement_source: bug:BUG-027
-updated_at: '2026-12-22T22:51:59.493Z'
-current_build_phase: implementation
+updated_at: '2026-12-23T20:23:44.171Z'
+resolution: done
+updated_date: 2026-12-23
 ---
 
 # U-076: Keep the Regular Backup Registered Across a Phone Restart, Re-register It Where an Earlier Build Left a One-Time Entry in Its Place, and Make the Regular Schedule "Never" Schedule Nothing
