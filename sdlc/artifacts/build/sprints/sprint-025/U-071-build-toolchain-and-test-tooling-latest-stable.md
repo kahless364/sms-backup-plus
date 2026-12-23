@@ -434,6 +434,14 @@ Risks (design Risks 3, 5, 6, 7, 8, 9, 10, 12, 13): (1) the Gradle/AGP/Kotlin set
 - **Not shown before the build:** the edited tests under the real Robolectric runner (I7a's gate shows it first on 4.15.1, I7's first pass on 4.18.1); the suite on the hosted CI's JDK vendor (the first hosted run shows it; no pull request exists).
 - **Counts:** 97 Gradle runs expected over ten sessions.
 
+**Orchestrator notes, 2026-12-23 (rulings 152 and 154; decision appendix, Records 47 to 49): thirteen increments committed.** After the test repair (I7a, `b5bfe97d`): Robolectric 4.18.1 (`fb0ab950`), Mockito 5.24.0 (`e4fe1917`), Truth 1.4.5 (`4d1fa222`), GreenMail 2.1.15 (`de7b261b`), auto-service 1.1.1 (`9c5eb2db`), JaCoCo 0.8.16 (`98ccb6cb`), the CI workflow (`93413222`). 881 tests, 0 failures, 2 skipped at every gate; the release side equal to the previous increment at each. What the reviews and QA should know:
+
+- **auto-service (ruling 152):** the checksum pass added no entry, because every file of version 1.1.1 was in the verification file since story U-060. Accepted on three recorded conditions (the processor list names 1.1.1 and no 1.0; eleven cached files match their entries; the enforced runs pass — the gate, not the short enforced run, is the one that compiles the unit tests with it).
+- **JaCoCo 0.8.16 (ruling 154; AC-14):** the report lists 15 classes the old version left out (437 to 452, none gone). "Inventory equal" is read as: the classes that carry a counter are the same (331 names), and each additional class carries the synthetic flag in its class file and has no counter; the compiled class set and the sources are unchanged; per-package line coverage is byte-identical. From I13 on the inventory compared against is I12's.
+- **Coverage of the `activity` package** alternated between 188 and 198 covered lines across the gates (the same ten lines of `MainViewModel` and its collector, covered in one run and not in the next); it never fell below the bound of ruling 142.
+- **Mockito's warning that it attaches its agent to the running JVM** is still in the test output (four JUnit XML files per gate) on Mockito 5.24.0; the plan's search of the gate log cannot see it. The debt remains and is stated in the final lists.
+- **The CI workflow (IC-3):** the local parity runs show that the file parses and that each Gradle task the workflow names exists and is reached on the new toolchain; they ran mostly up to date, and the last clean run of the same tasks is I12's first pass. Hosted CI has not run (no pull request). On a hosted run the `lint` step is expected to fail on the same 33 errors as locally and, without `--continue`, to stop the job before the coverage step: story U-072 is the planned follow-up.
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
 
