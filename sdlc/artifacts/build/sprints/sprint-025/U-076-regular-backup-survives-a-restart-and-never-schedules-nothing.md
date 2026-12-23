@@ -595,7 +595,17 @@ No contract or design file is edited by this story (AC-15). The contract is alre
 ## Implementation Notes
 <!-- Added by agents during build -->
 
-None yet. Record here:
+**Recorded at the close, 2026-12-23 (from the implementation log; decision appendix, Record 62; rulings 168 and 169).**
+
+- **Start and conditions:** Start commit `ed66d4b4` (the commit that closes story U-072). S-1 to S-4 met at I0 (WorkManager 2.9.1; the toolchain as story U-071 left it). P-1 to P-4 settled by the probe with no stop condition met; P-5: every anchor of the edit was at its planned text.
+- **P-1 (the library's facts, by the throwaway probe, six of six):** an in-place update keeps the entry's id, its last enqueue time and its period count and raises the generation by one; a registration that has already run keeps its next run time. An update over a one-time entry fails, in all three states tested, only through the operation's result, and the fallback then replaces the entry. A cancelled entry is replaced and an absent name is registered. A registration that has never run gets its first run moved by 60 s at a boot (hand-over H-2, confirmed).
+- **Red at Start (AC-1 to AC-4, AC-8 to AC-10):** 25 of the 32 new tests fail on the unchanged scheduler, each at the assertion the plan names; the 7 guards pass (`evidence/I2-red-sets.txt`, `I2-red-messages.txt`). **Ruling 168:** the plan's checker rejected four of the expected failures by the failure class's name only (Truth 1.4.5 reports the nested class `Platform$ComparisonFailureWithFacts`, which extends JUnit's `ComparisonFailure`); one line of the checker was corrected, the first result is kept as `evidence/I2-red-sets-before-ruling-168.txt`, and the corrected checker over the same saved reports gives a match. No test, expectation or label was changed.
+- **AC-3 (c)**, the `SUCCEEDED` seed: tested (T6, T9). **AC-6:** proved by three tests with consecutive stubs (T13 to T15), red at Start and under the injections M-2 and M-7. **AC-7:** nine injections, each detected by exactly the tests the plan's table names, each restore proven by hash (`evidence/mutation-log.md`).
+- **AC-5, the reading (ruling 169):** "the in-place update does not stop a running regular backup" is read in WorkManager 2.9.1's classes by the plan's author, the code review and the security review, and is not covered by a test. The criterion accepts the reading. A test is feasible (a waiting test worker). **It is made a binding addition to story U-083**, the next story to change this class, which builds that harness; with it go three assertions the code review names (R-3). U-083's plan is amended for it before that story is built. Until then the claim stays unverified at run time.
+- **Counts:** 881 tests at Start, 913 at the end (32 added, none removed, none edited); 0 failures, 2 skipped. Coverage of the scheduler package 137/185 to 170/219 lines; every floor held. PO-1 and PO-2: "no".
+- **AC-21, the device check:** `evidence/AC21-emulator.txt`: on the Android 16 virtual device a cold restart keeps the registration (the same id, updated in place, the schedule not moved); a device in the BUG-027 state is healed when the fixed build is installed, without the app being opened, and the new registration's first run starts off screen and succeeds; "Never" leaves nothing registered on the settings path and after a restart; the setting was put back. An incident of the orchestrator's during the check (the device shut down right after an installation, the installed file unreadable at the next boot; reinstalled with the app's data intact) is recorded there and affects no result. The APK checked and a build of the committed tree hold the same code (the addendum of that file).
+
+The list as authored (each item is recorded above):
 - the Start commit, and the S-1 to S-4 results;
 - the findings of P-1 to P-4 with their sources, and P-5's line mapping;
 - the red-at-Start output of AC-1 to AC-4 and AC-8 to AC-10;
@@ -618,7 +628,22 @@ None yet. Record here:
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
 
-None yet.
+**Closed 2026-12-23.**
+
+| Gate | Verdict | Report | Findings |
+|------|---------|--------|----------|
+| Code review | PASS WITH FINDINGS | `sdlc/artifacts/build/sprints/sprint-025/U-076/review-code.md` | Nothing Critical or High; no change asked of the production code. The fix is correct by the reviewer's own reading of WorkManager 2.9.1's classes: the update keeps a periodic entry and does not stop a running one, fails on a one-time entry only through the operation's result, and the fallback replaces that entry in one transaction; no path loses the regular backup or leaves two. R-1 (Medium): the running-backup claim is untested though a test is feasible (ruling 169: binding addition to U-083). R-2: a periodic entry in state `FAILED` is not repaired (BUG-043). R-3: three faults would pass all tests (to U-083). R-4: the seven guards were never seen failing. R-5: the hand-over to U-073 did not name the completion barrier three tests rely on (added) |
+| Security review | PASS WITH FINDINGS | `sdlc/artifacts/build/sprints/sprint-025/U-076/review-security.md` | Nothing Critical or High. No other app gains a way to start, stop or delay the regular backup; "Never" and the degraded-store refusal hold on every path. SR-1 (Medium, older than this story, improved by it): a plain app start registers no automatic backup (BUG-043). SR-2 (Low, introduced): a cancel between the fallback's check and its enqueue is overtaken (to U-083). SR-3: the degraded store is checked when work is registered, not when it runs (BUG-032 item 3). SR-4: the device log extract was narrowed as asked. SR-5: as R-1 |
+| QA | PASS | `sdlc/artifacts/build/sprints/sprint-025/U-076/qa-results.md` | All 21 acceptance criteria and both integration criteria met; AC-5 with the stated reading. Its own gate: 913 tests, 0 failures, 2 skipped, coverage equal to the developer's in every package. Its own injections M-2 and M-4 gave the planned failing sets; a fault of its own (a blocking read of the fallback's result) passed all 57 tests of the two scheduler classes (Low; to U-083). The device check's steps meet the plan's conditions. The debug APK is not byte-reproducible (answered in the device evidence's addendum) |
+
+**Hand-overs recorded at close (orchestrator; decision appendix, Record 62):**
+
+- **To story U-083 (binding, ruling 169):** one test that holds a periodic regular run in `RUNNING`, calls `scheduleBootup()` and asserts that the run goes on under the same id; the three assertions of code review R-3 (first-run delay 0 after `scheduleRegular()`, 60 s in the boot-over-seed tests, a result read that does not block the caller); the race of security review SR-2. Its plan is amended before its build; the scheduler's lines it quotes have moved (`review-code.md` of this story).
+- **To story U-073 (WorkManager 2.12.0):** the internals the 32 tests depend on (H-1), with the completion barrier of T6, T9 and T31 (code review R-5); in 2.12.0 a worker that cannot be created is reported as `FAILED`, which makes BUG-043's second item easier to reach.
+- **To stories U-081 and U-086:** line numbers of the scheduler that their texts quote have moved.
+- **BUG-043** (new): automatic backup on in the settings while nothing is registered, after a move to a new phone, and a failed entry that is not repaired.
+- **Contract:** the close-out edits X-1a and X-1b of change record CR-018 are applied to CNTR-MODERNIZATION-004 (item K-1 deleted).
+- **Not shown by this story:** a restart while a regular backup is running; Android 11 to 15 and the owner's phones; periods running on time over days.
 
 ## Notes
 

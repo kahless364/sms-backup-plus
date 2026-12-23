@@ -136,6 +136,8 @@ See Description: the difference between the plugin versions is established; that
 ## Implementation Notes
 <!-- Added by agents during build -->
 
+**Added by the orchestrator on 2026-12-23, at the close of story U-076 (an observation, not yet an item):** the debug APK is not byte-reproducible between builds of one source. In two builds compared entry by entry, the only difference in content was one line of debug information in Hilt's generated class `DaggerApp_HiltComponents_SingletonC$SingletonCImpl` (a parameter named `app` in one build and `arg0` in the other; no instruction differs), and the order of the entries in the archive (`sdlc/artifacts/build/sprints/sprint-025/U-076/evidence/AC21-emulator.txt`, addendum). A clean build against an incremental one is the likely difference; not established. A story on this record that compares the generated component between builds should compare by content, not by the APK's hash, and can say where the name comes from.
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
 

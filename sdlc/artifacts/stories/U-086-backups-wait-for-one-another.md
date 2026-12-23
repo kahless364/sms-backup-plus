@@ -331,6 +331,8 @@ Checked and unchanged (contract verification of U-084, re-check of A5, section 3
 ## Implementation Notes
 <!-- Added by agents during build -->
 
+**Orchestrator note, 2026-12-23 (story U-076 closed):** the story's facts F-2 and F-3 and its opening quote cite lines of `WorkManagerScheduler.kt` as they were before U-076; F-2's "until story U-076" is over. The planner reads the file again. Story U-083 receives a waiting test worker and a test of a running regular backup under a restart's registration (ruling 169), which this story's tests can build on.
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
 

@@ -300,6 +300,15 @@ Sprint 025, after U-078 and before U-073 (ruling 82). Order by ruling 119: U-081
 - **What the user sees:** a running automatic backup goes on unseen and cannot be cancelled from the screen; the messages of a cancelled waiting backup wait for the next backup.
 - **Device step:** on the route where no trigger fired, auto backup is still on and only the incoming schedule is put back; a missed tap is "not conclusive", never a failure or a pass.
 
+**Orchestrator note, 2026-12-23 (ruling 169; decision appendix, Record 62): binding additions from story U-076, to be planned before this story is built.** Story U-076 changed `WorkManagerScheduler.kt` (the regular registration is now an in-place update with a fallback). Its reviews and QA left four points with this story, the next to change that class and the one that builds a waiting test worker:
+
+1. **A test that a running regular backup is not stopped by a restart's registration:** hold a periodic `REGULAR` run in `RUNNING` (a waiting worker), call `scheduleBootup()`, and assert that the entry is still `RUNNING` under the same id and the worker was not stopped. The claim is read in WorkManager 2.9.1's classes and has no test (code review of U-076, R-1; security review SR-5; QA). This is a criterion of this story from now on.
+2. **Three assertions** (code review R-3; QA showed the third fault passes all tests): the first-run delay is 0 after `scheduleRegular()`; it is 60 s in the boot-over-seed tests, the fallback included; the fallback's result is not read with a blocking call on the caller's thread (an `Operation` that completes later).
+3. **The race of security review SR-2:** a cancel that lands between the fallback's gate check and its enqueue is overtaken, so a backup that was switched off can be registered; under "Never" the next restart cancels it. This story's switch-off path is where it is closed or stated.
+4. **The guards** T24 to T30 of U-076's test class were never seen failing (R-4): an injection that breaks each is worth its run when the harness exists.
+
+This story's plan was written before U-076's change: it expects the scheduler at blob `bc397dda565d19272bb8b651b9103a384bfb32be`, which is the committed one, but the story's quoted lines have moved (`:398-432` is now `:488-522`), its planned test total (953) changes with these additions, and code review R-10 of U-076 (two v5 conditions the port's javadoc omits) belongs here. **The plan is amended by its author and passes its plan review again before the build.**
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
 

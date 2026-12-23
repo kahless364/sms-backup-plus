@@ -251,6 +251,8 @@ Sprint 025, after U-078 and before U-073 (ruling 93). Order by ruling 119: **U-0
 - **The coverage step** finds the helper by its source file name and stops only if no class of that file is listed. The injection count is 17 plus the number of repeats under the lock-file rule (ruling 118).
 - **Outside this story:** a restore that loses its mail connection part-way skips the remaining messages and reports success (BUG-036). No retry is asked for there, so this story does not change it.
 
+**Orchestrator note, 2026-12-23 (story U-076 closed):** `WorkManagerScheduler.kt` changed in U-076. The two constants this story changes keep their text, but the story's quoted lines moved: `:49-55` is now `:56-62`; `:102` and `:110` are now `:110` and `:118` (code review of U-076). The plan's start checks decide; a quoted line found at another number is recorded, a differing text stops.
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
 
