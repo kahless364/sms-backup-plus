@@ -1,0 +1,29 @@
+result=run
+run=I3-probe1 files=1 tests=1 failures=0 errors=0 skipped=0
+refusal-files=0 second-host-files=0 lock-files=0 out-of-memory-files=0
+U071-PROBE sdk_int=37
+U071-PROBE providers=[Conscrypt version 1.0, SUN version 25, SunRsaSign version 25, SunEC version 25, SunJSSE version 25, SunJCE version 25, SunJGSS version 25, SunSASL version 25, XMLDSig version 25, SunPCSC version 25, JdkLDAP version 25, JdkSASL version 25, SunMSCAPI version 25, SunPKCS11 version 25, BC version 1.86]
+U071-PROBE tls_provider=Conscrypt version 1.0
+U071-PROBE default_protocols=[TLSv1.2, TLSv1.3]
+U071-PROBE supported_protocols=[TLSv1.2, TLSv1.3]
+U071-PROBE socket_enabled_protocols=[TLSv1.2, TLSv1.3]
+U071-PROBE socket_enabled_cipher_suites=[TLS_AES_128_GCM_SHA256, TLS_AES_256_GCM_SHA384, TLS_CHACHA20_POLY1305_SHA256, TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256, TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384, TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256, TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256, TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384, TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256, TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA, TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA, TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA, TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA, TLS_RSA_WITH_AES_128_GCM_SHA256, TLS_RSA_WITH_AES_256_GCM_SHA384, TLS_RSA_WITH_AES_128_CBC_SHA, TLS_RSA_WITH_AES_256_CBC_SHA, TLS_EMPTY_RENEGOTIATION_INFO_SCSV]
+U071-PROBE supported_cipher_suites_count=24
+new-jar-folder 17-robolectric-16653203-i7
+run=I3-probe2 files=94 tests=881 failures=11 errors=0 skipped=2
+refusal-files=0 second-host-files=0 lock-files=0 out-of-memory-files=0
+pattern [jdk.internal.access] files=0
+pattern [InaccessibleObjectException] files=0
+pattern [IllegalAccessError] files=0
+pattern [does not "opens"] files=0
+pattern [does not "exports"] files=0
+pattern [does not &quot;opens&quot;] files=0
+pattern [does not &quot;exports&quot;] files=0
+DEFAULT ran at the default level of the copy: cases=610 pass=597 fail=11 error=0 skip=2
+PINNED kept their pinned level: cases=252 pass=252 fail=0 error=0 skip=0
+NO-ROBOLECTRIC run without an Android level: cases=19 pass=19 fail=0 error=0 skip=0
+NOT-RUN listed at S3-I0, no result here: cases=0 
+FAILING DEFAULT com.zegoggles.smssync.mail.ssl.DefaultTrustedSocketFactoryJdkProviderTest 11
+levels-exit=0
+failure types:
+     11 java.lang.IllegalStateException

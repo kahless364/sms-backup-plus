@@ -1,0 +1,22 @@
+t-I3 vs t-I0 exit=0
+I3-cases.txt vs I0-cases.txt exit=0
+t-I3 vs t-I2 exit=0
+I3-cases.txt vs I2-cases.txt exit=0
+I3-count.txt vs I0-count.txt exit=0
+coverage vs I0:
+coverage-not-accepted=0
+cov-diff exit=0
+activity covered: I0=198 now=198 lowest=188
+bound-exit=0
+bound exit=0
+classes I0 452 I3 452
+entries 537 -> 537
+crcdiff-exit=0
+content-debug vs I2 exit=0
+CHANGED META-INF/version-control-info.textproto 9f38e6bd 120 -> a708b25f 120
+entries 517 -> 517
+crcdiff-exit=0
+content-release vs I2 exit=0
+META-INF/version-control-info.textproto: 9432fc40 -> c9b04929
+vcs-exit=0
+vcs exit=0

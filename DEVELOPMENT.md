@@ -53,7 +53,7 @@ local `gradle.properties` (do not commit local overrides).
 
 ### Android SDK
 
-- **compileSdkVersion**: 29 (held at S2; raised to 35 at S3)
+- **compileSdkVersion**: 37 (platform package `android-37.0`; raised from 35 by U-072)
 - **targetSdkVersion**: 29
 - **minSdkVersion**: 24
 

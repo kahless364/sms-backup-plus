@@ -24,7 +24,7 @@ the defunct Google Code "SMS Backup" project.
 | Language | Java + Kotlin; app bytecode Java 17 (class-file major 61); vendored k-9 module (`k9mail-vendored`) Java 8 (major 52) |
 | Build system | Gradle 9.9.2 (wrapper: `./gradlew`), running on **JDK 25** (see Build Environment) |
 | Android Gradle Plugin | 9.5.2 (`com.android.application`, built-in Kotlin); Kotlin 2.4.21, KSP 2.3.14, Hilt 2.60.1, androidx.hilt 1.4.0 |
-| compileSdk / targetSdk | 35 |
+| compileSdk / targetSdk | 37 / 35 |
 | minSdk | 24 (Android 7.0) |
 | Build tools | 36.0.0 (AGP 9.5's minimum and default; no `buildToolsVersion` is declared) |
 | ABIs | `armeabi-v7a`, `arm64-v8a` |
@@ -79,7 +79,7 @@ the defunct Google Code "SMS Backup" project.
 
 > Note: `:app` `JavaCompile` tasks (non-test) use `-Werror -Xlint:unchecked`, so compiler
 > warnings fail the build. The `-Werror` does not reach `:k9mail-vendored`.
-> Known baseline state (U-060): `:app:lintDebug` fails both before and after the JDK 25 upgrade.
+> Lint state: `:app:lintDebug` passed when U-072 refreshed `app/lint-baseline.xml`. A new Gradle release can turn it red without a change here: one baselined finding (`AndroidGradlePluginVersion`) names the newest Gradle version, 9.9.4 when it was written.
 
 ## Build Environment (JDK, Gradle properties)
 

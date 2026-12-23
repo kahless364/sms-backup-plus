@@ -1,0 +1,46 @@
+1	1	DEVELOPMENT.md
+4	4	app/src/test/resources/robolectric.properties
+2	2	sdlc/artifacts/engagement/code-location.md
+non-comment-end
+8:sdk=29
+-- **compileSdkVersion**: 29 (held at S2; raised to 35 at S3)
++- **compileSdkVersion**: 37 (platform package `android-37.0`; raised from 35 by U-072)
+-| compileSdk / targetSdk | 35 |
++| compileSdk / targetSdk | 37 / 35 |
+-> Known baseline state (U-060): `:app:lintDebug` fails both before and after the JDK 25 upgrade.
++> Lint state: `:app:lintDebug` passed when U-072 refreshed `app/lint-baseline.xml`. A new Gradle release can turn it red without a change here: one baselined finding (`AndroidGradlePluginVersion`) names the newest Gradle version, 9.9.4 when it was written.
+activity/MainActivityRestoreTest.java:74:    @Config(sdk = Build.VERSION_CODES.Q)
+activity/MainActivityRestoreTest.java:108:    @Config(sdk = Build.VERSION_CODES.Q)
+activity/MainActivityRestoreTest.java:132:    @Config(sdk = Build.VERSION_CODES.Q)
+activity/MainActivityRestoreTest.java:174:    @Config(sdk = Build.VERSION_CODES.Q)
+activity/MainActivityRestoreTest.java:219:    @Config(sdk = Build.VERSION_CODES.Q)
+compat/SmsReceiverTest.java:30:    @Test @Config(sdk = Build.VERSION_CODES.N)
+compat/SmsReceiverTest.java:35:    @Test @Config(sdk = Build.VERSION_CODES.Q)
+compat/SmsReceiverTest.java:40:    @Test @Config(sdk = Build.VERSION_CODES.N)
+compat/SmsReceiverTest.java:45:    @Test @Config(sdk = Build.VERSION_CODES.Q)
+mail/transport/BackupImapStoreDelegateIntegrationTest.java:57:@Config(sdk = {29})
+preferences/EncryptionDegradedGateTest.kt:45:@Config(sdk = [29])
+preferences/SmsBackupWindowTest.kt:19:@Config(sdk = [29])
+service/BackupQueryBuilderWindowTest.kt:16:@Config(sdk = [29])
+service/BackupWorkerCancelledRunTest.kt:38:@Config(sdk = [29])
+service/BackupWorkerForegroundTest.kt:182:@Config(sdk = [35])
+service/BackupWorkerForegroundTest.kt:483:@Config(sdk = [24])
+service/BackupWorkerIntegrationTest.kt:56:@Config(sdk = [29])
+service/BackupWorkerLoopCancellationTest.kt:49:@Config(sdk = [29])
+service/BackupWorkerTest.kt:33:@Config(sdk = [29])
+service/BackupWorkerWatermarkTest.kt:54:@Config(sdk = [29])
+service/LateVisibleSmsBackupTest.kt:40:@Config(sdk = [29])
+service/LateVisibleSmsOverlapAndGuardsTest.kt:35:@Config(sdk = [29])
+service/LateVisibleSmsRegressionTest.kt:22:@Config(sdk = [29])
+service/LateVisibleSmsSkipResetRestoreTest.kt:35:@Config(sdk = [29])
+service/RestoreWorkerCheckpointTest.kt:60:@Config(sdk = [29])
+service/RestoreWorkerForegroundTest.kt:42:@Config(sdk = [35])
+service/RestoreWorkerIntegrationTest.kt:68:@Config(sdk = [29])
+service/RestoreWorkerTest.kt:36:@Config(sdk = [29])
+service/SmsBackupRecordSizeTest.kt:23:@Config(sdk = [29])
+service/SmsBinaryColumnTest.kt:31:@Config(sdk = [29])
+service/WorkerEngineFactoryTest.kt:26:@Config(sdk = [29])
+service/WorkManagerCancelCollectorTest.kt:28:@Config(sdk = [29])
+service/WorkManagerSchedulerTest.kt:43:@Config(sdk = [29])
+service/WorkManagerSchedulerTest.kt:379:    @Config(sdk = [24])
+worker/BackupTriggerWorkerTest.kt:60:@Config(sdk = [29])

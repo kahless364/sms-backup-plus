@@ -3,8 +3,8 @@ artifact_type: implementation-log
 story_id: "U-072"
 verdict: ""                        # set at the story's last increment, S3-I4
 agent: "Developer"
-timestamp: "2026-12-23T18:33:20Z"
-files_changed: 2                  # app/build.gradle (S3-I1), app/lint-baseline.xml (S3-I2)
+timestamp: "2026-12-23T18:47:30Z"
+files_changed: 5                  # S3-I1 1, S3-I2 1, S3-I3 3
 files_created: 0
 tests_added: 0
 tests_passing: 879
@@ -447,3 +447,82 @@ Runtime Claims: none by this increment; no code of the app changed.
 Rows fired in session B: D20. The lock-file rule was not used; the known coverage alternation was not seen (`preferences` and `activity` as at S3-I0). Gradle runs in session B: 4. The commit of S3-I2 is named at the top of the next session's entry. Session B ends here.
 
 Next step: session C, S3-I3 step 1 (after `resume72`, and after the orchestrator's ruling on the text of E3b for `code-location.md:82`).
+
+## Session C: S3-I3, S3-I4
+
+S3-I2's commit is `6052d3e9`. Resume at `c9b04929`, 2026-12-23T18:36:51Z: as section 9 expects (the two story commits; nothing before `foreign-end`, `porcelain-end`, `copies-end`; `index exit=0`; one `gradlew`; `tools=ok`; last run `net=ok`; no build).
+Own tools `f32da070…`, `0edb2b24…`; `base-ok` for I0, I1, I2. All "before" blobs of E3a, E3b, E3c and E4 equal section 5.
+
+### S3-I3 steps 1 to 6: the SDK 37 probe (AC-8; evidence: `I3-probe.txt`, `I3-probe-cases.txt`)
+
+**Copy:** `git archive` of `c9b04929`, build paths only, into the work folder, outside the repository: `files=513 tracked=513 git=0 outputs=0`, so no build output was copied. Set in the copy only: `sdk=37`, one download host, Robolectric's log on, the probe test: `level [sdk=37] one-host=1 probe-test=1`.
+
+| Run (in the copy) | Command | Started | Seconds | Result |
+|-------------------|---------|---------|---------|--------|
+| `I3-probe1` | `:app:testDebugUnitTest --tests …ssl.U071ProviderProbeTest` | 18:37:29 | 93 | `net=ok exit=0` |
+| `I3-probe2` | `:app:testDebugUnitTest` (probe test removed) | 18:39:24 | 193 | `net=ok exit=1` (a result, not a fault) |
+
+**Level:** `U071-PROBE sdk_int=37`.
+
+**Download:** the jar was not on this machine, so Robolectric fetched it, in the first run, from `repo.maven.apache.org` (Maven Central) and no other host: `refusal-files=0 second-host-files=0` in both runs. Four files of `android-all-instrumented` `17-robolectric-16653203-i7`, now in the local Maven repository; no other new folder there.
+The jar has 248,937,044 bytes. Its SHA-512, computed, equals the published `.sha512`:
+`4f3f5dfe017d905949e5c1c1efaf77e9207032d156178a390f8e9f5079a82165b10368fcabd0ffef8b8960a50d1acbd442da10b43fa0564b9cff469308ce4ace`. The `.pom` (1,391 bytes) matches its own too. File and checksum come from the same host, so this shows an intact transfer, not an independent origin.
+
+**Figures by level:**
+
+| Cases | Number | Passed | Failed | Skipped |
+|-------|--------|--------|--------|---------|
+| **at the copy's default level, SDK 37** | **610** | **597** | **11** | **2** (the two known `@Ignore`) |
+| kept their pinned level (24, 29, 35) | 252 | 252 | 0 | 0 |
+| use no Android level | 19 | 19 | 0 | 0 |
+| listed at S3-I0, no result here | 0 | | | |
+
+So 11 of the 608 cases that ran at SDK 37 failed. The tool assigns levels from the sources; that the default is really 37 is shown by the probe test's `SDK_INT`, not case by case.
+
+**Failing classes: one,** `com.zegoggles.smssync.mail.ssl.DefaultTrustedSocketFactoryJdkProviderTest`, all 11 cases, `java.lang.IllegalStateException`, each with the same message:
+```
+java.lang.IllegalStateException: LEGACY LooperMode is not supported on SDKs > Baklava
+	at org.robolectric.shadows.ShadowLegacyLooper.__constructor__(ShadowLegacyLooper.java:101)
+	at org.robolectric.android.internal.AndroidTestEnvironment.setUpApplicationState(AndroidTestEnvironment.java:260)
+```
+The class carries `@LooperMode(LEGACY)` (its line 143) to get a sandbox of its own, as its comment says; Robolectric refuses that mode above SDK 36 while it sets the test up. No test body of the class ran, so this says nothing about the app's code, and **how the socket factories behave on the JDK's TLS provider at SDK 37 is not measured**.
+
+**JVM flag:** none of the seven patterns (`jdk.internal.access`, `InaccessibleObjectException`, `IllegalAccessError`, the `opens` and `exports` texts) is in any of the 94 reports, so the run with `--add-opens=java.base/jdk.internal.access=ALL-UNNAMED` was not made. The cases of this suite that ran at SDK 37 did not need the flag; the 11 above did not get far enough to tell.
+
+**End:** `rmcopy=ok probe`; fingerprint of the checkout before and after equal (`ts-d vs ts-c exit=0`); no change on the build paths. Rows D17, D22 to D25, D31, D36: not fired.
+
+### S3-I3 step 7: the edits
+
+| Edit | File | Before | After | Numstat |
+|------|------|--------|-------|---------|
+| E3a | `app/src/test/resources/robolectric.properties` | `ccf01406…` | `3e49ee055f21a751b573cd874be84fdf96a03b30`, as planned | `4 4` |
+| E3b | `sdlc/artifacts/engagement/code-location.md` | `5e57acec…` | `86de3beafeb499ac0224cc80ec0b90ea3f0e567c` | `2 2` |
+| E3c | `DEVELOPMENT.md` | `f1b18baa…` | `b2afee9809f357a91702bd5103eae0ccd5ee0f52`, as planned | `1 1` |
+
+E3b: line 82 has the text of ruling 167, so the plan's blob `92250f5c…` does not apply. `git diff -U0` shows two hunks, `@@ -27 +27 @@` and `@@ -82 +82 @@`, and nothing else. The baseline holds the one `AndroidGradlePluginVersion` entry the line speaks of.
+
+### S3-I3 step 8: the Robolectric record (AC-7; REQ-MODERNIZATION-017 AC-13)
+
+- **(a) Range.** Robolectric 4.18.1 (`app/build.gradle:160`) supports SDK 24 to 37; SDK 36 and 37 need Java 21 or newer, and this build runs on JDK 25. Sources: `https://robolectric.org/compatibility_table/` and `https://github.com/robolectric/robolectric/releases/tag/robolectric-4.18.1`, as quoted in the research record of 2026-11-21 (C15, C16); not read again in this session.
+  The stronger proof is the resolved jar's own list, class `DefaultSdkProvider`, read at planning on 2026-12-23 (plan F15), and since today a run at SDK 37 on this machine.
+- **(b)** `sdk=29` is unchanged (`robolectric.properties:8`). **(c)** The comment is rewritten; the diff of the file has comment lines only.
+- **(d) Why the default stays at 29** (design D6): 1. the expectations of the tests were written and characterised at 29; a move changes `SDK_INT` and every shadow at once, in a story that must change nothing. 2. Platform behaviour at 37 is proven on a device, not in Robolectric. 3. Each new level costs an `android-all` download outside Gradle's verification and memory per sandbox, with `maxParallelForks = 4` and `forkEvery = 100`.
+  Declined: default 37 now (that cost, and no requirement needs it); default 24 (the same churn, and the paths for Android 10 and newer would need explicit pins).
+- **(e)** The 35 `@Config` lines with a level are in `I3-checks.txt`. Every value is 24, 29, 35, `N` (24) or `Q` (29), within 24 to 37.
+- **(f)** The document lines: step 7. No text says that targetSdk is 37.
+
+### S3-I3 step 10: gate and comparison
+
+`I3-gates` started 18:43:54, 154 s, `net=ok exit=0`: 881 tests, 0 failures, 0 errors, 2 skipped; count 881; `cov-floors-exit=0`; `cov-diff exit=0`; `activity` 198 (bound 188), `preferences` 448; 452 class lines; Kotlin 31 warnings, nothing new; `javac-exit=0`.
+Comparison with S3-I2 (`I3-compare.txt`): **`bad=0 good=14`**. Both APKs equal S3-I2's in every entry, except the version-control entry of the release APK, which differs in the commit id only (`9432fc40` to `c9b04929`).
+Debug SHA-256 `bfeda8140111cbf9ba27966a6b7d938d892270b2673e5a31e576b494a73521c6`, the same as S3-I1's and S3-I2's; release `270f15cf7f11e6e0ebef28121ebdac4c9736d43fd2197f82247505fa1edf3185`. Verification file unchanged (`8659ed49`).
+
+**Must hold:** only comment lines in `robolectric.properties` and the three document lines changed; no trace of the probe in the checkout: yes. (The fetched jar stays in the local Maven repository, beside the other levels' jars.)
+
+Contract Adherence: `integration_contracts` is empty; no contract is touched.
+Integration path: `robolectric.properties` is read by Robolectric for every test class without a level of its own.
+Runtime Claims: none about the app. The probe's figures are a measurement, with command and output above.
+
+Rows fired in S3-I3: none.
+
+Next step: S3-I4 step 1 (edit E4). The commit of S3-I3 is named in the entry of S3-I4.

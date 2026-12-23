@@ -1,0 +1,32 @@
+RAN :app:compileDebugJavaWithJavac
+RAN :app:compileDebugUnitTestJavaWithJavac
+RAN :app:compileReleaseJavaWithJavac
+RAN :k9mail-vendored:compileDebugJavaWithJavac
+RAN :k9mail-vendored:compileReleaseJavaWithJavac
+:k9mail-vendored:compileDebugJavaWithJavac warning: [options] source value 8 is obsolete and will be removed in a future release
+:k9mail-vendored:compileDebugJavaWithJavac warning: [options] target value 8 is obsolete and will be removed in a future release
+:k9mail-vendored:compileDebugJavaWithJavac warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+:k9mail-vendored:compileDebugJavaWithJavac Note: Some input files use or override a deprecated API.
+:k9mail-vendored:compileDebugJavaWithJavac Note: Recompile with -Xlint:deprecation for details.
+:k9mail-vendored:compileDebugJavaWithJavac Note: Some input files use unchecked or unsafe operations.
+:k9mail-vendored:compileDebugJavaWithJavac Note: Recompile with -Xlint:unchecked for details.
+:k9mail-vendored:compileDebugJavaWithJavac 3 warnings
+:k9mail-vendored:compileReleaseJavaWithJavac warning: [options] source value 8 is obsolete and will be removed in a future release
+:k9mail-vendored:compileReleaseJavaWithJavac warning: [options] target value 8 is obsolete and will be removed in a future release
+:k9mail-vendored:compileReleaseJavaWithJavac warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+:k9mail-vendored:compileReleaseJavaWithJavac Note: Some input files use or override a deprecated API.
+:k9mail-vendored:compileReleaseJavaWithJavac Note: Recompile with -Xlint:deprecation for details.
+:k9mail-vendored:compileReleaseJavaWithJavac Note: Some input files use unchecked or unsafe operations.
+:k9mail-vendored:compileReleaseJavaWithJavac Note: Recompile with -Xlint:unchecked for details.
+:k9mail-vendored:compileReleaseJavaWithJavac 3 warnings
+:app:compileReleaseJavaWithJavac Note: Some input files use or override a deprecated API.
+:app:compileReleaseJavaWithJavac Note: Recompile with -Xlint:deprecation for details.
+:app:compileDebugJavaWithJavac Note: Some input files use or override a deprecated API.
+:app:compileDebugJavaWithJavac Note: Recompile with -Xlint:deprecation for details.
+:app:compileDebugUnitTestJavaWithJavac warning: The following options were not recognized by any processor: '[dagger.fastInit, dagger.hilt.android.internal.disableAndroidSuperclassValidation, dagger.hilt.android.internal.projectType, dagger.hilt.internal.useAggregatingRootProcessor]'
+:app:compileDebugUnitTestJavaWithJavac Note: Some input files use or override a deprecated API.
+:app:compileDebugUnitTestJavaWithJavac Note: Recompile with -Xlint:deprecation for details.
+:app:compileDebugUnitTestJavaWithJavac Note: Some input files use unchecked or unsafe operations.
+:app:compileDebugUnitTestJavaWithJavac Note: Recompile with -Xlint:unchecked for details.
+:app:compileDebugUnitTestJavaWithJavac 1 warning
+javac-exit=0
