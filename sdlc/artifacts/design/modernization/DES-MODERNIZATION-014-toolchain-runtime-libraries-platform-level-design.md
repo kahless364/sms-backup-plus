@@ -33,6 +33,7 @@ change_records:
   - CR-015
   - CR-016
   - CR-017
+  - CR-018
 type: ''
 id: DES-MODERNIZATION-014
 title: 'Toolchain, Runtime Libraries and Platform Level 37: One Sequenced Upgrade Plan (REQ-MODERNIZATION-015, -016, -017)'
@@ -57,6 +58,9 @@ updated_at: '2026-11-21T08:45:43.427Z'
 > decision, decision appendix Record 20, ruling 56). Run R and its Design Validation row read only the
 > `BackupTriggerWorker` line. The behaviour-change row 37-5, the "Integration Contracts" argument for CR-015
 > and the D14 file list name the receiver as it was when they were written; they are history and are not edited.
+
+> Note added 2026-12-22 by CR-018 (no decision of this design changes). CNTR-MODERNIZATION-004 is at v5. D14,
+> "Operator practicalities", now says what the backup type decides. "The scheduler contract" in story S4 is v5.
 
 ## Overview
 
@@ -1474,8 +1478,10 @@ to S5-I1. On the fixed build, repeat Run A to M4. Then:
 - **Starting a backup from adb.** `BackupBroadcastReceiver` is exported with action
   `com.zegoggles.smssync.BACKUP` (`AndroidManifest.xml:171-178`). When the app's third-party
   integration setting is on, it schedules an immediate backup through the same `BackupWorker` path
-  (`BackupBroadcastReceiver.java:49-55`; the backup type only affects the status display,
-  `BackupType.java:37-39`). Every backup after M0a is therefore started with
+  (`BackupBroadcastReceiver.java:49-55`). The backup type affects the status display
+  (`BackupType.java:37-39`), the foreground request (story U-075) and, for `INCOMING` and `REGULAR`
+  only, the auto-backup check of CNTR-MODERNIZATION-004 v5, Rule 4b; a backup started by this
+  broadcast runs with auto backup off (CR-018). Every backup after M0a is therefore started with
   `adb -s <serial> shell am broadcast -a com.zegoggles.smssync.BACKUP com.zegoggles.smssync`.
   - The integration setting is an app setting: it is turned on for the measurement and restored
     afterwards.

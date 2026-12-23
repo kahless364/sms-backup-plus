@@ -15,6 +15,7 @@ integration_contracts:
 change_records:
   - CR-015
   - CR-017
+  - CR-018
 type: ''
 id: DES-MODERNIZATION-005
 title: WorkManager Scheduler Spine Design
@@ -91,10 +92,11 @@ core (no Android scheduler types in signature)
     scheduleBootup()                    // honors isAutoBackupEnabled(); cancelAll() if off; else registers the REGULAR periodic (no one-off)
     scheduleImmediate()                 // one-off NOW, BROADCAST_INTENT, no constraint
     scheduleRestore(config)             // one-off restore (NEW — no scheduler today)
-    cancelAll()                         // cancelRegular() + cancelContentUriTrigger()
+    cancelAll()                         // cancelRegular() + cancel the content trigger; also stops a running REGULAR
+    cancelWaitingAutomatic()            // auto backup switched off: cancels waiting INCOMING/REGULAR and the content trigger, leaves a running one (CR-018)
     cancelRegular()
     cancel(jobKind)                     // single-flight cancellation (AC-2/AC-3)
-    observe(jobKind): Flow<SchedulerState>   // observability
+    observe(jobKind): SchedulerObservable<SchedulerState>   // observability; a stub today (CNTR-MODERNIZATION-004 v5, Known gap)
 ```
 
 The surface is derived **directly** from the public methods verified in `BackupJobs.java`:
@@ -282,11 +284,11 @@ construct in current source (line cited).
 | `Trigger.NOW` when `inSeconds <= 0` (`:162`), reachable only for a forced job, that is `scheduleImmediate()` (`:99-100`); a job that was not forced and had `inSeconds <= 0` was not scheduled at all (`schedule()`, `:132`) | `OneTimeWorkRequest` with no initial delay (immediate and manual only); a non-positive regular interval ("Never") registers nothing and cancels `REGULAR` (CNTR-MODERNIZATION-004 v4, Rule 4a; CR-017) | — |
 | `Trigger.executionWindow(inSeconds, inSeconds)` — **degenerate window, start == end** (`:162`) | `setInitialDelay(inSeconds, SECONDS)` (one-off) / `PeriodicWorkRequest(interval)` (recurring) | timing |
 | `Trigger.contentUriTrigger(observedUris())` over SMS + (optional) call-log providers (`:170,177-184`) | `Constraints.addContentUriTrigger(uri, triggerForDescendants=true)` per observed URI (every supported level); see "Incoming-SMS trigger" below | INV-4(d) |
-| `newRetryStrategy(RETRY_POLICY_EXPONENTIAL, 30, 300)` — **30 = initial backoff, 300 = maximum/cap** (`:205`) | `setBackoffCriteria(BackoffPolicy.EXPONENTIAL, 30, SECONDS)`; WorkManager caps backoff at `MAX_BACKOFF_MILLIS` (≈5 h), so the 300s ceiling is enforced at the worker by capping retry scheduling at 300s | INV-3 backoff fidelity |
+| `newRetryStrategy(RETRY_POLICY_EXPONENTIAL, 30, 300)` — **30 = initial backoff, 300 = maximum/cap** (`:205`) | `setBackoffCriteria(BackoffPolicy.EXPONENTIAL, 30, SECONDS)`; WorkManager caps backoff at `MAX_BACKOFF_MILLIS` (≈5 h), so the 300s ceiling is enforced at the worker, at the point where a run asks for a retry: when WorkManager would delay that retry by more than 300s, the run returns `Result.failure()` instead of `Result.retry()`; the cap never refuses a start (CR-018) | INV-3 backoff fidelity |
 | `ON_UNMETERED_NETWORK` when `isWifiOnly()` (`:199`) | `Constraints.setRequiredNetworkType(NetworkType.UNMETERED)` | INV-2 |
 | `ON_ANY_NETWORK` otherwise (`:199`) | `Constraints.setRequiredNetworkType(NetworkType.CONNECTED)` | INV-2 |
 | `BROADCAST_INTENT` → `new int[0]` — **no network constraint for immediate backup** (`jobConstraints`, `:197`) | `Constraints.NONE` (no network requirement) for `scheduleImmediate` | INV-2 |
-| `Lifetime.FOREVER` (recurring) / `UNTIL_NEXT_BOOT` (one-off) (`:164`) | WorkManager work survives reboot by default; one-off work survives it too (a pending `INCOMING` from before a restart ran after it: `sdlc/artifacts/build/research/2026-11-21-background-backup-and-boot-observation.md`, Run 1, 09:27:45), so legacy `UNTIL_NEXT_BOOT` is not reproduced. At boot the app registers only the regular periodic backup (`UPDATE`, which keeps an existing registration) and enqueues no one-off (CR-017) | NFR durability |
+| `Lifetime.FOREVER` (recurring) / `UNTIL_NEXT_BOOT` (one-off) (`:164`) | WorkManager work survives reboot by default; one-off work survives it too (a pending `INCOMING` from before a restart ran after it: `sdlc/artifacts/build/research/2026-11-21-background-backup-and-boot-observation.md`, Run 1, 09:27:45), so legacy `UNTIL_NEXT_BOOT` is not reproduced. At boot the app registers only the regular periodic backup (`UPDATE`, which keeps the id of an existing registration, and its schedule once it has run; CR-018) and enqueues no one-off (CR-017) | NFR durability |
 | `GooglePlayDriver` / `AlarmManagerDriver` selection (`:68-71`) | *deleted* — WorkManager selects the platform scheduler internally | AC-5 |
 
 **Honesty notes (verified-vs-asserted) — corrections from reading the real source:**
@@ -295,8 +297,8 @@ construct in current source (line cited).
   (RETRY_POLICY_EXPONENTIAL, 30, 300)` at `BackupJobs.java:205`, whose Firebase signature is
   `(policy, initialBackoffSeconds, maximumBackoffSeconds)`. AC-3(b)'s phrase "30s/300s exponential
   backoff" therefore means **initial 30s growing exponentially, capped at 300s** — it is NOT "30s
-  for backup, 300s for restore." There is no restore scheduler today, so restore has no current
-  backoff value at all. INV-3 must assert `EXPONENTIAL`, `backoffDelayDuration == 30s`, and that
+  for backup, 300s for restore." The legacy source had no restore scheduler, so there was no
+  restore backoff to preserve; the restore work uses the same strategy and cap (CR-018). INV-3 must assert `EXPONENTIAL`, `backoffDelayDuration == 30s`, and that
   effective retry delay is capped at 300s. (This corrects a plausible misreading.)
 - **Immediate backup has NO network constraint.** `jobConstraints` returns `new int[0]` for
   `BROADCAST_INTENT` (`:197`). The WorkManager mapping for `scheduleImmediate` must use
@@ -377,9 +379,11 @@ All run under the WorkManager test harness (`WorkManagerTestInitHelper.initializ
 |-----------|------|
 | **INV-1 single-flight (AC-3a)** | Enqueue the same job kind twice via the port; query `WorkManager.getWorkInfosForUniqueWork(name)`; assert exactly one non-terminal work item — covering `ExistingWorkPolicy.REPLACE` / `enqueueUniquePeriodicWork`, the equivalent of `setReplaceCurrent(true)`. For `REGULAR` (CNTR-MODERNIZATION-004 v4, Rule 4), with auto backup on, encryption not degraded and `regularTimeoutSecs` 3600: (1) after `scheduleRegular()`, `scheduleBootup()` leaves exactly one entry under `REGULAR`, periodic and `ENQUEUED`, with the same `id`, a repeat interval of 3 600 000 ms and a `generation` raised by exactly one; (2) with nothing registered, `scheduleBootup()` leaves exactly one periodic `ENQUEUED` entry with the configured interval, `initialDelayMillis == 60000`, the regular network constraint (for both `isWifiOnly()` values) and the tag `REGULAR`; (3) with a one-time `BackupWorker` entry seeded under `REGULAR` directly through WorkManager, in `ENQUEUED` and in `CANCELLED` state, each of `scheduleRegular()` and `scheduleBootup()` leaves exactly one entry under `REGULAR`, periodic and `ENQUEUED`; (4) after each of the sequences `scheduleRegular()`, `scheduleBootup()`; `scheduleBootup()`, `scheduleRegular()`; and `scheduleRegular()`, `scheduleBootup()`, `cancelAll()`, `scheduleRegular()`, `getWorkInfosByTag("REGULAR")` holds exactly one non-terminal item, it is periodic and it is under `REGULAR`, and no other unique name holds a `REGULAR`-tagged item. These tests are added by the story that fixes BUG-026 and BUG-027 (BUG-027 AC-1 to AC-5); each of (1) to (4) fails on the scheduler code at commit `fd70325a`, and the story records that run. |
 | **INV-2 constraint fidelity (AC-3c)** | For `isWifiOnly()=true` assert enqueued `WorkSpec.constraints.requiredNetworkType == UNMETERED`; for `false` assert `CONNECTED`. For `scheduleImmediate` (`BROADCAST_INTENT`) assert **no network constraint** (`NetworkType.NOT_REQUIRED`). Assert charging is **not** required in all cases — matching verified `jobConstraints`. |
-| **INV-3 backoff fidelity (AC-3b)** | Assert `WorkSpec.backoffPolicy == EXPONENTIAL` and `backoffDelayDuration == 30_000ms`; assert effective retry delay is capped at `300s` (the maximum from `newRetryStrategy(…, 30, 300)`). |
+| **INV-3 backoff fidelity (AC-3b)** | Assert `WorkSpec.backoffPolicy == EXPONENTIAL` and `backoffDelayDuration == 30_000ms`; assert effective retry delay is capped at `300s` (the maximum from `newRetryStrategy(…, 30, 300)`). The cap is asserted where a run asks for a retry (CNTR-MODERNIZATION-004 v5, INV-3; CR-018), in both workers and at each place that asks for one: a run that ends in a `MailException` retries at attempts 0 to 3 and returns `Result.failure()` with the reason `backoff_cap_exceeded` at attempts 4 and 64, after it has done its work; a backup and a restore that start at attempt 4 with nothing failing succeed; a backup stopped at attempt 3 and started again at attempt 4 continues above the watermark. These tests are added by story U-081 (its AC-1 to AC-5), which also records which of them fail before the fix. |
 | **INV-4 content-URI trigger (AC-3d)** | On every supported level, asserted at the lowest, API 24 (`@Config(sdk = [24])`): `scheduleContentTrigger()` returns a job, unique work `CONTENT_TRIGGER` is enqueued, and `WorkSpec.constraints.contentUriTriggers` includes the SMS provider URI with `triggerForDescendants=true`. The test that carries this after story S1 is named `inv4_contentTrigger_atMinSdk24_enqueuesContentTrigger` (DES-MODERNIZATION-014 D4, table T; retargeted from `inv4_contentTrigger_pre24_returnsNull_fallbackToBroadcast`). The call-log URI case and the SMS-only case are asserted at API 29 by `inv4_contentTrigger_callLogEnabled_bothUrisPresent` and `inv4_contentTrigger_callLogDisabled_onlySmsUri`. There is no SMS-received path from CNTR-MODERNIZATION-004 v4 (CR-017): `SmsBroadcastReceiverTest` is not INV-4 evidence and is deleted with the receiver by the story that removes it. Stage 2 of the debounce (the trigger worker calls `scheduleIncoming()`) is asserted by `BackupTriggerWorkerTest` (U-069). |
 | **Regular schedule "Never" (CNTR-MODERNIZATION-004 v4, Rule 4a)** | With auto backup on and encryption not degraded: (1) with `regularTimeoutSecs` of −1 and of 0, `scheduleRegular()` returns `null` and leaves no non-terminal entry under `REGULAR`, also after an earlier registration with 3600 and without a `cancelAll()` in between; (2) `scheduleBootup()` with −1 or 0 does the same; (3) the upgrade case: with a periodic `BackupWorker` entry seeded under `REGULAR` with a 900 s interval and tag `REGULAR` (what the code at `fd70325a` registers for "Never") and `regularTimeoutSecs` of −1, each of `scheduleBootup()` (the next boot) and `scheduleRegular()` (the next settings event) leaves no non-terminal entry under `REGULAR`. Each test of (1) to (3) fails on the scheduler code at `fd70325a`, and the story records that run. Guards of unchanged behaviour, which pass at `fd70325a` by design (BUG-026 AC-3, AC-4) and are not gate evidence: a positive value below 900 (60, 899) and 900 give `repeatIntervalMillis` 900 000; each offered value (1800, 3600, 7200, 21600, 86400) gives its own interval in milliseconds. Added by the story that fixes BUG-026 and BUG-027 (BUG-026 AC-1 to AC-4; BUG-027 AC-11). |
+| **Auto backup switched off (CNTR-MODERNIZATION-004 v5, Rule 4b; CR-018)** | At the switch: a waiting `INCOMING` entry (in its initial delay, and after a retry), a waiting `REGULAR` entry and `CONTENT_TRIGGER` are `CANCELLED`; an `INCOMING` or `REGULAR` entry whose worker is running stays `RUNNING`, is not stopped and ends with its own result; waiting entries under `BROADCAST_INTENT`, `MANUAL`, `SKIP` and the restore name keep their id and state. `App` calls `cancelWaitingAutomatic()` for the switch-off and only for it. At the start of a run with auto backup off: `INCOMING` and `REGULAR` end with `Result.success()`, read no message provider, make no transport call and leave the watermark unchanged; `BROADCAST_INTENT` and `MANUAL` back up. Added by story U-083 (its AC-1 to AC-10), which records which of them fail before the change. |
+| **Report of a cancelled run (CNTR-MODERNIZATION-004 v5, Error Handling; CR-018)** | With the worker's job cancelled, an exception that reaches a broad catch ends the run with a `CancellationException` and no `Result`, without an error line; with the job active, the same exception is a failure, a `CancellationException` included. Asserted since story U-074 by `BackupWorkerCancelledRunTest`, `WorkManagerCancelCollectorTest` and the tests it added to `RestoreWorkerIntegrationTest` and `RestoreWorkerCheckpointTest`. Which state WorkManager records is not asserted at unit level; story U-073 carries that. |
 
 ### Public broadcast contract — ADB test (AC-4)
 
@@ -416,7 +420,10 @@ fail the check. This is the gate that justifies the binding flip and the documen
 Assert `scheduler.observe(jobKind)` emits the WorkManager-backed state transitions
 (`ENQUEUED → RUNNING → SUCCEEDED/FAILED`) and that the worker's `setProgress` values surface to the
 flow — replacing the Otto `App.post(BackupState)` / `@Subscribe` progress path verified in the
-tasks and in `SmsJobService.backupStateChanged` (`SmsJobService.java:110-126`).
+tasks and in the legacy `SmsJobService.backupStateChanged` (`SmsJobService.java:110-126`).
+**Not met today (CR-018):** `observe()` is a stub and no test asserts these transitions
+(CNTR-MODERNIZATION-004 v5, Known gap). Runs started on the screen are observed by `MainViewModel`
+through WorkManager's `WorkInfo`.
 
 ## Integration Contracts
 
@@ -437,13 +444,14 @@ tasks and in `SmsJobService.backupStateChanged` (`SmsJobService.java:110-126`).
 | `scheduleIncoming()` | delayed one-off, delay = `getIncomingTimeoutSecs()`, network per `isWifiOnly()` | unique `OneTimeWorkRequest` |
 | `scheduleRegular()` | recurring backup, network per `isWifiOnly()`, exponential backoff (30s→300s); a non-positive interval ("Never") registers nothing and cancels `REGULAR`; a positive interval below 15 min is raised to 15 min | `enqueueUniquePeriodicWork(REGULAR, UPDATE)`; `CANCEL_AND_REENQUEUE` only when `UPDATE` fails (CR-017) |
 | `scheduleContentTrigger()` | recurring content-URI observer over SMS (+ call-log when enabled), every supported level (minSdk 24) | `PeriodicWorkRequest` + content-URI triggers |
-| `scheduleBootup()` | if `!isAutoBackupEnabled()` → `cancelAll()`; else registers the regular periodic backup as `scheduleRegular()` does, with the 60 s boot delay as the first-run delay of a new registration; no one-off, no separate boot backup; "Never" registers nothing | the same periodic `REGULAR` request, `UPDATE` (fallback `CANCEL_AND_REENQUEUE`), `setInitialDelay(60 s)`. Translates both legacy branches: the old-scheduler branch restarted the recurring regular job 60 s after boot, the default branch kept the persisted job (`BackupJobs.java:91-95`) (CR-017) |
+| `scheduleBootup()` | if `!isAutoBackupEnabled()` → `cancelAll()`; else registers the regular periodic backup as `scheduleRegular()` does, with the 60 s boot delay as the first-run delay of a new registration or of one that has not run yet; no one-off, no separate boot backup; "Never" registers nothing | the same periodic `REGULAR` request, `UPDATE` (fallback `CANCEL_AND_REENQUEUE`), `setInitialDelay(60 s)`. Translates both legacy branches: the old-scheduler branch restarted the recurring regular job 60 s after boot, the default branch kept the persisted job (`BackupJobs.java:91-95`) (CR-017) |
 | `scheduleImmediate()` | immediate one-off, **no network constraint**, REPLACE | one-off, no delay, `Constraints.NONE` |
 | `scheduleRestore(config)` | one-off restore; resumable via durable checkpoint (NEW) | unique `OneTimeWorkRequest` |
-| `cancelAll()` | cancel regular + content-trigger | `cancelUniqueWork(REGULAR)` + `cancelUniqueWork(CONTENT_TRIGGER)` |
-| `cancelRegular()` | cancel periodic backup | `cancelUniqueWork(REGULAR)` |
+| `cancelAll()` | cancel regular (waiting or running) + content-trigger; not used when auto backup is switched off (CR-018) | `cancelUniqueWork(REGULAR)` + `cancelUniqueWork(CONTENT_TRIGGER)` |
+| `cancelRegular()` | cancel periodic backup, waiting or running | `cancelUniqueWork(REGULAR)` |
+| `cancelWaitingAutomatic()` | auto backup switched off: cancel the content trigger and every waiting `INCOMING` and `REGULAR` entry; a running one finishes (CNTR-MODERNIZATION-004 v5, Rule 4b; CR-018) | `cancelUniqueWork(CONTENT_TRIGGER)`; for `REGULAR` and `INCOMING` read the entries, then `cancelWorkById` for each waiting one |
 | `cancel(jobKind)` | cancel running/pending job; structured-cancel the coroutine; clear retry | `cancelUniqueWork(name)` |
-| `observe(jobKind): Flow<SchedulerState>` | observable job state + progress | `getWorkInfosForUniqueWork*` flow |
+| `observe(jobKind): SchedulerObservable<SchedulerState>` | observable job state + progress (target; a stub today, CR-018) | `getWorkInfosForUniqueWork*` flow |
 
 ### Constraint + backoff configuration (value object, core)
 
@@ -453,16 +461,18 @@ tasks and in `SmsJobService.backupStateChanged` (`SmsJobService.java:110-126`).
 | `requiresCharging` | `Boolean`, default `false` | not enforced today (`jobConstraints` emits network only) |
 | `backoffPolicy` | `EXPONENTIAL` | `RETRY_POLICY_EXPONENTIAL` (`:205`) |
 | `initialBackoff` | `30s` | `newRetryStrategy(…, 30, 300)` initial (`:205`) |
-| `maximumBackoff` | `300s` (cap) | `newRetryStrategy(…, 30, 300)` maximum (`:205`) |
+| `maximumBackoff` | `300s` (cap, applied in the workers where a run asks for a retry; CR-018) | `newRetryStrategy(…, 30, 300)` maximum (`:205`) |
 | `existingPolicy` | `REPLACE` (one-off); `UPDATE` (periodic: `REGULAR`, content trigger), `REGULAR` falling back to `CANCEL_AND_REENQUEUE` when `UPDATE` fails (CR-017) | `setReplaceCurrent(true)`, universal (`:188`) |
 | `uniqueName` | per `BackupType` (`REGULAR`/`INCOMING`/`BROADCAST_INTENT`/`MANUAL`/`SKIP`) + `CONTENT_TRIGGER` (unique name and tag) + restore; the boot path uses `REGULAR`, because it registers the regular backup (CR-017) | `setTag(backupType.name())` (`:190`); `CONTENT_TRIGGER_TAG` (`:57`) |
 | `incomingDelaySecs` | `getIncomingTimeoutSecs()` | `scheduleIncoming` (`:74-75`) |
-| `bootDelaySecs` | `60` (`BOOT_BACKUP_DELAY`): the first-run delay of a new `REGULAR` registration made at boot (CR-017) | `BackupJobs.java:56,92` |
+| `bootDelaySecs` | `60` (`BOOT_BACKUP_DELAY`): the first-run delay of a `REGULAR` registration made at boot, or updated at boot before its first run (CR-017, CR-018) | `BackupJobs.java:56,92` |
 
 **Binding invariants:** single-flight (REPLACE); constraint fidelity (network per type, immediate
 unconstrained, charging never required); backoff fidelity (30s initial, 300s cap, exponential);
 public broadcast contract honored. **Cancellation:** structured — cancels the coroutine and clears
-the scheduled retry. **Durability:** restore survives process death via WorkManager re-execution +
+the scheduled retry; switching auto backup off is the exception, it cancels only what is waiting
+(CNTR-MODERNIZATION-004 v5, Rule 4b). A cancelled run reports a cancellation, not a failure. A stop
+by the system is not a cancel: the work runs again (CR-018). **Durability:** restore survives process death via WorkManager re-execution +
 durable checkpoint; the existing `smsExists`/`callLogExists` write-seam guards guarantee no
 duplicate rows.
 
@@ -481,7 +491,10 @@ These boundaries do NOT yet have an approved CNTR-* artifact. They must be resol
   so there is no flex behavior to lose. Net: no behavioral regression.
 - **Backoff cap semantics.** Firebase's `(30, 300)` is an explicit initial+max pair. WorkManager
   expresses initial backoff directly and caps internally at a much larger ceiling; the 300s cap is
-  re-imposed at the worker. Slightly more code, exact behavioral parity.
+  re-imposed at the worker, at the point where a run asks for a retry: a run whose retry would wait
+  longer ends as failed, and no start is refused (CR-018). Slightly more code. The delays up to the
+  cap equal the legacy ones; whether the legacy scheduler went on retrying at 300s or gave up was
+  not verified (BUG-030).
 - **Otto coupling deferred to DES-007.** This design routes worker progress through the new
   observable channel rather than ripping out Otto here, keeping MU-005 focused on the scheduler
   spine. Risk: temporary dual presence of observable + Otto until DES-007 lands; mitigated by the
@@ -497,7 +510,10 @@ These boundaries do NOT yet have an approved CNTR-* artifact. They must be resol
 | scijava removal breaks another consumer | Medium | Grep-confirm no remaining `firebase-jobdispatcher` consumer before removing the repo entry |
 | Content-URI debounce regresses (backs up on every SMS) | Medium | Reproduce the two-stage trigger→delayed-follow-up; INV-4 test asserts the debounce delay |
 | Misreading `(30,300)` as two strategies | Medium | Corrected in this design; INV-3 asserts initial=30s, cap=300s on one strategy |
-| A one-time entry under a periodic unique name blocks `UPDATE` (WorkManager rejects the change of work type) silently, because the returned `Operation` is not read; the regular backup is then gone until WorkManager prunes the entry | Medium | The boot path never enqueues a one-off under `REGULAR`; `scheduleRegular()` and the boot path re-register with `CANCEL_AND_REENQUEUE` when `UPDATE` fails; tests with a one-time entry in `ENQUEUED` and `CANCELLED` state (BUG-027 AC-3; CR-017) |
+| A one-time entry under a periodic unique name blocks `UPDATE` (WorkManager rejects the change of work type) silently, because the returned `Operation` is not read; the regular backup is then gone until WorkManager prunes the entry | Medium | The boot path never enqueues a one-off under `REGULAR`; `scheduleRegular()` and the boot path re-register with `CANCEL_AND_REENQUEUE` when `UPDATE` fails; tests with a one-time entry in `ENQUEUED` and in `CANCELLED` state (BUG-027 AC-3; CR-017) |
+| The `CANCEL_AND_REENQUEUE` fallback replaces a healthy periodic registration after a storage or scheduling error inside WorkManager; its period starts again and a running backup is stopped | Low | Accepted: no message is lost, and any failed `UPDATE` must be repaired (CNTR-MODERNIZATION-004 v5, Rule 4; CR-018) |
+| Stops by the system raise WorkManager's attempt count, so after four stops the first real mail failure of one-time work ends it without a retry | Low | Accepted (rulings 93 and 119): nothing confirmed is lost, and the next trigger continues above the watermark; no start is refused (CR-018) |
+| A waiting backup starts between the reading of its state and its cancellation at the switch-off, and is stopped | Low | Accepted: WorkManager offers no atomic form; the run ends as a cancellation and cannot start again (Rule 4b; CR-018) |
 
 ## Notes
 
@@ -514,4 +530,6 @@ sites — both flagged inline as "scope assumed — not verified" rather than as
 
 Amended 2026-11-21 by CR-015: the pre-API-24 content-trigger fallback is retired by the minSdk 24 floor (REQ-MODERNIZATION-015, CR-011) and ruled not a behavioural break of CNTR-MODERNIZATION-004 (now v3). The INV-4 validation row now specifies the API 24 assertion. The code branch and the test follow in story S1 of DES-MODERNIZATION-014. Lines in ADR-005-A that name API 14 to 22 and the "AlarmManager fallback driver" row of the legacy-mechanism table under "WorkManager + CoroutineWorker: four mechanisms collapse to one, flipped once" describe WorkManager's own scheduler choice and the old floor as history and are not edited.
 
-Amended 2026-11-21 by CR-017 (CNTR-MODERNIZATION-004 v4): (1) a regular schedule of "Never" (a non-positive interval) registers nothing and cancels `REGULAR`, and the `Trigger.NOW` mapping row is corrected (it applied only to the forced immediate job); (2) the boot path registers the regular periodic backup (`UPDATE`, fallback `CANCEL_AND_REENQUEUE`) instead of a one-time `REGULAR` backup, and the legacy-mechanism table, the lifetime row, the port table, the value-object rows and a new risk row say so; (3) `BackupTriggerWorker` is listed as a `@HiltWorker` (U-069) and the content-trigger observer as carrying no network constraint; (4) the SMS-received receiver is no longer described as an incoming path (product owner's decision, Record 20, ruling 56). The code reaches (1) and (2) with the story that fixes BUG-026 and BUG-027 and loses the receiver with the story of ruling 56; until then see the contract's "Code not yet at v4". The Design Validation rows for (1) and (2) name tests those stories add.
+Amended 2026-11-21 by CR-017 (CNTR-MODERNIZATION-004 v4): (1) a regular schedule of "Never" (a non-positive interval) registers nothing and cancels `REGULAR`, and the `Trigger.NOW` mapping row is corrected (it applied only to the forced immediate job); (2) the boot path registers the regular periodic backup (`UPDATE`, fallback `CANCEL_AND_REENQUEUE`) instead of a one-time `REGULAR` backup, and the legacy-mechanism table, the lifetime row, the port table, the value-object rows and a new risk row say so; (3) `BackupTriggerWorker` is listed as a `@HiltWorker` (U-069) and the content-trigger observer as carrying no network constraint; (4) the SMS-received receiver is no longer described as an incoming path (product owner's decision, Record 20, ruling 56). The code reaches (1) and (2) with the story that fixes BUG-026 and BUG-027 and loses the receiver with the story of ruling 56; until then see the contract's "Code not yet at v5" (named "Code not yet at v4" before CR-018). The Design Validation rows for (1) and (2) name tests those stories add.
+
+Amended 2026-12-22 by CR-018 (CNTR-MODERNIZATION-004 v5): (1) the 300s cap is applied where a run asks for a retry and never refuses a start (mapping row, INV-3 validation row, value object, trade-offs); story U-081 brings the code there; (2) switching auto backup off cancels waiting automatic backups and lets a running one finish (port block and table, a validation row, cancellation, risks); story U-083 brings the code there; (3) what a cancelled run reports (a validation row, cancellation), true in the code since story U-074; (4) `UPDATE` keeps the schedule of a registration only once it has run, and the fallback can replace a healthy registration (lifetime row, port table, value object, risks); (5) `observe()` is a stub, so "Observability validation" is not met. The branch-by-abstraction section, the parallel-run check and the component rows of `LegacyScheduler` and `CompositeScheduler` describe the migration; both classes are gone since the cutover. The operation `scheduleManual` (v2 of the contract) belongs to DES-MODERNIZATION-012 and is not listed in the tables of this design.

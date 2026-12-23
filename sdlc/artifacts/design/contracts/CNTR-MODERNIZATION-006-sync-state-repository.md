@@ -5,7 +5,8 @@ consumers: []
 related_requirements: []
 related_design_docs: []
 related_stories: []
-change_records: []
+change_records:
+  - CR-018
 id: CNTR-MODERNIZATION-006
 title: ''
 domain: modernization
@@ -41,7 +42,7 @@ DES-005's worker-publish story. It is binding on both producer and consumer side
 
 | Side | Role | Components (verified against source / design) |
 |------|------|-----------------------------------------------|
-| **Producer** | Publishes sync state and events into the repository | The backup/restore **engine**: `BackupWorker`/`RestoreWorker` (`CoroutineWorker`, DES-MODERNIZATION-005) once MU-005 lands; pre-MU-005 the `SmsBackupService`/`SmsRestoreService` (and their `BackupTask`/`RestoreTask`) routing through the Step-1 facade. Receivers (`App.onCreate`, `BackupBroadcastReceiver`, `SmsBroadcastReceiver`) publish one-shot events from non-coroutine contexts. |
+| **Producer** | Publishes sync state and events into the repository | The backup/restore **engine**: `BackupWorker`/`RestoreWorker` (`CoroutineWorker`, DES-MODERNIZATION-005) once MU-005 lands; pre-MU-005 the `SmsBackupService`/`SmsRestoreService` (and their `BackupTask`/`RestoreTask`) routing through the Step-1 facade. From non-coroutine contexts, one-shot events are published by the screens (`Dialogs`, `StatusPreference`, `MainActivity`, the settings fragments, the sign-in flow) and by one receiver, `PackageReplacedReceiver` (`AutoBackupSettingsChanged`); no other receiver publishes one (CR-018). |
 | **Consumer** | Collects state/events lifecycle-aware | The **presentation layer**: `MainViewModel` (`@HiltViewModel`), `StatusPreference`, `Dialogs`, and the `App`-relocated settings collector. Injected via Hilt per DES-MODERNIZATION-008 (`@Singleton`); held as a manual singleton in migration Steps 1–2 until MU-007 lands. |
 
 The repository is **application-scoped (`@Singleton`)**. There is exactly one instance per
