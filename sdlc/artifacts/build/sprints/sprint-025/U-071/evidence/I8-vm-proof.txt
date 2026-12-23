@@ -1,0 +1,9 @@
+configuration block unchanged: True
+removed-or-altered entries: 0
+added entries: 7
+added components: 4
+  group net.bytebuddy: 3
+  group org.mockito: 1
+proof-exit=0
+29	0	gradle/verification-metadata.xml
+components=969 artifacts=1778 trust=3 also-trust=0

@@ -1051,3 +1051,55 @@ Commit: `U-071 S2-I7: Robolectric 4.18.1`, 53 files listed; its id is recorded i
 - Not shown: the suite on Temurin 25 (first hosted CI run); a completed TLS 1.0 or 1.1 handshake (H-14).
 
 Next: I8 step 1 (a new session starts with 4.R; first `net` on `T-4.log` by name, then `base I7`)
+
+## Session E: S2-I8, S2-I9, S2-I10, S2-I11 (AC-13; ruling 138: no run with `--refresh-dependencies`)
+
+### Resume check (plan 4.R, 2026-12-23T06:28:06Z)
+
+- `work-exit=0`; HEAD `fb0ab950`, the newest story commit (I7) and equal to `LAST`; no commit since; nothing before `foreign-on-paths-end` or `porcelain-end`; `vm-clean-exit=0`; two `LOCAL ADDITION` lines; no probe; seven `APPLYING`
+  headings and seven `restored` lines; no Gradle process at all; index clean. All twelve tool blobs equal plan 4.0's list.
+- `lastrun` names `I7-probe.log`: `net=ok exit=0`, `last-run-net-exit=0`. By O-54 `net` was also given `T-4.log`, the newest raw log, by its name: `net=ok exit=1` (an injection run, meant to fail); `again` on it: `again=yes`.
+- `base I7`: `base-ok I7`; `I7-kclasses.txt` has 125 lines.
+- VER(`resume-version-e`) 06:28:21Z, 2 s, `exit=0`, `net=ok`: Gradle 9.9.2, the Daemon JVM line citing `gradle/gradle-daemon-jvm.properties`.
+
+### S2-I8: Mockito 5.24.0 (AC-13)
+
+I7 commit: `fb0ab950611c06e05ce3cb8f8f4bc2aacc364c86`.
+
+`net=ok` after every run. The writer log has no download line.
+
+| Step | Started | Duration | Result | Evidence |
+|------|---------|----------|--------|----------|
+| E8 | | | `mockito-core` 5.18.0 to 5.24.0; `app/build.gradle` `1 1` | `I8-checks.txt` |
+| VMP 1 | 06:28Z | | `rs-ok 1`, `vm-pristine-exit=0` | |
+| VMP 2, WP(8) | 06:28:48Z | 221 s | `exit=1`, only `:app:lintDebug` failed (33 errors, 18 filtered, as before); 881 tests, 0 failures; backgrounded (row D53), notice awaited | `I8-writer.txt` |
+| VMP 3, proof | | | configuration block unchanged; 0 removed or altered; 7 added in 4 components; `proof-exit=0`; `trust=3 also-trust=0`; numstat `29 0`; now 969 components, 1,778 artifacts | `I8-vm-proof.txt`, `I8-vm-added.txt` |
+| VMP 4a | | | `cold-meta-exit=0`; `missing=3`, `unread-new=0`: the three known gaps of I4 and I7; I8 adds none (row D112) | `I8-cold-meta.txt` |
+| VMP 5, ENF(8) | 06:32:49Z | 22 s | `exit=0` | `I8-enforced.txt` |
+| G(8) | 06:33:19Z | 198 s | `exit=0`; 881 tests, 0 failures, 0 errors, 2 skipped; 18 floors hold; backgrounded (row D53) | `I8-gates.txt`, `I8-warnings.txt`, EV-T, EV-B |
+
+**Group review (VMP 4).** Both groups are expected ones (row D30 not used): `org.mockito` (1), `mockito-core` 5.24.0, the raised component; `net.bytebuddy` (3), `byte-buddy` and `byte-buddy-agent` 1.17.7, named by its POM, and their parent (`.pom` only). `objenesis` stays
+3.3, which was on file.
+
+**Byte Buddy and Java 25 (row D76 not used).** Resolved version 1.17.7, as expected. Stated fact of the supplement, Q-9 (not read again here): Byte Buddy's release notes, version 1.17.5 of 30 March 2025, say that ASM was updated to 9.8 to support Java 25 (`https://github.com/raphw/byte-buddy/blob/master/release-notes.md`,
+fetched 2026-11-21); the Mockito 5.24.0 entry is silent on Java 25.
+
+**JEP 451 debt (nothing changed).** The plan's search in the gate log counts 0, because the test JVM's error output goes into the JUnit XML and not into Gradle's log. **The warning is there:** "Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the
+JDK" and "A Java agent has been loaded dynamically" stand in four of the 94 XML files of G(8), so the 0 in `I8-checks.txt` does not mean that the debt is gone.
+
+**Comparison with I7 (decides).**
+- Equal: kept names (both lists), `seeds-core` (`changed=0`), `usage-core`, R8 sections (`ALL EQUAL`), merged manifests (bytes too) and packaged ones, both APK entry lists and the `ENTRY` names, KSP list, cases, totals, javap 61, 61, 52, `services-pairs`; 27 manifest classes, `not-identity=0`, all ten
+  `rules` lines `OK`, `min_api: 24`; invariants, `so=0`, nine self-mapped classes, backup descriptor `4 4 2 2`. Against I0 only the differences accepted at I3 to I6.
+- **Coverage (D39, ruling 131):** `cov-diff-exit=0`, every total equal. `ROSE activity/MainViewModel` 48 to 52 of 110 and `activity/MainViewModel$observeBackupWork$1$1` 0 to 6 of 9; `LINE-GAINED` `MainViewModel.kt` `:203`-`:206`, `:209`, `:213`, `:246`, `:255`, `:256`, `:266`: the ten lines of the known alternation (2.6).
+  `activity` 198 of 1,008 (I0 198, lowest allowed 188; `bound-exit=0`). `worker` 10/10.
+- **Class inventory:** 437 classes, 125 compiled Kotlin classes, `new 0, gone 0`, `inventory-exit=0`.
+- **Compiler warnings (ruling 141):** 31 in WP(8), 31 in WP(7) (main debug 2, main release 2, unit tests 27); no `NEW-WARNING`, no `GONE-WARNING`; `kwarn-exit=0`. No line of `I8-kotlin-warnings.txt` names `coroutineContext` (searched separately, count 0).
+- `I8-warnings.txt` (Gradle, plugins, javac): I7's lines apart from a temporary file's number and the order of two lint lines. No error-class item.
+- Record only: `I8-r8.txt` equals I7's line for line (dex counts, both baseline-profile hashes); APK sizes and mapping lines equal; only the release APK's hash differs.
+- The release classpath was not reported: the plan has no DEP run at I8 to I11. The equal release APK entry list, seeds, R8 sections and dex counts show no trace of a change; I14's DEP is the direct check.
+
+**Must hold (AC-13):** gates green: yes. One component changed: yes. All comparison cells equal: yes. No test file changed; the authoritative count with `--untracked` is 881. No fallback.
+
+Commit: `U-071 S2-I8: Mockito 5.24.0`, 37 files listed; its id is recorded in the next entry.
+
+Next: I9 step 1

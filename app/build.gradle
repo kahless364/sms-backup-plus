@@ -160,7 +160,7 @@ dependencies {
     testImplementation 'org.robolectric:robolectric:4.18.1' // U-060: ASM 9.8 reads Java 25 class files. U-068: no test is configured below the minSdk of 24.
     testImplementation "com.google.truth:truth:1.4.4"
     // mockito-all (fat-jar, 2015) replaced with mockito-core 5.x (AC-3)
-    testImplementation 'org.mockito:mockito-core:5.18.0' // U-060: bundles ByteBuddy 1.17.5 (Java 25)
+    testImplementation 'org.mockito:mockito-core:5.24.0' // U-060: bundles ByteBuddy 1.17.5 (Java 25)
     // byte-buddy and objenesis pulled transitively by mockito-core 5.x
 
     testAnnotationProcessor 'com.google.auto.service:auto-service:1.0'

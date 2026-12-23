@@ -1,0 +1,5 @@
+MISSING guava-parent-33.6.0-jre.pom of com.google.guava:guava-parent:33.6.0-jre (named by com.google.guava:guava:33.6.0-jre)
+MISSING guava-parent-33.7.2-jre.pom of com.google.guava:guava-parent:33.7.2-jre (named by com.google.guava:guava:33.7.2-jre)
+MISSING bc-jdk18on-bom-1.86.2.pom of org.bouncycastle:bc-jdk18on-bom:1.86.2 (named by org.robolectric:robolectric:4.18.1)
+new-components=4 unread-new=0
+components=969 poms-read=689 poms-not-in-cache=282 missing=3
