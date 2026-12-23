@@ -1,0 +1,126 @@
+merged-debug.xml vs I0 exit=1
+382	382
+merged-debug.xml vs I11 exit=0
+merged-release.xml vs I0 exit=1
+381	381
+merged-release.xml vs I11 exit=0
+kept-names.txt vs I0 exit=0
+kept-names.txt vs I11 exit=0
+kept-names-all.txt vs I0 exit=0
+kept-names-all.txt vs I11 exit=0
+seeds-core.txt vs I0 exit=1
+9	0
+seeds-core.txt vs I11 exit=0
+usage-core.txt vs I0 exit=1
+12	72
+usage-core.txt vs I11 exit=0
+apk-entries-debug.txt vs I0 exit=1
+1	0
+apk-entries-debug.txt vs I11 exit=0
+apk-entries-release.txt vs I0 exit=1
+3	2
+apk-entries-release.txt vs I11 exit=0
+javap.txt vs I0 exit=0
+javap.txt vs I11 exit=0
+ksp-files.txt vs I0 exit=0
+ksp-files.txt vs I11 exit=0
+cases.txt vs I0 exit=0
+cases.txt vs I11 exit=0
+jacoco-inventory.json vs I0 exit=1
+18	18
+jacoco-inventory.json vs I11 exit=1
+6	6
+jacoco-classes.txt vs I0 exit=1
+25	5
+jacoco-classes.txt vs I11 exit=1
+15	0
+manifest-debug(norm) vs I0 exit=0
+manifest-debug(norm) vs I11 exit=0
+manifest-release(norm) vs I0 exit=0
+manifest-release(norm) vs I11 exit=0
+bytes=different text=equal cr=382/0 lines=383/383
+merged-debug(text) vs I0 exit=0
+bytes=equal text=equal cr=0/0 lines=383/383
+merged-debug(text) vs I11 exit=0
+bytes=different text=equal cr=381/0 lines=382/382
+merged-release(text) vs I0 exit=0
+bytes=equal text=equal cr=0/0 lines=382/382
+merged-release(text) vs I11 exit=0
+coverage vs I11:
+NEW NOCOUNTER com/zegoggles/smssync/activity/MainActivity$2 - -> -
+NEW NOCOUNTER com/zegoggles/smssync/activity/MainViewModel$WhenMappings - -> -
+NEW NOCOUNTER com/zegoggles/smssync/activity/StatusPreference$1 - -> -
+NEW NOCOUNTER com/zegoggles/smssync/mail/HeaderGenerator$1 - -> -
+NEW NOCOUNTER com/zegoggles/smssync/mail/MessageConverter$1 - -> -
+NEW NOCOUNTER com/zegoggles/smssync/mail/MessageGenerator$1 - -> -
+NEW NOCOUNTER com/zegoggles/smssync/mail/PersonRecord$1 - -> -
+NEW NOCOUNTER com/zegoggles/smssync/preferences/AuthPreferences$1 - -> -
+NEW NOCOUNTER com/zegoggles/smssync/scheduler/WorkManagerScheduler$WhenMappings - -> -
+NEW NOCOUNTER com/zegoggles/smssync/service/BackupQueryBuilder$1 - -> -
+NEW NOCOUNTER com/zegoggles/smssync/service/BinaryCellProvider$query$1$1$1 - -> -
+NEW NOCOUNTER com/zegoggles/smssync/service/ProviderDouble$WhenMappings - -> -
+NEW NOCOUNTER com/zegoggles/smssync/service/RestoreWorker$WhenMappings - -> -
+NEW NOCOUNTER com/zegoggles/smssync/service/state/RestoreState$1 - -> -
+NEW NOCOUNTER com/zegoggles/smssync/service/state/State$1 - -> -
+coverage-not-accepted=15
+cov-diff-exit=1
+totals vs I0 exit=0
+totals vs I11 exit=0
+debug fgs=1 init=0 bbr-exported=1 bbr-action=1 minsdk=1 merged-minsdk=1
+release fgs=1 init=0 bbr-exported=1 bbr-action=1 minsdk=1 merged-minsdk=1
+entries=537 so=0 dex=23 entries=517 so=0 dex=1
+9
+seeds-diff vs I11:
+changed=0 not-accepted=0
+seeds-diff-exit=0
+services-pairs vs I0 exit=0
+services-pairs vs I11 exit=0
+ENTRY java.nio.charset.spi.CharsetProvider = java.nio.charset.spi.CharsetProvider (unmapped)
+ENTRY wh = kotlinx.coroutines.CoroutineExceptionHandler
+ENTRY x20 = kotlinx.coroutines.internal.MainDispatcherFactory
+I11 manifest-classes-in-mapping=27 not-identity=0 # min_api: 24
+I12 manifest-classes-in-mapping=27 not-identity=0 # min_api: 24
+configuration-norm vs I11:
+ALL EQUAL
+configuration-norm vs I0:
+TRAILING-BLANKS lib:appcompat/proguard.txt 0 -> 1
+TRAILING-BLANKS lib:hilt-android/proguard.txt 0 -> 1
+TRAILING-BLANKS lib:hilt-work/proguard.txt 0 -> 1
+TRAILING-BLANKS lib:lifecycle-runtime/proguard.txt 0 -> 1
+ALL EQUAL
+backup exclude=4 sharedpref=4 credentials=2 pinned=2
+A7 checks vs I11:
+NEW-CLASS REFUSED (not a name of the compiler pattern; not among the new compiled Kotlin classes) com/zegoggles/smssync/activity/MainActivity$2
+NEW-CLASS REFUSED (not a name of the compiler pattern; not among the new compiled Kotlin classes) com/zegoggles/smssync/activity/MainViewModel$WhenMappings
+NEW-CLASS REFUSED (not a name of the compiler pattern; not among the new compiled Kotlin classes) com/zegoggles/smssync/activity/StatusPreference$1
+NEW-CLASS REFUSED (not a name of the compiler pattern; not among the new compiled Kotlin classes) com/zegoggles/smssync/mail/HeaderGenerator$1
+NEW-CLASS REFUSED (not a name of the compiler pattern; not among the new compiled Kotlin classes) com/zegoggles/smssync/mail/MessageConverter$1
+NEW-CLASS REFUSED (not a name of the compiler pattern; not among the new compiled Kotlin classes) com/zegoggles/smssync/mail/MessageGenerator$1
+NEW-CLASS REFUSED (not a name of the compiler pattern; not among the new compiled Kotlin classes) com/zegoggles/smssync/mail/PersonRecord$1
+NEW-CLASS REFUSED (not a name of the compiler pattern; not among the new compiled Kotlin classes) com/zegoggles/smssync/preferences/AuthPreferences$1
+NEW-CLASS REFUSED (not a name of the compiler pattern; not among the new compiled Kotlin classes) com/zegoggles/smssync/scheduler/WorkManagerScheduler$WhenMappings
+NEW-CLASS REFUSED (not a name of the compiler pattern; not among the new compiled Kotlin classes) com/zegoggles/smssync/service/BackupQueryBuilder$1
+NEW-CLASS REFUSED (not a name of the compiler pattern; not among the new compiled Kotlin classes) com/zegoggles/smssync/service/BinaryCellProvider$query$1$1$1
+NEW-CLASS REFUSED (not a name of the compiler pattern; not among the new compiled Kotlin classes) com/zegoggles/smssync/service/ProviderDouble$WhenMappings
+NEW-CLASS REFUSED (not a name of the compiler pattern; not among the new compiled Kotlin classes) com/zegoggles/smssync/service/RestoreWorker$WhenMappings
+NEW-CLASS REFUSED (not a name of the compiler pattern; not among the new compiled Kotlin classes) com/zegoggles/smssync/service/state/RestoreState$1
+NEW-CLASS REFUSED (not a name of the compiler pattern; not among the new compiled Kotlin classes) com/zegoggles/smssync/service/state/State$1
+classes 437 -> 452, compiled Kotlin classes 125 -> 125, new 15, gone 0
+STOP new class: com/zegoggles/smssync/activity/MainActivity$2
+STOP new class: com/zegoggles/smssync/activity/MainViewModel$WhenMappings
+STOP new class: com/zegoggles/smssync/activity/StatusPreference$1
+STOP new class: com/zegoggles/smssync/mail/HeaderGenerator$1
+STOP new class: com/zegoggles/smssync/mail/MessageConverter$1
+STOP new class: com/zegoggles/smssync/mail/MessageGenerator$1
+STOP new class: com/zegoggles/smssync/mail/PersonRecord$1
+STOP new class: com/zegoggles/smssync/preferences/AuthPreferences$1
+STOP new class: com/zegoggles/smssync/scheduler/WorkManagerScheduler$WhenMappings
+STOP new class: com/zegoggles/smssync/service/BackupQueryBuilder$1
+STOP new class: com/zegoggles/smssync/service/BinaryCellProvider$query$1$1$1
+STOP new class: com/zegoggles/smssync/service/ProviderDouble$WhenMappings
+STOP new class: com/zegoggles/smssync/service/RestoreWorker$WhenMappings
+STOP new class: com/zegoggles/smssync/service/state/RestoreState$1
+STOP new class: com/zegoggles/smssync/service/state/State$1
+inventory-exit=1
+activity covered: I0=198 now=198 lowest=188
+bound-exit=0

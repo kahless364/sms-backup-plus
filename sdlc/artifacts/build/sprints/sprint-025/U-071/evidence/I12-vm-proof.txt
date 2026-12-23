@@ -1,0 +1,9 @@
+configuration block unchanged: True
+removed-or-altered entries: 0
+added entries: 10
+added components: 6
+  group org.jacoco: 5
+  group org.ow2.asm: 1
+proof-exit=0
+42	0	gradle/verification-metadata.xml
+components=993 artifacts=1814 trust=3 also-trust=0

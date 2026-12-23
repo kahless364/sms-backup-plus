@@ -1291,3 +1291,163 @@ Commit: `U-071 S2-I11: auto-service 1.1.1`, 37 files listed, 36 staged; its id i
 - For the final pass (row D112): `guava-parent-33.6.0-jre.pom` (I4) and `guava-parent-33.7.2-jre.pom` (I7).
 
 Next: I12 step 1 (a new session starts with 4.R; first `net "$(lastrun)"` and `base I11`)
+
+## Session F: S2-I12 (stopped); S2-I13 not started (ruling 138: no run with `--refresh-dependencies`)
+
+### Resume check (plan 4.R, 2026-12-23T07:11:32Z)
+
+- `work-exit=0`; HEAD `9c5eb2db`, the newest story commit (I11) and equal to `LAST`; no commit since; nothing before `foreign-on-paths-end` or `porcelain-end`; `vm-clean-exit=0`; two `LOCAL ADDITION` lines; no probe; seven `APPLYING`
+  headings and seven `restored` lines; no Gradle process at all; index clean. All twelve tool blobs equal plan 4.0's list.
+- `net "$(lastrun)"` on `I11-gates.log`: `net=ok exit=0`, `last-run-net-exit=0`; `again` on it: `again=yes`. `base I11`: `base-ok I11`; `I11-kclasses.txt` has 125 lines.
+- VER(`resume-version-f`) 07:12:03Z, 4 s, `exit=0`, `net=ok`: Gradle 9.9.2, the Daemon JVM line citing `gradle/gradle-daemon-jvm.properties`.
+
+I11 commit: `9c5eb2db134c02042fef9ed13ebed662fe493397`.
+
+### S2-I12: JaCoCo 0.8.16 (AC-14; D8) — STOPPED at step 2 by row D79 (with D39, D40); no commit
+
+`net=ok` after every run. WP(12) fetched JaCoCo's files (cache dates 07:16Z).
+
+| Step | Started | Duration | Result | Evidence |
+|------|---------|----------|--------|----------|
+| 1 E12 | | | `toolVersion` 0.8.14 to 0.8.16; `app/build.gradle` `1 1` | `I12-checks.txt` |
+| VMP 1 | 07:12Z | | `rs-ok 1`, `vm-pristine-exit=0` | |
+| VMP 2, WP(12) | 07:12:31Z | 249 s | `exit=1`, only `:app:lintDebug` failed (33 errors, 18 filtered, as before); 881 tests, 0 failures; backgrounded (row D53), notice awaited | `I12-writer.txt` |
+| VMP 3, proof | | | configuration block unchanged; 0 removed or altered; 10 added in 6 components; `proof-exit=0`; `trust=3 also-trust=0`; numstat `42 0`; now 993 components, 1,814 artifacts | `I12-vm-proof.txt`, `I12-vm-added.txt` |
+| VMP 4a | | | `cold-meta-exit=0`; `missing=2`, `unread-new=0`: the two known gaps of I4 and I7; I12 adds none (row D112) | `I12-cold-meta.txt` |
+| VMP 5, ENF(12) | 07:17:04Z | 12 s | `exit=0` | `I12-enforced.txt` |
+| G(12) | 07:17:22Z | 173 s | `exit=0`; 881 tests, 0 failures, 0 errors, 2 skipped; 18 floors hold; ended in the foreground | `I12-gates.txt`, `I12-warnings.txt`, EV-T, EV-B |
+| CMP(12), CMX(12), CK(12) | 07:20Z | | **`cov-diff-exit=1`, `inventory-exit=1`** | `I12-compare.txt`, `I12-kotlin-warnings.txt`, `I12-checks.txt` |
+| 2 checks | 07:21Z | | **`class-counts-equal False`, `class-names-equal-exit=1`: row D79, stop**; `unsupported-major=0` (row D81 not used) | `I12-checks.txt` |
+
+Not run: L(12) (step 3), CM(12), and all of I13. `ci.yml` is untouched.
+
+**Group review (VMP 4).** Both groups are expected ones (row D30 not used): `org.jacoco` (5), `org.jacoco.core`, `.agent`, `.ant`, `.report` 0.8.16 and their parent `.build` (`.pom` only), the raised component; `org.ow2.asm` (1), `asm-bom` 9.11.1 (`.pom` only), imported by `org.jacoco.build` 0.8.16. ASM 9.11.1
+itself was on file since I7.
+
+**What fired.** 437 classes in the report at I11, 452 at I12: 15 new, none gone. All are `NOCOUNTER`: in the XML each is an empty class element without any counter or method.
+
+| Package | Classes, I11 to I12 | New classes |
+|---------|---------------------|-------------|
+| `activity` | +3 | `MainActivity$2`, `MainViewModel$WhenMappings`, `StatusPreference$1` |
+| `mail` | +4 | `HeaderGenerator$1`, `MessageConverter$1`, `MessageGenerator$1`, `PersonRecord$1` |
+| `preferences` | +1 | `AuthPreferences$1` |
+| `scheduler` | +1 | `WorkManagerScheduler$WhenMappings` |
+| `service` | +4 | `BackupQueryBuilder$1`, `RestoreWorker$WhenMappings`; in test fixtures `BinaryCellProvider$query$1$1$1`, `ProviderDouble$WhenMappings` |
+| `service.state` | +2 | `RestoreState$1`, `State$1` |
+
+**Why it stops.** AC-14 and step 2 ask for an inventory equal to I11's; D79 and D40 name an inventory change at I12 as a stop; ruling 140's exception covers I5 and I6 only. No row accepts it, so the decision is not the developer's.
+
+**Diagnosis (read-only, from the two reports, the class files and the two JaCoCo jars; not a passed check).**
+- *Established:* the classes are not new in the build. The compiled Kotlin class set is identical (125, `kclasses-equal-exit=0`) and no source changed. Under the build's class filter exactly these 15 classes carry the compiler's `ACC_SYNTHETIC` flag: all 15 are in the new report, none was in the old. Fourteen are switch
+  tables for enums (`$SwitchMap…`, `$EnumSwitchMapping…`), one is a lambda class of a test fixture.
+- *Established, the cause:* `Analyzer.analyzeClass` in `org.jacoco.core` 0.8.14 returns at once for a synthetic class (`getAccess() & 0x1000`). In 0.8.16 that test is gone, and a new filter, `SyntheticClassFilter`, ignores all instructions of such a class instead. The class is therefore visited and listed, with nothing to count.
+- *Consequence:* the change can add only empty entries. The supplement's Q-11 does not mention it; it lists no filter change.
+- 0.8.16 also adds `KotlinExposeBoxedFilter` and `KotlinJvmStaticFilter`. They show no effect here: no total of any counter kind changed in any class.
+
+**Coverage against I11.** `I12-coverage.txt` equals `I11-coverage.txt` byte for byte, so before and after are the same in every row. No `TOTAL`, `FELL`, `ROSE`, `LINE-LOST` or `LINE-GONE` entry.
+
+| Package | Covered/total, I11 = I12 | Ratio | Floor | Spare |
+|---------|--------------------------|-------|-------|-------|
+| root | 17/29 | 0.5862 | 0.50 | 2 |
+| `activity` | 198/1008 | 0.1964 | 0.10 | 97 |
+| `activity.auth` | 0/135 | 0 | 0.00 | 0 |
+| `activity.events` | 0/8 | 0 | 0.00 | 0 |
+| `activity.fragments` | 58/472 | 0.1229 | 0.10 | 10 |
+| `auth` | 185/235 | 0.7872 | 0.70 | 20 |
+| `calendar` | 37/50 | 0.7400 | 0.70 | 2 |
+| **`compat`** | 19/71 | 0.2676 | 0.20 | 4 |
+| `contacts` | 43/53 | 0.8113 | 0.70 | 5 |
+| `di` | 3/29 | 0.1034 | 0.03 | 2 |
+| `mail` | 600/746 | 0.8043 | 0.70 | 77 |
+| `mail.transport` | 241/287 | 0.8397 | 0.70 | 40 |
+| `preferences` | 448/547 | 0.8190 | 0.65 | 92 |
+| `receiver` | 40/58 | 0.6897 | 0.50 | 11 |
+| `scheduler` | 137/185 | 0.7405 | 0.60 | 26 |
+| `service` | 1152/1316 | 0.8754 | 0.70 | 230 |
+| `service.exception` | 15/19 | 0.7895 | 0.70 | 1 |
+| `service.state` | 116/122 | 0.9508 | 0.70 | 30 |
+| `tasks` | 0/20 | 0 | 0.00 | 0 |
+| `utils` | 30/199 | 0.1508 | 0.10 | 10 |
+| **`worker`** | 10/10 | 1.0000 | 0.90 | 1 |
+
+`activity` 198 (I0 198, lowest allowed 188; `bound-exit=0`). `worker` still counts no generated class (N9 holds; row D60 not used).
+
+**One class changed in counters the plan does not compare.** Read from the full XML, all counter kinds of all 437 common classes are equal but one: `service/WorkerLogsKt`, a helper of the unit tests (`app/src/test/…/service/WorkerLogs.kt:15`), instructions 33 to 31 of 35 and branches 7 to 5 of 8; its lines stay 3 of 3 and all its totals are
+equal. It read 33 and 7 in every earlier report (I0 to I11). *Inferred, not shown:* a coincidence of timing and not JaCoCo. The two lost branches are the "true" side of the `startsWith` test, which runs only if the credential migration's background thread writes its warning inside a test's window; the
+file's own comment says that this can happen at any moment. A further gate run would show whether it comes back. No row reads branches, and the floors count lines.
+
+**Everything else in CMP(12) and CMX(12) holds against I11.**
+- Equal: kept names (both lists), `seeds-core` (`changed=0`), `usage-core`, R8 sections (`ALL EQUAL`), merged manifests (bytes too) and packaged ones, both APK entry lists and the `ENTRY` names, KSP list, cases, totals, javap 61, 61, 52, `services-pairs`; 27 manifest classes, `not-identity=0`, `rules-exit=0`, `min_api: 24`; invariants,
+  `so=0`, nine self-mapped classes, backup descriptor `4 4 2 2`. Against I0 only the differences accepted at I3 to I6. `I12-r8.txt` equals I11's; only the release APK's hash differs.
+- **Compiler warnings (ruling 141):** 31 in WP(12), 31 in WP(11) (main debug 2, main release 2, unit tests 27); no `NEW-WARNING`, no `GONE-WARNING`; `kwarn-exit=0`. No line of `I12-kotlin-warnings.txt` names `coroutineContext` (searched separately, count 0).
+- `I12-warnings.txt`: I11's lines apart from a temporary file's number and the order of two lint lines. No error-class item. CK as expected; count with `--untracked` 881.
+
+### Hand-over state of session F (stopped)
+
+- Commits: none; index clean. Row D79 orders no restore, so I12 is left in the tree, uncommitted: `app/build.gradle` (blob `91ab782a…`, E12 only), `gradle/verification-metadata.xml` (`db096eea…`; **not equal to HEAD**), this log and 34 `I12-` evidence files (all pass `scan.py`). To discard: `rs app/build.gradle gradle/verification-metadata.xml`.
+- For a state check at the resumption: SHA-256 over the `sha256sum` list of the 34 `I12-` files (as in 4.R's `evidence` line) `f30c8f7c48dd7d1a…`; the release `mapping.txt` `3bc75e994b0e5a12…`; `app/build` holds G(12)'s outputs. The newest raw log is `I12-gates.log` (`net=ok exit=0`). `base I12`: `base-ok I12`.
+- No probe, no build in progress. In the tree: Gradle 9.9.2, KSP 2.3.14, AGP 9.5.2, Hilt 2.60.1, Kotlin 2.4.21, androidx.hilt 1.4.0, Robolectric 4.18.1, Mockito 5.24.0, Truth 1.4.5, GreenMail 2.1.15, auto-service 1.1.1, JaCoCo 0.8.16. At HEAD: the same with JaCoCo 0.8.14.
+- Rows fired: D53 (once), D112, D79 with D39 and D40 (stop). Fallbacks: none. The lock-file rule (ruling 118) was not needed. Gradle runs of session F: 4 (VER, WP, ENF, G).
+- Substitutions: the plan's blocks run from scripts generated from the committed `plan.md` of `9c5eb2db`.
+- Needed: a decision on the 15 classes, that is, how AC-14's "class inventory equals the I11 inventory for every package" is read. If they are accepted, WP(12), ENF(12) and G(12) need not run again: L(12), this log's entry and CM(12) are left. I14 compares with I12, so its inventory check is not affected.
+- For the final pass (row D112): `guava-parent-33.6.0-jre.pom` (I4) and `guava-parent-33.7.2-jre.pom` (I7).
+
+Next: I12 step 2, after the orchestrator's decision on the 15 new classes (row D79); then I12 step 3 (L(12))
+
+## Session F, resumed (ruling 154)
+
+### Resume check (2026-12-23T07:25:52Z)
+
+- HEAD `9c5eb2db`, no commit since; the porcelain list shows only the two build files with the blobs named above, so `vm-clean-exit=1`, as left; index clean; no probe; no Gradle process. The 34 `I12-` files still hash to `f30c8f7c…`, the release `mapping.txt` is `3bc75e99…`, both APKs under `app/build` equal `I12-apk.txt`.
+- `net "$(lastrun)"` on `I12-gates.log`: `net=ok exit=0`. `base I11`: `base-ok I11`; `base I12`: `base-ok I12`. No VER run was made: the wrapper was shown at the start of the session and is unchanged.
+
+### S2-I12, second part: JaCoCo 0.8.16 (AC-14)
+
+**Ruling 154:** the 15 classes of row D79 are accepted. AC-14's "class inventory equals the I11 inventory for every package" is read for this increment as: the classes that carry a counter are the same as at I11, and every class listed in addition meets five conditions. A class with a counter that appears, or a class that disappears, stays a
+stop at every increment. **From I13 on the inventory to compare against is I12's (452 classes).**
+
+`class-counts-equal False`, `class-names-equal-exit=1` and `inventory-exit=1` (with `cov-diff-exit=1`) stand in the evidence as printed: **accepted by ruling 154**. No tool, expected value or row was changed.
+
+**Conditions 1 and 2, class by class** (output appended to `I12-checks.txt`). The flags are the access flags in the header of the class file itself, read from the class folder the report reads; `0x1000` is `ACC_SYNTHETIC`. The counters are all `counter` elements, of any kind, at or below the class's element in the XML report.
+
+| Class (`com/zegoggles/smssync/…`) | Class folder | Access flags | Counters | Methods listed |
+|-----------------------------------|--------------|--------------|----------|----------------|
+| `activity/MainActivity$2` | javac | `0x1020`, synthetic | 0 | 0 |
+| `activity/MainViewModel$WhenMappings` | Kotlin | `0x1031`, synthetic | 0 | 0 |
+| `activity/StatusPreference$1` | javac | `0x1020`, synthetic | 0 | 0 |
+| `mail/HeaderGenerator$1` | javac | `0x1020`, synthetic | 0 | 0 |
+| `mail/MessageConverter$1` | javac | `0x1020`, synthetic | 0 | 0 |
+| `mail/MessageGenerator$1` | javac | `0x1020`, synthetic | 0 | 0 |
+| `mail/PersonRecord$1` | javac | `0x1020`, synthetic | 0 | 0 |
+| `preferences/AuthPreferences$1` | javac | `0x1020`, synthetic | 0 | 0 |
+| `scheduler/WorkManagerScheduler$WhenMappings` | Kotlin | `0x1031`, synthetic | 0 | 0 |
+| `service/BackupQueryBuilder$1` | javac | `0x1020`, synthetic | 0 | 0 |
+| `service/BinaryCellProvider$query$1$1$1` | unit tests (`asm`) | `0x1030`, synthetic | 0 | 0 |
+| `service/ProviderDouble$WhenMappings` | unit tests (`asm`) | `0x1031`, synthetic | 0 | 0 |
+| `service/RestoreWorker$WhenMappings` | Kotlin | `0x1031`, synthetic | 0 | 0 |
+| `service/state/RestoreState$1` | javac | `0x1020`, synthetic | 0 | 0 |
+| `service/state/State$1` | javac | `0x1020`, synthetic | 0 | 0 |
+
+The classes that carry any counter: 331 at I11, 331 at I12, the same names.
+
+**Condition 3, the compiled class set.** *Shown:* the 125 Kotlin main classes are the same (`kotlin-class-set-equal-exit=0`). No list of I11's Java class files was kept, so they are shown through the APKs: the debug APK, whose code is not shrunk, is byte-identical to I11's, and so is the release dex. The debug APK holds all 13 app classes of the
+table, so they were there at I11. *Not shown directly:* the unit-test classes, which are in no APK. For the two fixture classes it follows only from the unchanged test sources and the unchanged compiler.
+
+**Condition 4.** `git diff --stat HEAD -- app/src` and the porcelain list for `app/src` are empty; no class is gone (`gone=0`).
+
+**Condition 5.** `coverage-file-equal-exit=0`: `I12-coverage.txt` is byte-identical to I11's; `below=0`, 18 floors hold.
+
+**Observation, not a check (no row reads branches):** the test helper `WorkerLogsKt` reads 5 of 8 covered branches, where every report from I0 to I11 reads 7; its lines are unchanged. Cause inferred (test timing), not tested.
+
+| Step | Started | Duration | Result | Evidence |
+|------|---------|----------|--------|----------|
+| 3 L(12) | 07:26:13Z | 64 s | `exit=1` (pre-existing), `net=ok`: 33 errors, 18 filtered, 8 baseline entries not found, as at I0; `lint-errors was=33 now=33 exit=1`, no `lint-new-id` line | `I12-lint.txt`, `I12-lint-ids.txt` |
+
+**Lint rule ids (AC-18 (e), row D113: recorded, no stop).** Errors: `UnusedResources` 18, `LogTagMismatch` 4, `CheckResult` 2, `CustomX509TrustManager` 2, `TrustAllX509TrustManager` 2, `AndroidGradlePluginVersion` 1, `ObsoleteLintCustomCheck` 1, `StaticFieldLeak` 1, `UseKtx` 1, `UseRequiresApi` 1; hints: `LintBaseline` 1,
+`LintBaselineFixed` 1. Equal to I3 in every line. Against I0 only the two differences accepted by ruling 134: `ObsoleteLintCustomCheck` 0 to 1 (new) and `UseKtx` 2 to 1. `app/lint.xml` and `app/lint-baseline.xml` are unchanged.
+
+**Must hold (AC-14):** gates green: yes. Inventory equal to I11 as ruling 154 reads it: yes. Every package at or above its floor: yes. Class-root guard unchanged and passed: yes. No fallback, no forced change. The comment at `:212` is corrected in I14.
+
+Commit: `U-071 S2-I12: JaCoCo 0.8.16`, 39 files listed; its id is recorded in the next entry.
+
+Next: I13 step 1

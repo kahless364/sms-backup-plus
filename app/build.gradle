@@ -209,7 +209,7 @@ tasks.withType(JavaCompile) {
 // ---------------------------------------------------------------------------
 
 jacoco {
-    toolVersion = "0.8.14" // U-060: first release with official Java 25 support
+    toolVersion = "0.8.16" // U-060: first release with official Java 25 support
 }
 
 // U-060 (AC-9): single source of truth for JaCoCo class roots; paths are AGP/KGP internals and

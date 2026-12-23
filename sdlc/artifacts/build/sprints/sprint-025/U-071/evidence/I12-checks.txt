@@ -1,0 +1,32 @@
+1	1	app/build.gradle
+-    toolVersion = "0.8.14" // U-060: first release with official Java 25 support
++    toolVersion = "0.8.16" // U-060: first release with official Java 25 support
+must-not-change-end
+test-porcelain-end
+probe-present-exit=1
+class-counts-equal False
+class-names-equal-exit=1
+unsupported-major=0
+ruling 154, conditions 1 to 5:
+OK   activity/MainActivity$2 javac:0x1020 ACC_SYNTHETIC counters=0 methods=0 in-debug-apk=True
+OK   activity/MainViewModel$WhenMappings kotlin:0x1031 ACC_SYNTHETIC counters=0 methods=0 in-debug-apk=True
+OK   activity/StatusPreference$1 javac:0x1020 ACC_SYNTHETIC counters=0 methods=0 in-debug-apk=True
+OK   mail/HeaderGenerator$1 javac:0x1020 ACC_SYNTHETIC counters=0 methods=0 in-debug-apk=True
+OK   mail/MessageConverter$1 javac:0x1020 ACC_SYNTHETIC counters=0 methods=0 in-debug-apk=True
+OK   mail/MessageGenerator$1 javac:0x1020 ACC_SYNTHETIC counters=0 methods=0 in-debug-apk=True
+OK   mail/PersonRecord$1 javac:0x1020 ACC_SYNTHETIC counters=0 methods=0 in-debug-apk=True
+OK   preferences/AuthPreferences$1 javac:0x1020 ACC_SYNTHETIC counters=0 methods=0 in-debug-apk=True
+OK   scheduler/WorkManagerScheduler$WhenMappings kotlin:0x1031 ACC_SYNTHETIC counters=0 methods=0 in-debug-apk=True
+OK   service/BackupQueryBuilder$1 javac:0x1020 ACC_SYNTHETIC counters=0 methods=0 in-debug-apk=True
+OK   service/BinaryCellProvider$query$1$1$1 asm:0x1030 ACC_SYNTHETIC counters=0 methods=0 in-debug-apk=False
+OK   service/ProviderDouble$WhenMappings asm:0x1031 ACC_SYNTHETIC counters=0 methods=0 in-debug-apk=False
+OK   service/RestoreWorker$WhenMappings kotlin:0x1031 ACC_SYNTHETIC counters=0 methods=0 in-debug-apk=True
+OK   service/state/RestoreState$1 javac:0x1020 ACC_SYNTHETIC counters=0 methods=0 in-debug-apk=True
+OK   service/state/State$1 javac:0x1020 ACC_SYNTHETIC counters=0 methods=0 in-debug-apk=True
+new=15 ok=15 gone=0
+classes with any counter: I11=331 I12=331 equal=True
+kotlin-class-set-equal-exit=0 lines=125
+debug-apk-byte-equal-exit=0
+release-dex-byte-equal-exit=0
+app-src-end
+coverage-file-equal-exit=0 below=0
