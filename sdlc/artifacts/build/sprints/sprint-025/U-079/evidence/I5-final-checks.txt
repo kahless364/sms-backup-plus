@@ -1,0 +1,53 @@
+ok  E1-old found=0 expected=0 app/src/main/java/com/zegoggles/smssync/preferences/SmsBackupWindow.java
+ok  E1-new found=1 expected=1 app/src/main/java/com/zegoggles/smssync/preferences/SmsBackupWindow.java
+ok  E2-old found=0 expected=0 app/src/main/java/com/zegoggles/smssync/preferences/SmsBackupWindow.java
+ok  E2-new found=1 expected=1 app/src/main/java/com/zegoggles/smssync/preferences/SmsBackupWindow.java
+ok  M-B1..4 found=1 expected=1 app/src/main/java/com/zegoggles/smssync/preferences/SmsBackupWindow.java
+ok  M-B5 found=1 expected=1 app/src/main/java/com/zegoggles/smssync/preferences/SmsBackupWindow.java
+ok  M-B6 found=1 expected=1 app/src/main/java/com/zegoggles/smssync/preferences/SmsBackupWindow.java
+ok  M-B7 found=1 expected=1 app/src/main/java/com/zegoggles/smssync/mail/MessageConverter.java
+ok  CONV-catch found=1 expected=1 app/src/main/java/com/zegoggles/smssync/mail/MessageConverter.java
+ok  KEY-window found=2 expected=2 app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java
+ok  KEY-forward found=1 expected=1 app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java
+ok  KEY-seed found=1 expected=1 app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java
+ok  KEY-prefs found=2 expected=2 app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
+ok  KEY-restore found=1 expected=1 app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
+ok  M-L11 found=1 expected=1 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  M-L20 found=1 expected=1 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  M-L22 found=1 expected=1 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  BW-reason found=1 expected=1 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  FX-double found=1 expected=1 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt
+ok  FX-ids found=1 expected=1 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt
+ok  FX-message found=1 expected=1 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt
+ok  FX-register found=1 expected=1 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt
+ok  FX-harness found=1 expected=1 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt
+ok  FX-backup found=1 expected=1 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt
+ok  FX-contacts found=1 expected=1 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt
+ok  exists=True expected=True app/src/test/java/com/zegoggles/smssync/service/SmsBinaryColumnFixtures.kt
+ok  exists=True expected=True app/src/test/java/com/zegoggles/smssync/service/SmsBinaryColumnTest.kt
+RESULT mode=fixed mismatches=0
+text-exit=0
+sha-exit=0
+5b2679bfc4ee671d630a796b3e8ee6bbc5e0d6ea
+a9c0c6285883d30a8ae4c8f24753bf7dea496225
+df8de29494084c704277d3b04e1dc00729a604c4
+ M app/src/main/java/com/zegoggles/smssync/preferences/SmsBackupWindow.java
+?? app/src/test/java/com/zegoggles/smssync/service/SmsBinaryColumnFixtures.kt
+?? app/src/test/java/com/zegoggles/smssync/service/SmsBinaryColumnTest.kt
+warning: in the working copy of 'app/src/main/java/com/zegoggles/smssync/preferences/SmsBackupWindow.java', LF will be replaced by CRLF the next time Git touches it
+app/src/main/java/com/zegoggles/smssync/preferences/SmsBackupWindow.java
+tests-unchanged-exit=0
+warning: in the working copy of 'app/src/main/java/com/zegoggles/smssync/preferences/SmsBackupWindow.java', LF will be replaced by CRLF the next time Git touches it
+new-log-exit=1
+build-design-files-begin
+build-design-files-end
+code-commits-end
+worker-unchanged-exit=0
+881
+app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java:117:                    final String entry = SmsBackupWindow.entryOf(row);
+app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java:137:        final String entry = SmsBackupWindow.entryOf(row);
+app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java:192:        final String entry = SmsBackupWindow.entryOf(values);
+app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java:91:                if (!isRecorded(before, SmsBackupWindow.entryOf(window))) lateBefore++;
+app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java:110:            if (isRecorded(record, SmsBackupWindow.entryOf(window))) {
+app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java:126:                if (entriesAbove > 0 && isRecorded(record, SmsBackupWindow.entryOf(forward))) continue;
+app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java:166:                final String entry = SmsBackupWindow.entryOf(cursor);

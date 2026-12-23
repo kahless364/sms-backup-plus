@@ -1,0 +1,8 @@
+FAIL ac3c_entryAboveTheWatermark_binaryRowsUploadedOnce [com.google.common.truth.AssertionErrorWithFacts] com.google.common.truth.AssertionErrorWithFacts: expected to be empty / but was: [SMS 3, SMS 4]
+FAIL ac4_firstRun_binaryAddress_uploadedWithTheBlobText [com.google.common.truth.AssertionErrorWithFacts] com.google.common.truth.AssertionErrorWithFacts: missing (1)   : 1700000060000|[BLOB]|text beside a binary address / unexpected (1): 1700000060000|[BINARY]|text beside a binary address / --- / expecte
+FAIL ac1_binaryBody_laterBackupsSucceed_rowUploadedOnce [com.google.common.truth.AssertionErrorWithFacts] com.google.common.truth.AssertionErrorWithFacts: unexpected (1): SMS 2 / --- / expected      : [SMS 4, MMS 1, CALLLOG 1] / but was       : [SMS 2, SMS 4, MMS 1, CALLLOG 1]
+FAIL ac1_binaryAddress_laterBackupsSucceed_rowUploadedOnce [com.google.common.truth.AssertionErrorWithFacts] com.google.common.truth.AssertionErrorWithFacts: unexpected (1): SMS 2 / --- / expected      : [SMS 4, MMS 1, CALLLOG 1] / but was       : [SMS 2, SMS 4, MMS 1, CALLLOG 1]
+FAIL ac3d_binaryRowsVisibleLate_uploadedOnce [com.google.common.truth.AssertionErrorWithFacts] com.google.common.truth.AssertionErrorWithFacts: missing (2)   : 1699992800000|+15550100002|[BLOB], 1699996400000|[BLOB]|text beside a binary address / unexpected (2): 1699992800000|+15550100002|[BINA
+FAIL ac4_firstRun_binaryBody_uploadedWithTheBlobText [com.google.common.truth.AssertionErrorWithFacts] com.google.common.truth.AssertionErrorWithFacts: missing (1)   : 1700000060000|+15550100002|[BLOB] / unexpected (1): 1700000060000|+15550100002|[BINARY] / --- / expected      : [1700000000000|+1555020
+RESULT run=M-B7 cases=17 failed=6 expected=6 matches
+cases-exit=0

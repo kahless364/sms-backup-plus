@@ -2,6 +2,7 @@ package com.zegoggles.smssync.preferences;
 
 import android.content.ContentValues;
 import android.database.Cursor;
+import android.database.sqlite.SQLiteException;
 import android.provider.Telephony;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -109,7 +110,14 @@ public final class SmsBackupWindow {
             @Override
             public String get(String column) {
                 final int index = row.getColumnIndex(column);
-                return index < 0 || row.isNull(index) ? null : row.getString(index);
+                try {
+                    return index < 0 || row.isNull(index) ? null : row.getString(index);
+                } catch (SQLiteException e) {
+                    // U-079: a binary (BLOB) value cannot be read as text. This must be the text
+                    // MessageConverter.getMessageMap puts in the converted row: the key stored after
+                    // the upload is made from that row, and only an equal key stops a second upload.
+                    return "[BLOB]";
+                }
             }
         });
     }

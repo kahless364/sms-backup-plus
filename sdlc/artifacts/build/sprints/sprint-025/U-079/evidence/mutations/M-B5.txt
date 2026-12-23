@@ -1,0 +1,3 @@
+FAIL ac7_anotherException_isNotAbsorbed [java.lang.AssertionError] java.lang.AssertionError: expected java.lang.IllegalStateException to be thrown, but nothing was thrown
+RESULT run=M-B5 cases=17 failed=1 expected=1 matches
+cases-exit=0

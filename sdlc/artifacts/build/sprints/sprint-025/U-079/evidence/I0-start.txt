@@ -1,0 +1,58 @@
+2026-12-23T01:08:21Z
+50480439d9100969c765666f1f1e279cf7b4766c
+plan-head-ancestor-exit=0
+fa01fd7a U-074: a cancelled or system-stopped backup or restore is no longer reported as a failure (BUG-024)
+818ebb06 U-080: the 200-backup record-size test runs on in-memory preferences (98 s -> 5 s)
+e38da720 U-075: automatic backups no longer ask for the foreground, so they run when the app is off screen (BUG-029)
+sdlc/artifacts/build/sprints/sprint-025/U-074-cancelled-run-is-not-reported-as-a-failure.md:3:status: done
+sdlc/artifacts/build/sprints/sprint-024/U-080-record-size-test-runs-on-in-memory-preferences.md:3:status: done
+porcelain-end
+ok  E1-old found=1 expected=1 app/src/main/java/com/zegoggles/smssync/preferences/SmsBackupWindow.java
+ok  E1-new found=0 expected=0 app/src/main/java/com/zegoggles/smssync/preferences/SmsBackupWindow.java
+ok  E2-old found=1 expected=1 app/src/main/java/com/zegoggles/smssync/preferences/SmsBackupWindow.java
+ok  E2-new found=0 expected=0 app/src/main/java/com/zegoggles/smssync/preferences/SmsBackupWindow.java
+ok  M-B1..4 found=0 expected=0 app/src/main/java/com/zegoggles/smssync/preferences/SmsBackupWindow.java
+ok  M-B5 found=0 expected=0 app/src/main/java/com/zegoggles/smssync/preferences/SmsBackupWindow.java
+ok  M-B6 found=0 expected=0 app/src/main/java/com/zegoggles/smssync/preferences/SmsBackupWindow.java
+ok  M-B7 found=1 expected=1 app/src/main/java/com/zegoggles/smssync/mail/MessageConverter.java
+ok  CONV-catch found=1 expected=1 app/src/main/java/com/zegoggles/smssync/mail/MessageConverter.java
+ok  KEY-window found=2 expected=2 app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java
+ok  KEY-forward found=1 expected=1 app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java
+ok  KEY-seed found=1 expected=1 app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java
+ok  KEY-prefs found=2 expected=2 app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
+ok  KEY-restore found=1 expected=1 app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
+ok  M-L11 found=1 expected=1 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  M-L20 found=1 expected=1 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  M-L22 found=1 expected=1 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  BW-reason found=1 expected=1 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  FX-double found=1 expected=1 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt
+ok  FX-ids found=1 expected=1 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt
+ok  FX-message found=1 expected=1 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt
+ok  FX-register found=1 expected=1 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt
+ok  FX-harness found=1 expected=1 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt
+ok  FX-backup found=1 expected=1 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt
+ok  FX-contacts found=1 expected=1 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt
+ok  exists=False expected=False app/src/test/java/com/zegoggles/smssync/service/SmsBinaryColumnFixtures.kt
+ok  exists=False expected=False app/src/test/java/com/zegoggles/smssync/service/SmsBinaryColumnTest.kt
+RESULT mode=start mismatches=0
+text-exit=0
+c48dcc5b0d386c5d803e3a7a2f1bb30077032f6a
+b5c6a75bf213483036e82e71c2a112f551d0bbb9
+523c77a11577ca976ac4c7f2f0896372c883092d
+i/lf    w/crlf  attr/                 	app/src/main/java/com/zegoggles/smssync/mail/MessageConverter.java
+i/lf    w/lf    attr/                 	app/src/main/java/com/zegoggles/smssync/preferences/SmsBackupWindow.java
+HEAD:app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java:117:                    final String entry = SmsBackupWindow.entryOf(row);
+HEAD:app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java:137:        final String entry = SmsBackupWindow.entryOf(row);
+HEAD:app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java:192:        final String entry = SmsBackupWindow.entryOf(values);
+HEAD:app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java:91:                if (!isRecorded(before, SmsBackupWindow.entryOf(window))) lateBefore++;
+HEAD:app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java:110:            if (isRecorded(record, SmsBackupWindow.entryOf(window))) {
+HEAD:app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java:126:                if (entriesAbove > 0 && isRecorded(record, SmsBackupWindow.entryOf(forward))) continue;
+HEAD:app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java:166:                final String entry = SmsBackupWindow.entryOf(cursor);
+864
+1
+1
+1
+Picked up JAVA_TOOL_OPTIONS:  -Djava.nio.channels.spi.SelectorProvider=sun.nio.ch.WindowsSelectorProvider -Djdk.net.unixdomain.tmpdir=/nonexistent
+No Gradle daemons are running.
+
+Only Daemons for the current Gradle version are displayed. For more on this, please refer to https://docs.gradle.org/9.5.1/userguide/gradle_daemon.html#sec:status in the Gradle documentation.

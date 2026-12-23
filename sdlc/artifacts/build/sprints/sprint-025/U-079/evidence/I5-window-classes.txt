@@ -1,0 +1,6 @@
+CLASS com.zegoggles.smssync.preferences.SmsBackupWindow covered=56 missed=4
+CLASS com.zegoggles.smssync.preferences.SmsBackupWindow$1 covered=3 missed=0
+CLASS com.zegoggles.smssync.preferences.SmsBackupWindow$2 covered=2 missed=0
+CLASS com.zegoggles.smssync.preferences.SmsBackupWindow$3 covered=5 missed=0
+CLASS com.zegoggles.smssync.preferences.SmsBackupWindow$4 covered=2 missed=0
+CLASS com.zegoggles.smssync.preferences.SmsBackupWindow$Row covered=0 missed=0

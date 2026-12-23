@@ -1,0 +1,11 @@
+FAIL ac3a_upgradeSeeding_binaryRowsNotUploaded_newSmsUploaded [com.google.common.truth.AssertionErrorWithFacts] com.google.common.truth.AssertionErrorWithFacts: failure reason / expected: null / but was : fixture: BLOB read as text
+FAIL ac3c_entryAboveTheWatermark_binaryRowsUploadedOnce [com.google.common.truth.AssertionErrorWithFacts] com.google.common.truth.AssertionErrorWithFacts: failure reason / expected: null / but was : fixture: BLOB read as text
+FAIL ac6_binaryDate_noKey [android.database.sqlite.SQLiteException] android.database.sqlite.SQLiteException: fixture: BLOB read as text
+FAIL ac1_binaryAddress_laterBackupsSucceed_rowUploadedOnce [com.google.common.truth.AssertionErrorWithFacts] com.google.common.truth.AssertionErrorWithFacts: failure reason / expected: null / but was : fixture: BLOB read as text
+FAIL ac3d_binaryRowsVisibleLate_uploadedOnce [com.google.common.truth.AssertionErrorWithFacts] com.google.common.truth.AssertionErrorWithFacts: failure reason / expected: null / but was : fixture: BLOB read as text
+FAIL ac3b_skip_binaryRowsNotUploaded_laterSmsUploaded [com.google.common.truth.AssertionErrorWithFacts] com.google.common.truth.AssertionErrorWithFacts: failure reason / expected: null / but was : fixture: BLOB read as text
+FAIL ac5b_binaryCells_sameKeyAsTheConvertedRow [android.database.sqlite.SQLiteException] android.database.sqlite.SQLiteException: fixture: BLOB read as text
+FAIL ac2_binaryAddress_rejectedRow_laterRun_recordedAndTheRestUploaded [com.google.common.truth.AssertionErrorWithFacts] com.google.common.truth.AssertionErrorWithFacts: failure reason / expected: null / but was : fixture: BLOB read as text
+FAIL ac2_binaryAddress_rejectedRow_firstRun_recordedAndTheRestUploaded [com.google.common.truth.AssertionErrorWithFacts] com.google.common.truth.AssertionErrorWithFacts: failure reason / expected: null / but was : fixture: BLOB read as text
+RESULT run=M-B3 cases=17 failed=9 expected=9 matches
+cases-exit=0
