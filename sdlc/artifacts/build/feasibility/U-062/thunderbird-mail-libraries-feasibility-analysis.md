@@ -3028,3 +3028,17 @@ Recorder: Orchestrator.
 | 163 | U-072, the local CI-parity run (the plan's A1-R1) | The criterion names `--continue`; the hosted workflow has none, and the previous story asks for a run without it | Made without the flag, from a clean tree, for both commands; if something is red, one more run with it | Solution Architect | Not applicable |
 
 Recorder: Orchestrator.
+
+### Record 54 — 2026-12-23 (story U-071: the comment-only commit, QA, the launch check stopped; first part of the checksum comparison)
+
+**Story U-071.** The commit "I14 fix" is made (`1093dc21`, 19 files, comments only): its own full gate is green (881 tests, 0 failures, 2 skipped), coverage and the class inventory are unchanged, and the debug APK is byte-identical to the previous commit's. QA validated everything verifiable before the complete pass: 23 of 24 acceptance criteria and the first three integration criteria met; AC-17 (b) with the cold-cache proof and the launch check open; its own two gate runs passed with the same 881 cases as at the start, and its own failure injection against the repaired TLS tests failed exactly the 18 expected cases. QA explained the release APK's changing hash (it contains the commit id; two builds of one commit gave the same hash). When QA wrote its results the framework set the story and the sprint plan to done, although two criteria are open; both files were restored to their committed state.
+
+**The launch check (IC-4) stopped at its pre-check.** On the virtual device the app's setting for third-party integration is on, where the check requires it off and says to stop and ask the owner. Nothing was installed, no setting was changed, and the device was shut down. A slip by the orchestrator: the pre-check and the following commands were sent in one batch, so one start of the app's main screen (a warm start of the build already installed; no backup, no crash in the log) ran before the pre-check's result was read. Whether the setting was switched on during the device check of 2026-12-22 and not restored cannot be established from the committed evidence. The owner is asked.
+
+**The independent comparison of the added checksums, first part.** All 346 entries added since the story's start are in the local dependency cache with matching SHA-256 (none removed or altered against the start). The 104 served by Google's repository were compared with the SHA-256 that repository publishes: 104 match. The 242 served by Maven Central follow after the complete pass.
+
+| # | Subject | Question | Ruling | On whose recommendation | To reverse it |
+|---|---------|----------|--------|-------------------------|---------------|
+| 164 | U-071, unstable coverage of five lines in the `preferences` package (QA's finding Q-1) | Two runs of the same tree covered 443 and 448 lines there; the five lines are in `CredentialMigrationGate.java` (157, 164, 165, 172, 173); cause probably thread timing in its test, not proven; the floor is far away (0.65 against about 0.81). The complete pass's coverage comparison has a noise exception for the `activity` package only and would stop | For the complete pass: a difference limited to exactly these five lines of that file, in either direction, is recorded with the tool's output and its exit code and accepted; any other line, any other file, a floor not held or a class that appears or disappears remains a stop. The timing-dependent test is added to the hand-overs as a debt | QA Analyst; orchestrator | Not applicable |
+
+Recorder: Orchestrator.
