@@ -24,19 +24,19 @@ tags:
   - account
   - settings
 id: BUG-033
-title: Disconnecting the mail account switches auto backup off without telling the scheduler, so the registered automatic backups stay until the next app start
+title: Disconnecting the mail account switches auto backup off without telling the scheduler, so the registered automatic backups stay until a setting is next changed or the app is updated
 domain: build
 origin: code-review
 updated_at: '2026-12-23T00:40:10.582Z'
 ---
 
-# BUG-033: Disconnecting the mail account switches auto backup off without telling the scheduler, so the registered automatic backups stay until the next app start
+# BUG-033: Disconnecting the mail account switches auto backup off without telling the scheduler, so the registered automatic backups stay until a setting is next changed or the app is updated
 
 ## Description
 
 When the user disconnects the mail account, the settings screen clears the login data and switches the "Auto backup" preference off with `setChecked(false)` (`app/src/main/java/com/zegoggles/smssync/activity/fragments/MainSettings.java:80-85` at commit `d0791f9e`, method `onAccountRemoved()`). The scheduler is told about a change of that preference only through the preference's change listener (`SMSBackupPreferenceFragment.java:31-50`: `setOnPreferenceChangeListener` posts the event `AutoBackupSettingsChanged`, and `App.java:279-290` answers it with `rescheduleJobs()`). `setChecked` stores the value and does not call the change listener; the listener runs only when the user taps the preference (the preference library's behaviour, recalled, not read in its source for this record).
 
-So after a disconnect the stored value says "off", but nothing is cancelled: the regular backup, a waiting incoming backup and the content trigger stay registered, and the boot receiver stays enabled, until the app's process starts again and reads the preference.
+So after a disconnect the stored value says "off", but nothing is cancelled: the regular backup, a waiting incoming backup and the content trigger stay registered, and the boot receiver stays enabled, until the settings event is next handled, that is, until the user next changes a setting that emits it (or grants the call-log permission in the settings) or an app update is installed (`PackageReplacedReceiver`); starting the process or opening the main screen does not emit it (corrected 2026-12-22 from the reading made for change record CR-018).
 
 Found by the Requirements Analyst while writing story U-083 (2026-12-22), by reading the code. Not observed on a device.
 
@@ -52,7 +52,7 @@ Disconnecting the account cancels the automatic backups the app has registered, 
 
 ## Actual Behavior
 
-They stay registered until the next app start. A run that starts in that time has no login data; what it then does (fails at login, or ends because auto backup is off once story U-083's check at the start of a run exists) is not verified.
+They stay registered until the settings event is next handled (a setting changed by the user, the call-log permission granted in the settings, or an app update). A run that starts in that time has no login data; what it then does (fails at login, or ends because auto backup is off once story U-083's check at the start of a run exists) is not verified.
 
 ## Evidence
 
@@ -112,5 +112,5 @@ Not done beyond the Description.
 
 ## Notes
 
-- Severity low: the user has just disconnected the account, a run without login data uploads nothing, and the next app start corrects the registrations.
+- Severity low: the user has just disconnected the account, a run without login data uploads nothing, and the next settings change or app update corrects the registrations.
 - Placement: after story U-083; it can share a story with other small scheduler items.

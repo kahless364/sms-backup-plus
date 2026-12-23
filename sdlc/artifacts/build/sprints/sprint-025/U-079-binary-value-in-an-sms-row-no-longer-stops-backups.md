@@ -1,6 +1,6 @@
 ---
 type: story
-status: in-progress
+status: done
 sprint: '025'
 artifact_type: user-story
 priority: medium
@@ -36,8 +36,9 @@ title: An SMS row with a binary value in its address or body no longer stops eve
 pipeline: ''
 domain: modernization
 requirement_source: bug:BUG-031
-updated_at: '2026-12-22T22:51:59.500Z'
-current_build_phase: implementation
+updated_at: '2026-12-23T01:30:00.348Z'
+resolution: done
+updated_date: 2026-12-23
 ---
 
 # U-079: An SMS Row With a Binary Value in Its Address or Body No Longer Stops Every Backup; the Row Is Backed Up Once With the Text "[BLOB]", as Before Story U-070
@@ -234,8 +235,30 @@ None. No port, scheduler, preference key or stored format changes.
 - **Downloads:** where the plan's row D14 (a) lists "a download" as a stop, ruling 81 prevails: a re-download that Gradle's verification accepts is not a stop; a verification failure always is.
 - **The failing-first run of the new database test:** the developer confirms that its recorded failure shows the database's message about converting a binary value, not another exception of the same type from an earlier line of the test (plan review, observation A1-O-2).
 
+**Build record (2026-12-22; from `sdlc/artifacts/build/sprints/sprint-025/U-079/implementation-log.md`).**
+
+- Start commit `50480439` (the close of story U-074); implementation commit `9d4e48bf`. 864 tests at the start, 881 at the commit (17 added, none changed or deleted). Gate: 881 tests, 0 failures, 0 errors, 2 skipped, as at the start.
+- **Failing at the start:** 13 of the 17 new tests, exactly the planned set; the four guards passed. The test on a real binary value in an in-memory database failed with the database's own message ("Unable to convert BLOB to string"), raised at the test's last assertion after the earlier ones had passed.
+- **The fix** is the planned one: one production file (`preferences/SmsBackupWindow.java`, +9/-1); the reader catches the database's exception for one cell and returns the text `[BLOB]`; it logs nothing. The new catch is fully covered.
+- **All seven failure injections** were detected with exactly the planned failing sets (13, 10, 9, 10, 1, 1, 6). No decision row fired; the lock-file rule was not needed.
+- **Coverage:** `preferences` 448/547 (81.9 %; production files alone 424/523); `service` 1152/1316 (87.5 %; production files alone 750/839, 89.4 %, unchanged: the story changes no production file there).
+- **Not verified:** the behaviour on a real phone, across a process boundary, with a vendor's SMS provider, or at a test level other than 29. The device check was not run: not reachable without another app (AC-16).
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
+
+**Closed 2026-12-22.**
+
+| Gate | Verdict | Report | Findings |
+|------|---------|--------|----------|
+| Code review | PASS | `sdlc/artifacts/build/sprints/sprint-025/U-079/review-code.md` | No Critical, High or Medium. Catching the database's exception is right, and the message converter reads the same cell as `[BLOB]`, so key and uploaded message agree. W-1: the database test checks the new reader, not the converter. W-2 (derived, not run): with a per-run limit, several rows that share a key above the watermark can keep later SMS from being selected at all |
+| Security review | PASS | `sdlc/artifacts/build/sprints/sprint-025/U-079/review-security.md` | None above information. A crafted row needs write access to the SMS provider, which only the SMS app has; nothing but the constant `[BLOB]` reaches the mail, the headers or the log |
+| QA | PASS | `sdlc/artifacts/build/sprints/sprint-025/U-079/qa-results.md` | 15 of 16 acceptance criteria and both integration criteria; AC-16 (device) not applicable as the story words it. QA repeated two injections with the planned failing sets. F-1: the same point as code review W-2. F-2: no test runs the converter on a real binary cell |
+
+**Hand-overs recorded at close (orchestrator; decision appendix, Record 35):**
+
+- **The accepted limitation is wider than stated above when a per-run limit is set** (code review W-2, QA F-1; read from the code, not run): rows that share one key and lie above the watermark are selected and rejected on every run; if they fill the per-run limit, later SMS are never selected. It needs several SMS with the same millisecond, the same other field and binary content, and a per-run limit; it comes from story U-070's selection, not from this fix. Carried as item 10 of BUG-031, for story U-084.
+- **A test that runs the message converter on a real binary cell** (code review W-1, QA F-2) goes with the same story.
+- **BUG-031 stays open:** its item 1 is fixed by this story; items 2 to 10 are stories U-082 and U-084.
 
 ## Notes
 

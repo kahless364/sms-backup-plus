@@ -246,6 +246,8 @@ None. No port, scheduler, preference key or stored format changes.
 ## Implementation Notes
 <!-- Added by agents during build -->
 
+**Orchestrator note, 2026-12-22 (decision appendix, Record 35, ruling 124): this story also carries item 10 of BUG-031** (added after this story was written; `sdlc/artifacts/stories/BUG-031-late-visible-sms-robustness-findings-of-the-u-070-reviews.md`): with a per-run limit, rows above the watermark that share a key already in the record are selected and rejected on every run and can keep later SMS from being selected. The plan establishes it by a failing test first (a per-run limit of 1 and two such rows), decides the fix with item 8 (the selection and the two reads of the record), and adds one test that runs the message converter on a real binary cell from an in-memory database, as story U-079's database test does for the key reader. If the plan finds that item 10 makes the story too large for two sessions, it says so as a scope concern before the build.
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
 
