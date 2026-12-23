@@ -1103,3 +1103,46 @@ JDK" and "A Java agent has been loaded dynamically" stand in four of the 94 XML 
 Commit: `U-071 S2-I8: Mockito 5.24.0`, 37 files listed; its id is recorded in the next entry.
 
 Next: I9 step 1
+
+### S2-I9: Truth 1.4.5 (AC-13)
+
+I8 commit: `e4fe1917694306baa1cccd8facc9b5d78f42df8d` (37 files staged).
+
+- Before the edit, 06:38Z: `base-ok I8`; the class list `I8-kclasses.txt` has 125 lines.
+- **Correction to the I8 entry:** "The writer log has no download line" does not mean that nothing was fetched. In this form Gradle prints no download lines. By the dates in the Gradle module cache WP(8) fetched the POM of `mockito-core` 5.24.0 (06:29:18Z; the jar was there from another project), and WP(9) fetched Truth's two POMs
+  and jar and the `guava` 33.4.3-android metadata (06:39Z). `net=ok` in both runs. I7's sentence "Nothing was downloaded" rests on more: it also compared the cache.
+
+`net=ok` after every run.
+
+| Step | Started | Duration | Result | Evidence |
+|------|---------|----------|--------|----------|
+| E9 | | | `truth` 1.4.4 to 1.4.5, double quotes kept; `app/build.gradle` `1 1` | `I9-checks.txt` |
+| VMP 1 | 06:38Z | | `rs-ok 1`, `vm-pristine-exit=0` | |
+| VMP 2, WP(9) | 06:38:45Z | 187 s | `exit=1`, only `:app:lintDebug` failed (33 errors, 18 filtered, as before); 881 tests, 0 failures; backgrounded (row D53), notice awaited | `I9-writer.txt` |
+| VMP 3, proof | | | configuration block unchanged; 0 removed or altered; 7 added in 6 components; `proof-exit=0`; `trust=3 also-trust=0`; numstat `33 0`; now 975 components, 1,785 artifacts | `I9-vm-proof.txt`, `I9-vm-added.txt` |
+| VMP 4a | | | `cold-meta-exit=0`; `missing=3`, `unread-new=0`: the three known gaps of I4 and I7; I9 adds none (row D112) | `I9-cold-meta.txt` |
+| VMP 5, ENF(9) | 06:42:14Z | 15 s | `exit=0` | `I9-enforced.txt` |
+| G(9) | 06:42:41Z | 167 s | `exit=0`; 881 tests, 0 failures, 0 errors, 2 skipped; 18 floors hold; ended in the foreground | `I9-gates.txt`, `I9-warnings.txt`, EV-T, EV-B |
+
+**Group review (VMP 4).** All three groups are expected ones (row D30 not used). The only code artifact is `truth-1.4.5.jar`.
+
+| Group | Added | Belongs to |
+|-------|-------|-----------|
+| `com.google.truth` (2) | `truth` 1.4.5; `truth-parent` 1.4.5 (`.pom` only) | the raised component |
+| `com.google.guava` (2) | `guava` 33.4.3-android (`.module` only), `guava-parent` 33.4.3-android (`.pom` only) | named by `truth`; no jar is recorded, because the test classpath already resolves a newer `guava` (33.7.2-jre at DEP(7)) |
+| `com.google.errorprone` (2) | `error_prone_annotations` and `error_prone_parent` 2.41.0 (`.pom` only) | named by `truth-parent` 1.4.5; the same reason |
+
+**Comparison with I8 (decides).**
+- All 19 `vs I8` comparisons read `exit=0`, the raw coverage files included: kept names (both lists), `seeds-core` (`changed=0`), `usage-core`, R8 sections (`ALL EQUAL`), merged and packaged manifests, both APK entry lists and the `ENTRY` names, KSP list, cases, totals, javap 61, 61, 52, `services-pairs`; 27 manifest
+  classes, `not-identity=0`, `rules-exit=0`, `min_api: 24`; invariants, `so=0`, nine self-mapped classes, backup descriptor `4 4 2 2`. Against I0 only the differences accepted at I3 to I6.
+- **Coverage (D39, ruling 131):** `cov-diff-exit=0` with no line printed: equal class by class and line by line. `activity` 198 of 1,008 (lowest allowed 188; `bound-exit=0`). `worker` 10/10.
+- **Class inventory:** 437 classes, 125 compiled Kotlin classes, `new 0, gone 0`, `inventory-exit=0`.
+- **Compiler warnings (ruling 141):** 31 in WP(9), 31 in WP(8) (main debug 2, main release 2, unit tests 27); no `NEW-WARNING`, no `GONE-WARNING`; `kwarn-exit=0`. No line of `I9-kotlin-warnings.txt` names `coroutineContext` (searched separately, count 0).
+- `I9-warnings.txt`: I8's lines apart from a temporary file's number. No error-class item.
+- Record only: `I9-r8.txt` equals I8's line for line; APK sizes and mapping lines equal; only the release APK's hash differs. No DEP run is planned here (as at I8).
+
+**Must hold (AC-13):** gates green: yes. One component changed: yes. All comparison cells equal: yes. No test file changed; count with `--untracked` 881. No fallback.
+
+Commit: `U-071 S2-I9: Truth 1.4.5`, 37 files listed; its id is recorded in the next entry.
+
+Next: I10 step 1

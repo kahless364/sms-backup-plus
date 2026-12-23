@@ -1,0 +1,6 @@
+1	1	app/build.gradle
+-    testImplementation "com.google.truth:truth:1.4.4"
++    testImplementation "com.google.truth:truth:1.4.5"
+must-not-change-end
+test-porcelain-end
+probe-present-exit=1

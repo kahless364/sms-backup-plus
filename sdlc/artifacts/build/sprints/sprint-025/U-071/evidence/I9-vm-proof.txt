@@ -1,0 +1,10 @@
+configuration block unchanged: True
+removed-or-altered entries: 0
+added entries: 7
+added components: 6
+  group com.google.errorprone: 2
+  group com.google.guava: 2
+  group com.google.truth: 2
+proof-exit=0
+33	0	gradle/verification-metadata.xml
+components=975 artifacts=1785 trust=3 also-trust=0

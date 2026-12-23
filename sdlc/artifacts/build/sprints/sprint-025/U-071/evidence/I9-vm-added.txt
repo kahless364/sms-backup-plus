@@ -1,0 +1,6 @@
+com.google.errorprone:error_prone_annotations:2.41.0
+com.google.errorprone:error_prone_parent:2.41.0
+com.google.guava:guava:33.4.3-android
+com.google.guava:guava-parent:33.4.3-android
+com.google.truth:truth:1.4.5
+com.google.truth:truth-parent:1.4.5
