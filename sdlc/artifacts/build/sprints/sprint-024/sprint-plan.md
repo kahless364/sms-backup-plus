@@ -1,10 +1,10 @@
 ---
-status: active
+status: completed
 artifact_type: sprint-plan
 execution_mode: parallel
 id: sprint-024
 sprint: '024'
-updated_at: '2026-11-21T10:00:40.510Z'
+updated_at: '2026-12-23T00:03:44.404Z'
 ---
 
 # Sprint Plan: Sprint 024
@@ -29,7 +29,7 @@ Sprint 024 does not start until sprint 023 is completed (U-067, the fix for BUG-
 | U-069 | Make the content-trigger worker start the incoming backup through the scheduler's scheduleIncoming(), and give the worker its first tests | - | developer | sonnet | (unassigned) | U-067 (sprint 023), U-068 | done | high |
 | U-070 | Back up an SMS that becomes visible after later messages were backed up, exactly once, with a 6-hour look-back and a local upload record | - | developer | sonnet | (unassigned) | U-067 (sprint 023), U-069 | done | high |
 | U-075 | Run automatic backups as ordinary background work so that they succeed when the app is off screen, keep the foreground notification only for backups and restores started from the screen, and let a refused foreground start continue instead of failing the run | - | developer | sonnet | (unassigned) | U-070 | done | high |
-| U-080 | Make the 200-backup record-size test cheaper by giving its backups preferences held in memory, keeping the 200 backups of 50 SMS through the real worker and proving the test still fails without pruning (test code only) | - | developer | sonnet | (unassigned) | U-075 (order) | in-progress | medium |
+| U-080 | Make the 200-backup record-size test cheaper by giving its backups preferences held in memory, keeping the 200 backups of 50 SMS through the real worker and proving the test still fails without pruning (test code only) | - | developer | sonnet | (unassigned) | U-075 (order) | done | medium |
 
 ## Execution Waves
 

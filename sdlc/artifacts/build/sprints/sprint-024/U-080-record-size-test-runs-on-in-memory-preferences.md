@@ -1,6 +1,6 @@
 ---
 type: story
-status: in-progress
+status: done
 sprint: '024'
 artifact_type: user-story
 priority: medium
@@ -30,8 +30,9 @@ title: Make the 200-backup record-size test cheaper by giving its backups prefer
 pipeline: ''
 domain: modernization
 requirement_source: improvement:u-070-slow-record-size-test
-updated_at: '2026-12-22T22:51:59.476Z'
-current_build_phase: implementation
+updated_at: '2026-12-23T00:03:44.318Z'
+resolution: done
+updated_date: 2026-12-23
 ---
 
 # U-080: Run the Record-Size Test on In-Memory Preferences
@@ -127,8 +128,24 @@ None.
 - **After any stop** (the measurement does not confirm the cause; the limit is exceeded; an injection is not detected): the developer returns both test files to the start state and proves it by hash, leaves the measurement record, and reports. Story U-074 must be able to start on a clean tree.
 - **`unzip` and `zipinfo` are not on this machine** (ruling 100); no step of the plan needs them.
 
+**Build record (2026-12-22; from `sdlc/artifacts/build/sprints/sprint-024/U-080/implementation-log.md`).**
+
+- Start commit `aaefb4e8` (the close of story U-075); implementation commit `818ebb06`. 845 tests at both; gate 845 tests, 0 failures, 0 errors, 2 skipped at both.
+- **The cause, measured before the change** (20 backups of 50 SMS each way; `evidence/I1-measure.txt`): with the real preference file 9,036 ms, of which 8,533 ms (94 %) inside the preference commits; with preferences in memory 190 ms. Cause confirmed.
+- **The size test's own time:** 98.06 s in the full gate before; 5.158 s in the developer's final gate and 4.581 s in QA's gate run, against the limit of 60 s. Start-up and warm-up bound recorded at the measurement step: 9.52 s.
+- **The time before was 98 s, not the "about five minutes" this story states** (story U-070 recorded 281 s and 328 s for the same test and the same code). The run conditions had changed before this story; which condition is not on record, and no criterion depends on it.
+- **Both failure injections are still detected:** without the pruning at the watermark step the size test fails at backup 2 with 100 entries (4 tests fail, as planned); without the pruning at the upload step likewise (2 tests fail, as planned).
+- **What the test no longer covers:** the write of the record to disk. It never read the record back from disk or in a new process; other tests of story U-070 still write the real file.
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
+
+**Closed 2026-12-22.** Test only. The full gate now runs in about a minute and a half (QA: 1 min 24 s).
+
+| Gate | Verdict | Report | Findings |
+|------|---------|--------|----------|
+| Code review | PASS | `sdlc/artifacts/build/sprints/sprint-024/U-080/review-code.md` | No Critical, High or Medium. L-1: the figures were not yet in this story's notes (done at close). Information: the in-memory class differs from Android's preferences in places this code never reaches; the shared helper lives in another test's file |
+| Security review | PASS | `sdlc/artifacts/build/sprints/sprint-024/U-080/review-security.md` | None. Evidence free of personal data |
+| QA | PASS | `sdlc/artifacts/build/sprints/sprint-024/U-080/qa-results.md` | 9 of 9 acceptance criteria; integration criteria not applicable (no production code). F-1: the same point as code review L-1. F-2: the story's "about five minutes" does not match the 98 s measured at the start |
 
 ## Notes
 
