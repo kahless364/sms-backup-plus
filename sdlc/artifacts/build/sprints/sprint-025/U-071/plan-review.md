@@ -4,22 +4,183 @@ story_id: "U-071"
 gate: plan-review
 gate_id: "plan-review"
 checkpoint: plan-gate
-verdict: FAIL
+verdict: PASS
 iteration: 3
-amendment: "A6 correction (re-check, 2026-12-22, during implementation)"
+amendment: "A6 correction 3 and A7 (re-check, 2026-12-22, during implementation)"
 agent: "Solution Architect (separate instance, plan-review)"
-timestamp: "2026-12-23T03:35:31Z"
+timestamp: "2026-12-23T04:29:21Z"
 artifact_reviewed: "sdlc/artifacts/build/sprints/sprint-025/U-071/plan.md"
-base_commit: "6df7393f27b246e03fa300ee44cc1ad490796a08"
-blockers: 1
-observations: 2
+base_commit: "4a46564565986dae06063160697b98f36a341487"
+blockers: 0
+observations: 3
 ---
 
 # Gate Report: gate-result — U-071
 
 ## Gate: plan-review @ plan-gate
 
-## Verdict: FAIL (iteration 3, A6 correction re-check)
+## Verdict: PASS (iteration 3, A6 correction 3 and Amendment A7 re-check)
+
+## Summary (A6 correction 3 and Amendment A7)
+
+I reviewed what changed since the second A6 correction. The plan is uncommitted, SHA-256 prefix `bc9f0f9df884c18e`; HEAD is `4a465645`. Scope is ruling 73 with the coordinator's additions for A6 and A7.
+
+**Result.** B-14 is resolved, and O-46 to O-49 are taken. The new checks accept the real I5 state and refused everything I built to slip through. Session D can start: I6 and I7 can be carried out in the order written. No blocker is open; three low observations.
+
+**What I read outside the plan and the evidence:** in the story's work folder, the raw logs of I4 and I5 and of the newest run, the Kotlin class folders `i4-cls` and `i5-cls` (names only), and I5's JaCoCo report. I did not read `app/build`.
+
+### Checks
+
+**1 to 3. A6 correction 3** (functions and command from the plan text, with a stand-in for `./gradlew` that counts calls):
+
+| Case | Result | Calls |
+|------|--------|-------|
+| brief line without a newline, first start | runs; the start stands on its own line | 1 |
+| start glued to the brief line, 20 hours old, work folder new; the same with a new brief | `wpf=no` each | 0 |
+| glued start, closed; the same with a new brief | `wpf=no`; runs | 0; 1 |
+| start glued to an end line, with a new brief | `wpf=no` | 0 |
+| a brief cancelled by `wpf-void`; then a new brief; then the same brief again | `wpf=no`; runs; `wpf=no` | 0; 1; 0 more |
+| a brief whose session was killed before the start | `wpf=yes` | 1 |
+
+- **The last case is the one the planner names.** The plan states it in "What the lines cannot stop", with ruling 138 as the barrier. I found no other case of an unused brief.
+- **O-48:** 10.1 step 6 and R27 say that the debug component changed as the release one did, and that the figure says nothing about the release build's start.
+- **O-49:** the three rare wordings give `REFUSED` again; `RateLimiter`, `RateLimitTest.kt` and `rateLimitedDispatcher` give `ok`. On the raw logs I ran it on (three of I5, two of I4), only I4's refused pass is `REFUSED`.
+
+**4. `inv_check.py inventory`.** Blob `522ea48bfc0a0d8cdf9f4b6edbbc95ce39345cc4`; it only reads files.
+- **Real I4 and I5:** five `NEW-CLASS accepted`, 432 to 437 classes, 120 to 125 compiled, exit 0. I4 against itself: exit 0.
+- **Refused with exit 1, each for its own reason:** a new class with a line counter; a class gone; a new outer class; an ordinary name; a new Hilt factory, with and without line counters; a changed `app/src/main`, also when the number is empty; a `LINE-LOST` and a `FELL` beside the new classes; an empty class list; a compiled class gone; a compare file without `cov-diff`'s output.
+- **The previous class set:** I6 takes it from `i5-cls` in the work folder and expects 125 names, which is what I counted. A missing list ends in a Python error with exit 1. A stale list (I5's in place of I4's) refuses the five classes. Neither leads to an accept.
+- **From I7 on** 2.9 says "=" and `cov-diff-exit=1` stops on any new class (see O-50).
+
+**5. Compiler warnings.**
+- **The writer pass is the right source.** Its command starts with `clean` and names `test`, `assembleRelease`, `:app:assembleDebug` and `:app:testDebugUnitTest`. I5's log shows the clean tasks and all three Kotlin compile tasks executed. The caches are off, and the tool stops if one of the three did not run.
+- **Real logs:** I4 39 warnings; I5 31 (2, 2 and 27), 20 new and 28 gone; exit 0. All 31 `w:` lines of the raw log are counted.
+- **Stops:** I5's gate log gives `BLIND`; the log of KC(5), a compile task `UP-TO-DATE` and one `FROM-CACHE` give `did not compile`; a missing previous log gives a Python error; each exit 1. One added warning is shown as `NEW-WARNING`.
+- The result passes the hygiene scan: the repository's path is removed from the lines.
+- **I14:** CMX reads the complete pass's log. If that pass is refused or postponed, D114 ends the session before G(14), so CMX(14) waits with it. See O-51 for the remaining case.
+
+**6. `bound`.** I1 to I5 give 198, 198, 198, 188, 198 and no stop. 188 passes; 187, a missing figure now and a missing figure at I0 stop.
+
+**7. Breakage.**
+- `### I5` and `### 4.M` equal the committed plan. All twelve tool blobs equal the plan's list, and the eleven older ones equal the committed files.
+- Files per commit: I6 40, I7 43, I8 to I11 37 each, I12 39, I14 49. The new evidence file is in `VM(k)` from I6 on and in I14's own list; the new tool is in I6's list.
+- Runs: 86 planned, 87 with the repeat at I5; A7 adds none. Every two- and three-digit decision row that is referenced is defined, D115 included.
+
+**I6, read as a developer will run it.** 4.R first: `net` on the newest log (`M-3b.log`) gives 0 today, and `base I5` prints `base-ok I5`. Step 1 writes the tool and the class list before the edit; what CMX(6) needs (`I5-writer.log`, `I5-kclasses.txt`, I5's report) is there or written by then. The mutated output in `app/build` does no harm, because VMP(6) and G(6) both start with `clean`, and the sources equal HEAD. Steps 2 to 4 are in order.
+
+**I7, the same.**
+- Step 2 reads the test results of G(7) before DEP(7) and the probe run; the probe run deletes them. E7.2 is applied after the scan.
+- If a flag is needed (D69), G(7) is repeated with EV-T, EV-B and CMP, and by CMX's own rule CMX too.
+- Step 6 uses step 5's class path. The probe is last before CK(7).
+- The first `android-all` download can come in WP(7). `net` reads the wording of Robolectric's resolver as a refusal (D110), and D73 comes before D27 and D37.
+
+**8. Self-test rows.** A6 rows 25 to 29 and A7 rows 1 to 9 were re-run in the cases named above and match. Row 10 (the CMX block as a whole) was not run; its three parts were.
+
+### Observations (non-blocking)
+
+**O-50 (low): from I7 on the tool can still print `NEW-CLASS accepted` and `inventory-exit=0`.** The tool does not know the increment. The stop comes from `cov-diff-exit=1` and the text in CMX and 2.9, which are clear. Fix, if the tool is touched again: pass the increment and refuse from I7 on.
+
+**O-51 (low): CMX(14) has no log if the complete pass is waived.** D114 lets the orchestrator close the story by a ruling without that pass. Then `I14-final-writer.log` does not exist and `kwarn` ends in an error, a false stop. Fix: say that in this case CMX(14) is left out with the ruling quoted, because I14 changes comments only.
+
+**O-52 (low): no command looks for `coroutineContext` in the new warnings.** D115 makes such a line D61 at any increment, but the developer has to notice it. The line is not hidden: it is in the evidence file and, if new, under `NEW-WARNING`. Fix: add `grep -c 'coroutineContext' $E/I<k>-kotlin-warnings.txt` to CMX, expected `0`.
+
+## Phase Completion Report (A6 correction 3 and Amendment A7)
+---
+story_id: "U-071"
+phase: "plan-gate/plan-review"
+verdict: "PASS"
+artifact_path: "sdlc/artifacts/build/sprints/sprint-025/U-071/plan-review.md"
+story_status: "in-progress"
+current_build_phase: "implementation"
+errors: []
+---
+
+---
+
+# A6 correction 2 record (superseded by the re-check above)
+
+## Verdict: FAIL (iteration 3, A6 correction 2 re-check, superseded)
+
+## Summary (A6 correction 2)
+
+I reviewed what changed since the first A6 correction. The plan has SHA-256 prefix `9728bfc8def9df3d`. HEAD moved from `eddb0982` to `f4af1f12` while I worked (documents for U-083 and U-084); the plan did not change.
+
+**Result.** Both reproductions of B-13 are closed, and so is every other route the coordinator named. One small gap is left in how the start line is written (B-14). **It concerns I14 only** and holds nothing in I5 to I13. The fix is one newline.
+
+I took the functions and the pass's command from the plan text and ran them with a stand-in for `./gradlew` that counts calls. In the story's work folder I read raw logs only; in the evidence folder, committed files and the implementation log.
+
+### Blocker
+
+**B-14: the start line can be glued to the brief line, and the guard then does not see it.**
+- **Where:** WPF, `echo "- wpf-started …" >> "$W/implementation-log.md"`. The guard looks for `^- wpf-started`.
+- **What:** if the log's last line has no newline at its end, `echo` continues that line. I14 step 0 a has the brief line written just before, with an editing tool, as the log's last line; such tools do not add a newline by themselves. The result is `- wpf-brief 2026-… "…"- wpf-started …`, and the guard finds 0 start lines.
+- **Effect:** conditions (1) and (2) no longer hold anything back: a killed pass looks as if it never started, and the used brief still counts. What is left is the raw log in the work folder and the twelve hours.
+- **Reproduced:** a glued start line of 20 hours ago, the work folder lost and made again, no new brief: `wpf=yes`, and a second call.
+- **How likely:** low. It needs a killed pass, a lost folder, and more than twelve hours on the same UTC day, because the brief line must carry today's date. The real log ends with a newline today. It is a blocker by the rule for this amendment, because it is none of the three routes the plan names.
+- **Fix:** write a newline first: `wpfgo && printf '\n- wpf-started %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$W/implementation-log.md" && …`, and the same for `wpf-ended`. With the newline the guard refuses the case above.
+
+### Observations (non-blocking)
+
+**O-46 (low): the list of what the guard cannot stop is not complete.** It names lines edited out, two sessions at the same moment, and a lost working tree. One more belongs there: a brief line that was written but not used. If a session quotes the brief, gets `quiet-NOT-YET` and ends, a later session of the same UTC day gets `wpf=yes` even if its own brief does not name the pass. Ruling 138 covers it in words. Otherwise the plan is honest about the limits.
+
+**O-47 (medium): a slow slide of `activity` is visible, but should stop at a bound.** `cov-diff` compares with the previous increment, so 198, 188, 178, 168 would be accepted step by step. The plan now has a count below 188 reported. I recommend a stop: a total more than 10 below I0's 198, that is below 188, ends the increment before its commit until the orchestrator has decided. Both known values (198 and 188) pass, and a third value has no known explanation.
+
+**O-48 (low): the start time in 10.1 step 6 is taken from a debug build.** R27 speaks of the release component. The debug figure shows a gross change only if the debug component changed too, which the plan does not say. Fix: state whether the debug component changed form as well.
+
+**O-49 (info): `net` now misses three wordings the old pattern caught.** `RateLimitExceededException`, `rateLimitError` and "rate limiter rejected the request" give `ok`. I know no component of this build that prints them without a status code. If one did, the run would fail, and other rows stop it. No change needed.
+
+### Checks
+
+**1. The guard, with the calls counted:**
+
+| Case | Result | Calls |
+|------|--------|-------|
+| no brief line; an empty one; one of yesterday | `wpf=no` each | 0 |
+| the story's log read-only; missing | nothing runs | 0 |
+| all conditions met | runs; start and end lines written | 1 |
+| again directly, with the used brief | `wpf=no` | 0 more |
+| killed; folder missing; folder made again; the same with a new brief | `wpf=no` each | 0 more |
+| killed, closed just now, new brief | `quiet-NOT-YET` | 0 more |
+| killed, closed long ago, no new brief | `wpf=no` | 0 more |
+| killed, closed long ago, new brief | runs, as decided by the orchestrator | 1 more |
+| log renamed, only an old `last-contact`; the same with a new brief | `wpf=no`; `quiet-NOT-YET` | 0 more |
+| a second session during the first, without and with a new brief | `wpf=no` each | 0 more |
+| a story log with CRLF line ends | works; the second start is refused | 1 |
+| **a glued start line (B-14)** | **`wpf=yes`** | **1 more** |
+
+**2. Lines written into the implementation log.**
+- They pass the plan's `scan.py`, contain no path, and belong to I14, whose commit list has the log. No check of the plan counts log entries.
+- The function appends LF. The real log is LF throughout (718 lines), so nothing is mixed; a CRLF log would work too.
+- 4.R reads the log's last line as "Next: …". After WPF the last line is `wpf-ended`, so the developer must still write the "Next" line, as at every session's end.
+
+**3. `net` and `keeplog`.**
+- All refusal wordings I used before still give `REFUSED`, also `X-RateLimit-Remaining` and "rate limitation". `RateLimiter`, `RateLimitTest.kt` and `rateLimitedDispatcher` now give `ok`.
+- On 33 raw Gradle logs in the work folder: two refusals, I4's two failed attempts, and nothing else. The old and the new pattern agree on all of them.
+- `keeplog` took `attempt2` with one existing target and `attempt3` with two, and no file was overwritten. Without a log it gives 1.
+
+**4. Text from I4's findings.**
+- **`fastInit`:** step 6 can still be carried out, and the figure is marked "not a criterion". The earlier build's start is measured before step 5, after the check that no backup can start. I did not re-check the statements about the Hilt plugin's and compiler's code. See O-48.
+- **Service names:** CMP, 2.9, D44 and D101 agree: a rename at I3 to I6 is recorded if `services-pairs` is equal, and a pair difference stops. The evidence fits: `p20` to `x20` and `rh` to `wh` at I4, pairs equal against I0 and I3.
+- **`activity`:** the evidence fits: 198 at I0 and I3, 188 at I4, ten `LINE-NOISE` lines in `MainViewModel.kt`. See O-47.
+
+**5. Breakage.** `cold_meta.py`, `r8_check.py` and `scan.py` have the stated blobs. The sections `### I5` and `### 4.M` are identical to the committed plan's. The total is still 86 runs. Every two- and three-digit decision row that is referenced is defined, and R27 is there. Self-test rows 19, 20, 21 and 23 were re-run in the cases named above and match; so does 24.
+
+## Phase Completion Report (A6 correction 2, superseded)
+---
+story_id: "U-071"
+phase: "plan-gate/plan-review"
+verdict: "FAIL"
+artifact_path: "sdlc/artifacts/build/sprints/sprint-025/U-071/plan-review.md"
+story_status: "in-progress"
+current_build_phase: "implementation"
+errors: []
+---
+
+---
+
+# A6 correction record (superseded by the A6 correction 2 re-check above)
+
+## Verdict: FAIL (iteration 3, A6 correction re-check, superseded)
 
 ## Summary (A6 correction)
 
@@ -76,7 +237,7 @@ I took the functions and the pass's command from the plan text and ran them with
 
 **4. Breakage.** `cold_meta.py`, `r8_check.py` and `vm_proof.py` have the stated blobs (`dce2a406…`, `e51fd0a2…`, `4af9b32a…`), and no hunk of the correction touches an embedded file. The counts (86 runs, nine sessions) and the commit lists (42 and 48 files) are unchanged. Every two- and three-digit decision row that is referenced is defined. Self-test rows 12, 13, 14 and 16 were re-run and match in the cases they list.
 
-## Phase Completion Report (A6 correction)
+## Phase Completion Report (A6 correction, superseded)
 ---
 story_id: "U-071"
 phase: "plan-gate/plan-review"

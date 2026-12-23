@@ -412,6 +412,15 @@ Risks (design Risks 3, 5, 6, 7, 8, 9, 10, 12, 13): (1) the Gradle/AGP/Kotlin set
 - **Lint (ruling 134):** a changed set of lint rule ids or counts is recorded; lint's unexpected exit code, a higher error total than the baseline's, or a new id is a stop (the build treats warnings as errors, so every new id is an error), except `ObsoleteLintCustomCheck`, accepted at I3.
 - **Counts:** 86 Gradle runs in nine sessions; one of the runs still to come carries a forced refresh.
 
+**Amendment A7 (2026-12-22, during implementation) and the last corrections of A6: plan review PASS.** Decision appendix, Records 40 to 42 (rulings 138, 140 to 142, 144). Five increments are committed: Gradle 9.9.2, KSP 2.3.14, the Android Gradle Plugin 9.5.2, Hilt 2.60.1 (`98611c40`) and Kotlin 2.4.21 (`b825ef9f`); 881 tests are green at each. What binds the developer and QA in addition to the plan's text:
+
+- **New classes in the coverage inventory (ruling 140):** at the Kotlin increment the compiler generated five helper classes for coroutine collectors (no line counters; sources unchanged; the compiled class set grew by exactly these). Such classes are accepted at the Kotlin and the androidx.hilt increments only, when the plan's tool confirms the five conditions; from the Robolectric increment on any new class is a stop. A new class with a line counter is always a stop.
+- **Compiler warnings (ruling 141):** since Kotlin 2.4.21 the gate log no longer carries the compiler's warnings in a form that can be counted, and carries fewer of them. They are read from the writer pass's log, which compiles everything from a clean tree without the flag that hides them; a count of zero stops the step as blind. The evidence file for them is new from the androidx.hilt increment on.
+- **The `activity` package's coverage (ruling 142):** step-to-step noise of at most ten lines is recorded; a covered total more than ten lines under the baseline's stops the increment until the orchestrator decides.
+- **Hilt 2.60.1's generated component is no longer in its lazy form** (debug and release alike; scoping and tests unchanged; the option's default did not change between the versions; cause not established). No criterion asks for the form. The launch check at the end of the story records the start time as a figure, not as a criterion; the reviews of the story assess the finding.
+- **The one complete pass with a forced refresh** writes its start and end into the implementation log and needs a line quoting the orchestrator's brief for that session; a guard cannot exclude every route (a session killed between that line and the start; log lines edited away; two sessions at once), so ruling 138 stands above it: no session runs a Gradle command with a forced refresh unless its brief says so in words.
+- **Counts:** 86 Gradle runs planned in nine sessions (87 with one repeat under the lock-file rule).
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
 

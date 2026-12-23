@@ -2886,3 +2886,13 @@ Recorder: Orchestrator.
 | 143 | U-084, the depth check's claim of a new loss path | The plan review's random comparison found no new loss; the depth check describes one (a per-run limit, a restore inserting rows above the backup's first watermark, then a raise of six hours or more) | Not decided by argument: the planner writes the scenario as a deterministic case with the real classes and runs it on both texts. If the fixed text loses an SMS the start text keeps, the plan is changed and what remains is stated and brought to the orchestrator; a fix for loss does not ship with an unstated new loss | Depth-check gate; orchestrator | Not applicable |
 
 Recorder: Orchestrator.
+
+### Record 42 — 2026-12-22 (Kotlin 2.4.21 committed; the plan's guards and checks through their re-checks)
+
+**Story U-071.** Increment I5, Kotlin 2.4.21, is committed (`b825ef9f`): 881 tests green; no new compiler warning (four older ones gone); only the Kotlin standard library changed on the classpaths; the five compiler-generated classes accepted under ruling 140; all six re-run failure injections of story U-067 detected by the same tests, one run repeated once under the lock-file rule. Five of fourteen increments are done. The plan's Amendment A6 needed three corrections of its guard for the one complete pass (each found by the plan reviewer trying to start a second pass) and Amendment A7 carries rulings 140 to 142; both passed plan review.
+
+| # | Subject | Question | Ruling | On whose recommendation | To reverse it |
+|---|---------|----------|--------|-------------------------|---------------|
+| 144 | U-071, the Robolectric increment so soon after the repository's refusal | The increment downloads a few large files for the first time, from the host that refused two forced passes some hours before; the planner advises not to start it on the day of a refusal | It may start in the session that follows the androidx.hilt increment. Ground: the limit answered thousands of revalidation requests in a short time; a first download of a handful of files is the build's normal path, and the rule that any refusal ends the session at once, with no second attempt, stands. If it is refused, the build waits until twelve hours have passed since that refusal | Orchestrator (against the planner's more cautious advice, for the reason given) | The owner prefers to wait: say so |
+
+Recorder: Orchestrator.
