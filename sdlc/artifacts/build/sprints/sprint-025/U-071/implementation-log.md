@@ -292,4 +292,50 @@ known ones, printed once each. No verification entry was missing, so row D25 did
 
 Commit: `U-071 S2-I1: Gradle wrapper 9.9.2 (Windows launcher block re-applied)`, 93 files listed; its id is recorded in the next entry.
 
-Next: I2 step 1
+### S2-I2: KSP 2.3.14 on Kotlin 2.3.21 (AC-7; G3)
+
+I1 commit: `133f4eeabfc17ab57f969716b663d0d86599e5a8` (93 files staged, `gradlew` among them because its template changed).
+
+| Step | Started | Duration | Result | Evidence |
+|------|---------|----------|--------|----------|
+| 1 E2 | | | `build.gradle` `1 1`; Kotlin lines unchanged | `I2-checks.txt` |
+| VMP 1 | 02:12Z | | `rs-ok 1`, `vm-pristine-exit=0` | |
+| VMP 2, WP(2) with `--refresh-dependencies` | 02:12:13Z | 219 s | `exit=1` with exactly one failed task, `:app:lintDebug` (pre-existing); no network error (moved to the background, row D53; notice awaited) | `I2-writer.txt` |
+| VMP 3, proof | | | `configuration block unchanged: True`; `removed-or-altered entries: 0`; `added entries: 14` in 8 components; `proof-exit=0`; `trust=3 also-trust=0`; now 816 components, 1,482 artifacts; numstat `59 1` | `I2-vm-proof.txt`, `I2-vm-added.txt` |
+| VMP 5, ENF(2) | 02:16:35Z | 11 s | `exit=0` | `I2-enforced.txt` |
+| G(2) | 02:16:53Z | 144 s | `exit=0` | `I2-gates.txt`, `I2-warnings.txt`, EV-T, EV-B |
+| UTD(2) | 02:19:42Z | 12 s | `exit=0`; the four tasks `UP-TO-DATE` (no debt) | `I2-uptodate.txt` |
+
+**The one deleted text line** is the root element: Gradle 9.9.2's writer names schema `dependency-verification-1.4.xsd` where the file named `-1.3.xsd`.
+The namespace, the configuration block and every entry are unchanged. By VMP step 3 the proof decides, and it passes; row D28 did not fire.
+
+**Group review (VMP 4).**
+
+| Group | Added | Belongs to |
+|-------|-------|-----------|
+| `com.google.devtools.ksp` (5) | `…ksp.gradle.plugin`, `symbol-processing-gradle-plugin`, `-api`, `-common-deps`, `-aa-embeddable`, all 2.3.14 | the raised component |
+| `org.jetbrains.kotlin` (1) | `kotlin-stdlib` 2.4.0 (jar, module) | KSP's closure: named by the 2.3.14 metadata of `symbol-processing-api` and `symbol-processing-common-deps`. The declared Kotlin versions stay 2.3.21 |
+| `org.jetbrains.kotlinx` (2) | `kotlinx-coroutines-core-jvm` 1.10.2 (jar, module), `kotlinx-coroutines-bom` 1.10.2 (pom) | **flagged, row D30** (not in the plan's expected groups for I2). Origin: the KSP 2.3.14 Gradle plugin's own code names `org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:` and `1.10.2` (strings read from its cached jar; no KSP POM names it); the BOM is named by the library's module file. Kept |
+
+No metadata-only addition from outside these groups, so the forced refresh brought in nothing else. DEP is not run at I2 (plan 2.9), so that the app's
+`releaseRuntimeClasspath` is unchanged was not checked directly here; the equal APK entry lists, seeds and R8 sections show no trace of a change. The next
+direct check is DEP(4).
+
+**Comparison with I1 (decides) and I0 (`I2-compare.txt`):** every line `exit=0`, the KSP list included (116 files, G3). R8: `ALL EQUAL` against both, `changed=0`,
+services pairs equal, 27 manifest classes, `min_api: 24`, `rules-exit=0`. Invariant line, `so=0`, nine self-mapped classes, majors 61, 61, 52 and the backup
+descriptor as expected. The debug APK is byte-identical to I0's; the release APK's hash differs with equal size and entry list. Totals 881, 0, 0, 2. Coverage equal line for line
+(18 floors hold; `worker` 10/10, `service` 1152/1316). **Warnings:** no error-class item; no new and no removed Kotlin or deprecation line against I1.
+
+**Must hold (AC-7):** KSP tasks pass and the KSP list equals I0: yes. The reorder (row D54) did not fire. No fallback.
+
+Commit: `U-071 S2-I2: KSP 2.3.14`, 36 files listed; its id is recorded in the next entry.
+
+### Hand-over state of session A
+
+- I0, I1 and I2 are complete. Rows fired in the resumed part: D53 (two backgrounded runs), D30 (one flagged group). Fallbacks: none (AC-5 "not triggered" so
+  far). The lock-file rule (ruling 118) was not needed. Substitutions: none beyond the script form noted above.
+- In effect: Gradle 9.9.2, KSP 2.3.14, AGP 9.0.1, Kotlin 2.3.21, Hilt 2.59.2.
+- Gradle runs of session A: 8 in the first part, 11 in the resumed part (as planned: 10 and one resume VER).
+- For I14: `gradle/verification-metadata.xml` now names schema 1.4 in its root element.
+
+Next: I3 step 1 (a new session starts with 4.R)

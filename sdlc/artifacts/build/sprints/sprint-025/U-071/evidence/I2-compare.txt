@@ -1,0 +1,51 @@
+merged-debug.xml vs I0 exit=0
+merged-debug.xml vs I1 exit=0
+merged-release.xml vs I0 exit=0
+merged-release.xml vs I1 exit=0
+kept-names.txt vs I0 exit=0
+kept-names.txt vs I1 exit=0
+kept-names-all.txt vs I0 exit=0
+kept-names-all.txt vs I1 exit=0
+seeds-core.txt vs I0 exit=0
+seeds-core.txt vs I1 exit=0
+usage-core.txt vs I0 exit=0
+usage-core.txt vs I1 exit=0
+apk-entries-debug.txt vs I0 exit=0
+apk-entries-debug.txt vs I1 exit=0
+apk-entries-release.txt vs I0 exit=0
+apk-entries-release.txt vs I1 exit=0
+javap.txt vs I0 exit=0
+javap.txt vs I1 exit=0
+ksp-files.txt vs I0 exit=0
+ksp-files.txt vs I1 exit=0
+cases.txt vs I0 exit=0
+cases.txt vs I1 exit=0
+jacoco-inventory.json vs I0 exit=0
+jacoco-inventory.json vs I1 exit=0
+jacoco-classes.txt vs I0 exit=0
+jacoco-classes.txt vs I1 exit=0
+manifest-debug(norm) vs I0 exit=0
+manifest-debug(norm) vs I1 exit=0
+manifest-release(norm) vs I0 exit=0
+manifest-release(norm) vs I1 exit=0
+totals vs I0 exit=0
+totals vs I1 exit=0
+debug fgs=1 init=0 bbr-exported=1 bbr-action=1 minsdk=1 merged-minsdk=1
+release fgs=1 init=0 bbr-exported=1 bbr-action=1 minsdk=1 merged-minsdk=1
+entries=536 so=0 dex=23 entries=516 so=0 dex=1
+9
+seeds-diff vs I1:
+changed=0 not-accepted=0
+seeds-diff-exit=0
+services-pairs vs I0 exit=0
+services-pairs vs I1 exit=0
+ENTRY java.nio.charset.spi.CharsetProvider = java.nio.charset.spi.CharsetProvider (unmapped)
+ENTRY q4.b0 = kotlinx.coroutines.CoroutineExceptionHandler
+ENTRY v4.t = kotlinx.coroutines.internal.MainDispatcherFactory
+I1 manifest-classes-in-mapping=27 not-identity=0 # min_api: 24
+I2 manifest-classes-in-mapping=27 not-identity=0 # min_api: 24
+configuration-norm vs I1:
+ALL EQUAL
+configuration-norm vs I0:
+ALL EQUAL
+backup exclude=4 sharedpref=4 credentials=2 pinned=2

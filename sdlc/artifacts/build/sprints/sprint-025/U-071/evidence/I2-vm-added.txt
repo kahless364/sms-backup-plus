@@ -1,0 +1,8 @@
+com.google.devtools.ksp:com.google.devtools.ksp.gradle.plugin:2.3.14
+com.google.devtools.ksp:symbol-processing-aa-embeddable:2.3.14
+com.google.devtools.ksp:symbol-processing-api:2.3.14
+com.google.devtools.ksp:symbol-processing-common-deps:2.3.14
+com.google.devtools.ksp:symbol-processing-gradle-plugin:2.3.14
+org.jetbrains.kotlin:kotlin-stdlib:2.4.0
+org.jetbrains.kotlinx:kotlinx-coroutines-bom:1.10.2
+org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.10.2

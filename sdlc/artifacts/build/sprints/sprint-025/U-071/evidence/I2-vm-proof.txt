@@ -1,0 +1,10 @@
+configuration block unchanged: True
+removed-or-altered entries: 0
+added entries: 14
+added components: 8
+  group com.google.devtools.ksp: 5
+  group org.jetbrains.kotlin: 1
+  group org.jetbrains.kotlinx: 2
+proof-exit=0
+59	1	gradle/verification-metadata.xml
+components=816 artifacts=1482 trust=3 also-trust=0

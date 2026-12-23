@@ -14,7 +14,7 @@ buildscript {
         classpath 'org.jetbrains.kotlin:kotlin-gradle-plugin:2.3.21'
         // U-057/U-060: KSP replaces kapt for Hilt. KSP 2.3.x is KSP2-only and the first line (2.3.1+)
         // with AGP 9 built-in Kotlin support; 2.3.6 includes the Windows KSP2 recompilation fix.
-        classpath 'com.google.devtools.ksp:com.google.devtools.ksp.gradle.plugin:2.3.6'
+        classpath 'com.google.devtools.ksp:com.google.devtools.ksp.gradle.plugin:2.3.14'
         // U-022/U-060: Hilt Gradle plugin (must precede app/build.gradle application of
         // 'com.google.dagger.hilt.android'). Version aligned with hilt-android/hilt-compiler
         // dependencies in app/build.gradle. 2.59.x is the first Hilt line with AGP 9 support.

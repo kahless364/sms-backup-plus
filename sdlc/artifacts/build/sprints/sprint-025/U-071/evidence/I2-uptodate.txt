@@ -1,0 +1,6 @@
+> Task :app:kspDebugKotlin UP-TO-DATE
+> Task :app:compileDebugKotlin UP-TO-DATE
+> Task :app:compileDebugJavaWithJavac UP-TO-DATE
+> Task :app:hiltJavaCompileDebug UP-TO-DATE
+BUILD SUCCESSFUL in 10s
+exit=0

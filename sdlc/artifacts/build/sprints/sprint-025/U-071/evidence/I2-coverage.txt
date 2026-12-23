@@ -1,0 +1,22 @@
+com.zegoggles.smssync rule=com.zegoggles.smssync floor=0.50 17/29 ratio=0.5862 spare=2 OK
+com.zegoggles.smssync.activity rule=com.zegoggles.smssync.activity floor=0.10 198/1008 ratio=0.1964 spare=97 OK
+com.zegoggles.smssync.activity.auth rule=com.zegoggles.smssync.activity.auth* floor=0.00 0/135 ratio=0.0000 spare=0 OK
+com.zegoggles.smssync.activity.events rule=com.zegoggles.smssync.activity.events* floor=0.00 0/8 ratio=0.0000 spare=0 OK
+com.zegoggles.smssync.activity.fragments rule=com.zegoggles.smssync.activity.fragments* floor=0.10 58/472 ratio=0.1229 spare=10 OK
+com.zegoggles.smssync.auth rule=com.zegoggles.smssync.auth* floor=0.70 185/235 ratio=0.7872 spare=20 OK
+com.zegoggles.smssync.calendar rule=com.zegoggles.smssync.calendar* floor=0.70 37/50 ratio=0.7400 spare=2 OK
+com.zegoggles.smssync.compat rule=com.zegoggles.smssync.compat* floor=0.20 18/71 ratio=0.2535 spare=3 OK
+com.zegoggles.smssync.contacts rule=com.zegoggles.smssync.contacts* floor=0.70 42/53 ratio=0.7925 spare=4 OK
+com.zegoggles.smssync.di rule=com.zegoggles.smssync.di* floor=0.03 2/29 ratio=0.0690 spare=1 OK
+com.zegoggles.smssync.mail rule=com.zegoggles.smssync.mail* floor=0.70 600/746 ratio=0.8043 spare=77 OK
+com.zegoggles.smssync.mail.transport rule=com.zegoggles.smssync.mail* floor=0.70 241/287 ratio=0.8397 spare=40 OK
+com.zegoggles.smssync.preferences rule=com.zegoggles.smssync.preferences* floor=0.65 448/547 ratio=0.8190 spare=92 OK
+com.zegoggles.smssync.receiver rule=com.zegoggles.smssync.receiver* floor=0.50 39/58 ratio=0.6724 spare=10 OK
+com.zegoggles.smssync.scheduler rule=com.zegoggles.smssync.scheduler* floor=0.60 137/185 ratio=0.7405 spare=26 OK
+com.zegoggles.smssync.service rule=com.zegoggles.smssync.service* floor=0.70 1152/1316 ratio=0.8754 spare=230 OK
+com.zegoggles.smssync.service.exception rule=com.zegoggles.smssync.service* floor=0.70 15/19 ratio=0.7895 spare=1 OK
+com.zegoggles.smssync.service.state rule=com.zegoggles.smssync.service* floor=0.70 115/122 ratio=0.9426 spare=29 OK
+com.zegoggles.smssync.tasks rule=com.zegoggles.smssync.tasks* floor=0.00 0/20 ratio=0.0000 spare=0 OK
+com.zegoggles.smssync.utils rule=com.zegoggles.smssync.utils* floor=0.10 30/199 ratio=0.1508 spare=10 OK
+com.zegoggles.smssync.worker rule=com.zegoggles.smssync.worker* floor=0.90 10/10 ratio=1.0000 spare=1 OK
+RULES 18 MIN-SPARE 0
