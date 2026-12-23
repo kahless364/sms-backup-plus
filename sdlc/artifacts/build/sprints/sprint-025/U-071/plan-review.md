@@ -4,14 +4,14 @@ story_id: "U-071"
 gate: plan-review
 gate_id: "plan-review"
 checkpoint: plan-gate
-verdict: PASS
+verdict: FAIL
 iteration: 3
-amendment: "A5 correction (re-check, 2026-12-22, during implementation)"
+amendment: "A6 correction (re-check, 2026-12-22, during implementation)"
 agent: "Solution Architect (separate instance, plan-review)"
-timestamp: "2026-12-23T02:56:28Z"
+timestamp: "2026-12-23T03:35:31Z"
 artifact_reviewed: "sdlc/artifacts/build/sprints/sprint-025/U-071/plan.md"
-base_commit: "9a455b6bdb6ea09244f44630a47014bb6cb4925a"
-blockers: 0
+base_commit: "6df7393f27b246e03fa300ee44cc1ad490796a08"
+blockers: 1
 observations: 2
 ---
 
@@ -19,7 +19,173 @@ observations: 2
 
 ## Gate: plan-review @ plan-gate
 
-## Verdict: PASS (iteration 3, A5 correction re-check)
+## Verdict: FAIL (iteration 3, A6 correction re-check)
+
+## Summary (A6 correction)
+
+I reviewed what changed between the plan I failed (`876c1fa94bd8a649`) and the corrected one (SHA-256 prefix `9f836eeae568e1b3`, uncommitted; HEAD `6df7393f`). Scope is ruling 73 with the addition for this amendment.
+
+**Result.** B-12 is resolved, O-41 to O-43 are taken, and B-11 is closed for every ordinary path. One gap is left: the guard of the complete pass rests only on files in the work folder and on a line somebody must remember to write. With the folder lost and made again, a second forced refresh starts (B-13). **It concerns I14 only.** Nothing in I4 to I13 carries the refresh or depends on this guard, so I see no reason in this finding to hold session B3.
+
+I took the functions and the pass's command from the plan text and ran them with a stand-in for `./gradlew` that counts its calls. In the story's work folder I read the raw Gradle logs only.
+
+### Blocker
+
+**B-13: a lost work folder, or a forgotten line, opens the way to a second forced refresh.**
+- **Where:** `wpfgo` (4.0) looks for `I14-final-writer*` in `$WORK/logs` and takes the time from `lastcontact`. Neither the start of the pass nor its time is recorded anywhere else before the pass runs.
+- **Case 1, the folder is lost.** While it is missing, `wpfgo` refuses, and 4.R reports the loss. Work can only go on once a folder exists again. With an empty one, `wpfgo` printed `quiet-ok hours=20`, `wpf=yes`, and the stand-in was called again. If the session that started the pass was killed, nothing in the story's log says that a pass was ever started, so the orchestrator, asked about the folder, would not know either.
+- **Case 2, the line is forgotten.** A cut-off pass whose log was renamed on the orchestrator's decision, without a new `last-contact` line: the older line (I4's refusal, 2026-12-23) is used, and the pass started at once instead of twelve hours later. The planner's row 13 tested the case with no line at all, not the case with an old one. After B3 there is always an old one.
+- **Fix, for both:** let the command write the record itself, in the story's log, before the pass starts:
+  - in WPF, as the first command inside the braces: `echo "- wpf-started $(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$W/implementation-log.md"`;
+  - in `wpfgo`: refuse if the log holds more `- wpf-started 20…` lines than `- wpf-allowed 20…` lines; the orchestrator's decision for a further attempt is written as the latter;
+  - in `lastcontact`: also read the `wpf-started` times, and take the latest of all.
+
+### Observations (non-blocking)
+
+**O-44 (low): `net` reads "rate limit" inside names as a refusal.** `com.google.common.util.concurrent.RateLimiter` and `RateLimitTest.kt` give `REFUSED`. This can only end a session without need; the 22 real logs have no such line. "HTTP 429" and "error 429" without more words give `ok`; I know no component of this build that writes them so. Fix: end the pattern with `rate[ -]?limit(ed|ing)?([^a-z]|$)` and do not match directly after a dot.
+
+**O-45 (low): the repeat form can overwrite a log.** `mv -n` returns 0 when `…-attempt<n>.log` exists and moves nothing, so the repeated run then writes over the earlier log. `again` has already read that log, so no refusal is missed; only the record is lost. Fix: `[ ! -e <target> ] &&` before the `mv`.
+
+### Checks
+
+**1. Repeats, with the calls counted:**
+
+| Case | Result | Calls |
+|------|--------|-------|
+| cut-off writer pass with a 429, in the same session and as the newest log of a new one | `again=no REFUSED`; the new session's check gives 1 | 0 |
+| cut-off without a sign; a timeout | `again=yes` each | 1 each |
+| a TLS error; no log | `again=no OTHER`; `again=no NO-LOG` | 0 |
+| the complete pass without any contact line | `quiet-NO-TIME` | 0 |
+| the complete pass, first start with an old contact time | `wpf=yes` | 1 |
+| cut off, then started directly; through `again`; under another log name; from a new session | refused each time | 0 more |
+| log renamed by a decision, contact a moment ago; no contact line; a malformed one | `quiet-NOT-YET`; `quiet-NO-TIME`; `quiet-NO-TIME` | 0 more |
+| **log renamed by a decision, only the old contact line** | **`wpf=yes`** | **1 more** |
+| work folder missing | `wpf=no`; the new session's check gives 1 | 0 more |
+| **work folder made again, empty** | **`wpf=yes`** | **1 more** |
+
+- **Places that repeat or resume a run:** I searched the plan for them and compared with the planner's list. Every repeat of the same run goes through `again`. The rows called "already safe" are: runs after an edit (D25, D58, D69, F1 to F5, D54, D74), where the earlier run was read with `net` first; D53, which is no repeat; past steps; and rows that repeat nothing. I agree with each.
+- **D93, 4.L, 4.R, D110, D111 and D114** say the same thing. Only WPF carries the refresh.
+
+**2. `quiet12`.** With "now" at 00:30, 03:00, 15:30 and 23:59 UTC:
+- nine wrong inputs (empty, a time only, a date only, no `T` and `Z`, month 13, 30 February, hour 25, "yesterday", no `Z`) give `quiet-NO-TIME` every time, and so does no argument;
+- a time tomorrow gives `quiet-FUTURE`; three days ago gives `quiet-ok`;
+- the last refusal's time gives future, future, ok, ok; at 15:08:34 not yet, at 15:08:35 ok.
+- **The second argument:** `wpfgo` is the only caller and passes one quoted argument. A variable named `now` in the shell has no effect. I found no way to a false "ok" here.
+
+**3. `net` and `lintnew`.** `response code: 429`, `403` and `502`, `HTTP/1.1 429`, `HTTP/2 503`, "rate-limited.", "Rate limit." and "Quota exceeded" give `REFUSED`. A version `4.29.503`, a file size, a class name with 429, code 4290, "generate limits" and "separate limit of 429 tests" give `ok`. A missing log, an empty one, no argument and a folder give `NO-LOG` and 1. On the 22 real logs: 2 refusals, 20 `ok`. `lintnew` no longer lists a changed total, and it still lists a new id.
+
+**4. Breakage.** `cold_meta.py`, `r8_check.py` and `vm_proof.py` have the stated blobs (`dce2a406…`, `e51fd0a2…`, `4af9b32a…`), and no hunk of the correction touches an embedded file. The counts (86 runs, nine sessions) and the commit lists (42 and 48 files) are unchanged. Every two- and three-digit decision row that is referenced is defined. Self-test rows 12, 13, 14 and 16 were re-run and match in the cases they list.
+
+## Phase Completion Report (A6 correction)
+---
+story_id: "U-071"
+phase: "plan-gate/plan-review"
+verdict: "FAIL"
+artifact_path: "sdlc/artifacts/build/sprints/sprint-025/U-071/plan-review.md"
+story_status: "in-progress"
+current_build_phase: "implementation"
+errors: []
+---
+
+---
+
+# Amendment A6 record (superseded by the A6 correction re-check above)
+
+## Verdict: FAIL (iteration 3, Amendment A6 delta re-check, superseded)
+
+## Summary (Amendment A6)
+
+I reviewed what changed since the plan I passed with the A5 correction. The plan is uncommitted, SHA-256 prefix `876c1fa94bd8a649`; HEAD is `6df7393f`. Scope is ruling 73 with ruling 136 and the coordinator's addition: a path that sends a further forced-refresh run, or repeats a refused run, without the orchestrator's decision is a blocker.
+
+**Result.** The design follows ruling 136, the tools do what the plan says on the real logs and files, and ruling 136 hides no defect that I found. Two gaps let a run go out that the ruling forbids: the older rule for cut-off runs (B-11), and `quiet12` without a time (B-12). Both need a line or two. Neither is reached by I4's normal path.
+
+**What I read outside the plan and the evidence:** in the story's work folder, the raw Gradle logs (searched by `net`) and the four JaCoCo reports (by `base`); in the Gradle module cache, POMs (by `cold_meta.py`) and folder listings. Nothing was written there. No repository was contacted.
+
+### Blockers
+
+**B-11: a cut-off run is repeated by standing rule, without looking for a refusal and with the refresh included.**
+- **Where:** 4.L item 4 (`plan.md:2303-2306`), D93 (`:3238`) and 4.R (`:2511-2513`): a run whose log has no `exit=` line stops the session, and "a later session re-runs that step once from its start (a writer pass from VMP step 1)". A6 did not change these rows.
+- **Gap 1, a refused run:** a writer pass can print the 429 and then be cut off. The cut-off branch records `gstate` and never runs `net`, so D110 is not reached and the next session repeats the refused run. `net` would find it: a log with the 429 line and no `exit=` line gives `REFUSED`.
+- **Gap 2, the refreshed pass:** if WPF is cut off, the same rule sends a second forced-refresh run. "From VMP step 1" is step c of I14 step 0, after `quiet12`. D114 lists D102, D110 and D111, but not D93, and "never twice in a session" does not cover a later session.
+- **How likely:** low. Passes now take 4 to 5 minutes, below the tool's limit. It is still exactly the path the addition names.
+- **Fix:** in 4.L item 4 and D93: "First `net` on the cut-off log; `REFUSED` is D110." In D93 and 4.R: "WPF is never repeated by this rule: D114." In D114: add D93 to its list.
+
+**B-12: `quiet12` without a time says `quiet-ok` in the afternoon.**
+- **Where:** 4.0, `quiet12() { s=$(date -u -d "$1" +%s) || return 1; …`.
+- **What:** GNU `date` reads an empty string as today's midnight. Self-test row 4 ("no time": failure) passed only because it ran at about 03:00 UTC. With the clock set to 15:30 UTC, `quiet12 ""` and `quiet12` both print `quiet-ok hours=15` and return 0.
+- **Effect:** an unset variable or a time that was not found in the log opens the refreshed pass, which is due after 15:08 UTC at the earliest.
+- **Fix:** `quiet12() { case "$1" in 20??-??-??T??:??:??Z) ;; *) echo "quiet-NO-TIME"; return 1 ;; esac; …`.
+
+### Observations (non-blocking)
+
+**O-41 (medium): `net` misses some wordings of a refusal.**
+- `Server returned HTTP response code: 429 for URL …` (Java's own form, which Robolectric's resolver uses), `HTTP/1.1 429`, "Rate limit.", "rate-limited." and "Quota exceeded" all give `net=ok`. Gradle's own wording is always found.
+- I do not count this as a blocker, because I found no step that goes on after such a line: a refused fetch fails the run, the failure is a stop row, and D73 searches for the Java form before its one retry. I checked that search: it finds the line. At I7 the first download can already happen in WP(7), which runs the tests; there the stop comes from D27 and D37.
+- **Fix:** use `(status code|response code:?|HTTP/[0-9.]+) *(401|403|429|5[0-9][0-9])` and drop the space at the end of the rate-limit pattern. In WP(7), look at D73 first when a test fails.
+
+**O-42 (low): `net` says `ok` for a log that does not exist.** It prints `net=ok` with nothing after it and returns 0. 4.L reads the `exit=` line first, which catches it. Fix: `[ -s "$1" ] || { echo "net=NO-LOG"; return 1; }`.
+
+**O-43 (low): `lintnew` prints the total line as a new id when the total changes.** `lint-new-id TOTAL issues=34 ids=12` appears if a count falls. It carries no "Error", so D113 does not stop on it. Fix: skip lines that start with `TOTAL`.
+
+### Checks
+
+**1. `net`.**
+- **The refusal in the developer's log** gives `REFUSED` with host and file name. So do 401, 403, 429, 503, `Retry-After`, "rate limit exceeded", and a timeout together with a 429.
+- **Other faults:** a timeout, a reset and an unknown host give `FAULT`; a TLS error, a refused connection, 404, 407 and 408 give `OTHER`, which stops.
+- **False alarms:** none for library names and test counts containing 429 or 503, and none in the 20 other raw Gradle logs in the work folder. Both failed passes give `REFUSED`.
+- **Coverage:** 4.0 and 4.L item 3 require it after every Gradle run, and every call in 4.0 runs by 4.L. The exception is the cut-off branch (B-11).
+
+**2. `cold_meta.py`.** Blob `dce2a40667c577acb946ed98022de04cd7acf554`; the ten others equal the plan's list and the committed files.
+- **Read-only:** it imports `os`, `re`, `sys` and the XML parser. Its only file access is reading, it opens no connection and starts no process. The listings of the cache's top folders were equal before and after.
+- **Key test:** on the file before `6739a619` it names exactly the eight files that commit added. On that commit and on I2, I3 and HEAD: `missing=0`; 8 and 61 new components at I2 and I3, `unread-new=0`. Without a cache folder it exits with 2.
+- **Use at I4 to I12:** a gap is recorded for the final pass and is not a stop (VMP step 4a, D112). That can be carried out and fits "known and accepted".
+- **Silence is not taken for completeness:** the tool's text, step 4a ("no gap of the known kind was found") and the A6 table state the limits. 282 listed components have no POM in the cache; the tool prints that number each time.
+
+**3. The writer pass without the refresh.**
+- The command equals the design's D5 step 3 word for word. The proof, `also-trust=0`, the attribution and ENF are unchanged.
+- **Does ENF pass when a parent or BOM is missing from the file?** Yes, by the research record of 2026-12-22 (`:17-18`): Gradle does not read a raw metadata file again while its parsed form is in the cache, so a warm cache cannot show the gap. The eight missing entries went unnoticed that way.
+- The plan does not claim more than that: R25 says a cold build of an intermediate commit may fail.
+
+**4. I14 step 0.**
+- It stands before I14's edits, and G(14) runs with the final file.
+- `quiet12`: the last refusal gives `quiet-NOT-YET earliest=2026-12-23T15:08:35Z`; 13 hours ago gives `quiet-ok`; an invalid time fails. Without a time: B-12.
+- `--max-workers=2` can only make the run slower. No comparison reads its outputs. Whether it limits downloads is not tested, and the plan says so.
+- **If the pass is refused:** D110 restores the verification file and ends the session; D114 keeps I1 to I13 and leaves the close to a later pass or a ruling. I found no path that commits a partial file.
+- **"Nothing added" (exit 1)** is accepted in step 0 d only, and only if the first two proof lines and both trust counts are right. D29 still stops the increments.
+
+**5. Rulings 133 and 134.**
+- 4.0 and 4.R now name one work folder. `base` gives `base-ok` for I0 to I3 and `base-MISSING` for I4 (absent) and for I2's report under I3's name. D109 makes the report again before the first edit, without EV-T.
+- `lintnew` reads the severity from the id list. The only id accepted beyond I0's is `ObsoleteLintCustomCheck`. A new id with severity Error is printed as such, 35 errors against 33 are shown, and a missing file gives `now=?`, which D113 stops on.
+
+**6. The resumption in I4.** It can be carried out: the build files and the verification file equal HEAD, I3's report is in the work folder and passes `base`, and `I4-writer-attempt1.log` and `I4-writer.log` both exist for the renaming.
+
+**7. Counts and breakage.**
+- 8 + 10 + 3 + 3 + 6 + 13 + 11 + 12 + 12 = 78 runs, plus 8 resume checks = 86, in nine sessions; 27 done, 59 to come. One command with the refresh is left in the steps, WPF.
+- The I4 list holds 42 files and the I14 list 48, each with a writing step.
+- Every two- and three-digit decision row that is referenced is defined, D110 to D114 included.
+- Self-test rows 1, 3, 5, 6 and 8 (I2 to I3: 121 added, 0 removed) were re-run and match, as do 9 and 10. Row 4 matches only in the morning (B-12).
+
+### Not reached
+
+- The effect of a warm cache on ENF was not tested; it rests on the research record.
+- `--max-workers=2`, which needs Gradle.
+
+## Phase Completion Report (Amendment A6, superseded)
+---
+story_id: "U-071"
+phase: "plan-gate/plan-review"
+verdict: "FAIL"
+artifact_path: "sdlc/artifacts/build/sprints/sprint-025/U-071/plan-review.md"
+story_status: "in-progress"
+current_build_phase: "implementation"
+errors: []
+---
+
+---
+
+# A5 correction record (superseded by the Amendment A6 re-check above)
+
+## Verdict: PASS (iteration 3, A5 correction re-check, superseded)
 
 ## Summary (A5 correction)
 
@@ -77,7 +243,7 @@ I reviewed what changed between the plan I failed (`ce07c3231a7edbf6`) and the c
 
 - Self-test rows 22 and 25 (the altered and deleted evidence file), and a full CMP(3).
 
-## Phase Completion Report (A5 correction)
+## Phase Completion Report (A5 correction, superseded)
 ---
 story_id: "U-071"
 phase: "plan-gate/plan-review"

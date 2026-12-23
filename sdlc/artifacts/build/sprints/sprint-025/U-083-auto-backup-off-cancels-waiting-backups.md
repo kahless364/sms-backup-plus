@@ -1,6 +1,6 @@
 ---
 type: story
-status: planned
+status: in-progress
 sprint: '025'
 artifact_type: user-story
 priority: medium
@@ -49,7 +49,7 @@ title: Switching auto backup off cancels the automatic backups that are waiting 
 pipeline: ''
 domain: modernization
 requirement_source: improvement:po-d-auto-backup-off-cancels-waiting-backups
-updated_at: '2026-12-23T00:42:38.666Z'
+updated_at: '2026-12-23T03:11:11.111Z'
 ---
 
 # U-083: Switching Auto Backup Off Cancels the Automatic Backups That Are Waiting and Lets One That Is Running Finish
@@ -280,6 +280,14 @@ Sprint 025, after U-078 and before U-073 (ruling 82). Order by ruling 119: U-081
 
 ## Implementation Notes
 <!-- Added by agents during build -->
+
+**Orchestrator notes, 2026-12-22 (ruling 137; decision appendix, Record 40): the plan's seven scope concerns are accepted as the planner recommends.**
+
+- **Contract.** This story is built against CNTR-MODERNIZATION-004 version 5 (change record CR-018): Rule 4b, the operation `cancelWaitingAutomatic()` (the contract's name is kept), item K-4 of the list "Code not yet at v5". The close-out edits X-5a, X-5b, X-7 and X-8 of CR-018 are applied by the orchestrator when this story is done.
+- **One comment corrected on the way:** the outdated retry-cap comment in the scheduler that story U-081's plan handed over (ruling 129).
+- **Three new test files** instead of two, and 22 Gradle runs instead of about 17; the failing-first run serves as the probe for the two feasibility points (holding a job in the running state; driving the app's settings handler from a test), each with a stop rule.
+- **Out of scope, as the story says:** switching auto backup off and on again while a regular backup is running still stops that backup, because switching on cancels and re-registers. Recorded for the product owner's list; no criterion of this story covers it.
+- **A periodic regular backup that was left to finish stays registered;** each later period starts and ends at once, with one log line and nothing uploaded, until the next settings event or app update.
 
 ## Review Findings
 <!-- Summarized from workspace artifacts -->

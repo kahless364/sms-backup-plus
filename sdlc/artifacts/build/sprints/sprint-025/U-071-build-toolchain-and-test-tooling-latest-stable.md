@@ -57,8 +57,8 @@ pipeline: ''
 domain: modernization
 requirement_source: authored
 alignment_audit: passed
-updated_at: '2026-12-23T03:02:08.555Z'
-current_build_phase: review
+updated_at: '2026-12-23T03:17:10.325Z'
+current_build_phase: implementation
 ---
 
 # U-071: Move the Build Toolchain, the Test Tooling and the CI Action Versions to the Latest Stable Release of Each
@@ -402,6 +402,15 @@ Risks (design Risks 3, 5, 6, 7, 8, 9, 10, 12, 13): (1) the Gradle/AGP/Kotlin set
 - **One work folder for the whole story (ruling 133; plan review, observation O-39).** Every session uses the work folder that session A created; where the plan's sections 4.0 and 4.R still say that a new session gets a new folder, this note prevails. At the start of every increment, before any edit, the developer checks that the previous increment's coverage report is in that folder and that the plan's class-lines tool, run on it, reproduces the previous increment's committed class-lines evidence. If it is missing or differs, the tree is still the previous commit's: one gate run there makes the report again (copied into the work folder; the evidence step is not run, so that committed evidence is not overwritten), and the log says so.
 - **The resumption** continues from the comparison step on the tree the stopped session left, after the plan's nine state checks, without repeating the writer pass and the gate.
 - **Counts:** 81 Gradle runs in eight sessions.
+
+**Amendment A6 (2026-12-22, during implementation, with its corrections): the repository's rate limit.** Decision appendix, Record 40 (rulings 136, 138). Increment I3 (Android Gradle Plugin 9.5.2) is committed (`077f03d5`). At I4 both writer passes with a forced refresh were refused by Maven Central with HTTP 429 on one large, unchanged jar; the tree was restored. Plan review of A6: two blockers corrected (a cut-off run could be repeated without its log being checked; the twelve-hour check accepted a missing time); one blocker remains open for the final increment only (the one-shot guard of the complete pass rests on files in the work folder) and is corrected before that increment is reached. What binds the developer and QA in addition to the plan's text:
+
+- **A refusal by a repository ends the session.** After every Gradle run the plan's check reads the run's log; a 429, another refusal or a rate-limit sign means: no second run, the tree restored, the time, host and file name in the log, and the orchestrator decides when to go on. No workaround: no other mirror, no changed repository order, no download by hand, no proxy.
+- **AC-17 (b) is read as written:** at each of I4 to I12 the one writer pass runs without `--refresh-dependencies` (I2 and I3 ran it with the flag, under ruling 84); one further, complete writer pass with `--refresh-dependencies` runs once, in I14, and its additions are committed with I14 (ruling 136). This replaces the reading in the note on Amendment A3 above.
+- **The complete pass is started only when the orchestrator's brief for that session says so in words (ruling 138),** not earlier than 2026-12-23T15:08:35Z and only after twelve hours without a refusal. A developer session whose brief does not name it never runs a Gradle command with `--refresh-dependencies`, whatever the plan's guards print.
+- **Known and accepted until that pass:** a build of an intermediate commit on a cold dependency cache may fail verification for a metadata file the warm passes did not read. The plan's offline tool lists such gaps at each increment without any network request; only Gradle's writer may close them.
+- **Lint (ruling 134):** a changed set of lint rule ids or counts is recorded; lint's unexpected exit code, a higher error total than the baseline's, or a new id is a stop (the build treats warnings as errors, so every new id is an error), except `ObsoleteLintCustomCheck`, accepted at I3.
+- **Counts:** 86 Gradle runs in nine sessions; one of the runs still to come carries a forced refresh.
 
 ## Review Findings
 <!-- Summarized from workspace artifacts -->

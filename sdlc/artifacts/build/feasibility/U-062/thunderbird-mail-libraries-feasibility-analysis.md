@@ -2854,3 +2854,19 @@ Recorder: Orchestrator.
 | 135 | Two findings of the depth check of story U-082's plan | (a) A provider that dies between two pages of rows gives a partial read that looks complete; (b) after a failed SMS query a manual backup shows "Done" and "There were no items to backup" | (a) Item 11 of BUG-031, carried by story U-084. (b) Added to item 4 of BUG-032, which waits for the product owner's answer on how failures are shown | Depth-check gate | Not applicable |
 
 Recorder: Orchestrator.
+
+### Record 40 — 2026-12-22 (the plugin increment committed; the dependency repository's rate limit)
+
+**Story U-071.** Increment I3, the Android Gradle Plugin 9.5.2, is committed (`077f03d5`): 881 tests green, the comparisons decided under Amendment A5, the lint difference recorded. At increment I4 (Hilt 2.60.1) both writer passes with a forced refresh were refused by Maven Central with HTTP 429 (Too Many Requests) on one large jar that had not changed. Hilt 2.60.1 itself compiled and packaged in both attempts; tests, coverage and lint did not run. The tree was restored to the I3 commit. The day had seen five such passes, each re-validating about 1,600 artifacts.
+
+**Plans.** Story U-083's plan is written and in its gates; story U-084's is being written.
+
+| # | Subject | Question | Ruling | On whose recommendation | To reverse it |
+|---|---------|----------|--------|-------------------------|---------------|
+| 136 | U-071, writer passes after the repository's refusal (changes ruling 84) | How the dependency-verification file is kept complete without loading the repository | The refusal is respected: no Gradle run with a forced refresh before twelve hours have passed since the last refusal (not before 2026-12-23T15:08:35Z); a refusal or rate-limit sign on any Gradle run ends the session, with no second run and no workaround (no other mirror, changed repository order, download by hand or proxy). Writer passes at the remaining increments run on the local cache, as the story and the design word the command; one complete pass with the refresh runs once, in the final increment. Until then a cold-cache build of an intermediate commit may fail verification for a metadata file not yet added: known and accepted. An offline tool, tested against the morning's eight missing entries, lists such gaps at each increment without any network request | Orchestrator; Solution Architect (Amendment A6); plan-review gate (three blockers found in the first forms of the guards, corrected) | The owner asks for a refresh at every increment: then spaced by hours |
+| 137 | U-083 plan | Its seven scope concerns | Accepted as the planner recommends: the contract's name for the new operation is kept; one outdated comment handed over by story U-081 is corrected on the way; three test files and 22 Gradle runs; the failing-first run is the probe for the two feasibility points; switching auto backup off and on again during a running regular backup still stops it (out of scope by the story; recorded for the owner's list); a regular backup left to finish stays registered and each later period ends at once | Solution Architect | Overrule before the build |
+| 138 | U-071, the one complete pass | Its one-shot guard rests on files in the developer's work folder; the plan reviewer showed that a lost and re-made folder, or a forgotten log line, lets a second pass start | Besides the guard's correction by the planner: the complete pass is started only when the orchestrator's brief for that session says so in words. A session whose brief does not name it never runs a Gradle command with a forced refresh, whatever the plan's guards print | Plan-review gate (blocker B-13); orchestrator | Not applicable |
+
+**For the product owner to know:** downloads from Maven Central on this machine may be slow or refused for some hours.
+
+Recorder: Orchestrator.

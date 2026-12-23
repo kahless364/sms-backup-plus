@@ -1,6 +1,6 @@
 ---
 type: story
-status: planned
+status: in-progress
 sprint: '025'
 artifact_type: user-story
 priority: medium
@@ -44,7 +44,7 @@ title: A restore or a Reset that overlaps a backup no longer loses a late SMS, l
 pipeline: ''
 domain: modernization
 requirement_source: bug:BUG-031
-updated_at: '2026-12-23T00:42:40.664Z'
+updated_at: '2026-12-23T03:11:13.103Z'
 ---
 
 # U-084: A Restore or a Reset That Overlaps a Backup No Longer Loses a Late SMS, Lowers the SMS Watermark or Selects a Row Twice, and the Look-Back's Log Line and Comments Are True

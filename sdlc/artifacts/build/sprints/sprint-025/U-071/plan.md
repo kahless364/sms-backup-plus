@@ -7,7 +7,7 @@ verdict: "PASS"
 agent: "Solution Architect"
 timestamp: "2026-11-21T16:01:49Z"   # iteration 3; Amendment A1 written 2026-11-21 (ruling 64)
 iteration: 3
-amendment: "A5"   # A1 (ruling 64), A2 (ruling 65), A3 (2026-12-22, after the pause), A4 and A5 (2026-12-22, during implementation)
+amendment: "A6"   # A1 (ruling 64), A2 (ruling 65), A3 (2026-12-22, after the pause), A4 to A6 (2026-12-22, during implementation)
 base_commit: "7c5e6073ebd4ddd2d9e737ded20e7c134b2fb97f"   # PLAN_HEAD of iteration 1 (U-068 S1-I6); iterations 2 and 3 re-read at 9aa6b76c and 0c99149e (build paths unchanged); the start commit is read at I0, after U-068, U-069, U-070, U-074 and the BUG-029 fix story are done
 contracts_verified:
   - CNTR-MODERNIZATION-001
@@ -15,7 +15,7 @@ contracts_verified:
   - CNTR-MODERNIZATION-003
   - CNTR-MODERNIZATION-004
   - CNTR-MODERNIZATION-005
-risks_identified: 24
+risks_identified: 26
 ---
 
 # Implementation Plan: U-071 — Build Toolchain and Test Tooling to the Latest Stable Release, One Component per Verified Increment
@@ -472,6 +472,112 @@ Listed under `app/build`: the folders `mapping/release`, `apk/release`, `interme
 `unit_test_config_directory`. Beyond listing, four R8 output files there were hashed once (not opened otherwise): they equal the
 copies in the work folder.
 
+## Amendment A6 (2026-12-22, during implementation)
+
+I3 is committed (`077f03d5`, 41 files). I4 stopped: in both writer passes Maven Central answered 429 (Too Many Requests) for
+`nativeruntime-dist-compat-1.0.17.jar`, an unchanged file that was asked for again only because of the forced refresh. The
+last refusal is in the pass that ended at **2026-12-23T03:08:35Z**, so no refreshed run may start before
+**2026-12-23T15:08:35Z**. The tree is I3's commit. Where older sections say that WP carries a forced refresh, that D102 allows
+a second pass after a refusal, or that a session has a new work folder, this amendment is in force.
+
+| Finding or ruling | Change, and where |
+|-------------------|-------------------|
+| Ruling 136, point 1: a refusal ends the session | `net` after every Gradle run (4.0, 4.L); D110: no second run, `rs`, the time, host and file name in the log, no workaround. D102 now covers only a plain timeout, a reset connection or an unknown host: one repeat, not within the same minute. All 5xx answers count as refusals, because a server in trouble is not helped by a repeat. `net=OTHER`: D111 |
+| Point 2: increments write without a forced refresh | WP(k) is the design's command word for word (4.0, D94); proof, `also-trust=0`, attribution and ENF unchanged (VMP) |
+| **Where point 2 does not hold in full** | A warm pass records what Gradle *reads*. Metadata already parsed in the cache is not read again, and the cache holds components this story still raises: Hilt 2.60.1 from the two failed passes, and Kotlin 2.4.21, Mockito 5.24.0 and auto-service 1.1.1 from other projects. For these, even the raised component's own parents or BOMs can be missed. The final pass may therefore add more than stray parent POMs. VMP step 4a shows it increment by increment, before the commit |
+| Point 3: one complete pass at the end | I14 step 0, before I14's edits, so that G(14) runs with the final file; `quiet12`; D112, D114; I14's commit list; R25 for QA |
+| Point 4: a cheaper proof | New tool `cold_meta.py`, offline, at every increment and around the final pass; answer below |
+| Point 5: what else asks the network | Table below; no other step forces a new check |
+| Point 6, ruling 133 (O-39, O-40) | One `WORK` folder (4.0, 4.R); `base <p>` before each increment's first edit; D109 with the gate run that makes the report again |
+| Ruling 134: lint rule ids | I3 steps 3 and 5, I12 step 3, I13 step 3, `lintnew` (4.0), D113. Note: the build sets `warningsAsErrors true`, so every new id has severity Error and stops; `ObsoleteLintCustomCheck` is accepted since I3 |
+| Resumption, sessions, counts | 4.R "Resuming in I4 (session B3)"; section 7: 86 runs, nine sessions |
+| **A6 correction, 2026-12-22:** plan-review B-11 | One gate for every repeat: `again` on the earlier run's log (4.0). A cut-off run goes through `net` first (4.L, D93, 4.R). The complete pass has its own guard, `wpfgo`: it does not start while any log of an earlier one exists, and it checks the twelve hours in the command itself (4.0, I14 step 0, D114). 4.R looks at the newest raw log before a session's first run, even if nobody recorded a cut-off |
+| **A6 correction, 2026-12-22:** plan-review B-12 | `quiet12` takes only a full UTC time in the log's format; a missing, empty, malformed or impossible time and a time in the future fail with the reason. "Now" is the clock; a second argument replaces it in the self-test only, and no step passes one |
+| **A6 correction, 2026-12-22:** O-41, O-42, O-43 | `net` also reads Java's and plain HTTP wordings and "quota exceeded", and fails on a missing or empty log; in WP(7) D73 comes first; `lintnew` reads only lines that start with a count |
+| **A6 correction, 2026-12-22:** tools | No embedded tool file changes; all eleven keep their blobs. Only shell functions of 4.0 changed |
+
+**Every place that repeats or resumes a Gradle run** (A6 correction). Only WPF carries the refresh, so none of the others can
+send it.
+
+| Place | Before | Now |
+|-------|--------|-----|
+| 4.L item 4, D93, 4.R (cut-off run) | repeated without `net`; the complete pass included | changed: `net` first, then `again`; the complete pass is D114 |
+| 4.R, first run of a session | relied on the log's entry | changed: `net "$(lastrun)"` |
+| D102 (timeout, reset) | after `net=FAULT`, but no check of the complete pass by command | changed: `again` |
+| D73 (`android-all`), D20 (wrapper distribution; reached again only through F2) | D73 had its own search, D20 none | changed: `again` |
+| D109 (`base`), D108 (session B; past) | none | changed: `again` where an earlier log of that run exists |
+| Mutation runs of 4.M, ruling 118 | none | changed: `again` |
+| D53 (moved to the background) | not a repeat; 4.L item 3 runs `net` when it has ended | already safe |
+| D25, D58, D69, F1 to F5, D54, D74 (a run after an edit) | a new run on a changed tree; the run before it was read with `net` (4.L item 3), so a refusal has ended the session | already safe |
+| D12 (probe), 4.R for session A, I1 | done | already safe: past |
+| D32, D92, D110, D111, D114 | no repeat | already safe |
+
+**Point 4: is there a cheaper proof of completeness?**
+
+| Way | What it proves | Requests | Decision |
+|-----|----------------|----------|----------|
+| Refresh limited to some tasks | Nothing less is asked: writer mode resolves every resolvable configuration whatever the task (as I know Gradle; the research record's run with only `help` did so) | about as many as a full pass | no |
+| Dry run with a refresh | It found the eight entries on 2026-12-22 in 1 min 48 s, but it checks the same files in less time: the same load at a higher rate. It also does not run tasks that resolve on their own | order of a thousand | no |
+| `--offline` enforced run | The warm cache and the file fit together. ENF and G prove that already. It cannot see a file the cache does not read | none | no gain |
+| `cold_meta.py` | Which own metadata files, parent POMs and imported BOMs of the listed components are not listed, as far as their POMs are in the cache. On the file before `6739a619` it names exactly the eight that were missing; on the four later files, none; under a second | **none** | **chosen, at every increment and before and after the final pass** |
+| One complete pass with the refresh | Every file Gradle reads for all configurations and tasks is listed, by Gradle's own writer | order of a thousand checks (877 components, 1,603 files at I3, of which the 282 components that are no longer in the cache are probably not asked for) and few downloads | **chosen, once** (I14 step 0) |
+
+`cold_meta.py` cannot replace the complete pass: it adds nothing to the file (only Gradle's writer may), it does not follow
+versions Gradle looked at and rejected, nor `.module` files that point to another module, and it cannot read a POM that is not
+in the cache. It makes the complete pass predictable: the expected additions are known beforehand and attributed.
+**Why the one pass is polite:** one instead of nine more, after at least twelve quiet hours, with `--max-workers=2` so that
+few requests run at once (that this limits downloads is how I know Gradle; not tested), never repeated in a session, and
+ended by the first refusal. If on the day `before` shows `missing=0` with `unread-new=0`, the orchestrator may also rule that
+the pass is not needed; the plan does not assume it.
+
+**What the runs ask of the network from now on.**
+
+| Run | What it fetches |
+|-----|-----------------|
+| ENF, G, KC, TR, L, DEP, UTD, VER, the parity run | nothing for files already cached and verified |
+| WP at I4 to I12 | the raised component and its new dependencies, once: I4 (Hilt; mostly cached by the failed passes), I5 (Kotlin; partly cached), I6 (androidx.hilt), I7 (Robolectric, with a large native-runtime jar **from the host that refused**), I8 to I12 (small) |
+| I7, first test run | Robolectric's own resolver: the `android-all` images of the levels in use under their new names, once; these are not in Gradle's log format, so a refusal shows as a failed test download (D73): treat a 429 there as D110 |
+| I14 step 0 | the complete pass: every file is checked again |
+| Lint | its version checks may read Google's version index (not verified; a few requests if so) |
+
+`--rerun`, `clean`, `--no-build-cache` and writer mode alone force no new check. I7 is the next increment with large downloads;
+I advise not to start it on the day of a refusal.
+
+**Self-test (ruling 73).** Git Bash, scratch folder behind the directory guard; no Gradle, no network.
+
+| # | Command | Input | Expected | Observed |
+|---|---------|-------|----------|----------|
+| 1 | `net` | the raw logs of both failed passes | `REFUSED`, host and file | both: `net=REFUSED exit=1`, `net-file repo.maven.apache.org nativeruntime-dist-compat-1.0.17.jar` |
+| 2 | `net` | the other 20 raw Gradle logs of sessions A and B | `ok` | 20 times `net=ok`, no false alarm |
+| 3 | `net` | constructed: 403, 503, `Retry-After`, a rate-limit text; a timeout; a reset; a timeout and a 429; a TLS error; a clean log | `REFUSED` four times; `FAULT`, `FAULT`; `REFUSED`; `OTHER`; `ok` | as expected |
+| 4 | `quiet12` | the last refusal; a time 13 hours ago; no time | not yet, with the earliest time; ok; failure | `earliest=2026-12-23T15:08:35Z`; `quiet-ok hours=13`; exit 1 (the last only because of the hour: B-12; replaced by row 14) |
+| 5 | `base` | I0 to I3 in the work folder; I4 (absent); I2's report under I3's name | `base-ok` four times; `base-MISSING` twice | as expected |
+| 6 | `cold_meta.py` | the verification file before `6739a619`; at `6739a619`, I1, I2, I3 | the eight; none | exactly the eight; `missing=0` four times; new components at I2 8 and at I3 61, `unread-new=0` |
+| 7 | `cold_meta.py` | I3's file without one parent POM; without one component's own `.pom`; no cache folder | one `MISSING` each; exit 2 | as expected |
+| 8 | VMP step 3 (proof, trust counts) | I1 to I2, I2 to I3 | additions only | 14 and 121 added, 0 removed or altered, `trust=3`, `also-trust=0`; exit 0 |
+| 9 | the same, nothing added (I14 step 0 d) | I3 against itself | `proof-exit=1`, 0 removed | as expected |
+| 11 | D73's search | constructed: `Server returned HTTP response code: 429 for URL`, `Too Many Requests`, a timeout | hit, hit, none | as expected |
+| 10 | `lintnew` | I3's files; a constructed new id and 35 errors; a missing file | nothing new, 33 and 33; both shown; `now=?` | as expected |
+
+Rows 12 to 18: the A6 correction. The functions and WPF's command were taken from this text and run; `./gradlew` was a stand-in
+that only counts its calls. Rows 1 to 3 and 10 were run again with the changed functions and give the same results.
+
+| # | Case | Input | Expected | Observed |
+|---|------|-------|----------|----------|
+| 12 | B-11, a cut-off writer pass that was refused | a log with a 429 and no `exit=` line; 4.0's repeat form; 4.R's check in a later session | nothing run | `again=no REFUSED`, no run; `last-run-net-exit=1` |
+| 13 | B-11, a cut-off complete pass | WPF started, its `exit=` line removed; then WPF again, `again` on its log, `again` on the log under another name; then allowed by a rename with the last contact a moment ago; then without a `last-contact` line | one call in all | first start: 1 call; `wpf=no`, `again=no`, `again=no`, `quiet-NOT-YET`, `quiet-NO-TIME`: still 1 call |
+| 14 | `quiet12` with now = 00:30, 03:00, 15:30, 23:59 UTC on 2026-12-23 (second argument) | no time; empty; `15:30`; a date; no `T` and `Z`; month 13; "yesterday"; tomorrow; three days ago; the last refusal | the same at every hour for all but the last | `quiet-NO-TIME` for the first seven, `quiet-FUTURE`, `quiet-ok`, exit 1 except the last; the last refusal: future, future, ok, ok; at 15:08:34 not yet, at 15:08:35 ok |
+| 15 | other cut-off or failed runs | no sign; a timeout; a TLS error; no log | one repeat; one repeat; none; none | `again=yes`, old log renamed; `again=yes`; `again=no OTHER`; `again=no NO-LOG` |
+| 16 | `net`, wordings | `HTTP response code: 429`, `403`, `503`; `HTTP/1.1 429`; `HTTP/2 503`; "Rate limit."; "rate-limited."; "Quota exceeded"; Gradle's 403 and 503; `Retry-After`; a timeout with a 429 / not a refusal: 404, "separate limit of 429 tests", code 4290, a clean log | `REFUSED` twelve times; `ok` four times | as expected |
+| 17 | `net`, no log; real logs | missing, empty, no argument; the 22 raw logs in the work folder | `NO-LOG`, not 0; 2 refusals, no false alarm | as expected; 20 `ok`; `lastrun` names `I4-writer.log` |
+| 18 | `lintnew` | I3's files; a changed `TOTAL` line; a new id and 35 errors; no lint text | nothing; nothing; both shown; `now=?` | as expected |
+
+**Not run:** the new WP and WPF (Gradle), and the effect of `--max-workers=2`.
+
+**For the story's note on AC-17 (b)** (replaces the Amendment A3 reading): "AC-17 (b) is read as written: at each of I4 to I12
+the one writer pass runs without `--refresh-dependencies` (I2 and I3 ran it with the flag, under ruling 84); one further,
+complete writer pass with `--refresh-dependencies` runs once, in I14, and its additions are committed with I14 (ruling 136)."
+
 ## 0. Binding Inputs
 
 | Source | What binds this plan |
@@ -489,7 +595,8 @@ copies in the work folder.
 | Ruling 64 (orchestrator, 2026-11-21) | The gate's three iterations are used up; one amendment round (A1) for the single remaining blocker, then a delta re-check by plan-review |
 | Ruling 65 (orchestrator, 2026-11-21) | Amendment A2 for B-8; before returning, every command and tool mode that A1 and A2 added or changed is self-tested end to end in Git Bash on inputs that need neither `app/build` nor the working tree under `app/`, with line endings, path separators and quoting checked; every other place where a file an embedded Python tool writes is compared with or hashed against shell output is listed as "both sides LF / tested". After A2, plan-review re-checks B-8 and the self-test table only; a later finding that can only cause a false stop, never a false pass, is an observation handled by the plan's stop-and-amend route during the build, not a blocker |
 | Record 26 (product owner, 2026-12-22) | No pull request yet: IC-6 stays "not reached (not run: …)", 10.3; an Android 17 virtual device only for the target-level story |
-| Rulings 80, 81, 84 (Records 26, 27) | The eight added checksum entries are a maintenance commit of no story; an accepted re-download is not a stop, a verification failure always is; a complete writer pass uses `--refresh-dependencies` |
+| Rulings 80, 81, 84 (Records 26, 27) | The eight added checksum entries are a maintenance commit of no story; an accepted re-download is not a stop, a verification failure always is; a complete writer pass uses `--refresh-dependencies` (changed by ruling 136: once, in I14) |
+| Rulings 133, 134, 136 (Records 38, 39 and later) | One work folder for the story; lint rule ids are recorded, with three stops (D113); at a refusal by a repository the session ends, increments write without a forced refresh, one complete pass closes the story |
 | Rulings 92, 96, 97 to 99 (Records 28, 29) | The order of the stories before this one; an idle Gradle daemon is not a build in progress |
 | Rulings 73, 100, 104 (Records 23, 30) | Self-test of every changed command; `unzip` and `zipinfo` are absent by a Git update, archives are read with Python's `zipfile`, `diff` and `cmp` stay unused; a plan names its patterns and sources (2.0 does) |
 | Record 20 (product owner, 2026-11-21) and ruling 57 | An API 24 image and device may be created by the orchestrator; on `Pixel_9_Pro` restore with the role hand-over, setting toggles (restored) and backups to the other folders are allowed; a rollback that needs an app-data clear stops first; the device criteria of U-071 are run by the orchestrator; the hosted CI run (PO-B) stays open |
@@ -804,7 +911,7 @@ version token only; the orchestrator's resumption note lists the substitutions.
 | Increments, not one raise | Every failure has one suspect; the verification additions can be attributed to one group (D5 step 5) | 14 commits, 71 Gradle runs, six sessions; two intermediate pairings no vendor table lists jointly (Gradle 9.9.2 with AGP 9.0.1 at I1; AGP 9.5.2 with Kotlin 2.3.21 at I3 and I4), each guarded by D26 and D35 | One raise of all versions in one commit | With twelve suspects per failure `git bisect` is useless and the group review cannot attribute an artifact; the design and REQ-015 "Increments" bind it anyway |
 | Versions stay inline; no version catalog | The exact-text edits stay valid (L11, `oldtext_check.py`); the AC-16 sweep and AC-23's file set apply unchanged | Version tokens stay spread over two build files and their comments | Moving to `gradle/libs.versions.toml` (it does not exist, research §2.1) | A catalog is a refactoring with its own characterisation (resolved classpaths equal before and after); in this story it would be a second change in every increment. Suitable after S4, as its own story |
 | Verification stays additions-only (D5) | No checksum can be removed or altered unseen: the set proof detects tampering with a recorded entry (INT-001) | The file keeps the old 9.0.1-era AGP and 2.3.x Kotlin entries and grows by several hundred; a clean-up needs its own story. **What it does not protect:** `verify-signatures` is `false` (L8), so the writer records whatever the repository serves during the pass (trust on first use: it protects against later substitution, not a bad first fetch; the trusted network and the group review are the only guard there); the two `<trust … regex="true"/>` lines exempt `-javadoc.jar` and `-sources.jar`; `android-all` jars are checked against `.sha512` files from the same host (integrity in transit only) | Wholesale regeneration; turning signature verification on | Regeneration makes a removed or altered checksum invisible to the proof; signatures would need a keyring for every group, which no requirement asks for (a recommendation for later) |
-| Caches off on every comparison run | No comparison depends on a developer's user-wide settings (`clean` does not stop `FROM-CACHE` outputs) | Nothing: both caches are off at project level (L23) | Relying on the defaults | `.claude/CLAUDE.md` warns that a user-wide `gradle.properties` replaces project settings; G, ENF, TR, L, DEP and the up-to-date runs pass `--no-build-cache --no-configuration-cache`; WP carries only the design's flags and `--refresh-dependencies` (ruling 84), so I0 step 1 proves no `gradle.properties` turns a cache on (D94). **The forced refresh does not touch this rule** (Amendment A3): it concerns the dependency cache (which files are fetched and checked), not the build cache or the configuration cache (reused task outputs). No comparison reads WP's outputs: G(k) starts with `clean` and runs after WP and ENF, without the refresh, on the files WP just resolved, so the R8 and all other CMP inputs come from G(k) as before |
+| Caches off on every comparison run | No comparison depends on a developer's user-wide settings (`clean` does not stop `FROM-CACHE` outputs) | Nothing: both caches are off at project level (L23) | Relying on the defaults | `.claude/CLAUDE.md` warns that a user-wide `gradle.properties` replaces project settings; G, ENF, TR, L, DEP and the up-to-date runs pass `--no-build-cache --no-configuration-cache`; WP carries only the design's flags (the one pass of I14 also the forced refresh and `--max-workers=2`, ruling 136), so I0 step 1 proves no `gradle.properties` turns a cache on (D94). **The forced refresh does not touch this rule** (Amendment A3): it concerns the dependency cache (which files are fetched and checked), not the build cache or the configuration cache (reused task outputs). No comparison reads WP's outputs: G(k) starts with `clean` and runs after WP and ENF, without the refresh, on the files WP just resolved, so the R8 and all other CMP inputs come from G(k) as before |
 | Stop on a fallback (ruled) | The product owner sees every fallback before the next increment builds on it | A pause per fallback | D3 step 5's "take it and continue" | Ruled |
 | Mutations before the I5 commit | The I5 commit carries its own mutation evidence (AC-24) | The protocol must prove the restore against the working tree, not only HEAD | Mutations after the commit | AC-24: each commit contains its increment's evidence |
 | Forced production fixes: only the pre-specified `@param:` edits; any other forced fix stops for an SA-supplied exact edit (SC-P4) | Every production edit is exact text a reviewer can check | A stop for a javac `-Werror` warning that D3 lets the developer fix | Letting the developer write the call-site fix | The delegation asks for exact old/new text for every edit; no such warning is predicted |
@@ -1237,7 +1344,7 @@ PLAN_HEAD=7c5e6073ebd4ddd2d9e737ded20e7c134b2fb97f; U068_START=4300ffa98370b77dc
 SUPP=sdlc/artifacts/build/research/2026-11-21-u071-quote-supplement.md
 SDK="$(python -I -X utf8 $T68/sdk_dir.py)"; AAPT2="$SDK/build-tools/36.0.0/aapt2"
 JDKBIN="$(ls -d "/c/Program Files/Java/"jdk-25* | tail -1)/bin"
-WORK=<a u071-work folder inside the developer's own session scratch folder>   # raw logs, copies, messages
+WORK=<the u071-work folder session A created>   # raw logs, copies, messages; one folder for the whole story (ruling 133)
 START=<the commit recorded in I0 step 1>
 VM_BASE=6739a619   # the maintenance commit of ruling 80 (Amendment A3)
 gstate() { o=$("$JDKBIN/jps.exe" -l 2>/dev/null) || { echo "jps-failed stop (row D52)"; echo "gstate-end"; return 1; }
@@ -1254,7 +1361,51 @@ rs() { git diff --cached --quiet -- "$@" || { echo "rs-refused: staged changes";
     git -c core.autocrlf=$c restore --source=HEAD --staged --worktree -- "$f" || return 1
     [ "$(git hash-object "$f")" = "$(git rev-parse "HEAD:$f")" ] || { echo "rs-hash-differs $f"; return 1; }
   done; p=$(git status --porcelain -- "$@"); [ -z "$p" ] || { echo "$p"; return 1; }; echo "rs-ok $#"; }
+net() { r=NO-LOG; [ -s "$1" ] || { echo "net=NO-LOG"; return 1; }   # after every Gradle run, on its raw log; prints host and file name only (Amendment A6)
+  r=ok
+  if grep -qiE '(status code|response code:?|HTTP/[0-9.]+):? *(401|403|429|5[0-9][0-9])([^0-9]|$)|too many requests|retry-after|(^|[^a-z])rate[ -]?limit|quota exceeded' "$1"; then r=REFUSED
+  elif grep -qE '(Connect|Read|Connection|connect) timed out|Connection reset|UnknownHostException|No such host' "$1"; then r=FAULT
+  elif grep -qE 'Could not (GET|HEAD|download|get resource)' "$1"; then r=OTHER; fi
+  echo "net=$r $(tail -n 1 "$1" | grep '^exit=' || echo no-exit-line)"; grep -E 'Could not (GET|HEAD|get resource)' "$1" | grep -oE "https?://[^' ]+" | sed -E 's#^https?://([^/]+)/.*/([^/]+)$#net-file \1 \2#' | LC_ALL=C sort -u
+  [ $r = ok ]; }
+again() { case "${1##*/}" in I14-final-writer*) echo "again=no complete pass (D114)"; return 1 ;; esac   # <raw log of the earlier run>: may that run be made once more?
+  [ -s "$1" ] && grep -q '^wpf-started=' "$1" && { echo "again=no complete pass (D114)"; return 1; }
+  net "$1"; case $r in ok|FAULT) echo "again=yes" ;; *) echo "again=no $r (D110, D111)"; return 1 ;; esac; }
+lastrun() { echo "$WORK/logs/$(ls -t "$WORK/logs" | grep -E '(-writer.*|-(gates|enforced|uptodate|kotlinc|lint|probe|base|deps-release|deps-test|ci-parity|ci-coverage).*|wrapper-run.*|version.*|^M-[123][ab].*)\.log$' | grep -vE '(-cases|-msg|-lines|-ids)\.log$' | head -n 1)"; }   # newest raw Gradle log
+lastcontact() { grep -ohE 'last-contact 20[0-9-]{8}T[0-9:]{8}Z' "$W/implementation-log.md" | cut -d' ' -f2 | LC_ALL=C sort | tail -n 1; }
+quiet12() { now=${2:-$(date -u +%Y-%m-%dT%H:%M:%SZ)}   # <last contact, UTC> [<now>: for the self-test only; no step passes it]
+  for t in "$1" "$now"; do
+    [[ $t =~ ^20[0-9]{2}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$ ]] && [ "$(date -u -d "$t" +%Y-%m-%dT%H:%M:%SZ 2>/dev/null)" = "$t" ] || { echo "quiet-NO-TIME [$t] is not a UTC time like 2026-12-23T03:08:35Z"; return 1; }; done
+  s=$(date -u -d "$1" +%s); n=$(( $(date -u -d "$now" +%s) - s ))
+  if [ $n -lt 0 ]; then echo "quiet-FUTURE $1 is after now"; return 1; elif [ $n -ge 43200 ]; then echo "quiet-ok hours=$(( n / 3600 ))"; else echo "quiet-NOT-YET earliest=$(date -u -d "@$(( s + 43200 ))" +%Y-%m-%dT%H:%M:%SZ)"; return 1; fi; }
+wpfgo() { [ -d "$WORK/logs" ] || { echo "wpf=no work folder missing"; return 1; }   # <last contact, UTC>: may the complete pass start?
+  if ls "$WORK/logs" | grep -q '^I14-final-writer'; then echo "wpf=no a complete pass was started before (D114)"; return 1; fi
+  quiet12 "$1" && echo "wpf=yes"; }
+base() { if [ -s "$WORK/$1-jacoco.xml" ] && [ "$(python -I -X utf8 $TL/jacoco_class_lines.py "$WORK/$1-jacoco.xml" | tr -d '\r' | sha256sum)" = "$(tr -d '\r' < $E/$1-jacoco-classes.txt | sha256sum)" ]; then echo "base-ok $1"; else echo "base-MISSING $1"; return 1; fi; }
+lintnew() { E0="$E/I0-lint-ids.txt"; E3="$E/I3-lint-ids.txt"   # <ids file of this increment> <its lint text file>; ruling 134
+  awk '$1 ~ /^[0-9]+$/{print $2}' "$1" | LC_ALL=C sort -u | while read -r id; do awk '$1 ~ /^[0-9]+$/{print $2}' "$E0" "$E3" | grep -qxF -- "$id" || echo "lint-new-id $(grep -F " $id " "$1" | tr -d '\r')"; done
+  now=$(grep -oE 'Lint found [0-9]+ error' "$2" | grep -oE '[0-9]+' | sort -n | tail -1); was=$(grep -oE 'Lint found [0-9]+ error' "$E/I0-lint.txt" | grep -oE '[0-9]+' | sort -n | tail -1); echo "lint-errors was=${was:-?} now=${now:-?} $(grep -h '^exit=' "$2" | tr -d '\r')"; }
 ```
+**The network (Amendment A6, ruling 136).** `net <raw log>` is run after **every** Gradle run, before its result is used.
+`net=REFUSED` (429, 403, 401, any 5xx, "Too Many Requests", `Retry-After`, a rate-limit text) is D110: the session ends.
+`net=FAULT` (a timeout, a reset connection, an unknown host) is D102, `net=OTHER` and `net=NO-LOG` (no log, or an empty one)
+are D111. A refusal is never worked around: no other mirror, no changed repository order, no proxy, no download by hand.
+
+**Running anything again (A6 correction).** Whatever row, protocol or ruling allows a Gradle run to be repeated (a list is in
+the A6 section), the repeat is made only in this form, on the raw log of the earlier run:
+`again <log> && mv -n -- <log> <log without .log>-attempt<n>.log && <the run>`. `again=no` ends the session: nothing is run, and
+only the orchestrator's decision, quoted in the log, allows the run. `again` refuses a log with a sign of a refusal or
+another fetch error, a missing log, and every log of the complete pass. It applies in the same session and in a later one,
+to complete and to cut-off runs.
+**`last-contact`.** After a refusal, and after a cut-off complete pass, the log gets a line `last-contact <time>`: `date -u
++%Y-%m-%dT%H:%M:%SZ`, taken once the run has ended and `gstate` shows no build. That moment is later than any request the
+run made. The raw log's own time is not used, because Gradle need not have written a line for its last request.
+`lastcontact` reads the latest such line.
+
+**One work folder (ruling 133).** `WORK` is the folder session A created, for the whole story; no session makes a new one.
+Before the first edit of every increment from I4 on, `base <p>` must print `base-ok <p>`: the previous increment's coverage
+report is there and gives back the committed class lines (plan-review O-39; this also ties the report to its class file,
+O-40). `base-MISSING` is D109.
 **`rs <file> …` is the only way a build file is restored from HEAD** (Amendment A4). It restores named files, proves each by
 hash and by an empty porcelain line, and prints `rs-ok <n>`; anything else is a stop. It gives HEAD's exact bytes, except
 for the three files whose working copy is CRLF in this checkout (`gradlew.bat`, `build.gradle`, the verification file;
@@ -1283,6 +1434,7 @@ written into a repository file (evidence says "the work folder", "the SDK", "the
 | `scan.py` | the detection rules of U-063's `sanitize.py` (IC-8), one process for many files (tested on U-067/U-068 evidence: no false hit) | hygiene check of every evidence file before `git add` |
 | `r8_check.py` | this plan, iteration 2 (contract-verification R8-1 to R8-6; tested on U-068's `I0`/`I5-configuration.txt` and the current release outputs, L26) | header normalisation, section comparison, contract-bearing rules, manifest closure, contract-prefix seeds and usage; archive listing and reading (`zip-list`, `zip-read`, Amendment A3). AGP 9.5's section headers, `same-text`, `cov-diff`, `seeds-listed` (Amendment A5). Blob of the embedded text (LF, `git hash-object --no-filters`): `e51fd0a265e60b93a008665d045081c5573361cd`; checked when it is written (4.R, "Resuming session B") |
 | `dist_proof.py` | this plan, Amendment A4 (tested on the committed jar and the installed 9.9.2) | I1 step 4: the wrapper jar refuses a wrong checksum before unpacking; the recorded download and its marker belong together |
+| `cold_meta.py` | this plan, Amendment A6 (tested on five committed verification files: it names exactly the eight entries `6739a619` added) | offline list of parent POMs, BOMs and `.module` files a cold cache would read and the verification file does not list (VMP step 4a, I14 step 0) |
 | `U071ProviderProbeTest.java.txt` | this plan (U-063 IC-11 form; text corrected by Amendment A4) | the throwaway probe source (4.P); a `.txt` so it is never compiled where it is stored |
 | `sanitize.py`, `junit_totals.py`, `junit_cases.py`, `jacoco_pkgs.py` | U-063 (`$T`, read-only) | log filtering with machine details replaced; XML totals; full case list; package ratios |
 | `sdk_dir.py`, `jacoco_inventory.py`, `jacoco_lines.py`, `lint_ids.py` | U-068 (`$T68`, read-only) | SDK folder; U-060 class inventory; per-line coverage; lint rule IDs |
@@ -1296,6 +1448,8 @@ their blob, the probe changes, `dist_proof.py` is new:
 (Amendment A5, committed with I3; the I1 and I2 commits hold `dd7f88787e3694f22d730f37f4d41f72e4d26a8b`; the other nine keep theirs);
 **new** `dist_proof.py` `9948d20580ff7729145509bc74f22dba3424ce46`; **changed** `U071ProviderProbeTest.java.txt`
 `8e1c628f0ce9f0b0ed10c53ecb30d7e2a23824c4` (was `adfeb74285d2833a36ed3b62d0ad66fa093f2cfb`).
+**Eleventh file, Amendment A6** (committed with I4; the ten above are unchanged by it): `cold_meta.py`
+`dce2a40667c577acb946ed98022de04cd7acf554`.
 
 `oldtext_check.py`:
 ```python
@@ -2046,6 +2200,84 @@ print('ALL OK' if not bad else f'FAILED {bad}')
 sys.exit(1 if bad else 0)
 ```
 
+`cold_meta.py` (Amendment A6; VMP step 4a, I14 step 0):
+```python
+"""U-071 Amendment A6: which metadata files would a cold cache read that verification-metadata.xml does not list? Offline.
+usage: python -I -X utf8 cold_meta.py <verification-metadata.xml> <Gradle files-2.1 folder> [<older verification-metadata.xml>]
+For every listed component whose .pom is in the local cache: its own .pom (or its .module, if the POM says it was published
+with Gradle metadata), its parent POM and the BOMs it imports (and theirs) must be listed. Reads named files only, writes nothing.
+Prints 'MISSING <file> of <g:n:v> (named by <g:n:v>)' and a summary with what could not be read. It reports; it proves no
+completeness: a POM that is not in the cache cannot be read. With an older file, the components added since then whose POM
+could not be read are printed as UNREAD-NEW. Exit 0, or 2 when the inputs cannot be read."""
+import os, re, sys
+import xml.etree.ElementTree as ET
+NS = '{https://schema.gradle.org/dependency-verification}'
+MARK = 'published-with-gradle-metadata'
+def load(path):
+    d = {}
+    for c in ET.parse(path).getroot().iter(NS + 'component'):
+        d.setdefault((c.get('group'), c.get('name'), c.get('version')), set()).update(a.get('name') for a in c.findall(NS + 'artifact'))
+    return d
+listed = load(sys.argv[1])
+cache = sys.argv[2]
+if not listed or not os.path.isdir(cache):
+    print('unusable input'); sys.exit(2)
+poms = {}
+def pom(gav):
+    if gav not in poms:
+        base, found = os.path.join(cache, *gav), None
+        name = f'{gav[1]}-{gav[2]}.pom'
+        for h in (os.listdir(base) if os.path.isdir(base) else []):
+            p = os.path.join(base, h, name)
+            if os.path.isfile(p):
+                text = open(p, encoding='utf-8', errors='replace').read()
+                try: found = (text, ET.fromstring(re.sub(r'\sxmlns(:\w+)?="[^"]*"', '', re.sub(r'\s\w+:schemaLocation="[^"]*"', '', text)).encode('utf-8')))
+                except ET.ParseError: found = None
+        poms[gav] = found
+    return poms[gav]
+val = lambda e, tag: (e.findtext(tag) or '').strip()
+def parent(root):
+    e = root.find('parent')
+    return None if e is None else (val(e, 'groupId'), val(e, 'artifactId'), val(e, 'version'))
+def props(gav, depth=0):
+    got = pom(gav)
+    if not got or depth > 12: return {}
+    up = parent(got[1])
+    p = props(up, depth + 1) if up else {}
+    for e in got[1].findall('properties/*'): p[e.tag] = (e.text or '').strip()
+    for k, v in zip(('groupId', 'artifactId', 'version'), gav): p['project.' + k] = p['pom.' + k] = v
+    return p
+def fill(s, p):
+    for _ in range(8):
+        n = re.sub(r'\$\{([^}]+)\}', lambda m: p.get(m[1], m[0]), s)
+        if n == s: break
+        s = n
+    return s
+missing, unread, seen, todo = {}, set(), set(), [(g, g) for g in sorted(listed)]
+while todo:
+    gav, by = todo.pop()
+    if gav in seen: continue
+    seen.add(gav)
+    got = pom(gav)
+    if not got: unread.add(gav); continue
+    have = listed.get(gav, set())
+    own = f'{gav[1]}-{gav[2]}' + ('.module' if MARK in got[0] else '.pom')
+    if own not in have: missing.setdefault((gav, own), by)
+    p = props(gav); needs = [parent(got[1])] if parent(got[1]) else []
+    for d in got[1].findall('dependencyManagement/dependencies/dependency'):
+        if val(d, 'scope') == 'import': needs.append(tuple(fill(val(d, t), p) for t in ('groupId', 'artifactId', 'version')))
+    for n in needs:
+        if '${' in ''.join(n) or not all(n): unread.add(n); continue
+        if f'{n[1]}-{n[2]}.pom' not in listed.get(n, set()): missing.setdefault((n, f'{n[1]}-{n[2]}.pom'), gav)
+        todo.append((n, gav))
+for (gav, name), by in sorted(missing.items()): print(f"MISSING {name} of {':'.join(gav)} (named by {':'.join(by)})")
+if len(sys.argv) > 3:
+    new = set(listed) - set(load(sys.argv[3]))
+    for gav in sorted(new & unread): print('UNREAD-NEW', ':'.join(gav))
+    print(f'new-components={len(new)} unread-new={len(new & unread)}')
+print(f'components={len(listed)} poms-read={len(seen) - len(unread & seen)} poms-not-in-cache={len(unread)} missing={len(missing)}')
+```
+
 `U071ProviderProbeTest.java.txt` (copied to `$PROBE` only under 4.P):
 ```java
 package com.zegoggles.smssync.mail.ssl;
@@ -2102,7 +2334,8 @@ at once. `NC='--no-build-cache --no-configuration-cache'` (depth check; both cac
 these flags keep a user-wide setting from changing that).
 - **G(k)** gate: `rm -rf $R; ./gradlew --console=plain $NC --warning-mode all clean :app:assembleDebug :app:testDebugUnitTest :app:jacocoTestReport :app:jacocoTestCoverageVerification :app:assembleRelease > $WORK/logs/I<k>-gates.log 2>&1; echo "exit=$?" >> $WORK/logs/I<k>-gates.log`
   (the four gates plus `clean` and the report task that writes the XML; `--warning-mode all` is AC-18 (c)'s record).
-- **WP(k)** writer pass, the design's command (D5 step 3) with `--refresh-dependencies` added (ruling 84, Amendment A3: a warm cache hides the raw `.pom` and `.module` files that only a cold cache reads; row D94): `./gradlew --refresh-dependencies --write-verification-metadata sha256 --continue clean help test lint jacocoTestReport assembleRelease :app:assembleDebug :app:testDebugUnitTest :app:jacocoTestCoverageVerification > $WORK/logs/I<k>-writer.log 2>&1; echo "exit=$?" >> $WORK/logs/I<k>-writer.log`
+- **WPF** the one complete pass, only in I14 step 0 (ruling 136, Amendment A6): `wpfgo "$(lastcontact)" && { echo "wpf-started=$(date -u +%Y-%m-%dT%H:%M:%SZ)"; ./gradlew --refresh-dependencies --max-workers=2 --write-verification-metadata sha256 --continue clean help test lint jacocoTestReport assembleRelease :app:assembleDebug :app:testDebugUnitTest :app:jacocoTestCoverageVerification; echo "exit=$?"; } > $WORK/logs/I14-final-writer.log 2>&1`. No other command carries the refresh. It cannot be started twice: `wpfgo` refuses while a log of an earlier complete pass is there, in any session (A6 correction). If the orchestrator allows a further attempt, that decision is quoted in the log and the old raw log is renamed to `wpf-attempt<n>.log`; the twelve hours are checked again by the same command
+- **WP(k)** writer pass, the design's command (D5 step 3) word for word, without a forced refresh (Amendment A6; I2 and I3 ran it with one, ruling 84; row D94): `./gradlew --write-verification-metadata sha256 --continue clean help test lint jacocoTestReport assembleRelease :app:assembleDebug :app:testDebugUnitTest :app:jacocoTestCoverageVerification > $WORK/logs/I<k>-writer.log 2>&1; echo "exit=$?" >> $WORK/logs/I<k>-writer.log`
 - **ENF(k)** enforced re-run: `./gradlew --console=plain $NC :app:assembleDebug > $WORK/logs/I<k>-enforced.log 2>&1; echo "exit=$?" >> …`
 - **UTD(k)** up-to-date check (I2, I5; depth check): right after EV-B(k), `./gradlew --console=plain $NC :app:assembleDebug > $WORK/logs/I<k>-uptodate.log 2>&1; echo "exit=$?" >> …` (no `clean`), sanitised with `'^> Task :app:(kspDebugKotlin|compileDebugKotlin|compileDebugJavaWithJavac|hiltJavaCompileDebug)|^BUILD |exit='` to `$E/I<k>-uptodate.txt`. Expected `exit=0` and those four tasks `UP-TO-DATE`; a task that re-runs is recorded as debt (KSP2 recompilation on Windows), not a stop
 - **KC(k)** forced full Kotlin compile (U-067 form, no init script): `./gradlew --console=plain $NC :app:compileDebugKotlin --rerun > $WORK/logs/I<k>-kotlinc.log 2>&1; echo "exit=$?" >> …`
@@ -2113,8 +2346,8 @@ these flags keep a user-wide setting from changing that).
 
 ### 4.L Long runs and the 600000 ms tool limit (every Gradle call)
 
-WP takes about 13 to 18 minutes with the forced refresh and G about 9 to 11 (more on the first run of a new Gradle
-version, whose caches are cold; less for both once U-080 has made its test cheaper; no step depends on a duration, and
+WP took 219 and 281 s at I2 and I3 and G 144 to 213 s (the older estimates of 13 to 18 and 9 to 11 minutes were from before
+U-080; more on the first run of a new Gradle version, whose caches are cold; less for both once U-080 has made its test cheaper; no step depends on a duration, and
 none is a condition), above the tool's 10-minute foreground limit. On this machine the harness then moves the run to the background
 and notifies when it ends (every long Gradle run of U-066 to U-069 went that way). The procedure:
 1. Start the command in the foreground with the 600000 ms timeout. The command itself writes the log and appends
@@ -2122,11 +2355,12 @@ and notifies when it ends (every long Gradle run of U-066 to U-069 went that way
 2. If the harness reports that the run continues in the background: wait for its completion notice; start no other
    command meanwhile (no Gradle, no git, no edit); never poll the log or the process list.
 3. After the notice (or the foreground end): read the last line of the log (`tail -n 1 $WORK/logs/<name>.log`) — it
-   must be `exit=<n>` — and proceed by that value as the step says.
+   must be `exit=<n>` — then run `net` on the log (4.0, Amendment A6), and proceed by both as the step says.
 4. **A cut-off run**: the log has no `exit=` line, or the harness reports that the command was terminated rather than
-   moved to the background. Row D93: record it and the output of `gstate` (4.0), stop and report. The run is not repeated in the same session. In a later session
-   4.R allows one re-run of that step from its start (a writer pass from VMP step 1); a second cut-off of the same step
-   stops the story for the orchestrator.
+   moved to the background. Row D93: **first `net` on the cut-off log** (A6 correction); `REFUSED` is D110, `OTHER` or
+   `NO-LOG` is D111, and neither is ever repeated by this rule. Record it and the output of `gstate` (4.0), stop and report. The run is not repeated in the same session. In a later session
+   4.R allows one re-run of that step from its start (a writer pass from VMP step 1), and only through `again` (4.0); a second cut-off of the same step
+   stops the story for the orchestrator. **The complete pass is never repeated by this rule:** D114.
 
 **Filters for `sanitize.py`** (`python -I -X utf8 $T/sanitize.py <in> <out> --grep '<regex>'`):
 - gate **G**: `'^(BUILD |FAILURE|> Task :app:|exit=)|tests completed|FAILED$'`
@@ -2265,8 +2499,9 @@ nothing before `test-porcelain-end`; `probe-present-exit=1`.
 **VMP(k)** — the D5 protocol, for every increment I2 to I12 (and I1 only under row D25):
 1. `git show HEAD:gradle/verification-metadata.xml > $WORK/vm-I<k>-old.xml; rs gradle/verification-metadata.xml; git diff --quiet HEAD -- gradle/verification-metadata.xml; echo "vm-pristine-exit=$?"` → `0`. HEAD is the previous increment's commit; exploratory writer output is gone.
 2. **WP(k)**. Expected `exit=1` with exactly one failed task: `grep -E '^> Task .* FAILED$' $WORK/logs/I<k>-writer.log` → `> Task :app:lintDebug FAILED` (pre-existing, `--continue` covers it, D5 step 3). Sanitise with **WF** to `$E/I<k>-writer.txt`.
-3. **Proof**: `python -I -X utf8 $TL/vm_proof.py $WORK/vm-I<k>-old.xml gradle/verification-metadata.xml $E/I<k>-vm-added.txt > $WORK/logs/I<k>-vm-proof.log; echo "proof-exit=$?" >> $WORK/logs/I<k>-vm-proof.log; { git diff --numstat HEAD -- gradle/verification-metadata.xml; echo "components=$(grep -c '<component ' gradle/verification-metadata.xml) artifacts=$(grep -c '<artifact ' gradle/verification-metadata.xml) trust=$(grep -c '<trust' gradle/verification-metadata.xml) also-trust=$(grep -c '<also-trust' gradle/verification-metadata.xml)"; } >> $WORK/logs/I<k>-vm-proof.log`, sanitised to `$E/I<k>-vm-proof.txt`. Pass: `configuration block unchanged: True`, `removed-or-altered entries: 0`, `added entries:` above 0, `proof-exit=0`, `trust=3`, `also-trust=0` (Amendment A3: a second trusted value nested under an existing checksum is invisible to the proof script, and the forced refresh fetches existing artifacts again; row D103); "additions only" is proven by the set comparison, **not** by a text diff; the numstat (expected `<n>	0`) is the text review: a non-zero deletion count can only come from re-serialisation and the proof arbitrates (D5 "The arbiter").
-4. **Group review**: read `$E/I<k>-vm-added.txt` and the group counts; write into the log, per group, the version change or transitive closure it belongs to, against the expected groups: I2 `com.google.devtools.ksp` (and any `org.jetbrains.kotlin` buildscript artifacts KSP 2.3.14 pulls); I3 `com.android.tools*` (build, lint, ddms, layoutlib, analytics, utp, `aapt2` with its Windows classifier, `r8`), `com.google.protobuf`, `io.grpc`, `io.netty`, `com.google.guava`, `org.bouncycastle`, `org.jetbrains.kotlin` POMs AGP declares; I4 `com.google.dagger` and its `kotlin-metadata`/`javapoet`/`kotlinpoet` closure; I5 `org.jetbrains.kotlin` (plugin, compiler, build tools, stdlib 2.4.21), `org.jetbrains.kotlinx` artifacts of the compiler classpath; I6 `androidx.hilt`, `androidx.room` (`room-compiler-processing`) and its closure; I7 `org.robolectric`, `org.ow2.asm`, `androidx.test`, `org.conscrypt`, `org.bouncycastle`; I8 `org.mockito`, `net.bytebuddy`, `org.objenesis`; I9 `com.google.truth` and its `guava`/`checker-qual`/`error_prone` closure; I10 `com.icegreen`, `org.eclipse.angus`, `jakarta.*`, `org.slf4j`; I11 `com.google.auto.service`, `com.google.auto`; I12 `org.jacoco`, `org.ow2.asm`. **Metadata a cold cache reads** (Amendment A3): because of the forced refresh a pass, most likely the first one, may also add `.pom` or `.module` entries (parent POMs, BOMs) of components outside the group; list them with `git diff -U0 HEAD -- gradle/verification-metadata.xml | grep '^+.*<artifact '`, and list each under the log's flagged additions as "recorded and flagged as metadata-only additions outside the increment", with the library that names it (AC-17 (d)); they do not stop the increment. A code artifact (`.jar`, `.aar`, `.klib`, `.exe`) outside the group is not such a case. Anything else is flagged in the log (row D30), not deleted.
+3. **Proof**: `python -I -X utf8 $TL/vm_proof.py $WORK/vm-I<k>-old.xml gradle/verification-metadata.xml $E/I<k>-vm-added.txt > $WORK/logs/I<k>-vm-proof.log; echo "proof-exit=$?" >> $WORK/logs/I<k>-vm-proof.log; { git diff --numstat HEAD -- gradle/verification-metadata.xml; echo "components=$(grep -c '<component ' gradle/verification-metadata.xml) artifacts=$(grep -c '<artifact ' gradle/verification-metadata.xml) trust=$(grep -c '<trust' gradle/verification-metadata.xml) also-trust=$(grep -c '<also-trust' gradle/verification-metadata.xml)"; } >> $WORK/logs/I<k>-vm-proof.log`, sanitised to `$E/I<k>-vm-proof.txt`. Pass: `configuration block unchanged: True`, `removed-or-altered entries: 0`, `added entries:` above 0, `proof-exit=0`, `trust=3`, `also-trust=0` (Amendment A3: a second trusted value nested under an existing checksum is invisible to the proof script; row D103; since Amendment A6 only the pass of I14 fetches existing artifacts again); "additions only" is proven by the set comparison, **not** by a text diff; the numstat (expected `<n>	0`) is the text review: a non-zero deletion count can only come from re-serialisation and the proof arbitrates (D5 "The arbiter").
+4. **Group review**: read `$E/I<k>-vm-added.txt` and the group counts; write into the log, per group, the version change or transitive closure it belongs to, against the expected groups: I2 `com.google.devtools.ksp` (and any `org.jetbrains.kotlin` buildscript artifacts KSP 2.3.14 pulls); I3 `com.android.tools*` (build, lint, ddms, layoutlib, analytics, utp, `aapt2` with its Windows classifier, `r8`), `com.google.protobuf`, `io.grpc`, `io.netty`, `com.google.guava`, `org.bouncycastle`, `org.jetbrains.kotlin` POMs AGP declares; I4 `com.google.dagger` and its `kotlin-metadata`/`javapoet`/`kotlinpoet` closure; I5 `org.jetbrains.kotlin` (plugin, compiler, build tools, stdlib 2.4.21), `org.jetbrains.kotlinx` artifacts of the compiler classpath; I6 `androidx.hilt`, `androidx.room` (`room-compiler-processing`) and its closure; I7 `org.robolectric`, `org.ow2.asm`, `androidx.test`, `org.conscrypt`, `org.bouncycastle`; I8 `org.mockito`, `net.bytebuddy`, `org.objenesis`; I9 `com.google.truth` and its `guava`/`checker-qual`/`error_prone` closure; I10 `com.icegreen`, `org.eclipse.angus`, `jakarta.*`, `org.slf4j`; I11 `com.google.auto.service`, `com.google.auto`; I12 `org.jacoco`, `org.ow2.asm`. **Metadata a cold cache reads** (Amendments A3 and A6): a pass, above all the complete one in I14, may also add `.pom` or `.module` entries (parent POMs, BOMs) of components outside the group; list them with `git diff -U0 HEAD -- gradle/verification-metadata.xml | grep '^+.*<artifact '`, and list each under the log's flagged additions as "recorded and flagged as metadata-only additions outside the increment", with the library that names it (AC-17 (d)); they do not stop the increment. A code artifact (`.jar`, `.aar`, `.klib`, `.exe`) outside the group is not such a case. Anything else is flagged in the log (row D30), not deleted.
+   **4a. What a cold cache would still miss** (Amendment A6; from I4 on; offline, no Gradle): `rm -f $E/I<k>-cold-meta.txt; python -I -X utf8 $TL/cold_meta.py gradle/verification-metadata.xml "$HOME/.gradle/caches/modules-2/files-2.1" $WORK/vm-I<k>-old.xml > $E/I<k>-cold-meta.txt; echo "cold-meta-exit=$?"` → `0`. `MISSING` and `UNREAD-NEW` lines are not a stop: they go into the log as "for the final pass", with the component that names the file and this increment (row D112). `missing=0` and `unread-new=0` mean that no gap of the known kind was found.
 5. **ENF(k)**: `exit=0`; sanitised with **G** to `$E/I<k>-enforced.txt`. Then G(k) (the "full gates" of D5 step 6).
 
 Stale entries are kept; nothing is hand-edited or regenerated wholesale; writer mode is never left on in a commit.
@@ -2303,9 +2538,10 @@ Expected lines: `sdk_int`, `providers`, `tls_provider`, `default_protocols`, `su
 
 ### 4.R Resume protocol (start of every developer session after the first)
 
-A new session has a new scratch folder. First `mkdir -p "$WORK/logs" "$WORK/pristine"` (plan-review O-2). What is
-lost with the old folder: raw logs, copies and commit messages of earlier sessions only; no later step reads them (CMP,
-the I5 `w:` comparison, the I12 inventory, the DEP comparisons and the I14 end proof read `$E/` files or `git show`).
+**Every session uses the same `WORK` folder, the one session A created** (ruling 133; this replaces the earlier text, which
+gave each session a new one). First `ls "$WORK/logs" > /dev/null; echo "work-exit=$?"` → `0`; a missing folder is reported
+before anything else. What later steps read there: the previous increment's `I<p>-jacoco.xml` (CMP's `cov-diff`; checked by
+`base <p>` right after the checks below, row D109). Everything else they compare is in `$E/` or comes from `git show`.
 `$WORK/gradlew-start` and `$WORK/gradlew-block.txt` are needed only inside I1 and are recreated with
 `git show $START:gradlew > $WORK/gradlew-start; git show $START:gradlew | sed -n 117,127p > $WORK/gradlew-block.txt`.
 `LAST` is the last commit id the log names; when no `U-071 S2-` commit exists yet (a session that ended at I0),
@@ -2325,12 +2561,14 @@ Expected at a clean hand-over (plan-review O-1): the newest `U-071 S2-` commit e
 are recorded (orchestrator documents are normal and not a reason to stop) and nothing precedes `foreign-on-paths-end`;
 nothing before `porcelain-end`; `vm-clean-exit=0`; `2`; `probe-present-exit=1`; the two mutation counts equal (or the
 file absent); the log's last line names the next step; no build in progress (4.0; an idle daemon is not a
-stop). Then VER(`resume-version`) shows the wrapper version the log expects and the Daemon JVM line. Any difference:
+stop). **Before the first Gradle run of the session** (A6 correction): `net "$(lastrun)"; echo "last-run-net-exit=$?"`, on the newest raw
+Gradle log of the story, whatever the log says about it. `0` → go on. Otherwise nothing is run unless the orchestrator's decision
+that came after that run is quoted in the session's first log entry (D110). Then VER(`resume-version`) shows the wrapper version the log expects and the Daemon JVM line. Any difference:
 stop and report (row D90), except the documented recoveries:
 - a present probe is deleted (4.P);
 - an `APPLYING` mutation without `restored` is recovered by 4.M's recovery note;
-- **a cut-off run**, found through the D93 entry in `implementation-log.md` (the raw log, which had no `exit=` line,
-  went with the old scratch folder; 4.L): a writer pass is never continued — VMP step 1 restores the
+- **a cut-off run**, found through the D93 entry in `implementation-log.md` and its raw log without an `exit=` line (4.L): only if `again <that log>`
+  prints `again=yes` (4.0, A6 correction; a refusal is D110, the complete pass D114). A writer pass is never continued — VMP step 1 restores the
   file and the pass runs once more from the start; a gate or any other step runs once more from its start; a second
   cut-off of the same step is D93 (stop for the orchestrator);
 - an interrupted wrapper step restores the wrapper files from HEAD — `rs gradle/wrapper/gradle-wrapper.properties gradle/wrapper/gradle-wrapper.jar gradlew gradlew.bat`
@@ -2388,6 +2626,18 @@ this tree. This is the one planned exception to the checks above: the porcelain 
    → `sections=28 keys=28`. No other evidence file is written again: all of them came from G(3)'s outputs.
 5. I3 from CMP(3), CK(3), then step 2 on. `app/build` is needed only for step 1's checks, the unit-test manifest and the
    mapping (I3 step 1a) and the class folders (I3 step 2); CMP reads the evidence files.
+
+**Resuming in I4 (session B3, Amendment A6).** State: I3 committed (`077f03d5`, `LAST`), I4 stopped by a 429 in both writer
+passes, build files and verification file equal to HEAD; the log is the only changed file of the story.
+1. The orchestrator has said that the session may start (D110); the decision is quoted in the first log entry, with the line
+   `last-contact 2026-12-23T03:08:35Z` (the end of the second refused pass, from its raw log's time; from now on the time
+   is taken as 4.0 says). No step of B3 needs `quiet12`, because none refreshes.
+2. The checks above; `net "$(lastrun)"` is expected to print `REFUSED` for `I4-writer.log`: that is the refusal decided on in step 1; VER(`resume-version`) → Gradle 9.9.2; `net` on its log; `base I3` → `base-ok I3`.
+3. Write `cold_meta.py` into `$TL/` (blob as in 4.0; the other ten are unchanged).
+4. I4 from step 1. The raw logs of the two failed passes are renamed first, so that WP(4) cannot overwrite the record:
+   `mv -n -- $WORK/logs/I4-writer.log $WORK/logs/I4-writer-attempt2.log` (`I4-writer-attempt1.log` exists already). What those
+   passes added is not reused. They have probably filled the cache with Hilt 2.60.1's metadata, so WP(4) may add fewer
+   metadata entries than a first pass would; VMP step 4a shows it.
 
 ### I0 — Baseline at the start commit (no tracked file changes; AC-1 to AC-4; SC-1 to SC-9)
 
@@ -2623,9 +2873,9 @@ this tree. This is the one planned exception to the checks above: the porcelain 
    0, AC-8 (b)); `grep -E "^com\.zegoggles\.smssync\.receiver " $E/I3-coverage.txt` (ratio above 0.50, AC-8 (d)); the
    `compileSdkVersion`/`minSdkVersion`/`targetSdkVersion` lines with their values 35, 24, 35 (A13, AC-8 (e)).
 3. **L(3)**; `$E/I3-lint.txt`, `$E/I3-lint-ids.txt`; compare with I0: `git -c core.autocrlf=false diff --no-index -- $E/I0-lint-ids.txt $E/I3-lint-ids.txt`
-   lines into the log, each new rule ID named (AC-8 (g), AC-18 (e)).
+   lines into the log, each new rule ID named (AC-8 (g), AC-18 (e)); judged by D113 (ruling 134), not by step 5.
 4. Every AGP-originated line of `I3-warnings.txt` is listed in the log as debt (AC-8 (f)).
-5. Every I3 difference in CMP (APK entries, `t` per package, the `agp-default` R8 section, lint rule IDs) is classified
+5. Every I3 difference in CMP (APK entries, `t` per package, the `agp-default` R8 section; not lint rule ids: ruling 134, D113) is classified
    in the log against Q-13 to Q-17's behaviour-change and default-value entries, entry by entry; a difference no entry
    explains stops (D44), except where D39, D41, D42 or D43 as amended by A5 decides. The defaults the build sets explicitly cannot move (2.8).
    **Rows:** D51, D55 to D57, D27 to D53 (F1 by D35), D42, D43. **Must hold:** gates green; class roots non-empty after
@@ -2745,8 +2995,9 @@ For k = 8, 9, 10, 11 in that order: apply E<k>; VMP(k), G(k), EV-T(k), EV-B(k), 
    `t` changed while the inventory is equal (a JaCoCo Kotlin filter, R19) is recorded with the per-class lines of
    `I11-`/`I12-jacoco-classes.txt` and Q-11's change history (which lists no filter change for 0.8.16); it stops only
    if a package goes `BELOW` (D38) or the inventory differs (D79).
-3. **L(12)** → `$E/I12-lint.txt`, `$E/I12-lint-ids.txt`; new rule IDs against I0 named (AC-18 (e)).
-   **Rows:** D79 to D81. **Must hold:** inventory equal to I11; every package at or above its floor.
+3. **L(12)** → `$E/I12-lint.txt`, `$E/I12-lint-ids.txt`; new rule IDs against I0 named (AC-18 (e));
+   `lintnew $E/I12-lint-ids.txt $E/I12-lint.txt` (4.0) judged by D113.
+   **Rows:** D79 to D81, D113. **Must hold:** inventory equal to I11; every package at or above its floor.
 4. Log entry; CM(12).
 
 ### I13 — CI workflow (AC-15; IC-3)
@@ -2757,7 +3008,8 @@ For k = 8, 9, 10, 11 in that order: apply E<k>; VMP(k), G(k), EV-T(k), EV-B(k), 
 3. **CIP, step 1**: `./gradlew --console=plain --warning-mode all test lint jacocoTestReport assembleRelease --continue > $WORK/logs/I13-ci-parity.log 2>&1; echo "exit=$?" >> …`
    → expected `exit=1` with only lint tasks failed (`> Task :app:lintDebug FAILED`); sanitised with **G** plus
    `'Lint found'` into `$E/I13-ci-parity.txt` and with **WR** into `$E/I13-warnings.txt`; the lint rule IDs from the
-   report into `$E/I13-lint-ids.txt` (the follow-up is S3, D17; the step is not removed from the workflow).
+   report into `$E/I13-lint-ids.txt` (the follow-up is S3, D17; the step is not removed from the workflow);
+   `lintnew $E/I13-lint-ids.txt $E/I13-ci-parity.txt` judged by D113.
 4. **CIP, step 2**: `./gradlew --console=plain :app:jacocoTestCoverageVerification > $WORK/logs/I13-ci-coverage.log 2>&1; echo "exit=$?" >> …`
    → `exit=0`; `$E/I13-ci-coverage.txt`.
 5. **YAML parse** into `$E/I13-yaml.txt`:
@@ -2773,6 +3025,22 @@ For k = 8, 9, 10, 11 in that order: apply E<k>; VMP(k), G(k), EV-T(k), EV-B(k), 
 
 ### I14 — Documentation, final gates and hand-off (AC-16, AC-18 to AC-24, IC-1, IC-2)
 
+0. **The complete writer pass, once in the story** (ruling 136, Amendment A6), before any edit of I14, on the clean tree of
+   the I13 commit:
+   a. `wpfgo "$(lastcontact)"` → `quiet-ok …` and `wpf=yes` (as of 2026-12-23: last contact `2026-12-23T03:08:35Z`, so not before
+      15:08:35Z that day). Anything else (`quiet-NOT-YET`, `quiet-NO-TIME`, `quiet-FUTURE`, `wpf=no`): stop; the session ends (D114).
+      Step c checks the same again in the command itself.
+   b. `git show HEAD:gradle/verification-metadata.xml > $WORK/vm-I14-old.xml`; `cold_meta.py` with `$START`'s file as the older one
+      (`git show $START:gradle/verification-metadata.xml > $WORK/vm-start.xml`), into `$E/I14-cold-meta.txt` under a line `before`.
+   c. VMP step 1; **WPF**; `net`; the expected result is WP's (`exit=1`, only `:app:lintDebug`). `$E/I14-final-writer.txt`.
+   d. VMP step 3 into `$E/I14-final-vm-proof.txt` and `$E/I14-final-vm-added.txt`, with one difference: `added entries: 0` (and so
+      `proof-exit=1`) is a good result here, not D29, if the first two lines and both trust counts are as required.
+   e. **Attribution:** every added entry in the log with the increment whose component brought it, "found by the final pass".
+      The component that names the file is in the `before` lines and in the `I<k>-cold-meta.txt` files; the increment is the
+      one whose `I<k>-vm-added.txt` lists that component. Expected are `.pom` and `.module` entries only. A code artifact is
+      flagged (D30), and an entry that no increment explains is reported before the commit.
+   f. `cold_meta.py` again, appended under a line `after` → `missing=0` (row D112).
+   g. **ENF(14)** → `$E/I14-final-enforced.txt`, `exit=0`. G(14) in step 2 then runs with the final file.
 1. Apply **E14.1** to **E14.15**. CK(14) with the numstat `9	9` (`build.gradle`), `8	8` (`app/build.gradle`), `3	3`
    (`code-location.md`), and `git diff -U0 HEAD -- build.gradle app/build.gradle | grep -E '^[-+]' | grep -vE '^(\+\+\+|---) ' | grep -vc '//'`
    → `0` (every changed line is a comment line or keeps its code and changes only its trailing comment; derived on the
@@ -2854,6 +3122,8 @@ with file, hash before, edit, class set, expected; (3) one Edit (Read the lines 
 append the list lines `- run_exit: …`, `- cases: …`, `- failed: …`, `- passed: …`, `- expected: matches | does not match`,
 `- verdict: …` and `- restored: <timestamp> hash-ok diff-hash-ok porcelain-ok` (the U-067 log's form; 4.R counts the
 `### M-… APPLYING` headings against the `- restored:` lines). No gate, review or commit runs while an entry lacks `restored`.
+A mutation run is made again (after a lost session, or under ruling 118: class-level failures with only the Robolectric
+lock-file message, once, as its own entry) only through `again $WORK/logs/<id>.log` (4.0, A6 correction).
 
 | Id | File | Exact edit (`old_string` → `new_string`) | Must fail (U-067's originals) | Must pass |
 |----|------|------------------------------------------|-------------------------------|-----------|
@@ -2874,7 +3144,7 @@ tests as in U-067's `mutation-log.md`" (AC-10 (d)) means: exactly the named orig
 
 Shorthands (bash brace expansion gives explicit paths; `$W` = `sdlc/artifacts/build/sprints/sprint-025/U-071`):
 - **STD(k)** = `$W/evidence/I<k>-{gates.txt,warnings.txt,junit-totals.txt,cases.txt,jacoco-packages.txt,jacoco-inventory.json,jacoco-classes.txt,coverage.txt,ksp-files.txt,merged-debug.xml,merged-release.xml,manifest-debug.txt,manifest-release.txt,kept-names.txt,kept-names-all.txt,configuration.txt,configuration-norm.txt,seeds-core.txt,usage-core.txt,r8.txt,services.txt,backup-descriptor.txt,apk-entries-debug.txt,apk-entries-release.txt,apk.txt,javap.txt,compare.txt,checks.txt}` (28 files; `services.txt` added by Amendment A1)
-- **VM(k)** = `$W/evidence/I<k>-{writer.txt,vm-proof.txt,vm-added.txt,enforced.txt}` (4 files)
+- **VM(k)** = `$W/evidence/I<k>-{writer.txt,vm-proof.txt,vm-added.txt,enforced.txt}` (4 files); from I4 on also `$W/evidence/I<k>-cold-meta.txt` (5 files, Amendment A6)
 - **I0SET** = `$W/evidence/I0-{start.txt,oldtext.txt,greps.txt,vm-counts.txt,gradle-version.txt,gates.txt,warnings.txt,junit-totals.txt,cases.txt,jacoco-packages.txt,jacoco-inventory.json,jacoco-classes.txt,coverage.txt,ksp-files.txt,merged-debug.xml,merged-release.xml,manifest-debug.txt,manifest-release.txt,kept-names.txt,kept-names-all.txt,configuration.txt,configuration-norm.txt,seeds-core.txt,usage-core.txt,r8.txt,services.txt,backup-descriptor.txt,apk-entries-debug.txt,apk-entries-release.txt,apk.txt,javap.txt,d7.txt,lint.txt,lint-ids.txt,lint-baseline-count.txt,deps-releaseRuntime.txt,deps-releaseRuntime-tree.txt,deps-debugUnitTestRuntime.txt,android-all.txt,probe.txt}` (40 files; `services.txt` added by Amendment A1)
 - **TOOLS** = `$W/evidence/tools/{oldtext_check.py,gradlew_block.py,vm_proof.py,deps_resolved.py,cov_floors.py,jacoco_class_lines.py,scan.py,r8_check.py,dist_proof.py,U071ProviderProbeTest.java.txt}` (10 files; `dist_proof.py` added by Amendment A4)
 - **LOG** = `$W/implementation-log.md`
@@ -2884,7 +3154,7 @@ Shorthands (bash brace expansion gives explicit paths; `$W` = `sdlc/artifacts/bu
 | I1 | `U-071 S2-I1: Gradle wrapper 9.9.2 (Windows launcher block re-applied)` | `gradle/wrapper/gradle-wrapper.properties`; `gradle/wrapper/gradle-wrapper.jar`; `gradlew` (staged only if changed: expected unchanged, CM step 4 records it, row D99); `gradlew.bat`; LOG; `$W/evidence/compatibility-record.md`; TOOLS (10); I0SET (40); STD(1) (28); `$W/evidence/I1-{wrapper-run1.txt,gradle-version-run1.txt,wrapper-run2.txt,gradle-version.txt,wrapper.txt,dist-proof.txt}`; the first attempt's `$W/evidence/{I0-probe-attempt1.txt,I1-wrapper-run1-attempt1.txt,I1-gradle-version-run1-attempt1.txt}` (Amendment A4). 93 files listed, 92 staged if `gradlew` is unchanged; plus `gradle/verification-metadata.xml` and VM(1) only if row D25 fired |
 | I2 | `U-071 S2-I2: KSP 2.3.14` | `build.gradle`; `gradle/verification-metadata.xml`; LOG; STD(2); VM(2); `$W/evidence/I2-uptodate.txt` — **no commit** under row D54 |
 | I3 | `U-071 S2-I3: Android Gradle Plugin 9.5.2` | `build.gradle`; `gradle/verification-metadata.xml`; LOG; STD(3) (28); VM(3) (4); `$W/evidence/I3-{lint.txt,lint-ids.txt}`; Amendment A5: `$W/evidence/tools/r8_check.py`, `$W/evidence/I3-{seeds-listed.txt,unit-test-manifest.txt,compare-attempt1.txt}` (41 files); plus `$W/evidence/I2-moved.txt` under D54; plus `app/build.gradle` under D55 or D56 |
-| I4 | `U-071 S2-I4: Hilt 2.60.1 (plugin, runtime, compiler, testing)` | `build.gradle`; `app/build.gradle`; `gradle/verification-metadata.xml`; LOG; STD(4); VM(4); `$W/evidence/I4-{kotlinc.txt,kotlinc-summary.txt,deps-releaseRuntime.txt,deps-releaseRuntime-tree.txt}` |
+| I4 | `U-071 S2-I4: Hilt 2.60.1 (plugin, runtime, compiler, testing)` | `build.gradle`; `app/build.gradle`; `gradle/verification-metadata.xml`; `$W/evidence/tools/cold_meta.py` (Amendment A6); LOG; STD(4); VM(4); `$W/evidence/I4-{kotlinc.txt,kotlinc-summary.txt,deps-releaseRuntime.txt,deps-releaseRuntime-tree.txt}` |
 | I5 | `U-071 S2-I5: Kotlin 2.4.21 (plugin and stdlib)` (under D54: `U-071 S2-I5: Kotlin 2.4.21 and KSP 2.3.14 (KSP moved from I2)`) | `build.gradle`; `app/build.gradle`; `gradle/verification-metadata.xml`; LOG; STD(5); VM(5); `$W/evidence/I5-{kotlinc.txt,kotlinc-summary.txt,deps-releaseRuntime.txt,deps-releaseRuntime-tree.txt,uptodate.txt}`; `$W/evidence/mutation-log.md`; `$W/evidence/mutations/{M-1a,M-1b,M-2a,M-2b,M-3a,M-3b}-{run,cases,message}.txt` (18 files); plus the four Risk 9 files under D58 |
 | I6 | `U-071 S2-I6: androidx.hilt 1.4.0` | `app/build.gradle`; `gradle/verification-metadata.xml`; LOG; STD(6); VM(6); `$W/evidence/I6-{deps-releaseRuntime.txt,deps-releaseRuntime-tree.txt}` |
 | I7 | `U-071 S2-I7: Robolectric 4.18.1` | `app/build.gradle`; `gradle/verification-metadata.xml`; LOG; STD(7); VM(7); `$W/evidence/I7-{d7.txt,monitor.txt,deps-releaseRuntime.txt,deps-debugUnitTestRuntime.txt,android-all.txt,probe.txt}` |
@@ -2894,7 +3164,7 @@ Shorthands (bash brace expansion gives explicit paths; `$W` = `sdlc/artifacts/bu
 | I11 | `U-071 S2-I11: auto-service 1.1.1` | `app/build.gradle`; `gradle/verification-metadata.xml`; LOG; STD(11); VM(11) |
 | I12 | `U-071 S2-I12: JaCoCo 0.8.16` | `app/build.gradle`; `gradle/verification-metadata.xml`; LOG; STD(12); VM(12); `$W/evidence/I12-{lint.txt,lint-ids.txt}` |
 | I13 | `U-071 S2-I13: CI workflow on checkout v7, setup-java v6, cache v6` | `.github/workflows/ci.yml`; LOG; `$W/evidence/I13-{checks.txt,ci-parity.txt,ci-coverage.txt,warnings.txt,lint-ids.txt,yaml.txt}` |
-| I14 | `U-071 S2-I14: version comments and code-location for the new toolchain` | `build.gradle`; `app/build.gradle`; `sdlc/artifacts/engagement/code-location.md`; LOG; `$W/evidence/compatibility-record.md`; STD(14); `$W/evidence/I14-{gradle-version.txt,deps-releaseRuntime.txt,deps-releaseRuntime-tree.txt,deps-debugUnitTestRuntime.txt,vm-proof.txt,vm-added.txt,sweep.txt,final-checks.txt,scan.txt}` |
+| I14 | `U-071 S2-I14: version comments and code-location for the new toolchain` | `build.gradle`; `app/build.gradle`; `sdlc/artifacts/engagement/code-location.md`; LOG; `$W/evidence/compatibility-record.md`; STD(14); `$W/evidence/I14-{gradle-version.txt,deps-releaseRuntime.txt,deps-releaseRuntime-tree.txt,deps-debugUnitTestRuntime.txt,vm-proof.txt,vm-added.txt,sweep.txt,final-checks.txt,scan.txt}`; Amendment A6: `gradle/verification-metadata.xml` (not staged if the final pass added nothing) and `$W/evidence/I14-{final-writer.txt,final-vm-proof.txt,final-vm-added.txt,final-enforced.txt,cold-meta.txt}` |
 | fix | `U-071 S2-I<k> fix: <what>` | only the files the fix touches, plus LOG and its evidence (row D91) |
 
 **Writers** (plan-review B-1: every listed file has a step that writes it; checked entry by entry in iteration 2):
@@ -2903,7 +3173,7 @@ Shorthands (bash brace expansion gives explicit paths; `$W` = `sdlc/artifacts/bu
   `seeds-core`, `usage-core`, `r8`, `services` (Amendment A1: `r8_check.py services`, the line after the `I<k>-r8.txt`
   block), `backup-descriptor`, `apk-entries-*`, `apk`, `javap` by EV-B; `compare` by CMP;
   `checks` by CK (plus the increment's appended lines). VM: `writer` (VMP 2), `vm-proof`, `vm-added` (VMP 3),
-  `enforced` (VMP 5).
+  `cold-meta` (VMP 4a, from I4 on), `enforced` (VMP 5). I14's `final-*` and `cold-meta`: I14 step 0.
 - I0SET: `start` (I0 1), `oldtext` (I0 3), `greps` (I0 4, plus the merged-manifest line of I0 6), `vm-counts` (I0 5),
   `gradle-version`, EV-T/EV-B files and `d7` (I0 6), `lint`, `lint-ids`, `lint-baseline-count` (I0 7), the three
   `deps-*` (I0 8), `android-all` (I0 9), `probe` (I0 10). TOOLS: I0 2. `compatibility-record.md`, LOG: I0 11 (and every
@@ -2957,7 +3227,7 @@ developer (8, item H-3).
 | D17 | `gradlew_block.py` reports `FAIL` | Stop; restore the wrapper files from HEAD (as D15); report which check failed (N2) |
 | D18 | A 9.9.2 run prints "Verification of Gradle distribution failed", or `dist_proof.py` prints a `FAIL` or `STOP` line or `proof-exit` other than 0 (I1 step 4, Amendment A4) | Stop (INT-002): never edit the checksum, delete nothing in the Gradle user home, download nothing by hand; restore the wrapper files as D15; report the lines. A missing archive is normal and is not this row: the wrapper deletes it after unpacking |
 | D19 | "Unable to establish loopback connection" after a block re-application | Stop: the block is not effective; report (Risk 8) |
-| D20 | The distribution download fails (network) | Retry the VER once; a second failure stops |
+| D20 | The distribution download fails (network) | Retry the VER once, through `again` (4.0, A6 correction); a second failure stops |
 | D21 | W2 or any 9.9.2 run fails configuring the build (for example `updateDaemonJvm`) | Stop: a Gradle error outside F1 to F5; SA amendment |
 | D22 | The jar SHA-256 is not Q-2 | Stop; do not commit; report |
 | D23 | The properties diff has lines beyond `:3`/`:4` | Record each generated line; stop only if `distributionSha256Sum` or `validateDistributionUrl=true` is missing |
@@ -3010,7 +3280,7 @@ developer (8, item H-3).
 | D70 | The isolation guards (`A1-G1`, `A1-G3`) fail | Stop and report (A14; U-063 deviation 14) |
 | D71 | `robolectric.properties` differs | Stop (it is not edited by this story) |
 | D72 | A TLS case fails, or U-066's exact-list tests fail | Record both lists (the probe's before/after and Truth's message); never loosen; stop and report so CR-014's applier check is re-confirmed (In-flight work) |
-| D73 | An `android-all` download fails | Retry once (a repeat of the run that needed it), record; a second failure stops; never skip a test, never fetch by hand |
+| D73 | An `android-all` download fails | First look for a refusal, which Gradle's log may not show: `grep -lE 'code: ?(403\|429\|5[0-9][0-9])\|(403\|429\|5[0-9][0-9]) (for URL\|Too Many)\|Too Many Requests' $R/TEST-*.xml $WORK/logs/<name>.log`. A hit, or a cause that cannot be read, is D110, not a retry (Amendment A6). The first download can come in WP(7), which runs the tests: a failed test there is looked at with this search before D27 and D37. Otherwise: retry once, through `again` (4.0), not within the same minute (a repeat of the run that needed it), record; a second failure stops; never skip a test, never fetch by hand |
 | D74 | Any failure caused by compileSdk 35 being too low (an AAR `minCompileSdk` above 35, a missing platform API), here or later | N-6: stop at that increment, record verbatim, report; U-072's S3-I0, S3-I1, S3-I2, S3-I4 run, then this increment re-runs in full from VMP step 1 |
 | D75 | A runtime-classpath or test-classpath change at a test-only increment (I8 to I12) | Detector: VMP step 4's added groups (an `androidx.*` group other than the increment's expected closure is the signal) and I14's DEP reports. Release: D31; test: record, explain |
 | D76 | At I8, ByteBuddy resolved at a version other than 1.17.7, or Q-9 says Java 25 is unsupported | Record; adapt E14.10's version; unsupported → stop and report |
@@ -3030,8 +3300,8 @@ developer (8, item H-3).
 | D90 | The resume check (4.R) differs from the log | Stop and report, except the documented recoveries |
 | D91 | A check fails after a commit because of an earlier, committed increment | A further commit `U-071 S2-I<k> fix: …` with only the fix's files; never amend, reset or rebase |
 | D92 | `clean` or `rm -rf $R` fails with "Unable to delete file" or a file in use under `app/build` (a Windows lock, typically a Kotlin compile daemon of the previous KGP) | Record verbatim and the `jps` line; stop and report. Never kill a process, never delete by other means, never retry in a loop |
-| D93 | A Gradle run is cut off (its log has no `exit=` line, or the harness reports it terminated rather than backgrounded) | 4.L: stop and report; not repeated in the same session; a later session re-runs that step once from its start (a writer pass from VMP step 1); a second cut-off of the same step stops for the orchestrator |
-| D94 | I0 step 1 finds a cache turned on (`caches-on` or `gradle-opts-caches` above 0) | Record (no path printed); WP then also carries `--no-build-cache --no-configuration-cache`, recorded beside `--refresh-dependencies` (ruling 84) as the changes to the design's command; the other runs carry them already. The forced refresh turns neither cache on or off and is on WP only (2.5). A log line "configuration cache cannot be reused due to --write-verification-metadata" (seen on 2026-12-22 with both caches off) is not a sign that a cache is on |
+| D93 | A Gradle run is cut off (its log has no `exit=` line, or the harness reports it terminated rather than backgrounded) | 4.L: `net` on the cut-off log first (A6 correction): a refusal is D110, another fetch error or no log D111. Then stop and report; not repeated in the same session; a later session re-runs that step once from its start (a writer pass from VMP step 1), only through `again` (4.0); a second cut-off of the same step stops for the orchestrator. **A cut-off complete pass (I14 step 0) is D114**, with a `last-contact` line |
+| D94 | I0 step 1 finds a cache turned on (`caches-on` or `gradle-opts-caches` above 0) | Record (no path printed); WP then also carries `--no-build-cache --no-configuration-cache`, recorded as the only change to the design's command (the forced refresh is on I14's complete pass alone, Amendment A6); the other runs carry them already. The forced refresh turns neither cache on or off and is on WP only (2.5). A log line "configuration cache cannot be reused due to --write-verification-metadata" (seen on 2026-12-22 with both caches off) is not a sign that a cache is on |
 | D95 | A check can pass only with an edit to `AndroidManifest.xml`, `proguard-rules.pro` or a keep rule, or CK shows such a file changed | Stop; nothing edited. The SA reads "CNTR-005, Validation Rules" and the compatibility clauses after them (hint: `:158-165` in v1) and "CNTR-004, Breaking change policy" (hint: `:266` in v3; v4 will move it) and decides whether a change record and a contract version step are needed before any edit (AC-23; contract-verification O-2) |
 | D96 | The probe at I7 differs from I0 (`tls_provider`, the provider list or versions, the default-enabled protocols or suites) while every TLS test passes | Classify each difference in the log (provider version change from Robolectric's Conscrypt, suite set change, or protocol change) with both lists; report it in the session hand-off; not a stop (the tests decide, D72); CR-014 Amendment 1's applier check is named for re-confirmation in the hand-off |
 | D97 | A DEP run fails (for example on a configuration verification never covered) | Record verbatim; never write metadata for it; stop and report if it is `releaseRuntimeClasspath` or `debugUnitTestRuntimeClasspath` (both are resolved by the writer pass, so a failure there is D32) |
@@ -3039,18 +3309,23 @@ developer (8, item H-3).
 | D99 | A listed file is unchanged against HEAD at CM (for example `gradlew` at I1) | Record "listed, unchanged, not staged" in the log; not a stop (CM step 4) |
 | D100 | The `backup exclude=… sharedpref=… credentials=… pinned=…` line of CMP differs from `4 4 2 2` (contract-verification O-8) | Stop and report (CNTR-003, CNTR-002: the backup exclusions); nothing edited |
 | D101 | At I3 an R8 difference that 2.11 classifies as explained by Q-13 (repackaging) or Q-14 (`-keepattributes` wildcard) | Record it with the item; not a stop. `ENTRY` lines of `I3-services.txt` are paired with `<p>`'s by original name. A difference 2.11 marks "a stop" — including `services-pairs vs <p>` or `vs I0` `exit=1` at any increment (Amendment A1) — or any R8-1 to R8-4 failure, stops (D42, D44); no `-dontrepackage` or keep rule is added |
-| D102 | A writer pass fails to fetch something (`Could not GET`, `Could not resolve`, a timeout): the forced refresh needs the network throughout | VMP from step 1 once more (the restore discards the partial file); a second failure stops. Never commit a file from such a pass |
+| D102 | `net=FAULT` on any Gradle run: a timeout, a reset connection, an unknown host, and no sign of a refusal (Amendment A6; the row no longer covers a refusal) | One repeat of that run in the session, through `again` (4.0), not within the same minute (`date -u` before both; the log entry is written in between; no `sleep`, no loop). A writer pass repeats from VMP step 1. A second fault in the session, of any run, stops. **The complete pass of I14 is never repeated in a session.** Never commit a file from a faulty pass |
 | D103 | `also-trust` above 0 after a writer pass | Stop (INT-001, as D33): the repository served other bytes for an artifact already on file. Restore the file from HEAD; report the component. How Gradle's writer records such a download is untested; the two checks together are meant to catch either behaviour: a nested `<also-trust>` by this count, a replaced value by "removed-or-altered entries" above 0 (D28) |
 | D104 | A dependency already on file is downloaded again (the cache expires after about 30 idle days) and verification accepts it | Not a stop (ruling 81). A verification failure outside a writer pass is a stop: D32, a mismatch D33 (at I1 too), otherwise D36. The one exception is a *missing* entry at I1, which D25 handles by a writer pass |
 | D105 | `attempt1-kept-exit` is not 0 at the resumption of session A (4.R) | Stop before any Gradle run: a record of the first attempt was changed or lost, and with it the only record of the download |
 | D106 | `rs` prints anything but `rs-ok <n>` | Stop; report its line. No other restore command is tried |
 | D107 | At the resumption of session B a kept I2 file (`mapping.txt`, `I2-classes.dex`) is missing or has another hash | Do not build one again. Report it: the orchestrator decides whether Amendment A5's own run on those files (self-test row 9, with their hashes) stands as the evidence for D42 |
-| D108 | At the resumption of session B a line of the state check is `FAIL` | `build.gradle`, `verification`, `porcelain`, `index` or `committed-evidence`: stop and report; on the orchestrator's word `rs build.gradle gradle/verification-metadata.xml` and I3 from step 1. Only `evidence` or an `app/build` line: repeat G(3), EV-T(3), EV-B(3) (one Gradle run; not WP(3)), then go on; I3 step 1a then expects new I3 hashes |
-| D109 | `cov-diff` prints `LINES-NOT-COMPARED`: a `jacoco.xml` copy of this or the previous increment is not in the work folder | Stop and report. The line comparison is part of ruling 131's check; the class counts alone do not replace it. The orchestrator decides (a gate run at the previous commit would be needed to make the report again) |
+| D108 | At the resumption of session B a line of the state check is `FAIL` | `build.gradle`, `verification`, `porcelain`, `index` or `committed-evidence`: stop and report; on the orchestrator's word `rs build.gradle gradle/verification-metadata.xml` and I3 from step 1. Only `evidence` or an `app/build` line: repeat G(3), EV-T(3), EV-B(3) (one Gradle run, through `again $WORK/logs/I3-gates.log`; not WP(3)), then go on; I3 step 1a then expects new I3 hashes |
+| D109 | `cov-diff` prints `LINES-NOT-COMPARED`: a `jacoco.xml` copy of this or the previous increment is not in the work folder | Stop and report. The line comparison is part of ruling 131's check; the class counts alone do not replace it. **Before the increment's first edit** (`base <p>` prints `base-MISSING`, ruling 133): make the report again with one run of G's command on the still unchanged tree (4.R's check of the newest raw log comes first; if `I<p>-base.log` exists already, through `again`), log `$WORK/logs/I<p>-base.log`, without EV-T, EV-B or CMP; then `cp $JX $WORK/<p>-jacoco.xml` and `base <p>`. If only `activity` lines keep it from printing `base-ok` (2.6), `cov-diff $E/<p>-jacoco-classes.txt <the new class lines> $WORK/<p>-jacoco.xml $WORK/<p>-jacoco.xml` with exit 0 is enough and is logged; anything else stops. After an edit: stop, the orchestrator decides |
+| D110 | `net=REFUSED` on **any** Gradle run (ruling 136) | The session ends. No second run of any kind. `rs` for the increment's build files and the verification file (I14 step 0: the verification file only); the log gets a `last-contact <time>` line (4.0), the host and the file name (`net-file` lines), the status text and the run. It holds for a cut-off run too, and in every later session. The orchestrator decides when to go on. Nothing is worked around (4.0) |
+| D111 | `net=OTHER`: a fetch failed for another reason (for example a TLS error or a missing file); or `net=NO-LOG`: the raw log is missing or empty | Stop and report; not repeated |
+| D112 | `cold_meta.py` prints `MISSING` or `UNREAD-NEW` | At I4 to I12: not a stop; recorded for the final pass (VMP step 4a). In I14 step 0 f: a `MISSING` line after the complete pass stops: the pass did not do what it is for. `cold-meta-exit=2`: stop, the inputs could not be read |
+| D113 | Lint at an increment after I0 (ruling 134) | A changed set of lint rule ids, or a changed count per id, is recorded with the ids, the counts and what is known of the cause; not a stop. **Stop:** a lint exit code other than the expected one, a higher error total than I0's (33), a total that cannot be read, or a new id of severity error or fatal (`lint-new-id … Error`). Reported, not re-baselined, suppressed or fixed. "New" is measured against I0 and I3: `ObsoleteLintCustomCheck` was accepted at I3. Because the build sets `warningsAsErrors true`, every new id has severity Error, so in practice any new id stops |
+| D114 | The complete pass cannot run or does not succeed: `wpfgo` does not print `wpf=yes`, or D93 (cut off), D102, D110 or D111 in I14 step 0 | Stop; `rs gradle/verification-metadata.xml`; a `last-contact` line. No session repeats it on its own: a further attempt is the orchestrator's decision and passes `wpfgo` again, twelve hours counted from `last-contact`. I1 to I13 stay committed. The story closes only after the pass has succeeded on a later day, or by the orchestrator's ruling with the gap stated from `I14-cold-meta.txt` (`before`) |
 
 ## 7. Session Plan
 
-Eight developer sessions (A and B in two parts each, Amendments A4 and A5), each ending at a clean hand-over state: every increment it touched committed, nothing
+Nine developer sessions (A in two parts, B in three; Amendments A4 to A6), each ending at a clean hand-over state: every increment it touched committed, nothing
 half-edited, no mutation or probe in place, `gradle/verification-metadata.xml` equal to HEAD, no build in progress, and the
 log's last line naming the next step ("Next: I<k> step 1"). Each session after the first starts with 4.R.
 
@@ -3059,13 +3334,16 @@ log's last line naming the next step ("Next: I<k> step 1"). Each session after t
 | A, first part (done) | I0, I1 to step 4 | 8 run | done | Stopped on D18, 2026-12-23 |
 | A, resumed (Amendment A4) | the probe of I0, I1, I2 | 10 + 1 resume VER | about 1 h | Baseline and the two changes AGP 9.5 needs first; ends on a Gradle 9.9.2 + KSP 2.3.14 tree |
 | B, first part (done) | I3 to CMP(3) | 4 run (WP, ENF, G, resume VER) | done | Stopped on D41 to D44, 2026-12-23 |
-| B2, resumed (Amendment A5) | rest of I3, I4 | 7 + 1 resume VER | about 1 h | AGP is the largest dependency change (G1, G5, A13, C-1/C-2; the `agp-default` section accepted under SC-P1 if it changes) |
+| B2, resumed (Amendment A5; done) | rest of I3; I4 stopped | 4 run (resume VER, L, two failed WP) | done | Stopped on D102, now D110: 429 from Maven Central, 2026-12-23 |
+| B3 (Amendment A6) | I4 | 6 + 1 resume VER | about 30 min | Hilt alone: it was already seen to compile and package |
 | C | I5 | 13 + 1 | about 2 h | Kotlin plus six mutations: the session must not end with an `APPLYING` entry |
 | D | I6, I7 | 11 + 1 | about 1 h 45 min | androidx.hilt and Robolectric: the TLS and probe work needs a fresh context |
 | E | I8, I9, I10, I11 | 12 + 1 | about 1 h 45 min | Four low-risk bumps of the same shape |
-| F | I12, I13, I14 | 10 + 1 | about 1 h 45 min | JaCoCo last among build changes, then CI, documents and the final checks |
+| F | I12, I13, I14 (with the complete pass, Amendment A6) | 12 + 1 | about 1 h 45 min; not before `quiet12` allows it | JaCoCo last among build changes, then CI, documents and the final checks |
 
-**Totals (Amendment A5):** 74 Gradle runs in the increments plus one VER at each of seven resumptions = **81**, over eight
+**Totals (Amendment A6):** 78 Gradle runs in the increments plus one VER at each of eight resumptions = **86**, over nine
+sessions; 27 are done, 59 are to come. A6 adds five: the two failed passes of I4, the resumption, and WPF and ENF(14). **Runs
+that still carry a forced refresh: one** (I14 step 0); four were made (I2, I3, I4 twice). **Before that (Amendment A5):** 74 Gradle runs in the increments plus one VER at each of seven resumptions = **81**, over eight
 sessions; one G more if D108 asks for it. A5 adds only the resumption of session B. **Before that (Amendment A4):** 74 Gradle runs in the increments plus one VER at each of six resumptions = **80**, over seven
 sessions. A4 adds four runs to the earlier 71 + 5 = 76: the probe, W1 and the VER of I1 step 4 are repeated, and session A
 is resumed. `dist_proof.py` is not a Gradle run (it takes a few seconds). Measured in session A: G 166 s, so a G run may well
@@ -3182,6 +3460,8 @@ end earlier at any increment boundary.
 | R21 | A Gradle run is cut off at the tool limit instead of being backgrounded | Low / Medium | 4.L: the log's `exit=` line decides; one re-run in a later session | D93 |
 | R23 | The forced refresh brings in something unrelated: a version range of a transitive dependency resolves higher, or an artifact on file is served with other bytes (Amendment A3) | Low / High (supply chain) | Group review, `also-trust=0`, resolved-version comparisons; G and CMP run after the refresh, so a changed library shows there | D30, D31, D103 |
 | R24 | From I3 on the unit tests run with the app's own receivers in Robolectric's manifest (Amendment A5): a test could pass or fail because a manifest receiver answers a broadcast | Low / Medium | Neither the app nor its tests send a broadcast (`sends-exit=1`); equal case list and results; only two constructor lines newly run | I3 step 1a, D39, D37 |
+| R25 | **Known and accepted (ruling 136), also for QA:** until I14's complete pass is committed, a build of an intermediate commit (I4 to I13) on a *cold* cache may fail dependency verification for a `.pom` or `.module` file not yet listed. On this machine's warm cache each commit builds with verification on (ENF, G) | Medium / Low | Nothing is published from intermediate commits, and no pull request is open; each increment's `cold-meta` file names the gaps it can see; the complete pass closes them | VMP step 4a, I14 step 0, D112, D114 |
+| R26 | A repository refuses requests again, or the story cannot close on the planned day because of it | Medium / Low (delay) | One refreshed pass in place of nine; two workers for it; twelve quiet hours before it; the session ends at the first refusal | `net`, D110, D114 |
 
 ### 9.4 Out of scope
 
@@ -3311,7 +3591,7 @@ restore at API 24. REQ-015 AC-17 is met in full only with both.
 | Attribute | How this story serves it |
 |-----------|--------------------------|
 | Functional suitability | No production behaviour changes (no `app/src/main` edit expected); correctness is guarded by the unchanged suite, the case list equal at every increment, the F-1 rule and six mutations (I5), U-066's exact-list tests (I7) and the manifest invariants of CNTR-005 and BUG-016 (2.9) |
-| Performance efficiency | Runtime: none expected (R8 input and kept names compared at every increment). Build: 74 Gradle runs in the increments plus seven resume checks (81) over eight sessions, the long ones backgrounded by the harness (4.L); Robolectric 4.18.1 may fetch new `android-all` jars; the verification file grows by an expected several hundred entries; test sandboxes stay at SDK 29 (D6), so no new per-fork memory for a higher level |
+| Performance efficiency | Runtime: none expected (R8 input and kept names compared at every increment). Build: 78 Gradle runs in the increments plus eight resume checks (86) over nine sessions, the long ones backgrounded by the harness (4.L); Robolectric 4.18.1 may fetch new `android-all` jars; the verification file grows by an expected several hundred entries; test sandboxes stay at SDK 29 (D6), so no new per-fork memory for a higher level |
 | Compatibility | Co-existence with the toolchain the later stories and the Thunderbird libraries need (AGP 9.5 for compileSdk 37, Kotlin 2.4 for Part B); interoperability of Gradle/AGP/KGP outside the vendors' joint ranges is recorded as G1 to G6 with detectors; the debug build installs over the configured app (IC-4) |
 | Usability | Not applicable to this story's scope (no UI or user-facing text changes) |
 | Reliability | Recoverability: one commit per increment, revert newest-first (D19), the wrapper block restored with a reverted wrapper commit; fault tolerance of the process: write-ahead lines, single-path restores, the resume protocol; maturity: gates and fitness checks at every step |
@@ -3387,14 +3667,14 @@ restore at API 24. REQ-015 AC-17 is met in full only with both.
 
 ## Verdict
 
-**PASS (iteration 3 with Amendments A1 to A5; D42's I3 condition and D39 are ruled: rulings 130 and 131, decision appendix, Record 37).** The story can be built as written, after U-068, U-069, U-070,
+**PASS (iteration 3 with Amendments A1 to A6; D42's I3 condition and D39 are ruled: rulings 130 and 131, decision appendix, Record 37).** The story can be built as written, after U-068, U-069, U-070,
 U-075, U-080, U-074 and U-079. The supplement supplies Q-1 to Q-17 in the ruled form (Q-18 optional, not fetched); 2.11 states what Q-13 and
 Q-14 change at I3 and which differences are recorded or stop. Ruling 58 is carried with a checker mode that lists every
 changed seeds line with its pattern (D42, 2.10). Every fact the plan relies on was read in this
 session from committed blobs, the research and its supplement, the design, the earlier stories' plans, logs and
 evidence, the current build outputs (read-only), or the local caches (L1 to L27); every fact that needs Gradle, AGP,
 Kotlin, KSP, Hilt, Robolectric, JaCoCo, R8, lint or a device is a `needs_check` with its step and decision rows (N1 to
-N22; D1 to D109), and the plausible-only claims (P2 to P6) carry no step. Every finding of the three gates is taken up
+N22; D1 to D114), and the plausible-only claims (P2 to P6) carry no step. Every finding of the three gates is taken up
 (Iteration 2 and Iteration 3 tables; one depth-check could-item, dropping ENF, declined with the design's reason).
 Iteration 3 read no build output under `app/build` (another agent's Gradle run was live); the release-dex worker-name
 count is therefore not verified and is record-only. The plan:
@@ -3410,7 +3690,7 @@ count is therefore not verified and is record-only. The plan:
 - applies D5 at every dependency increment with the U-060 proof as arbiter, never `diff`;
 - re-runs U-067's six mutations at I5 under a write-ahead protocol that tolerates U-070's and U-074's later tests;
 - states coverage margins from measured values, including the `worker` package's one spare line at floor 0.90;
-- plans eight sessions with clean boundaries, a resume check against this story's newest commit, and a procedure for
+- plans nine sessions with clean boundaries, a resume check against this story's newest commit, and a procedure for
   runs longer than the tool limit.
 SC-P1 to SC-P8 are ruled and carried. No scope concern is open; the orchestrator may be asked for a decision only on a
 `seeds-core` difference at I3 or an R8 difference at I3 that 2.11 does not explain.
@@ -3424,5 +3704,5 @@ artifact_path: "sdlc/artifacts/build/sprints/sprint-025/U-071/plan.md"
 story_status: "in-progress"
 current_build_phase: "planning"
 errors: []
-notes: "Amendment A5 (2026-12-22, during implementation): I3's four stops analysed; r8_check.py reads AGP 9.5's headers (28 of 28 sections equal) and gains same-text, cov-diff and seeds-listed (blob e51fd0a2); D42's I3 condition and D39's coverage rule are adopted (rulings 130 and 131, Record 37); A5 correction: plan-review B-10 and O-34 to O-38 taken; session B resumes at CMP(3) without repeating WP and G; 81 Gradle runs, eight sessions. Amendment A4 (2026-12-22, during implementation): I1 step 4 and D18 decide on dist_proof.py (the wrapper jar's own check, run offline) instead of a hash of an archive the wrapper deletes; the first attempt's three files are kept by name and hash; every restore of a build file goes through rs; the probe compiles and is repeated on the start state; 80 Gradle runs, seven sessions. Amendment A3 (2026-12-22): unzip replaced by r8_check.py zip-list and zip-read (ruling 100); writer passes use --refresh-dependencies (ruling 84) with an also-trust=0 check; verification baseline 808/1468/3/0; accepted re-downloads (ruling 81) and idle daemons (ruling 96) are not stops; start state updated for U-075, U-080, U-074 and U-079, all anchors match once on the predicted text; IC-6 not run by the owner's decision; self-test in the A3 section. A3 correction (2026-12-22): plan-review B-9 fixed (tool outputs removed before each use in 2.10, EV-B, EV-T and I7 step 6), O-26 to O-29 and contract-verification O-17, O-19, O-21 taken, r8_check.py blob stated; SC-P7 and SC-P8 ruled, none open. Amendment A2 (ruling 65): B-8 fixed (r8_check.py section writes LF; the jar side keeps tr -d '\\r'); B-8 reproduced with the A1 tool (exit=1) and fixed with the A2 tool (exit=0) on U-068's committed configuration against the cached dagger-2.59.2.jar; every A1/A2 command self-tested end to end in Git Bash (13 cases) and every other Python-vs-shell comparison listed with its line endings (no further false stop found; one fresh-checkout note recorded). Amendment A1 (ruling 64): plan-review B-7 fixed with contract-verification O-13 (r8_check.py services; I<k>-services.txt at every increment; PAIR lines in original names equal at I0, <p> and I3, a difference stops); plan-review O-21 to O-24 and contract-verification O-14 to O-16 and the :1638 note taken up, none declined; tools re-tested in scratch on synthetic APKs, mappings and seeds inputs and on U-068's committed configuration; no build output read. Iteration 3: plan-review B-6 (ruling 58) and O-12 to O-18, contract-verification O-6 to O-12, the depth check's should-items and four of its five could-items taken up (Iteration 3 table); dropping ENF declined (design D5 step 6 binds it). r8_check.py gains seeds-diff and closure counts, re-tested on U-068's committed configuration evidence and synthetic seeds inputs in scratch. Q-13 to Q-17 carried (2.11: repackaging and the -keepattributes wildcard at I3; no -dontrepackage or keep rule). BUG-029 fix story placed before this story at I0. No new quote item needed (Q-18 optional). 71 Gradle runs in the increments plus 5 resume checks (76), six sessions, unchanged. No Gradle, build, test, device or network step was run in planning; no build output was read in iteration 3."
+notes: "A6 correction (2026-12-22): plan-review B-11 and B-12 and O-41 to O-43 taken; every repeat of a Gradle run passes `again`, the complete pass has its own one-shot guard `wpfgo`, `quiet12` accepts only a full UTC time; no tool file changed. Amendment A6 (2026-12-22, during implementation; ruling 136): writer passes of I4 to I12 without a forced refresh, one complete refreshed pass in I14 step 0 after twelve quiet hours; a refusal by a repository ends the session (D110); cold_meta.py (new, blob dce2a406) names missing metadata entries offline at each increment; one work folder (ruling 133); lint rule ids by ruling 134 (D113); I4 is repeated in session B3; 86 Gradle runs, nine sessions, one refreshed run to come. Amendment A5 (2026-12-22, during implementation): I3's four stops analysed; r8_check.py reads AGP 9.5's headers (28 of 28 sections equal) and gains same-text, cov-diff and seeds-listed (blob e51fd0a2); D42's I3 condition and D39's coverage rule are adopted (rulings 130 and 131, Record 37); A5 correction: plan-review B-10 and O-34 to O-38 taken; session B resumes at CMP(3) without repeating WP and G; 81 Gradle runs, eight sessions. Amendment A4 (2026-12-22, during implementation): I1 step 4 and D18 decide on dist_proof.py (the wrapper jar's own check, run offline) instead of a hash of an archive the wrapper deletes; the first attempt's three files are kept by name and hash; every restore of a build file goes through rs; the probe compiles and is repeated on the start state; 80 Gradle runs, seven sessions. Amendment A3 (2026-12-22): unzip replaced by r8_check.py zip-list and zip-read (ruling 100); writer passes use --refresh-dependencies (ruling 84) with an also-trust=0 check; verification baseline 808/1468/3/0; accepted re-downloads (ruling 81) and idle daemons (ruling 96) are not stops; start state updated for U-075, U-080, U-074 and U-079, all anchors match once on the predicted text; IC-6 not run by the owner's decision; self-test in the A3 section. A3 correction (2026-12-22): plan-review B-9 fixed (tool outputs removed before each use in 2.10, EV-B, EV-T and I7 step 6), O-26 to O-29 and contract-verification O-17, O-19, O-21 taken, r8_check.py blob stated; SC-P7 and SC-P8 ruled, none open. Amendment A2 (ruling 65): B-8 fixed (r8_check.py section writes LF; the jar side keeps tr -d '\\r'); B-8 reproduced with the A1 tool (exit=1) and fixed with the A2 tool (exit=0) on U-068's committed configuration against the cached dagger-2.59.2.jar; every A1/A2 command self-tested end to end in Git Bash (13 cases) and every other Python-vs-shell comparison listed with its line endings (no further false stop found; one fresh-checkout note recorded). Amendment A1 (ruling 64): plan-review B-7 fixed with contract-verification O-13 (r8_check.py services; I<k>-services.txt at every increment; PAIR lines in original names equal at I0, <p> and I3, a difference stops); plan-review O-21 to O-24 and contract-verification O-14 to O-16 and the :1638 note taken up, none declined; tools re-tested in scratch on synthetic APKs, mappings and seeds inputs and on U-068's committed configuration; no build output read. Iteration 3: plan-review B-6 (ruling 58) and O-12 to O-18, contract-verification O-6 to O-12, the depth check's should-items and four of its five could-items taken up (Iteration 3 table); dropping ENF declined (design D5 step 6 binds it). r8_check.py gains seeds-diff and closure counts, re-tested on U-068's committed configuration evidence and synthetic seeds inputs in scratch. Q-13 to Q-17 carried (2.11: repackaging and the -keepattributes wildcard at I3; no -dontrepackage or keep rule). BUG-029 fix story placed before this story at I0. No new quote item needed (Q-18 optional). 71 Gradle runs in the increments plus 5 resume checks (76), six sessions, unchanged. No Gradle, build, test, device or network step was run in planning; no build output was read in iteration 3."
 ---
