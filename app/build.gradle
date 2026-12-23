@@ -163,7 +163,7 @@ dependencies {
     testImplementation 'org.mockito:mockito-core:5.24.0' // U-060: bundles ByteBuddy 1.17.5 (Java 25)
     // byte-buddy and objenesis pulled transitively by mockito-core 5.x
 
-    testAnnotationProcessor 'com.google.auto.service:auto-service:1.0'
+    testAnnotationProcessor 'com.google.auto.service:auto-service:1.1.1'
 
     // U-052: GreenMail embedded IMAP server for BackupImapStoreDelegate integration tests (TE-002).
     // GreenMail 2.1.x provides an in-JVM RFC 3501 IMAP server; k9mail's socket-based ImapStore

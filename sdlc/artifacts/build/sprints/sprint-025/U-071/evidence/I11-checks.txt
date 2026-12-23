@@ -1,0 +1,6 @@
+1	1	app/build.gradle
+-    testAnnotationProcessor 'com.google.auto.service:auto-service:1.0'
++    testAnnotationProcessor 'com.google.auto.service:auto-service:1.1.1'
+must-not-change-end
+test-porcelain-end
+probe-present-exit=1

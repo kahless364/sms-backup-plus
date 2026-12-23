@@ -1,0 +1,6 @@
+configuration block unchanged: True
+removed-or-altered entries: 0
+added entries: 0
+added components: 0
+proof-exit=1
+components=987 artifacts=1804 trust=3 also-trust=0

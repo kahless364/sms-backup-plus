@@ -1195,3 +1195,99 @@ I9 commit: `4d1fa222482c8d9baf02a61764e544d04a031519` (37 files staged).
 Commit: `U-071 S2-I10: GreenMail 2.1.15`, 37 files listed; its id is recorded in the next entry.
 
 Next: I11 step 1
+
+### S2-I11: auto-service 1.1.1 (AC-13) — STOPPED at VMP step 3 by row D29; no commit
+
+I10 commit: `de7b261be916a1b1c38930335abffdcc1d458254` (37 files staged).
+
+- Before the edit, 06:55Z: `base-ok I10`; the class list `I10-kclasses.txt` has 125 lines.
+
+| Step | Started | Duration | Result | Evidence |
+|------|---------|----------|--------|----------|
+| E11 | | | `auto-service` 1.0 to 1.1.1; `app/build.gradle` `1 1` (blob `ee5b9f3d…`) | |
+| VMP 1 | 06:55Z | | `rs-ok 1`, `vm-pristine-exit=0` | |
+| VMP 2, WP(11) | 06:55:40Z | 263 s | `exit=1`, `net=ok`, only `:app:lintDebug` failed (33 errors, 18 filtered, as before); 881 tests, 0 failures, 0 errors, 2 skipped; backgrounded (row D53), notice awaited | `I11-writer.txt` |
+| VMP 3, proof | | | configuration block unchanged; 0 removed or altered; **`added entries: 0`, `proof-exit=1`: row D29, stop**; `trust=3 also-trust=0`; the verification file equals HEAD (987 components, 1,804 artifacts) | `I11-vm-proof.txt`, `I11-vm-added.txt` (empty) |
+| VMP 4a (read for the report) | | | `cold-meta-exit=0`; `missing=2`, `unread-new=0`: the two known gaps of I4 and I7 | `I11-cold-meta.txt` |
+
+Not run: ENF(11), G(11), EV-T, EV-B, CMP, CMX, CK, CM(11).
+
+**What row D29 asks: did the edit take effect? Yes.** Read without another Gradle run:
+- AGP's own list of the unit tests' annotation processors in WP(11)'s output (`annotationProcessors.json` of `javaPreCompileDebugUnitTest`) names `com.google.auto.service:auto-service:1.1.1`, and no 1.0. `:app:compileDebugUnitTestJavaWithJavac` ran in that pass and did not fail (row D78 not met there).
+- `app/build.gradle` differs from HEAD in this one line only.
+
+**Why nothing was added: every entry was already on file.** *Established:*
+- The verification file at HEAD holds `auto-service`, `auto-service-annotations` and `auto-service-aggregator` 1.1.1, and also what their POMs name: `auto-common` 1.2.1, `auto-parent` 7, `guava` 32.0.1-jre and its parent. The SHA-256 of all five cached 1.1.1 files is in it.
+- The 1.1.1 entry of `auto-service` came with commit `8dc3e417` (U-060, 2026-11-12); it was there at `<start>` and at each commit of this story that changed the file.
+
+*Not established:* which component of the build needed 1.1.1 at U-060.
+
+**Why this is a decision and not the developer's.** Row D29 says "stop … report", and VMP step 3 passes only with `added entries:` above 0; neither has an exception for a version that is already on file. The row's question is answered, but an expected value is not adapted here (brief of this session, item 4).
+
+### Hand-over state of session E (stopped)
+
+- Commits: I8 `e4fe1917`, I9 `4d1fa222`, I10 `de7b261b`. I11 has none; index clean. Row D29 orders no restore, so I11 is left in the tree, uncommitted: `app/build.gradle` (blob `ee5b9f3d…`, E11 only), this log and four `I11-` evidence files. **The verification file equals HEAD.** To discard: `rs app/build.gradle`.
+- No probe, no build in progress. At HEAD: Gradle 9.9.2, KSP 2.3.14, AGP 9.5.2, Hilt 2.60.1, Kotlin 2.4.21, androidx.hilt 1.4.0, Robolectric 4.18.1, Mockito 5.24.0, Truth 1.4.5, GreenMail 2.1.15, auto-service 1.0. In the tree: the same with auto-service 1.1.1.
+- Rows fired: D53 (five times), D30 (I10), D39 (noise, I10), D112, D29 (stop). Fallbacks: none. The lock-file rule (ruling 118) was not needed. Gradle runs of session E: 11 (one VER; three each for I8, I9 and I10; one for I11).
+- Substitutions: the plan's blocks run from scripts generated from the committed `plan.md` of `fb0ab950`.
+- If the zero is accepted, WP(11) need not run again: ENF(11) and G(11) follow on this tree. In CM(11) the verification file is then a listed file equal to HEAD (row D99), so 36 of the 37 listed files are staged.
+- `app/build` holds WP(11)'s outputs; the next gate starts with `clean`. The work folder holds I10's coverage report and class list and the writer logs of I10 and I11. `lastrun` names `I11-writer.log` (`net=ok exit=1`, as expected for a writer pass).
+- For the final pass (row D112): `guava-parent-33.6.0-jre.pom` (I4) and `guava-parent-33.7.2-jre.pom` (I7).
+- Two documents of other work were changed in the checkout by someone else during this session; they were not touched or staged.
+
+Next: I11, VMP step 3, after the orchestrator's decision on row D29; then VMP step 5 (ENF(11)) and G(11)
+
+## Session E, resumed (ruling 152; decision appendix, Record 48)
+
+### Resume check (2026-12-23T07:02:41Z)
+
+- HEAD `27ccb958`, one commit since I10 (`de7b261b`): two documents of the orchestrator, nothing before `foreign-on-paths-end`. The porcelain list shows only `app/build.gradle` (blob `ee5b9f3d…`, E11), as left; `vm-clean-exit=0`; index clean; no probe; no Gradle process.
+- `net "$(lastrun)"` on `I11-writer.log`: `net=ok exit=1` (a writer pass, as expected); `again` on it: `again=yes`. `base I10`: `base-ok I10`. No VER run was made: the wrapper was shown at the start of the session and is unchanged.
+
+### S2-I11, second part: auto-service 1.1.1 (AC-13)
+
+**Ruling 152:** the zero of row D29 is accepted for I11 under three conditions; WP(11) is not repeated; a zero at any other increment remains a stop.
+
+1. **The processor list names 1.1.1 and not 1.0.** The line in `annotationProcessors.json` of `javaPreCompileDebugUnitTest`: `"auto-service-1.1.1.jar (com.google.auto.service:auto-service:1.1.1)":"INCREMENTAL_AP"`; `auto-service:1.0` occurs 0 times. Read in the output of WP(11), and again, the same line, in that of G(11).
+2. **Every cached file has its checksum on file.** Eleven files, each SHA-256 compared with the entry of the same name, eleven matches: `auto-service-1.1.1.jar`, `.pom`; `auto-service-annotations-1.1.1.jar`, `.pom`; `auto-service-aggregator-1.1.1.pom`; and what their POMs name: `auto-common-1.2.1.jar`, `.pom`;
+   `auto-parent-7.pom`; `guava-32.0.1-jre.jar`, `.pom`; `guava-parent-32.0.1-jre.pom`. Libraries named further down (for example by `auto-common` and `guava`) were not listed one by one; the enforced runs cover them.
+3. **ENF(11) passes:** `exit=0`, no verification message. **What it shows by itself is limited:** its command is `:app:assembleDebug`, which runs no unit-test task and so does not resolve this processor. The enforced run that does is G(11): `clean`, no writer mode, `javaPreCompileDebugUnitTest` and
+   `compileDebugUnitTestJavaWithJavac` run with 1.1.1, `exit=0`. The two together show that the file as it stands covers the build on this cache. Nothing was added by hand.
+
+| Step | Started | Duration | Result | Evidence |
+|------|---------|----------|--------|----------|
+| VMP 5, ENF(11) | 07:03:02Z | 26 s | `exit=0`, `net=ok` | `I11-enforced.txt` |
+| G(11) | 07:03:41Z | 206 s | `exit=0`, `net=ok`; 881 tests, 0 failures, 0 errors, 2 skipped; 18 floors hold; backgrounded (row D53), notice awaited | `I11-gates.txt`, `I11-warnings.txt`, EV-T, EV-B |
+
+**Group review (VMP 4):** nothing was added, so there is no group to review.
+
+**The processor (row D78 not used).** The test sources compile. `@AutoService` occurs in no source of the app or of `k9mail-vendored`, and no `META-INF/services` file lies in the generated sources or the Java class folders, so the processor has nothing to generate here.
+
+**Comparison with I10 (decides).**
+- Equal: kept names (both lists), `seeds-core` (`changed=0`), `usage-core`, R8 sections (`ALL EQUAL`), merged manifests (bytes too) and packaged ones, both APK entry lists (with them the `META-INF/services` entries, 4 in the debug and 3 in the release APK) and the `ENTRY` names, KSP list, cases, totals, javap 61, 61, 52; 27 manifest
+  classes, `not-identity=0`, `rules-exit=0`, `min_api: 24`; invariants, `so=0`, nine self-mapped classes, backup descriptor `4 4 2 2`. Against I0 only the differences accepted at I3 to I6.
+- **Service pairs in original names:** `services-pairs` `exit=0` against I10 and I0; the three pairs are `CharsetProvider` (jutf7), `CoroutineExceptionHandler` and `MainDispatcherFactory` (coroutines for Android).
+- **Coverage (D39, ruling 131):** `cov-diff-exit=0`, every total equal. `ROSE activity/MainViewModel` 51 to 52 of 110; `LINE-GAINED` `MainViewModel.kt:266`, the line I10 lost: the known alternation (2.6). `activity` 198 of 1,008 (I0 198, lowest allowed 188; `bound-exit=0`). `worker` 10/10.
+- **Class inventory:** 437 classes, 125 compiled Kotlin classes, `new 0, gone 0`, `inventory-exit=0`.
+- **Compiler warnings (ruling 141):** 31 in WP(11), 31 in WP(10) (main debug 2, main release 2, unit tests 27); no `NEW-WARNING`, no `GONE-WARNING`; `kwarn-exit=0`. No line of `I11-kotlin-warnings.txt` names `coroutineContext` (searched separately, count 0).
+- `I11-warnings.txt`: I10's lines apart from a temporary file's number. No error-class item.
+- Record only: `I11-r8.txt` equals I10's line for line; APK sizes and mapping lines equal; only the release APK's hash differs. No DEP run is planned here (as at I8).
+
+**Observation for the planner, not a check (JEP 451, I8).** The names of the four XML files of G(8) were not recorded then, and later runs replaced the files. In G(11), again four files hold "Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK.":
+`TEST-com.zegoggles.smssync.activity.MainViewModelTest.xml`, `…auth.TokenRefresherTest.xml`, `…calendar.CalendarAccessorPost40Test.xml`, `…contacts.ContactAccessorTest.xml`. The gate log holds it 0 times. A search should read all `TEST-*.xml` files and not these names: the names may depend on which class uses
+Mockito first in each test JVM (inferred).
+
+**Must hold (AC-13):** gates green: yes. One component changed: yes. All comparison cells equal but for the known alternation: yes. No test file changed; count with `--untracked` 881. No fallback.
+
+**Listed, unchanged, not staged (row D99, ruling 152):** `gradle/verification-metadata.xml`.
+
+Commit: `U-071 S2-I11: auto-service 1.1.1`, 37 files listed, 36 staged; its id is recorded in the next entry.
+
+### Hand-over state of session E
+
+- I8, I9, I10 and I11 are complete. In effect: Gradle 9.9.2, KSP 2.3.14, AGP 9.5.2, Hilt 2.60.1, Kotlin 2.4.21, androidx.hilt 1.4.0, Robolectric 4.18.1, Mockito 5.24.0, Truth 1.4.5, GreenMail 2.1.15, auto-service 1.1.1. The verification file has 987 components and 1,804 artifacts.
+- Rows fired since the stop: D29 (accepted by ruling 152), D53 (once), D99. Fallbacks: none. The lock-file rule (ruling 118) was not needed. Gradle runs of session E: 13, as planned.
+- No probe, no build in progress, verification file equal to HEAD. `app/build` holds G(11)'s outputs. The work folder holds I11's coverage report, class list and writer log. The newest raw log is `I11-gates.log` (`net=ok exit=0`).
+- For the final pass (row D112): `guava-parent-33.6.0-jre.pom` (I4) and `guava-parent-33.7.2-jre.pom` (I7).
+
+Next: I12 step 1 (a new session starts with 4.R; first `net "$(lastrun)"` and `base I11`)

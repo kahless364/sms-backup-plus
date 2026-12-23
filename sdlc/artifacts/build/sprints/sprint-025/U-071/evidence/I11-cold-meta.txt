@@ -1,0 +1,4 @@
+MISSING guava-parent-33.6.0-jre.pom of com.google.guava:guava-parent:33.6.0-jre (named by com.google.guava:guava:33.6.0-jre)
+MISSING guava-parent-33.7.2-jre.pom of com.google.guava:guava-parent:33.7.2-jre (named by com.google.guava:guava:33.7.2-jre)
+new-components=0 unread-new=0
+components=987 poms-read=707 poms-not-in-cache=282 missing=2
