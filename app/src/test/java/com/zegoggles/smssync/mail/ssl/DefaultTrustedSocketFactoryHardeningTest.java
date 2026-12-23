@@ -479,7 +479,8 @@ public class DefaultTrustedSocketFactoryHardeningTest {
      * AC-16 (first test), as changed by U-065 (AC-1 (b), BUG-019 AC-4): SSLv3 is not enabled; the
      * enabled protocols are exactly the provider's supported protocols that are TLS 1.2 or newer;
      * TLS 1.2 comes before every other enabled protocol (SC-5: an order of the array, not a
-     * preference). Implicit shape; the layered shape is in the second test.
+     * preference). Implicit shape; the layered shape is in the second test. Since U-071 (Amendment A8) the
+     * same is also checked where the provider enables TLS 1.0 and 1.1, which Conscrypt 2.8.0 no longer does.
      */
     @Test
     public void createSocket_enabledProtocols_areProviderSupportedTls12AndNewer_inRecordedOrder()
@@ -493,6 +494,8 @@ public class DefaultTrustedSocketFactoryHardeningTest {
         }
         assertWithMessage("precondition: the provider supports TLS 1.2; supported=" + supported)
                 .that(supported).contains("TLSv1.2");
+        OldVersionTestTlsProvider.assertTurnsOldVersionsOff("default factory, implicit socket",
+                new DefaultTrustedSocketFactory(RuntimeEnvironment.getApplication()), HOST, false);
         SSLSocket socket = hardenedSocket();
         List<String> enabled;
         try {
@@ -519,26 +522,23 @@ public class DefaultTrustedSocketFactoryHardeningTest {
      * TLS 1.2 and 1.3 are each enabled if and only if the provider supports them. RFC 8996 deprecates
      * TLS 1.0 and 1.1.
      *
-     * <p>Precondition (AC-1 (c)): this provider (Conscrypt) enables TLS 1.0 and 1.1 on its own default
-     * socket, so their absence on the factory's sockets can only be the factory's doing. "Enabled" is
-     * not "negotiable"; the handshake class shows what is negotiated.
+     * <p>Precondition (AC-1 (c)): the provider enables TLS 1.0 and 1.1 on its own default socket, so their
+     * absence on the factory's sockets can only be the factory's doing. Since U-071 (Amendment A8) a test
+     * provider meets it, because Conscrypt 2.8.0 no longer knows the two; the real provider's sockets are
+     * checked as before. "Enabled" is not "negotiable"; the handshake class shows what is negotiated.
      */
     @Test
     public void createSocket_legacyProtocols_notEnabled_althoughProviderEnablesThemByDefault() throws Exception {
         SSLSocket plain = defaultSocket();
         List<String> supported;
-        List<String> providerEnabled;
         try {
             supported = Arrays.asList(plain.getSupportedProtocols());
-            providerEnabled = Arrays.asList(plain.getEnabledProtocols());
         } finally {
             closeQuietly(plain);
         }
-        for (String name : Arrays.asList("TLSv1", "TLSv1.1")) {
-            assertWithMessage("precondition AC-1 (c): the provider's default socket must enable " + name
-                    + ", so that its absence is the factory's doing; default enabled=" + providerEnabled)
-                    .that(providerEnabled).contains(name);
-        }
+        DefaultTrustedSocketFactory factory = new DefaultTrustedSocketFactory(RuntimeEnvironment.getApplication());
+        OldVersionTestTlsProvider.assertTurnsOldVersionsOff("default factory, direct socket", factory, HOST, false);
+        OldVersionTestTlsProvider.assertTurnsOldVersionsOff("default factory, layered socket", factory, HOST, true);
 
         SSLSocket direct = hardenedSocket();
         try {

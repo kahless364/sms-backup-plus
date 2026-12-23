@@ -349,11 +349,15 @@ public final class TlsTestFixtures {
 
     /**
      * Builds a server-side TLS context that presents the chain [leaf, issuer] with the leaf's private key.
-     * The key store is in memory and of the default type; the key manager uses the default algorithm.
+     * The key store is in memory; the key manager uses the default algorithm. The store is of type JKS, not of
+     * the default type PKCS12 (U-071, Amendment A8): PKCS12 encrypts the key with a {@code Cipher}, and
+     * Oracle's JDK then checks its own provider signing, starting with a self-test on two built-in MD5withRSA
+     * certificates. With Conscrypt first in the provider list that self-test runs in Conscrypt, which refuses
+     * MD5 since the version Robolectric 4.18.1 brings (2.8.0). JKS needs no {@code Cipher}.
      */
     public static SSLContext serverContext(String leafCertB64, String keyB64, String issuerCertB64)
             throws GeneralSecurityException, IOException {
-        KeyStore ks = KeyStore.getInstance(KeyStore.getDefaultType());
+        KeyStore ks = KeyStore.getInstance("JKS");
         ks.load(null, null);
         ks.setKeyEntry("server", privateKey(keyB64), TEST_ONLY_KEY_PASSWORD,
                 new Certificate[] {certificate(leafCertB64), certificate(issuerCertB64)});

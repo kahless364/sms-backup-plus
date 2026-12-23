@@ -2,6 +2,7 @@ package com.zegoggles.smssync.mail;
 
 import com.fsck.k9.mail.ssl.DefaultTrustedSocketFactory;
 import com.zegoggles.smssync.mail.ssl.LoopbackTlsTestServer;
+import com.zegoggles.smssync.mail.ssl.OldVersionTestTlsProvider;
 
 import org.junit.After;
 import org.junit.Test;
@@ -62,9 +63,10 @@ import static org.junit.Assert.fail;
  *   <li>AC-18 as changed by U-065 (two tests; U-065 AC-2, AC-3 (a) and AC-5 under this provider): on both
  *       call shapes none of TLSv1, TLSv1.1, SSLv3 and SSLv2Hello is enabled, TLS 1.2 and 1.3 are enabled if
  *       and only if the provider supports them, and the enabled protocols and cipher suites equal, in order,
- *       those of the default factory's socket of the same shape. Preconditions: the provider's own default
- *       socket enables TLS 1.0 and 1.1, and its cipher order is not the default factory's, so neither
- *       assertion can be met by the provider's defaults.</li>
+ *       those of the default factory's socket of the same shape. Preconditions: a provider whose default
+ *       socket enables TLS 1.0 and 1.1 (since U-071, Amendment A8, a test provider: Conscrypt 2.8.0 no longer
+ *       knows the two), and a cipher order that is not the default factory's, so neither assertion can be met
+ *       by the provider's defaults.</li>
  *   <li>AC-20: a handshake against a server presenting the enrolled certificate is accepted although the
  *       host name asked for ({@code imap.right.test}) is not in that certificate (it is valid for
  *       {@code imap.other.test}). The pin replaces host-name verification. The control assertions are those
@@ -74,9 +76,10 @@ import static org.junit.Assert.fail;
  *       test CA) is rejected with an {@link SSLException} whose direct cause is a
  *       {@link CertificateException} carrying the text "Pinned certificate mismatch".</li>
  *   <li>U-065 AC-8: against a server limited to TLS 1.2 the handshake completes at TLS 1.2 on both shapes;
- *       against a server limited to TLS 1.1 or to TLS 1.0 the client refuses with an {@link SSLException}
- *       that is not a certificate rejection, and the server does not report {@code OK}. The server presents
- *       the enrolled certificate in all of them, so only the protocol can stop them.</li>
+ *       against a server that selects TLS 1.1 or TLS 1.0 the client refuses with an {@link SSLException}
+ *       that is not a certificate rejection, and answers with the alert protocol_version. Since U-071
+ *       (Amendment A8) each of these tests first shows, on a test provider that switches the two on by
+ *       default, that the pinned factory's socket of the same shape has them off.</li>
  *   <li>U-066 AC-5, AC-6: the TLS 1.2 handshakes negotiate an allowed TLS 1.2 suite; against a server that
  *       limits nothing the handshake negotiates TLS 1.3 with a TLS 1.3 suite; against a server limited to TLS 1.2 and
  *       to one pruned suite the handshake fails without a certificate rejection and the server does not report
@@ -160,7 +163,9 @@ public class PinnedCertificateSocketFactoryCreateSocketTest {
         SSLSocket defaultFactorySocket = null;
         try {
             List<String> supported = Arrays.asList(reference.getSupportedProtocols());
-            assertProviderDefaultsEnableTls10AndTls11(reference);
+            OldVersionTestTlsProvider.assertTurnsOldVersionsOff("pinned implicit socket", factory(), RIGHT_HOST_NAME, false);
+            OldVersionTestTlsProvider.assertTurnsOldVersionsOff("default implicit socket", defaultFactory(), RIGHT_HOST_NAME,
+                    false);
             client = (SSLSocket) factory().createSocket(null, RIGHT_HOST_NAME, 993, null);
             defaultFactorySocket = (SSLSocket) defaultFactory().createSocket(null, RIGHT_HOST_NAME, 993, null);
 
@@ -187,7 +192,9 @@ public class PinnedCertificateSocketFactoryCreateSocketTest {
         SSLSocket defaultFactorySocket = null;
         try {
             List<String> supported = Arrays.asList(reference.getSupportedProtocols());
-            assertProviderDefaultsEnableTls10AndTls11(reference);
+            OldVersionTestTlsProvider.assertTurnsOldVersionsOff("pinned layered socket", factory(), RIGHT_HOST_NAME, true);
+            OldVersionTestTlsProvider.assertTurnsOldVersionsOff("default layered socket", defaultFactory(), RIGHT_HOST_NAME,
+                    true);
             listener = LoopbackTlsTestServer.bindPlainLoopback();
             plainClient = LoopbackTlsTestServer.connectPlain(listener.getLocalPort());
             plainAccepted = listener.accept();
@@ -402,19 +409,20 @@ public class PinnedCertificateSocketFactoryCreateSocketTest {
 
     private void assertPinnedHandshakeRefused(LoopbackTlsTestServer.Mode mode, String protocol)
             throws Exception {
-        server = LoopbackTlsTestServer.start(mode,
-                serverContext(OTHER_HOST_CERT, OTHER_HOST_KEY_PKCS8, TRUSTED_CA_CERT), new String[] {protocol});
+        OldVersionTestTlsProvider.assertTurnsOldVersionsOff("pinned factory, " + mode, factory(), RIGHT_HOST_NAME,
+                mode == LoopbackTlsTestServer.Mode.STARTTLS);
+        server = LoopbackTlsTestServer.startSelecting(mode, protocol);
         SSLSocket ssl = connectPinned(mode);
 
         try {
             ssl.startHandshake();
-            fail("the handshake against a server limited to " + protocol + " must be refused, but it"
+            fail("the handshake against a server that selects " + protocol + " must be refused, but it"
                     + " completed at " + ssl.getSession().getProtocol());
         } catch (SSLException e) {
             assertWithMessage("the refusal must not be a certificate rejection; direct cause="
                     + e.getCause()).that(e.getCause() instanceof CertificateException).isFalse();
             assertWithMessage("server outcome against a client that refused " + protocol)
-                    .that(server.awaitOutcome()).isNotEqualTo("OK");
+                    .that(server.awaitOutcome()).isEqualTo(LoopbackTlsTestServer.REFUSED_VERSION);
         }
     }
 
@@ -435,15 +443,6 @@ public class PinnedCertificateSocketFactoryCreateSocketTest {
                     + e.getCause()).that(e.getCause() instanceof CertificateException).isFalse();
             assertWithMessage("server outcome against a client that offers none of the server's suites")
                     .that(server.awaitOutcome()).isNotEqualTo("OK");
-        }
-    }
-
-    private static void assertProviderDefaultsEnableTls10AndTls11(SSLSocket reference) {
-        List<String> enabled = Arrays.asList(reference.getEnabledProtocols());
-        for (String name : Arrays.asList("TLSv1", "TLSv1.1")) {
-            assertWithMessage("precondition AC-2 (b): the provider's default socket must enable " + name
-                    + ", so that its absence on the pinned socket is the factory's doing; default enabled="
-                    + enabled).that(enabled).contains(name);
         }
     }
 

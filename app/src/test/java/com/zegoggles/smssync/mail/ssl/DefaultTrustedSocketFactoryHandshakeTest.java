@@ -73,10 +73,11 @@ import static org.junit.Assert.fail;
  *       {@code CertificateException} is asserted, and the server's outcome is not asserted in a rejection.</li>
  *   <li>Protocol floor (U-065 AC-8; BUG-019; Record 8 of 2026-11-20): against a server limited to TLS 1.2
  *       the handshake completes at TLS 1.2 on both call shapes (the first handshakes below TLS 1.3 in these
- *       tests); against a server limited to TLS 1.1 or to TLS 1.0 the client refuses with an
- *       {@link SSLException} that is not a certificate rejection, and the server does not report
- *       {@code OK}. The server presents the right-host chain in all of them, so only the protocol can stop
- *       them.</li>
+ *       tests); against a server that selects TLS 1.1 or TLS 1.0 the client refuses with an
+ *       {@link SSLException} that is not a certificate rejection, and answers with the alert protocol_version.
+ *       Since U-071 (Amendment A8) that server needs no provider that speaks the old versions, and each of
+ *       these tests first shows, on a test provider that switches TLS 1.0 and 1.1 on by default, that the
+ *       factory's socket of the same call shape has them off: the refusal alone could be the provider's.</li>
  *   <li>Cipher suites (U-066; F-1 of the U-065 security review; Record 11): the TLS 1.2 handshakes negotiate a
  *       TLS 1.2 suite of the allowed list (ECDHE with AES-GCM or ChaCha20-Poly1305); against a server that limits
  *       nothing the handshake negotiates TLS 1.3 with a TLS 1.3 suite; against a server limited to TLS 1.2 and to
@@ -411,22 +412,23 @@ public class DefaultTrustedSocketFactoryHandshakeTest {
         assertWithMessage("server outcome").that(server.awaitOutcome()).isEqualTo("OK");
     }
 
-    /** The right-host chain, a server limited to one old protocol; the client must refuse the handshake. */
+    /** The factory switches the old versions off; a server that selects one is refused with protocol_version. */
     private void assertRefusedByProtocolFloor(LoopbackTlsTestServer.Mode mode, String protocol)
             throws Exception {
-        server = LoopbackTlsTestServer.start(mode,
-                serverContext(RIGHT_HOST_CERT, RIGHT_HOST_KEY_PKCS8, TRUSTED_CA_CERT), new String[] {protocol});
+        OldVersionTestTlsProvider.assertTurnsOldVersionsOff("default factory, " + mode,
+                new DefaultTrustedSocketFactory(RuntimeEnvironment.getApplication()), RIGHT_HOST_NAME, mode == STARTTLS);
+        server = LoopbackTlsTestServer.startSelecting(mode, protocol);
         SSLSocket ssl = connectClient(mode);
 
         try {
             ssl.startHandshake();
-            fail("the handshake against a server limited to " + protocol + " must be refused, but it"
+            fail("the handshake against a server that selects " + protocol + " must be refused, but it"
                     + " completed at " + ssl.getSession().getProtocol());
         } catch (SSLException e) {
             assertWithMessage("the refusal must not be a certificate rejection; chain=" + describeChain(e))
                     .that(e.getCause() instanceof CertificateException).isFalse();
             assertWithMessage("server outcome against a client that refused " + protocol)
-                    .that(server.awaitOutcome()).isNotEqualTo("OK");
+                    .that(server.awaitOutcome()).isEqualTo(LoopbackTlsTestServer.REFUSED_VERSION);
         }
     }
 

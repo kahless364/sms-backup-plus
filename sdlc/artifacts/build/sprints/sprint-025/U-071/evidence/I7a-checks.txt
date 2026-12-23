@@ -1,0 +1,25 @@
+I7a against I6 (Amendment A8.5 1c to 1e)
+cases.txt vs I6 exit=0
+jacoco-inventory.json vs I6 exit=1
+jacoco-classes.txt vs I6 exit=1
+totals vs I6 exit=0
+authoritative count (--untracked)=881
+coverage vs I6:
+ROSE com/zegoggles/smssync/activity/MainViewModel 50/110 -> 52/110
+LINE-GAINED com/zegoggles/smssync/activity/MainViewModel.kt:255
+LINE-GAINED com/zegoggles/smssync/activity/MainViewModel.kt:256
+coverage-not-accepted=0
+cov-diff-exit=0
+activity covered: I0=198 now=198 lowest=188
+bound-exit=0
+bound-tool-exit=0
+helper in the report: classes=0 xml=0
+test porcelain:
+ M app/src/test/java/com/zegoggles/smssync/mail/PinnedCertificateSocketFactoryCreateSocketTest.java
+ M app/src/test/java/com/zegoggles/smssync/mail/ssl/DefaultTrustedSocketFactoryHandshakeTest.java
+ M app/src/test/java/com/zegoggles/smssync/mail/ssl/DefaultTrustedSocketFactoryHardeningTest.java
+ M app/src/test/java/com/zegoggles/smssync/mail/ssl/LoopbackTlsTestServer.java
+ M app/src/test/java/com/zegoggles/smssync/mail/ssl/TlsTestFixtures.java
+?? app/src/test/java/com/zegoggles/smssync/mail/ssl/OldVersionTestTlsProvider.java
+test-porcelain-end
+must-not-change-end

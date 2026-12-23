@@ -1,5 +1,6 @@
 package com.zegoggles.smssync.mail.ssl;
 
+import java.io.DataInputStream;
 import java.io.EOFException;
 import java.io.IOException;
 import java.io.InputStream;
@@ -15,6 +16,7 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
+import java.util.function.Function;
 
 import javax.net.ssl.SSLContext;
 import javax.net.ssl.SSLSocket;
@@ -45,6 +47,11 @@ import javax.net.ssl.SSLSocket;
  * server's TLS socket to the given cipher suites, set right after the protocols and before its handshake, so that
  * a test can show that a client refuses a server offering only pruned suites. The other two {@code start} methods
  * leave the suites as the context enables them, exactly as before.
+ *
+ * <p><b>Selected version (U-071, Amendment A8).</b> {@link #startSelecting(Mode, String)} runs no TLS provider: it
+ * reads the client's first message and answers with a ServerHello that selects the given old version, as a server
+ * that speaks nothing newer does. It then reports the client's answer, {@link #REFUSED_VERSION} for the alert
+ * "protocol_version". It replaces a provider's server limited to TLS 1.0 or 1.1, which Conscrypt 2.8.0 cannot be.
  *
  * <p><b>Why it always wraps a plain socket.</b> The server always wraps an accepted plain socket and passes
  * the loopback address string as the peer host, because Conscrypt's server engine otherwise reflects into
@@ -78,6 +85,9 @@ public final class LoopbackTlsTestServer implements AutoCloseable {
     /** The one data byte the server writes after the handshake. */
     public static final int PAYLOAD = 0x2A;
 
+    /** The outcome of {@link #startSelecting}: the client sent the alert protocol_version (70). */
+    public static final String REFUSED_VERSION = "ALERT:70";
+
     /** The greeting line (without its line end) written in {@link Mode#STARTTLS}. */
     public static final String GREETING = "* OK U-063 loopback test server";
 
@@ -89,13 +99,17 @@ public final class LoopbackTlsTestServer implements AutoCloseable {
     private LoopbackTlsTestServer(final Mode mode, final SSLContext serverContext,
                                   final String[] serverProtocols, final String[] serverSuites)
             throws IOException {
+        this(server -> server.serve(mode, serverContext, serverProtocols, serverSuites));
+    }
+
+    private LoopbackTlsTestServer(final Function<LoopbackTlsTestServer, String> task) throws IOException {
         this.serverSocket = bindPlainLoopback();
         this.executor = Executors.newSingleThreadExecutor(runnable -> {
             Thread thread = new Thread(runnable, "u063-loopback-test-server");
             thread.setDaemon(true);
             return thread;
         });
-        this.outcome = executor.submit(() -> serve(mode, serverContext, serverProtocols, serverSuites));
+        this.outcome = executor.submit(() -> task.apply(this));
     }
 
     /**
@@ -133,6 +147,62 @@ public final class LoopbackTlsTestServer implements AutoCloseable {
             throw new IllegalArgumentException("serverSuites must name at least one cipher suite");
         }
         return new LoopbackTlsTestServer(mode, serverContext, serverProtocols.clone(), serverSuites.clone());
+    }
+
+    /**
+     * Starts a server that selects {@code protocol} ({@code TLSv1} or {@code TLSv1.1}) whatever the client offers,
+     * and reports how the client answers. The caller must {@link #close()} it.
+     */
+    public static LoopbackTlsTestServer startSelecting(Mode mode, String protocol) throws IOException {
+        if (!"TLSv1".equals(protocol) && !"TLSv1.1".equals(protocol)) {
+            throw new IllegalArgumentException("only TLSv1 and TLSv1.1: " + protocol);
+        }
+        return new LoopbackTlsTestServer(server -> server.selectVersion(mode, "TLSv1".equals(protocol) ? 1 : 2));
+    }
+
+    /** One ServerHello with version 3.{@code minor} (RFC 4346 section 7.4.1.3); then the type of the answer. */
+    private String selectVersion(Mode mode, int minor) {
+        try {
+            Socket plain = serverSocket.accept();
+            accepted = plain;
+            plain.setSoTimeout(TIMEOUT_MILLIS / 2);
+            OutputStream out = plain.getOutputStream();
+            if (mode == Mode.STARTTLS) {
+                out.write((GREETING + "\r\n").getBytes(StandardCharsets.US_ASCII));
+                out.flush();
+            }
+            DataInputStream in = new DataInputStream(plain.getInputStream());
+            byte[] hello = readRecord(in, 22);
+            int suites = 39 + (hello[38] & 0xff);   // type, length, version, random, session id
+            int length = (hello[suites] & 0xff) << 8 | hello[suites + 1] & 0xff;
+            byte[] answer = new byte[47];
+            byte[] head = {22, 3, (byte) minor, 0, 42, 2, 0, 0, 38, 3, (byte) minor};
+            System.arraycopy(head, 0, answer, 0, head.length);
+            for (int i = suites + 2; i < suites + 2 + length; i += 2) {
+                if ((hello[i] & 0xff) == 0xc0) {    // the last ECDHE suite the client offered
+                    answer[44] = hello[i];
+                    answer[45] = hello[i + 1];
+                }
+            }
+            out.write(answer);
+            out.flush();
+            byte[] alert = readRecord(in, 21);
+            return "ALERT:" + (alert[1] & 0xff);
+        } catch (Throwable e) {
+            return "FAILED:" + e.getClass().getName();
+        }
+    }
+
+    /** Reads one TLS record and requires its content type. */
+    private static byte[] readRecord(DataInputStream in, int type) throws IOException {
+        int actual = in.readUnsignedByte();
+        in.readUnsignedShort();
+        byte[] body = new byte[in.readUnsignedShort()];
+        in.readFully(body);
+        if (actual != type) {
+            throw new IOException("record type " + actual + " instead of " + type);
+        }
+        return body;
     }
 
     private String serve(Mode mode, SSLContext serverContext, String[] serverProtocols, String[] serverSuites) {
