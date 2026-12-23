@@ -48,7 +48,8 @@ pipeline: ''
 domain: modernization
 requirement_source: authored
 alignment_audit: passed
-updated_at: '2026-12-23T07:32:19.343Z'
+updated_at: '2026-12-23T08:22:25.072Z'
+current_build_phase: implementation
 ---
 
 # U-072: Raise compileSdkVersion to 37 (Build Only)
@@ -272,6 +273,13 @@ None is created or revised by this story, and none is changed by a compile-level
 - **Concern 6 (AC-7 (a), SC-3):** the vendors' pages are cited as read on 2026-11-21, with that date stated; the resolved Robolectric jar is the proof for the supported range.
 - **Concerns 7 and 8:** accepted as proposed (the one-attribute cut if lint writes a machine path into the baseline, tested against lint's own comparison; the gates also run `clean` and the report task, every run carries the cache flags and switches the SDK's automatic download off, and the parity run starts with `clean`).
 - **Concerns 9 and 11:** recorded. **Concern 10:** the first hosted CI run will probably stop at dependency verification, because the verification file lists the Android Gradle Plugin's `aapt2` for Windows only and a Linux runner needs the Linux file (inferred, not tested; older than this story): it belongs to the owner's item on the first hosted run, before a pull request is opened.
+
+**Orchestrator rulings after the plan gates (2026-12-23; rulings 161 and 163; decision appendix, Record 53).** The plan has Amendment A1 (18 Gradle runs in three sessions).
+
+- **AC-9, for QA (ruling 163):** the criterion names `--continue` for the local CI-parity run. The run is made **without** it, from a clean tree, for both commands of the workflow, because the hosted workflow has no such flag and the previous story's hand-over asks for exactly that proof (that the job gets past `lint` to the coverage step). If something is red, one more run with the flag follows, so that every task's result is on record. AC-9 is read that way.
+- **AC-6, the baseline's paths (ruling 161):** if lint writes a path under the Gradle user home with a hashed transform folder into a baseline entry, it is treated like a machine path: that one attribute is cut, provided lint's own comparison still matches the entry afterwards; if it does not, the developer stops and reports. The cut must be repeated if the baseline is regenerated while that entry still exists.
+- **The probe at Robolectric SDK 37 (AC-8):** of the 881 cases at the story's planning, 610 follow the default level, 252 are pinned to a level and 19 use no Android level; the record speaks only of the cases that ran at 37, and it is always written, with `result=run` or `result=not-run` and the reason. The probe's copy uses one download host, so that a refusal by the repository is visible and ends the session (rulings 136 and 138); no second host is used.
+- **Hand-over to story U-073** (the lint cure: the two version checks set to `informational` and their baseline entries removed) must also name `sdlc/artifacts/engagement/code-location.md:82`, which that cure makes untrue again.
 
 ## Review Findings
 <!-- Summarized from workspace artifacts -->

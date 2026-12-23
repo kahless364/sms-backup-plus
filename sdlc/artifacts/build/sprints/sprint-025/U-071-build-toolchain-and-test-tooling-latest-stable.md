@@ -1,6 +1,6 @@
 ---
 type: story
-status: in-progress
+status: review
 sprint: '025'
 artifact_type: user-story
 priority: high
@@ -57,8 +57,8 @@ pipeline: ''
 domain: modernization
 requirement_source: authored
 alignment_audit: passed
-updated_at: '2026-12-23T08:08:49.600Z'
-current_build_phase: implementation
+updated_at: '2026-12-23T08:13:05.458Z'
+current_build_phase: validation
 ---
 
 # U-071: Move the Build Toolchain, the Test Tooling and the CI Action Versions to the Latest Stable Release of Each
@@ -452,6 +452,16 @@ Risks (design Risks 3, 5, 6, 7, 8, 9, 10, 12, 13): (1) the Gradle/AGP/Kotlin set
 - **AC-24:** I14 consists of two commits, I14 (documents, final gates and checks) and I14b (the complete verification pass), as I7 consists of I7a and I7.
 - **Hand-overs:** the Mockito self-attach debt goes to story U-073 (the plan's H-15; it is older than this story: the same warning is in the reports of Mockito 5.18.0). To story U-072 (H-6): hosted CI has not run on the new toolchain; when it does, the workflow's first command is expected to fail at `lint` with the same 33 errors as locally and, having no `--continue`, to stop before the coverage step; and, until I14b is committed, a hosted run on a cold cache would stop even earlier, at dependency verification. The launch check on the virtual device (IC-4) is the orchestrator's after the last commit; it is evidence, not a criterion (AC-24).
 - **Open for an owner (plan-review observations, outside AC-16):** `DEVELOPMENT.md` is out of date in more places than this story corrects (JDK 17, AGP 8.x, SDK 29, Build Tools 29.0.2), and no document explains dependency verification or how to add a dependency without a forced refresh; `code-location.md:82` says `:app:lintDebug` fails, which story U-072 makes untrue.
+
+**Amendments A10 and A11 (2026-12-23, after I14 and after the code and security reviews): plan review PASS.** Decision appendix, Records 52 and 53 (rulings 158 and 160). I14 is committed (`d39a5592`). Before the complete pass a commit "I14 fix" corrects, by comments only, statements that this story itself made untrue. How the criteria are read:
+
+- **AC-16 (b):** Besides the comments the plan named, the notes on `compat` and `receiver` in the JaCoCo rules are corrected (ruling 158): what U-060 measured is kept as history, and what is true since AGP 9.5.2 is stated with its figures. That the unit-test manifest is the reason two class-declaration lines run again is marked as inferred.
+- **AC-20 (a):** No floor is changed. The diff shows two `minimum` lines (0.20 and 0.50) because their trailing comments were corrected; the values are the same on both sides.
+- **AC-23:** Besides the six test files of Amendment A8, two more differ, each in one comment: `DefaultTrustedSocketFactoryJdkProviderTest.java` and `EnrollmentDialogThemeTest.java`. Six test files carry comment-only corrections in the commit "I14 fix" (ruling 160): comments that Amendment A8, the new TLS provider or the new Android plugin had made untrue. No character of code changed; `I14-fix-checks.txt` shows it, and lists the blobs.
+- **AC-24:** I14 consists of three commits: I14 (documents, final gates and checks), I14 fix (four coverage notes and eleven test comments, comments only, rulings 158 and 160) and I14b (the complete verification pass).
+- **How far "nothing else is untrue" goes:** the planner searched 254 files (every file under `app/src/test` and all Java and Kotlin under `app/src/main`) with seven stated patterns and read every hit; the plan review repeated the search and looked for nine further premises. Not searched: the vendored module, resources, and text inside code strings. No comment under `app/src/main` was made untrue by this story.
+- **The reviews' findings that stay open after this story** are hand-overs in the plan's section 8 (H-6 and H-14 as corrected, H-16 to H-21): the first hosted CI run stops at dependency verification for want of the Linux `aapt2` entry and then at `lint`; the device check of the TLS floor is reworded (on an Android 11 virtual device, the enabled protocols on sockets from both factories, with the platform-default control in the same run; the system image is installed); the Hilt component's lost fast-init form has a likely cause named by the code review (an eagerly configured compile task in `app/build.gradle`), not confirmed by a build, and becomes a bug with a story of its own; eight Gradle assignments stop working in Gradle 10; `auto-service` is an unused test processor; outdated documents and comments older than this story are listed for a documents item.
+- **The independent comparison of the added checksums (security review SR-1; the owner's rule of 2026-12-22, Record 26):** made by the orchestrator after I14b for every entry added since the start commit, against the value the serving repository publishes, and recorded in `evidence/I14b-published-checksums.txt`. It comes after the entries were added, which deviates from the letter of that rule; the owner is told. A mismatch goes to the owner, and the story does not close on it.
 
 ## Review Findings
 <!-- Summarized from workspace artifacts -->

@@ -7,7 +7,7 @@ verdict: "PASS"
 agent: "Solution Architect"
 timestamp: "2026-11-21T16:01:49Z"   # iteration 3; Amendment A1 written 2026-11-21 (ruling 64)
 iteration: 3
-amendment: "A9"   # A1 (ruling 64), A2 (ruling 65), A3 (2026-12-22, after the pause), A4 to A8 (2026-12-22, during implementation), A9 (2026-12-23, before I14)
+amendment: "A11"   # A11 (2026-12-23, after the reviews, before the fix commit; with correction 1); A10 (2026-12-23, before I14b); A1 (ruling 64), A2 (ruling 65), A3 (2026-12-22, after the pause), A4 to A8 (2026-12-22, during implementation), A9 (2026-12-23, before I14)
 base_commit: "7c5e6073ebd4ddd2d9e737ded20e7c134b2fb97f"   # PLAN_HEAD of iteration 1 (U-068 S1-I6); iterations 2 and 3 re-read at 9aa6b76c and 0c99149e (build paths unchanged); the start commit is read at I0, after U-068, U-069, U-070, U-074 and the BUG-029 fix story are done
 contracts_verified:
   - CNTR-MODERNIZATION-001
@@ -508,6 +508,7 @@ option classes gain two unrelated options. The generated component is compiled b
 Kotlin or to KSP's mode. **So the default did not change, and why the form did is not established.** Not examined: whether the task
 received the option at I4, and most of the 52 classes that differ in the three generator packages compared. The supplement's Q-7 (issue 5203)
 speaks of a regression in 2.60 fixed in 2.60.1. No acceptance criterion, requirement, design or contract names the form.
+**Corrected on 2026-12-23 (A11.6):** "by the same filter" is wrong. 2.59.2 also writes the option into the task itself; 2.60.1 does not. That is the likely cause (H-17).
 
 **Every place that repeats or resumes a Gradle run** (A6 correction). Only WPF carries the refresh, so none of the others can
 send it.
@@ -1621,6 +1622,460 @@ Yes, all of it but one point; the end of I14b says which. The pass needs three t
 - **A9-R1:** I14 as two commits, with the readings of AC-17 (b) and AC-24. It costs one more full gate. Without it: one commit at the very end, and a refused pass leaves the finished
   documents uncommitted.
 - **A9-R2:** the owner of H-15. Proposed: U-073, as H-7 has it.
+
+## Amendment A10 (2026-12-23, before I14b; ruling 158)
+
+I14 is committed (`d39a5592`). Four coverage notes in `app/build.gradle` state a premise that this story's upgrade made false; ruling 158 puts them under
+AC-16 (b). They are corrected by comments only, in a commit of their own, **I14-fix**, before I14b.
+
+### A10.1 The facts
+
+| Statement | Source |
+|-----------|--------|
+| At U-060 (AGP 9, first release) the unit-test manifest held none of the app's components, and three class-declaration lines were no longer run: `BackupBroadcastReceiver.java:38`, `PackageReplacedReceiver.java:15`, `MmsReceiver.java:7`. `receiver` 31 to 29 of 58, `compat` 17 to 16 of 73 | `sprint-017/U-060/implementation-log.md:185-186` |
+| `receiver` 29 to 39 of 58: **the new test** `BackupBroadcastReceiverTest` of U-068, not the manifest | `sprint-024/U-068/implementation-log.md:50`, `:70` |
+| `compat` 16 of 73 to 18 of 71: U-068 again (branches below API 24 removed, two lines more covered) | the same, `:122`, `:152` |
+| At this story's start: `compat` 18/71, `receiver` 39/58 | `evidence/I0-coverage.txt` |
+| At I3 (AGP 9.5.2), and not at I2: `MmsReceiver.java:7` and `PackageReplacedReceiver.java:15` run again; `compat` 19/71, `receiver` 40/58 | `evidence/I3-compare.txt:54-57`, `I2-coverage.txt`, `I3-coverage.txt` |
+| Since I3's build the unit-test manifest holds the app's six receivers | `evidence/I3-unit-test-manifest.txt` |
+| Now: `compat` 19/71 (0.2676, floor 0.20, 4 to spare), `receiver` 40/58 (0.6897, floor 0.50, 11 to spare) | `evidence/I14-coverage.txt` |
+
+**Not established:** that the manifest is the reason for the two lines at I3. It is inferred (ruling 131): I2's manifest was gone and was not compared.
+
+**Every comment of both build files was read again for premises, not for version strings.** No fifth place was found that this upgrade made false. Left as they are:
+notes that are dated measurements (rule 4's "Kotlin 2.3 code generation", rule 9's "2/29", now 3/29 since I4), and three that were untrue before this story, listed in H-16.
+That AGP 9.5 still refuses `proguard-android.txt` (the note above `minifyEnabled`) was not checked again.
+
+### A10.2 The edit
+
+`app/build.gradle` only; comments and trailing comments only; no floor, no `TODO` and no other line. Blob `5ec57e1554f6bc7bef52d196993fd1b4f17521f6` before,
+`38384de434ed5958e4ac6425f44134cd1106d205` after; numstat `12	9`. E14.16 (`:470-471`), E14.17 (`:478`), E14.18 (`:523-527`), E14.19 (`:534`):
+```diff
+@@ -470,2 +470,3 @@
+-        // U-060 re-measured: 21.9% (16/73) - MmsReceiver's class-declaration line is no longer executed because
+-        // AGP 9 gives Robolectric a unit-test manifest without the app's components (see receiver rule below).
++        // U-060 measured 21.9% (16/73): MmsReceiver's class-declaration line was not executed, because Robolectric then got
++        // a unit-test manifest without the app's components (see receiver rule below). U-068 brought 18/71.
++        // U-071 measured 26.8% (19/71), 4 lines to spare: that line runs again since AGP 9.5.2 (see receiver rule below).
+@@ -478 +479 @@
+-                minimum = 0.20 // MEASURED 23.3%; U-060: 21.9% (16/73) — TODO: raise to 70%
++                minimum = 0.20 // MEASURED 23.3%; U-060: 21.9% (16/73); U-071: 26.8% (19/71) — TODO: raise to 70%
+@@ -523,5 +524,7 @@
+-        // U-060 re-measured: exactly 50.0% (29/58) = ZERO HEADROOM against the 0.50 floor. Cause (not JaCoCo counting):
+-        // AGP 9 gives Robolectric the processDebugUnitTestManifest manifest, which has none of the app's components, so
+-        // Robolectric no longer instantiates manifest receivers at test setup and the class-declaration lines of
+-        // BackupBroadcastReceiver (:38) and PackageReplacedReceiver (:15) (and compat/MmsReceiver :7) are uncovered.
+-        // Follow-up: add a BackupBroadcastReceiver test (also covers the opt-in gate) and/or fix the unit-test manifest.
++        // U-060 measured exactly 50.0% (29/58), no line to spare. Cause (not JaCoCo counting): the AGP 9 release of that
++        // story gave Robolectric a processDebugUnitTestManifest manifest without the app's components, so Robolectric did not
++        // instantiate manifest receivers at test setup, and the class-declaration lines of BackupBroadcastReceiver (:38),
++        // PackageReplacedReceiver (:15) and compat/MmsReceiver (:7) were uncovered.
++        // U-068 added BackupBroadcastReceiverTest (also covers the opt-in gate): 67.2% (39/58).
++        // U-071 measured 69.0% (40/58), 11 lines to spare: with AGP 9.5.2 that manifest holds the app's six receivers, and the
++        // lines of PackageReplacedReceiver and MmsReceiver run again (that the manifest is the reason is inferred).
+@@ -534 +537 @@
+-                minimum = 0.50 // MEASURED 53.4%; U-060: 50.0% (29/58), zero headroom — TODO: raise to 70%
++                minimum = 0.50 // MEASURED 53.4%; U-060: 50.0% (29/58); U-071: 69.0% (40/58) — TODO: raise to 70%
+```
+
+### A10.3 I14-fix, step by step (**replaced by A11.3**, 2026-12-23; not to be followed)
+
+In the session of I14b, before its step a, or in one of its own; it needs neither the network nor 15:08:35Z.
+1. 4.R; `net "$(lastrun)"` (`I14-deps-test.log`); `git hash-object app/build.gradle` equals "before".
+2. The four edits with the Edit tool; the blob equals "after".
+3. **Proof that only comments changed**, into `$E/I14-fix-checks.txt` (the script goes into `$WORK/strip.py`, run from the repository root):
+   ```python
+   import re, subprocess, sys
+   strip = lambda t: [l.rstrip() for l in re.sub(r'''("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|//[^\n]*''', lambda m: m[1] or '', t.replace('\r\n', '\n')).split('\n') if l.strip()]
+   old = subprocess.run(['git', 'show', 'HEAD:app/build.gradle'], capture_output=True).stdout.decode('utf-8'); new = open('app/build.gradle', encoding='utf-8').read()
+   a, b = strip(old), strip(new); print(f'code-lines {len(a)} {len(b)} equal-without-comments={a == b} text-changed={old != new}'); sys.exit(0 if a == b and old != new else 1)
+   ```
+   → `code-lines 330 330 equal-without-comments=True text-changed=True`, exit 0; `git diff --numstat HEAD -- app/build.gradle` → `12	9`; `git status --porcelain -- app k9mail-vendored build.gradle gradle` shows
+   `app/build.gradle` alone; `cov_floors.py app/build.gradle $WORK/I14-jacoco.xml` equals `I14-coverage.txt` (18 rules).
+4. **One short run:** `./gradlew --console=plain :app:jacocoTestCoverageVerification > $WORK/logs/I14-fix-ci-coverage.log 2>&1; echo "exit=$?" >> …` → `exit=0`, `net=ok`; sanitised with **G** to
+   `$E/I14-fix-gate.txt`. It is the CI workflow's second command (12 s at I13). Gradle reads the changed script and the task that holds the changed rules; the tests may be
+   up to date.
+5. Log entry; the commit by CM's steps (names with `I14-fix`): `U-071 S2-I14 fix: coverage notes state what is true since AGP 9.5.2` (row D91's form); files: `app/build.gradle`; LOG;
+   `$W/evidence/I14-fix-checks.txt`; `$W/evidence/I14-fix-gate.txt` (4 files).
+
+A check that does not match: `rs app/build.gradle`, stop and report (D89).
+
+**What proves this commit:** steps 3 and 4. The code is I14's, line for line, and G(14) proved that code. It does not depend on I14b: if the pass is refused, the commit
+stands. If the pass runs, G(14b) runs the full gate on it again.
+
+### A10.4 Consequences
+
+- **Commits: 17, not 16.** 15 are on the branch today (I1 to I13, I7a, I14), I14-fix is the 16th, I14b the 17th. I14b step i therefore expects **16** subjects, the hand-off list
+  after it 17.
+- **I14b runs on the clean tree of I14-fix.** `LAST` in 4.R is its commit. IC-4's "last commit" stays I14b.
+- **Step 7 (vii) in I14b step i would stop falsely:** it lists every changed line that begins with `minimum`, so it now prints four. Expected there: exactly the four lines of E14.17 and E14.19,
+  and with the comments cut off
+  `git diff $START -- app/build.gradle | grep -E '^[-+] *(minimum|limit|value|includes|excludes)' | sed -E 's#^[-+] *##; s# *//.*##' | LC_ALL=C sort | uniq -c`
+  → `2 minimum = 0.20` and `2 minimum = 0.50`, nothing else: each value on both sides.
+- **Nothing else changes:** `final_check.py` names no commit and no blob of a build file; AC-22's searches, the sweep and the list of allowed files give the same. The rules of `app/build.gradle`
+  from `:478` on move by one line, from `:534` on by three.
+- **AC-24, for the story's note** (in place of the A9 sentence): "I14 consists of three commits: I14 (documents, final gates and checks), I14 fix (four coverage notes, comments only, ruling 158) and I14b
+  (the complete verification pass)."
+- **AC-20 (a), for the story's note:** "No floor is changed. The diff shows two `minimum` lines (0.20 and 0.50) because their trailing comments were corrected; the values are the same on both sides."
+- **AC-16 (b), for the story's note:** "Besides the comments the plan named, the notes on `compat` and `receiver` in the JaCoCo rules are corrected (ruling 158): what U-060 measured is kept as history, and what is
+  true since AGP 9.5.2 is stated with its figures."
+- **Runs:** 96 made. To come: a resume VER, the short run of I14-fix, three of I14b: **101** expected over twelve sessions; one VER and one session more if I14-fix and I14b are apart.
+
+### A10.5 Self-test (ruling 73), on a copy of HEAD's file
+
+| # | Case | Result |
+|---|------|--------|
+| 1 | The four old texts | once each |
+| 2 | Blob after; numstat; the comparison without comments | `38384de4…`; `12 9`; 330 and 330 lines, equal, exit 0 |
+| 3 | The same comparison with a floor changed to 0.19; with a line of new text left without its `//` | not equal, exit 1, twice |
+| 4 | Step 7 (vii) against `<start>`, as planned and as changed | four lines where none was expected; `2 minimum = 0.20`, `2 minimum = 0.50` |
+| 5 | The AC-16 sweep and the pre-release search on the new file | no hit; the four known lines |
+| 6 | `cov_floors.py` with the new file and I14's report | equal to `I14-coverage.txt` |
+
+**Not run:** the short Gradle run.
+
+## Amendment A11 (2026-12-23, after the reviews, before the fix commit)
+
+The code review (R-1 to R-12) and the security review (SR-1 to SR-11) are in. Ruling 160: comments in the test files that this story's own change (Amendment A8) made untrue are
+corrected in I14-fix too; AC-23's exception gains these comment-only edits by blob. A11 extends I14-fix, **replaces A10.3**, and corrects hand-overs. A10.2's four edits
+stand. I0 to I14 and 4.M are untouched.
+
+**A11, correction 1 (2026-12-23, after the plan-review re-check: B-15, O-62 to O-66).** The first walk covered seven files and missed two comments. Ruling 160 is extended: a comment in **any** test file whose
+premise this story made false is corrected in the fix commit, comment-only, by blob. All test and main sources are now searched (A11.9). C9 to C11 are new; the patch, blobs, file list, subject and sentences below are the corrected ones.
+
+### A11.1 The test comments: eleven edits in six files
+
+| Edit | File (line at HEAD) | Why | Finding |
+|------|---------------------|-----|---------|
+| C1 | `DefaultTrustedSocketFactoryHandshakeTest.java:127` | The class also installs the test provider JVM-wide for a moment | R-4 |
+| C2 | the same, `:320-322` | "the same handshake completes" cannot happen since I7a | R-3 |
+| C3 | `PinnedCertificateSocketFactoryCreateSocketTest.java:124` | "None is changed": as C1; here six tests do it | R-4 |
+| C4 | the same, `:274` | as C2 | R-3 |
+| C5 | `DefaultTrustedSocketFactoryJdkProviderTest.java:53-55` | Conscrypt 2.8.0 supports neither TLS 1.0 nor 1.1. **A seventh test file, comment-only** | R-5 |
+| C6 | `OldVersionTestTlsProvider.java:73` | The last assertion looks redundant and is not | R-10, SR-6 |
+| C7, C8 | `LoopbackTlsTestServer.java:38-39`, `:245-246` | Two places list the outcomes of `awaitOutcome()` without `ALERT:<number>`, which I7a added | found in the walk |
+| C9, C10 | the same, `:30`, `:56` | "in both modes, wraps", "always wraps": `startSelecting` (I7a) wraps nothing | B-15 (a) |
+| C11 | `EnrollmentDialogThemeTest.java:116-117` | "the AGP 9 unit-test manifest declares no app components and no application theme": since I3 it holds the six receivers. **The eighth test file, comment-only** | B-15 (b) |
+
+**What the evidence shows for C11:** `I3-unit-test-manifest.txt` counts the six receivers, one each. It says nothing about activities or an application theme, and no other evidence file does; so the new text claims nothing about the
+manifest's contents. The sentence that stays is true by the code: `ThemeActivity.onCreate()` calls `setTheme(new Preferences(this).getAppTheme())`, and `HostActivity` is a class of the test, named in no manifest of the sources.
+
+**The first walk** went through the six files of I7a and the JDK-provider class; what was searched since then, and how, is in A11.9. Checked and true: "18 default suites" holds (measured: 18 with Conscrypt 2.5.2 and with 2.8.0); "keys
+sandboxes on looper mode but not on Conscrypt mode" holds for 4.18.1 as far as the names in its `SandboxManager` classes show, and `:60` keeps its version (Scope Concern 4).
+`DefaultTrustedSocketFactoryHardeningTest.java` and `TlsTestFixtures.java` keep their blobs.
+
+`a11.patch` (written into `$WORK/` with the Write tool, then `git apply --check $WORK/a11.patch && git apply $WORK/a11.patch`):
+```diff
+diff --git a/app/src/test/java/com/zegoggles/smssync/activity/fragments/EnrollmentDialogThemeTest.java b/app/src/test/java/com/zegoggles/smssync/activity/fragments/EnrollmentDialogThemeTest.java
+index 7255151..e95edf8 100644
+--- a/app/src/test/java/com/zegoggles/smssync/activity/fragments/EnrollmentDialogThemeTest.java
++++ b/app/src/test/java/com/zegoggles/smssync/activity/fragments/EnrollmentDialogThemeTest.java
+@@ -115,4 +115,3 @@ public class EnrollmentDialogThemeTest {
+         // The AppCompat theme comes from ThemeActivity.onCreate(), which calls
+-        // setTheme(new Preferences(this).getAppTheme()), not from the manifest: the AGP 9
+-        // unit-test manifest declares no app components and no application theme.
++        // setTheme(new Preferences(this).getAppTheme()), not from the manifest.
+         HostActivity activity = Robolectric.buildActivity(HostActivity.class).create().get();
+diff --git a/app/src/test/java/com/zegoggles/smssync/mail/PinnedCertificateSocketFactoryCreateSocketTest.java b/app/src/test/java/com/zegoggles/smssync/mail/PinnedCertificateSocketFactoryCreateSocketTest.java
+index 2b205a8..1cea4c5 100644
+--- a/app/src/test/java/com/zegoggles/smssync/mail/PinnedCertificateSocketFactoryCreateSocketTest.java
++++ b/app/src/test/java/com/zegoggles/smssync/mail/PinnedCertificateSocketFactoryCreateSocketTest.java
+@@ -123,3 +123,5 @@ import static org.junit.Assert.fail;
+  *
+- * <p><b>Global state.</b> None is changed. The pinned factory builds its own trust manager, so the vendored
++ * <p><b>Global state.</b> In both AC-18 tests and the four old-version refusal tests
++ * {@link OldVersionTestTlsProvider} is the JVM's first security provider for a moment; it is removed in a finally
++ * block. Nothing else is changed. The pinned factory builds its own trust manager, so the vendored
+  * default trust manager is neither read nor replaced here, and no host-name verifier is installed. The
+@@ -273,3 +275,7 @@ public class PinnedCertificateSocketFactoryCreateSocketTest {
+ 
+-    /** U-065 AC-8 (b), implicit TLS, TLS 1.1. Control: M-P1/M-P8 and M-P2 make it complete. */
++    /**
++     * U-065 AC-8 (b), implicit TLS, TLS 1.1. A removed floor (M-P1/M-P8) or pinned protocol handling (M-P2) is noticed
++     * by the check on the enabled lists, which runs first. The handshake cannot show it: since U-071 this server never
++     * completes one, and under Conscrypt 2.8.0 the alert protocol_version is the provider's own.
++     */
+     @Test
+diff --git a/app/src/test/java/com/zegoggles/smssync/mail/ssl/DefaultTrustedSocketFactoryHandshakeTest.java b/app/src/test/java/com/zegoggles/smssync/mail/ssl/DefaultTrustedSocketFactoryHandshakeTest.java
+index a2f2662..74e2599 100644
+--- a/app/src/test/java/com/zegoggles/smssync/mail/ssl/DefaultTrustedSocketFactoryHandshakeTest.java
++++ b/app/src/test/java/com/zegoggles/smssync/mail/ssl/DefaultTrustedSocketFactoryHandshakeTest.java
+@@ -126,3 +126,5 @@ import static org.junit.Assert.fail;
+  *
+- * <p><b>Global state.</b> The only JVM-wide state this class touches is the private static default trust
++ * <p><b>Global state.</b> This class touches two pieces of JVM-wide state. In the four old-version refusal tests
++ * {@link OldVersionTestTlsProvider} is the JVM's first security provider for a moment; it is removed in a finally
++ * block before the test's server starts. The other piece is the private static default trust
+  * manager of the vendored {@code TrustManagerFactory}. The before-method replaces it with a validating
+@@ -319,5 +321,6 @@ public class DefaultTrustedSocketFactoryHandshakeTest {
+     /**
+-     * U-065 AC-8 (b), implicit TLS: against a server limited to TLS 1.1 the client's handshake throws an
+-     * SSLException that is not a certificate rejection, and the server does not report OK. Control: with
+-     * the floor removed (M-P1/M-P8) the same handshake completes (U-065 probe and mutation log).
++     * U-065 AC-8 (b), implicit TLS: against a server that selects TLS 1.1 the client's handshake throws an
++     * SSLException that is not a certificate rejection, and answers with the alert protocol_version. A removed floor
++     * (M-P1/M-P8) is noticed by the check on the enabled lists, which runs first. The handshake cannot show it: since
++     * U-071 this server never completes one, and under Conscrypt 2.8.0 the alert is the provider's own.
+      */
+diff --git a/app/src/test/java/com/zegoggles/smssync/mail/ssl/DefaultTrustedSocketFactoryJdkProviderTest.java b/app/src/test/java/com/zegoggles/smssync/mail/ssl/DefaultTrustedSocketFactoryJdkProviderTest.java
+index f120808..5b578be 100644
+--- a/app/src/test/java/com/zegoggles/smssync/mail/ssl/DefaultTrustedSocketFactoryJdkProviderTest.java
++++ b/app/src/test/java/com/zegoggles/smssync/mail/ssl/DefaultTrustedSocketFactoryJdkProviderTest.java
+@@ -52,5 +52,7 @@ import static org.robolectric.annotation.LooperMode.Mode.LEGACY;
+  * protocols equal its enabled protocols (so building the factory's protocol list from the
+- * supported list instead of the enabled list changes nothing). TLS 1.0 and 1.1 are enabled by the
+- * provider itself (so the factory's own part in enabling them cannot be told from the provider's).
+- * The JDK provider reports the server names, lists SSLv3, TLS 1.0 and TLS 1.1 as supported but
++ * supported list instead of the enabled list changes nothing). TLS 1.0 and 1.1: until U-071 the
++ * provider (Conscrypt 2.5.2) enabled them itself (so the factory's own part in enabling them could not
++ * be told from the provider's); since then (Conscrypt 2.8.0, with Robolectric 4.18.1) it supports
++ * neither, so nothing about them can be seen there. The class is still needed:
++ * the JDK provider reports the server names, lists SSLv3, TLS 1.0 and TLS 1.1 as supported but
+  * leaves the latter two off by default, so all three are observable. The product owner decided on
+diff --git a/app/src/test/java/com/zegoggles/smssync/mail/ssl/LoopbackTlsTestServer.java b/app/src/test/java/com/zegoggles/smssync/mail/ssl/LoopbackTlsTestServer.java
+index f1b24b0..5e42cb9 100644
+--- a/app/src/test/java/com/zegoggles/smssync/mail/ssl/LoopbackTlsTestServer.java
++++ b/app/src/test/java/com/zegoggles/smssync/mail/ssl/LoopbackTlsTestServer.java
+@@ -29,3 +29,4 @@ import javax.net.ssl.SSLSocket;
+  * It binds a plain listening socket on the loopback address (port 0, backlog 1), accepts one connection,
+- * and then, in both modes, wraps the accepted plain socket in a server-side TLS socket and handshakes:
++ * and then, in both modes of the {@code start} methods, wraps the accepted plain socket in a server-side TLS
++ * socket and handshakes ({@link #startSelecting} does not, see below):
+  * <ul>
+@@ -38,3 +39,4 @@ import javax.net.ssl.SSLSocket;
+  * throws: {@link #awaitOutcome()} returns {@code OK} or {@code FAILED:} followed by the exception class
+- * name, or {@code TIMEOUT} if the task did not finish within {@link #TIMEOUT_MILLIS}.
++ * name, or {@code TIMEOUT} if the task did not finish within {@link #TIMEOUT_MILLIS}; after
++ * {@link #startSelecting} it returns {@code ALERT:} followed by the alert's number instead of {@code OK}.
+  *
+@@ -55,3 +57,3 @@ import javax.net.ssl.SSLSocket;
+  *
+- * <p><b>Why it always wraps a plain socket.</b> The server always wraps an accepted plain socket and passes
++ * <p><b>Why {@code start} wraps a plain socket.</b> Its server always wraps an accepted plain socket and passes
+  * the loopback address string as the peer host, because Conscrypt's server engine otherwise reflects into
+@@ -245,3 +247,4 @@ public final class LoopbackTlsTestServer implements AutoCloseable {
+      * {@code FAILED:<exception class>}, or {@code TIMEOUT} if the task did not finish in time, or
+-     * {@code INTERRUPTED}. The value is meant to be asserted on, so a timeout is a visible failure.
++     * {@code INTERRUPTED}; after {@link #startSelecting}, {@code ALERT:<number>} instead of {@code OK}. The value
++     * is meant to be asserted on, so a timeout is a visible failure.
+      */
+diff --git a/app/src/test/java/com/zegoggles/smssync/mail/ssl/OldVersionTestTlsProvider.java b/app/src/test/java/com/zegoggles/smssync/mail/ssl/OldVersionTestTlsProvider.java
+index 76a23e4..9622e23 100644
+--- a/app/src/test/java/com/zegoggles/smssync/mail/ssl/OldVersionTestTlsProvider.java
++++ b/app/src/test/java/com/zegoggles/smssync/mail/ssl/OldVersionTestTlsProvider.java
+@@ -72,3 +72,5 @@ public final class OldVersionTestTlsProvider extends Provider {
+      * such a socket is checked too, because its static list comes from the provider present when its class was
+-     * initialised, which may not know the old versions at all.
++     * initialised, which may not know the old versions at all. That last check must not be dropped as redundant:
++     * under Conscrypt 2.8.0 the static list holds no old version even with the TLS 1.2 floor removed, so it is the
++     * only check here that notices a removed floor.
+      */
+```
+
+| File | Blob before | Blob after | Numstat |
+|------|-------------|------------|---------|
+| `app/build.gradle` (A10.2) | `5ec57e1554f6bc7bef52d196993fd1b4f17521f6` | `38384de434ed5958e4ac6425f44134cd1106d205` | `12 9` |
+| `PinnedCertificateSocketFactoryCreateSocketTest.java` | `2b205a89643861c1343418f93c0e93e6acbf63e4` | `1cea4c571799005776f0ae7241d9f93bbdb7c052` | `8 2` |
+| `DefaultTrustedSocketFactoryHandshakeTest.java` | `a2f2662cd124ba0b43ebad4af17ed203b89e6d47` | `74e25993a3d644613b034654da4f9494ab5575ca` | `7 4` |
+| `DefaultTrustedSocketFactoryJdkProviderTest.java` | `f120808628f19100d95fbe8086e66cfd47aca22e` | `5b578be2cdfb4bb585650f6f5cfb0cfc3b29e54a` | `5 3` |
+| `EnrollmentDialogThemeTest.java` | `7255151400f686ca8d69d3ba8fd9c0ab50566c17` | `e95edf88fd25cc83740dc62d6e0f64addc8eb835` | `1 2` |
+| `LoopbackTlsTestServer.java` | `f1b24b0d4ec7502b28ab9964b359aa96e6adc9a2` | `5e42cb96d6ab36d8db499068287fd907263869c3` | `7 4` |
+| `OldVersionTestTlsProvider.java` | `76a23e454cf7080b207440ee5631b88ee2103c6a` | `9622e2373e08714c0b72732a92a3eff6bef89b88` | `3 1` |
+
+### A11.2 The proof that only comments change
+
+`$TL/comments_only.py` (new, blob `d51a18058b06439f531703b6a71fd1697d8d3008`; replaces A10's `strip.py`). It cuts Java's three and Groovy's one comment form, leaves strings, text blocks and
+character literals alone, and compares the rest with HEAD line by line. An unchanged file is a stop as well.
+**What it lets through (O-62).** (1) *Blank lines and trailing spaces, added or removed.* Harmless: between Java or Groovy tokens they mean nothing, and none of the seven files has a text block, the one place where they would
+count; only line numbers in stack traces move. (2) *A Java Unicode escape inside a comment* (backslash and `u` with four digits): Java reads it before it recognises comments, so it can end the comment and become code. The patch has none; step 3 searches for it.
+```python
+import re, subprocess, sys
+def strip(t, java):
+    parts = [r'"""(?:\\.|[^\\])*?"""', r'"(?:\\.|[^"\\\n])*"', r"'(?:\\.|[^'\\\n])*'"] if java else [r'"(?:\\.|[^"\\\n])*"', r"'(?:\\.|[^'\\\n])*'"]
+    comment = r'//[^\n]*|/\*.*?\*/' if java else r'//[^\n]*'
+    t = re.sub('(' + '|'.join(parts) + ')|' + comment, lambda m: m[1] or ' ', t.replace('\r\n', '\n'), flags=re.S)
+    return [l.rstrip() for l in t.split('\n') if l.strip()]
+bad = 0
+for f in sys.argv[1:]:
+    old = subprocess.run(['git', 'show', 'HEAD:' + f], capture_output=True, check=True).stdout.decode('utf-8'); new = open(f, encoding='utf-8', newline='').read()
+    a, b = (strip(t, f.endswith('.java')) for t in (old, new)); ok = a == b and old.replace('\r\n', '\n') != new.replace('\r\n', '\n'); bad += not ok
+    print('OK  ' if ok else 'STOP', f'code-lines {len(a)} {len(b)}', f.rsplit('/', 1)[-1])
+print(f'comments-only-exit={1 if bad else 0}'); sys.exit(1 if bad else 0)
+```
+
+### A11.3 I14-fix, step by step (replaces A10.3)
+
+In I14b's session before its step a, or in one of its own. It needs no network and does not wait for 15:08:35Z.
+1. 4.R; `net "$(lastrun)"` (`I14-deps-test.log`); `base I14`; the seven blobs equal "before".
+2. A10.2's four edits; `a11.patch`; `comments_only.py`. The seven blobs equal "after"; `git status --porcelain -- app k9mail-vendored build.gradle gradle` lists these seven files alone.
+3. The proof:
+   ```bash
+   TP=app/src/test/java/com/zegoggles/smssync/mail
+   F="app/build.gradle app/src/test/java/com/zegoggles/smssync/activity/fragments/EnrollmentDialogThemeTest.java $TP/PinnedCertificateSocketFactoryCreateSocketTest.java $TP/ssl/DefaultTrustedSocketFactoryHandshakeTest.java $TP/ssl/DefaultTrustedSocketFactoryJdkProviderTest.java $TP/ssl/LoopbackTlsTestServer.java $TP/ssl/OldVersionTestTlsProvider.java"
+   { python -I -X utf8 $TL/comments_only.py $F; git diff --numstat HEAD -- $F; for f in $F; do echo "$(git hash-object $f) $f"; done
+     echo "unicode-escapes in-diff=$(git diff HEAD -- $F | grep -cF '\u') in-files=$(cat $F | grep -cF '\u')"; } > $E/I14-fix-checks.txt; cat $E/I14-fix-checks.txt
+   ```
+   → seven `OK` lines with 330, 115, 308, 335, 520, 211 and 215 code lines, equal on both sides; `comments-only-exit=0`; numstat and blobs of A11.1; `unicode-escapes in-diff=0 in-files=0`.
+4. **One run, the full gate:** G with the name `I14-fix` (`I14-fix-gates.log`), then EV-T with the prefix `I14-fix` (eight files), then
+   ```bash
+   { for f in cases.txt junit-totals.txt jacoco-classes.txt jacoco-packages.txt coverage.txt; do git -c core.autocrlf=false diff --no-index --quiet -- $E/I14-$f $E/I14-fix-$f; echo "$f vs I14 exit=$?"; done
+     python -I -X utf8 $TL/r8_check.py cov-diff $E/I14-jacoco-classes.txt $E/I14-fix-jacoco-classes.txt $WORK/I14-jacoco.xml $WORK/I14-fix-jacoco.xml; echo "cov-diff-exit=$?"
+     python -I -X utf8 $TL/inv_check.py bound $E/I0-coverage.txt $E/I14-fix-coverage.txt
+     sha256sum app/build/outputs/apk/debug/app-debug.apk; } >> $E/I14-fix-checks.txt
+   ```
+   → `exit=0`, `net=ok`, 881 tests, 0 failures, 2 skipped, `cov-diff-exit=0`, `bound-exit=0`; the five files `exit=0`. **Decide:** the gate, the case list, the totals, `cov-diff`, `bound`. If only
+   `activity`'s covered count moves inside ruling 142's bound, that is its known noise. The APK's hash is recorded (A11.4).
+5. **The extracts of R-9** (read-only; nothing is built):
+   ```bash
+   JP="$(command ls -d "/c/Program Files/Java/"jdk-25* | tail -n 1)/bin/javap.exe"; M=$(cygpath -m "$HOME")/.gradle/caches/modules-2/files-2.1
+   jar() { command ls $M/$1/$2/$3/*/$2-$3.jar | head -n 1; }
+   { echo "Hilt's generated component (generated sources kept in the work folder)"
+     for k in 3 4; do for v in debug release; do f=$WORK/i$k-out/hilt/component_sources/$v/com/zegoggles/smssync/DaggerApp_HiltComponents_SingletonC.java
+       echo "I$k $v lines=$(wc -l < $f) SwitchingProvider=$(grep -c SwitchingProvider $f) DoubleCheck.provider=$(grep -c DoubleCheck.provider $f) sha256=$(sha256sum $f | cut -d' ' -f1)"; done
+       grep -nE 'DoubleCheck\.provider|class SwitchingProvider' $f; done
+     for v in 2.59.2 2.60.1; do echo "options written into hiltJavaCompile by hilt-android-gradle-plugin $v"
+       c=$("$JP" -p -c -cp $(jar com.google.dagger hilt-android-gradle-plugin $v) dagger.hilt.android.plugin.HiltGradlePlugin 'dagger.hilt.android.plugin.HiltGradlePlugin$configureJavaCompileTask$1' 2>/dev/null)
+       echo "$c" | grep -oE 'String -(A|X|p)[^ ]*'; done
+     for v in 0.8.14 0.8.16; do echo "org.jacoco.core $v: start of Analyzer.analyzeClass; SyntheticClassFilter.class entries: $(python -I -m zipfile -l $(jar org.jacoco org.jacoco.core $v) | grep -c 'SyntheticClassFilter.class')"
+       "$JP" -p -c -cp $(jar org.jacoco org.jacoco.core $v) org.jacoco.core.analysis.Analyzer | sed -n '/private void analyzeClass(byte/,/^$/p' | head -n 22; done
+   } > $E/I14-fix-extracts.txt; echo "extracts=$(wc -l < $E/I14-fix-extracts.txt)"
+   ```
+   → `extracts=81`: `SwitchingProvider` 18 at I3 and 0 at I4, debug and release alike; `-Adagger.fastInit=enabled` in 2.59.2's list only; the `sipush 4096` test in 0.8.14 only,
+   `SyntheticClassFilter` 0 and 1. If a file or a cached jar is gone: leave the extract out, write "the two diagnoses rest on files no longer kept" into the log, and commit 18 files. Not a stop.
+6. Log entry, with A11.5's corrections word for word; step 8's scan on the new evidence; CM with the names `I14-fix`. **Subject:** `U-071 S2-I14 fix: coverage notes and test comments state what is true on the new toolchain`.
+   **19 files:** the seven of A11.1; LOG; `evidence/tools/comments_only.py`; `evidence/I14-fix-{checks.txt,extracts.txt,gates.txt,warnings.txt,junit-totals.txt,cases.txt,jacoco-packages.txt,jacoco-inventory.json,jacoco-classes.txt,coverage.txt}`.
+
+A blob, a proof line or a gate result that does not match: `rs` the seven files, stop and report (D89).
+
+**Why the full gate and not A10's short run (O-59).** Test sources change, so the commit must show by itself that they compile and pass. G starts with `clean`: nothing can be `UP-TO-DATE`, and
+`--rerun` is not needed. It is still one run, about 3.5 minutes. If the short command is ever used by itself, it needs `--rerun` after the task's name, and a log that says `UP-TO-DATE` shows only that the script was read.
+**What proves the commit if the pass is refused:** steps 3 and 4. It stands alone.
+
+### A11.4 Consequences
+
+- **Counts:** 17 commits and **101** runs, as in A10: the gate takes the short run's place. 4.9, section 7.
+- **Step 7 in I14b (step i):** (ii) 16 subjects, the fix's in the new form. (iv) under `app/src/test` **eight** files: I7a's six, `DefaultTrustedSocketFactoryJdkProviderTest.java` and `EnrollmentDialogThemeTest.java`. (v) prints **two** commit
+  ids, the fix's and I7a's. The eight blobs: the six "after" of A11.1, and unchanged `3886f8fbf3b2409e1efaf0a1058d40f6a547f552` (Hardening) and `42d7dcc3b5f4f24f088b13a06e2df7376a173a40` (fixtures).
+  (vii) as A10.4. D116 and the log's I7a blobs are history and stay.
+- **I14b step g** compares with I14, as written; the fix's figures are the same.
+- **IC-4 (O-60):** 10.1 is corrected. If the pass stays open, the last commit is I14-fix, and its own gate built the APK.
+- **APKs of the fix commit, expected:** debug **byte-identical** to I14's, `69c5d65fee73a6f88518e05fe0f6f399027ca00b2530928cdb84eaebf4682b1f`: it was the same at I6, I7, I12 and I14, across a test-only
+  commit too, and comments and tests are not packaged. Release: another hash each time at the same size. Likely cause, not proven: only the release APK holds `META-INF/version-control-info.textproto`, which names the commit (SR-11).
+- **D119 (R-11): consistent as it stands.** It already allows further `.pom` and `.module` entries and asks for their origin. Read with it: an added metadata entry may belong to a component **older** than this
+  story (282 POMs were not in the cache when `cold_meta.py` looked); that is no stop if step e names the component that asks for it. **To name it means to quote the line (O-64):** the cached POM (or `.module`) by its coordinates, and in it the parent, import or
+  dependency line that holds the added file's group, name and version. If no such line is found, the entry counts as unexplained and is reported before the commit (step e). What stays a stop: a known gap left open, a code artifact, a changed or lost entry.
+- **AC-23, for the story's note (ruling 160):** "Besides the six test files of Amendment A8, two more differ, each in one comment: `DefaultTrustedSocketFactoryJdkProviderTest.java` and `EnrollmentDialogThemeTest.java`. Six test files carry comment-only
+  corrections in the commit 'I14 fix' (ruling 160): comments that Amendment A8, the new TLS provider or the new Android plugin had made untrue. No character of code changed; `I14-fix-checks.txt` shows it, and lists the blobs."
+- **AC-24, for the story's note** (in place of A10.4's): "I14 consists of three commits: I14 (documents, final gates and checks), I14 fix (four coverage notes and eleven test comments, comments only, rulings 158 and 160) and
+  I14b (the complete verification pass)."
+- **CI, for the story's note** (in place of the A9 sentence): H-6's corrected text.
+
+### A11.5 Corrections the developer appends to the log (in the fix commit's entry, dated)
+
+> **Corrections to earlier entries, after the reviews (Amendment A11).**
+> 1. *H-6 and "a cold hosted runner" (I14 entry).* The two `guava-parent` files are not the only reason. The verification file holds `aapt2` 9.5.2 for Windows only, and the runner is Linux, so the first hosted run stops at dependency verification also after I14b. H-6 of the plan has the corrected text.
+> 2. *H-14 (I14 entry).* As worded it cannot show the app's TLS floor: a TLS 1.1 server is refused with the floor removed too, because the allowed cipher list has no suite for TLS 1.1. H-14 of the plan has the corrected check: read the enabled protocols on Android 11.
+> 3. *Hilt's `fastInit` form (I4 entry, "why the form still changed is not established").* Likely cause, named by the code review and not confirmed by a build: Hilt's plugin 2.59.2 writes `-Adagger.fastInit=enabled` into `hiltJavaCompile<Variant>` itself; 2.60.1 does not, and only copies the option when the task is configured, which `tasks.withType(JavaCompile) { … }` in `app/build.gradle` causes before the option is added. `I14-fix-extracts.txt` shows the first half. H-17.
+> 4. *Two diagnoses without evidence (I4 and I12 entries):* `I14-fix-extracts.txt`.
+
+### A11.6 R-2: agreement with the reviewer's reading
+
+Yes. Both plugin jars in the Gradle cache show the difference: 2.59.2 adds the literal `-Adagger.fastInit=enabled` to the Hilt compile task, 2.60.1 does not and only copies `HiltCommandLineArgumentProvider`s that the variant
+already has at the moment the task is configured (`HiltGradlePlugin.kt:335-339`, inside the branch for Java 9 and later, which this app takes at Java 17). The plugin registers that task (`:107`) before it adds the provider (`:108`), so an eager
+`withType` that configures it at registration loses the option; that this ordering is what happens here is an inference, and only a build with `.configureEach` can confirm it.
+**My A6 note was wrong** where it says that both versions hand over the option "by the same filter": I had not printed the literal.
+
+### A11.7 The independent comparison of the added checksums (SR-1; Record 26), done by the coordinator after I14b
+
+1. **The list.** Save as a scratch script and run from the repository root: `python -I -X utf8 <script> 2893e6a097f705142a9fff664a53065e0b705970 HEAD > <scratch>/added.tsv`. It reads only. Columns: repository, component, file name,
+   SHA-256 on file, SHA-1 of the cached file whose SHA-256 equals the entry (`-` if none), path below the repository's root.
+   ```python
+   import glob, hashlib, os, subprocess, sys, xml.etree.ElementTree as ET
+   def entries(rev):
+       root = ET.fromstring(subprocess.run(['git', 'show', rev + ':gradle/verification-metadata.xml'], capture_output=True, check=True).stdout); q = lambda e: e.tag.rsplit('}', 1)[-1]
+       return {(c.get('group'), c.get('name'), c.get('version'), a.get('name')): sorted(h.get('value') for h in a if q(h) == 'sha256')
+               for c in root.iter() if q(c) == 'component' for a in c if q(a) == 'artifact'}
+   old, new = entries(sys.argv[1]), entries(sys.argv[2]); cache = os.path.expanduser('~/.gradle/caches/modules-2/files-2.1'); none = 0
+   for k in sorted(set(new) - set(old)):
+       g, n, v, f = k; sha1 = '-'
+       for p in glob.glob('/'.join([cache, g, n, v, '*', glob.escape(f)])):
+           b = open(p, 'rb').read()
+           if [hashlib.sha256(b).hexdigest()] == new[k]: sha1 = hashlib.sha1(b).hexdigest()
+       none += sha1 == '-'; repo = 'google' if g.startswith(('androidx.', 'com.android')) else 'central'
+       print(repo, f'{g}:{n}:{v}', f, ','.join(new[k]), sha1, f"{g.replace('.', '/')}/{n}/{v}/{f}", sep='\t')
+   print(f'added={len(set(new) - set(old))} gone={len(set(old) - set(new))} changed={sum(old[k] != new[k] for k in set(old) & set(new))} without-local-file={none}', file=sys.stderr)
+   ```
+   Today: `added=346 gone=0 changed=0 without-local-file=0`, 104 `google` and 242 `central`. After I14b as expected: 348, 104 and 244.
+2. **Which repository.** `build.gradle` declares, for plugins, `google()` then `mavenCentral()`; for the projects, `mavenCentral()`, then Google's under its other address, then `google()`. No content filter, and `settings.gradle` declares
+   none. So nothing in the build says which one served a file. The first column is **inferred from the group name** (`androidx.*` and `com.android*` are Google's). If the inferred repository answers 404, ask the other. **If its value differs, also ask the other before anything is
+   reported (O-63):** two repositories can hold different files under one name. The record names the repository that matched.
+3. **What is compared.** The published `.sha256` beside the file where there is one (path plus `.sha256`) with column 4; otherwise the published `.sha1` with column 5. Only these small files are fetched. Column 5 is tied to the entry, because
+   it is computed from a file whose SHA-256 is the entry. This is the method of commit `6739a619`. SHA-1 is the weaker proof; the record says for how many files it was the only one.
+4. **When and how fast.** The 104 files on Google's host: at any time. The 242 (244) on Maven Central, which refused this machine on 2026-12-22: **not before I14b**, because a refusal would move the pass's twelve hours. Better not on the
+   same day as the pass; if it is the same day, with a pause after it. One request at a time, with a pause between them, and **stop at the first 429 or 403**; go on later from where it stopped. The safe rate is not known. The local files must still be in the cache, which Gradle clears after 30 unused days.
+5. **Record:** `$W/evidence/I14b-published-checksums.txt`, committed by the coordinator in a documents commit after I14b: date; both commit ids; per file the component, name, repository, kind of checksum, `equal` or not; totals. A value that matches in neither repository, or
+   a file that neither publishes, is reported to the owner at once and the story does not close on it (Record 26: "Anything that does not match is left out and reported").
+6. **AC-17, for the story's note:** "The owner's rule of 2026-12-22 (Record 26) asks for an independent comparison of every added checksum before it is added. For this story it was made after the last increment, not before each one:
+   `I14b-published-checksums.txt` compares every entry added since `2893e6a0` with the value its repository publishes." Written only when the file exists.
+   **This deviates from the letter of the owner's rule (O-66):** the comparison comes after the entries were added, not before. The coordinator tells the owner so, in words; the story's note alone is not enough.
+
+### A11.8 Self-test (ruling 73), on copies of HEAD's files
+
+| # | Case | Result |
+|---|------|--------|
+| 1 | The eleven old texts; the four of A10.2 | once each; blobs and numstat as in A11.1 |
+| 2 | `comments_only.py` on the seven files | seven `OK`, exit 0; the first six also with CRLF line ends |
+| 3 | Attacks: a changed literal; a missing comment marker; a Javadoc closed early; a statement behind `//`; an assertion inside a block comment; `//` put into a string; a comment that swallows the next line; an import removed; an unchanged file | exit 1, nine times |
+| 4 | The TLS test classes compiled from HEAD's text and from the new one, without debug information | 44 class files each, **byte-identical** |
+| 5 | The five TLS classes with the new text, in a plain JVM (not Gradle, not Robolectric) | 60 cases, 0 failures, on Conscrypt 2.5.2 and on 2.8.0 |
+| 6 | `@Test` in the seven changed files; the AC-16 sweep on the new lines | 48 before and after; no hit |
+| 7 | A11.3 step 5 on the work folder; A11.7's script | `extracts=81` as stated; `added=346` |
+| 8 | Patch and scripts taken back out of this plan, in fresh clones with and without line-end conversion | the patch applies and gives the six blobs, twice; the tool has the stated blob. `app/build.gradle` was edited with LF only, as it is in the working tree; left unedited, it is a `STOP` |
+| 9 | Correction 1: the six Java files parsed by the JDK's own parser before and after, comments left out | the same syntax tree, six times. This is the proof for `EnrollmentDialogThemeTest.java`, which was **not compiled** (it needs the app and the Android libraries); the gate compiles and runs it |
+| 10 | Correction 1: a Unicode escape that ends a comment and declares a variable, put into the theme test | `comments_only.py` passes it (O-62 confirmed); the `\u` search says 1; the parser sees another tree. In the real patch and the seven files: 0 |
+
+**Not run:** any Gradle command.
+
+### A11.9 The searches of correction 1
+
+**What was searched:** at HEAD `abddef52`, every file under `app/src/test` and every Java and Kotlin file under `app/src/main`: 254 files. Comments only, 2,539 blocks; the lines of a block are joined first, so a phrase that wraps over two lines is
+found. Resource files of the tests were searched as whole text. Case is ignored. Every hit was read.
+
+| # | Premise | Pattern (Python) | Hits |
+|---|---------|------------------|------|
+| P1 | contents of the unit-test manifest | `manifest` | 11 lines, 7 files |
+| P2 | old protocol versions, default and supported | `TLS ?v?1(\.[01])?(?![.\d])\|\bold(er)? (protocol\|version)\|SSLv3\|supported (protocols\|equal)\|enabled by (the provider\|default)` | 47, 7 |
+| P3 | the provider; a handshake that completes | `conscrypt\|(default\|test\|this\|the) (test \|TLS )?provider\b\|handshake\w*\W+(?:\w+\W+){0,6}complet\|complet\w*\W+(?:\w+\W+){0,6}handshake` | 136, 20 |
+| P4 | a raised tool with a version number | `(AGP\|Gradle\|Kotlin\|KSP2?\|Hilt\|Dagger\|Robolectric\|Mockito\|Truth\|GreenMail\|JaCoCo\|auto-?service\|BouncyCastle\|bcprov\|Build Tools) ?v?\d+(\.[\dx]+)*` | 17, 12 |
+| P5 | "wraps", "always", "never" about the test server | `(LoopbackTlsTestServer\|the server\|test server\|both modes\|the task\|accepted)\W+(?:\w+\W+){0,12}(wraps?\|always\|never\|handshakes?)\|(always\|never)\W+(?:\w+\W+){0,3}wraps?` | 12, 5 |
+| P6 | the form of Hilt's generated code | `fast-?init\|SwitchingProvider\|generated (component\|code)\|kapt\|Hilt (generates\|plugin)` | 2, 2 |
+| P7 | JaCoCo and synthetic classes | `jacoco\|synthetic\|WhenMappings` | 8, 7 |
+
+**Untrue because of this story, all in the patch:** P1 and P4 `EnrollmentDialogThemeTest.java:116-117` (C11); P2 and P3 `DefaultTrustedSocketFactoryHandshakeTest.java:320-322` (C2), `PinnedCertificateSocketFactoryCreateSocketTest.java:274` (C4),
+`DefaultTrustedSocketFactoryJdkProviderTest.java:53-54` (C5); P5 `LoopbackTlsTestServer.java:30`, `:56` (C9, C10).
+
+**Untrue before this story, left alone, added to H-16:**
+- "Robolectric 4.12", "4.12.x" or "4.12.2" (4.15.1 was in use when the story began): `main` `AuthPreferences.java:97`, `PlaintextSharedPrefsSecretStore.java:11`; `test` `AppTest.java:18`, `EnrollmentDialogThemeTest.java:42`, `:93`, `:175`,
+  `AuthPreferencesTest.java:620`, `:1066` (and the text of an `@Ignore` at `:1079`, which is code), `EncryptedPrefsSecretStoreDegradedTest.java:26`, `RestoreWorkerCheckpointTest.kt:55`. Only the version is known to be out of date; whether what they say
+  about Robolectric's behaviour still holds was not tested.
+- `EventModuleSingleInstanceTest.kt:111` "Hilt's kapt-generated code": KSP since U-057.
+- `robolectric.properties:5` "Robolectric 4.12.x requires", and the compile level beside it: U-072 (H-6, S3-I3), and AC-23 forbids the file here.
+
+**Checked and true (the rest), by group:**
+- P1: `App.java:81`, `:222`, `WorkManagerScheduler.kt:73`, `BackupBroadcastReceiver.java:32`, `WorkerForeground.kt:36`, `NetworkSecurityConfigTest.java:19` speak of the app's manifest, not of the unit-test one; `EnrollmentDialogThemeTest.java:168` and
+  `:300` stay true.
+- P2, P3: statements about the JDK's provider, about TLS 1.2 and 1.3 handshakes, about U-063 to U-066 as dated history, and those A8 wrote for 2.8.0; "reports no server names" and the 18 default suites are as before. In `main` and in the service tests
+  "the provider" is a content provider or a Dagger provider.
+- P4: `DefaultTrustedSocketFactoryJdkProviderTest.java:60` (4.15.1; true of 4.18.1 too, A11.1), `MessageGeneratorTest.java:200` ("Mockito 5"), and A8's own version notes.
+- P5: what the server writes "after its own handshake" is said of `start`; "never throws" holds for both kinds.
+- P6: `App.java:70` (Hilt generates `Hilt_App`). **No comment names the lazy or fast-init form.**
+- P7: file filters and coverage history. **No comment says that JaCoCo skips synthetic classes.**
+
+**Result for `app/src/main`: no comment is untrue because of this story.** Nothing there needs a ruling.
+
+**How far "nothing else is untrue" goes:** no other comment **that these seven patterns find** in those 254 files was judged untrue because of this story. The seven patterns do not find every kind: C1, C3 (global state), C6, C7 and C8 came from
+reading the seven TLS files, and such reading was not done for the other files. Not searched: `k9mail-vendored/`, resources and XML under `app/src/main`, and text inside code strings. A tool's changed behaviour that a comment describes without a version number and
+without a word of the patterns would not be found.
 
 ## 0. Binding Inputs
 
@@ -4352,7 +4807,7 @@ stays one commit: the same order, with CM(14) after I14b's last step and both fi
 
 #### I14b — the complete pass (step 0 of the earlier text; ruling 136, Amendments A6 and A9; AC-17 (b), (f), (h))
 
-On the clean tree of the I14 commit; in the same session if the time allows, else in a later one (4.R first).
+On the clean tree of the I14-fix commit (Amendment A10; it is made first), after 4.R.
 **Ruling 138:** the complete pass is started only when the orchestrator's brief for that session says so in words. A session
 whose brief does not name it never runs a Gradle command with `--refresh-dependencies`, whatever the guards print; it ends
 before this step (D114).
@@ -4383,11 +4838,12 @@ g. **ENF(14)** → `$E/I14-final-enforced.txt`, `exit=0`; then the full gate **G
    `sha256sum app/build/outputs/apk/debug/app-debug.apk` beside I14's value from `I14-apk.txt`, recorded, into `$E/I14b-checks.txt`.
 h. **Compiler warnings:** the `kwarn` line of CMX with k = 14 on `$WORK/logs/I14-final-writer.log` against `I12-writer.log` → `$E/I14-kotlin-warnings.txt`, `kwarn-exit=0`, no
    `NEW-WARNING`; and `grep -c 'coroutineContext' $E/I14-kotlin-warnings.txt` → `0`, believed only beside `kotlin-warnings=` above 0 (31 at I12; O-52, D61).
-i. Step 4's end proof again on the final file → `$E/I14b-vm-proof.txt`, `$E/I14b-vm-added.txt`; step 7's command again → `$E/I14b-final-checks.txt`, now with 15 subjects;
+i. Step 4's end proof again on the final file → `$E/I14b-vm-proof.txt`, `$E/I14b-vm-added.txt`; step 7's command again → `$E/I14b-final-checks.txt`, now with **16** subjects, in (iv) eight test files, in (v) two commit ids (A11.4), and in (vii) the four
+   lines of A10.4 instead of none;
    step 8's scan again → `$E/I14b-scan.txt`. Log entry; CM(14b).
 
 **If the pass is refused, cut off or not allowed (D110, D114): the session ends and no second pass is made.** `rs gradle/verification-metadata.xml`; the log
-keeps `wpf-started`, `wpf-ended` and `last-contact`. I14 is committed and complete by then. **Finished without the pass:** AC-16, AC-18 to AC-24 and IC-1 to IC-3, on
+keeps `wpf-started`, `wpf-ended` and `last-contact`. I14 and I14-fix are committed and complete by then. **Finished without the pass:** AC-16, AC-18 to AC-24 and IC-1 to IC-3, on
 this machine's warm cache, and AC-17 except one point. **Open:** AC-17 (b) as the A6 note reads it (the one complete pass), and with it the proof for a cold
 cache (R25): the two `.pom` files stay missing, and a build on a cold cache stops at them. The story then closes only as D114 says. If the orchestrator closes
 it without the pass, h has no log and is left out with the ruling quoted: the sources and tool versions are I12's, whose 31 warnings stand (O-51).
@@ -4463,6 +4919,7 @@ Shorthands (bash brace expansion gives explicit paths; `$W` = `sdlc/artifacts/bu
 | I12 | `U-071 S2-I12: JaCoCo 0.8.16` | `app/build.gradle`; `gradle/verification-metadata.xml`; LOG; STD(12); VM(12); `$W/evidence/I12-{lint.txt,lint-ids.txt}` |
 | I13 | `U-071 S2-I13: CI workflow on checkout v7, setup-java v6, cache v6` | `.github/workflows/ci.yml`; LOG; `$W/evidence/I13-{checks.txt,ci-parity.txt,ci-coverage.txt,warnings.txt,lint-ids.txt,yaml.txt}` |
 | I14 | `U-071 S2-I14: version comments and code-location for the new toolchain` | `build.gradle`; `app/build.gradle`; `sdlc/artifacts/engagement/code-location.md`; LOG; `$W/evidence/compatibility-record.md`; STD(14); `$W/evidence/I14-{gradle-version.txt,deps-releaseRuntime.txt,deps-releaseRuntime-tree.txt,deps-debugUnitTestRuntime.txt,vm-proof.txt,vm-added.txt,sweep.txt,final-checks.txt,scan.txt}`; `$W/evidence/tools/final_check.py` (Amendment A9) (43 files) |
+| I14-fix | `U-071 S2-I14 fix: coverage notes and test comments state what is true on the new toolchain` | Amendment A11: `app/build.gradle`; the six test files of A11.1; LOG; `$W/evidence/tools/comments_only.py`; `$W/evidence/I14-fix-{checks.txt,extracts.txt,gates.txt,warnings.txt,junit-totals.txt,cases.txt,jacoco-packages.txt,jacoco-inventory.json,jacoco-classes.txt,coverage.txt}` (19 files) |
 | I14b | `U-071 S2-I14b: complete dependency verification pass` | Amendment A9: `gradle/verification-metadata.xml`; LOG; `$W/evidence/I14-{final-writer.txt,final-vm-proof.txt,final-vm-added.txt,final-enforced.txt,cold-meta.txt,kotlin-warnings.txt}`; `$W/evidence/I14b-{gates.txt,warnings.txt,junit-totals.txt,cases.txt,jacoco-packages.txt,jacoco-inventory.json,jacoco-classes.txt,coverage.txt,checks.txt,vm-proof.txt,vm-added.txt,final-checks.txt,scan.txt}` (21 files) |
 | fix | `U-071 S2-I<k> fix: <what>` | only the files the fix touches, plus LOG and its evidence (row D91) |
 
@@ -4629,7 +5086,7 @@ developer (8, item H-3).
 
 ## 7. Session Plan
 
-Eleven developer sessions, or twelve if I14b needs one of its own (A in two parts, B in three, D in two; Amendments A4 to A6, A8 and A9), each ending at a clean hand-over state: every increment it touched committed, nothing
+Twelve developer sessions, or thirteen if I14-fix and I14b are apart (A in two parts, B in three, D in two; Amendments A4 to A6 and A8 to A10), each ending at a clean hand-over state: every increment it touched committed, nothing
 half-edited, no mutation or probe in place, `gradle/verification-metadata.xml` equal to HEAD, no build in progress, and the
 log's last line naming the next step ("Next: I<k> step 1"). Each session after the first starts with 4.R.
 
@@ -4645,8 +5102,10 @@ log's last line naming the next step ("Next: I<k> step 1"). Each session after t
 | D2 (done; `b5bfe97d`, `fb0ab950`) | I7a, I7 | 14 run | done | The test change, the raise and their injections belong together; after the plan-review gate |
 | E (done; `e4fe1917` to `9c5eb2db`) | I8, I9, I10, I11 | 13 run | done | Four low-risk bumps of the same shape |
 | F (done; `98ccb6cb`, `93413222`) | I12, I13 | 7 run (VER, four, two) | done | JaCoCo last among build changes, then CI |
-| G (Amendment A9) | I14; I14b if the time and the brief allow it | 4 + 1 for I14 (G, DEP twice, VER; resume VER); 3 for I14b (WPF, ENF, G) | about 30 min; I14b about 20 min more, not before 2026-12-23T15:08:35Z | The documents and gates first, committed; the complete pass last |
+| G (done; `d39a5592`) | I14 | 5 run (VER twice, G, DEP twice) | done | The documents and gates first, committed |
+| H (Amendments A9 to A11) | I14-fix, I14b | 4 + 1 (G for the fix; WPF, ENF, G; resume VER) | about 30 min; I14b not before 2026-12-23T15:08:35Z and only if the brief names it | The complete pass last; I14-fix stands without it |
 
+**State after session G (Amendments A10, A11): 96 runs made, 5 to come: 101** expected over twelve sessions; 102 over thirteen if I14-fix and I14b are made in two. A11 replaces the short run of I14-fix by a full gate; the number stays.
 **State after session F (Amendment A9): 91 runs made** (57 up to session D, then 14, 13 and 7), **8 to come** (I14 5 with the resume VER, I14b 3): **99** expected,
 one VER more (100) if I14b is a session of its own. That is two more than the 97 of Amendment A8: the resume VER of a session it had not
 foreseen, and the second full gate, because I14 and I14b are two commits. **State after session D (Amendment A8): 57 runs made** (49 up to I5, 8 in session D), **40 to come** (D2 14, E 13, F 13): **97** expected, over ten
@@ -4687,12 +5146,21 @@ end earlier at any increment boundary.
    Android 17 virtual device of Record 26 belongs to the target-level story, not to this one.
 6. **H-6, for U-072 (S3):** the AGP 9.5.2 lint rule-ID table of I12 and I13 is S3-I0's "before"; `robolectric.properties`'
    comment (S3-I3); `ci.yml` lines move by one from `:21` on after I13 (the comment gains a line); Build Tools stays
-   36.0.0; the N-6 move did not happen (D74 never fired). **CI (Amendment A9), word for word:** "Hosted CI has not run on the new toolchain. When it
-   does, the workflow's first command, `./gradlew test lint jacocoTestReport assembleRelease`, is expected to fail at `lint` with the same 33 errors
-   as here (18 more are filtered by the baseline), and, because it has no `--continue`, to stop before the rest of that command and before the
-   coverage step. That red result is older than U-071. U-072 refreshes the lint baseline (its AC-6); until then a red CI run says nothing
-   about the toolchain. After the refresh, both commands should be run once from a clean tree without `--continue`. The rule ids to start from:
-   `I13-lint-ids.txt`; against the start of U-071 `ObsoleteLintCustomCheck` went from 0 to 1 and `UseKtx` from 2 to 1."
+   36.0.0; the N-6 move did not happen (D74 never fired). **CI (Amendment A9, corrected by Amendment A11: R-1, R-12, SR-3 to SR-5), word for word:**
+   "Hosted CI has not run on the new toolchain, and its first run is expected to fail for two reasons, one after the other.
+   **(1) Dependency verification.** The verification file holds `aapt2` 9.5.2 for Windows only (`aapt2-9.5.2-16666295-windows.jar`, `gradle/verification-metadata.xml:1347-1354`). The runner is `ubuntu-22.04`
+   and needs `aapt2-9.5.2-16666295-linux.jar`, so the build stops there. The complete pass I14b runs on Windows and cannot add it. Until I14b, the two `guava-parent` files are missing as well.
+   **(2) `lint`,** once (1) is solved: the workflow's first command, `./gradlew test lint jacocoTestReport assembleRelease`, fails with the same 33 errors as here (18 more are
+   filtered by the baseline) and, having no `--continue`, stops before the rest of it and before the coverage step. U-072 refreshes the lint baseline (its AC-6). Both reasons
+   are older than U-071; until both are solved, a red run says nothing about the toolchain.
+   **What the owner's item for the first hosted run must do:** add the entry for the Linux file, by the owner's rule of 2026-12-22 (Record 26): its checksum is compared with the value Google's repository
+   publishes for it, then added, additions only, in a commit of its own. **Not** by switching verification off, **not** by trusting the group, and **not** by writing or regenerating the verification file in CI. A new Android plugin version needs a new entry each time.
+   **Also unproven until a hosted run:** `org.gradle.jvmargs` in `gradle.properties:20`, which names a Windows-only selector class, with the full Android build on Linux; the three new action majors (checkout v7, setup-java v6, cache v6); the
+   `sdkmanager` step.
+   **To decide in the same item (security review):** the actions are pinned by major tag, which their publisher can move: pin them by commit id (SR-3); the workflow sets no `permissions`: add `permissions: contents: read` (SR-3); the
+   cache keys leave out `gradle/verification-metadata.xml`, and the cache holds the unpacked Gradle distribution: add the file to the key (SR-4).
+   After the lint refresh, run both commands once from a clean tree without `--continue`. The rule ids to start from: `I13-lint-ids.txt`; against the start of U-071 `ObsoleteLintCustomCheck` went from 0 to 1 and `UseKtx` from 2 to 1."
+   **Owner, proposed:** the item that opens the first pull request (PO-B); not U-072, whose criteria name neither the entry nor the workflow's rights.
 7. **H-7, for U-073 (S4):** `I14-deps-releaseRuntime.txt` is S4's baseline; the `worker` floor (0.90) leaves one spare
    line (L17); the Mockito JEP 451 warning is debt (H-15); the test-classpath versions Robolectric 4.18.1 pulls (I7); U-069's
    recommendation to re-run its mutations at S4-W; the F-1 rule at S4-C and S4-W.
@@ -4711,27 +5179,63 @@ end earlier at any increment boundary.
     so that QA does not read SC-2 as failed (contract-verification O-18). Idle Gradle daemons are stopped before each
     session (ruling 96).
 12. **H-12, for the code review and QA (from I4):** the generated component's form changed (R27): behaviour and scoping are the
-    same, tests pass, start-up effect not measured. If the form is wanted back, that is a later story: first find out why
-    `hiltJavaCompileRelease` no longer writes it. In Hilt's plugin 2.60.1 the project property `dagger.hilt.fastInit` is read
+    same, tests pass, start-up effect not measured. The likely cause is known since the code review and not yet
+    confirmed by a build: H-17, a bug with its own story. In Hilt's plugin 2.60.1 the project property `dagger.hilt.fastInit` is read
     with `toBoolean()`, so the value `enabled`, which its own message proposes, would switch the option *off*; `true` is on.
 13. **H-13, for U-072 and U-073 (Amendment A7):** since Kotlin 2.4.21 a run with `--warning-mode all` prints no `w:` line, and at most 15
     warnings of a kind in another form. Read compiler warnings from a run without the flag (the writer pass, or KC), and believe a
     count of 0, the F-1 rule's included, only if the same log shows at least one compiler warning.
-14. **H-14, a device check offered to U-073 or the library swap (Amendment A8, ruling 148; not part of this story):** on the API 24 virtual
-    device, a handshake through the app's own socket factory against a local server limited to TLS 1.1 must be refused, for implicit TLS and
-    for STARTTLS. Why: the owner's phones run Android 11 and later, where the platform provider still switches TLS 1.0 and 1.1 on by default up to
-    Android 14 at least (12 and 13 as far as known; A8.2), so the app's hardening is what keeps them off, and no unit test runs such a handshake
-    since Robolectric 4.18.1. **A control is needed:** the same server and a client with the platform's defaults must complete TLS 1.1, or a
-    refusal proves nothing. **It needs:** a TLS server on the computer that really speaks TLS 1.1 with a test certificate, reachable from the
-    emulator (its address for the computer is 10.0.2.2, or `adb reverse`); no account, no message, nothing sent outside. **Not suitable as
-    the server:** Conscrypt 2.8.0 (no TLS 1.1) and the test server's `startSelecting` (it completes no handshake, so there is no control). CR-014
-    already plans the handshake through the real store path for the library swap; this can be the same check.
+14. **H-14, a device check offered to U-073 or the library swap (Amendment A8, ruling 148; reworded by Amendment A11, SR-2; not part of this story).** "On an
+    **Android 11 (API 30)** virtual device, create a socket with each of the app's two factories (default and pinned), in both shapes (implicit TLS and
+    STARTTLS), and read `getEnabledProtocols()`. Expected on all four: exactly TLS 1.2 and TLS 1.3. **Control, on the same device and in the same run:** a socket of
+    the platform's default factory lists TLS 1.0 and 1.1 as well; if it does not, the check shows nothing and is not counted. Why Android 11: it is the
+    oldest version the owner's phones run, and its platform provider still switches the two on, so there the app's hardening is what keeps them off. Why not a
+    refused handshake alone: a TLS 1.1 server is refused with the floor removed too, because the allowed cipher list has no suite for TLS 1.1 (A8.1, item 5).
+    **Optional second check, end to end:** a server that really speaks TLS 1.1 refuses to connect with the app's factory, while a client with the platform's
+    defaults completes TLS 1.1 with it. It shows the whole refusal, not the floor by itself. Conscrypt 2.8.0 and the test server's `startSelecting` cannot be that server.
+    **It needs:** a small test that runs on the device (the repository has none today) and a new virtual device; no account, no message, no server for the first check."
+    **The system image is already installed** (seen on 2026-12-23: `android-30`, both `google_apis` and `google_apis_playstore`, x86), so no download is needed. The only virtual device
+    that uses it is `Pixel_4_2`, which stays unstarted (PO-H): make a new one.
 15. **H-15, Mockito attaches its agent to the running JVM (JEP 451; Amendment A9). Proposed owner: U-073, which H-7 already names; to be ruled (A9-R2).** "The unit tests
     print 'Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK.' in four JUnit
     XML files of a full run, on Mockito 5.18.0 as on 5.24.0. Nothing fails on JDK 25. Before the build moves to a JDK that forbids it, the test JVM needs
     the Mockito agent at its start: a `-javaagent` argument for the unit-test task that points to the resolved `mockito-core` jar. This edits
     `app/build.gradle`, which this story's criteria do not allow. It is done when a search of all `TEST-*.xml` files finds the text no more, and
     the same search still finds it in a report that has it." (That Mockito documents this form is recalled, not looked up.)
+16. **H-16, documents and comments that are out of date (Amendment A10; for the orchestrator to raise; nothing of it is edited in this story):**
+
+    | Place | What is wrong | Carried by a story? |
+    |-------|---------------|---------------------|
+    | `DEVELOPMENT.md:5-17` | "JDK 17 (Required)", AGP 8.x. The build needs JDK 25 (`gradle/gradle-daemon-jvm.properties`) and AGP 9.5.2 | no |
+    | `DEVELOPMENT.md:19-54` | How to install JDK 17 and to pin it by `org.gradle.java.home`. Nothing in the repository sets that property, and the criteria file takes precedence over it | no |
+    | `DEVELOPMENT.md:56` | compileSdk 29 | **U-072**, AC-7 (f), this one line only |
+    | `DEVELOPMENT.md:57`, `:60-63` | targetSdk 29 (it is 35); installs platform 29 and Build Tools 29.0.2 (36.0.0 and the compile level are needed) | no; U-072 leaves `:57` on purpose, and its AC-12 forbids the rest |
+    | `DEVELOPMENT.md:86-89` | The upgrade history ends at AGP 8.7.3 and Gradle 8.14.1 | no |
+    | `code-location.md:35-37`, "Key Dependencies" | otto, firebase-jobdispatcher and the JitPack k-9 library: none is in the build | no |
+    | `code-location.md:82` | "`:app:lintDebug` fails": true today, untrue after U-072 | **U-072** (ruling 159) |
+    | `systems.md:53` (Amendment A11) | names the JitPack k-9 library `com.github.jberkel.k-9:k9mail-library`; the code is vendored in `k9mail-vendored/` | no |
+    | no document | How dependency verification works, how to add a dependency (the writer pass without `--refresh-dependencies`, the additions-only check), and why a forced refresh is rare (rate limit) | no |
+    | `app/build.gradle`, comments untrue before this story | `:271-276` name `SmsBackupService` and `SmsRestoreService`, which no longer exist; `:498` "excluded classes (BackupWorker) also live here" | no |
+    | the same file (Amendment A11; line numbers of HEAD `abddef52`; I14-fix moves those after `:478` by one) | `:73-75` `MmsReceiver` and `SmsReceiver` "are removed by MU-005": both still exist; `:298-299` "three gated packages": there are 18 rules; `:321-323`: as `:271-276`, in part; `:494` "only a single provider line is covered": 3 of 29 now, 2 at the start | no |
+    | comments in ten places of `app/src` (Amendment A11, correction 1; listed in A11.9) | "Robolectric 4.12", "4.12.x", "4.12.2": it is 4.18.1, and was 4.15.1 before. When they are corrected, test whether the behaviour they describe still holds, not only the number | no |
+    | `EventModuleSingleInstanceTest.kt:111` (the same) | "Hilt's kapt-generated code": KSP since U-057 | no |
+
+    U-073 carries none of these. U-068's ruling 20 left the stale lines "for a follow-up"; no such bug or story was found. **Proposal:** one small documents item for all rows but
+    the two that name U-072, after U-072, so that its levels are final.
+17. **H-17, Hilt lost its `fastInit` form (Amendment A11, R-2). Owner: a bug with its own story, raised by the orchestrator.** "Since Hilt 2.60.1 (commit `98611c40`) the app's generated component is not in the
+    `fastInit` form, in debug and release. **Established:** plugin 2.59.2 writes `-Adagger.fastInit=enabled` into `hiltJavaCompile<Variant>` itself; 2.60.1 only copies the option from the variant's list when that task is
+    configured, and registers the task before it adds the option (`I14-fix-extracts.txt`; `HiltGradlePlugin.kt:107-108`, `:335-339`). **Inferred:** `tasks.withType(JavaCompile) { … }` at `app/build.gradle:190` configures the
+    task at registration, too early. **Likely fix:** `.configureEach` in that line. **Done when:** `SwitchingProvider` is back in the generated component of both variants (18 at I3); `-Werror` and `-Xlint:unchecked` still reach the app's own Java
+    compile tasks; no new javac warning; the R8 comparison of the release build is made and explained; the start time is measured before and after with cold starts. If the form does not come back, the inference was wrong: stop and look again. **A trap (O-65):** do not try `-Pdagger.hilt.fastInit=enabled`, the form the
+    plugin's own message gives. 2.60.1 counts only `true` as on, so that value switches the option **off**; leave the property unset, or write `-Pdagger.hilt.fastInit=true`."
+18. **H-18, Gradle 10 (Amendment A11, R-7). Proposed owner: the story that raises Gradle to 10, or U-073 if it edits these files anyway.** Eight assignments of the form `name value` stop working in Gradle 10 and need `name = value`:
+    `build.gradle:35`; `app/build.gradle:20`, `:44`, `:55`, `:67`, `:68`; `k9mail-vendored/build.gradle` `namespace` and `abortOnError`. No other deprecation in the final gate breaks the build scripts there. Done when a gate with `--warning-mode all` prints none of the eight.
+19. **H-19, an unused dependency (Amendment A11, R-8). Proposed owner: U-073.** `auto-service` is a test annotation processor (`app/build.gradle:166`), and `@AutoService` is in no source file. Remove the line; its entries in the
+    verification file may stay. Done when the full gate passes with the same case list.
+20. **H-20, failure injections on the new TLS provider (Amendment A11, SR-7). Owner: U-073, or the library swap if it comes first.** "Repeat one failure injection each for trust, host name, pin and expiry on the TLS provider of
+    Robolectric 4.18.1 (Conscrypt 2.8.0). They were last made in U-063 to U-065, on Conscrypt 2.5.2; U-071 repeated only those for protocols and cipher suites. Each must turn the tests red that the earlier mutation logs name." The tests are
+    unedited and pass, so the risk is small.
+21. **H-21, the checksum comparison (Amendment A11, SR-1). Owner: the orchestrator, after I14b, before the story closes.** A11.7.
 
 ## 9. Contracts, Scope Concerns, Risks, Out of Scope
 
@@ -4799,7 +5303,7 @@ end earlier at any increment boundary.
 | R24 | From I3 on the unit tests run with the app's own receivers in Robolectric's manifest (Amendment A5): a test could pass or fail because a manifest receiver answers a broadcast | Low / Medium | Neither the app nor its tests send a broadcast (`sends-exit=1`); equal case list and results; only two constructor lines newly run | I3 step 1a, D39, D37 |
 | R25 | **Known and accepted (ruling 136), also for QA:** until I14's complete pass is committed, a build of an intermediate commit (I4 to I13) on a *cold* cache may fail dependency verification for a `.pom` or `.module` file not yet listed. On this machine's warm cache each commit builds with verification on (ENF, G) | Medium / Low | Nothing is published from intermediate commits, and no pull request is open; each increment's `cold-meta` file names the gaps it can see; the complete pass closes them | VMP step 4a, I14 step 0, D112, D114 |
 | R28 | On Oracle's JDK, a unit test that asks for a `Cipher` while Conscrypt 2.8.0 is first in the provider list can fail like the 33 of A8.1 | Low / Medium | No other test or source does so today (`git grep`: only the fixture, changed by I7a) | `JarVerifier` in the stack; D72, D37 |
-| R27 | Since I4 Hilt's generated component is no longer in the `fastInit` form, in the release **and** the debug build alike (`SwitchingProvider` 18 times at I3, none at I4 and I5; 722 to 614 lines; scoping equal, 8 `DoubleCheck` calls): the app may do slightly more work at start | Observed / not measured, expected small | No criterion, requirement or design asks for the form, so nothing is changed here; the KSP check compares file names only and cannot see it. What was read in the cached artifacts is in the A6 section | IC-4 records the start time (10.1 step 6); H-12 for the reviews |
+| R27 | Since I4 Hilt's generated component is no longer in the `fastInit` form, in the release **and** the debug build alike (`SwitchingProvider` 18 times at I3, none at I4 and I5; 722 to 614 lines; scoping equal, 8 `DoubleCheck` calls): the app may do slightly more work at start | Observed / not measured, expected small | No criterion, requirement or design asks for the form, so nothing is changed here; the KSP check compares file names only and cannot see it. Likely cause named by the code review, not confirmed by a build: the eager `tasks.withType(JavaCompile)` in `app/build.gradle:190` (A11.6) | IC-4 records the start time (10.1 step 6); H-12 for the reviews; H-17, a bug with its own story |
 | R26 | A repository refuses requests again, or the story cannot close on the planned day because of it | Medium / Low (delay) | One refreshed pass in place of nine; two workers for it; twelve quiet hours before it; the session ends at the first refusal | `net`, D110, D114 |
 
 ### 9.4 Out of scope
@@ -4812,8 +5316,9 @@ SHA, running Mockito as `-javaagent`, fixing the pre-existing lint errors, publi
 
 ### 10.1 IC-4 — launch smoke on `Pixel_9_Pro` (S2-I15; authorised 2026-11-20, "Start it for me")
 
-After the developer's last commit (I14b; I14 if the complete pass is still open), with the debug APK of the last gate
-(`app/build/outputs/apk/debug/app-debug.apk`; its SHA-256 is in `I14b-checks.txt`, or in `I14-apk.txt` after I14 alone, and is compared before the installation; if the orchestrator is unsure, it runs `./gradlew :app:assembleDebug` itself, in a shell without
+After the developer's last commit (I14b; **I14-fix if the complete pass is still open**, O-60), with the debug APK of the last gate
+(`app/build/outputs/apk/debug/app-debug.apk`; its SHA-256 is in `I14b-checks.txt`, or in `I14-fix-checks.txt` if the pass is open, and is compared before the installation. The launch check notes the last commit's id and the hash,
+and that the hash is expected to equal I14's (`I14-apk.txt`): the commits after I14 change comments and the verification file only. Another hash is no stop by itself, but is reported before the installation. The release APK is not compared: its hash changes with every commit; if the orchestrator is unsure, it runs `./gradlew :app:assembleDebug` itself, in a shell without
 `MSYS_NO_PATHCONV`). Text evidence only, sanitised, into `$E/IC4-launch.txt` (the orchestrator commits it).
 1. `emulator -list-avds` lists `Pixel_9_Pro`; start only that AVD if no device is running. `Pixel_10_Pro` is never
    started, listed for use or touched.
@@ -4916,7 +5421,7 @@ restore at API 24. REQ-015 AC-17 is met in full only with both.
    generated wrapper file are the generator's; no edit to `gradle/gradle-daemon-jvm.properties`, `settings.gradle`,
    `gradle.properties`, `k9mail-vendored/`, `app/lint.xml`, `app/lint-baseline.xml`, `app/proguard-rules.pro`,
    `app/src/main/AndroidManifest.xml`, any file under `app/src/test` (the probe is copied in and deleted, never edited
-   in place or committed), `.claude/CLAUDE.md`.
+   in place or committed; **exceptions by blob:** I7a's six files, Amendment A8, and the six files with comment-only edits of I14-fix, A11.1), `.claude/CLAUDE.md`.
 9. Verification stays on: no `<trust>` entry, no `verify-metadata` change, no hand-edited checksum, no wholesale
    regeneration, no hand-deleted entry; only VMP writes the file.
 10. No `@Ignore` or `Assume`; no assertion loosened; no JaCoCo `minimum`, `limit`, `value`, `includes` or `excludes`
@@ -4937,7 +5442,7 @@ restore at API 24. REQ-015 AC-17 is met in full only with both.
 | Attribute | How this story serves it |
 |-----------|--------------------------|
 | Functional suitability | No production behaviour changes (no `app/src/main` edit expected); correctness is guarded by the unchanged suite, the case list equal at every increment, the F-1 rule and six mutations (I5), U-066's exact-list tests (I7) and the manifest invariants of CNTR-005 and BUG-016 (2.9) |
-| Performance efficiency | Runtime: none expected (R8 input and kept names compared at every increment). Build: 99 Gradle runs expected, resume checks included, over eleven sessions (section 7), the long ones backgrounded by the harness (4.L); Robolectric 4.18.1 may fetch new `android-all` jars; the verification file grows by an expected several hundred entries; test sandboxes stay at SDK 29 (D6), so no new per-fork memory for a higher level |
+| Performance efficiency | Runtime: none expected (R8 input and kept names compared at every increment). Build: 101 Gradle runs expected, resume checks included, over twelve sessions (section 7), the long ones backgrounded by the harness (4.L); Robolectric 4.18.1 may fetch new `android-all` jars; the verification file grows by an expected several hundred entries; test sandboxes stay at SDK 29 (D6), so no new per-fork memory for a higher level |
 | Compatibility | Co-existence with the toolchain the later stories and the Thunderbird libraries need (AGP 9.5 for compileSdk 37, Kotlin 2.4 for Part B); interoperability of Gradle/AGP/KGP outside the vendors' joint ranges is recorded as G1 to G6 with detectors; the debug build installs over the configured app (IC-4) |
 | Usability | Not applicable to this story's scope (no UI or user-facing text changes) |
 | Reliability | Recoverability: one commit per increment, revert newest-first (D19), the wrapper block restored with a reverted wrapper commit; fault tolerance of the process: write-ahead lines, single-path restores, the resume protocol; maturity: gates and fitness checks at every step |
@@ -5036,7 +5541,7 @@ count is therefore not verified and is record-only. The plan:
 - applies D5 at every dependency increment with the U-060 proof as arbiter, never `diff`;
 - re-runs U-067's six mutations at I5 under a write-ahead protocol that tolerates U-070's and U-074's later tests;
 - states coverage margins from measured values, including the `worker` package's one spare line at floor 0.90;
-- plans eleven sessions with clean boundaries, a resume check against this story's newest commit, and a procedure for
+- plans twelve sessions with clean boundaries, a resume check against this story's newest commit, and a procedure for
   runs longer than the tool limit.
 SC-P1 to SC-P8 are ruled and carried. No scope concern is open; the orchestrator may be asked for a decision only on a
 `seeds-core` difference at I3 or an R8 difference at I3 that 2.11 does not explain.
@@ -5050,5 +5555,5 @@ artifact_path: "sdlc/artifacts/build/sprints/sprint-025/U-071/plan.md"
 story_status: "in-progress"
 current_build_phase: "planning"
 errors: []
-notes: "Amendment A9 (2026-12-23, before I14): I14 checked step by step against the committed evidence; the documents and gates come first (I14), the complete pass last (I14b); one new tool, final_check.py (blob 868d904b); 91 Gradle runs made, 99 expected; two points to rule (A9-R1, A9-R2). Amendment A8 (2026-12-22, ruling 148) is in force after its plan-review re-check: I7 stopped at D72 because Conscrypt 2.8.0 refuses the MD5 self-test of Oracle's JDK and no longer supports TLS 1.0 and 1.1; the TLS tests are repaired in commit I7a on Robolectric 4.15.1, then I7 is repeated, with six failure injections; 97 Gradle runs, ten sessions. Amendment A7 (2026-12-22, during implementation; rulings 140 to 142): compiler-generated classes, compiler warnings read from the writer pass, and the bound for `activity`, all decided by the new inv_check.py (blob 522ea48b) in CMX from I6 on; no Gradle run added (86 planned, 87 with one repeat at I5). A6 correction 3: plan-review B-14, O-46, O-48 and O-49 taken. A6 correction 2 (2026-12-22): plan-review B-13, O-44 and O-45 taken; the complete pass records its start and end in the story's log and needs a quoted brief line of the day (ruling 138); I4's findings added (R27, H-12, the start time at IC-4, renamed service entries, the limit for `activity`); no tool file changed. A6 correction (2026-12-22): plan-review B-11 and B-12 and O-41 to O-43 taken; every repeat of a Gradle run passes `again`, the complete pass has its own one-shot guard `wpfgo`, `quiet12` accepts only a full UTC time; no tool file changed. Amendment A6 (2026-12-22, during implementation; ruling 136): writer passes of I4 to I12 without a forced refresh, one complete refreshed pass in I14 step 0 after twelve quiet hours; a refusal by a repository ends the session (D110); cold_meta.py (new, blob dce2a406) names missing metadata entries offline at each increment; one work folder (ruling 133); lint rule ids by ruling 134 (D113); I4 is repeated in session B3; 86 Gradle runs, nine sessions, one refreshed run to come. Amendment A5 (2026-12-22, during implementation): I3's four stops analysed; r8_check.py reads AGP 9.5's headers (28 of 28 sections equal) and gains same-text, cov-diff and seeds-listed (blob e51fd0a2); D42's I3 condition and D39's coverage rule are adopted (rulings 130 and 131, Record 37); A5 correction: plan-review B-10 and O-34 to O-38 taken; session B resumes at CMP(3) without repeating WP and G; 81 Gradle runs, eight sessions. Amendment A4 (2026-12-22, during implementation): I1 step 4 and D18 decide on dist_proof.py (the wrapper jar's own check, run offline) instead of a hash of an archive the wrapper deletes; the first attempt's three files are kept by name and hash; every restore of a build file goes through rs; the probe compiles and is repeated on the start state; 80 Gradle runs, seven sessions. Amendment A3 (2026-12-22): unzip replaced by r8_check.py zip-list and zip-read (ruling 100); writer passes use --refresh-dependencies (ruling 84) with an also-trust=0 check; verification baseline 808/1468/3/0; accepted re-downloads (ruling 81) and idle daemons (ruling 96) are not stops; start state updated for U-075, U-080, U-074 and U-079, all anchors match once on the predicted text; IC-6 not run by the owner's decision; self-test in the A3 section. A3 correction (2026-12-22): plan-review B-9 fixed (tool outputs removed before each use in 2.10, EV-B, EV-T and I7 step 6), O-26 to O-29 and contract-verification O-17, O-19, O-21 taken, r8_check.py blob stated; SC-P7 and SC-P8 ruled, none open. Amendment A2 (ruling 65): B-8 fixed (r8_check.py section writes LF; the jar side keeps tr -d '\\r'); B-8 reproduced with the A1 tool (exit=1) and fixed with the A2 tool (exit=0) on U-068's committed configuration against the cached dagger-2.59.2.jar; every A1/A2 command self-tested end to end in Git Bash (13 cases) and every other Python-vs-shell comparison listed with its line endings (no further false stop found; one fresh-checkout note recorded). Amendment A1 (ruling 64): plan-review B-7 fixed with contract-verification O-13 (r8_check.py services; I<k>-services.txt at every increment; PAIR lines in original names equal at I0, <p> and I3, a difference stops); plan-review O-21 to O-24 and contract-verification O-14 to O-16 and the :1638 note taken up, none declined; tools re-tested in scratch on synthetic APKs, mappings and seeds inputs and on U-068's committed configuration; no build output read. Iteration 3: plan-review B-6 (ruling 58) and O-12 to O-18, contract-verification O-6 to O-12, the depth check's should-items and four of its five could-items taken up (Iteration 3 table); dropping ENF declined (design D5 step 6 binds it). r8_check.py gains seeds-diff and closure counts, re-tested on U-068's committed configuration evidence and synthetic seeds inputs in scratch. Q-13 to Q-17 carried (2.11: repackaging and the -keepattributes wildcard at I3; no -dontrepackage or keep rule). BUG-029 fix story placed before this story at I0. No new quote item needed (Q-18 optional). 71 Gradle runs in the increments plus 5 resume checks (76), six sessions, unchanged. No Gradle, build, test, device or network step was run in planning; no build output was read in iteration 3."
+notes: "Amendment A11 (2026-12-23, after the reviews; ruling 160): I14-fix also corrects eleven test comments in six files, runs the full gate and has 19 files (correction 1: B-15, O-62 to O-66; searches in A11.9); H-6, H-12, H-14, H-16 and R27 corrected, H-17 to H-21 new; the checksum comparison prepared for the orchestrator (A11.7); 17 commits and 101 runs unchanged. Amendment A10 (2026-12-23, before I14b; ruling 158): four coverage notes of app/build.gradle corrected by comments only, in a commit of their own (I14-fix, 4 files); 17 commits, 101 Gradle runs expected, twelve sessions; H-16 lists the outdated documents. Amendment A9 (2026-12-23, before I14): I14 checked step by step against the committed evidence; the documents and gates come first (I14), the complete pass last (I14b); one new tool, final_check.py (blob 868d904b); 91 Gradle runs made, 99 expected; two points to rule (A9-R1, A9-R2). Amendment A8 (2026-12-22, ruling 148) is in force after its plan-review re-check: I7 stopped at D72 because Conscrypt 2.8.0 refuses the MD5 self-test of Oracle's JDK and no longer supports TLS 1.0 and 1.1; the TLS tests are repaired in commit I7a on Robolectric 4.15.1, then I7 is repeated, with six failure injections; 97 Gradle runs, ten sessions. Amendment A7 (2026-12-22, during implementation; rulings 140 to 142): compiler-generated classes, compiler warnings read from the writer pass, and the bound for `activity`, all decided by the new inv_check.py (blob 522ea48b) in CMX from I6 on; no Gradle run added (86 planned, 87 with one repeat at I5). A6 correction 3: plan-review B-14, O-46, O-48 and O-49 taken. A6 correction 2 (2026-12-22): plan-review B-13, O-44 and O-45 taken; the complete pass records its start and end in the story's log and needs a quoted brief line of the day (ruling 138); I4's findings added (R27, H-12, the start time at IC-4, renamed service entries, the limit for `activity`); no tool file changed. A6 correction (2026-12-22): plan-review B-11 and B-12 and O-41 to O-43 taken; every repeat of a Gradle run passes `again`, the complete pass has its own one-shot guard `wpfgo`, `quiet12` accepts only a full UTC time; no tool file changed. Amendment A6 (2026-12-22, during implementation; ruling 136): writer passes of I4 to I12 without a forced refresh, one complete refreshed pass in I14 step 0 after twelve quiet hours; a refusal by a repository ends the session (D110); cold_meta.py (new, blob dce2a406) names missing metadata entries offline at each increment; one work folder (ruling 133); lint rule ids by ruling 134 (D113); I4 is repeated in session B3; 86 Gradle runs, nine sessions, one refreshed run to come. Amendment A5 (2026-12-22, during implementation): I3's four stops analysed; r8_check.py reads AGP 9.5's headers (28 of 28 sections equal) and gains same-text, cov-diff and seeds-listed (blob e51fd0a2); D42's I3 condition and D39's coverage rule are adopted (rulings 130 and 131, Record 37); A5 correction: plan-review B-10 and O-34 to O-38 taken; session B resumes at CMP(3) without repeating WP and G; 81 Gradle runs, eight sessions. Amendment A4 (2026-12-22, during implementation): I1 step 4 and D18 decide on dist_proof.py (the wrapper jar's own check, run offline) instead of a hash of an archive the wrapper deletes; the first attempt's three files are kept by name and hash; every restore of a build file goes through rs; the probe compiles and is repeated on the start state; 80 Gradle runs, seven sessions. Amendment A3 (2026-12-22): unzip replaced by r8_check.py zip-list and zip-read (ruling 100); writer passes use --refresh-dependencies (ruling 84) with an also-trust=0 check; verification baseline 808/1468/3/0; accepted re-downloads (ruling 81) and idle daemons (ruling 96) are not stops; start state updated for U-075, U-080, U-074 and U-079, all anchors match once on the predicted text; IC-6 not run by the owner's decision; self-test in the A3 section. A3 correction (2026-12-22): plan-review B-9 fixed (tool outputs removed before each use in 2.10, EV-B, EV-T and I7 step 6), O-26 to O-29 and contract-verification O-17, O-19, O-21 taken, r8_check.py blob stated; SC-P7 and SC-P8 ruled, none open. Amendment A2 (ruling 65): B-8 fixed (r8_check.py section writes LF; the jar side keeps tr -d '\\r'); B-8 reproduced with the A1 tool (exit=1) and fixed with the A2 tool (exit=0) on U-068's committed configuration against the cached dagger-2.59.2.jar; every A1/A2 command self-tested end to end in Git Bash (13 cases) and every other Python-vs-shell comparison listed with its line endings (no further false stop found; one fresh-checkout note recorded). Amendment A1 (ruling 64): plan-review B-7 fixed with contract-verification O-13 (r8_check.py services; I<k>-services.txt at every increment; PAIR lines in original names equal at I0, <p> and I3, a difference stops); plan-review O-21 to O-24 and contract-verification O-14 to O-16 and the :1638 note taken up, none declined; tools re-tested in scratch on synthetic APKs, mappings and seeds inputs and on U-068's committed configuration; no build output read. Iteration 3: plan-review B-6 (ruling 58) and O-12 to O-18, contract-verification O-6 to O-12, the depth check's should-items and four of its five could-items taken up (Iteration 3 table); dropping ENF declined (design D5 step 6 binds it). r8_check.py gains seeds-diff and closure counts, re-tested on U-068's committed configuration evidence and synthetic seeds inputs in scratch. Q-13 to Q-17 carried (2.11: repackaging and the -keepattributes wildcard at I3; no -dontrepackage or keep rule). BUG-029 fix story placed before this story at I0. No new quote item needed (Q-18 optional). 71 Gradle runs in the increments plus 5 resume checks (76), six sessions, unchanged. No Gradle, build, test, device or network step was run in planning; no build output was read in iteration 3."
 ---

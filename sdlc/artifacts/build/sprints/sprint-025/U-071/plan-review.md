@@ -6,20 +6,282 @@ gate_id: "plan-review"
 checkpoint: plan-gate
 verdict: PASS
 iteration: 3
-amendment: "A9 (re-check, 2026-12-23 UTC, before I14)"
+amendment: "A11, correction 1 (re-check, 2026-12-23 UTC, before the fix commit)"
 agent: "Solution Architect (separate instance, plan-review)"
-timestamp: "2026-12-23T07:50:10Z"
+timestamp: "2026-12-23T09:00:24Z"
 artifact_reviewed: "sdlc/artifacts/build/sprints/sprint-025/U-071/plan.md"
-base_commit: "82d65b4e"
+base_commit: "abddef52"
 blockers: 0
-observations: 4
+observations: 1
 ---
 
 # Gate Report: gate-result — U-071
 
 ## Gate: plan-review @ plan-gate
 
-## Verdict: PASS (iteration 3, Amendment A9 re-check)
+## Verdict: PASS (iteration 3, A11 correction 1 re-check)
+
+## Summary (A11 correction 1)
+
+I reviewed what changed in the uncommitted plan (SHA-256 prefix `a09f0521e89b1a98`) since my A11 record; HEAD is `abddef52`.
+
+**Result.** B-15 is resolved, and O-62 to O-66 are taken. I repeated the planner's search with my own script, added nine patterns, and found no further comment that this story made untrue. The fix commit can be made. No blocker; one low observation.
+
+### Checks
+
+**1. The new edits.**
+- **C9 and C10** are true: only the `start` methods lead to `serve`, which wraps the accepted socket in both modes and passes the loopback address. `startSelecting` wraps nothing.
+- **C11** is true: `ThemeActivity.onCreate()` reads `getAppTheme()` and calls `setTheme`, and `HostActivity` only extends it. The text no longer says anything about the manifest's contents.
+- **The patch**, taken from the plan's text, applies to HEAD. All seven source files have the stated end blobs and numstat; `comments_only.py` (blob unchanged) gives seven `OK` with the stated line counts.
+- **The `\u` search** is in step 3 and prints 0 and 0. With an escape planted in the theme test, the tool still passes the file, as expected, and the search prints 1 and 1.
+
+**2. The search (A11.9).** My script gives the same base, 254 files and 2,539 comment blocks, and the same hits per pattern:
+
+| | P1 | P2 | P3 | P4 | P5 | P6 | P7 |
+|---|---|---|---|---|---|---|---|
+| lines / files | 11 / 7 | 47 / 7 | 136 / 20 | 17 / 12 | 12 / 5 | 2 / 2 | 8 / 7 |
+
+I read all hits of P1, P4, P5, P6 and P7 and more than forty of P3, and agree with every judgement.
+
+**Premises no pattern covers.** I searched for nine more: key store and cipher, Mockito, GreenMail, coroutine checks, Robolectric's behaviour, platform and JDK levels, coverage, compiler, build tools. The version of a tool written as a fact is covered by P4. Four comments describe a raised tool's behaviour without its version, so I tested them against the cached libraries:
+
+| Comment | Before | Now | Finding |
+|---------|--------|-----|---------|
+| `BackupImapStoreDelegateIntegrationTest`: GreenMail does not support `UID SEARCH` with `HEADER` | 2.1.3 answers the app's own query with `BAD Search command not supported` | 2.1.15 gives the same answer | still true |
+| `AuthPreferences`, `AuthPreferencesTest` and others: Robolectric has no AndroidKeyStore | the name is in no class of 4.15.1 | nor in any class of 4.18.1 | still true; only "4.12.x" is out of date (H-16) |
+| `MessageGeneratorTest:200`: Mockito's `MissingInvocationChecker` calls `hashCode()` | 5.18.0 | the class is byte-identical in 5.24.0 | nothing changed |
+| `…JdkProviderTest:64`: the looper annotation is deprecated | 4.15.1: yes | 4.18.1: yes | still true |
+
+The fixture's key store comments are A8's own and true; those on how the test keys were generated are history. The cooperative-cancellation comments name no form that I5 changed.
+
+**3. The commit and step 7.** The list expands to 19 files. I made the commit on a scratch clone with the planned subject and ran step 7's searches: 16 subjects; two commits under the forbidden paths, the fix and I7a; eight test files, each at the stated blob. The path filter is `app/src/test`, so the theme test is not missed. The sentences for AC-23 and AC-24 say what the diff shows. 17 commits and 101 runs; 102 over thirteen sessions with the fix and I14b apart.
+
+**4. O-62 to O-66** are in A11.2, step 3, D119's reading, H-17 and A11.7. I0 to I14 and 4.M are unchanged, no text of the old numbers is left, and the hygiene scan of the plan is clean. The correction adds no command with a forced refresh, and `wpfgo`, WPF and D114 are unchanged.
+
+### Blockers
+
+None.
+
+### Observations
+
+- **O-67 (record of the search).** A11.9 says that a tool's behaviour described without a version number would not be found. The table above closes that for the four comments I found; the log entry of the fix may cite it. No change to the plan is needed.
+
+### Not checked
+
+The fix commit's gate; `k9mail-vendored/`, resources and text inside code strings, as A11.9 also says; the Robolectric behaviour described in the ten "4.12" comments, beyond the key store; `app/build`; any device.
+
+## Phase Completion Report (A11 correction 1)
+
+---
+story_id: "U-071"
+phase: "plan-gate/plan-review"
+verdict: "PASS"
+artifact_path: "sdlc/artifacts/build/sprints/sprint-025/U-071/plan-review.md"
+story_status: "in-progress"
+current_build_phase: "implementation"
+errors: []
+---
+
+# Amendment A11 record (superseded by the A11 correction 1 re-check above)
+
+## Verdict: FAIL (iteration 3, Amendment A11 re-check, superseded)
+
+## Summary (Amendment A11)
+
+I reviewed Amendment A11 and every other change of the uncommitted plan (SHA-256 prefix `0488a710eb693649`) against HEAD `abddef52`.
+
+**Result.** The eight new comment texts are true, the proof tool and the full gate are sound, and no path leads to a forced refresh. **One blocker, small:** A11.1 says that nothing else in the walked files is untrue, but two more test comments are, both made so by this story. The commit exists to remove such comments, so they belong in it. The fix is comment text only.
+
+### Blocker
+
+**B-15. Two test comments that this story made untrue are missing from the commit.**
+
+| Place | What it says | Why it is untrue |
+|-------|--------------|------------------|
+| (a) `LoopbackTlsTestServer.java:30` and `:56` | "in both modes, wraps the accepted plain socket in a server-side TLS socket and handshakes"; "The server **always** wraps an accepted plain socket" | True until I7a. `startSelecting`, added by I7a, wraps nothing and runs no TLS provider; the class says so itself at `:51-54`. Ruling 160 covers it word for word (made untrue by Amendment A8), in a file the commit already edits |
+| (b) `EnrollmentDialogThemeTest.java:116-117` | "the AGP 9 unit-test manifest declares no app components and no application theme" | The same premise as the four coverage notes of ruling 158. Since I3 that manifest holds the app's six receivers (`I3-unit-test-manifest.txt`). The build file would be corrected and this file would still say the opposite |
+
+*What must change:*
+1. **(a)** Add an edit to `a11.patch`. Suggested: at `:30` "and then, in both modes of the {@code start} methods, wraps …"; at `:56` "Except after {@link #startSelecting}, which uses no TLS socket, the server wraps an accepted plain socket …".
+2. **(b)** Ruling 160 names Amendment A8 and the provider's raise, not the plugin's. The coordinator says whether it covers this one. I recommend yes. Suggested text: "…, not from the manifest." with the rest of the sentence dropped: the test does not need it, and whether the manifest names an application theme today was not measured.
+3. Follow-up numbers: the blob, numstat and code-line count of `LoopbackTlsTestServer.java` (code lines stay 211). With (b) also: a seventh file in the proof, 19 files in the commit, eight test files and one blob more in I14b step i, and the texts for AC-23 and AC-24.
+4. A11.1's sentence "Nothing else is untrue" is limited to what was walked.
+
+I found (b) by searching all test sources for the premises this story changed (manifest, provider, tool versions). Other hits, such as "Robolectric 4.12.x", were untrue before the story.
+
+### Checks
+
+**1. The eight texts.** I compiled the edited tests in my own plain-JVM harness (59 cases of the four TLS classes) and ran the injections again:
+
+| Run | Result |
+|-----|--------|
+| edited tests, Conscrypt 2.5.2 and 2.8.0 | 0 failures each |
+| T-1 (floor removed), 2.8.0 | 18 failures, as before |
+| T-1, 2.8.0, **the helper's last assertion taken out** | 6 failures; **none** of the eight refusals fails |
+| T-1, 2.5.2, the same assertion taken out | 18; all eight refusals fail |
+| T-2 (pinned handling), 2.8.0, the same assertion taken out | 7; the four pinned refusals still fail |
+
+- **C6** is therefore exactly right: on 2.8.0 that assertion is the only check in the helper that notices a removed floor.
+- **C2 and C4** are right: the check on the enabled lists runs first and is what fails; the server completes no handshake; the alert under 2.8.0 is the provider's own. This is the standard of my A8 record.
+- **C1 and C3** are right: four tests in one class, six in the other; insertion and removal both happen before the test's server starts, and the removal is in a `finally` block on every path.
+- **C5** is right: 2.5.2 enabled both old versions, 2.8.0 supports neither, and the JDK provider lists them and leaves them off.
+- **C7 and C8** are right: after `startSelecting` the result is `ALERT:` and the number, or `FAILED:`, `TIMEOUT`, `INTERRUPTED`.
+
+**2. `comments_only.py`.** Blob `d51a18058b06439f531703b6a71fd1697d8d3008`. On the six files, edited from the plan's text: six `OK` with the stated line counts, blobs and numstat.
+
+| Attack | Result |
+|--------|--------|
+| changed string, number, annotation; annotation removed; `//` or `/*` put into a string | stop |
+| assertion commented out by `//` or by a block comment; a statement pulled up behind `//` | stop |
+| a Javadoc closed early so that code appears; two statements joined | stop |
+| changed indentation or inner spaces | stop |
+| a blank line or trailing spaces, added or removed | passes; harmless, but the plan does not say so |
+| a Javadoc `{@code}` edit | passes, as it must |
+| Gradle: floor changed; block comment around a floor; triple-quoted string | stop |
+| **a Unicode escape in a comment** (backslash-u000a, or one that closes the comment) that makes code appear | **passes** (O-62) |
+
+The new texts hold no such escape, and no text block occurs in the six files.
+
+**3. The proof and the run (A11.3).** One full gate from `clean` is right and sufficient: it compiles and runs the edited tests, so the commit stands alone if the pass is refused. The commit list expands to 18 files.
+- **Debug APK expected byte-identical:** supported. The hash is the same at I6, I7, I12 and I14, across the test-only commit I7a and the comment-only edits of I14.
+- **Release APK's hash:** I can neither prove nor refute the cause. The size is equal from I6 to I14, the hash differs each time, and `META-INF/version-control-info.textproto` is in the release entry list only. No APK is kept in the work folder. "Not proven" is the right wording.
+- **The extracts of step 5**, run into my own folder: 81 lines as stated, and the hygiene scan is clean.
+
+**4. I14b's step 7 (A11.4).** 16 subjects, seven test files, two commit ids and the four floor lines are right for the commit as planned; see B-15 for what changes. `vm_proof.py` still refuses any removal or alteration.
+
+**5. The hand-overs.**
+- **H-6:** right. The verification file lists `aapt2` 9.5.2 for Windows only, as it did for 9.0.1 and 8.7.3. The cache keys leave out the verification file, and the workflow sets no `permissions`. The "must not" list is right.
+- **H-14:** right. It reads the list the app sets, which a refused handshake cannot show, and its control is on the same device in the same run. The Android 11 system images are installed (`google_apis` and `google_apis_playstore`, x86).
+- **H-17, the established part, checked in both plugin jars:** 2.59.2 writes `-Adagger.fastInit=enabled` into the task's own action; 2.60.1 does not. 2.60.1 copies the option from the variant's list when the task is configured, and calls `configureAggregatingTask` (line 107) before `configureProcessorFlags` (line 108), which fills that list. The option is on by default in 2.60.1, so a changed default is ruled out.
+- **H-17, the inference:** the most likely reading. An eager `withType(JavaCompile) { … }` configures every matching task as it is registered, and this one is registered before the list is filled. Another cause fits as well: anything else that configures the task that early, in the Android plugin or another plugin. H-17's "if the form does not come back, stop and look again" covers it.
+- **H-18 to H-21, R27 and H-12:** consistent with the reviews.
+
+**6. The checksum comparison (A11.7).**
+- **The list:** the script gives 346 added, none gone or changed, each with a matching file in the cache; 104 `google` and 242 `central`.
+- **Repositories:** the order stated is what the build files declare. Asking the other repository after a 404 is sound: if only one has the file, that one served it. Two repositories can hold different bytes under the same name, so a **mismatch** also needs the second look (O-63).
+- **SHA-1 where no SHA-256 is published:** acceptable. The published value is compared with a file already on disk, so an attacker would need a second file for a given SHA-1, which is not known to be possible. Collisions, SHA-1's known weakness, do not help here. The record should count these files, as planned.
+- **When:** after I14b and **not on the same day**. Before it, 242 requests to Central could bring a refusal and move the twelve hours. The 104 files at Google are on another host and can be done at any time.
+
+**7. Consistency.** I0 to I14 and 4.M are unchanged; 96 runs made, 5 to come, 101; 102 over thirteen sessions with the fix apart, as intended; 17 commits. The hygiene scan of the plan is clean. The fix's gate carries no refresh flag, and `wpfgo`, WPF and D114 are unchanged.
+
+### Observations
+
+- **O-62 (`comments_only.py`).** Java reads Unicode escapes before comments, the tool does not. Add to step 3: `git diff HEAD -- $F | grep -cF '\u'` → `0`. The compile and the case list of the gate would catch most such cases anyway.
+- **O-63 (A11.7 step 2).** Say that a mismatch in the inferred repository is also checked against the other one before it is reported, and that the record names the repository that matched.
+- **O-64 (D119's reading).** "Step e names the component that asks for it" can be made checkable: name the cached POM and quote the parent or import line that holds the file's coordinates. If no such line is found, report before the commit, as step e says for unexplained entries.
+- **O-65 (H-17, a trap for its story).** In 2.60.1 the project property is read with `Boolean.parseBoolean`, so `-Pdagger.hilt.fastInit=enabled`, the form the plugin's own message gives, switches the option **off**; only `true` keeps it on.
+- **O-66 (A11.7 step 6).** Record 26 asks for the comparison before an entry is added. The note says openly that it was done after. That is a deviation from the owner's rule, so the owner should be told, not only the story's note.
+
+### Not checked
+
+The fix commit's gate; `PinnedCertificateSocketFactoryExpiryTest` in my harness; any published checksum; Hilt's behaviour in a build; whether today's unit-test manifest names activities or an application theme; `app/build`; any device.
+
+## Phase Completion Report (Amendment A11, superseded)
+
+---
+story_id: "U-071"
+phase: "plan-gate/plan-review"
+verdict: "FAIL"
+artifact_path: "sdlc/artifacts/build/sprints/sprint-025/U-071/plan-review.md"
+story_status: "in-progress"
+current_build_phase: "implementation"
+errors: []
+---
+
+# Amendment A10 record (superseded by the Amendment A11 re-check above)
+
+## Verdict: PASS (iteration 3, Amendment A10 re-check, superseded)
+
+## Summary (Amendment A10)
+
+I reviewed Amendment A10 and every other change of the uncommitted plan (SHA-256 prefix `9e9be0d1afef24e5`) against HEAD `abddef52`.
+
+**Result.** The four new comments are true, the edit changes comments only, and I found no fifth comment that this story made false. A10 opens no path to a forced-refresh run. No blocker is open; three low observations.
+
+**Correction to my A9 record.** There I called the notes beside the coverage floors dated history. That was wrong for the two notes A10 corrects: they state in the present tense that Robolectric gets a manifest without the app's components, which stopped being true at I3.
+
+### Checks
+
+**1. The new texts against their sources.**
+
+| Statement | Source | Finding |
+|-----------|--------|---------|
+| U-060: `compat` 16/73, `receiver` 29/58, no line to spare; three class-declaration lines not run (`:38`, `:15`, `:7`) | U-060 log `:185-186` | right |
+| The cause at U-060: a unit-test manifest without the app's components | the same, after QA compared the line data of both builds; the log states it as the cause | as the source has it |
+| U-068 brought `compat` to 18/71 | U-068 log `:122`, `:152` | right |
+| U-068 added `BackupBroadcastReceiverTest`: `receiver` 39/58, 67.2 % | the same, `:70`, `:152` | right |
+| `compat` 19/71, 26.8 %, 4 to spare | `I3-` and `I14-coverage.txt` | right |
+| `receiver` 40/58, 69.0 %, 11 to spare | the same | right |
+| The two lines run again since AGP 9.5.2 | 18/71 and 39/58 at I2; `LINE-GAINED` for both lines in `I3-compare.txt` | right |
+| That manifest holds the app's six receivers | `I3-unit-test-manifest.txt` names six; the app's manifest declares six | right |
+| The manifest is the reason | not established | marked as inferred in the comment |
+
+The history is in the past tense and stays true.
+
+**2. Comments only.** Applied to HEAD's file: each old text occurs once, blob `38384de434ed5958e4ac6425f44134cd1106d205`, numstat `12 9`, 330 code lines on both sides, equal. `cov_floors.py` on the new file and I14's report gives `I14-coverage.txt` exactly.
+
+I tried to defeat the comparison:
+
+| Change | Result |
+|--------|--------|
+| a floor set to 0.19; the floors 0.20 and 0.50 swapped | refused |
+| a new line without its `//` | refused |
+| a floor commented out, or pulled up into the comment above it | refused |
+| `//` inside a string, or a changed string that begins with `//` | refused |
+| a block comment around a floor, or in place of the new comment lines | refused |
+| no change at all | refused |
+| the planned edit, also with CRLF line ends | accepted |
+
+**3. The short run.** `UP-TO-DATE` is possible: at I13 the task printed exactly that. The commit is still proven, because the floors do not rest on this run: `cov_floors.py` in step 3 evaluates the 18 rules of the changed file against I14's report. What only the run can show is that Gradle still reads the script. See O-59 for what the log should show. **"If the pass is refused, the commit stands" is sound:** the code equals I14's line for line, and G(14) ran on it.
+
+**4. Every comment of both build files, read for premises.** No further one that this story made false. The ones I looked at most closely:
+- `:51` (AGP 9 refuses `proguard-android.txt`): a statement about AGP 9, not checked again for 9.5.2; the planner says so.
+- `:170-171` (GreenMail brings Angus Mail): still so with 2.1.15.
+- `:220`, `:273` (class folder and task names): both still in use; the guard and the gate log show it.
+- `:398` (Kotlin 2.3 no longer emits some lines): dated; the package is still 17 of 29.
+- `:494-498` (`di`): I4 moved the package from 2 to 3 of 29 lines, but "only a single provider line is covered" was untrue at 2 already. H-16 has it.
+- `:579` (`BackupTriggerWorker`): its generated classes still have no counter.
+
+**5. I14b as changed.**
+- **Subjects:** 15 today, so 16 at step i and 17 in the hand-off list. The fix's subject is found by the same search.
+- **Step 7 (vii):** on the new file the command prints the four lines, and the second one `2 minimum = 0.20`, `2 minimum = 0.50`. A single changed floor breaks these counts. Swapped floors would not, but step 3 refuses a swap and I14b edits no build file.
+- **Lists and numbers:** 4 files for the fix, 21 for I14b as before; 96 made and 5 to come make 101, or 102 with a session more.
+- **No path to a forced refresh:** the short run carries no such flag, and the WPF command, `wpfgo`, `quiet12` and row D114 are unchanged. A brief and the time are still needed.
+- **The note's sentences** on AC-16 (b), AC-20 (a) and AC-24 say what the diff shows. AC-20 (a) asks that no value changes, and none does.
+
+**6. H-16** has everything of O-57 and O-58. Its line numbers are right. O-61 names what I would add.
+
+**7.** I0 to I14 and 4.M are unchanged. The hygiene scan of the plan is clean.
+
+### Blockers
+
+None.
+
+### Observations
+
+- **O-59 (the short run).** Step 4 asks only for `exit=0`. Add `--rerun` after the task name, which repeats this one task without the tests, and expect a line `> Task :app:jacocoTestCoverageVerification` with nothing behind it. If the plan's command is kept and the line says `UP-TO-DATE`, the log should say that the run shows only that the script is read, and that the floors are proven by step 3.
+- **O-60 (IC-4 if the pass stays open).** Section 10.1 still says "I14 if the complete pass is still open". The last commit is then I14-fix. The APK is I14's, since the short run builds none; the launch check should say that the two commits differ in comments only.
+- **O-61 (H-16, more places untrue before this story).** `systems.md:53` still names the JitPack k-9 library. In `app/build.gradle`: `:73-75` (`MmsReceiver` and `SmsReceiver` "are removed by MU-005"; both still exist) and `:298-299` ("three gated packages"; there are 18 rules). H-16's row for `:271-276` also applies to `:321-323`, in part.
+
+### Not checked
+
+The short Gradle run and its real output; `proguard-android.txt` under AGP 9.5.2; `app/build`; any device.
+
+## Phase Completion Report (Amendment A10, superseded)
+
+---
+story_id: "U-071"
+phase: "plan-gate/plan-review"
+verdict: "PASS"
+artifact_path: "sdlc/artifacts/build/sprints/sprint-025/U-071/plan-review.md"
+story_status: "in-progress"
+current_build_phase: "implementation"
+errors: []
+---
+
+# Amendment A9 record (superseded by the Amendment A10 re-check above)
+
+## Verdict: PASS (iteration 3, Amendment A9 re-check, superseded)
 
 ## Summary (Amendment A9)
 
@@ -130,7 +392,7 @@ I14 changes no line number in these files.
 
 I14 and I14b themselves; whether the pass adds exactly the two files (derived from cached POMs, as the plan says); the Gradle and AGP statements on the vendors' pages (taken from the compatibility record); `app/build`; any device.
 
-## Phase Completion Report (Amendment A9)
+## Phase Completion Report (Amendment A9, superseded)
 
 ---
 story_id: "U-071"
