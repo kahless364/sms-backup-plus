@@ -333,6 +333,8 @@ Checked and unchanged (contract verification of U-084, re-check of A5, section 3
 
 **Orchestrator note, 2026-12-23 (story U-076 closed):** the story's facts F-2 and F-3 and its opening quote cite lines of `WorkManagerScheduler.kt` as they were before U-076; F-2's "until story U-076" is over. The planner reads the file again. Story U-083 receives a waiting test worker and a test of a running regular backup under a restart's registration (ruling 169), which this story's tests can build on.
 
+**Orchestrator note, 2026-12-23 (story U-078 closed):** the app's description of "Incoming schedule" now ends "… or tap Backup to back up now", and the README says "tap Backup to back up at once". If this story makes a manual backup wait behind a running one, both sentences are kept true or changed in the same story (code review and QA of U-078).
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
 

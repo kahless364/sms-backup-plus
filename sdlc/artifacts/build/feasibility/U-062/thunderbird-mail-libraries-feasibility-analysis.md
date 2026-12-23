@@ -3207,3 +3207,23 @@ Recorder: Orchestrator.
 **Next in sprint 025:** story U-078 (the text of the incoming-backup delay corrected), whose plan is through its gates.
 
 Recorder: Orchestrator.
+
+### Record 64 — 2026-12-23 (story U-078 built, checked on a device and closed)
+
+**Story U-078** (the text on the delay of the backup of incoming SMS says what the app does; the owner's wording; the text part of BUG-025). One commit, `240313e0`: the default description of "Incoming schedule", the README's answer, and the 24 translations of the old description deleted, so that the corrected default shows in every language. No code changed; 909 tests as before; lint's report identical; in both APKs only the resource table differs. Four Gradle runs by the developer, as planned; no stop row fired; no repository refused.
+
+**Reviews and QA.** Code review: pass with findings, nothing needed before the commit; no sentence of either text is false against the code, and both match the owner's wording. Security review: pass, informational notes only. QA: pass, all 10 criteria, with its own gate, lint, both APKs and a comparison of the texts by script. "Up to about 15 minutes later" is the upper limit set by the trigger's minimum period; two claims (Android can hold the app's background work; opening the app releases it) rest on device records, not on code.
+
+**The device check (AC-10) passed:** on the Android 16 virtual device, in English, the settings screen shows the corrected description in full at the default text size. Nothing else on the device was changed.
+
+**A correction of the orchestrator's:** an earlier statement to the owner gave the trigger's delay in story U-071's device run as 5 seconds; the record shows 10 (5 seconds was the time from pressing Backup). In story U-077's run it was 11 seconds.
+
+**For the owner, optional (neither makes the present text wrong):** the README's answer could also say that a sent message, and a call if "Backup after call" is on, start the wait again, and that with "Require Wifi" off a scheduled backup still waits for a network connection. Older and outside this story: the summary of "Require Wifi" says "Only backup when connected to Wifi", while the Backup button is not held to Wi-Fi (handed to BUG-038).
+
+**Hand-overs written into the receiving records:** story U-086 (a manual backup that waits behind a running one would make "tap Backup to back up now" untrue), BUG-038 (two texts), the story's own notes for BUG-043, the owner's item PO-E and the targetSdk story.
+
+**Next in sprint 025:** story U-081 (the retry cap counts only runs that asked for a retry), whose plan is through its gates; then U-083, whose plan must first be amended (ruling 169).
+
+No ruling in this record.
+
+Recorder: Orchestrator.

@@ -1,6 +1,6 @@
 ---
 type: story
-status: in-progress
+status: done
 sprint: '025'
 artifact_type: user-story
 priority: medium
@@ -43,8 +43,9 @@ title: Correct the Incoming schedule help text and the README so that they no lo
 pipeline: ''
 domain: modernization
 requirement_source: bug:BUG-025
-updated_at: '2026-12-23T04:00:15.285Z'
-current_build_phase: implementation
+updated_at: '2026-12-23T21:20:24.296Z'
+resolution: done
+updated_date: 2026-12-23
 ---
 
 # U-078: Correct the Incoming Schedule Help Text and the README So That They No Longer Promise a Backup After the Configured Delay, Admit a Wait of Up to About 15 Minutes or Longer When the App Is Rarely Opened, and Let the Translations Fall Back to the Corrected English
@@ -195,8 +196,31 @@ None. CNTR-MODERNIZATION-004 INV-4 states the requested delay and no latency bou
 - **Not run by ruling:** checking the fallback by setting the app's language on the emulator (a device setting outside the app's own state).
 - **Before every call of the sanitising tool** the developer removes the output file and treats the step as failed unless the tool prints that it wrote lines.
 
+**Orchestrator notes at the close, 2026-12-23 (decision appendix, Record 64).** The story is one commit, `240313e0`, on start commit `f5318efc` (the commit that closes story U-077): `README.md`, the default `strings.xml` (one line) and the 24 locale files (one line deleted each). No code, test, build or lint file changed; 909 tests as before; lint's report is identical before and after; in both APKs only the resource table differs.
+
+- **The texts** equal the owner's wording character for character (QA compared them by script). In every language other than English the title of the setting stays translated and its description is now the English default.
+- **Each claim against the code** was re-read at the start commit by the developer, by the code review and by QA: none is false. "Up to about 15 minutes later" is the upper limit set by the content trigger's minimum period: an SMS is noticed within seconds if the trigger has not run in the last 15 minutes, otherwise after the rest of that period. Two claims rest on device records of one virtual device (BUG-025), not on code: that Android can hold the app's background work, and that opening the app releases it.
+- **AC-10, the device check:** `evidence/AC10-emulator.txt`: on the Android 16 virtual device, in English, the "Auto backup settings" screen shows the corrected description in full, its last words included, at the default text size. The result rests on the orchestrator's record.
+- **Two optional refinements of the README's answer, for the owner** (code review R-1 and R-2, QA; neither makes the text wrong): the wait also starts again for a sent message, and for a call if "Backup after call" is on; with "Require Wifi" off a scheduled backup still waits for a network connection.
+- **Not in this story's scope and handed on:** the unchanged summary of "Require Wifi" says "Only backup when connected to Wifi", while the Backup button is not held to Wi-Fi (security review F-1; BUG-038); a grammar slip at `README.md:280`; this README answer does not mention that messages with one-time codes, which Android 17 hides for three hours, are noticed hours later (for the targetSdk story).
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
+
+**Closed 2026-12-23.**
+
+| Gate | Verdict | Report | Findings |
+|------|---------|--------|----------|
+| Code review | PASS WITH FINDINGS | `sdlc/artifacts/build/sprints/sprint-025/U-078/review-code.md` | No blocker; nothing needed before the commit. No sentence of either text is false against the code; both match the owner's wording. R-1, R-2 (Low): two optional refinements of the README for the owner. R-3: three statements of the log have no saved evidence, and no criterion rests on them. R-4: the description may be cut off at very large text sizes (seen in full at the default size) |
+| Security review | PASS | `sdlc/artifacts/build/sprints/sprint-025/U-078/review-security.md` | Informational only. The texts make no claim that a message is already backed up. F-1: the Backup button is not held to Wi-Fi, and the unchanged "Require Wifi" summary says more (older; BUG-038). F-2: with a schedule of 30 minutes or 1 hour a steady stream of messages can postpone the incoming backup repeatedly, as the README now says |
+| QA | PASS | `sdlc/artifacts/build/sprints/sprint-025/U-078/qa-results.md` | All 10 criteria met. Its own gate (909 tests), lint, both APKs (the new description once, for the default configuration; none of the 25 old ones; the title in all 25), and a byte comparison of the texts and of the 24 locale files. AC-10 and the two claims about Android holding work rest on device records |
+
+**Hand-overs recorded at close (orchestrator; decision appendix, Record 64):**
+
+- **To the owner:** the two optional README refinements.
+- **To story U-086 (backups wait for one another):** its lock would make a manual backup wait behind a running one, so "tap Backup to back up now" and the README's "tap Backup to back up at once" must be kept true or changed with it. **To BUG-043 and the owner's item PO-E:** each changes when automatic backups start; this text is read again with them.
+- **To BUG-038:** the "Require Wifi" summary; `README.md:280`.
+- **To the targetSdk story (no file yet):** the one-time-code sentence for this README answer.
 
 ## Notes
 

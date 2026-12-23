@@ -233,6 +233,12 @@ Not done beyond the items: later stories changed versions, libraries and coverag
 - `README.md` still asks for the app log in bug reports; since U-077 nothing writes to that log (see BUG-039).
 - `sdlc/artifacts/engagement/endpoints.md:5` and `:53` say the OAuth client id is not in the repository; it is in `app/src/main/res/values/keys.xml:3` (BUG-044).
 
+**Added by the orchestrator on 2026-12-23, at the close of story U-078 (texts for users that its reviews found and that were outside its scope):**
+
+- `app/src/main/res/values/strings.xml:173`, the summary of "Require Wifi", says "Only backup when connected to Wifi"; the Backup button's manual run is not held to Wi-Fi (`WorkManagerScheduler.kt`, the manual request has no network constraint), and the README now says that a *scheduled* backup waits for Wi-Fi. The translations repeat the old summary.
+- `README.md:280`: a grammar slip ("that Android shows it late").
+- The README's answer on the incoming schedule (story U-078) could also say, if the owner wants it: a sent message, and a call if "Backup after call" is on, start the wait again; with "Require Wifi" off a scheduled backup still waits for a network connection.
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
 
