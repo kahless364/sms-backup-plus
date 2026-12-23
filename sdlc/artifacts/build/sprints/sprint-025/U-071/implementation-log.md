@@ -1,11 +1,11 @@
 ---
 artifact_type: implementation-log
 story_id: "U-071"
-verdict: ""                        # set at S2-I14, when the story's last increment is done; sessions A to F
+verdict: ""                        # set when the story's last increment is done: that is I14b (Amendment A9); sessions A to G
 agent: "Developer"
-timestamp: "2026-12-23T01:43:31Z"
-files_changed: 0
-files_created: 0
+timestamp: "2026-12-23T08:01:46Z"
+files_changed: 14                  # against the start commit, without this story's own records
+files_created: 1                   # the test helper OldVersionTestTlsProvider.java
 tests_added: 0
 tests_passing: 879
 ---
@@ -1510,3 +1510,183 @@ Commit: `U-071 S2-I13: CI workflow on checkout v7, setup-java v6, cache v6`, 8 f
 - **For I14:** `<p>` is I12, whose inventory has 452 classes (ruling 154). The complete pass of I14 step 0 needs the orchestrator's word in that session's brief (ruling 138). Known gaps for it (row D112): `guava-parent-33.6.0-jre.pom` (I4) and `guava-parent-33.7.2-jre.pom` (I7).
 
 Next: I14 step 0 (a new session starts with 4.R; first `net "$(lastrun)"` and `base I12`)
+
+## Session G: S2-I14 (Amendment A9; ruling 138: no run with `--refresh-dependencies`; the brief does not name the complete pass)
+
+### Resume check (plan 4.R, 2026-12-23T07:53:39Z)
+
+- `work-exit=0`; HEAD `0a37e877`; the newest story commit is `93413222` (I13), equal to `LAST`. The four commits since are documents only; nothing before `foreign-on-paths-end` or `porcelain-end`; `vm-clean-exit=0`; two `LOCAL ADDITION` lines; no probe;
+  seven `APPLYING` headings and seven `restored` lines in the mutation log, six and six in the TLS injection log; no Gradle process at all; index clean. All twelve tool blobs equal plan 4.0's list.
+- `lastrun` (corrected by A9) names `I13-ci-coverage.log`: `net=ok exit=0`, `last-run-net-exit=0`. `base I12`: `base-ok I12`; `I12-kclasses.txt` has 125 lines; the control folder `i7-wp-xml` holds its 94 reports.
+- VER(`resume-version-g`) 07:53:54Z, 2 s, `exit=0`, `net=ok`: Gradle 9.9.2, the Daemon JVM line citing `gradle/gradle-daemon-jvm.properties`.
+- The last line of session F names "I14 step 0"; Amendment A9 changed the order (steps 1 to 9 first, the complete pass last as I14b). That is not row D90.
+- `final_check.py` written with the Write tool, blob `868d904b0339c7ba3ae607224ea9c283ff282386` as in plan 4.0.
+
+### S2-I14: documents, final gates and checks (AC-16, AC-18 to AC-24, IC-1, IC-2)
+
+I13 commit: `93413222`.
+
+`net=ok` after every run; the gate log has no download line. No run wrote verification metadata.
+
+| Step | Started | Duration | Result | Evidence |
+|------|---------|----------|--------|----------|
+| 1 E14.1 to E14.15, CK(14) | 07:54Z | | each old text found exactly once; `build.gradle` `9 9`, `app/build.gradle` `8 8`, `code-location.md` `3 3`; 34 changed build-file lines, none without a comment; both build files are equal to HEAD's once comments are removed | `I14-checks.txt` |
+| 2 G(14) | 07:55:29Z | 186 s | `exit=0`; **881 tests, 0 failures, 0 errors, 2 skipped**; 18 floors hold; backgrounded (row D53), notice awaited | `I14-gates.txt`, `I14-warnings.txt`, EV-T, EV-B |
+| 2 CMP(14), CMX(14) | 07:59Z | | every `vs I12` line `exit=0`; `cov-diff-exit=0`, `inventory-exit=0`, `bound-exit=0` | `I14-compare.txt` |
+| 2 VER | 07:59:29Z | 2 s | `exit=0`: Gradle 9.9.2, the Daemon JVM line citing the criteria file, no loopback error | `I14-gradle-version.txt` |
+| 3 DEP(14) release | 07:59:36Z | 16 s | `exit=0`; `TOTAL 84 MULTI 0` | `I14-deps-releaseRuntime.txt`, `…-tree.txt` |
+| 3 DEP(14) test | 07:59:57Z | 14 s | `exit=0`; `TOTAL 135 MULTI 0` | `I14-deps-debugUnitTestRuntime.txt` |
+| 4 end proof | 08:00Z | | configuration block unchanged; 0 removed or altered; 346 added in 185 components; `proof-exit=0`; `components=993 artifacts=1814 trust=3 also-trust=0`; at `<start>` also 3 and 0 | `I14-vm-proof.txt`, `I14-vm-added.txt` |
+| 5 sweep and searches | 08:00Z | | seven hits, below; `snapshot-exit=1`; `java-home-set-exit=1`; AC-22 (a) `1`, `4`, `14`, `5`; `buildToolsVersion=0` | `I14-sweep.txt` |
+| 6 counts | 08:00Z | | 881 with `--untracked`, on the working tree before this commit; 881 at `<start>` | `I14-junit-totals.txt`, `I14-cases.txt` |
+| 7 final checks | 08:01Z | | as expected in every point, below | `I14-final-checks.txt` |
+| 8 records, hygiene scan in batches | | | `compatibility-record.md` completed; `scan-exit=0`, `files=554 ok=554 other=0` (518 at I13 and 36 new ones); row D88 not used | `I14-scan.txt` |
+
+**The edited files.** `build.gradle` blob `d8500964…` to `7070c6c2…`; `app/build.gradle` `91ab782a…` to `5ec57e15…`; `code-location.md` `b59910c7…` to `5e57acec…`. Each was read once from top to bottom after the edits. No changed passage is untrue of the tree. The new statements were
+checked against the build files, `I7-deps-debugUnitTestRuntime.txt` (ASM 9.11.1), the resolved Byte Buddy 1.17.7 and the research (C3, C6, C9 to C12, C15 to C17).
+
+**Comparison with I12 (decides).** All 19 `vs I12` comparisons read `exit=0`, the raw coverage files included: kept names (both lists), `seeds-core` (`changed=0`), `usage-core`, R8 sections (`ALL EQUAL`), merged and packaged manifests, both APK entry lists,
+KSP list, cases, totals, javap 61, 61, 52, `services-pairs`; 27 manifest classes, `not-identity=0`, all ten `rules` lines `OK`, `min_api: 24`; invariants, `so=0`, nine self-mapped classes, backup descriptor `4 4 2 2`. `cov-diff` prints no line. `I14-r8.txt` equals I12's line for line. The debug APK is byte-identical to I12's; of the
+release APK only the hash differs, not the size or the entry list. `I14-warnings.txt`: I12's lines apart from a temporary file's number and the order of two lint lines; no error-class item.
+
+**Comparison with I0 (recorded; `vs-I0-as-at-I12-exit=0`).** Eight `vs I0` lines are not equal, the same eight as at I12 (`I12-compare.txt`), each accepted when it arose:
+
+| Line | What differs | Accepted at |
+|------|--------------|-------------|
+| `merged-debug.xml`, `merged-release.xml` | line endings only; `merged-*(text) vs I0 exit=0` | I3 (Amendment A5, D41) |
+| `seeds-core.txt` | nine lines added, none removed | I3 (ruling 130) |
+| `usage-core.txt` | 12 added, 72 removed: R8-synthetic classes (I3) and generated factories (I4) | I3, I4 (classified) |
+| `apk-entries-debug.txt` | `META-INF/androidx/hilt/hilt-common/LICENSE.txt` added | I6 (D44) |
+| `apk-entries-release.txt` | the same entry added; the two coroutines service entries have other short names, the pairs in original names are equal | I6; I3 and I4 (D101, D44) |
+| `jacoco-inventory.json`, `jacoco-classes.txt` | 20 classes more; line counts of generated and receiver classes that rose | I3, I4 (ruling 131), I5 (ruling 140), I12 (ruling 154) |
+
+**Class inventory against I0 (AC-20 (d); row D118 not used).** `final-inventory-exit=0`: 432 to 452 classes, with a line counter 331 to 331, none gone, every line total equal. The 20 classes, by name in `I14-checks.txt`: five by ruling 140 (the `…$$inlined$filterIsInstance$1$1` classes of `FlowCollectHelper`, `DialogsFlowHelper`,
+`StatusPreferenceFlowHelper`, `OAuth2WebAuthFlowHelper`, `WorkManagerCancelCollector`) and 15 by ruling 154 (the table of the I12 entry).
+
+**Coverage (AC-20).** `I14-coverage.txt` gives the same figures as I12's; the table with floors and spare lines is in the I12 entry. Against I0 every total is equal, and five packages cover one line more: `compat` 18 to 19 of 71 and `receiver` 39 to 40 of 58 (I3, two receiver constructors); `contacts` 42 to 43 of 53, `di` 2 to 3 of 29 and `service.state` 115 to 116 of 122 (I4, three generated classes). None covers less.
+`activity` covers 198 of 1,008 (I0 198; lowest allowed 188 by ruling 142). `receiver` 0.6897, `scheduler` 0.7405, `worker` 10/10.
+
+**Mockito's warning (JEP 451).** 94 reports read, 4 with the text, control 4: `final-mockito-exit=0`. The four are the classes named at I11. The debt remains (H-15).
+
+**DEP(14) (AC-17 (e), IC-1).** Release: equal to I7's list and to I6's tree, so I8 to I12 changed nothing in the app. Against I0: `androidx.hilt:hilt-work`, `:hilt-common` 1.2.0 to 1.4.0; `com.google.dagger:dagger`, `:dagger-lint-aar`, `:hilt-android`, `:hilt-core` 2.59.2 to 2.60.1; `kotlin-stdlib`, `kotlin-stdlib-common` 2.3.21 to
+2.4.21; and Gradle's quotes around `:k9mail-vendored`. Nothing else. The lines of the libraries S4 owns are equal to I0's on both classpaths (row D31 not used). Test classpath against I7: Mockito 5.24.0, Byte Buddy 1.17.7, Truth 1.4.5, GreenMail 2.1.15 with `jakarta.mail-api` 2.1.5, `jakarta.activation-api` 2.1.4, Angus Mail 2.0.5
+and `angus-activation` 2.0.3; against I0 also the lines of the I4, I5, I6 and I7 entries.
+
+**Sweep (AC-16 (c)), hit by hit.**
+
+| Hit | Disposition |
+|-----|-------------|
+| `CHANGES:141`; `metadata/f-droid/com.zegoggles.smssync.txt:32`, `:33`, `:34` | the app's own release 1.4.4, unrelated |
+| `gradle.properties:15` | history ("a Gradle 9.5.1 daemon"); the file is not edited (AC-23) |
+| `DefaultTrustedSocketFactoryJdkProviderTest.java:60` | a test comment naming Robolectric 4.15.1; left (Scope Concern 4) |
+| `OldVersionTestTlsProvider.java:34` | I7a's helper says until which Robolectric version the older provider was in use: history and true; its blob is fixed by AC-23's reading |
+
+Pre-release search (AC-22 (b)): `app/build.gradle:136` (`core-role:1.0.0-beta01`, S4's) and the comments `:138`, `:140`, `:144` about `security-crypto`.
+
+**Final checks (step 7; row D89 not used).** (ii) 14 subjects in the planned order, I7a before I7; (iii) no foreign commit on the code paths; (iv) only files of AC-23's list and I7a's six test files; (v) `b5bfe97d` (I7a) alone; (vi), (vii), (ix) empty; (viii) 35, 24, 35, 1602. Under `app/src/test` exactly I7a's six files differ from
+`<start>`, each with the blob of A8.3; the files that must not change, `robolectric.properties` and `.claude/CLAUDE.md` included, are equal to `<start>`.
+
+**Must hold (AC-16):** met for every comment the plan names, and no comment names a replaced version as current. **One point for the orchestrator:** see "Open for others", item 5.
+
+### Contract Adherence
+
+The story lists no `integration_contracts` (`[]`) and changes no app source. The contracts the plan reads (9.1) hold on the final gate:
+
+| Contract | Shown by |
+|----------|----------|
+| CNTR-MODERNIZATION-001 (TLS socket factories) | production code untouched (`DefaultTrustedSocketFactory.java:157`, `:232`); its test classes pass; U-066's four exact-list cases `PASS` unedited (`I14-cases.txt`); T-1 to T-4 at I7 |
+| CNTR-MODERNIZATION-002, -003 (pinned certificates, secret store) | backup exclusions (`app/src/main/res/xml/backup_descriptor.xml:4`, `:7`) in both APKs, `4 4 2 2` (`I14-compare.txt`); Tink's field rule `OK` (`I14-r8.txt`), its seeds equal |
+| CNTR-MODERNIZATION-004 (scheduler) | the worker names and constructors kept, rules a to c `OK` (`I14-r8.txt`); `SystemForegroundService` (`AndroidManifest.xml:127`) with its type |
+| CNTR-MODERNIZATION-005 (`BACKUP` broadcast) | receiver exported with its action (`AndroidManifest.xml:157`, `:161`): `bbr-exported=1 bbr-action=1` in both APKs |
+
+### Capabilities Inventory (what the build had at `<start>` and must still have)
+
+| Capability | State |
+|------------|-------|
+| The `gradlew` block for Windows | RETAINED, `gradlew:117-127`, byte for byte (SHA-256 `45364f3d…ea760`) |
+| The daemon JVM criteria (JDK 25) | RETAINED, `gradle/gradle-daemon-jvm.properties` unchanged; cited by `I14-gradle-version.txt` |
+| `-Werror -Xlint:unchecked` for the app's Java | RETAINED, `app/build.gradle:203` |
+| R8 posture | RETAINED, `app/build.gradle:53-54`, `app/proguard-rules.pro:57` (`-dontoptimize`); the file unchanged |
+| JaCoCo floors and class-root guard | RETAINED, 18 rules (`app/build.gradle:340-589`), guard `:223-229`, called at `:292`, `:338` |
+| Verification configuration | RETAINED, `gradle/verification-metadata.xml:4-8`: metadata on, signatures off, the same two trust lines |
+
+**Integration path.** No new class of the app; the raised versions are reached through `build.gradle:10-21`, `app/build.gradle:117-187`, `:212`, the wrapper properties and the workflow. The new test helper is used by I7a's tests only.
+
+## Runtime Claims
+
+None: the developer ran nothing on a device, and the log claims nothing that needs one. What the unit tests show was executed (gates, six mutations, six injections).
+
+### Criteria and their evidence
+
+| Criterion | State | Evidence |
+|-----------|-------|----------|
+| AC-14, AC-20 (b), (d) | met as the story's A9 notes read them | `I12-*`, `I14-compare.txt`, `I14-checks.txt` |
+| AC-16 | met, with the point in "Open for others", item 5 | `I14-checks.txt`, `I14-sweep.txt`, `code-location.md:25`, `:26`, `:29` |
+| **AC-17** | **open for I14b in (b)**, with the full gates on the final file; the rest met | `I<k>-vm-*`, `I14-vm-proof.txt`, `I14-deps-*` |
+| AC-18 | met: gates at I0, at every increment and now; `--warning-mode all` in each; Daemon JVM line; lint recorded, new id named below | `I<k>-gates.txt`, `I14-gates.txt`, `I14-gradle-version.txt`, `I12-lint*` |
+| AC-19 | met: 881 at `<start>` (`2893e6a0`) and 881 at the end; no test added, deleted or skipped; no foreign test | `I14-junit-totals.txt`, `I14-cases.txt` |
+| AC-20 (a), (c) | met: no line of a floor changed; no floor breached | `I14-final-checks.txt` (vii), `I14-coverage.txt` |
+| AC-21 | met; each accepted difference in the table above | `I14-compare.txt`, `I14-javap.txt`, `I14-ksp-files.txt` |
+| AC-22 | met | `I14-sweep.txt`, `I14-final-checks.txt` (viii), (ix) |
+| AC-23 | met as the A8 note reads it | `I14-final-checks.txt` |
+| AC-24 | met up to I14; I14b is the last commit still to come | `I14-final-checks.txt` (ii) |
+| IC-1, IC-2 | met | `I14-deps-*`, `I14-sweep.txt`, `I14-gradle-version.txt` |
+| IC-3 | met at I13 with its limits | `I13-*` |
+| IC-4 | open: the orchestrator's | |
+| IC-5, IC-6 | IC-5 the orchestrator's (plan 10.2); IC-6 "not reached (not run: the product owner decided not to open a pull request yet)" | |
+
+**What I14 leaves open for I14b:** AC-17 (b), the one complete writer pass, and with it the proof for a cold dependency cache. Two metadata files that a cold cache reads are not in the verification file: `guava-parent-33.6.0-jre.pom` (I4) and `guava-parent-33.7.2-jre.pom` (I7). On this machine's warm cache the build passes with
+verification on; on a cold one it would stop at them (R25). The comparison of compiler warnings and the `coroutineContext` search on the final state belong to that pass too; the last ones are I12's (31 warnings, 0 lines). The sources and tool versions have not changed since.
+
+### Final lists
+
+**Debts.**
+1. 31 compiler warnings in a full build (2 in the app's debug and 2 in its release build, both `startActivityForResult`; 27 in the unit tests).
+2. Gradle's `propName = value` deprecations.
+3. Mockito's self-attach warning, in four test reports, at least since Mockito 5.18.0, not visible in the gate log (H-15).
+4. Lint.
+5. Also in the gate log, not from this story's code: javac's and AGP's notice that source and target level 8 of `:k9mail-vendored` are obsolete; Conscrypt's restricted-method notice of the JDK in the unit tests; the line about processor options that no processor recognises; three manifest-merger notes.
+
+**Lint (AC-18 (e), ruling 134, row D113).** 33 errors, 18 filtered by the baseline, as at the start. Against I0: `ObsoleteLintCustomCheck` 0 to 1 (new, accepted by ruling 134), `UseKtx` 2 to 1; every other rule id and count is equal. `app/lint.xml` and `app/lint-baseline.xml` are unchanged. Follow-up: U-072. The figures are those of
+I12 and I13; I14b's pass gives the last ones.
+
+**CI (IC-3, IC-6).** IC-6: "not reached (not run: the product owner decided not to open a pull request yet)". Stands instead: the YAML parses, and the local parity runs of I13 reached every step. They were mostly up to date (159 of 173 tasks, and all 56), so they show that the tasks exist and are reached; the tasks last ran from a
+clean tree in WP(12), with `--continue`, which the workflow does not have. Not proven: that the Linux runner builds, that the new action majors run, that `sdkmanager` works there. REQ-MODERNIZATION-015 AC-18 is not met until it is run.
+
+**TLS.** The provider table of the I7 entry is the final statement: protocols TLS 1.0 to 1.3 before, 1.2 and 1.3 after; 25 supported suites before, 24 after; the 18 enabled ones equal. Device check: H-14. CR-014's note is written at the close-out by the orchestrator's agent, with the text of the I7 entry above.
+
+**Verification file.** 993 components and 1,814 artifacts after I14; 995 and 1,816 expected after I14b.
+
+**Hand-overs (plan section 8).**
+- **H-6, for U-072.** "Hosted CI has not run on the new toolchain. When it does, the workflow's first command, `./gradlew test lint jacocoTestReport assembleRelease`, is expected to fail at `lint` with the same 33 errors as here (18 more are filtered by the baseline), and, because it has no `--continue`, to stop before the rest of that
+  command and before the coverage step. That red result is older than U-071. U-072 refreshes the lint baseline (its AC-6); until then a red CI run says nothing about the toolchain. After the refresh, both commands should be run once from a clean tree without `--continue`. The rule ids to start from: `I13-lint-ids.txt`; against the start of
+  U-071 `ObsoleteLintCustomCheck` went from 0 to 1 and `UseKtx` from 2 to 1." **Until I14b is committed** (plan review, O-55): a hosted run on a cold cache would stop earlier than `lint`, at dependency verification, for the two missing `guava-parent` files. Also: the N-6 move did not happen (row D74 never fired); `ci.yml` lines from
+  `:21` on moved by one.
+- **H-14, for U-073 or the library swap.** On the API 24 virtual device, a handshake through the app's own socket factory against a local server limited to TLS 1.1 must be refused, for implicit TLS and for STARTTLS, with a control: a client with the platform's defaults completes TLS 1.1 against the same server. No unit test runs such a
+  handshake since Robolectric 4.18.1. Details in the plan.
+- **H-15, for U-073.** "The unit tests print 'Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK.' in four JUnit XML files of a full run, on Mockito 5.18.0 as on 5.24.0. Nothing fails on JDK 25. Before the build moves to a JDK that forbids it, the test JVM needs the
+  Mockito agent at its start: a `-javaagent` argument for the unit-test task that points to the resolved `mockito-core` jar. This edits `app/build.gradle`, which this story's criteria do not allow. It is done when a search of all `TEST-*.xml` files finds the text no more, and the same search still finds it in a report that has it."
+- H-3, H-7, H-8, H-12 and H-13 stand in the plan as written; `I14-deps-releaseRuntime.txt` is S4's baseline.
+
+**Open for others.**
+1. IC-4 has not run: it is the orchestrator's launch check after the last commit (I15). It records the start time as a figure, not as a criterion, because the generated component changed its form (R27).
+2. IC-5: the orchestrator's. IC-6: not reached. Nothing here claims that the build was started on a device.
+3. CR-014's note and the security review's applier check.
+4. `DEVELOPMENT.md` and parts of `code-location.md` outside the plan's edits are out of date (plan review, O-57, O-58; H-8).
+5. The coverage notes in `app/build.gradle` at `:470-471`, `:478`, `:523-527` and `:534` say, partly in the present tense, that AGP 9 gives Robolectric a unit-test manifest without the app's components, and `:534` says "zero headroom". Since I3 (AGP 9.5.2) that manifest holds the six receivers (`I3-unit-test-manifest.txt`), and
+   `receiver` has 11 spare lines. The plan review read these notes as dated history and the plan has no edit for them, so they were left. AC-16 (b) also speaks of "a premise the upgrade has made false"; whether these notes fall under it is the orchestrator's to say.
+
+**Not verified:** the build on a cold cache; the hosted CI; the app on any device, its start time included; the suite on another JDK vendor; a completed TLS 1.0 or 1.1 handshake; why Hilt's generated component changed its form.
+
+Commit: `U-071 S2-I14: version comments and code-location for the new toolchain`, 43 files listed; its id is recorded in the next entry.
+
+### Hand-over state of session G
+
+- I14 is complete. In effect: Gradle 9.9.2, KSP 2.3.14, AGP 9.5.2, Hilt 2.60.1, Kotlin 2.4.21, androidx.hilt 1.4.0, Robolectric 4.18.1, Mockito 5.24.0, Truth 1.4.5, GreenMail 2.1.15, auto-service 1.1.1, JaCoCo 0.8.16; in the workflow checkout v7, setup-java v6, cache v6.
+- Rows fired: D53 (once). No stop row. Fallbacks: none in the whole story (AC-5 "not triggered"). The lock-file rule (ruling 118) was not needed. Gradle runs of session G: 5, as planned (VER twice, G, DEP twice); 96 so far.
+- Substitutions: the plan's blocks run from scripts generated from the committed `plan.md` of `0a37e877`; CMX without its `kwarn` line, as A9 orders.
+- No probe, no mutation, no build in progress; verification file equal to HEAD. `app/build` holds G(14)'s outputs; the APKs' SHA-256 are in `I14-apk.txt`: debug `69c5d65fee73a6f88518e05fe0f6f399027ca00b2530928cdb84eaebf4682b1f`, release (unsigned) `2058ff1930dc5c78c2c92f128e62a3073e9fad3a0c4327daff94c588f7c0c3ea`.
+- The newest raw log is `I14-deps-test.log` (`net=ok exit=0`). The work folder holds I14's coverage report and class list and I12's writer log, which I14b's step h needs.
+- The complete pass was not started and no brief line for it was written. It is started only in a session whose brief names it (ruling 138), not before 2026-12-23T15:08:35Z.
+
+Next: I14b step a, which waits for the orchestrator's brief that names the complete pass (a new session starts with 4.R; first `net "$(lastrun)"` and `base I14`)

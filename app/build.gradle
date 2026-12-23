@@ -1,9 +1,9 @@
 apply plugin: 'com.android.application'
-// U-060: the standalone Kotlin Android plugin application was removed - AGP 9 provides built-in Kotlin (KGP 2.3.21 on the root classpath).
+// U-060: the standalone Kotlin Android plugin application was removed - AGP 9 provides built-in Kotlin (KGP 2.4.21 on the root classpath, U-071).
 // U-057: KSP replaces kapt for annotation processing (Hilt codegen).
 // KSP is the modern, Kotlin-native annotation processor; kapt is maintenance-mode.
-// U-060: KSP 2.3.6 (KSP2-only) matches the Kotlin 2.3.x line and supports AGP 9 built-in Kotlin.
-// Hilt 2.59.2 supports KSP for mixed Java+Kotlin source modules and requires AGP 9.
+// U-071: KSP 2.3.14 (KSP2-only; not tied to the Kotlin version since KSP 2.3.0) supports AGP 9 built-in Kotlin.
+// Hilt 2.60.1 supports KSP for mixed Java+Kotlin source modules and requires AGP 9.
 apply plugin: 'com.google.devtools.ksp'
 // U-022: Hilt Android Gradle plugin — transforms @HiltAndroidApp, @AndroidEntryPoint, etc.
 // Classpath declared in root build.gradle buildscript.dependencies (U-022).
@@ -113,7 +113,7 @@ kotlin {
 
 dependencies {
     // U-019: Kotlin stdlib + coroutines for SyncStateRepository / SyncEvent facade
-    // U-057/U-060: kotlin-stdlib matches the Kotlin Gradle plugin (2.3.21).
+    // U-057/U-071: kotlin-stdlib matches the Kotlin Gradle plugin (2.4.21).
     implementation 'org.jetbrains.kotlin:kotlin-stdlib:2.4.21'
     implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.3'
     implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3'
@@ -157,10 +157,10 @@ dependencies {
 
     // U-005: Toolchain uplift (AC-1 through AC-4 / REQ-MODERNIZATION-003 AC-7)
     testImplementation 'junit:junit:4.13.2'
-    testImplementation 'org.robolectric:robolectric:4.18.1' // U-060: ASM 9.8 reads Java 25 class files. U-068: no test is configured below the minSdk of 24.
+    testImplementation 'org.robolectric:robolectric:4.18.1' // U-071: runs SDK 24 to 37 (sandbox ASM 9.11.1). U-068: no test is configured below the minSdk of 24.
     testImplementation "com.google.truth:truth:1.4.5"
     // mockito-all (fat-jar, 2015) replaced with mockito-core 5.x (AC-3)
-    testImplementation 'org.mockito:mockito-core:5.24.0' // U-060: bundles ByteBuddy 1.17.5 (Java 25)
+    testImplementation 'org.mockito:mockito-core:5.24.0' // U-071: bundles ByteBuddy 1.17.7 (Java 25)
     // byte-buddy and objenesis pulled transitively by mockito-core 5.x
 
     testAnnotationProcessor 'com.google.auto.service:auto-service:1.1.1'
@@ -173,7 +173,7 @@ dependencies {
     testImplementation 'com.icegreen:greenmail-junit4:2.1.15'
 
     // U-022: Hilt DI framework — bootstrap (plugin + KSP + hilt-work).
-    // U-060: Hilt 2.59.2 (plugin, runtime, compiler, testing all identical) - AGP 9 + Kotlin 2.3.x + KSP2.
+    // U-071: Hilt 2.60.1 (plugin, runtime, compiler, testing all identical) - AGP 9 + Kotlin 2.4.x + KSP2.
     // hilt-android: runtime annotations + generated component graph.
     // hilt-compiler: KSP annotation processor — generates Hilt_App, DaggerApp_HiltComponents, etc.
     //   (U-057: was kapt; now ksp(...) for KSP processing)
@@ -209,7 +209,7 @@ tasks.withType(JavaCompile) {
 // ---------------------------------------------------------------------------
 
 jacoco {
-    toolVersion = "0.8.16" // U-060: first release with official Java 25 support
+    toolVersion = "0.8.16" // U-071: officially supports class files up to Java 27 (JaCoCo change history)
 }
 
 // U-060 (AC-9): single source of truth for JaCoCo class roots; paths are AGP/KGP internals and

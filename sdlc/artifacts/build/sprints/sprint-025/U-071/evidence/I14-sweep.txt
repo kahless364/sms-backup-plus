@@ -1,0 +1,21 @@
+CHANGES:141:== 1.4.4 (1405) 11-26-2011
+app/src/test/java/com/zegoggles/smssync/mail/ssl/DefaultTrustedSocketFactoryJdkProviderTest.java:60: * its own Robolectric sandbox (its own class loader). Robolectric 4.15.1 keys sandboxes on looper
+app/src/test/java/com/zegoggles/smssync/mail/ssl/OldVersionTestTlsProvider.java:34: * are on. Until Robolectric 4.15.1 the default test provider (Conscrypt 2.5.2) gave one; Conscrypt 2.8.0, which
+gradle.properties:15:# starts that bypass gradlew. Probed on a real Linux JDK 25 (U-060 rework): a Gradle 9.5.1 daemon and a Kotlin compile
+metadata/f-droid/com.zegoggles.smssync.txt:32:Build:1.4.4,1405
+metadata/f-droid/com.zegoggles.smssync.txt:33:    disable=non-free paypal jar at 1.4.4
+metadata/f-droid/com.zegoggles.smssync.txt:34:    commit=1.4.4
+sweep-end
+app/build.gradle:136:    implementation 'androidx.core:core-role:1.0.0-beta01'
+app/build.gradle:138:    // U-055 (SE-003/BT-004): upgraded from 1.1.0-alpha06 to 1.1.0 stable.
+app/build.gradle:140:    // and is the first non-alpha/non-beta release of the 1.1.x line that exposes the
+app/build.gradle:144:    // EncryptedSharedPreferences.create() API surface is identical between 1.1.0-alpha06 and
+prerelease-end
+snapshot-exit=1
+java-home-set-exit=1
+AC-22 (a), lines with the final versions:
+gradle/wrapper/gradle-wrapper.properties:1
+build.gradle:4
+app/build.gradle:14
+.github/workflows/ci.yml:5
+buildToolsVersion=0

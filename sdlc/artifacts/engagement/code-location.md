@@ -22,11 +22,11 @@ the defunct Google Code "SMS Backup" project.
 |-------|-----------|
 | Platform | Android (native) |
 | Language | Java + Kotlin; app bytecode Java 17 (class-file major 61); vendored k-9 module (`k9mail-vendored`) Java 8 (major 52) |
-| Build system | Gradle 9.5.1 (wrapper: `./gradlew`), running on **JDK 25** (see Build Environment) |
-| Android Gradle Plugin | 9.0.1 (`com.android.application`, built-in Kotlin); Kotlin 2.3.21, KSP 2.3.6, Hilt 2.59.2 |
+| Build system | Gradle 9.9.2 (wrapper: `./gradlew`), running on **JDK 25** (see Build Environment) |
+| Android Gradle Plugin | 9.5.2 (`com.android.application`, built-in Kotlin); Kotlin 2.4.21, KSP 2.3.14, Hilt 2.60.1, androidx.hilt 1.4.0 |
 | compileSdk / targetSdk | 35 |
 | minSdk | 24 (Android 7.0) |
-| Build tools | 36.0.0+ (AGP 9.0 minimum) |
+| Build tools | 36.0.0 (AGP 9.5's minimum and default; no `buildToolsVersion` is declared) |
 | ABIs | `armeabi-v7a`, `arm64-v8a` |
 | Version | 1.6.0-BETA2 (versionCode 1602) |
 

@@ -79,24 +79,26 @@ fact): `ubuntu-22.04` is listed without a deprecation note. Q-12 (stated fact): 
 
 ## 4. Residual gaps (design D3), their detection and the planning-date re-read
 
-The column "symptom seen" is filled at S2-I14.
+The column "Symptom seen" was filled at S2-I14.
 
-| Gap | What the sources say | Detection | Re-read on 2026-11-21 |
-|-----|----------------------|-----------|-----------------------|
-| G1 | The Gradle 9.9 page tests AGP "9.0 through 9.5.0-alpha10" (C2); AGP 9.5.2 is beyond that pre-release bound | Build plus `--warning-mode all`; any AGP-originated error | Q-3, stated fact at the versioned URL: the same range; holds |
-| G2 | KGP 2.4.21 is fully supported only up to Gradle 9.7.0 and AGP 9.3.1 (C7) | KGP-originated warnings (debt) or errors (trigger) | Q-5, table value `2.4.20–2.4.21 \| 7.6.3–9.7.0 \| 8.5.2–9.3.1` and the page's caution; holds; F2 is the fallback for it |
-| G3 | KSP 2.3.14 is tested against AGP base 9.3.0-alpha01 (C9) | KSP tasks pass, and the KSP generated-file list equals the S2-I0 list (116 files at `<start>`) | Q-6, stated fact: six KSP-internal fixes and additions, no AGP statement; holds |
-| G4 | The Hilt Gradle plugin 2.60.1 has no statement for AGP 9.5 or Gradle 9.9 (research section 3.2 point 4) | `hiltJavaCompileDebug`, the ASM transform, Hilt tests, R8 C-2 | Q-7, stated fact: two bug fixes (issues 5203, 5204), no AGP or Gradle statement; holds |
-| G5 | AGP 9.5.2 has no release notes (research section 6.1) | Build; F1 | Q-4, stated fact: the 9.5 notes have no entry for 9.5.2 and neither Android page names it; holds |
-| G6 | Robolectric 4.18.1 on JDK 25 without flags is not re-tested (research section 6.7) | D7 | Q-8, table value `4.18 \| 24 → 37 \| 9.8.2 \| 9.5.0`; the 4.18.1 notes (stated fact) name no JDK flag change; holds |
+| Gap | What the sources say | Detection | Re-read on 2026-11-21 | Symptom seen |
+|-----|----------------------|-----------|-----------------------|--------------|
+| G1 | The Gradle 9.9 page tests AGP "9.0 through 9.5.0-alpha10" (C2); AGP 9.5.2 is beyond that pre-release bound | Build plus `--warning-mode all`; any AGP-originated error | Q-3, stated fact at the versioned URL: the same range; holds | None. No AGP-originated error at I3 to I13. Gradle's only deprecations are the `propName = value` assignments of the build files (debt) |
+| G2 | KGP 2.4.21 is fully supported only up to Gradle 9.7.0 and AGP 9.3.1 (C7) | KGP-originated warnings (debt) or errors (trigger) | Q-5, table value `2.4.20–2.4.21 \| 7.6.3–9.7.0 \| 8.5.2–9.3.1` and the page's caution; holds; F2 is the fallback for it | No error of the Kotlin plugin; F2 not triggered. Two side effects of Kotlin 2.4.21: with `--warning-mode all` the compiler's warnings appear in another form and incompletely (ruling 141), and five generated classes are new (ruling 140) |
+| G3 | KSP 2.3.14 is tested against AGP base 9.3.0-alpha01 (C9) | KSP tasks pass, and the KSP generated-file list equals the S2-I0 list (116 files at `<start>`) | Q-6, stated fact: six KSP-internal fixes and additions, no AGP statement; holds | None. The KSP file list equals I0's 116 files at every increment |
+| G4 | The Hilt Gradle plugin 2.60.1 has no statement for AGP 9.5 or Gradle 9.9 (research section 3.2 point 4) | `hiltJavaCompileDebug`, the ASM transform, Hilt tests, R8 C-2 | Q-7, stated fact: two bug fixes (issues 5203, 5204), no AGP or Gradle statement; holds | The Hilt tasks, the ASM transform and the Hilt tests pass. The generated component is no longer in its `fastInit` form, in debug and release alike; cause not established; start time not measured (IC-4) |
+| G5 | AGP 9.5.2 has no release notes (research section 6.1) | Build; F1 | Q-4, stated fact: the 9.5 notes have no entry for 9.5.2 and neither Android page names it; holds | None. The new R8 lists nine more seeds, abstract methods of WorkManager classes (ruling 130) |
+| G6 | Robolectric 4.18.1 on JDK 25 without flags is not re-tested (research section 6.7) | D7 | Q-8, table value `4.18 \| 24 → 37 \| 9.8.2 \| 9.5.0`; the 4.18.1 notes (stated fact) name no JDK flag change; holds | None: no `--add-opens` flag is needed at SDK 24, 29 and 35. The provider that Robolectric 4.18.1 brings (Conscrypt 2.8.0) no longer supports TLS 1.0 and 1.1; the tests were repaired first (I7a) |
 
 ## 5. Fallbacks (plan section 2.4)
 
 A warning is debt, never a trigger. When a trigger is met the developer records the error verbatim, restores the increment and
 stops (the orchestrator's ruling). F1 AGP 9.5.2 to 9.5.1; F2 Gradle 9.9.2 to 9.7.0 and AGP to 9.3.1 (inside Kotlin's range); F3
 KSP 2.3.14 to 2.3.12, never 2.3.13; F4 Kotlin stays 2.3.21, Hilt 2.60.1 kept; F5 Robolectric 4.18.1 to 4.17. Never taken: a JDK
-change, a version below today's, a pre-release. The state per increment is in the implementation log; the closing statement is
-written at S2-I14.
+change, a version below today's, a pre-release. The state per increment is in the implementation log.
+
+**Closing statement (S2-I14).** F1 to F5: not triggered. Evidence: `I<k>-warnings.txt`, and from I6 on `I<k>-kotlin-warnings.txt`. The first attempt at I7 stopped on the TLS
+tests; F5 was considered and declined (ruling 148), because its trigger was not met.
 
 ## 6. Ordering constraints
 

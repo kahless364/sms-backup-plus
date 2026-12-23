@@ -1,0 +1,69 @@
+8	8	app/build.gradle
+9	9	build.gradle
+3	3	sdlc/artifacts/engagement/code-location.md
+-// U-060: the standalone Kotlin Android plugin application was removed - AGP 9 provides built-in Kotlin (KGP 2.3.21 on the root classpath).
++// U-060: the standalone Kotlin Android plugin application was removed - AGP 9 provides built-in Kotlin (KGP 2.4.21 on the root classpath, U-071).
+-// U-060: KSP 2.3.6 (KSP2-only) matches the Kotlin 2.3.x line and supports AGP 9 built-in Kotlin.
+-// Hilt 2.59.2 supports KSP for mixed Java+Kotlin source modules and requires AGP 9.
++// U-071: KSP 2.3.14 (KSP2-only; not tied to the Kotlin version since KSP 2.3.0) supports AGP 9 built-in Kotlin.
++// Hilt 2.60.1 supports KSP for mixed Java+Kotlin source modules and requires AGP 9.
+-    // U-057/U-060: kotlin-stdlib matches the Kotlin Gradle plugin (2.3.21).
++    // U-057/U-071: kotlin-stdlib matches the Kotlin Gradle plugin (2.4.21).
+-    testImplementation 'org.robolectric:robolectric:4.18.1' // U-060: ASM 9.8 reads Java 25 class files. U-068: no test is configured below the minSdk of 24.
++    testImplementation 'org.robolectric:robolectric:4.18.1' // U-071: runs SDK 24 to 37 (sandbox ASM 9.11.1). U-068: no test is configured below the minSdk of 24.
+-    testImplementation 'org.mockito:mockito-core:5.24.0' // U-060: bundles ByteBuddy 1.17.5 (Java 25)
++    testImplementation 'org.mockito:mockito-core:5.24.0' // U-071: bundles ByteBuddy 1.17.7 (Java 25)
+-    // U-060: Hilt 2.59.2 (plugin, runtime, compiler, testing all identical) - AGP 9 + Kotlin 2.3.x + KSP2.
++    // U-071: Hilt 2.60.1 (plugin, runtime, compiler, testing all identical) - AGP 9 + Kotlin 2.4.x + KSP2.
+-    toolVersion = "0.8.16" // U-060: first release with official Java 25 support
++    toolVersion = "0.8.16" // U-071: officially supports class files up to Java 27 (JaCoCo change history)
+-        // U-060: Gradle 9.5.1 / AGP 9.0.1 / KGP 2.3.21 run the build on JDK 25 (app bytecode stays 17).
+-        // AGP 9.0 needs Gradle >= 9.1.0, JDK >= 17, KGP >= 2.2.10, SDK Build Tools >= 36.0.0
+-        // (developer.android.com/build/releases/agp-9-0-0-release-notes).
++        // U-071: Gradle 9.9.2 / AGP 9.5.2 / KGP 2.4.21 run the build on JDK 25 (app bytecode stays 17).
++        // AGP 9.5 needs Gradle >= 9.6.0 and JDK >= 17, SDK Build Tools minimum and default 36.0.0 (agp-9-5-0 notes);
++        // AGP 9 built-in Kotlin needs KGP >= 2.2.10 (developer.android.com/build/releases/agp-9-0-0-release-notes).
+-        // U-060: KGP 2.3.21 (AGP 9 built-in Kotlin needs >= 2.2.10; declared here so a KGP newer than
+-        // AGP's runtime 2.2.10 is used). 2.4.x is excluded: Hilt 2.59.2 cannot read Kotlin 2.4 metadata.
++        // U-060/U-071: KGP 2.4.21 (AGP 9 built-in Kotlin needs >= 2.2.10; declared here so a KGP newer than
++        // AGP's runtime 2.2.10 is used). Kotlin 2.4 metadata needs Hilt 2.60 or newer (Dagger 2.60 release notes).
+-        // U-057/U-060: KSP replaces kapt for Hilt. KSP 2.3.x is KSP2-only and the first line (2.3.1+)
+-        // with AGP 9 built-in Kotlin support; 2.3.6 includes the Windows KSP2 recompilation fix.
++        // U-057/U-071: KSP replaces kapt for Hilt. KSP 2.3.x is KSP2-only and no longer tied to the Kotlin
++        // version; never 2.3.13 (marked "Defect in release"). Dagger's KSP support is stable from KSP 2.3.9.
+-        // U-022/U-060: Hilt Gradle plugin (must precede app/build.gradle application of
++        // U-022/U-071: Hilt Gradle plugin (must precede app/build.gradle application of
+-        // dependencies in app/build.gradle. 2.59.x is the first Hilt line with AGP 9 support.
++        // dependencies in app/build.gradle. Hilt 2.59 and newer need AGP 9; 2.60 reads Kotlin 2.4 metadata.
+must-not-change-end
+test-porcelain-end
+probe-present-exit=1
+changed build-file lines without a comment: 0
+xml-files=94 with-the-warning=4 control=4
+  TEST-com.zegoggles.smssync.activity.MainViewModelTest.xml
+  TEST-com.zegoggles.smssync.auth.TokenRefresherTest.xml
+  TEST-com.zegoggles.smssync.calendar.CalendarAccessorPost40Test.xml
+  TEST-com.zegoggles.smssync.contacts.ContactAccessorTest.xml
+final-mockito-exit=0
+ACCEPTED ruling-140 com/zegoggles/smssync/FlowCollectHelper$collectAutoBackupSettings$1$invokeSuspend$$inlined$filterIsInstance$1$1
+ACCEPTED ruling-140 com/zegoggles/smssync/activity/DialogsFlowHelper$collectOAuth2Callback$1$invokeSuspend$$inlined$filterIsInstance$1$1
+ACCEPTED ruling-154 com/zegoggles/smssync/activity/MainActivity$2
+ACCEPTED ruling-154 com/zegoggles/smssync/activity/MainViewModel$WhenMappings
+ACCEPTED ruling-154 com/zegoggles/smssync/activity/StatusPreference$1
+ACCEPTED ruling-140 com/zegoggles/smssync/activity/StatusPreferenceFlowHelper$startCollection$2$invokeSuspend$$inlined$filterIsInstance$1$1
+ACCEPTED ruling-140 com/zegoggles/smssync/activity/auth/OAuth2WebAuthFlowHelper$collectBrowserAuthResult$1$1$invokeSuspend$$inlined$filterIsInstance$1$1
+ACCEPTED ruling-154 com/zegoggles/smssync/mail/HeaderGenerator$1
+ACCEPTED ruling-154 com/zegoggles/smssync/mail/MessageConverter$1
+ACCEPTED ruling-154 com/zegoggles/smssync/mail/MessageGenerator$1
+ACCEPTED ruling-154 com/zegoggles/smssync/mail/PersonRecord$1
+ACCEPTED ruling-154 com/zegoggles/smssync/preferences/AuthPreferences$1
+ACCEPTED ruling-154 com/zegoggles/smssync/scheduler/WorkManagerScheduler$WhenMappings
+ACCEPTED ruling-154 com/zegoggles/smssync/service/BackupQueryBuilder$1
+ACCEPTED ruling-154 com/zegoggles/smssync/service/BinaryCellProvider$query$1$1$1
+ACCEPTED ruling-154 com/zegoggles/smssync/service/ProviderDouble$WhenMappings
+ACCEPTED ruling-154 com/zegoggles/smssync/service/RestoreWorker$WhenMappings
+ACCEPTED ruling-140 com/zegoggles/smssync/service/WorkManagerCancelCollector$collect$1$invokeSuspend$$inlined$filterIsInstance$1$1
+ACCEPTED ruling-154 com/zegoggles/smssync/service/state/RestoreState$1
+ACCEPTED ruling-154 com/zegoggles/smssync/service/state/State$1
+classes 432 -> 452, with a line counter 331 -> 331
+final-inventory-exit=0

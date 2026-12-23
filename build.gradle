@@ -4,20 +4,20 @@ buildscript {
         mavenCentral()
     }
     dependencies {
-        // U-060: Gradle 9.5.1 / AGP 9.0.1 / KGP 2.3.21 run the build on JDK 25 (app bytecode stays 17).
-        // AGP 9.0 needs Gradle >= 9.1.0, JDK >= 17, KGP >= 2.2.10, SDK Build Tools >= 36.0.0
-        // (developer.android.com/build/releases/agp-9-0-0-release-notes).
+        // U-071: Gradle 9.9.2 / AGP 9.5.2 / KGP 2.4.21 run the build on JDK 25 (app bytecode stays 17).
+        // AGP 9.5 needs Gradle >= 9.6.0 and JDK >= 17, SDK Build Tools minimum and default 36.0.0 (agp-9-5-0 notes);
+        // AGP 9 built-in Kotlin needs KGP >= 2.2.10 (developer.android.com/build/releases/agp-9-0-0-release-notes).
         classpath 'com.android.tools.build:gradle:9.5.2'
         // U-019: Kotlin plugin needed for SyncStateRepository/SyncEvent Kotlin files
-        // U-060: KGP 2.3.21 (AGP 9 built-in Kotlin needs >= 2.2.10; declared here so a KGP newer than
-        // AGP's runtime 2.2.10 is used). 2.4.x is excluded: Hilt 2.59.2 cannot read Kotlin 2.4 metadata.
+        // U-060/U-071: KGP 2.4.21 (AGP 9 built-in Kotlin needs >= 2.2.10; declared here so a KGP newer than
+        // AGP's runtime 2.2.10 is used). Kotlin 2.4 metadata needs Hilt 2.60 or newer (Dagger 2.60 release notes).
         classpath 'org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.21'
-        // U-057/U-060: KSP replaces kapt for Hilt. KSP 2.3.x is KSP2-only and the first line (2.3.1+)
-        // with AGP 9 built-in Kotlin support; 2.3.6 includes the Windows KSP2 recompilation fix.
+        // U-057/U-071: KSP replaces kapt for Hilt. KSP 2.3.x is KSP2-only and no longer tied to the Kotlin
+        // version; never 2.3.13 (marked "Defect in release"). Dagger's KSP support is stable from KSP 2.3.9.
         classpath 'com.google.devtools.ksp:com.google.devtools.ksp.gradle.plugin:2.3.14'
-        // U-022/U-060: Hilt Gradle plugin (must precede app/build.gradle application of
+        // U-022/U-071: Hilt Gradle plugin (must precede app/build.gradle application of
         // 'com.google.dagger.hilt.android'). Version aligned with hilt-android/hilt-compiler
-        // dependencies in app/build.gradle. 2.59.x is the first Hilt line with AGP 9 support.
+        // dependencies in app/build.gradle. Hilt 2.59 and newer need AGP 9; 2.60 reads Kotlin 2.4 metadata.
         classpath 'com.google.dagger:hilt-android-gradle-plugin:2.60.1'
     }
 }
