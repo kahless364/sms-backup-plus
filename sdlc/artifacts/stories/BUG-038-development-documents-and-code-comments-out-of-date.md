@@ -55,7 +55,7 @@ The reviews of story U-071 found development documents and code comments that sa
 - **Says:** `targetSdkVersion: 29`; install `platforms;android-29` and `build-tools;29.0.2`.
 - **True:** targetSdk is 35 (`app/build.gradle:25`); the build needs the platform of the compile level (35 at HEAD, 37 after story U-072) and Build Tools 36.0.0 (`code-location.md:29`).
 - **Source:** those files; plan H-16; story U-072's plan, A1.4, "To the documentation item" (this is that item).
-- **Since:** untrue before U-071; since the level uplift of story U-003 (comment at `app/build.gradle:192`).
+- **Since:** untrue before U-071; since the level uplift of story U-003 (comment at `app/build.gradle:198`).
 
 ### Item 4: `DEVELOPMENT.md:81-89`, the upgrade history
 
@@ -96,28 +96,28 @@ The reviews of story U-071 found development documents and code comments that sa
 - **Source:** the files; plan review O-61.
 - **Since:** untrue before U-071; the story is not established.
 
-### Item 9: `app/build.gradle:271-276` and `:321-324`, the coverage class roots
+### Item 9: `app/build.gradle:277-282` and `:327-330`, the coverage class roots
 
 - **Says:** at `:272`, that Hilt's transformation applies to `SmsBackupService`, `SmsRestoreService` and `App`; at `:321-324`, that "Service/App classes in javac dir are EXCLUDED".
 - **True:** the two services no longer exist (no such source file), and the only class excluded from the javac root is `smssync/App.class` (`:283-286`, `:329-333`).
 - **Source:** the files; plan H-16; plan review O-61 (the second place "in part").
 - **Since:** untrue before U-071; the story is not established.
 
-### Item 10: `app/build.gradle:298-299`, the number of gated packages
+### Item 10: `app/build.gradle:304-305`, the number of gated packages
 
 - **Says:** coverage is enforced "on each of the three gated packages (service/**, mail/**, auth/**)", at 70%.
 - **True:** there are 18 rules with their own floors (`:340-592`; the count is the plan review's and QA's).
 - **Source:** plan review O-61.
 - **Since:** untrue before U-071; since rules were added by U-051 (`:390`) and later.
 
-### Item 11: `app/build.gradle:495`, the `di` package
+### Item 11: `app/build.gradle:501`, the `di` package
 
 - **Says:** "only a single provider line is covered".
 - **True:** 3 of 29 lines are covered now; 2 were at U-071's start (implementation log, I14 entry, "Coverage").
 - **Source:** `review-code.md`, R-6; plan H-16, which gives the line as `:494`, its number before the commit "I14 fix".
 - **Since:** untrue before U-071.
 
-### Item 12: `app/build.gradle:499`, excluded classes in `di`
+### Item 12: `app/build.gradle:505`, excluded classes in `di`
 
 - **Says:** "excluded classes (BackupWorker) also live here".
 - **True:** no class is excluded for `BackupWorker` (`:239-244`), and `BackupWorker` is in the `service` package (`:579`).
@@ -238,6 +238,8 @@ Not done beyond the items: later stories changed versions, libraries and coverag
 - `app/src/main/res/values/strings.xml:173`, the summary of "Require Wifi", says "Only backup when connected to Wifi"; the Backup button's manual run is not held to Wi-Fi (`WorkManagerScheduler.kt`, the manual request has no network constraint), and the README now says that a *scheduled* backup waits for Wi-Fi. The translations repeat the old summary.
 - `README.md:280`: a grammar slip ("that Android shows it late").
 - The README's answer on the incoming schedule (story U-078) could also say, if the owner wants it: a sent message, and a call if "Backup after call" is on, start the wait again; with "Require Wifi" off a scheduled backup still waits for a network connection.
+
+**Added by the orchestrator on 2026-12-24 (story U-087 closed):** (1) every line of `app/build.gradle` from old line 190 on moved by six with U-087's comment; the six references of items 3 and 9 to 12 above are corrected to the present lines. (2) One more outdated text, not yet an item: DES-MODERNIZATION-008, about lines 240 to 243, still names `-Xlint:deprecation` among the compiler flags; the build has `-Werror` and `-Xlint:unchecked` only (DES-MODERNIZATION-014, D3; contract verification of U-087).
 
 ## Review Findings
 <!-- Summarized from workspace artifacts -->

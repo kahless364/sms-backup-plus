@@ -1,6 +1,6 @@
 ---
 type: bug
-status: ready
+status: done
 artifact_type: bug
 severity: medium
 priority: medium
@@ -28,7 +28,8 @@ id: BUG-037
 title: Since Hilt 2.60.1 the app's generated Hilt component is no longer in its fast-init form
 domain: build
 origin: code-review
-updated_at: '2026-12-23T09:39:17.787Z'
+updated_at: '2026-12-24T06:46:09.685Z'
+resolution: done
 ---
 
 # BUG-037: Since Hilt 2.60.1 the app's generated Hilt component is no longer in its fast-init form
@@ -137,6 +138,8 @@ See Description: the difference between the plugin versions is established; that
 <!-- Added by agents during build -->
 
 **Added by the orchestrator on 2026-12-23, at the close of story U-076 (an observation, not yet an item):** the debug APK is not byte-reproducible between builds of one source. In two builds compared entry by entry, the only difference in content was one line of debug information in Hilt's generated class `DaggerApp_HiltComponents_SingletonC$SingletonCImpl` (a parameter named `app` in one build and `arg0` in the other; no instruction differs), and the order of the entries in the archive (`sdlc/artifacts/build/sprints/sprint-025/U-076/evidence/AC21-emulator.txt`, addendum). A clean build against an incremental one is the likely difference; not established. A story on this record that compares the generated component between builds should compare by content, not by the APK's hash, and can say where the name comes from.
+
+**Closed by the orchestrator on 2026-12-24.** Fixed by story U-087 (commit `0164434c`): the Java compile block of `app/build.gradle` is configured lazily, Hilt's compile tasks receive `-Adagger.fastInit=enabled` again, and the generated component has its fast-init form in debug and release (18 `SwitchingProvider` lines in 722, as before Hilt 2.60.1). This record's criteria: AC-1 to AC-4 met by the build and its comparisons; AC-5 (start times) met as recorded evidence: four series on the Android 16 virtual device show no distinguishable difference; AC-6 did not arise (the one cure worked). What stays is in BUG-039 (the release build never started on a device; the comment as the only guard).
 
 ## Review Findings
 <!-- Summarized from workspace artifacts -->

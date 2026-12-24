@@ -3454,3 +3454,23 @@ Recorder: Orchestrator.
 Rulings in this record: 179, 180 and 181.
 
 Recorder: Orchestrator.
+
+### Record 76 — 2026-12-24 (story U-087 built and closed; BUG-037 closed; BUG-048 raised)
+
+**Story U-087** (the component Hilt generates for the app has its fast-init form again). One commit, `0164434c`: one line of `app/build.gradle` and a comment. No source file and no test changed; 1017 tests, 0 failures, 2 skipped, before and after. One developer session, six Gradle runs, no repeat, no stop; no repository refused.
+
+**The diagnosis held.** Before the edit Hilt's two compile tasks received six arguments and no fast-init option, and the generated component had no `SwitchingProvider` line; after it ten arguments with the option, and 18 such lines in 722, in debug and release: the figures on record from before the form was lost. The cause was seen from both sides: the developer's readings before and after; and QA's scratch copy with the old line put back, in which the option was missing again and the component had the baseline's hash. Nothing else changed: all 35 comparison checks passed (the compiler arguments of the other tasks, R8's lists, the APKs, the tests by name, coverage by line, the class inventory, the wiring inside the component), and the compiler's `-Werror` still fails a build on an unchecked call.
+
+**The start times (orchestrator; Android 16 virtual device).** Four series of ten cold starts: the two builds are not distinguishable (after minus before -13 ms; two series of the same build differ by up to 51.5 ms), as the depth check had expected. No crash, no Hilt error and no worker that could not be created in 48 captures; a backup worker of the changed build was created and returned success. Both settings that were switched off for the measurement were put back and read back. Before the first of about 48 process ends the orchestrator checked, on the security review's advice, that the one-time credential migration had finished on that device (the three readable entries: 0, 0, 0; counts only). The raw captures were deleted after the record was written.
+
+**Reviews and QA.** Code review and security review: pass with findings, nothing above Low. QA: pass, 12 of 12 criteria, with its own gate, its own reading and the scratch copy above. Said plainly in the close-out: the shrunk release build has not been started on a device in this story or, by the records, in any earlier one; and the cure is right but guarded only by a comment against the next eager build line.
+
+**BUG-037 is closed. BUG-048 is raised (low; older than this story; read, not reproduced):** if the app's process ends between the two writes of the one-time credential migration, the next start finds the "complete" marker and returns; nothing ever removes the readable password or tokens from the old file, and a set "encryption degraded" flag is never cleared. The credential store's contract promises a clean-up in exactly that case; the code has none. The window is milliseconds in one start of the app's life; the file is private, but a device transfer can copy it (BUG-042).
+
+**Also at the close:** nine line references into `app/build.gradle` that moved by six are corrected in story U-073, BUG-038 and BUG-044; three build and test debts are added to BUG-039 and one outdated design text to BUG-038; story U-073 has the count to take if a raise loses the form again.
+
+**Next in sprint 025:** the change record that takes the scheduler contract to version 6, then story U-086 (backups wait for one another), whose three open scope concerns are ruled before its plan (one is the owner's: what the screen and the notification show while a manual backup waits).
+
+No ruling in this record.
+
+Recorder: Orchestrator.

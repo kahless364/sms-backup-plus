@@ -233,6 +233,12 @@ Items 1, 2, 6 and 9 are older than U-071 or follow from the versions as they are
 - **A manifest entry without its class is caught by lint only** (U-077's injection; QA showed that `AppTest` passes in that state). Lint runs locally and in the CI workflow, which has not yet run on a hosted runner (item 6); a regenerated lint baseline could hide the finding.
 - **The tool `u077_check.py` (mode `log`) prints `RESULT clean` even when none of the expected lines appeared** (code review of U-077, R-3): read its counts, not that line, if it is reused.
 
+**Added by the orchestrator on 2026-12-24 (story U-087 closed; its security review SR-3, code review W-2, contract verification and QA). Three further build and test debts, not yet items or criteria of this record:**
+
+- **The shrunk release build has never been started on a device,** as far as the engagement's records show: it is unsigned and cannot be installed; every device check used a debug build. After U-087 the release build's component differs in form from the one of stories U-071 and U-072. The assurance is equal generated source, R8 without optimisation and the kept names. A step that signs a copy with the local debug key outside the repository and starts it once would close the gap (U-087's Scope Concern 4; the owner's call).
+- **No unit test creates a worker through `HiltWorkerFactory`:** the tests build workers through test factories. That the app's `Configuration.Provider` and the generated worker map produce the three workers is shown only on a device (last on 2026-12-24, U-087's device step).
+- **The laziness of the Java compile block in `app/build.gradle` is guarded by a comment only** (ruling 178): any other build line that configures `JavaCompile` tasks, or a supertype of them, eagerly loses Hilt's fast-init option again without a sign. A build check that counts `SwitchingProvider` in the generated component would tie the build to a generated name; not decided.
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
 

@@ -1,6 +1,6 @@
 ---
 type: story
-status: in-progress
+status: done
 sprint: '025'
 artifact_type: user-story
 priority: medium
@@ -29,7 +29,9 @@ title: 'The Hilt component is back in its fast-init form: the cause confirmed or
 pipeline: ''
 domain: modernization
 requirement_source: bug:BUG-037
-updated_at: '2026-12-24T04:56:48.185Z'
+updated_at: '2026-12-24T06:46:11.979Z'
+resolution: done
+updated_date: 2026-12-24
 ---
 
 # U-087: The Hilt Component Is Back in Its Fast-Init Form
@@ -233,8 +235,35 @@ None is created or changed. `CNTR-MODERNIZATION-004` (the scheduler; persisted w
 - **A wiring table** of the component (each provider with its dependencies in order, the assisted factories, the worker map, the view-model map, the app's four injections) is made from this story's own baseline and changed components and compared (contract verification, R-1). The full component of story U-071's increment I3 (the form before it was lost) is an optional extra input named by the orchestrator's brief.
 - **The start times (AC-9) will probably show nothing:** the effect is expected far below the device's noise (depth check). The record words any difference as "no proof of a difference".
 
+**Orchestrator notes at the close, 2026-12-24 (decision appendix, Record 76).** The story is one commit, `0164434c`, on start commit `7ffe5ffd` (a documentation commit on the commit that closes story U-084): `app/build.gradle` (numstat `7 1`: the changed line and a six-line comment; end blob `82cc027e…`), the log and 80 evidence files. No source file and no test changed (1017 tests, 0 failures, 2 skipped, the same cases before and after). One developer session, six Gradle runs, no repeat, no stop row; no repository refused.
+
+- **The diagnosis held, and the one cure worked.** Before the edit Hilt's two compile tasks received six arguments and no `-Adagger.fastInit=enabled`, and the component had 0 `SwitchingProvider` lines in 614; after it ten arguments with the option, and 18 lines in 722, debug and release identical: the figures of story U-071's increment I3, before the form was lost. Against that increment's saved component four lines differ, all through two method names Hilt 2.60.1 writes longer. The four added arguments are Hilt's own options; the three other tasks' argument lists are equal.
+- **Seen from both sides:** the developer's reading right after the edit (Hilt's tasks ran again, the app's own compile tasks stayed up to date); QA's own gate and reading; and QA's scratch copy with the old line put back, in which the option was missing again and the component had 0 `SwitchingProvider` lines, with the hash of the developer's baseline.
+- **Nothing else changed:** 35 of 35 comparison checks. In R8's lists only classes of the component, generated factories and `dagger.*` differ (kept names, seeds, rules and closure equal); the APKs' entries and manifests are equal; coverage fell on the three predicted `$InstanceHolder` lines only; the class inventory is equal; the wiring table shows no dependency changed. `-Werror` and `-Xlint:unchecked` still act (a deliberate unchecked call in a scratch copy failed the compile with both messages, twice: developer and QA).
+- **AC-9, the start times (orchestrator; Android 16 virtual device; 2026-12-24):** four series of ten cold starts on one boot. Medians 732.5 and 784.0 ms (before), 738.0 and 752.5 ms (after); two series of the same build differ by up to 51.5 ms; after minus before is -13 ms: **not distinguishable**, as the depth check expected. 48 log captures, all with their mark, no crash, no Hilt error, no worker that could not be created. Both changed settings ("3rd party integration", auto backup) were put back and read back; a backup worker of the changed build was created through Hilt and returned success (71 ms: it shows the worker's creation and run, not an upload). The raw captures were deleted after the record was written (security review, SR-2). Debug builds on a virtual device; this says little about the release build.
+- **Not shown, said plainly:** nobody has started the shrunk release build on a device, in this story or, as far as the records show, in any earlier one (security review SR-3; added to BUG-039). The assurance is that it is built from the same generated source as the debug build, with R8's optimisations off, and that everything reached by name is kept.
+- **The cure is right but not robust by itself** (code review W-2; depth check): it removes the one early access; any other build line that configures `JavaCompile` tasks, or a supertype of them, eagerly (`tasks.all`, `tasks.whenTaskAdded`, a `withType` without `configureEach`, in any build file) loses the option again, and no test fails. The comment at the block is the only guard (ruling 178).
+- **Line references moved:** every line of `app/build.gradle` from old line 190 on moved by six. Corrected at the close: two references in story U-073, six in BUG-038 and one in BUG-044.
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
+
+**Closed 2026-12-24.**
+
+| Gate | Verdict | Report | Findings |
+|------|---------|--------|----------|
+| Plan gates | PASS (three) | `sdlc/artifacts/build/sprints/sprint-025/U-087/plan-review.md`, `contract-verification.md`, `expert-depth-check.md` | No blocker, no "must"; every finding taken in Amendment A1 (Record 75) |
+| Code review | PASS WITH FINDINGS | `sdlc/artifacts/build/sprints/sprint-025/U-087/review-code.md` | The block's body unchanged byte for byte; the four added arguments are Hilt's own; no object of the app created earlier or later (read); all eight runtime claims have an adequate probe. W-1 (Low): line references moved by six. W-2 (Low): the comment protects only its own block. W-3 (Low): search the device log for a worker that cannot be created (taken in the device step) |
+| Security review | PASS WITH FINDINGS | `sdlc/artifacts/build/sprints/sprint-025/U-087/review-security.md` | Nothing above Low. The compiler's strictness holds; no scope or dependency changed; the evidence holds no private data. SR-1 (older): an interrupted credential migration leaves readable credentials for good (now BUG-048). SR-2: the device step's raw captures to be deleted (done). SR-3 (older): no record of the release build ever started on a device (BUG-039) |
+| QA | PASS | `sdlc/artifacts/build/sprints/sprint-025/U-087/qa-results.md` | 12 of 12 criteria (AC-9 as recorded evidence). Its own clean gate and reading; the old line put back in a scratch copy shows the loss; its build's APKs have the SHA-256 of the developer's. Corrections: one sentence of the device record; one more moved line reference (BUG-044); two points for the hand-overs |
+
+**Hand-overs recorded at close (orchestrator; decision appendix, Record 76):**
+
+- **BUG-037 is closed** by this story.
+- **To every story that raises Hilt or the Android Gradle plugin** (none in this sprint: story U-073 excludes Hilt): after the raise, count the lines with `SwitchingProvider` in the generated component of both variants (18; 0 means the form is lost again), as the comment at the block says. Written into U-073's file so that it is found.
+- **To BUG-039 (build debts):** the release build has never been started on a device; no unit test creates a worker through `HiltWorkerFactory`; the laziness of the Java compile block is guarded by a comment only.
+- **To BUG-038 (documents out of date):** DES-MODERNIZATION-008 still names `-Xlint:deprecation` among the compiler flags.
+- **New: BUG-048** (the credential migration's missing clean-up).
 
 ## Notes
 

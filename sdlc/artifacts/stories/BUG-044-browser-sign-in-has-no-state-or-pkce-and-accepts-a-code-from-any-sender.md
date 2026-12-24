@@ -122,7 +122,7 @@ While the sign-in screen is started, the app exchanges any code from any sender.
 - The review of June 2026 called the redirect acceptable because codes are single-use and short-lived (`sdlc/artifacts/build/reviews/consolidated-2026-06/security-review.md:132`). That answers theft of a code, not a forged one.
 - `app/build.gradle:69-72` switches off a lint check for this flow and defers it to "a dedicated auth story".
 
-**Tests (read):** `OAuth2ClientTest` checks the client id, scopes, response type and redirect address. It does not check for `state` or PKCE, nor the content of the token request; its two network tests also pass if no exception is thrown. **No test covers `RedirectReceiverActivity`, `OAuth2WebAuthActivity` or `OAuth2CallbackTask`**; the coverage floor of `activity.auth` is 0 (`app/build.gradle:424-432`).
+**Tests (read):** `OAuth2ClientTest` checks the client id, scopes, response type and redirect address. It does not check for `state` or PKCE, nor the content of the token request; its two network tests also pass if no exception is thrown. **No test covers `RedirectReceiverActivity`, `OAuth2WebAuthActivity` or `OAuth2CallbackTask`**; the coverage floor of `activity.auth` is 0 (`app/build.gradle:430-438`).
 
 ## Acceptance Criteria
 
