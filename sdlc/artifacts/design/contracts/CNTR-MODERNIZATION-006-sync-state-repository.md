@@ -7,6 +7,7 @@ related_design_docs: []
 related_stories: []
 change_records:
   - CR-018
+  - CR-020
 id: CNTR-MODERNIZATION-006
 title: ''
 domain: modernization
@@ -55,6 +56,7 @@ back-references, and the `isServiceWorking()`/`isServiceIdle()` static queries
 > `State`/`BackupState`/`RestoreState`/`SmsSyncState` types as the carried payload. It does
 > **not** redefine, modify, or promote them. The Kotlin `sealed interface` promotion of the
 > state hierarchy is explicitly deferred (future MU-012, Phase 3) and is out of scope.
+> One exception, by CR-020: the enum value `WAITING_BACKUP` ("Type: SyncState").
 
 ## Contract Definition
 
@@ -126,7 +128,7 @@ interface SyncStateRepository {
 For this migration unit `SyncState` is a **type alias / supertype for the existing
 immutable `State` hierarchy** — it carries `BackupState` and `RestoreState` unchanged. The
 contract does not introduce new state semantics; it carries the existing payload across the
-new channel.
+new channel. One value was added to that payload later, by CR-020: `WAITING_BACKUP` (below).
 
 ```kotlin
 // MU-006 binding form: SyncState IS the existing abstract State.
@@ -135,7 +137,7 @@ typealias SyncState = com.zegoggles.smssync.service.state.State
 // concrete payloads carried, unmodified (Preserved Core, MU-000):
 //   com.zegoggles.smssync.service.state.BackupState
 //   com.zegoggles.smssync.service.state.RestoreState
-//   keyed by com.zegoggles.smssync.service.state.SmsSyncState (11 constants)
+//   keyed by com.zegoggles.smssync.service.state.SmsSyncState (12 constants; WAITING_BACKUP by CR-020)
 ```
 
 Carried-payload facts (verified against source this session — referenced, NOT redefined):
@@ -144,10 +146,12 @@ Carried-payload facts (verified against source this session — referenced, NOT 
 abstract State              // State.java:18-27
   final SmsSyncState state          // INITIAL|CALC|LOGIN|BACKUP|RESTORE|ERROR|
                                     // CANCELED_BACKUP|CANCELED_RESTORE|
-                                    // FINISHED_BACKUP|FINISHED_RESTORE|UPDATING_THREADS
+                                    // FINISHED_BACKUP|FINISHED_RESTORE|UPDATING_THREADS|
+                                    // WAITING_BACKUP (CR-020; see below)
   final Exception  exception
   final @Nullable DataType dataType
   boolean isRunning()   // true for LOGIN|CALC|BACKUP|RESTORE|UPDATING_THREADS  (State.java:63-70)
+                        // and for WAITING_BACKUP (CR-020; see below)
   boolean isInitialState() / isFinished() / isError() / isCanceled() / isAuthException() /
           isPermissionException() / isConnectivityError()
   State transition(SmsSyncState, Exception)   // returns a NEW instance (immutable)
@@ -164,6 +168,26 @@ class RestoreState extends State         // RestoreState.java
 
 > The "is a sync running?" query that `isServiceWorking()`/`isServiceIdle()` answered today
 > becomes `repository.state.value.isRunning()` — a read of this single source of truth.
+
+**`WAITING_BACKUP`: a backup that waits for its turn (CR-020; the product owner's decision PO-N of 2026-12-24).**
+The other eleven constants keep their meaning.
+
+- **Meaning.** The backup the user started on the screen waits until another backup has ended
+  (CNTR-MODERNIZATION-004 v6, Rule 9). This is a state of the screen. `SchedulerState`, the scheduler
+  port's own type, has no value for it.
+- **It counts as running.** `isRunning()` is `true` and `isFinished()` is `false`, so the backup button
+  cancels the waiting backup and does not request another one. While the state lasts, the status row
+  labels that button "Stop" until it is pressed and disables the Restore button.
+- **Who has it.** Only a `MANUAL` backup that has to wait. `BackupWorker` publishes a progress state for
+  the wait, and `MainViewModel` maps it to a `BackupState` with this value. A backup that does not wait,
+  a Skip and a restore never have it.
+- **How it ends.** After the wait it is replaced before the run's first transport call, or by the state
+  of the run's end. A cancel during the wait gives `CANCELED_BACKUP`.
+- **Automatic backups are not shown.** An automatic backup, or one that the
+  `com.zegoggles.smssync.BACKUP` broadcast started, has no state here, neither while it works nor while
+  it waits; `isRunning()` says nothing about it. This is as before. That the screen shows when any backup runs, and blocks a restore meanwhile, is a later story
+  (the product owner's decision PO-P) and not part of this amendment.
+- **Not yet in the code, until story U-086 (CR-020).** `SmsSyncState` has the eleven other constants, `isRunning()` does not know this one, and a waiting backup does not exist.
 
 ### Type: SyncEvent (sealed hierarchy — one-shot transient events)
 
@@ -246,7 +270,7 @@ sealed class SyncEvent {
 
 ## Versioning
 
-- **Current version:** v1
+- **Current version:** v1 (amended in place by CR-020, 2026-12-24: the additive value `WAITING_BACKUP`)
 - **Breaking change policy.** The following are breaking and require a new contract version
   and coordinated producer+consumer migration:
   - Changing `state` from `StateFlow<SyncState>` to a non-sticky flow (would silently drop
@@ -256,7 +280,8 @@ sealed class SyncEvent {
   - Adding, removing, renaming, or re-typing any `SyncEvent` member, or removing
     `Cancel.Origin` / `Cancel.mayInterruptIfRunning()`.
   - Altering the carried `State`/`BackupState`/`RestoreState` payload shape (owned by MU-000;
-    forbidden here).
+    forbidden here). The enum value `WAITING_BACKUP` (CR-020) is not such a change: no field,
+    constructor or method signature and no existing value changes.
   - Changing the threading/back-pressure guarantee of any publish method (e.g. making
     `emitState` suspend, or making `tryEmitEvent` swallow its boolean).
 - **Backward-compatible (non-breaking).** Adding a new `SyncEvent` member is **source-breaking
@@ -380,7 +405,8 @@ val busy: Boolean = viewModel.state.value.isRunning()
 - **REQ-MODERNIZATION-007** — governing requirement (AC-1 sticky/one-shot; AC-4 no silent
   failure; AC-5 no status regression).
 - **Preserved Core (MU-000)** — `State`/`BackupState`/`RestoreState`/`SmsSyncState` carried
-  unchanged; this contract depends on their current shape and MUST NOT alter it.
+  unchanged; this contract depends on their current shape and MUST NOT alter it. The added value
+  `WAITING_BACKUP` leaves the shape as it is (CR-020).
 - **REQ-MODERNIZATION-001 / MU-001** — Kotlin + `kotlinx.coroutines` on the classpath
   (`StateFlow`/`SharedFlow`). Hard prerequisite; not yet present.
 - **DES-MODERNIZATION-005 / MU-005 (currently draft, unwritten)** — the
@@ -405,7 +431,7 @@ change. Per DES-007 (lines 147-151), grep each `activity/events/*` POJO for both
 consumers and `App.post(new <Event>...)` producers and confirm a migrated counterpart before
 deleting it. Carried-payload facts (`State`/`BackupState`/`RestoreState`/`SmsSyncState`,
 `CancelEvent`, `PerformAction`, `MissingPermissionsEvent`) were read in full this session and
-are exact.
+are exact; `WAITING_BACKUP` was added later by CR-020.
 
 *Draft — not finalized. Body authored against verified source and DES-MODERNIZATION-007;
 frontmatter left Artifact-Librarian-owned and unmodified.*

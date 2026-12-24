@@ -7,6 +7,7 @@ related_design_docs: []
 related_stories: []
 change_records:
   - CR-018
+  - CR-020
 id: CNTR-MODERNIZATION-005
 title: 'Public com.zegoggles.smssync.BACKUP Broadcast Trigger'
 domain: modernization
@@ -222,7 +223,10 @@ fire-and-forget implicit broadcast with no result mechanism:
   error; the documented mitigation is the package-scoped invocation above.
 
 The contract therefore guarantees a **post-condition (an immediate backup is enqueued when the
-gate is open)**, not a synchronous response. There is no error channel to the external sender, and
+gate is open)**, not a synchronous response. "Immediate" describes the enqueueing: from story U-086
+on, the backup itself may have to wait until another backup has ended (CNTR-MODERNIZATION-004 v6,
+Rule 9). A further broadcast during that wait replaces the waiting backup (Validation Rule 5), and the
+new one waits at the end of the line. Noted by CR-020; nothing a sender can observe changes. There is no error channel to the external sender, and
 none may be introduced (it would not be consumed by existing callers anyway).
 
 ## Example Payloads

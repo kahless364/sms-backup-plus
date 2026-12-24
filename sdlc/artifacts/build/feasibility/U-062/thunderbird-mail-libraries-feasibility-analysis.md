@@ -3493,3 +3493,23 @@ Recorder: Orchestrator.
 Ruling in this record: 182. Owner's decisions: PO-N, PO-O, PO-P, PO-Q.
 
 Recorder: Orchestrator.
+
+### Record 78 — 2026-12-24 (change record CR-020 written: the scheduler contract's version 6; ruling 183)
+
+**CR-020** takes CNTR-MODERNIZATION-004 (the backup scheduler) from version 5 to version 6 before story U-086 is planned in detail: a new Rule 9 (at most one backup run of the types `INCOMING`, `REGULAR`, `BROADCAST_INTENT` and `MANUAL` reads, chooses and uploads at a time; a run that finds another one busy waits in order of arrival and then runs; a restore and Skip neither wait nor are waited for), a sentence in Rule 4b (an automatic run that waits for its turn has not begun, and ends at its turn if auto backup is off by then), a sentence on run attempts during the wait, what "immediate" means, and how a waiting run is reported. The change is additive. Version 6 states the target; the code follows in U-086, so the contract carries a list of open code again, with one item (K-5), and the record holds the close-out edits for U-086's close. It also edits the broadcast contract (one sentence), design DES-MODERNIZATION-005 (the validation rows), a note in DES-MODERNIZATION-014, and the texts of stories U-073 and U-086.
+
+**What the analyst's reading of the contract as a whole changed in the story's proposed texts:** the sentence for Rule 4b would also have ended a waiting manual backup, and now names the two automatic types; "whatever its type" contradicted "Skip likewise", and the rule now lists the four types; the legacy service did have a rule of this kind (it dropped a second backup), and Rule 9 says that a backup now waits instead. Story U-073's start check, which looked for the old list's name and would have passed without checking anything, now looks for any such list and for the current version.
+
+**Ruling 183 (orchestrator), on the record's five scope concerns.**
+
+1. **CNTR-MODERNIZATION-006 (the state types of the screen) is amended additively in this record.** By its words it listed the eleven `SmsSyncState` constants and forbade altering them; the product owner's decision PO-N asks for a waiting state of its own. One value is added, `WAITING_BACKUP` (the name is fixed by the contract, in the style of `CANCELED_BACKUP` and `FINISHED_BACKUP`): only a manual backup that has to wait has it; it counts as running; while it lasts the backup button says "Stop" and the Restore button is disabled; it is replaced before the first transport call or by the end of the run. Nothing else about the states changes, and the record says that showing automatic backups is PO-P's later story. The analyst found that in the code "running" alone gives neither the "Stop" label nor the disabled Restore button, so the contract states both as rules of their own.
+2. The port's javadoc keeps "v5" until a story edits that file (U-086 may not edit under `scheduler/`).
+3. Two edits change what an acceptance criterion of story U-073 asks; they are made now and marked, and that story's contract gate checks them when it is planned.
+4. The corrections of REQ-MODERNIZATION-020 that become true when backups can no longer overlap are close-out edits of this record.
+5. BUG-045 gets its wave with the sprint plan's next revision.
+
+**The record** has 60 edits now and 8 at U-086's close, each with exact old and new text and a script that checks them; on scratch copies every step ends without a bad edit. Next: an independent review of every new sentence against the code, the decisions and the rulings; then approval and application.
+
+Ruling in this record: 183.
+
+Recorder: Orchestrator.

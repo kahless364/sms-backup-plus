@@ -35,6 +35,7 @@ change_records:
   - CR-017
   - CR-018
   - CR-019
+  - CR-020
 type: ''
 id: DES-MODERNIZATION-014
 title: 'Toolchain, Runtime Libraries and Platform Level 37: One Sequenced Upgrade Plan (REQ-MODERNIZATION-015, -016, -017)'
@@ -67,6 +68,9 @@ updated_at: '2026-11-21T08:45:43.427Z'
 > Note added 2026-12-24 by CR-019 (no decision of this design changes). Overview item 1, row A5, D14 and
 > the information to the owner under PO-1 follow the code after stories U-070, U-082 and U-084. The stop rule
 > of D14 has a fourth condition, (iv), and its outcomes tell two log lines apart.
+
+> Note added 2026-12-24 by CR-020 (no decision of this design changes). CNTR-MODERNIZATION-004 is at v6 (one
+> backup at a time, Rule 9). Where story S4 relies on that contract, v6 is meant.
 
 ## Overview
 

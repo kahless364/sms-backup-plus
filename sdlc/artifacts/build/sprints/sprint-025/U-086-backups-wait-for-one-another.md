@@ -16,7 +16,8 @@ dependencies:
   - U-082
   - U-083
   - U-084
-change_records: []
+change_records:
+  - CR-020
 related_items:
   - BUG-032
   - BUG-031
@@ -32,6 +33,7 @@ related_items:
   - DES-MODERNIZATION-014
   - CNTR-MODERNIZATION-004
   - CNTR-MODERNIZATION-005
+  - CNTR-MODERNIZATION-006
 platforms: []
 tags: []
 gate_additions: []
@@ -78,8 +80,8 @@ Source: ruling 157 (decision appendix, Record 52), from BUG-032, item 2 (`sdlc/a
 
 **Terms.** `<start>` is the commit this story starts from; `<end>` is its last commit. Line references are at `eb7f778b`. Stories U-081, U-083 and U-084 change `BackupWorker.kt` before `<start>`, so every place is located by its text. Paths without a prefix are under `app/src/main/java/com/zegoggles/smssync/`; test classes are in `app/src/test/java/com/zegoggles/smssync/service/` unless a path is given.
 
-- **The work of a run** = everything from its first reading of the watermark, the record, the per-run limit, the enabled types or the account up to its result: the second fetch and upload after a refused login included (`handleAuthError`, `service/BackupWorker.kt:453-502`), and `SKIP` included (see SC-4). The foreground request and the check of the auto-backup setting at the start come before it.
-- **Busy** = a run is doing its work, or has been cancelled or stopped but has not yet returned. **Waiting** = a run has arrived at the lock and another one is busy.
+- **The work of a run** = everything from its first reading of the watermark, the record, the per-run limit, the enabled types or the account up to its result: the second fetch and upload after a refused login included (`handleAuthError`, `service/BackupWorker.kt:453-502`). The foreground request and the check of the auto-backup setting at the start come before it. A `SKIP` run does not take the lock (ruling 182, SC-4): it never waits and never counts as busy.
+- **Busy** = a run is doing its work, or was cancelled or stopped after its turn had come and has not yet returned. **Waiting** = a run has arrived at the lock and another one is busy.
 - **Automatic backup** = tag `INCOMING` or `REGULAR`, as in story U-083.
 - **Red** = the test fails at `<start>` for the reason given. **Guard** = it passes at `<start>` and must pass at `<end>`. The labels are derived, not run; AC-11 proves them.
 
@@ -110,7 +112,7 @@ Source: ruling 157 (decision appendix, Record 52), from BUG-032, item 2 (`sdlc/a
 
 ### D. The restore
 
-- [ ] AC-9 (a restore does not wait, and nobody waits for it; **guard**): Given a busy backup, when `RestoreWorker.doWork()` runs, then it inserts its SMS and ends while the backup is still busy. Given a restore that is held inside its work, when a backup starts, then the backup does its work and ends.
+- [ ] AC-9 (a restore and a Skip do not wait, and nobody waits for them; **guard**): Given a busy backup, when `RestoreWorker.doWork()` runs, then it inserts its SMS and ends while the backup is still busy. Given a restore that is held inside its work, when a backup starts, then the backup does its work and ends. Given a busy backup that is held inside an upload, when a `SKIP` run starts, then it stores its watermark and its record and ends with `Result.success()` while the backup is still busy, without a transport call. Given a Skip that is held inside its reading of the phone's SMS, when a backup starts, then the backup does its work and ends while the Skip is still held. What a backup that is still choosing makes of the SMS a Skip has marked is story U-084's and does not change (its plan, 2.1, row 14).
 
 ### E. Tests, proof and scope
 
@@ -133,6 +135,7 @@ Source: ruling 157 (decision appendix, Record 52), from BUG-032, item 2 (`sdlc/a
   | M-12 | `RestoreWorker` takes the lock | AC-9 |
   | M-13 | the lock is taken a second time after a refused login | AC-4 (f), by its time limit; no other test fails |
   | M-14 | a waiting `MANUAL` run goes ahead | AC-3 |
+  | M-15 | a `SKIP` run takes the lock | AC-9, both Skip cases |
 
 - [ ] AC-12 (scope, count, gate):
   - `git diff --name-only <start> <end> -- app/src/main` lists only files of the table "Affected Code". For `sdlc/artifacts/design`, `sdlc/artifacts/requirements`, `k9mail-vendored`, `gradle`, `settings.gradle`, `build.gradle` and `app/build.gradle` the same command prints nothing. There is no new preference key, unique name or dependency.
@@ -142,10 +145,10 @@ Source: ruling 157 (decision appendix, Record 52), from BUG-032, item 2 (`sdlc/a
 
 ### Integration Criteria
 
-- [ ] IC-1 (one lock for all backups): Every production `BackupWorker` of the process uses the same lock, whichever way WorkManager created it. The lock is taken in exactly one place, on the path of `BackupWorker.doWork()`. `git grep` for its name over `app/src/main` at `<end>` shows the declaration, that one use and, if it is injected, its binding.
+- [ ] IC-1 (one lock for all backups): Every run of the types `INCOMING`, `REGULAR`, `BROADCAST_INTENT` and `MANUAL` uses the same lock, whichever way WorkManager created its worker; a `SKIP` run does not take it. The lock is taken in exactly one place, on the path of `BackupWorker.doWork()`. `git grep` for its name over `app/src/main` at `<end>` shows the declaration, that one use and, if it is injected, its binding.
 - [ ] IC-2 (nobody else takes it): `RestoreWorker.kt`, `worker/BackupTriggerWorker.kt` and everything under `scheduler/` are unchanged between `<start>` and `<end>`.
-- [ ] IC-3 (the contract says what the code does): When the story closes, the approved text of CNTR-MODERNIZATION-004 and -005 holds the sentences C-1 to C-6 of "Integration Contract References", as ruled. Checked by reading.
-- [ ] IC-4 (the comments are true): The comment story U-083 put at its check ("The setting is read once …") says that the setting is read again after a wait. The comment at the lock names what it covers, that a restore does not take it, and that it must not be taken twice.
+- [ ] IC-3 (the contract says what the code does): When the story closes, the approved texts of CNTR-MODERNIZATION-004, -005 and -006 hold the sentences of C-1 to C-6 as CR-020 words them, and the code does what they say. Checked by reading.
+- [ ] IC-4 (the comments are true): The comment story U-083 put at its check ("The setting is read once …") says that the setting is read again after a wait. The comment at the lock names what it covers, that a restore and a Skip do not take it, and that it must not be taken twice.
 
 ## Affected Code
 
@@ -207,7 +210,7 @@ Run Gradle in a shell without `MSYS_NO_PATHCONV`.
 
 ### Start conditions (each with a stop rule)
 1. **Stories U-074, U-081, U-082, U-083 and U-084 are done and committed,** and the plan is made against U-084's end text. U-085 has not started: it comes after this story. If not, stop and report.
-2. **The contract change is approved.** A change record takes CNTR-MODERNIZATION-004 to version 6 and adds the sentence to CNTR-MODERNIZATION-005 (C-1 to C-6), as CR-018 did for version 5. If it is not approved, the build does not start.
+2. **The contract change is approved.** Change record CR-020 takes CNTR-MODERNIZATION-004 to version 6, adds the sentence to CNTR-MODERNIZATION-005 (C-1 to C-6), as CR-018 did for version 5, and adds the state `WAITING_BACKUP` to CNTR-MODERNIZATION-006. If it is not approved and applied (`implemented`) at `<start>`, the build does not start.
 3. **SC-1, SC-2 and SC-4 are ruled** before the plan. SC-2 decides the text of C-2, and SC-4 that of C-1.
 4. **`doWork()` is as described:** the foreground request and U-083's check stand before the `try`; the transport is created as its first statement; the broad `catch` begins with `rethrowIfCancelled`; U-081 has removed the cap check at the start. If not, stop for a re-anchoring amendment.
 5. **WorkManager is still 2.9.1 and kotlinx-coroutines 1.7.3** (`app/build.gradle:118`, `:155`). If not, the library facts are read again first.
@@ -274,7 +277,7 @@ Sprint 025, right after U-084 (ruling 157) and before U-085.
 
 ## Scope Concerns (raised, not decided)
 
-The criteria are written for the recommended option, except SC-4, where they follow the brief.
+The criteria are written for the recommended option, SC-4 included since CR-020 (ruling 182).
 
 | # | Question | Options | Recommendation | Who rules |
 |---|----------|---------|----------------|-----------|
@@ -296,15 +299,15 @@ The criteria are written for the recommended option, except SC-4, where they fol
 
 ## Estimation Guidance
 
-Production: about 20 to 40 lines in the worker, and small edits in up to five files for the screen. Tests: about 16 new ones and four rewritten; 14 injections plus the re-runs; about 20 Gradle runs in two sessions (estimated from the figures of U-083 and U-084). A safe place to stop is after the green runs, before the first injection. The hard part is a test that shows waiting reliably (P-3), not the lock. The plan's figures govern.
+Production: about 20 to 40 lines in the worker, and small edits in up to five files for the screen. Tests: about 16 new ones and four rewritten; 15 injections plus the re-runs; about 20 Gradle runs in two sessions (estimated from the figures of U-083 and U-084). A safe place to stop is after the green runs, before the first injection. The hard part is a test that shows waiting reliably (P-3), not the lock. The plan's figures govern.
 
 ## Hand-overs after this story's commit (orchestrator; by change record where a text is approved)
 
-1. **REQ-MODERNIZATION-020,** the note that U-084's plan hands over (its 10.3; not yet in the requirement at `eb7f778b`). "An SMS that two backups running at the same time have both selected" describes no case any more and goes. In "When a restore or another backup raises the watermark while a backup is choosing its SMS", "or another backup" goes too. The later sentence, "if a restore, another backup or that run itself puts the watermark six hours or more above it before the next backup", **stays**: a backup that follows can still do that. If SC-4 is ruled (b), Skip can still raise the watermark beside a backup, and the note says so.
-2. **DES-MODERNIZATION-014, D14:** a search at `eb7f778b` (overlap, two backups, side by side, at the same time, concurrent) and the texts of U-084's 10.2 find nothing on overlapping backups, so no correction is expected. Search again after U-084's change record. **DES-MODERNIZATION-005:** its row on Rule 4b under "Design Validation" (`:386`) and `:475` follow C-2; a row for C-1 is added.
+1. **REQ-MODERNIZATION-020,** the note that U-084's plan hands over (its 10.3; not yet in the requirement at `eb7f778b`). "An SMS that two backups running at the same time have both selected" describes no case any more and goes. In "When a restore or another backup raises the watermark while a backup is choosing its SMS", "or another backup" goes too. The later sentence, "if a restore, another backup or that run itself puts the watermark six hours or more above it before the next backup", **stays**: a backup that follows can still do that. SC-4 is ruled (b): Skip can still raise the watermark beside a backup, and the note says so. The exact texts are close-out edits Z-4 to Z-7 of CR-020.
+2. **DES-MODERNIZATION-014, D14:** a search at `eb7f778b` (overlap, two backups, side by side, at the same time, concurrent) and the texts of U-084's 10.2 find nothing on overlapping backups, so no correction is expected. Search again after U-084's change record. **DES-MODERNIZATION-005:** done before the build by CR-020 (its edits D-1 to D-8): the row on Rule 4b, a row on Rule 9, the port table and the binding invariants. At the close the rows are read against the tests as built.
 3. **The owner's text in story U-084** ("After the next planned change (backups wait for one another) only cases beside a restore are left") becomes true, in its own sense: compared with the code before U-084. The advice to back up before a restore stays.
 4. **BUG-032:** item 2 is answered (its AC-2). **Open:** items 1 and 4 (questions Q-1 and Q-2 to the product owner), 3, 5 and 6; and item 7, unless story U-074 has covered it.
-5. **The contract's list "Code not yet at …":** the item for this story is deleted (C-6).
+5. **The contract's list "Code not yet at v6":** the item for this story (K-5) is deleted, then the list's first line, and the changelog entry is completed: close-out edits Z-1 to Z-3 of CR-020, with the conditions stated there. Z-8 removes the marker "Not yet in the code" from CNTR-MODERNIZATION-006.
 
 ## Supporting Documentation
 
@@ -316,7 +319,7 @@ Production: about 20 to 40 lines in the worker, and small edits in up to five fi
 
 ## Integration Contract References
 
-CNTR-MODERNIZATION-004 v5 (`sdlc/artifacts/design/contracts/CNTR-MODERNIZATION-004-backup-scheduler.md`) and CNTR-MODERNIZATION-005 (`sdlc/artifacts/design/contracts/CNTR-MODERNIZATION-005-backup-broadcast.md`). **This story edits neither.** The change record makes version 6 of the first; it is additive: no signature, `BackupType` value, `SchedulerState` variant or invariant changes. Its number is given when it is raised. Proposed texts:
+CNTR-MODERNIZATION-004 v6 (by CR-020; v5 when this story was written) (`sdlc/artifacts/design/contracts/CNTR-MODERNIZATION-004-backup-scheduler.md`), CNTR-MODERNIZATION-005 (`sdlc/artifacts/design/contracts/CNTR-MODERNIZATION-005-backup-broadcast.md`) and CNTR-MODERNIZATION-006 (`sdlc/artifacts/design/contracts/CNTR-MODERNIZATION-006-sync-state-repository.md`). **This story edits none of them.** The third one fixes the name and the meaning of the waiting state of AC-8, `SmsSyncState.WAITING_BACKUP` (CR-020, ruling 183); the plan chooses the name of the worker's progress constant. Change record CR-020 makes version 6 of the first; it is additive: no signature, `BackupType` value, `SchedulerState` variant or invariant changes. **The texts of the contracts, as CR-020 words them, govern; the table below is the proposal they came from,** with line numbers of an earlier state. CR-020 lists where the two differ ("How the ids map"). Proposed texts:
 
 | # | Clause today | Change |
 |---|--------------|--------|
