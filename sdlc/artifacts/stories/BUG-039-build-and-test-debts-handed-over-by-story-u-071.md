@@ -245,6 +245,8 @@ Items 1, 2, 6 and 9 are older than U-071 or follow from the versions as they are
 - **To item 4:** package `activity` reads 295 or 294 of 1016 after U-086 (the developer's end gate 295, QA's run 294); the ten ruled lines are as before.
 - **A test not written:** story U-083 handed over a test of the settings switch (auto backup switched off on the settings screen cancels the waiting automatic backups, driven through the screen and not through the handler). U-086 did not take it (ruling 184, SC-6). It belongs to the later story on what the screen shows (the owner's decision PO-P); until that story exists it is recorded here.
 
+**Added by the orchestrator on 2026-12-24 (BUG-045 closed, commit `0f6934be`), to item 4:** package `activity` now has 1023 lines and reads **390 to 420** covered. BUG-045's tests bind the status row through running states, so thirty named lines are covered or not by timing (`MainViewModel.kt` 259, 269, 276, 277, 304-310, 312, 317-320; `StatusPreference.java` 201-208, 339-342, 402, 403); 419 in the developer's and in QA's last run. The package's floor is 0.10, so the gate cannot turn red from this; only comparisons between runs are disturbed, and a start check judges by the named lines. Holding the restore in a test the way the two-SMS backup test holds its second upload would take most of the remaining lines out of the variation; nobody has asked for it.
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
 

@@ -3591,3 +3591,25 @@ Recorder: Orchestrator.
 Rulings in this record: 188.
 
 Recorder: Orchestrator.
+
+### Record 83 — 2026-12-24 (BUG-045 closed: a finished backup or restore shows its real count; rulings 189 and 190; BUG-050 and BUG-051 raised)
+
+**BUG-045 is built and closed** (code commit `0f6934be`). After a successful backup the main screen now says "Successfully backed up N items." (or the limit text, or "There were no items to backup." when nothing was uploaded), and after a restore "Successfully restored N items …", from the counts the workers return. Before, both showed a fixed 0. One production file changed; neither worker did. 1058 tests, 0 failures, 2 skipped (1049 before).
+
+**How it was shown.** Nine new tests run the real workers through WorkManager's test library to the bound status row and read its text; five failed against the old code. Eight failure injections, each caught by exactly the tests planned for it. QA: seven of eight criteria; the device criterion is "not run" and not counted as passed.
+
+**Ruling 189 (orchestrator): the code review's findings on the new test were taken before the close.** Its first test took 10 to 12 seconds in whole-suite runs against a wait bounded at ten; the share inside the wait was estimated at about a third, not measured. The bound is now thirty seconds for this class, and a wait that runs out fails by name. Three independent runs since (the developer's two and QA's) took 7.0, 12.2 and 11.4 seconds for that test.
+
+**BUG-051 raised, rated high (ruling 190): a message the mail server refuses is counted as backed up.** The vendored mail library sends an upload and reads the server's replies to the final one, but never tests whether that reply is "OK". A refusal (a full mailbox, a message too large, a throttling server) throws nothing; the app counts the message, moves the watermark past it and ends with success, and no later backup takes the message again. Found by reading in BUG-045's security review and confirmed by reading by the orchestrator; not reproduced. It is older than this engagement. The app's own port promises that "the watermark only advances on a confirmed append"; for a refusal that is not kept, and the fix of BUG-010 rests on it. The security review rated it Medium and called that a judgement; it is rated high here because the loss from the backup is silent and lasting. Proposed cure: any final reply but "OK" is a failed upload. **Whether it is fixed before story U-085 is the owner's to say; the orchestrator recommends it.** Until it is fixed: keep the mail account below its quota; after a time when it was full, "Reset" and a new backup upload everything again.
+
+**BUG-050 raised (low): six status texts that still show fixed or misleading numbers** (duplicates after a restore always 0; a cancelled run always "0/0"; the text after a Skip; a backup's count covers only its last attempt; the limit hint can be missed or shown wrongly; nothing says that a data type could not be read). It belongs with the later story on what the screen shows (PO-P; Record 80).
+
+**The device step was not run:** the virtual device's storage is as in Record 80 (read again today: 331 MB of 5.8 GB free). No install was tried.
+
+**For later documentation passes (contract verification of BUG-045; nothing was changed):** the scheduler contract does not say which keys a successful result carries or that it may carry none; a requirement and a design expect a finished state on the screen for a scheduled regular backup, which was never so; the screen-state contract names the workers as producers of the screen's state although only the view model emits it.
+
+**Open for the owner after this record:** whether BUG-051 is fixed next, before story U-085 (recommended); when BUG-049 is fixed; storage on the virtual device, if the two device checks (U-086's waiting state, BUG-045's finished text) are wanted; and the earlier open points (BUG-046 Q-1 to Q-3; story U-085's SC-4 and SC-5; the questions in BUG-040 to BUG-044).
+
+Rulings in this record: 189 and 190.
+
+Recorder: Orchestrator.

@@ -1,6 +1,6 @@
 ---
 type: bug
-status: in-progress
+status: done
 sprint: '025'
 artifact_type: bug
 severity: medium
@@ -21,7 +21,9 @@ id: BUG-045
 title: After a finished backup the screen always says "There were no items to backup", also when items were uploaded
 domain: build
 origin: code-review
-updated_at: '2026-12-24T19:03:35.729Z'
+updated_at: '2026-12-24T20:24:51.578Z'
+resolution: done
+updated_date: 2026-12-24
 ---
 
 # BUG-045: After a Finished Backup the Screen Always Says "There were no items to backup", Also When Items Were Uploaded
@@ -137,18 +139,33 @@ The finished state is built from the `WorkInfo`'s state alone; the count the wor
 
 **Orchestrator note, 2026-12-24 (ruling 188; decision appendix, Records 81 and 82): this record is built as a work item of its own (sprint 025, wave 14); the plan is written and gated.** Plan review PASS, contract verification PASS, depth check PASS with recommendations; Amendment A1 takes their findings. Binding on the developer in addition to the plan's text:
 
-- **Planned size:** one production file (`activity/MainViewModel.kt`): the succeeded branch of the backup's mapping reads the two counts from the work's output data with the worker's own constants, default 0; **the restore's succeeded branch does the same with `RestoreWorker`'s keys**, because by AC-7 the restore's finished text is wrong in the same way (always "Successfully restored 0 items (0 dups)."); two comments that name deleted classes are corrected. Neither worker changes (IC-1). Nine new tests in one new file, from the view model through WorkManager's test library to the bound status row (five fail first, four guards); eight failure injections; twelve Gradle runs in one session; 1049 tests at the start, 1058 at the end.
+- **Planned size:** one production file (`activity/MainViewModel.kt`): the succeeded branch of the backup's mapping reads the two counts from the work's output data with the worker's own constants, default 0; **the restore's succeeded branch does the same with `RestoreWorker`'s keys**, because by AC-7 the restore's finished text is wrong in the same way (always "Successfully restored 0 items (0 dups)."); two comments that name deleted classes are corrected. Neither worker changes (IC-1). Nine new tests in one new file, from the view model through WorkManager's test library to the bound status row (five fail first, four guards); eight failure injections; twelve Gradle runs in one session (fifteen in two sessions after Amendment A2); 1049 tests at the start, 1058 at the end.
 - **Since when:** the literal zeros date from story U-031 (commit `b5333a20`), not from U-049 as the comment suggests.
 - **The line references of this record are from before story U-086:** `StatusPreference.finishedBackup` is now at about `:344`, the worker's result data at about `BackupWorker.kt:419-430`; the mapping itself is where it was.
 - **Ruling 188: the plan's five scope concerns, as the planner recommends.** Not this work item, and raised as one low bug record at the close, for the later story on what the screen shows (PO-P): the number of duplicates after a restore always reads 0 (the worker does not report it); a cancelled backup always says "0/0 items successfully backed up." and a cancelled restore "0/0 items successfully restored." (AC-5 keeps the cancelled mapping unchanged); after a Skip the row says "There were no items to backup.". Settled by reading: an automatic backup that finishes while the screen is open shows nothing, before and after this change (the screen observes only a manual backup, a Skip and a restore). BUG-032, item 4, is not part of this work item.
-- **Stated limits that stay (existing behaviour, not changed here):** the limit hint goes by the number alone, and the limit counts rows before they are converted, so a run cut at the limit can upload fewer items, or none, and then shows no hint; a restore's number is what its last attempt inserted (BUG-036 and BUG-040 are its neighbours); after a second tap the row keeps its last text, count included, until the new run reports its first state, as it kept "no items" before; if the screen is closed before a run ends, the finished state and its count never reach it.
+- **Stated limits that stay (existing behaviour, not changed here):** the limit hint goes by the number alone, and the limit counts rows before they are converted, so a run cut at the limit can upload fewer items, or none, and then shows no hint; a backup's count and a restore's number cover the run's last attempt only (items uploaded before a retry or before a renewed login are not in the backup's count; code review, S-3); a restore's number is what its last attempt inserted (BUG-036 and BUG-040 are its neighbours); after a second tap the row keeps its last text, count included, until the new run reports its first state, as it kept "no items" before; if the screen is closed before a run ends, the finished state and its count never reach it.
 - **Read in WorkManager 2.9.1 by the depth check:** state and output of a finished work are written in one transaction and read in one query, so the screen cannot see "finished" before the count.
-- **Coverage:** the new tests bind the status row through running states, so some thirty lines of package `activity` are covered or not by timing; the plan names them and gives the range 389 to 419 of 1023 for the end (by reading). The package's floor is 0.10; the gate cannot turn red from this. A difference inside the named set is noise and never a stop.
+- **Coverage:** the new tests bind the status row through running states, so some thirty lines of package `activity` are covered or not by timing; the plan names them and gives the range 390 to 420 of 1023 (corrected at the close; code review, S-2) for the end (by reading). The package's floor is 0.10; the gate cannot turn red from this. A difference inside the named set is noise and never a stop.
 - **Not verified before the build:** none of the nine tests has run; an observed success through WorkManager's test library is new to this project's tests. A test that does not behave as planned stops the build; no test is adjusted.
 - **AC-6 (device):** "not run" with the reason, unless the virtual device has room for an install; freeing its storage is the owner's (Record 80).
 
+**Orchestrator note, 2026-12-24 (work item closed; rulings 189 and 190; decision appendix, Record 83).**
+
+- **Built as planned, in two developer sessions.** Code commit `0f6934be`: `activity/MainViewModel.kt` (12 lines added, 4 removed) and the new `FinishedRunScreenTest.kt` with nine tests. 1058 tests, 0 failures, 2 skipped (1049 at the start). Five of the nine failed against the old code for the planned reasons; eight failure injections, each caught by exactly its planned tests. 15 Gradle runs by the developer, one by QA; no repeat.
+- **Ruling 189: the code review's findings on the test were taken before the close (plan Amendment A2, session 2).** The first test of the new class took 10.4 to 12.2 s in whole-suite runs against a wait bounded at 10 s; by the reviewer's comparison at most about 3.4 s of that lie inside the wait, but nobody has measured it. The wait is now bounded at 30 s for this class, and a wait that runs out fails by name. The earlier evidence stands: every recorded result shows a finished state, which is all the new assertion asks; one injection was run again as a check.
+- **AC-6 (device): not run.** The virtual device still has about 5 % of its storage free (`evidence/device-check.txt`); freeing it is the owner's. Nobody has seen "Successfully backed up 1 item." on a device with this build. QA does not count the criterion as passed.
+- **Two bug records follow from this work item.** **BUG-051 (high): a message the mail server refuses is counted as backed up** (the security review's SR-1, confirmed by reading: the vendored library never tests the final reply of an `APPEND`). It is older than this work item, which changes only the text shown in that case: "Successfully backed up N items." where it said "There were no items to backup."; neither is true of a refused message. **Ruling 190:** the security review rated it Medium and called the rating a judgement; the record is rated high, because the loss from the backup is silent and lasting. **BUG-050 (low): the status texts that still show fixed or misleading numbers** (ruling 188's three, and three more from the reviews: a backup's count covers only its last attempt; the limit hint; what could not be read).
+- **Coverage from this work item on:** package `activity` 390 to 420 covered lines of 1023; thirty named lines are covered or not by timing (plan, section 10; 419 in the developer's and in QA's last run, with `MainViewModel.kt:312` missed). A difference inside the named set is noise. `preferences` 481 or 476 of 574; `service` 1474 of 1645.
+- **Hand-overs done at this close:** story U-085 (start state and the coverage set), story U-073 (what was read in WorkManager 2.9.1), BUG-032 item 4, BUG-036, BUG-039, BUG-040; for the later story on what the screen shows (PO-P): BUG-050 and Record 83.
+- **Not verified by anyone:** the text on a device; that a second tap cannot bring back the previous run's count through WorkManager (inferred from its byte code); the share of the first test's time that lies inside the wait.
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
+
+- **Plan gates** (`BUG-045/plan-review.md`, `contract-verification.md`, `expert-depth-check.md`): all PASS. The fix is right field by field for backup and restore; no approved text is contradicted; WorkManager stores a finished work's state and output together (read in its byte code).
+- **Code review** (`BUG-045/review-code.md`, two passes): PASS both times. Pass 1: S-1 (the wait's bound) and C-1 (a silent time-out), closed by Amendment A2; S-2 (the coverage range), C-2 (figures without evidence), closed in the log and the plan. Open and carried: S-3, O-2 (BUG-050); O-1 (BUG-036).
+- **Security review** (`BUG-045/review-security.md`): PASS; no Critical or High by its own scale. SR-1 (Medium there): a refused upload is counted as backed up: BUG-051, rated high. SR-2: BUG-036. SR-3, SR-4: BUG-050 and BUG-032, item 4. No way found to forge the counts from outside the app.
+- **QA** (`BUG-045/qa-results.md`): PASS; seven of eight criteria; AC-6 not run and not counted as passed; its own gate run green (1058 tests, 0 failures, 2 skipped); three injections rebuilt without the developer's tool.
 
 ## Notes
 

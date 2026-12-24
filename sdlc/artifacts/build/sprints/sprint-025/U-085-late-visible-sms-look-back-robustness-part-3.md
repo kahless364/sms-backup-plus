@@ -371,6 +371,12 @@ None. No port, scheduler, preference key or stored format changes.
 - **Story U-084's two test gaps** (its hand-over to this story) were not taken in U-086 (ruling 184, SC-8) and are still this story's.
 - **Coverage figures from U-086 on:** package `preferences` 481 or 476 of 574; `activity` 295 or 294 of 1016 with the ruled ten lines; `service` 1474 of 1645.
 
+**Orchestrator note, 2026-12-24 (BUG-045 closed, commit `0f6934be`; decision appendix, Record 83): hand-overs from BUG-045, for this story's plan refresh.**
+
+- **Start state:** 1058 tests, 0 failures, 2 skipped. BUG-045 changed `activity/MainViewModel.kt` only (the finished states of a backup and a restore now carry the counts the workers return) and added `FinishedRunScreenTest.kt`; it touched no file of this story.
+- **Coverage, to be judged by named lines and never by one figure:** package `activity` reads 390 to 420 covered lines of 1023. Thirty lines are covered or not by timing since BUG-045's tests bind the status row through running states (`MainViewModel.kt` 259, 269, 276, 277, 304-310, 312, 317-320; `StatusPreference.java` 201-208, 339-342, 402, 403; the ten lines of BUG-039, item 4, are among the older ones). A start check that finds a figure inside the range, with every missed line of those two files inside the named sets, is right; a difference inside the sets is noise and never a stop. `preferences` 481 or 476 of 574; `service` 1474 of 1645.
+- **A new high bug record beside this story's subject: BUG-051** (a message the mail server refuses is counted as backed up and the watermark moves past it). It concerns the upload's confirmation, not the look-back; if the product owner places it before this story, this story's start blobs and line references are read again after it.
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
 

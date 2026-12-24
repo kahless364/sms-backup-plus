@@ -226,6 +226,8 @@ Item 1: the app holds the role only for the restore and gives it up by disabling
 
 **Added by the orchestrator on 2026-12-23 (security review of story U-072, finding SR-2; bug record BUG-042):** AC-8 of this record relies on the backup descriptor to keep the restore checkpoint from travelling to another phone. On Android 12 and later a device-to-device transfer does not use that descriptor (the app has no data-extraction rules), so the assumption holds for cloud backup only. A story on this record takes BUG-042 into account.
 
+**Added by the orchestrator on 2026-12-24 (BUG-045 closed, commit `0f6934be`; its depth check, S-3 and C-4):** two notes. (1) Since BUG-045 the finished restore's text carries the real number; on Android 10 and later the app is ended about a second after a restore that gives the SMS role back (item 1 of this record), so that text may hardly be seen. (2) This record says for the restore that a finished state never reaches the screen if the activity is destroyed before the run ends, and that the stored state then stays "running" while the process lives. **The backup has the same code** (`MainViewModel`'s observer is cancelled with the activity); story U-086's stated limit about a reopened screen is the same thing seen from the waiting state. It belongs to the later story on what the screen shows (PO-P; decision appendix, Record 80, point 2).
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
 
