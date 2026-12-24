@@ -5,12 +5,12 @@ gate_id: "planning"
 checkpoint: "planning"
 verdict: "PASS"
 agent: "Solution Architect"
-timestamp: "2026-12-23T09:26:51Z"
+timestamp: "2026-12-24T03:07:32Z"
 iteration: 1
-amendment: "A6"
-base_commit: "6df7393f"   # PLAN_HEAD; the start commit is read at I0
+amendment: "A8"
+base_commit: "6df7393f"   # PLAN_HEAD of iteration 1; Amendment A7 was written at 1c35323b, where every start blob is met; the start commit is read at I0
 contracts_verified: []    # the story crosses no contract boundary (section 12)
-risks_identified: 8
+risks_identified: 10
 ---
 
 # Implementation Plan: U-084 — A Restore or a Reset That Overlaps a Backup Loses No Late SMS, Lowers No Watermark and Causes No Second Upload; the Look-Back's Log Line and Comments Are True (BUG-031, items 4, 5, 6, 7, 8 and 10)
@@ -19,14 +19,66 @@ risks_identified: 8
 queries. While it chooses its SMS it also hears of every entry anybody writes to the record, even one that is pruned again at once, and passes over the SMS these entries stand for. The restore's raise of the watermark is compared and written
 under the same lock. While an entry above the watermark is known, the forward query has no `LIMIT`, and the per-run limit is applied to the rows that are left. If the watermark has been raised meanwhile, the SMS today's code would have taken go first, in the choice for the limit's places and in the order of upload. The log line tells an advanced watermark from one that stays.
 
-**The story is split (ruling 139).** This plan covers the story's own 13 criteria and **item 10** of BUG-031: 20 tests (16 red, 4 guards), 18 injections, 8 re-runs, **31 Gradle runs in two sessions**. Story U-085 takes the rest; section 10 is its brief.
+**The story is split (ruling 139).** This plan covers the story's own 13 criteria and **item 10** of BUG-031: 22 tests (17 red, 5 guards), 20 injections, 8 re-runs, **33 Gradle runs in two sessions** (since Amendment A7). Story U-085 takes the rest; section 10 was its brief.
 
 **Planning state.** Code was read with `git show HEAD:<path>` at `6df7393f`. The working tree under `app/`, `app/build`, `gradle/` and the build files were not read. Nothing
 was run with Gradle. Line numbers are those of `6df7393f` unless stated otherwise; the tools locate places by text.
+**Amended (A7) at `1c35323b`,** the documentation commit on top of the one that closes story U-082: the seven production files are the predicted start texts, blob for blob. `app/build` was read for class files and the last coverage report only.
 
 Short names, under `app/src/main/java/com/zegoggles/smssync/`: `Fetcher` = `service/BackupItemsFetcher.java`, `Builder` = `service/BackupQueryBuilder.java`, `Prefs` =
 `preferences/DataTypePreferences.java`, `Window` = `preferences/SmsBackupWindow.java`, `BW` = `service/BackupWorker.kt`, `RW` = `service/RestoreWorker.kt`. W is the six-hour
 look-back, D the fixtures' base date.
+
+## Amendment A8 (2026-12-24, after the plan review of A7; ruling 174; before the build)
+
+Plan review of A7 (blob `b0d21d2c…`): **PASS**, no blocker, three "should", seven "could", four observations. **Ruling 174** accepts SC-12 and SC-13; SC-14 is on the owner's list and is decided with story U-086. The changes are worked into the sections, whose text governs.
+**No file text of the build has changed.** F-1 `9e40da70…`, T-1 `47c9c9ec…`, T-2 `12173e4a…`, E-1 to E-32, the seven production end blobs, all 28 injections with their blobs and failing sets: byte for byte those of A7. The damaged characters of C-1 stood in one sentence of 10.1 and in no text the tools read. **The counts are unchanged:** 22 tests (17 red, 5 guards), 20 injections, 8 re-runs, 33 Gradle runs (4 and 29), 1017 tests at the end.
+What did change besides this plan's own wording: two of the twelve new texts for the design (C-6, C-9), so its blob after the change record is `d8200810…` (was `b3657378…`).
+
+(C-1 to C-7 in the first column are the review's findings, not the edits of 10.2.)
+
+| Finding | Taken? | Change, and where |
+|---------|--------|-------------------|
+| S-1: two sentences on failed queries contradict the code | Taken, in the review's words | Edits C-6 and C-9, the sentence on the merge and the table in 10.2; SC-13. Read again in `BackupItemsFetcher.java` at `1c35323b`: `error querying DB` stands once, in `performQuery` (`:270`), which serves the first-run SMS, MMS and call-log queries (`:57`), the forward SMS query (`:114`) and the newest date of any type (`:242`); it is written only if the failure has an exception as its cause, so a query that returns no cursor leaves no line. The seed and window queries go through `queryOrFail` and always leave their own warning |
+| S-2: claim C8 is wider than its test | Taken | 11a, table and skeleton |
+| S-3, O-3: the owner's advice | Taken | 10.4: a restore beside an unseen backup can also cost an SMS; what "Done" and the line about no items are worth (BUG-045); the warning at "Reset"; a backup that another app starts |
+| O-1: ruled concerns read as open | Taken | Section 9, SC-12 to SC-14; Verdict; the line under A7's table |
+| O-2: the story's note counts eight corrections and one note | The orchestrator's file; the sentence for it is in 10.4 | Design: ten edits. Requirement: two notes |
+| O-4: nothing has run on Robolectric | No change asked | D6, D7 |
+| C-1: damaged characters | Taken | 10.1 |
+| C-2: I2 could pass without the regression set | Taken, text only | I2; D7 |
+| C-3: a misleading reason in T-2 | Taken, text only | D10 |
+| C-4: old texts that end in the middle of a line | Taken | 10.1 |
+| C-5: the rule for the documents | Taken | Section 11, Constraints |
+| C-6: the lock test of U-070; no deadlock | Taken | 11a, "Not claimed" |
+| C-7: claim C11 | Taken | 11a, table and skeleton |
+
+## Amendment A7 (2026-12-24, before the build, after stories U-081, U-083 and U-082)
+
+Written at `1c35323b`. **None of the three stories made a production edit, a planned test or an injection of this plan wrong:** the seven start blobs are met (`BW`'s, until now only predicted, included), each of the 32 old texts stands exactly once, and the edits give the same seven end blobs. The changes are worked into the sections; the text there governs. A1 to A6 below keep their words, counts and run figures of their time.
+**Unchanged, byte for byte:** E-1 to E-32, all seven end blobs, the 18 injections M-G1 to M-G18 and the eight re-runs with their blobs and failing sets, the selection rule (ruling 153), the figures of 2.5.
+**Changed blobs:** F-1 (`9e40da70…`, was `de3c63c8…`: two tests added, one helper moved), T-1 (`47c9c9ec…`, was `9d020c90…`), T-2 (`12173e4a…`, was `fa77a8f6…`). **Added:** M-G19 `95080bae…`, M-G20 `acfcbe64…`.
+**Counts now:** 22 tests (17 red, 5 guards), 20 injections, 8 re-runs, **33 Gradle runs in two sessions (4 and 29)**, 1017 tests at the end (995 + 22).
+
+| # | Point | Change | Place |
+|---|-------|--------|-------|
+| 1 | Start state | `START` must descend from `1c35323b`; ten stories are read as `done` from the commit; `C0` 995 is a condition; `BW`'s start and end blob are fixed values; the tool also checks the four fixture files F-1 uses. No absolute count stated against an old base is left outside A1 to A6 and section 13 | L1, L2, L11; 3; I0; D1, D2 |
+| 2 | Existing tests that could turn red | Searched, class by class: **none is affected** by reading. Proved early: the **whole suite** runs at I3 on the complete change, before pristine copies and injections (1017, 2 skipped). It replaces I3's targeted run, so it costs no run more | 5.2; I3; D7 |
+| 3 | Regression set | `UpgradeSeedLockTest` and `AutoBackupOffRunTest` added (`SmsProviderFaultsTest` was in it). It runs at I2, where every change of behaviour is made. **No injection run uses it,** so none becomes longer | 4.0; I2; I5 |
+| 4 | U-082's QA, F-1 | The edits keep the method right: the query stays inside the `try` whose `catch` closes the window cursor. Guard `forwardQueryThrows_windowCursorClosed` in F-1, green at the start; M-G19 is QA's own fault QA-1 | F-1; 5.1; I5 |
+| 5a | Refresh, refusal, work folder, hooks | As in U-082: `ref` after every run, also in the injection script and in `judge`; the folder is named by the brief; the hooks' files are nobody's. Every `git status` names paths under `app` or the build files. D12 now names the two forbidden options and tells a refusal from a stack-trace line; D15 (hooks) and D16 (no work folder) are new, and the old D15 (a flicker) is now D17 | 4.0; T-2; section 7 |
+| 5b | Verdicts, reasons, the blind spot | **This plan's tool had it in every mode:** `check` looked only at the classes it expected, so a failure in another class of I3's run would have ended in "matches"; nothing compared Gradle's exit code; reasons were checked in the red run only; a skipped test counted as a failure. Now every class that ran is judged, `judge` wants the right exit code and no refusal, each expected failure has its reason, and an injection ends `detected`, `survived` or `not conclusive`. New: `red`, `SUITE`, `next`, `r2` | T-1, T-2; 4.0; I5; D10, D10a, D11 |
+| 5c | Truth 1.4.5 (ruling 168) | **Neither the old nor the new tool judges by the class name;** the new one prints it for the reader | L14 |
+| 5d | Coverage | `preferences` 451 or 446 of 549 at the start, 476 or 471 of 574 at the end; the story's own effect is read from the class rows, which do not flicker | L16; I0; I6 step 2; D5 |
+| 5e | APK, device | No step compares APK hashes. The device criterion AC-13 is "not run: not reachable"; nobody runs a device step, and the orchestrator needs none | 4.0; 6.1 |
+| 6 | Sessions | Two, each with a fixed end; the log begun at I0 with "Hand-over"; what the next session runs first; `u84 next`; the safe points | I0 step 4; I4, I5; 11.1 |
+| 7 | Runtime claims | Eleven claims, each with its probe, the list of what is not claimed, and the skeleton. **One claim of 2.2 had neither a probe nor a true reason:** that a look at the known entries and a write from another thread exclude each other. Without the lock all 21 other tests pass, and a probe is possible: `lookDuringAWrite_waitsForItsEntry` with M-G20. What each figure and claim rests on is said there | 11a; 2.2; F-1; 5.1; SC-12 |
+| 8 | The owner's advice | Corrected: a running automatic backup goes on unseen after the switch-off. Of this plan's own statements three needed the exception (2.5, 10.5, 10.6); none of the figures does | 10.4; 2.5 |
+| 9 | One change record | Every old and new text of design D14 and REQ-MODERNIZATION-020, U-082's H-1 and H-2 merged in: twelve edits, tried together in a scratch copy | 10.1 to 10.3 |
+| 10 | Hand-overs | U-085 and U-086 have story files since; those govern. Section 10 says what was decided there and what U-082 and U-083 added | 10, 10.6 |
+| 11 | Found on re-reading | `git diff --name-only` checks and the AC-9 lines hold. `UpgradeSeedLockTest` stays true: the added reading of the marker comes before its seed query. U-082's thirteen injections are still detected on this story's end text (simulation). The two workers now compile for real with this plan's edits (S38); until now stand-ins were used | 5.2; section 13 |
+
+**For the orchestrator:** no finding on a production edit. Three scope concerns, SC-12 to SC-14 (section 9). *(Since then ruling 174 has accepted SC-12 and SC-13; A8.)*
 
 ## Amendment A6 (after the re-check of A5; rulings 153, 157 and 162)
 
@@ -219,25 +271,30 @@ Cure (E-9): the record is read again just before the forward query and joined to
 - BUG-031, items 4 to 8, 10 and 11, rulings 89, 91, 92, 95; rulings 119 (compare with both reads; Q-3: the changed Reset), 139 (split, scope concerns), 143 (a fix for loss ships with no unstated new loss) and 146 (no order may lose more SMS than the start text); ruling 103 (comment in the converter).
 - Conduct: rulings 18, 73, 81, 100, 104, 116, 118 and 122 (lock-file rule), 120 and 121 (coverage).
 - REQ-MODERNIZATION-020 (AC-1, 7, 12, 15 to 18, 20 to 22), REQ-MODERNIZATION-015 AC-13 with CR-016.
-- Plans U-081, U-082 (with Amendment A1), U-083: the start texts.
+- Plans U-081, U-082 (with Amendments A1 to A4), U-083: the start texts, built and committed.
+- Since Amendment A7: the hand-over notes of 2026-12-24 in the story (from U-083 and U-082); rulings 133 (work folder), 136 and 138 (no refresh, a refusal ends the session), 168 (Truth's nested failure class), 173 (an existing test is not edited without a ruling), 174 (SC-12 and SC-13 accepted); the framework's checklist for runtime claims (11a).
 
 ## 1. Assumption Ledger
 
 | # | Statement | How it is known |
 |---|-----------|-----------------|
-| L1 | Start texts: `Fetcher` `10f5afba…`, `Prefs` `59575cd3…` (U-082's end blobs); `RW` `e8559614…` (U-081's); `Builder` `43a23c4b…`, `K9MailTransport.java` `54400276…`, `MessageConverter.java` `b5c6a75b…` (unchanged since HEAD) | built in a scratch clone with the plans' own texts and tools; the blobs came out as those plans say |
-| L2 | `BW` at the start: predicted `ced4ea53…` (U-081, then U-083). U-083's plan has passed its gates with this edit, and the plan review found the seven old texts once each. The blob is recorded at I0 and is not a condition; the texts are. I0 judges | U-083's E-8 applied in the clone; it stands in `doWork`, no edit of this plan does |
-| L3 | U-071, U-072, U-076, U-077 and U-078 edit none of the seven files | searched in their stories and plans; I0 is the judge |
+| L1 | Start texts: `Fetcher` `10f5afba…`, `Prefs` `59575cd3…` (U-082's end blobs); `RW` `e8559614…` (U-081's); `Builder` `43a23c4b…`, `K9MailTransport.java` `54400276…`, `MessageConverter.java` `b5c6a75b…` (unchanged) | built in a scratch clone at iteration 1; **read at `1c35323b`: all met** (A7) |
+| L2 | `BW` at the start: `ced4ea5341d4608f2ab945f770ec76e10c553c28` (U-081, then U-083), as predicted; its end blob is `30479589add1695a439adfcf3de5407beefe9b6f`. Since A7 both are conditions of the tool | read at `1c35323b`; the edits applied in a scratch clone |
+| L3 | U-071, U-072, U-076, U-077 and U-078 have edited none of the seven files | `git diff --stat 6df7393f 1c35323b -- app/src/main`; the blobs |
 | L4 | `SMS_RECORD_LOCK` is one `static final Object` in `Prefs` (`:86`), so all `DataTypePreferences` instances of a process share it. The app's manifest names no `android:process`: backup, restore and the screen that resets run in one process | `git grep "android:process"` over `app/src` finds nothing. That WorkManager starts its workers in the app's process unless told otherwise is recalled |
-| L5 | Every write of the record, the marker and, after this story, every raise of the SMS watermark takes that lock. Outside it stays only the first-run marker of -1 (`BW:271`), as the story wants | read; IC-2 |
+| L5 | Every write of the record, the marker and, after this story, every raise of the SMS watermark takes that lock. Outside it stays only the first-run marker of -1 (`BW:271`; `:267-268` at `1c35323b`), as the story wants | read; IC-2 |
 | L6 | A thread that waits to enter a `synchronized` block is in state `BLOCKED` (Java API). The tests use that to see that the lock holds | recalled; it worked so in the simulation (S6) |
 | L7 | The backup's first read of `max_synced_date` in a run is the one in the fetch; the restore reads it twice per row: for the entry, and after the insert for the raise | read |
 | L8 | `ConversionResult.maxDate` is the row's own `date`: milliseconds for SMS and calls, seconds for MMS | read |
-| L9 | No test asserts the watermark log line, or a `LIMIT` of a forward SMS query with an entry above the watermark. `BackupItemsFetcherTest` mocks the builder, so the fetch takes the plain path; no test mocks `Prefs` under the fetch or the restore | `git grep` |
+| L9 | No test asserts the watermark log line, or a `LIMIT` of a forward SMS query with an entry above the watermark. `BackupItemsFetcherTest` mocks the builder, so the fetch takes the plain path; no test mocks `Prefs` under the fetch or the restore | `git grep`, again at `1c35323b`; 5.2 |
 | L10 | Tests run as `MANUAL` or `SKIP`, so U-083's check never applies | read |
 | L12 | Entries are added to the record in five methods of `Prefs` and nowhere else (append, examined row, seeding, Skip, restore), each inside `synchronized (SMS_RECORD_LOCK)`; U-082's `seedSmsBackupRecordUnlessMarked` calls the third | read; `u084.py text … fixed` checks that `SmsBackupWindow.prune(` stands once in the file, in the method they all go through |
 | L13 | Skip is started only from the first-run dialog (`MainActivity.java:395`, `isFirstBackup()`), so beside a run that looks back it needs a Reset first | read |
-| L11 | Test count at `6df7393f`: 881. At the start: recorded at I0 as `C0`, never a condition | `git grep` |
+| L11 | Test count: **995** at `1c35323b`, 2 skipped in the last gate (881 at `6df7393f`). Recorded at I0 as `C0`, `T0`, `S0` | `git grep`; U-082, `qa-results.md` |
+| L14 | Gradle's result files put the exception's class in front of the message (`com.google.common.truth.Platform$ComparisonFailureWithFacts: …` for a failed comparison under Truth 1.4.5). The tool looks for words inside the message and cuts a class name in front of it, nested or not | U-082's evidence; S37, S40 |
+| L15 | A provider that is not registered gives no cursor, and since U-082 that is a failed query for a backup above a watermark and for Skip. All tests of F-1 use `LateSmsHarness`, which registers `sms`; the cursor test registers a wrapper around the same double | read; U-082's plan, L15 |
+| L16 | At the start `preferences` covers 451 or 446 of 549 lines, `activity` 188, 197 or 198 of 1008 (BUG-039, items 3 and 4: known, ruled, not acted on). JaCoCo will count 132 lines in `Fetcher` (110), 125 in `Prefs` (111) and 11 in `SmsSelection`, so 574 in `preferences` | the reports of 2026-12-24; S39 |
+| L17 | Toolchain at the start: Gradle 9.9.2, Android Gradle Plugin 9.5.2, Kotlin 2.4.21, compileSdk 37, Robolectric 4.18.1 (tests at SDK 29), Mockito 5.24.0, Truth 1.4.5, JaCoCo 0.8.16, WorkManager 2.9.1 | the build files at `1c35323b`; U-082's plan, L13 |
 
 ## 2. Design
 
@@ -291,7 +348,7 @@ added again is known from the start. The lock works across objects because all `
 | Leak from run to run in one process | Impossible by the block above; there is no other caller. If one happened, a set would grow and nobody would read it: no wrong backup, only memory |
 | An entry is told before `commit()`, a restore's even before the insert. If that fails? | Harmless: the run passes over one SMS, and after an upload the server has it, and what a restore was about to insert came from the server |
 | Two runs at once | Each has its own set; both are told; the end of one leaves the other (`twoBackupsChooseAtOnce_bothHear`; M-G14) |
-| What the lock covers now | In addition: adding strings to the sets, and copying one. Still no provider query, network call or suspension point, and no second lock. All five adding methods hold it (L12), so a set is written and read only under it |
+| What the lock covers now | In addition: adding strings to the sets, and copying one. Still no provider query, network call or suspension point, and no second lock. All five adding methods hold it (L12), so a set is written and read only under it. That a look waits for such a write is shown by `lookDuringAWrite_waitsForItsEntry` (M-G20; A7): a copy without the lock could miss the entry, or meet a set that is just being changed and end the backup |
 | Memory | The record of the start plus what is written during the fetch: a restore writes one entry of about 30 characters per SMS it inserts in that time. The upload, which can take hours, is not covered |
 | MMS and calls | They have no record and their path is not touched; no restore raises their watermarks |
 | Another process | Neither the lock nor the list reaches one. The manifest names none (L4) |
@@ -380,7 +437,8 @@ No SMS is lost where none of the four is present (0 of 391,231 orders). In all b
 
 **When two backups can overlap.** *A restore overlaps a backup only if the owner starts one* (or it resumes after he has). *Two backups can overlap without him.* WorkManager keeps one unfinished work item for each unique name, and the names differ: `INCOMING` (some time after a message), `REGULAR` (on schedule), `MANUAL`, `SKIP` and `BROADCAST_INTENT`; no lock keeps two runs apart (read: `WorkManagerScheduler.kt:153`, `:194`, `:316`, `:357`; BUG-032, item 2). With auto backup on and the owner doing nothing, `INCOMING` and `REGULAR` can run together, and either with `BROADCAST_INTENT` if another app sends it. `MANUAL` and `SKIP` need him.
 Two *scheduled* or two *triggered* backups cannot run side by side, with one exception for both: a run that was stopped or replaced may still be inside a blocking call when the next one starts, and then stores the upload in flight. (I read this in the class files of WorkManager **2.9.1**, which the app uses: `Processor.stopAndCancelWork` takes the run off its list and calls `WorkerWrapper.interrupt`, which cancels and returns; nothing waits for the worker's thread. The plan review read 2.12.0.) The later stories change little: U-076 makes the run after a phone restart periodic under the same name `REGULAR`,
-U-077 removes a receiver that is not delivered, U-081 changes only when a retry is asked for, and U-083 lets no automatic backup start while auto backup is off (read in their plans and stories).
+U-077 removes a receiver that is not delivered, U-081 changes only when a retry is asked for, and U-083 lets no automatic backup start while auto backup is off (read in their plans and stories; all four are built now).
+**Since U-083 a run can also go on unseen after auto backup was switched off** (A7): the switch cancels what waits and leaves an `INCOMING` or `REGULAR` run that is already at work, and nothing on the screen shows or stops it. So with auto backup off a manual backup can still have another one beside it, and a restore can run beside a backup the owner neither started nor sees. The kinds and the figures of this section do not change: the orders have other backups that begin at any moment, whoever starts them. What changes is only when the owner can count on having none: not from the switch-off, but from the end of that run.
 **So all four can come about without the owner doing anything. But without a restore an SMS is lost only if it became visible late, or if another backup uploads an SMS with exactly the same date while a backup chooses.** A real backup takes the oldest first, so an *older* SMS is passed over only if it appeared after that backup had asked. (A4's second backup could leave an older one waiting; that made its losses without a restore. The plan review's earlier ones, O-D3, were SMS with equal dates.)
 
 **Equal dates.** a and b have the same date, c is dated six hours or more later. Another backup stores a: the watermark now stands *at* b's date. Today's backup that chooses at that moment does not see b at all, because its query asks for later dates; the new one knows b, but c goes first. Today's code is meanwhile uploading an old SMS once more, so the next backup finds b; on the new code c has been stored and b is out of reach. *With a limit* that costs b together with kind A or B or a further backup; *without a limit* only if an upload ends early, for b has been chosen and follows. The start text loses such an SMS too when its own c is stored.
@@ -479,7 +537,7 @@ upgrade, a Reset during the seed query is followed by the seed write; the next b
 
 ### 2.7 The plan obligations of the story
 
-- **P-1:** `LateVisibleSmsOverlapAndGuardsTest` passes unedited (S7). The comment of its restore test ("the one whose entry was pruned may be: accepted limitation") now describes a case that no longer occurs. Recorded, not edited.
+- **P-1:** `LateVisibleSmsOverlapAndGuardsTest` passes unedited (S7). The comment of its restore test ("the one whose entry was pruned may be: accepted limitation") now describes a case that no longer occurs. Recorded, not edited (U-085's SC-8 proposes story U-086, which edits that file).
 - **P-2:** the hook starts the second thread after the restore has read the watermark for its raise, and waits until that thread has *ended* or has been `BLOCKED` 50 times in a row. On the unlocked code nothing the
   thread needs is held, so it ends first in every run. In-memory preferences are not needed, because the order is forced and not hit by chance.
 - **P-3:** both cases are red, derived by hand and seen in the simulation: "missing (1)", the late SMS; "unexpected (2)", the two old ones.
@@ -504,7 +562,7 @@ Books are recalled, not opened; SDK sources were read.
 
 ## 3. Exact Changes
 
-Each old text occurs exactly once in the predicted start text. The tool of 3.3 reads the edits from this file and applies them; it writes nothing unless every old text is found once and every known blob comes out. Line endings are kept.
+Each old text occurs exactly once in the start text (read again at `1c35323b`). The tool of 3.3 reads the edits from this file and applies them; it writes nothing unless every old text is found once and every known blob comes out. Line endings are kept.
 
 | File | Part | Start blob | End blob | numstat |
 |------|------|-----------|----------|---------|
@@ -512,7 +570,7 @@ Each old text occurs exactly once in the predicted start text. The tool of 3.3 r
 | `Builder` | 1 | `43a23c4b0f2360451f73958bfd3fea4f015976a7` | `682c78fa651ff79f48e03acdfc6366d11a08dc58` | `8 3` |
 | `Fetcher` | 1 | `10f5afbab75dddf79ad682bba122b7d337624ba4` | `a48a5138f3e26e44398e86c53e6480af7fbf8372` | `82 22` |
 | `RW` | 1 | `e85596146031b02dabf471fa76d075821ace3616` | `f5b9c5e5c2a7f12dc30c51dba15560a86c653d09` | `3 3` |
-| `BW` | 2 | recorded at I0 (predicted `ced4ea53…`) | recorded at I3 (predicted `30479589…`) | `17 9` |
+| `BW` | 2 | `ced4ea5341d4608f2ab945f770ec76e10c553c28` | `30479589add1695a439adfcf3de5407beefe9b6f` | `17 9` |
 | `mail/transport/K9MailTransport.java` | 2 | `54400276f0bc49ba7b44833f3c194dcfcb3a9447` | `1c13c3513bc76f15a6b4cbc653004565a5eb219b` | `4 3` |
 | `mail/MessageConverter.java` | 2 | `b5c6a75bf213483036e82e71c2a112f551d0bbb9` | `0458602b33f1ff87195db24a2852bd9a969fb110` | `3 0` |
 
@@ -1109,7 +1167,7 @@ new:
 
 ### 3.2 New file
 
-Written by the tool (LF). Blob `de3c63c8f10136e00c3eca6970fe530ccefb9814`. It uses `LateVisibleSmsFixtures.kt`, `SmsBinaryColumnFixtures.kt`, `WorkerLogs.kt` and `InMemoryCheckpointStore` unedited. **No production seam is needed:** the hooks are `ProviderDouble.beforeQuery`
+Written by the tool (LF). Blob `9e40da701107f74b67330b289f2b4c557b7a35dc` (A7; before: `de3c63c8…`). It uses `LateVisibleSmsFixtures.kt`, `SmsBinaryColumnFixtures.kt`, `WorkerLogs.kt`, `SmsProviderFaults.kt` (U-082) and `InMemoryCheckpointStore` unedited. **No production seam is needed:** the hooks are `ProviderDouble.beforeQuery`
 and a `SharedPreferences` handed to the existing constructor `Preferences(Context, SharedPreferences)`.
 
 #### F-1 `app/src/test/java/com/zegoggles/smssync/service/SmsRecordOverlapTest.kt`
@@ -1149,8 +1207,9 @@ import org.robolectric.shadows.ShadowLog
  * U-084 (BUG-031, items 4, 6, 8 and 10): a restore or a Reset that overlaps a backup loses no late
  * SMS, lowers no watermark and causes no second upload; a second backup causes none that the first
  * could have known of; recorded rows do not use up the per-run limit; the log says what happened to
- * the watermark. Backups run through BackupWorker.doWork,
- * restores through RestoreWorker's insert loop.
+ * the watermark; and the window cursor is closed when the forward query fails. Backups run through
+ * BackupWorker.doWork, restores through RestoreWorker's insert loop, three tests call the fetch or
+ * the preferences directly.
  *
  * Every overlap is one fixed interleaving. Between two queries the other operation runs on the same
  * thread, from the provider double's hook. Between two reads of the preferences it runs on a thread
@@ -1487,12 +1546,15 @@ class SmsRecordOverlapTest {
         assertThat(backup().calls).isEmpty()
     }
 
+    /** One fetch without a backup around it. */
+    private fun fetch() =
+        BackupItemsFetcher(h.context.contentResolver, BackupQueryBuilder(h.dataTypePreferences)).getItemsForDataType(DataType.SMS, null, -1).close()
+
     /** A backup is told only while it chooses. The list is private, so the test reads it by reflection. */
     @Test
     fun selectionEndsWithTheFetch_alsoWhenItFails() {
         val list = DataTypePreferences::class.java.getDeclaredField("SMS_SELECTIONS").apply { isAccessible = true }.get(null) as List<*>
         val during = mutableListOf<Int>()
-        fun fetch() { BackupItemsFetcher(h.context.contentResolver, BackupQueryBuilder(h.dataTypePreferences)).getItemsForDataType(DataType.SMS, null, -1).close() }
         fun check(case: String) = assertWithMessage("selections after $case").that(list).isEmpty()
         h.sms.beforeQuery = { during += list.size }
         fetch()
@@ -1510,6 +1572,39 @@ class SmsRecordOverlapTest {
         h.sms.beforeQuery = { if (it.startsWith(WINDOW)) throw SQLiteException("fixture") }
         fetch()
         check("a failed window query")
+    }
+
+    /**
+     * A look at what a backup knows waits for a write that another thread has begun, and then knows its
+     * entry. The restore reads the watermark while it holds the record's lock, before it tells anybody.
+     * The two methods are called by reflection, because they do not exist before the change.
+     */
+    @Test
+    fun lookDuringAWrite_waitsForItsEntry() {
+        h.dataTypePreferences.setMaxSyncedDate(DataType.SMS, D)
+        val run = DataTypePreferences::class.java.getMethod("beginSmsSelection").invoke(h.dataTypePreferences) as AutoCloseable
+        run.use {
+            var seen: Set<*> = emptySet<String>()
+            val look = OtherOperation { seen = run.javaClass.getMethod("entries").invoke(run) as Set<*> }
+            val restoring = Preferences(h.context, WatchedPreferences(h) { if (!look.started) look.startAndWait() }).dataTypePreferences
+            restoring.recordRestoredSms(restored(D + HOUR))
+            look.finish()
+            assertWithMessage("entries seen by a look during the write").that(seen).hasSize(1)
+        }
+    }
+
+    // ---- A cursor (QA of story U-082, F-1) -----------------------------------------------------------
+
+    /** Guard: when the forward query throws there is no forward cursor yet. The window cursor is closed all the same. */
+    @Test
+    fun forwardQueryThrows_windowCursorClosed() {
+        h.dataTypePreferences.setMaxSyncedDate(DataType.SMS, D)
+        val faults = SmsProviderFaults(h.sms)
+        registerProvider(h.context, "sms", faults)
+        faults.answer(SmsQuery.FORWARD) { throw IllegalStateException("fixture: no answer") }
+        val thrown = assertThrows(IllegalStateException::class.java) { fetch() }
+        assertThat(thrown).hasMessageThat().isEqualTo("fixture: no answer")
+        assertWithMessage("window cursor closed").that(faults.lastCursor(SmsQuery.WINDOW).isClosed).isTrue()
     }
 
     // ---- BUG-031, item 10 -------------------------------------------------------------------------
@@ -1613,41 +1708,50 @@ private class OtherOperation(private val action: () -> Unit) {
 
 ### 3.3 Tools
 
-Blobs: T-1 `9d020c907bb30f503aeee83c01f7d11bedaa7b4a`, T-2 `fa77a8f6941c24784e9fd1d27c33312468992986`. T-1 writes F-1 and the edits, checks texts, applies an injection and compares failing sets. T-2 runs one injection: clean check, write-ahead entry
-with the expected set, one edit, one Gradle run, restore by copy, proof (sha256 of all seven files and the exact porcelain lines), `- restored:` line, comparison. It refuses to start while an entry is open.
+Blobs (both of Amendment A7): T-1 `47c9c9ece01cb12a192ead4c6554bf30478ddd64`, T-2 `12173e4a0a901887a9293cdc9e931018a5e54740`. T-1 writes F-1 and the edits, checks texts, applies an injection, compares failing sets with the reason of each failure, judges every other class that ran, and names the next injection. T-2 runs one injection: clean check, write-ahead entry
+with the expected set, one edit, one Gradle run, restore by copy, proof (sha256 of all seven files and the exact porcelain lines), `- restored:` line, search for a refusal, comparison, `- verdict:` line. It refuses to start while an entry is open or when the run has an entry already.
 
 #### T-1 `sdlc/artifacts/build/sprints/sprint-025/U-084/evidence/tools/u084.py`
 
 ```python
 """U-084 tool. From the repository root, always: python -I -X utf8 u084.py <command> ...
-  files <plan.md>                    write F-1 (LF); refuses if it exists
-  apply <plan.md> 1|2                apply the edits of a part; all or none; part 2 only after part 1
-  text <plan.md> start|part1|fixed   blobs, and every old text (before) or new text (after) exactly once
-  inject <id>                        apply one injection; refuses unless its old text occurs once
-  expect <id>                        print the expected failing sets
-  classes <id>                       print the --tests arguments of an injection run
-  check <run> <results>              compare the failing tests with the expected sets (RED, PART1, GREEN or an id)
-Exit 0 only when everything matches. Files keep their line endings (CRLF or LF)."""
+  files <plan.md>              write F-1 (LF); refuses if it exists
+  apply <plan.md> 1|2          apply the edits of a part; all or none; part 2 only after part 1
+  text <plan.md> start|red|part1|fixed   blobs, and every old text (before) or new text (after) exactly once
+                               (red: the start plus the new test file); the four fixture files F-1 uses are unedited
+  inject <id>                  apply one injection and compare the blob; refuses unless the file is the fixed one
+  expect <id>                  print the expected failing sets
+  classes <id>                 print the --tests arguments of an injection run
+  check <run> <results>        failing set and reasons of RED, PART1, GREEN, SUITE or an injection; every other class
+                               that ran must have no failure; SUITE: also the totals of the whole suite
+  next                         counts of the mutation log, and the next injection without the verdict "detected"
+Exit 0 only when everything matches. Files keep their line endings (CRLF or LF). A failure is judged by the
+test's name and the message, never by the exception's class. SURVIVED: the run is sound, but a test that
+should have failed passed; DOES NOT MATCH: anything else, so the run shows nothing."""
 import hashlib, os, re, sys
 import xml.etree.ElementTree as ET
 
 S = 'app/src/main/java/com/zegoggles/smssync/'
-NEW = ('app/src/test/java/com/zegoggles/smssync/service/SmsRecordOverlapTest.kt', 'de3c63c8f10136e00c3eca6970fe530ccefb9814')
+NEW = ('app/src/test/java/com/zegoggles/smssync/service/SmsRecordOverlapTest.kt', '9e40da701107f74b67330b289f2b4c557b7a35dc')
+TS = 'app/src/test/java/com/zegoggles/smssync/service/'
+FIXTURES = {TS + 'LateVisibleSmsFixtures.kt': 'e00ce4bb75d20e9b36d0c8c0b8abc03e668b91b0', TS + 'SmsBinaryColumnFixtures.kt': 'a9c0c6285883d30a8ae4c8f24753bf7dea496225',
+            TS + 'WorkerLogs.kt': 'cfe7f9334f148ae34557ab8b8ca6b14c562fc836', TS + 'SmsProviderFaults.kt': '81bc44588cce30dc3fe4b0ac58f65f65324d132c'}
+MUTATIONS = 'sdlc/artifacts/build/sprints/sprint-025/U-084/evidence/mutation-log.md'
 REC = 'sdlc/artifacts/build/sprints/sprint-024/U-070/evidence/mutations/'
 P = 'com.zegoggles.smssync.'
 FE, PR, QB = S + 'service/BackupItemsFetcher.java', S + 'preferences/DataTypePreferences.java', S + 'service/BackupQueryBuilder.java'
 RW, BW = S + 'service/RestoreWorker.kt', S + 'service/BackupWorker.kt'
-FILES = {  # name in the edits -> (path, part, blob at the start, blob after its part); '' = recorded at I0 and I3
+FILES = {  # name in the edits -> (path, part, blob at the start, blob after its part)
     'Prefs': (PR, 1, '59575cd3494a4d7ad258f5808a8bdb47a1132068', '4c62b6bca1bfde464480518b0ce38ad82790df3c'),
     'Builder': (QB, 1, '43a23c4b0f2360451f73958bfd3fea4f015976a7', '682c78fa651ff79f48e03acdfc6366d11a08dc58'),
     'Fetcher': (FE, 1, '10f5afbab75dddf79ad682bba122b7d337624ba4', 'a48a5138f3e26e44398e86c53e6480af7fbf8372'),
     'RW': (RW, 1, 'e85596146031b02dabf471fa76d075821ace3616', 'f5b9c5e5c2a7f12dc30c51dba15560a86c653d09'),
-    'BW': (BW, 2, '', ''),
+    'BW': (BW, 2, 'ced4ea5341d4608f2ab945f770ec76e10c553c28', '30479589add1695a439adfcf3de5407beefe9b6f'),
     'K9': (S + 'mail/transport/K9MailTransport.java', 2, '54400276f0bc49ba7b44833f3c194dcfcb3a9447', '1c13c3513bc76f15a6b4cbc653004565a5eb219b'),
     'Conv': (S + 'mail/MessageConverter.java', 2, 'b5c6a75bf213483036e82e71c2a112f551d0bbb9', '0458602b33f1ff87195db24a2852bd9a969fb110'),
 }
 EDITS = [f'E-{i}' for i in range(1, 33)]
-STATE = {'start': 0, 'part1': 1, 'fixed': 2}
+STATE = {'start': 0, 'red': 0, 'part1': 1, 'fixed': 2}
 UNDER = '        synchronized (SMS_RECORD_LOCK) {\n            return '
 OPEN = '        {\n            return '
 READ2 = '            final Set<String> record = run.entries();\n'
@@ -1656,8 +1760,10 @@ SAID = '        if (stored == confirmedMaxDate) {\n'
 TELL = '        for (SmsSelection selection : SMS_SELECTIONS) {\n            selection.entries.addAll(record);\n        }\n'
 PRUNE = '        SmsBackupWindow.prune(record, watermark);\n'
 BESIDE = '        if (forward != null && raised > watermark) {\n'
+CLOSE = '            window.close();\n            if (forward != null) forward.close();\n'
+COPY = 'synchronized (SMS_RECORD_LOCK) {\n                return new HashSet<String>(entries);\n'
 SEEDS = '            record.addAll(entries);\n            %s(record, storedSmsWatermark());\n'
-# id -> (file, old, new)
+# id -> (file, old, new), in the order of the runs; M-L are U-070's, re-anchored where the plan says so
 INJ = {
     'M-G1': (PR, UNDER + 'date > storedSmsWatermark()', OPEN + 'date > storedSmsWatermark()'),
     'M-G2': (FE, LIMIT, 'queryBuilder.buildQueryForDataType(DataType.SMS, group, recordedAbove ? -1 : remaining)'),
@@ -1677,6 +1783,8 @@ INJ = {
     'M-G16': (FE, 'max > 0 && first > 0 ? first + SmsBackupWindow.countAbove(stored, watermark) : first;', 'Integer.MAX_VALUE;'),
     'M-G17': (FE, 'if (!isRecorded(stored, entry)) lateStored++;', 'if (!isRecorded(before, entry)) lateStored++;'),
     'M-G18': (FE, '        return chosen;\n', '        Collections.sort(chosen);\n        return chosen;\n'),
+    'M-G19': (FE, CLOSE, '            if (forward != null) {\n                window.close();\n                forward.close();\n            }\n'),
+    'M-G20': (PR, COPY, COPY.replace('synchronized (SMS_RECORD_LOCK) ', '')),
     'M-L8a': (FE, '        if (dataType == DataType.SMS) {\n', '        if (dataType == DataType.SMS || dataType == DataType.MMS) {\n'),
     'M-L17': (FE, '                if (entriesAbove > 0 && isRecorded(record, SmsBackupWindow.entryOf(forward))) continue;\n', '                if (false) continue;\n'),
     'M-L18a': (FE, '        if (!run.marked) {\n', '        if (false) {\n'),
@@ -1685,6 +1793,14 @@ INJ = {
     'M-L19ii': (FE, '                if (!isRecorded(before, entry)) lateBefore++;\n', '                lateBefore++;\n'),
     'M-L21': (FE, '                    if (run.watermark > 0) {\n', '                    if (run.watermark != 0) {\n'),
     'M-L25': (PR, '            tellSelectionsAndPrune(record, stored);\n', '            for (SmsSelection s : SMS_SELECTIONS) s.entries.addAll(record);\n'),
+}
+INJ_BLOBS = {
+    'M-G1': 'bc504c0fe91c', 'M-G2': '374227704b0b', 'M-G3': '3643b97a79dd', 'M-G4': '876611a88cf9', 'M-G5': 'bf8854c2cfc9',
+    'M-G6': '52008fb6b332', 'M-G7': '0523b050bbf1', 'M-G8': '7da737c4ce58', 'M-G9': '8f6c2d712701', 'M-G10': '99663c76530f',
+    'M-G11': 'f627baacc3e1', 'M-G12': 'a018bcf5cf27', 'M-G13': 'c63a294eb895', 'M-G14': '6459f013cdd0', 'M-G15': '82c480406f50',
+    'M-G16': 'd8b8091ac929', 'M-G17': '4a64c9a1e1cb', 'M-G18': '02ef22f14f83', 'M-G19': '95080bae8c9d', 'M-G20': 'acfcbe644372',
+    'M-L8a': '9affcd4dee4d', 'M-L17': '774cf2490bd5', 'M-L18a': 'bff9b0d3e0fc', 'M-L18b': '20f120867c75', 'M-L19i': '846c969ad1f3',
+    'M-L19ii': '56f8db513d47', 'M-L21': 'e42eb8dffb62', 'M-L25': '8af040728329',
 }
 RECORDED = {'M-G4': 'M-L26', **{i: i for i in INJ if i.startswith('M-L')}}  # id -> U-070's recorded run
 FIVE = [P + 'service.' + c for c in ('LateVisibleSmsRegressionTest', 'LateVisibleSmsBackupTest', 'LateVisibleSmsSkipResetRestoreTest',
@@ -1697,24 +1813,28 @@ READING, SEED = 'restorePrunes_betweenWatermarkAndRecord_lateSmsUploaded', 'upgr
 SHARED, LOG = 'limitOne_twoRowsShareARecordedKey_laterSmsUploaded', 'logLine_lateSms'
 FILL, STANDS = 'restoredRowsAboveTheWatermark_duringWindowQuery_newSmsUploaded', 'recordedRowAboveARaise_olderSmsIsNotPassedOver'
 SEEDING, STOPS = 'raiseDuringTheSeedQuery_olderSmsIsNotPassedOver', 'uploadStops_smsAboveTheRaiseWentFirst'
-GUARDS = (FILL, STANDS, SEEDING, STOPS)  # green at the start
+CLOSED, LOOK = 'forwardQueryThrows_windowCursorClosed', 'lookDuringAWrite_waitsForItsEntry'
+GUARDS = (FILL, STANDS, SEEDING, STOPS, CLOSED)  # green at the start
 PRUNED, OTHERS = 'restoredRowPrunedAtOnce_newSmsUploaded', 'otherBackupsUploadAndPrune_newSmsUploaded'
 FIRST, EVERY = 'raiseDuringWindowQuery_smsAboveItFirst_thenTheOldest', 'everyWayIntoTheRecord_isHeard'
 TWO, ENDS = 'twoBackupsChooseAtOnce_bothHear', 'selectionEndsWithTheFetch_alsoWhenItFails'
-# what the message of each red test must contain: the label of its assertion
-REASON = {RAISE: 'watermark after both', **dict.fromkeys((RESET, RESET2, RESET0), 'uploads of the backup with the Reset'),
-          **dict.fromkeys((FWD, WIN, READING), 'uploads of this backup and the next'), SEED: 'uploads after the upgrade',
-          SHARED: 'uploads of four backups', LOG: 'lines about the watermark', PRUNED: 'uploads of the new SMS',
-          OTHERS: 'uploads after the other backups', FIRST: 'uploads of three backups', EVERY: 'recorded meanwhile',
-          TWO: 'uploads of restored SMS', ENDS: 'SMS_SELECTIONS'}
-SETS = {'RED': set(REASON), 'PART1': {LOG}, 'GREEN': set(), 'M-G1': {RAISE},
+SUITE = (1017, 2)   # tests and skipped tests of the whole suite: 995 + 22
+# what the message of a failure must contain, so that a test does not fail for another reason: the label of its assertion
+WHY = {RAISE: 'watermark after both', **dict.fromkeys((RESET, RESET2, RESET0), 'uploads of the backup with the Reset'),
+       **dict.fromkeys((FWD, WIN, READING), 'uploads of this backup and the next'), SEED: 'uploads after the upgrade',
+       SHARED: 'uploads of four backups', LOG: 'lines about the watermark', PRUNED: 'uploads of the new SMS',
+       OTHERS: 'uploads after the other backups', FIRST: 'uploads of three backups', EVERY: 'recorded meanwhile',
+       TWO: 'uploads of restored SMS', ENDS: 'selections after', LOOK: 'entries seen by a look', FILL: 'uploads of the new SMS',
+       STANDS: 'uploads of four backups', SEEDING: 'uploads of four backups', STOPS: 'uploads before the stop', CLOSED: 'window cursor closed'}
+WHY_AT_START = {ENDS: 'SMS_SELECTIONS', LOOK: 'beginSmsSelection'}   # neither exists before part 1
+SETS = {'RED': set(WHY) - set(GUARDS), 'PART1': {LOG}, 'GREEN': set(), 'SUITE': set(), 'M-G1': {RAISE},
         'M-G2': {RESET, RESET0, FIRST, STANDS, SEEDING},
         'M-G3': {RESET, RESET2, RESET0, FWD, WIN, READING, SEED, PRUNED, OTHERS, EVERY, TWO},
         'M-G4': {FWD, WIN, READING, EVERY, TWO, FILL, STANDS}, 'M-G5': {LOG}, 'M-G6': {LOG},
         'M-G7': {SHARED, FILL, PRUNED, OTHERS, FIRST}, 'M-G8': {SHARED}, 'M-G9': {READING, RESET0},
         'M-G10': {SEED, EVERY}, 'M-G11': {FILL, PRUNED, OTHERS, FIRST}, 'M-G12': {SEED, EVERY, TWO},
         'M-G13': {ENDS}, 'M-G14': {OTHERS, TWO}, 'M-G15': {FIRST, STOPS}, 'M-G16': {STANDS},
-        'M-G17': {SEEDING}, 'M-G18': {FIRST, STOPS}}
+        'M-G17': {SEEDING}, 'M-G18': {FIRST, STOPS}, 'M-G19': {CLOSED}, 'M-G20': {LOOK}}
 
 
 def load(path):
@@ -1789,7 +1909,7 @@ def text(plan, mode):
         print(('ok  ' if fine else 'BAD ') + line)
     for name, (path, part, start, end) in FILES.items():
         want, got = end if STATE[mode] >= part else start, blob(load(path)[0])
-        say(got.startswith(want), f"blob={got} expected={want or 'recorded'} {path}")
+        say(got.startswith(want), f"blob={got} expected={want} {path}")
     for i, name, part, old, new in edits(plan):
         after = STATE[mode] >= int(part)
         n = load(FILES[name][0])[0].count(new if after else old)
@@ -1798,9 +1918,12 @@ def text(plan, mode):
         for i, (path, old, _) in INJ.items():
             n = load(path)[0].count(old)
             say(n == 1, f'{i} old text found={n} {path}')
-    if mode != 'start':
+    if STATE[mode]:
         n = load(PR)[0].count('SmsBackupWindow.prune(')
         say(n == 1, f'one place prunes the record, found={n} {PR}')
+    for path, want in FIXTURES.items():
+        got = blob(load(path)[0])
+        say(got == want, f'blob={got} expected={want} {path}')
     got = blob(load(NEW[0])[0]) if os.path.isfile(NEW[0]) else 'absent'
     say(got == ('absent' if mode == 'start' else NEW[1]), f'{got} {NEW[0]}')
     print(f'RESULT mode={mode} mismatches={bad}')
@@ -1810,21 +1933,34 @@ def text(plan, mode):
 def inject(name):
     path, old, new = INJ[name]
     end = next(f[3] for f in FILES.values() if f[0] == path)
-    if not blob(load(path)[0]).startswith(end):
+    if blob(load(path)[0]) != end:
         sys.exit(f'BAD {path} is not the fixed file; nothing written')
-    return write([(path, *swap(path, [(name, old, new)]), '')])
+    return write([(path, *swap(path, [(name, old, new)]), INJ_BLOBS[name])])
+
+
+def kind(message):
+    """The leading words of a failure: 'missing', 'unexpected', 'expected to be empty', 'SMS queries', ..."""
+    first = re.sub(r'^[\w$]+(\.[\w$]+)+: ', '', message).split(' / ')[0]
+    return re.split(r'[(:\[]', first)[0].strip()
 
 
 def recording(name):
+    """-> (every case, {failing case: leading words of the message U-070 recorded})"""
     rows = [l.split() for l in load(f'{REC}{RECORDED[name]}-cases.txt')[0].split('\n') if l.startswith('com.') and '#' in l]
-    return {r[0] for r in rows}, {r[0] for r in rows if r[1] in ('FAIL', 'ERROR')}
+    said = dict(l.split(' :: ', 1) for l in load(f'{REC}{RECORDED[name]}-message.txt')[0].split('\n') if ' :: ' in l)
+    return {r[0] for r in rows}, {r[0]: kind(said[r[0].split('#')[1]]) for r in rows if r[1] in ('FAIL', 'ERROR')}
 
 
 def expected(run):
-    """-> (all test cases of the run, those that must fail)"""
-    every, want = recording(run) if run in RECORDED else (set(), set())
+    """-> (all test cases of the run's own classes, {case that must fail: a check of its message})"""
+    every, want = set(), {}
+    if run in RECORDED:
+        every, words = recording(run)
+        want = {k: (lambda m, w=w: kind(m) == w) for k, w in words.items()}
     if run in SETS:
-        every, want = every | {f'{OWN}#{n}' for n in (*REASON, *GUARDS)}, want | {f'{OWN}#{n}' for n in SETS[run]}
+        every = every | {f'{OWN}#{n}' for n in WHY}
+        label = {**WHY, **(WHY_AT_START if run == 'RED' else {})}
+        want.update({f'{OWN}#{n}': (lambda m, w=label[n]: w in m) for n in SETS[run]})
     return every, want
 
 
@@ -1839,40 +1975,73 @@ def classes(run):
     return True
 
 
-def check(run, results):
-    every, want = expected(run)
-    failed, seen, bad = {}, set(), 0
-    for cls in sorted({k.split('#')[0] for k in every}):
+def failing(results, classes):
+    """-> ({failed case: message}, every case, disturbances)"""
+    failed, seen, odd = {}, set(), set()
+    for cls in classes:
         path = os.path.join(results, f'TEST-{cls}.xml')
         if not os.path.isfile(path):
-            bad += 1
-            print(f'BAD no result file for {cls}')
+            odd.add(f'no result file: {cls}')
             continue
         for tc in ET.parse(path).getroot().iter('testcase'):
             key = f"{cls}#{tc.get('name')}"
             seen.add(key)
-            el = next((e for e in (tc.find('failure'), tc.find('error'), tc.find('skipped')) if e is not None), None)
+            if tc.find('skipped') is not None:
+                odd.add(f'skipped: {key}')
+            el = next((e for e in (tc.find('failure'), tc.find('error')) if e is not None), None)
             if el is not None:
                 failed[key] = ' / '.join((el.get('message') or '').split('\n'))
-                print(f'FAIL {key} {failed[key][:220]}')
-    wrong = {k for k, m in failed.items() if run == 'RED' and k in want and REASON[k.split('#')[1]] not in m}
-    for label, names in (('not run', every - seen), ('unknown', seen - every), ('expected to fail, passed', (want & seen) - set(failed)),
-                         ('failed, not expected', set(failed) - want), ('failed for another reason', wrong)):
-        bad += len(names)
+                print(f"FAIL {key} [{el.get('type')}] {failed[key][:400]}")
+    return failed, seen, odd
+
+
+def check(run, results):
+    every, want = expected(run)
+    classes = sorted({k.split('#')[0] for k in every})
+    failed, seen, odd = failing(results, classes)
+    # every other class that ran: none may have a failing test
+    rest = sorted({f[5:-4] for f in os.listdir(results) if re.fullmatch(r'TEST-.*\.xml', f)} - set(classes)) if os.path.isdir(results) else []
+    failed2, seen2, odd2 = failing(results, rest)
+    skips = sum(o.startswith('skipped: ') for o in odd2)
+    print(f"{'BAD' if failed2 else 'ok '} other classes={len(rest)} tests={len(seen2)} failed={len(failed2)} skipped={skips}")
+    odd |= {f'failed in another class: {k}' for k in failed2}
+    if run == 'SUITE' and (len(seen) + len(seen2), skips) != SUITE:
+        odd.add(f'the whole suite has {len(seen) + len(seen2)} tests, {skips} skipped, not {SUITE[0]} and {SUITE[1]}')
+    passed = set(want) - set(failed)
+    other = (('disturbed', odd), ('not run', every - seen), ('unknown', seen - every), ('failed, not expected', set(failed) - set(want)),
+             ('failed for another reason', {k for k, m in failed.items() if k in want and not want[k](m)}))
+    for label, names in other + (('expected to fail, passed', passed),):
         for n in sorted(names):
             print(f'BAD {label}: {n}')
-    print(f"RESULT run={run} cases={len(seen)} failed={len(failed)} expected={len(want)} {'DOES NOT MATCH' if bad else 'matches'}")
-    return bad == 0
+    sound = not any(names for _, names in other)
+    end = 'matches' if sound and not passed else 'SURVIVED' if sound and run in INJ else 'DOES NOT MATCH'
+    print(f'RESULT run={run} cases={len(seen)} failed={len(failed)} expected={len(want)} {end}')
+    return end == 'matches'
+
+
+def following():
+    log = load(MUTATIONS)[0]
+    verdict = {}
+    for part in re.split(r'^### ', log, flags=re.M)[1:]:
+        found = re.search(r'^- verdict: (detected|survived|not conclusive)', part, re.M)
+        verdict[part.split(' APPLYING ')[0]] = found.group(1) if found else 'none'
+    count = lambda v: sum(x == v for x in verdict.values())
+    print(f"applied={len(verdict)} restored={len(re.findall('^- restored: ', log, re.M))} detected={count('detected')} "
+          f"survived={count('survived')} not-conclusive={count('not conclusive')} no-verdict={count('none')}")
+    due = [i for i in INJ if 'detected' not in (verdict.get(i), verdict.get(i + '-r2'))]
+    print(f"next={due[0] if due else 'none: go to I6'}")
+    return True
 
 
 if __name__ == '__main__':
     a = sys.argv[1:]
     usage = {'files': lambda: len(a) == 2, 'apply': lambda: len(a) == 3 and a[2] in ('1', '2'), 'text': lambda: len(a) == 3 and a[2] in STATE,
              'inject': lambda: len(a) == 2 and a[1] in INJ, 'expect': lambda: len(a) == 2 and a[1] in INJ,
-             'classes': lambda: len(a) == 2 and a[1] in INJ, 'check': lambda: len(a) == 3 and (a[1] in SETS or a[1] in INJ)}
+             'classes': lambda: len(a) == 2 and a[1] in INJ, 'check': lambda: len(a) == 3 and (a[1] in SETS or a[1] in INJ),
+             'next': lambda: len(a) == 1}
     if not a or a[0] not in usage or not usage[a[0]]():
         sys.exit(__doc__)
-    sys.exit(0 if globals()[a[0]](*a[1:]) else 1)
+    sys.exit(0 if {'next': following}.get(a[0], globals().get(a[0]))(*a[1:]) else 1)
 ```
 
 #### T-2 `sdlc/artifacts/build/sprints/sprint-025/U-084/evidence/tools/u084_inject.sh`
@@ -1880,12 +2049,13 @@ if __name__ == '__main__':
 ```bash
 #!/usr/bin/env bash
 # U-084: one failure injection, start to end. From the repository root, one id per call:
-#   WORK=<work folder> bash sdlc/artifacts/build/sprints/sprint-025/U-084/evidence/tools/u084_inject.sh <id>
-# Order: clean check, write-ahead entry, edit, one Gradle run, restore at once, proof, comparison.
-# "restore" instead of an id puts the fixed files back after an interrupted call and closes its entry.
+#   WORK=<work folder> bash sdlc/artifacts/build/sprints/sprint-025/U-084/evidence/tools/u084_inject.sh <id> [r2]
+# Order: clean check, write-ahead entry, edit, one Gradle run, restore at once, proof, comparison, verdict.
+# "r2" after the id: the one repeat the decision table allows, as its own entry <id>-r2.
+# "restore" as the only argument puts the fixed files back (after an interrupted call) and proves it.
 set -u
 unset MSYS_NO_PATHCONV
-id=${1:?id or restore}; : "${WORK:?}"
+id=${1:?id or restore}; run=$id${2:+-$2}; : "${WORK:?}"
 U=sdlc/artifacts/build/sprints/sprint-025/U-084/evidence
 LOG=$U/mutation-log.md; TOOL=$U/tools/u084.py
 SAN=sdlc/artifacts/build/sprints/sprint-020/U-063/evidence/tools/sanitize.py
@@ -1893,15 +2063,15 @@ R=app/build/test-results/testDebugUnitTest
 S=app/src/main/java/com/zegoggles/smssync
 FILES="$S/mail/MessageConverter.java $S/mail/transport/K9MailTransport.java $S/preferences/DataTypePreferences.java $S/service/BackupItemsFetcher.java $S/service/BackupQueryBuilder.java $S/service/BackupWorker.kt $S/service/RestoreWorker.kt"
 now() { date -u +%Y-%m-%dT%H:%M:%SZ; }
-stop() { echo "STOP $id: $*"; exit 1; }
-clean() {
-  sha256sum -c --quiet "$WORK/pristine.sha256" && [ "$(git status --porcelain -- app/src/main)" = "$(printf ' M %s\n' $FILES)" ]
-}
+stop() { echo "STOP $run: $*"; exit 1; }
+# shellcheck disable=SC2086
+clean() { sha256sum -c --quiet "$WORK/pristine.sha256" && [ "$(git status --porcelain -- app/src/main)" = "$(printf ' M %s\n' $FILES)" ]; }
 restore() {
   for f in $FILES; do cp "$WORK/pristine/${f##*/}" "$f" || return 1; done
   clean || return 1
   echo "- restored: $(now) sha-exit=0, porcelain as before" >> "$LOG"
 }
+refused() { grep -nE 'HTTP[^ ]* (403|429)|status code (403|429)|Too Many Requests|Could not (GET|HEAD)|[Rr]ate.?limit' "$1"; }
 [ -f "$TOOL" ] && [ -f "$LOG" ] && [ -f "$WORK/pristine.sha256" ] || stop "not the repository root, or no log or pristine copies (step I4)"
 applied=$(grep -c '^### .* APPLYING ' "$LOG"); restored=$(grep -c '^- restored: ' "$LOG")
 if [ "$id" = restore ]; then
@@ -1909,60 +2079,85 @@ if [ "$id" = restore ]; then
   restore || stop "RESTORE FAILED: recovery note of the log"
   echo "restored"; exit 0
 fi
+case ${2:-} in ''|r2) ;; *) stop "the second argument can only be r2" ;; esac
+expected=$(python -I -X utf8 "$TOOL" expect "$id" 2>/dev/null) && tests=$(python -I -X utf8 "$TOOL" classes "$id" | tr -d '\r') || stop "unknown id; nothing done"
 [ "$applied" -eq "$restored" ] || stop "an entry is open ($applied applied, $restored restored)"
+! grep -q "^### $run APPLYING " "$LOG" || stop "$run has an entry already; nothing done"
 clean || stop "not clean before the injection; nothing done"
-expected=$(python -I -X utf8 "$TOOL" expect "$id") && tests=$(python -I -X utf8 "$TOOL" classes "$id" | tr -d '\r') || stop "unknown id; nothing done"
-{ echo; echo "### $id APPLYING $(now)"; echo "- $expected"; } | tr -d '\r' >> "$LOG" || stop "the log cannot be written; nothing done"
-if python -I -X utf8 "$TOOL" inject "$id" > "$WORK/logs/$id-edit.log" 2>&1; then
-  rm -rf "${R:?}"
+{ echo; echo "### $run APPLYING $(now)"; echo "- $expected"; } | tr -d '\r' >> "$LOG" || stop "the log cannot be written; nothing done"
+if python -I -X utf8 "$TOOL" inject "$id" > "$WORK/logs/$run-edit.log" 2>&1; then
+  rm -rf app/build/test-results/testDebugUnitTest
   # shellcheck disable=SC2086
-  ./gradlew --console=plain :app:testDebugUnitTest $tests > "$WORK/logs/$id.log" 2>&1; g=$?
-  echo "exit=$g" >> "$WORK/logs/$id.log"
+  ./gradlew --console=plain :app:testDebugUnitTest $tests > "$WORK/logs/$run.log" 2>&1; g=$?
+  echo "exit=$g" >> "$WORK/logs/$run.log"
 else
   g=none
 fi
 restore || stop "RESTORE FAILED: recovery note of the log; nothing else runs"
-cat "$WORK/logs/$id-edit.log"
-echo "- edit: $(tail -n 1 "$WORK/logs/$id-edit.log" | tr -d '\r'); Gradle exit=$g" >> "$LOG"
-[ "$g" != none ] || stop "the edit was refused"
-python -I -X utf8 "$TOOL" check "$id" "$R" > "$WORK/logs/$id-cases.log" 2>&1; c=$?
-echo "- $(tail -n 1 "$WORK/logs/$id-cases.log" | tr -d '\r')" >> "$LOG"
-tail -n 1 "$WORK/logs/$id-cases.log"
-mkdir -p "$U/mutations"
-python -I -X utf8 "$SAN" "$WORK/logs/$id-cases.log" "$U/mutations/$id.txt" || stop "sanitize refused"
-[ "$c" -eq 0 ] || stop "failing set does not match"
+cat "$WORK/logs/$run-edit.log"
+echo "- edit: $(tail -n 1 "$WORK/logs/$run-edit.log" | tr -d '\r'); Gradle exit=$g" >> "$LOG"
+v="not conclusive"; reason="the failing set or a reason does not match"
+if [ "$g" = none ]; then
+  reason="the edit was refused or gave another blob"
+elif refused "$WORK/logs/$run.log"; then
+  reason="refusal=YES, a repository refused: row D12, the session ends"
+else
+  python -I -X utf8 "$TOOL" check "$id" "$R" > "$WORK/logs/$run-cases.log" 2>&1
+  last=$(tail -n 1 "$WORK/logs/$run-cases.log" | tr -d '\r')
+  echo "- $last" >> "$LOG"; echo "$last"
+  mkdir -p "$U/mutations"
+  if ! python -I -X utf8 "$SAN" "$WORK/logs/$run-cases.log" "$U/mutations/$run.txt"; then reason="sanitize refused: row D14"
+  else
+    case "$g $last" in
+      "1 RESULT "*" matches") v=detected ;;
+      "1 RESULT "*" SURVIVED"|"0 RESULT "*" SURVIVED") v=survived; reason="the run is sound and a test that should have failed passed: row D10a" ;;
+    esac
+  fi
+fi
+echo "- verdict: $v" >> "$LOG"; echo "verdict: $v"
+[ "$v" = detected ] || stop "$reason"
 ```
 
 ## 4. Steps
 
-### 4.0 Conventions
+### 4.0 Conventions: this block opens every shell call
 
 ```bash
 unset MSYS_NO_PATHCONV          # from the repository root, in every call; shell state does not persist
-W=sdlc/artifacts/build/sprints/sprint-025/U-084; E=$W/evidence; TL=$E/tools
+W=sdlc/artifacts/build/sprints/sprint-025/U-084; E=$W/evidence; TL=$E/tools; ML=$E/mutation-log.md
 T=sdlc/artifacts/build/sprints/sprint-020/U-063/evidence/tools          # read-only: sanitize.py, junit_totals.py, jacoco_pkgs.py
 U69T=sdlc/artifacts/build/sprints/sprint-024/U-069/evidence/tools       # read-only: jacoco_classes.py
 R=app/build/test-results/testDebugUnitTest; JX=app/build/reports/jacoco/jacocoTestReport/jacocoTestReport.xml
 MS=app/src/main/java/com/zegoggles/smssync
 SEVEN="$MS/mail/MessageConverter.java $MS/mail/transport/K9MailTransport.java $MS/preferences/DataTypePreferences.java $MS/service/BackupItemsFetcher.java $MS/service/BackupQueryBuilder.java $MS/service/BackupWorker.kt $MS/service/RestoreWorker.kt"
 P=com.zegoggles.smssync.service; NEW="--tests $P.SmsRecordOverlapTest"
-REG="--tests $P.LateVisibleSms*Test --tests $P.SmsProviderFaultsTest --tests $P.SmsBinaryColumnTest --tests $P.SmsBackupRecordSizeTest --tests $P.BackupItemsFetcherTest --tests $P.BackupQueryBuilder*Test --tests $P.BulkFetcherTest --tests $P.BackupCursorsTest --tests $P.BackupWorker*Test --tests $P.RestoreWorker*Test --tests com.zegoggles.smssync.preferences.SmsBackupWindowTest --tests com.zegoggles.smssync.mail.*Test"
-WORK=<the work folder session 1 created>  # one folder for BOTH sessions: raw logs, pristine copies; never named in a repository file
-START=<the commit recorded in I0>
+REG="--tests $P.LateVisibleSms*Test --tests $P.SmsProviderFaultsTest --tests $P.UpgradeSeedLockTest --tests $P.SmsBinaryColumnTest --tests $P.SmsBackupRecordSizeTest --tests $P.BackupItemsFetcherTest --tests $P.BackupQueryBuilder*Test --tests $P.BulkFetcherTest --tests $P.BackupCursorsTest --tests $P.BackupWorker*Test --tests $P.RestoreWorker*Test --tests $P.AutoBackupOffRunTest --tests com.zegoggles.smssync.preferences.SmsBackupWindowTest --tests com.zegoggles.smssync.mail.*Test"   # used at I2 only
+WORK="<the work folder the orchestrator's brief names>"   # one folder for all sessions: raw logs, pristine copies, start.txt; never chosen by the developer, never named in a repository file
+L=$WORK/logs; START=$(cat "$WORK/start.txt" 2>/dev/null)   # written at I0 step 2
 u84() { python -I -X utf8 $TL/u084.py "$@"; }
+ref() { if grep -nE 'HTTP[^ ]* (403|429)|status code (403|429)|Too Many Requests|Could not (GET|HEAD)|[Rr]ate.?limit' "$1"; then echo "refusal=YES: row D12, the session ends"; return 1; else echo "refusal=none"; fi; }
+gate() { rm -rf app/build/test-results/testDebugUnitTest app/build/reports/jacoco/jacocoTestReport/jacocoTestReport.xml; ./gradlew --console=plain :app:assembleDebug :app:testDebugUnitTest :app:jacocoTestCoverageVerification :app:assembleRelease :app:jacocoTestReport > "$L/$1.log" 2>&1; echo "exit=$?" >> "$L/$1.log"; tail -n 1 "$L/$1.log"; ref "$L/$1.log"; }
+tests() { local n=$1; shift; rm -rf app/build/test-results/testDebugUnitTest; ./gradlew --console=plain :app:testDebugUnitTest "$@" > "$L/$n.log" 2>&1; echo "exit=$?" >> "$L/$n.log"; tail -n 1 "$L/$n.log"; ref "$L/$n.log"; }
+san() { [ -s "$1" ] || { echo "san: no input $1"; return 1; }; rm -f "$2"; python -I -X utf8 $T/sanitize.py "$@"; echo "san-exit=$?"; }
+judge() { local w=exit=1 g; case $1 in GREEN|SUITE) w=exit=0;; esac; g=$(tail -n 1 "$L/$2.log"); u84 check "$1" $R > "$L/$2-cases.log"; echo "cases-exit=$?" >> "$L/$2-cases.log"
+  if [ "$g" = "$w" ] && grep -q '^cases-exit=0$' "$L/$2-cases.log" && ref "$L/$2.log" > /dev/null; then echo "judged: OK (Gradle $g)"; else echo "judged: NOT OK (Gradle $g, wanted $w)"; fi >> "$L/$2-cases.log"; san "$L/$2-cases.log" "$E/$2.txt"; grep -E '^(BAD|ok  other|RESULT|judged)' "$L/$2-cases.log"; }
+classes() { for k in service preferences; do python -I -X utf8 $U69T/jacoco_classes.py $JX com/zegoggles/smssync/$k; done > "$L/$1-classes.log"; grep -E 'service\.(BackupItemsFetcher|BackupQueryBuilder|BackupWorker|RestoreWorker)[ $]|preferences\.(DataTypePreferences|CredentialMigrationGate)[ $]|^PACKAGE' "$L/$1-classes.log" | grep -v ' covered=0 missed=0$' > $E/$1-classes.txt; cat $E/$1-classes.txt; }
+GF='^(BUILD |FAILURE|> Task :app:(assemble|test|jacoco|lintVital|compile)|exit=)|tests completed|FAILED$|^e: |error:'
 ```
 
-- **GATE(name)** (I0, I6 only): `rm -rf app/build/test-results/testDebugUnitTest; ./gradlew --console=plain :app:assembleDebug :app:testDebugUnitTest :app:jacocoTestCoverageVerification :app:assembleRelease :app:jacocoTestReport > $WORK/logs/<name>.log 2>&1; echo "exit=$?" >> $WORK/logs/<name>.log`
-- **TR(name, classes)**: `rm -rf app/build/test-results/testDebugUnitTest; set -f; ./gradlew --console=plain :app:testDebugUnitTest $NEW > $WORK/logs/<name>.log 2>&1; echo "exit=$?" >> $WORK/logs/<name>.log; set +f`
-  (`$NEW $REG` where stated, unquoted; `set -f` keeps the shell from expanding the `*`, which Gradle reads).
+- **Only `judged: OK` is a good end of `judge`.** The tool looks at every class that ran: a failure outside this story's classes gives a line `BAD failed in another class`, the end `DOES NOT MATCH` and `judged: NOT OK`; so does another exit code of Gradle than the run must have. "matches" alone speaks of the tests, not of Gradle's exit code.
+- `tests <name>` without classes runs the whole unit-test suite. `$NEW` and `$REG` are written without quotes; the `*` in them is for Gradle, and no file has such a name, so the shell leaves it. `gate` runs at I0 and I6 only; its log goes through `san` with `--grep "$GF"`. `gate` and `tests` delete the old results first, so a result file is always from that run. The removed paths are written out: a harness may refuse a removal whose target is a variable.
+- **No Gradle command with `--refresh-dependencies` or `--write-verification-metadata`, ever** (rulings 136 and 138). After every run `ref` searches the log for a repository's refusal, and the injection script does the same; anything but `refusal=none` ends the session at once (D12).
+  A bare `403` is no refusal: a stack trace holds lines such as `SandboxTestRunner.java:403`, and `ref` does not match them.
+- **The work folder is the one the orchestrator's brief names** (ruling 133), the same for all sessions. A brief without one: ask, start nothing (D16).
+- **The framework's hooks change files while the session runs:** the front matter of the story file, this story's row in the sprint plan, `sdlc/.skill-context.json`. They are not the developer's, are never edited back or staged, and are no unclean tree. Every `git status` of this plan names `app`, `app/src/main`, `k9mail-vendored`, `gradle` or the build files, so none trips on them (D15).
+- **No step compares APK hashes:** the debug APK is not byte-reproducible since U-076, and this plan never reads one. **There is no device step** (AC-13: "not run: not reachable"; 6.1).
 - One Gradle run at a time, in the foreground, tool timeout 600000 ms. If the harness moves it to the background, wait for the notice and start nothing else. A log whose last line is not `exit=<n>` is a cut-off run (D9).
-- **The work folder** is made by session 1 in I0, outside the repository, in a place that outlives the session. Session 1 gives its full path in its closing report; the brief of session 2 repeats it.
-- **SAN(in, out)**: `rm -f <out>; python -I -X utf8 $T/sanitize.py <in> <out>; echo "san-exit=$?"`, expected `0`. For gate logs add
-  `--grep '^(BUILD |FAILURE|> Task :app:(assemble|test|jacoco|lintVital|compile)|exit=)|tests completed|FAILED$|^e: |error:'`.
+- Git's warning "LF will be replaced by CRLF" is expected and harmless.
 
 ### I0 — Start state and baseline (1 Gradle run)
 
-1. `mkdir -p $WORK/logs $WORK/pristine $E/mutations $TL`, then write the two tools from this plan:
+1. `mkdir -p "$L" "$WORK/pristine" $E/mutations $TL`, then write the two tools from this plan:
 ```bash
 python -I -X utf8 -c "
 import re, sys
@@ -1973,10 +2168,11 @@ for p, b in re.findall(r'^#### T-\d \x60([^\x60]+)\x60\n+\x60{3}\w+\n(.*?)^\x60{
 git hash-object --no-filters $TL/u084.py $TL/u084_inject.sh; bash -n $TL/u084_inject.sh; echo "syntax-exit=$?"
 ```
    Expected: two paths, the two blobs of 3.3, `syntax-exit=0` (D4).
-2. Into `$WORK/logs/I0-start.log`, then SAN to `$E/I0-start.txt`:
+2. Run, then `san "$L/I0-start.log" $E/I0-start.txt; cat $E/I0-start.txt`:
 ```bash
-date -u +%Y-%m-%dT%H:%M:%SZ; git rev-parse HEAD; git merge-base --is-ancestor 6df7393f HEAD; echo "plan-head-ancestor-exit=$?"
-grep -n '^status' sdlc/artifacts/build/sprints/sprint-025/U-07[1246789]-*.md sdlc/artifacts/build/sprints/sprint-025/U-08[123]-*.md
+git rev-parse HEAD > "$WORK/start.txt"
+{ date -u +%Y-%m-%dT%H:%M:%SZ; git rev-parse HEAD; git merge-base --is-ancestor 1c35323b HEAD; echo "plan-head-ancestor-exit=$?"
+for s in 071 072 074 076 077 078 079 081 082 083; do for g in $(git ls-files "sdlc/artifacts/build/sprints/sprint-025/U-$s-*.md"); do echo "U-$s $(git show "HEAD:$g" | grep -m1 '^status')"; done; done
 git status --porcelain --untracked-files=all -- app k9mail-vendored build.gradle settings.gradle gradle; echo "porcelain-end"
 u84 text $W/plan.md start; echo "text-exit=$?"
 n() { git show HEAD:$MS/service/$1 | grep -c -x -F -- "$2"; }        # AC-9: whole lines with their indentation, 1 each
@@ -1986,77 +2182,87 @@ n BackupWorker.kt '                if (type == DataType.SMS) {'
 n RestoreWorker.kt '            preferences.dataTypePreferences.recordRestoredSms(values)'
 n RestoreWorker.kt '            val uri = ctx.contentResolver.insert(Consts.SMS_PROVIDER, values)'
 git grep -h "@Test" HEAD -- 'app/src/test/**/*.java' 'app/src/test/**/*.kt' | grep -c "@Test"
-./gradlew --status
+./gradlew --status; } > "$L/I0-start.log" 2>&1
 ```
-   Expected: `plan-head-ancestor-exit=0`; each of U-071, U-072, U-074, U-076 to U-079, U-081 to U-083 `done`; nothing before `porcelain-end`; `RESULT mode=start mismatches=0`, `text-exit=0` (it prints **every** mismatch);
-   five times `1`; the count, recorded as `C0`; no daemon `BUSY` (`IDLE` is normal). `START` is the printed commit; `BW`'s blob is recorded. Rows D1 to D3. `--status` is not counted as a run.
-3. GATE(`I0-gate`); SAN to `$E/I0-gate.txt`; then
-   `python -I -X utf8 $T/junit_totals.py $R > $E/I0-junit-totals.txt; python -I -X utf8 $T/jacoco_pkgs.py $JX > $E/I0-jacoco-packages.txt`;
-   `{ python -I -X utf8 $U69T/jacoco_classes.py $JX com/zegoggles/smssync/service; python -I -X utf8 $U69T/jacoco_classes.py $JX com/zegoggles/smssync/preferences; } | grep -E 'service\.(BackupItemsFetcher|BackupQueryBuilder|BackupWorker|RestoreWorker)|preferences\.DataTypePreferences|^PACKAGE' > $E/I0-classes.txt`.
-   Expected `exit=0`, `failures=0 errors=0`; record tests `T0`, skipped `S0`, and the lines. Row D5.
-4. Start `$W/implementation-log.md` with these values.
+   Expected: `plan-head-ancestor-exit=0`; ten times `status: done`, read from the commit and not from the working tree; nothing before `porcelain-end`; `RESULT mode=start mismatches=0`, `text-exit=0` (it prints **every** mismatch; seven start blobs, 32 old texts once each, four fixture files, the new test file absent);
+   five times `1`; the count, recorded as `C0` (**995** at `1c35323b`; another number means a commit under `app` this plan does not know: D1); no daemon `BUSY` (`IDLE` is normal). `START` is the printed commit. Rows D1 to D3. `--status` is not counted as a run.
+3. `gate I0-gate`, then
+```bash
+san "$L/I0-gate.log" $E/I0-gate.txt --grep "$GF"
+python -I -X utf8 $T/junit_totals.py $R > $E/I0-junit-totals.txt; python -I -X utf8 $T/jacoco_pkgs.py $JX > $E/I0-jacoco-packages.txt
+classes I0; cat $E/I0-junit-totals.txt
+```
+   Expected `exit=0`, `refusal=none`, `failures=0 errors=0`; record `T0` and `S0` (995 and 2 in U-082's last gates) and the missed lines of the five classes (0 for `BackupItemsFetcher`, 2 `BackupQueryBuilder`, 16 `BackupWorker`, 42 `RestoreWorker`, 13 `DataTypePreferences` in the report of 2026-12-24). Row D5.
+4. **Begin `$W/implementation-log.md` now, not at the end:** `START`, `C0`, `T0`, `S0`, the missed lines, and a section "Hand-over" (11.1), which is brought up to date after every finished step.
 
 ### I1 — Failing first (1 run)
 
-`u84 files $W/plan.md` → one `ok` line. `git status --porcelain --untracked-files=all -- app` lists exactly the new file as `??`. TR(`I1-red`), expected `exit=1`.
-`u84 check RED $R > $WORK/logs/I1-cases.log; echo "cases-exit=$?" >> $WORK/logs/I1-cases.log`, SAN to `$E/I1-red.txt`.
-Expected `RESULT run=RED cases=20 failed=16 expected=16 matches`, `cases-exit=0`: the four guards pass. The tool also checks that each red test fails at the assertion named in 5.1. Row D6. No production file has been edited.
+`u84 files $W/plan.md` → one `ok` line; `u84 text $W/plan.md red | tail -n 1` → `RESULT mode=red mismatches=0` (D4). `git status --porcelain --untracked-files=all -- app` lists exactly the new file as `??`. `tests I1-red $NEW`, expected `exit=1`; `judge RED I1-red`.
+Expected `RESULT run=RED cases=22 failed=17 expected=17 matches`, `judged: OK (Gradle exit=1)`: 17 red, the five guards pass. The tool also checks that each red test fails at the assertion named in 5.1. Row D6. No production file has been edited.
 
-### I2 — Part 1: overlaps and the limit (1 run)
+### I2 — Part 1: overlaps and the limit, with the regression set (1 run)
 
-`u84 apply $W/plan.md 1` → four `ok` lines; `u84 text $W/plan.md part1` → `mismatches=0` (D4). TR(`I2-part1`), expected `exit=1`: `u84 check PART1 $R` → `failed=1 expected=1 matches`; only `logLine_lateSms` still fails.
-SAN to `$E/I2-part1.txt`. Row D7.
+`u84 apply $W/plan.md 1` → four `ok` lines; `u84 text $W/plan.md part1 | tail -n 1` → `mismatches=0` (D4). `tests I2-part1 $NEW $REG`, expected `exit=1`; `judge PART1 I2-part1` →
+`ok  other classes=54 tests=578 failed=0 skipped=0`, `RESULT run=PART1 cases=22 failed=1 expected=1 matches`, `judged: OK (Gradle exit=1)`: only `logLine_lateSms` still fails. The tool does not judge the two numbers of the other classes, so read them: **fewer than 578 tests is row D7,** because then the regression set did not run in full. Row D7. The regression set runs here because part 1 holds every change of behaviour; an existing test that turns red shows before part 2.
 
-### I3 — Part 2: log and comments, and the regression (1 run)
+### I3 — Part 2: log and comments; then the whole suite on the complete change (1 run)
 
-`u84 apply $W/plan.md 2` → three `ok` lines. Into `$WORK/logs/I3-checks.log`, SAN to `$E/I3-checks.txt`:
+`u84 apply $W/plan.md 2` → three `ok` lines. Then, and `san "$L/I3-checks.log" $E/I3-checks.txt; tail -n 20 $E/I3-checks.txt`:
 ```bash
-u84 text $W/plan.md fixed; echo "text-exit=$?"
+{ u84 text $W/plan.md fixed; echo "text-exit=$?"
 git diff --numstat HEAD -- app/src/main; git status --porcelain --untracked-files=all -- app
-git diff -U0 HEAD -- $MS/mail | grep -E '^[+-]' | grep -vE '^(\+\+\+|---) ' | grep -vE '^[+-] *//'; echo "mail-non-comment-end"
+git diff -U0 HEAD -- $MS/mail | grep -E '^[+-]' | grep -vE '^(\+\+\+|---) ' | grep -vE '^[+-] *//'; echo "mail-non-comment-end"; } > "$L/I3-checks.log" 2>&1
 ```
-Expected `mismatches=0`; the numstat of section 3; seven ` M` and one `??`; nothing before `mail-non-comment-end`. TR(`I3-green`, `$NEW $REG`), expected `exit=0`;
-`u84 check GREEN $R` → `failed=0 … matches`; `python -I -X utf8 $T/junit_totals.py $R` → `failures=0 errors=0`. All into `$E/I3-green.txt`. Row D7.
+Expected `mismatches=0`; the numstat of section 3; seven ` M` and one `??`; nothing before `mail-non-comment-end`.
 
-### I4 — Pristine copies and the log's header (0 runs)
+**The whole unit-test suite, before any pristine copy is taken and any injection is spent** (the lesson of U-082, Record 69): `tests I3-suite`, expected `exit=0`; `judge SUITE I3-suite`. Expected `ok  other classes=103 tests=995 failed=0 skipped=2`, `RESULT run=SUITE cases=22 failed=0 expected=0 matches`, `judged: OK (Gradle exit=0)`; then
+`python -I -X utf8 $T/junit_totals.py $R >> $E/I3-suite.txt; tail -n 1 $E/I3-suite.txt` → `files=104 tests=1017 failures=0 errors=0 skipped=2`. Row D7: **an existing test that fails here is a stop for the orchestrator.** By reading there is none (5.2); this run is the proof.
+
+### I4 — Pristine copies and the log's header (0 runs); end of session 1
 
 ```bash
-rm -f $WORK/pristine.sha256; cp $SEVEN $WORK/pristine/ && sha256sum $SEVEN > $WORK/pristine.sha256; echo "copy-exit=$?"
+cp $SEVEN "$WORK/pristine/" && sha256sum $SEVEN > "$WORK/pristine.sha256"; echo "copy-exit=$?"
 git hash-object -w $SEVEN; git ls-files --eol $SEVEN
 ```
-Write `$E/mutation-log.md` with: the protocol in one sentence (3.3, T-2), `START`, the seven blobs, the line endings, and the recovery note: "An entry with `APPLYING` and without `- restored:` means nothing else runs until
+Write `$ML` with: the protocol in one sentence (3.3, T-2), the seven blobs, the line endings, and the recovery note: "An entry with `APPLYING` and without `- restored:` means nothing else runs until
 `WORK=… bash $TL/u084_inject.sh restore` prints `restored`. If the copies are lost: `git cat-file --filters --path=<file> <blob> > <file>` (for a file shown as `w/lf`: `git cat-file blob <blob> > <file>`), then `sha256sum -c`. Never
-`git checkout` or `git restore`: they would remove the fix." Neither `APPLYING ` after `### ` nor a line starting `- restored: ` may occur in the header. Then, because the resume check reads them from there:
+`git checkout` or `git restore`: they would remove the fix." Neither `### ` nor a line starting `- restored: ` may occur in the header. Then add `START` and the seven sha256 lines as they are, because the resume check reads them from there:
 ```bash
-cat $WORK/pristine.sha256 >> $E/mutation-log.md; grep -cE '^[0-9a-f]{64} [ *]app/src/main/' $E/mutation-log.md      # 7
+{ echo; echo "START=$START"; cat "$WORK/pristine.sha256"; } >> $ML; grep -cE '^START=[0-9a-f]{40}$|^[0-9a-f]{64} [ *]app/src/main/' $ML      # 8
+u84 next                                                                                       # applied=0 restored=0 …, next=M-G1
 ```
 
-### I5 — Injections (26 runs)
+**Hand-over point.** Session 1 ends here, always, with the fix in the working tree, the whole suite green, no injection applied, and the section "Hand-over" written (11.1).
 
-One call per id, in table order: `WORK=$WORK bash $TL/u084_inject.sh M-G1` and so on. **Session 1 ends after M-G9, session 2 starts with M-G10.** Expected: an `ok` line with the blob, `RESULT run=<id> … matches`, `written <n> lines`, exit 0. The set alone
-does not show **why** a test failed: read the `FAIL` lines in `$E/mutations/<id>.txt`; each must be an assertion that fits the change. Rows D8 to D11.
+### I5 — Injections (28 runs)
 
 **Resume check**, at the start of session 2 and of every later one (4.0 first):
 ```bash
 resume() {
-  [ -n "${WORK:-}" ] || { echo "STOP: WORK is not set"; return 1; }
-  [ -d "$WORK" ] || echo "work folder lost: made again"
+  [ -d "${WORK:?}" ] || echo "work folder lost: made again"
   mkdir -p "$WORK/logs" "$WORK/pristine" || return 1
-  [ -w "$E/mutation-log.md" ] || { echo "STOP: the log is missing or not writable"; return 1; }
-  grep -E '^[0-9a-f]{64} [ *]app/src/main/' "$E/mutation-log.md" > "$WORK/pristine.sha256"
+  [ -w "$ML" ] || { echo "STOP: the log is missing or not writable"; return 1; }
+  grep -E '^[0-9a-f]{64} [ *]app/src/main/' "$ML" > "$WORK/pristine.sha256"
   [ "$(wc -l < "$WORK/pristine.sha256")" -eq 7 ] || { echo "STOP: the log does not hold the seven sha256 lines"; return 1; }
+  sed -n 's/^START=//p' "$ML" > "$WORK/start.txt"; START=$(cat "$WORK/start.txt")
+  [ "${#START}" -eq 40 ] || { echo "STOP: the log does not hold START"; return 1; }
   sha256sum -c --quiet "$WORK/pristine.sha256" || { echo "STOP: the tree is not the fixed one"; return 1; }
   cp $SEVEN "$WORK/pristine/" || return 1
-  echo "resume-ok applied=$(grep -c '^### .* APPLYING ' "$E/mutation-log.md") restored=$(grep -c '^- restored: ' "$E/mutation-log.md")"
+  echo "resume-ok applied=$(grep -c '^### .* APPLYING ' "$ML") restored=$(grep -c '^- restored: ' "$ML")"
 }
-resume; u84 text $W/plan.md fixed | tail -n 1
+resume; u84 text $W/plan.md fixed | tail -n 1; u84 next
 git log --oneline $START..HEAD -- app k9mail-vendored build.gradle settings.gradle gradle; echo "commits-end"
 ```
-Expected: `resume-ok` with two equal numbers, `mismatches=0`, nothing before `commits-end`. Otherwise:
-- **The work folder is lost:** `resume` makes it again from the log and the proven tree. The raw logs are gone; the evidence is in `$E`. The implementation log says so.
-- **`STOP: the tree is not the fixed one`:** an injection is still in place. `WORK=$WORK bash $TL/u084_inject.sh restore`; if the copies are lost too, the recovery note's `git cat-file`, then `resume` again.
-- **`resume-ok` with unequal numbers:** the files are right but an entry is open: `… restore` closes it.
+Expected: `resume-ok` with two equal numbers (0 and 0 before the first injection), `mismatches=0`, the next id, nothing before `commits-end`; `$START` is the one of the implementation log. The copies are taken from the tree only after the tree has passed the recorded sha256 values. Otherwise:
+- **The work folder is lost:** `resume` makes it again, under the same name, from the log and the proven tree, and the work goes on. The raw logs are gone; the evidence is the sanitised files in `$E`, and no run is repeated for them. The implementation log says so.
+- **`STOP: the tree is not the fixed one`:** an injection is still in place. If the pristine copies exist: `WORK=$WORK bash $TL/u084_inject.sh restore`. If they are lost: the recovery note's `git cat-file` commands with the blobs in the log. Then `resume` again.
+- **`resume-ok` with unequal numbers:** the files are right but an entry is open: `WORK=$WORK bash $TL/u084_inject.sh restore` closes it. That entry has no verdict, so `u84 next` names the id again: its new run is `… <id> r2`, after the report of D9.
 - Any other `STOP`, or a commit listed: stop and report (D9, D13).
+
+Then, one call per id: `WORK=$WORK bash $TL/u084_inject.sh M-G1` and so on, in table order; **`u84 next` always names the next one.** Expected: an `ok` line with the blob, `RESULT run=<id> … matches`, `written <n> lines`, `verdict: detected`, exit 0. The script writes the entry before the edit, runs Gradle once, restores directly afterwards and proves it, then searches for a refusal and compares. Verdicts:
+- `detected`: Gradle ended with 1, exactly the tests of the table failed, each for its reason. For this story's tests the reason is the label of the assertion (`WHY` in T-1), for U-070's cases the leading words of the message U-070 recorded.
+- `survived`: the run was sound, and a test that should have failed passed. A finding about the tests: recorded, nothing is adjusted (D10a).
+- `not conclusive`: anything else (another test failed, another reason, a class did not run, a skip, a refusal). The run shows nothing (D10 to D12).
 
 | Id | The one change (exact text: `INJ` in T-1) | Blob while applied | Failing set in the new class (exact) |
 |----|-------------------------------------------|--------------------|--------------------------------------|
@@ -2064,8 +2270,8 @@ Expected: `resume-ok` with two equal numbers, `mismatches=0`, nothing before `co
 | M-G2 | the forward query reads the watermark again | `37422770…` | `resetBetweenTheQueries`, `resetBetweenWatermarkAndRecord`, `raiseDuringWindowQuery_…`, `recordedRowAboveARaise_…`, `raiseDuringTheSeedQuery_…` |
 | M-G3 | the rows are compared with the record as it stands at the end only | `3643b97a…` | the three `reset…`, the three `restorePrunes_…`, `upgradeSeeding_…`, `restoredRowPrunedAtOnce_…`, `otherBackupsUploadAndPrune_…`, `everyWayIntoTheRecord_…`, `twoBackupsChooseAtOnce_…` |
 | M-G4 = U-070's M-L26 | with the record of the start only | `876611a8…` | the three `restorePrunes_…` (a restored SMS is uploaded), `everyWay…`, `twoBackups…`, the guards `restoredRowsAboveTheWatermark_…` and `recordedRowAboveARaise_…`; **and** U-070's recorded one, `race_restoreRecordsAndInserts…` |
-| M-G5 | today's log line in every case | recorded | `logLine_lateSms` |
-| M-G6 | the new log line for every SMS | recorded | `logLine_lateSms` |
+| M-G5 | today's log line in every case | `bf8854c2…` | `logLine_lateSms` |
+| M-G6 | the new log line for every SMS | `52008fb6…` | `logLine_lateSms` |
 | M-G7 (added) | the widened `LIMIT` again | `0523b050…` | `limitOne_…`, `restoredRowsAboveTheWatermark_…`, `restoredRowPrunedAtOnce_…`, `otherBackups…`, `raiseDuringWindowQuery_…` |
 | M-G8 (added) | no stop at the limit after filtering | `7da737c4…` | `limitOne_…` |
 | M-G9 (added) | the start without the lock | `8f6c2d71…` | `restorePrunes_betweenWatermarkAndRecord_…`, `resetBetweenWatermarkAndRecord` |
@@ -2078,10 +2284,12 @@ Expected: `resume-ok` with two equal numbers, `mismatches=0`, nothing before `co
 | M-G16 (changed in A3) | the `LIMIT` of today's query is ignored | `d8b8091a…` | `recordedRowAboveARaise_…` |
 | M-G17 (A3) | today's places counted from the heard entries (A2) | `4a64c9a1…` | `raiseDuringTheSeedQuery_…` |
 | M-G18 (A3) | the upload in date order (A2) | `02ef22f1…` | `uploadStops_…`, `raiseDuringWindowQuery_…` |
+| **M-G19 (A7)** | on an exception the window cursor is closed only if there is a forward cursor (U-082's QA, F-1) | `95080bae…` | `forwardQueryThrows_windowCursorClosed` |
+| **M-G20 (A7)** | a look copies the known entries without the lock | `acfcbe64…` | `lookDuringAWrite_waitsForItsEntry` |
 
-Each of the 20 tests fails under at least one. That *every* adding method tells is not shown by one injection each: `text … fixed` checks that they all go through the one place, and `everyWayIntoTheRecord_isHeard` calls each.
+Each of the 22 tests fails under at least one. That *every* adding method tells is not shown by one injection each: `text … fixed` checks that they all go through the one place, and `everyWayIntoTheRecord_isHeard` calls each.
 
-**Eight of story U-070's mutations again,** same script, **M-L8a first:** it is the one set the simulation could not confirm, so a difference shows before seven other runs. Each run covers U-070's 49 cases, and the failing set must equal the one U-070 recorded in `sprint-024/U-070/evidence/mutations/<id>-cases.txt`:
+**Eight of story U-070's mutations again,** same script, **M-L8a first:** it is the one set the simulation could not confirm, so a difference shows before seven other runs. Each run covers U-070's 49 cases, and the failing set must equal the one U-070 recorded in `sprint-024/U-070/evidence/mutations/<id>-cases.txt`, with the leading words of `<id>-message.txt`:
 
 | Id | Why again | Blob while applied | Cases that fail |
 |----|-----------|--------------------|-----------------|
@@ -2093,18 +2301,33 @@ Each of the 20 tests fails under at least one. That *every* adding method tells 
 | M-L21 (look-back at -1) | its line is rewritten; **re-anchored** to `if (run.watermark != 0) {` | `e42eb8df…` | 1 |
 | M-L25 (the restore does not prune; new in A2) | its line is rewritten; **re-anchored:** the restore tells and does not prune | `8af04072…` | 1 |
 
-**Not repeated, with the reason.** *U-070, `Fetcher`:* M-L1, M-L15 (as U-082 re-anchored them), M-L5: their lines and the statements they control are not edited. *`Prefs`:* M-L8b, M-L14a/b: the methods are not edited. M-L10, M-L12a/b, M-L23: each stands in a method in which only the call that prunes has another name; the pruning and the written values are the same, and U-070's tests of these methods run in I3.
+U-082 ran M-L17, M-L18a, M-L18b, M-L19i, M-L19ii and M-L26 on 2026-12-24 on today's libraries, each with the recorded set and words; so the recordings still hold there. M-L8a, M-L21 and M-L25 have not run since U-070.
+
+**No injection run uses `$REG`:** M-G runs the new class (22 tests; M-G4 also U-070's five classes), M-L U-070's five classes (49 cases). So the two classes added to `$REG` make none of them longer.
+
+**Not repeated, with the reason.** *U-070, `Fetcher`:* M-L1, M-L15 (as U-082 re-anchored them), M-L5: their lines and the statements they control are not edited. *`Prefs`:* M-L8b, M-L14a/b: the methods are not edited. M-L10, M-L12a/b, M-L23: each stands in a method in which only the call that prunes has another name; the pruning and the written values are the same, and U-070's tests of these methods run in I2 and I3.
 *`Builder`:* M-L2, M-L4, M-L9: the window and seed queries are not edited. *`Window`:* not edited. *`BW`, `RW`:* M-L11, M-L16a/b, M-L20, M-L22: whole lines kept (AC-9); no test reads the changed log line, and the raise keeps value and place.
-*U-079, M-B1 to M-B7:* `Window` is not edited, and `MessageConverter.java` only in a comment. *U-082, M-F1 to M-F12:* every old text still stands once and none is on an edited line (S8); its 17 tests run in I3. *U-081, U-083:* other lines of the workers.
+*U-079, M-B1 to M-B7:* `Window` is not edited, and `MessageConverter.java` only in a comment. *U-082, M-F1 to M-F13:* every old text still stands once and none is on an edited line, and in the simulation each is still detected on this story's end text with U-082's set (S37); its 18 tests run in I2 and I3. *U-081, U-083:* other lines of the workers.
 
 ### I6 — End (1 run)
 
-1. `grep -c '^### .* APPLYING ' $E/mutation-log.md` and `grep -c '^- restored: ' $E/mutation-log.md`: equal, 26 and 26, plus one for each repeat by D11 or approved by the orchestrator, each named in the implementation log.
-2. GATE(`I6-gate`); evidence as in I0 step 3 (`I6-…`). Expected `exit=0`; tests `T0 + 20`, failures 0, skipped not above `S0`; no production class of the list with more missed lines than at I0, and `DataTypePreferences$SmsSelection` with 0.
-   One line may be reported as missed although it runs, when a call on it always throws (ruling 120). Row D5.
-3. Into `$WORK/logs/I6-final.log`, SAN to `$E/I6-final-checks.txt`:
+1. `u84 next`: `applied` and `restored` equal, 28 plus one for each `r2` entry (each named in the implementation log); `detected=28`; `next=none: go to I6`. D8.
+2. `gate I6-gate`; evidence as in I0 step 3 (`I6-…`). Expected `exit=0`, `refusal=none`; tests `T0 + 22` (**1017**), failures 0, skipped not above `S0`; and, from `$E/I6-classes.txt`:
+
+   | Coverage | Expected | Judged? |
+   |----------|----------|---------|
+   | class `BackupItemsFetcher` | 132 lines (110 at the start), 0 missed | yes, D5. One line may be reported as missed although it runs, when a call on it always throws (ruling 120) |
+   | class `BackupQueryBuilder` | 50 lines (50), 2 missed as at I0 | yes, D5 |
+   | class `DataTypePreferences` | 125 lines (111), 13 missed as at I0 | yes, D5 |
+   | class `DataTypePreferences$SmsSelection` | 11 lines, 0 missed | yes, D5 |
+   | class `BackupWorker` | 188 lines (185), missed as at I0 | yes, D5 |
+   | class `RestoreWorker` | 258 lines (259), missed as at I0 | yes, D5 |
+   | package `preferences` | total 574 (549); covered 476 **or** 471 (451 or 446 at the start) | reported. The five lines that come and go are those of `CredentialMigrationGate` (24 or 19 covered), a migration that `App` starts on a background thread (BUG-039, item 3). **How to tell it from this story's effect:** the story's own lines stand in the rows of `DataTypePreferences` and `…$SmsSelection`, which do not flicker; a difference of 5 that shows in the gate class's row is the flicker |
+   | package `service` | grows with the classes above and the helper classes of F-1 (it counts test helpers in the package) | reported |
+   | package `activity` | 188, 197 or 198 of 1008 | reported (BUG-039, item 4); no class of this story is in it |
+3. Run, then `san "$L/I6-final.log" $E/I6-final-checks.txt; cat $E/I6-final-checks.txt`:
 ```bash
-u84 text $W/plan.md fixed; echo "text-exit=$?"; sha256sum -c --quiet $WORK/pristine.sha256; echo "sha-exit=$?"
+{ u84 text $W/plan.md fixed; echo "text-exit=$?"; sha256sum -c --quiet "$WORK/pristine.sha256"; echo "sha-exit=$?"
 git status --porcelain --untracked-files=all -- app; git diff --name-only $START -- app/src/main
 git diff --quiet $START -- app/src/test; echo "tests-unchanged-exit=$?"
 git diff --name-only $START -- build.gradle app/build.gradle k9mail-vendored settings.gradle gradle sdlc/artifacts/design sdlc/artifacts/requirements; echo "build-end"
@@ -2115,17 +2338,17 @@ n() { tr -d '\r' < $MS/service/$1 | grep -c -x -F -- "$2"; }        # working-tr
 n BackupWorker.kt '        val confirmedMaxDate: Long = transport.appendMessages(folder, result)'
 n BackupWorker.kt '                    if (cursor.type == DataType.SMS) {'
 n BackupWorker.kt '                if (type == DataType.SMS) {'
-grep -nE 'recordRestoredSms\(values\)|insert\(Consts.SMS_PROVIDER, values\)' $MS/service/RestoreWorker.kt
+grep -nE 'recordRestoredSms\(values\)|insert\(Consts.SMS_PROVIDER, values\)' $MS/service/RestoreWorker.kt; } > "$L/I6-final.log" 2>&1
 ```
-   Expected: `mismatches=0`; `sha-exit=0`; seven ` M`, one `??`; the seven files; `tests-unchanged-exit=0`; nothing before `build-end` and `commits-end`; `C0 + 20`; one line in `BackupWorker.kt` (the first-run marker); two lines (`Prefs`, `RW`); `1 1 1`; the record line directly before the insert line. Row D8.
-4. Read the production diff against AC-5's table and tick each row. Finish the implementation log: the 20 tests with label and criterion; the counts; the list of IC-3 (section 6); the remark of P-1; and for AC-13: "**not run: not reachable**" with the reason of 6.1.
+   Expected: `mismatches=0`; `sha-exit=0`; seven ` M`, one `??`; the seven files; `tests-unchanged-exit=0`; nothing before `build-end` and `commits-end`; `C0 + 22` (1017); one line in `BackupWorker.kt` (the first-run marker); two lines (`Prefs`, `RW`); `1 1 1`; the record line directly before the insert line. Row D8.
+4. Read the production diff against AC-5's table and tick each row. Finish the implementation log (begun at I0): the 22 tests with label and criterion; the counts; the list of IC-3 (section 6); the remark of P-1; **the section "Runtime Claims" from 11a**; and for AC-13: "**not run: not reachable**" with the reason of 6.1.
 5. Hygiene, last: `grep -rnE '[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[A-Za-z]{2,}|Users[/\\]|AppData' $W/implementation-log.md $E --include='*.txt' --include='*.md'; echo "scan-exit=$?"` → `scan-exit=1`.
 
-**Gradle runs: 31.** Session 1: I0, I1, I2, I3, M-G1 to M-G9 (13). Session 2: M-G10 to M-G18, eight re-runs, I6 (18). That is five above the usual thirteen; seventeen of them are targeted runs (about 50 seconds each in U-079), and any point between two injections is a safe stop, so a third session needs no change here.
+**Gradle runs: 33.** Session 1: I0, I1, I2, I3 (4). Session 2: M-G1 to M-G20, eight re-runs, I6 (29). Repeats (`r2`) come on top. In U-082's QA a targeted run took 54 to 73 seconds and the gate about three minutes on this machine, so session 2 has about half an hour of Gradle time. Any point after a finished injection is a safe stop, best after M-G20; a third session then needs no change here (11.1).
 
 ## 5. Tests
 
-### 5.1 The 20 tests (16 red at the start, 4 guards)
+### 5.1 The 22 tests (17 red at the start, 5 guards)
 
 | Test | Criterion | Reason of the failure at the start, seen in the simulation |
 |------|-----------|-------------------------------------------------------------|
@@ -2148,16 +2371,39 @@ grep -nE 'recordRestoredSms\(values\)|insert\(Consts.SMS_PROVIDER, values\)' $MS
 | `recordedRowAboveARaise_olderSmsIsNotPassedOver` | A2, row 17 | **guard:** green at the start, red under M-G16 |
 | `raiseDuringTheSeedQuery_olderSmsIsNotPassedOver` (M-2) | A3 | **guard:** green at the start, red on A2 and under M-G17 |
 | `uploadStops_smsAboveTheRaiseWentFirst` (B-3) | A3 | **guard:** green at the start, red on A2 and under M-G18 |
+| `lookDuringAWrite_waitsForItsEntry` | A7, 2.2 (claim C6) | there is no such method (`NoSuchMethodException: …beginSmsSelection()`) |
+| `forwardQueryThrows_windowCursorClosed` | A7: U-082's QA, F-1 | **guard:** green at the start, red under M-G19 |
 
 **How an overlap is forced.** Between queries: the provider double's hook, on the same thread, where no lock is held. Between reads of the preferences: `WatchedPreferences` lets the reader have its value only after `OtherOperation` has run on a second thread, or is
 seen waiting for the lock; then the first thread goes on, and the second one is joined at the next fixed point (the window query, or the end of the restore). No sleep decides a result: the 10 ms are the interval of looking, the bounds end a hung test, and a wait that ends without a result fails the test.
 
-**Toolchain.** The file compiles with Kotlin 2.3.21 and 2.4.21 against API 36 and 37 (S5). It states the restore worker's attempt number and tags itself; `LateSmsHarness` states the backup's tags. No Mockito. It relies on `RuntimeEnvironment.application`, `ShadowLog` and
+**The cursor test (A7).** U-082's fixture answers the window query and throws an `IllegalStateException` at the forward query, which is not one of the three failures that count as "nothing found". So the exception leaves the fetch before a forward cursor exists. The tolerant handling of the other failures is unchanged. QA's second way to the same state, a read error in the first pass over the window rows, runs through the same `catch`; story U-085 edits that pass and is the place for it.
+**The look test (A7)** calls the two new methods by reflection, as `selectionEndsWithTheFetch_…` reads the list: otherwise the file would not compile at I1 and no test could be seen failing.
+
+**Toolchain.** The file compiles with Kotlin 2.4.21 against API 37, Robolectric 4.18.1, Truth 1.4.5 and WorkManager 2.9.1, on the start text and on the end text (S34); its first version also with Kotlin 2.3.21 and API 36 (S5). It states the restore worker's attempt number and tags itself; `LateSmsHarness` states the backup's tags. No Mockito. It relies on `RuntimeEnvironment.application`, `ShadowLog` and
 `ShadowContentResolver` as the existing tests do. Truth's own words are not checked, only the tests' labels. `selectionEndsWithTheFetch_…` reads a private field by reflection, so that no production seam is added for it; if the field is renamed it fails.
 
-### 5.2 Existing tests
+### 5.2 Existing tests, searched at `1c35323b` (Amendment A7)
 
-All pass unedited (AC-8). `LateVisibleSmsOverlapAndGuardsTest`, U-082's class (16 of 17) and 25 of U-070's tests ran in the simulation on the fixed text (S7).
+Searched in `app/src/test`: every use of the fetch, of the query builder, of `DataTypePreferences` or a double of it, of a backup or restore worker, of a preferences wrapper, every reading of log text, and every assertion on a query, a sort order or a commit. What this story changes: (a) what a restore, a Reset, Skip or a second backup **during** a backup does to it; (b) the raise is compared under the lock; (c) no `LIMIT` while an entry above the watermark is known; (d) the log line after a **late** SMS; (e) one more reading of the stored watermark, record and marker in a fetch. No tolerated state becomes an error. "Model" = passes on the end text in the planner's simulation (S36); the rest is reading.
+
+| Test class | What of it is reached | Affected? |
+|------------|-----------------------|-----------|
+| `LateVisibleSmsOverlapAndGuardsTest` (6) | (a) a second backup and a restore inside a backup; (c) recorded rows above the watermark; the lock test on `Prefs` | No. Uploads "once or twice" stay in that range, no restored row is uploaded, the watermarks end where they did. The added notice changes no stored value. Model. One comment describes a case that no longer occurs (P-1) |
+| `LateVisibleSmsBackupTest`, `…SkipResetRestoreTest`, `…RegressionTest` | (a) `race_restoreRecordsAndInserts…`; (c) `ac14b_…`; (d) many late SMS; numbers of queries (`ac19_…`), commits (`ac10`), all log lines (`ac22_…`: only that no address or text is in them) | No. The number of queries and commits is the same; the new line has dates only; `ac11_confirmedDateMinusOne_…` now writes "dated -1, watermark stays at 5000" and asserts the watermark only. 25 in the model, the others by reading |
+| `SmsProviderFaultsTest` (17) | (a) a complete second backup at the seed query; (e) moves and reads of cells are counted | No. The first pass still reads each text once (E-31 reads the entry once and asks twice), and without an entry above the watermark or a raise no forward row is read. Model, but for `realBinaryNewestDate_skip`, which needs the real database and does not reach the change |
+| `UpgradeSeedLockTest` (1) | (e) the marker is now read once more, at the start | No. It acts only at a look **after** the seed query, and the new look comes before it. Model |
+| `AutoBackupOffRunTest` (20), `BackupWorkerRetryCapTest` (11), `BackupWorkerCancelledRunTest` (7), `BackupWorkerForegroundTest` (13) | Whole backups and Skip, one after another; log lines | No. None overlaps two operations, none has a late SMS; the log assertions are on other lines or on `WARN` and `ERROR`, and the changed line is `DEBUG` |
+| `BackupWorkerWatermarkTest`, `BackupWorkerLoopCancellationTest` | `appendBatchAndUpdateWatermark` | No. Real preferences and rising dates: "advanced", as before; no log text is read |
+| `BackupWorkerIntegrationTest` (blob `2572525b…`), `BackupWorkerTest` | Backups and Skip; a run without a watermark and without a provider | No. Without a watermark the plain path stays; Skip is not edited |
+| `RestoreWorkerRetryCapTest`, `RestoreWorkerCheckpointTest`, `RestoreWorkerIntegrationTest`, `RestoreWorkerForegroundTest`, `RestoreWorkerTest` | (b) | No. Real preferences, no backup beside the restore: same value, same condition, same place. They assert rows, checkpoints and results |
+| `SmsBackupWindowTest`, `SmsBackupRecordSizeTest`, `SmsBinaryColumnTest` | Each writing method alone; the size of the record; binary cells | No. With no backup choosing, the list is empty and the methods write what they wrote |
+| `BackupItemsFetcherTest` | The builder is a mock without preferences | No: the plain path |
+| `BackupQueryBuilderTest`, `BackupQueryBuilderWindowTest` | Query texts and arguments, over a mock of `Prefs` | No. `buildQueryForDataType` keeps signature, text and its one reading of the stored watermark |
+| `BulkFetcherTest`, `BackupCursorsTest`, the classes under `mail/`, `PreferencesTest`, `EncryptionDegradedGateTest` | A mocked fetcher, cursors; mocks of `DataTypePreferences` for folders; plain watermarks | No |
+| `AutoBackupOffOrderTest`, `AutoBackupOffSwitchTest`, `RegularRegistrationTest`, `WorkManagerScheduler…Test`, `BackupTriggerWorkerTest` | The scheduler, with mocks or stand-in workers | No: no fetch, no restore |
+
+**Result: none is affected.** This is reading and a model, and reading missed one test in U-082. The whole suite at I3 is the proof, before any injection (D7).
 
 ## 6. Criterion-to-Step Map
 
@@ -2167,11 +2413,13 @@ All pass unedited (AC-8). `LateVisibleSmsOverlapAndGuardsTest`, U-082's class (1
 | AC-5 | E-1, E-5, E-6, E-9, E-10, E-12 to E-17, E-19, E-20, E-29, E-31; read at I6 step 4 |
 | AC-6 | I1, `I1-red.txt` with the reason check |
 | AC-7 | I5, `mutation-log.md` |
-| AC-8 | I3 (`$REG`), I6 (gate, `tests-unchanged-exit`) |
+| AC-8 | I2 (`$REG`), I3 (the whole suite), I6 (gate, `tests-unchanged-exit`); 5.2 |
 | AC-9 | I0 step 2, I6 step 3; after the commit, section 11 |
 | AC-10, IC-2 | I6 step 3 |
 | AC-11, AC-12 | I0, I6 |
 | AC-13 | 6.1 |
+| The story's hand-over notes of 2026-12-24 | U-083's: 10.4, 2.5. U-082's 1: I0; 2: 4.0, I2; 3: `forwardQueryThrows_windowCursorClosed`, M-G19; 4: 10.1 to 10.3; 5: Amendment A7, 5.2, I3, 11a |
+| The checklist for runtime claims | 11a; I6 step 4 |
 | IC-1 | E-1 to E-4: `getQueryForSMS` was private and has no other caller; the gate |
 | IC-3 | Item 1: U-079 (AC-1 to AC-7). 2, 3, 9 and I-6 of 7: U-082 (AC-1 to AC-8). 4: AC-1, AC-2. 5: AC-5. 6: AC-4, AC-5. 7: AC-5; I-7. 8: AC-3. 10: `limitOne_…`. **11, 12: story U-085, with which BUG-031 closes (ruling 139)** |
 | Start conditions 1 to 3 | I0 |
@@ -2186,21 +2434,24 @@ of 2.1, whose outcome does not change, so they would show nothing. A late SMS an
 
 | Row | Observation | What the developer does |
 |-----|-------------|-------------------------|
-| D1 | An earlier story not `done`; HEAD not a descendant of `6df7393f`; an uncommitted change under the checked paths; an AC-9 count that is not 1 | Stop and report. Never stash or restore someone else's change |
-| D2 | `text start` reports a mismatch | Stop and report the whole output: the planner writes a re-anchoring amendment. The developer adapts nothing. `BW`'s blob is only recorded; another one than predicted is no mismatch |
+| D1 | An earlier story not `done`; HEAD not a descendant of `1c35323b`; another `C0` than 995; an uncommitted change under the checked paths; an AC-9 count that is not 1 | Stop and report. Never stash or restore someone else's change |
+| D2 | `text start` reports a mismatch, a blob included (since Amendment A7 also `BW`'s, and the four fixture files') | Stop and report the whole output: the planner writes a re-anchoring amendment. The developer adapts nothing |
 | D3 | A Gradle daemon is `BUSY` | Start nothing and report. An `IDLE` daemon is not a build in progress |
 | D4 | A blob, or a check after `apply` or `files`, differs | Stop and report. The tool writes nothing when a text or file is not as expected |
-| D5 | A gate fails; failures above 0; more skipped; another count than `T0 + 20`; more missed lines | Stop and report. No floor is lowered |
-| D6 | The red run does not match | Stop and report: a red test that passes, or a guard that fails, means the analysis is wrong. "neither finished nor waited for the lock" means that no order was forced. `restoreRaise_…` or `…betweenWatermarkAndRecord` failing at "began during" means the hook was not reached (L7) |
-| D7 | I2 or I3 does not match | Stop and report. Never change an assertion |
+| D5 | A gate fails; failures above 0; `S0` above 2; another count than `T0 + 22`; more missed lines in one of the classes of I6 step 2 than stated there | Except in row D11: stop and report. No floor is lowered. A package figure is reported and never a stop while the gate is green |
+| D6 | The red run does not match | Except in row D11: stop and report: a red test that passes, or a guard that fails, means the analysis is wrong. "neither finished nor waited for the lock" means that no order was forced. `restoreRaise_…` or `…betweenWatermarkAndRecord` failing at "began during" means the hook was not reached (L7). **This is the first run of all 22 tests on Robolectric:** whatever differs is a stop, never an adjustment. If **only** `failed for another reason` lines appear and each printed failure states the reason of 5.1 in other words, record it and go on |
+| D7 | I2 or I3 does not match: `judged: NOT OK`, fewer than 578 tests in the other classes at I2, or another total than 1017 with 2 skipped at I3 | Except in row D11: stop and report. **An existing test that fails is a stop for the orchestrator;** it is not edited, and no exception is made here (ruling 173 covers one test of U-082). Never change an assertion. A new test that was red for its reason at I1 and does not turn green here is the same stop; `lookDuringAWrite_…` runs its steps for the first time at I2 |
 | D8 | A final check, a hash or the porcelain differs | Stop; `restore` if an entry is open; a gate that ran on that tree is void; report |
-| D9 | A log without `exit=`; a killed process; a missing tool | With an open entry first `restore` (after `./gradlew --status` shows no `BUSY` daemon). Then stop and report. No rerun on a guess. A kill during `apply`: files are written one after the other, `u84 text` then reports mismatches in every mode |
-| D10 | An injection's set does not match, a test failed for a reason that has nothing to do with the change, or `STOP` is printed | If `RESTORE FAILED`: first `sha256sum -c $WORK/pristine.sha256`; if all files are right, only the log could not be written; otherwise the recovery note. Nothing else runs. Then stop and report. For M-L8a the expected set is U-070's recorded **six**, not the 19 of the simulation; with another set, name the extra or missing cases: U-079 and U-082 changed the reader and the loops since the recording |
-| D11 | The only extra failures are class-level ones with "Couldn't create lock file" (Robolectric; rulings 118, 122) | Not conclusive; run the same step once more as its own run and entry (first rename `$E/mutations/<id>.txt` to `<id>-attempt1.txt`). A second occurrence on the same step: stop. No setting is changed. The final gate must have every class run |
-| D12 | Gradle downloads a dependency; a repository refuses or answers HTTP 429 | A download that verification accepts is not a stop; a verification failure always is. A refusal or rate limit: stop for the session, no immediate second attempt |
-| D13 | A code or build commit after `START` | Stop and report |
+| D9 | A log without `exit=`; a killed process; a missing tool | With an open entry first `restore` (after `./gradlew --status` shows no `BUSY` daemon). Then stop and report. No rerun on a guess. A call that was cut off by the 600000 ms limit is this row, and so is a kill during `apply`: files are written one after the other, `u84 text` then reports mismatches in every mode |
+| D10 | An injection ends `not conclusive`, or `STOP` is printed | If `RESTORE FAILED`: first `sha256sum -c $WORK/pristine.sha256`; if all files are right, only the log could not be written; otherwise the recovery note. Nothing else runs. Then, except in row D11, stop and report with the `BAD` and `FAIL` lines of `$E/mutations/<id>.txt`. For M-L8a the expected set is U-070's recorded **six**, not the 19 of the simulation; with another set, name the extra or missing cases: U-079 and U-082 changed the reader and the loops since the recording. The same holds if one of the three ids that have not run since U-070 fails with other words If the `RESULT` line ends in `matches` and the entry says `Gradle exit=0`, the reason the script prints ("the failing set or a reason does not match") is not the right one: the set is right and Gradle did not report the failures. It is `not conclusive` all the same: stop and report |
+| D10a | An injection ends `survived` | It is already restored. A finding about the tests, not a disturbance: no repeat, no change to a test. Stop and report the injection and the tests that passed; the planner amends |
+| D11 | The only extra failures are class-level ones with "Couldn't create lock file" (Robolectric; rulings 118, 122) | The run is not conclusive; run the same step **once** more as its own run and entry: `… u084_inject.sh <id> r2`, or `tests <name>-r2` with `judge <RUN> <name>-r2`, or `gate <name>-r2` with its evidence under that name. A second occurrence on the same step: stop. No setting is changed. The final gate must have every class run |
+| D12 | Gradle downloads a dependency | Not a stop if verification accepts it. A verification failure is always a stop (ruling 81). **`refusal=YES`** (HTTP 403 or 429 on a request, "Too Many Requests", "Could not GET" or "HEAD", "rate limit"; rulings 136 and 138): the session ends at once. No second run, no other mirror, order, download or proxy, and never `--refresh-dependencies` or `--write-verification-metadata`. The injection script has already restored the files; report the matched lines. A bare `403` in a stack-trace line is no refusal |
+| D13 | A code or build commit after `START` | Stop and report. Commits of documents are no matter |
 | D14 | `sanitize.py` refuses, or the scan finds a line | Correct the input file's machine details and repeat; never edit a result by hand |
-| D15 | A test of the new class fails once and passes on another run | Stop and report: every interleaving is forced, so a flicker is a finding |
+| D15 | The front matter of the story file, this story's row in the sprint plan or `sdlc/.skill-context.json` changes during the session | The framework's hooks did it (writing the implementation log is one trigger). Leave it, do not stage it, go on; name it in the log |
+| D16 | The brief names no work folder | Ask the orchestrator; start nothing |
+| D17 | A test of the new class fails once and passes on another run | Stop and report: every interleaving is forced, so a flicker is a finding |
 
 ## 8. Risks
 
@@ -2211,10 +2462,11 @@ of 2.1, whose outcome does not change, so they would show nothing. A late SMS an
 | R2 | The second thread behaves otherwise under Robolectric (the restore worker's loop on a thread that is not the main one) | Low / the two "between watermark and record" tests | The simulation runs them with stand-ins; I1 shows it before any edit; D6 |
 | R3 | The query without `LIMIT` on a large backlog takes the provider longer | Low / low | Only while a recorded entry lies above the watermark. The provider sorts and counts the rows above the watermark once; the app holds one window of them and stops at the limit, so a job has no more uploads than before. Progress is saved per message: a stopped run loses at most the one in flight, and late SMS come first. An entry dated far in the future keeps the state for good; that costs time only |
 | R4 | An injected fault makes a test hang | Very low / one run | Bounded waits, daemon thread |
-| R5 | Failing sets derived wrongly | Low / low | Derived and simulated; D10 |
-| R6 | A story before this one changes a text this plan anchors on | Low / one amendment | U-083 is gated and does not; D2 |
-| R7 | The build toolchain changes something the tests use | Low / medium | 5.1; the red run comes first |
-| R8 | An injection stays in the tree | Low / high | Write-ahead entry, `restore`, final hashes; tested (S9 to S11) |
+| R5 | Failing sets derived wrongly | Low / low | Derived and simulated, since A7 with the reasons (S37); D10 |
+| R6 | A story before this one changes a text this plan anchors on | Did not happen: checked at `1c35323b` | D2 |
+| R7 | The build toolchain changes something the tests use | Low / medium | Compiled against today's libraries (S34, S38); the red run comes first |
+| R8 | An injection stays in the tree | Low / high | Write-ahead entry, `restore`, final hashes; tested (S9 to S11, S42) |
+| R10 | An existing test reaches a state this story changes, and reading missed it, as in U-082 | Low / one stop | 5.2; the whole suite at I3, before any injection; D7 |
 
 ## 9. Scope Concerns for the Orchestrator
 
@@ -2223,18 +2475,34 @@ of 2.1, whose outcome does not change, so they would show nothing. A late SMS an
 | SC-1 | Split: this story keeps its 13 criteria and item 10, story U-085 takes section 10 | **Accepted** (ruling 139) |
 | SC-2 | The comments and the log line stay here (AC-4, AC-5) | Accepted |
 | SC-3 | Item 10 drops the `LIMIT` of one query in one state, while the story preserves "the text of every query" | Accepted. The state includes entries written since the run began |
-| SC-4 | More tests and runs than the story's estimate; the re-runs | Accepted (rulings 139, 149) for 18 tests and 29 runs. A3 adds two tests, two injections, two runs: 20, 18, 31 |
+| SC-4 | More tests and runs than the story's estimate; the re-runs | Accepted (rulings 139, 149) for 18 tests and 29 runs. A3 adds two tests, two injections, two runs: 20, 18, 31. A7: 22, 20, 33 (SC-12) |
 | SC-5 | `getQueryForSMS` becomes package-private and gets a parameter | Accepted |
-| SC-6 | `BW`'s start blob | Settled: U-083 is gated |
+| SC-6 | `BW`'s start blob | Settled: met at `1c35323b` |
 | SC-7 | Remarks (a) to (c) of 2.5 on "Changed on purpose" | Accepted; sentence in 10.4 |
 | SC-8 | The loss that A1 left | Replaced by SC-10 and SC-11 |
 | SC-9 | Beside a Reset the new text can miss an SMS today's code saves by accident | Accepted (ruling 149). A3 states all three kinds: 2.5, 10.4 (d). A later story can end the accident and the storing after a Reset: section 10, item 12 |
 | SC-10 | With a per-run limit the kinds A, B, C and D of 2.5 lose an SMS the start text keeps | Accepted by rulings 151 and 155 in the wording of A4. **To be confirmed on this wording:** D is new (another backup chooses meanwhile, or afterwards beside a restore), and C counts from the question of *any* backup. Ruling 162 confirms this, subject to the last re-check; two SMS with exactly the same date (2.5) fall under A, B and D. 1,912 orders lose more and 162 another SMS, 81,374 lose fewer, of 1,140,583. Recommended: confirm |
 | **SC-11** | **Without a limit, that is with the default settings: kind B; and kind C if another backup chooses as well** | Accepted by ruling 155 in the wording of A4 and put to the owner. **To be confirmed on this wording:** the second half needs no stop. 407 orders lose more and 99 another SMS, 90,606 lose fewer, of 1,139,417. *That the depth check's cure is not taken* rests on the freeze, on the loss it trades (783 against 437 orders) and on the cost of another round, not on the old stop mode (2.6): an order of upload that cures kind B without a late SMS does exist. Recommended: confirm; the next story (10.6) takes away every case without a restore, equal dates included. Ruling 162 confirms this, subject to the last re-check; with equal dates kind B also occurs without a restore and without a late SMS |
+| SC-12 (A7) | One test and one injection more than the hand-overs ask for: `lookDuringAWrite_waitsForItsEntry`, M-G20. No production text changes | **Accepted** (ruling 174). Without the test a version without that lock passes everything, and its harm would be a backup that misses an entry or ends in an error beside a restore. It costs one Gradle run |
+| SC-13 (A7) | The document corrections of U-084 and U-082 are merged into one change record; the merge changes the meaning of one sentence (C-9: a run that logs a failed query is excluded by the new condition (iv) and no longer listed as a reason) | **Accepted** (ruling 174), with the wording of A8: (iv) sees only a failure that is logged |
+| **SC-14** (A7) | The owner's advice says that Backup and restore can run beside an unseen automatic backup. A restore beside a running backup has no story (U-086's B-4 leaves it out; Record 67 has the question for the owner) | On the owner's list, to be decided with story U-086; not for this build. A small cure without a lock: the restore screen shows that a backup is running, or offers a backup first |
 
 ## 10. Brief for Story U-085, and Hand-Overs
 
-**Subject:** reads that end early, a first run that never gets going, and what this story may not touch. **Start text:** the end blobs of section 3 (line numbers below are those of that text; `Fetcher` `a48a5138…`, `BW` predicted `30479589…`, `RW` `f5b9c5e5…`). BUG-031 closes with it. "Read" = read in the SDK 36 source or the app's code; "recalled" = from memory.
+**Since this table was written, stories U-085 and U-086 have files of their own under `sdlc/artifacts/stories/`, and those govern** (A7). The table stays as the source they cite ("P-n" there is row n here). What they decided or raised beyond it, so that it is not said here in other words:
+
+| Row | Where it stands now |
+|-----|---------------------|
+| 1, 2, 3, 5, 7, 8, 10, 13 | U-085, AC-1 to AC-5, AC-7 to AC-9. Row 5 may fall away, because U-086 is built first (its SC-3) |
+| 4 | The seed half: U-085, AC-4. The window half is left out there (its SC-2) |
+| 6 | U-085, AC-6; needs the ruling on its SC-1 |
+| 9 | The first three places: U-085, AC-9. The fourth: BUG-038, item 13 |
+| 11 | A bug of its own (U-085, SC-6) |
+| 12, 14 | For the owner (U-085, SC-5 and SC-4); of row 14 only the comment is taken there |
+
+*Added by U-082 at its close, in U-085's notes:* tests that read the two backup warnings; a `SecurityException` through an SMS query; the row case of Skip. *Added by this plan (A7):* the window cursor after a read error in the **first** window pass (QA of U-082, F-1, second case) has no test of its own; U-085 edits that pass. *Order:* U-084, then U-086, then U-085.
+
+**Subject:** reads that end early, a first run that never gets going, and what this story may not touch. **Start text:** the end blobs of section 3 (line numbers below are those of that text, checked again for A7; `Fetcher` `a48a5138…`, `BW` `30479589…`, `RW` `f5b9c5e5…`; U-086 moves those of `BW`). BUG-031 closes with it. "Read" = read in the SDK 36 source or the app's code; "recalled" = from memory.
 
 | # | Subject, place | What to do and what is known | What a test would show |
 |---|----------------|------------------------------|------------------------|
@@ -2260,45 +2528,204 @@ of 2.1, whose outcome does not change, so they would show nothing. A late SMS an
 
 ### 10.1 When the hand-overs may be applied
 
-I6 step 3 and AC-10 expect **no change under `sdlc/artifacts/design` and `sdlc/artifacts/requirements` between `$START` and `$END`**. So 10.2 and 10.3 are applied by change record after this story's commit, and are neither committed nor left in the working tree before it. The sentences of 10.4 go into the story file, which no check covers.
+I6 step 3 and AC-10 expect **no change under `sdlc/artifacts/design` and `sdlc/artifacts/requirements` between `$START` and `$END`**. So 10.2 and 10.3 are applied by **one change record after this story's commit**, and are neither committed nor left in the working tree before it. The sentences of 10.4 go into the story file, which no check covers.
 
-### 10.2 DES-MODERNIZATION-014, D14
+**The same change record carries U-082's two corrections,** H-1 (requirement) and H-2 (design), which waited for this commit (decision appendix, Record 69). They are merged into 10.2 and 10.3, with the three corrections made after U-082's reviews: H-1 quotes the longer phrase of AC-1, the one that ends in "uploads it" (the shorter one stands twice); H-1 names the SMS a failed seeding can cost; and the three outcome rows read "(i) to (iv)". **The change record needs no other source than these two sections.**
 
-**False once this story is built:**
+*How to apply:* C-1 to C-10 in the design, C-11 and C-12 in the requirement, in this order or any other; no old text lies inside another edit's old or new text. **The last line end of each `old:` and `new:` block belongs to the block and not to the text: leave it off.** The old texts of C-2, C-6, C-7, C-8 and C-9 end in the middle of a line and are found only that way. Each old text occurs exactly once in the two documents as they are at `1c35323b` (blobs `24f280d0…` and `12b5ce37…`); applied all together in a scratch copy they give `d8200810…` and `498d1450…` (S41). Both documents are LF in the repository. "By" says whose correction it is.
 
-1. **Line 1457,** "Measured not affected". At M5 the watermark is date(B); a code message with its original date lies below it. **New wording of the cell from "and at M5" on:** "and at M5 the app logs `starting backup (1 messages)` and one of two lines. `BackupWorker: watermark advanced for SMS to <t>`, with t later than date(B): the released message carries a later date, and a build without the look-back would have picked it up too:
-   **measured not affected**. `BackupWorker: append confirmed for SMS dated <t>, watermark stays at <date(B)>`: the message kept its date and the watermark had passed it; only the look-back (U-070) picked it up. That is **gap confirmed, closed by the look-back**. The second line exists from story U-084 on. The record names the commit of the build used for Run A; on a build with U-070 but
-   without U-084 the first line appears in both cases, and t must be compared with date(B). In both cases every code message from an earlier run or case is accounted for (backed up, or recorded as not visible by T0 + 6 h), and t is compared with the code row's `date` where the shell lists the row at M4."
-2. **Line 1458,** "Gap confirmed", after "M5 logs `nothing to backup`": "(on a build without U-070; on a build with it, see the second line of the row above)".
-3. **Lines 1320-1321,** "The argument is `getMaxSyncedDate(SMS)`, sorted by `date` with an optional `LIMIT`". Add: "From U-084 on, a run reads the watermark, the marker and the record once, together, under the record's lock, and both queries use that watermark. While the record holds an entry above it the forward query has no `LIMIT`; the per-run limit is applied to the rows left after filtering, those above a raise that came meanwhile first."
+### 10.2 DES-MODERNIZATION-014, D14 (C-1 to C-10)
 
-**False since U-070, for the same record:**
+| Edit | What it corrects | By |
+|------|------------------|----|
+| C-1 | "skipped for ever": before U-070 | false since U-070 |
+| C-2 | row A5, "never selected again" | false since U-070 |
+| C-3 | "What the code does, verified": the date of the reading. It covers the four paragraphs below it: the watermark after an append, Skip, "There is no look-back window and no record", and the "**Answer.**" | false since U-070 |
+| C-4 | the query's argument and `LIMIT` | U-084 |
+| C-5 | the restore's raise | U-084 |
+| C-6 | stop rule, new condition (iv): a run that logs a failed query does not count | U-082, H-2 |
+| C-7 | "Measured not affected": two log lines, and "(i) to (iv)" | U-084 and H-2 |
+| C-8 | "Gap confirmed": which build, and "(i) to (iv)" | U-084 and H-2 |
+| C-9 | "Gap not ruled out": what `nothing to backup` means now, and "(i) to (iv)" | U-070 and H-2 |
+| C-10 | "After the fix": the line that shows the look-back at work | U-084 |
 
-4. **Line 251 (A5),** "never selected again … verified (code)". Add: "Before U-070. Since then it is selected if it is less than six hours below the watermark and not in the record."
-5. **Lines 89-91,** "is therefore skipped for ever". Add: "(before U-070)".
-6. **Above "What the code does, verified" (1318):** "This describes the code before story U-070 (commit `20035bfb`)." It covers 1322-1323 (for SMS the watermark becomes the higher of the stored date and the batch's maximum), 1332-1333 (there is a look-back and a record; until U-084 a restore could lower the watermark, and Skip can set a lower date) and the "**Answer.**" (1335). For "Restore."
-   (1328-1330) add: "from U-084 on compared and written under the record's lock".
-7. **Line 1459,** "Gap not ruled out". Add: "On a build with U-070, `nothing to backup` at M5 means that the app did not see the message yet, or that its query failed (U-082)."
-8. **"After the fix" (1472-1475).** Add: "From U-084 on, `append confirmed for SMS dated <t>, watermark stays at <w>` shows that the look-back found it."
+**One sentence changed by the merge:** this plan's text for C-9 said that `nothing to backup` can also mean a failed query. With condition (iv) a run that **logs** a failed query no longer counts, so C-9 says that instead. It also names what (iv) cannot see: a forward query that returns no cursor leaves no line and looks the same as nothing found.
+**Unchanged:** M3 and condition (iii) apart from its last character: SMS B is newer than the watermark, so its line is still "watermark advanced". The line numbers of `BackupWorker.kt` cited in D14 have moved; the log text alone is enough.
 
-**Unchanged:** M3 (1412) and condition (iii) (1448): SMS B is newer than the watermark. The line numbers of `BackupWorker.kt` cited there have moved; the log text alone is enough.
+#### C-1 DES (lines 89-91)
 
-### 10.3 REQ-MODERNIZATION-020, a dated note
+old:
+```text
+original date is therefore skipped for ever once any later message has been backed up (D14).
+```
+new:
+```text
+original date is therefore skipped for ever (before story U-070) once any later message has been backed up (D14).
+```
 
-To be placed after the Description, which says "This requirement accepts two duplicates only, both bounded":
+#### C-2 DES (row A5)
 
-> **Note (date of the change record): overlapping operations (rulings 89, 119, 139, 146, 150, 153 and 155).** Besides the two duplicates named in the Description, these are accepted, once per SMS and run: an SMS that two backups running at the same time have both selected; and a restored SMS when a first restore on a phone without a watermark was cut off before it raised the watermark. AC-15 describes a Reset while no backup is running; a
-> backup that is running may still store a watermark afterwards. In AC-21, rows above the watermark that are already recorded, and further rows the provider returns while such an entry is known to the run, are not counted: the app stops reading when its per-run limit is filled. No row dated W or more below the watermark is requested. When a restore or another backup raises the watermark while a backup is choosing its SMS, the late-visible SMS are
-> uploaded first, then those above the raise, then the others, oldest first. AC-6's date order holds within each of these groups and not between them, nor, with a per-run limit, between that run and the next. An SMS that has to wait, for a place of the per-run limit or because the upload stops, can be left without a backup if a restore, another backup or that run itself puts the watermark six hours or more above it before the next backup; to that extent AC-9 and AC-11 do not hold beside
-> such a raise. No SMS is ever recorded as backed up because of it.
+old:
+```text
+is at or below the SMS watermark is never selected again |
+```
+new:
+```text
+is at or below the SMS watermark is never selected again (before story U-070; since then it is selected if it is less than six hours below the watermark and not in the record) |
+```
 
+#### C-3 DES (above the reading of the code)
+
+old:
+```text
+**What the code does, verified.**
+```
+new:
+```text
+**What the code does, verified.** This describes the code before story U-070 (commit `20035bfb`).
+Since then there are a look-back of six hours and a record of the SMS already backed up; for SMS the
+watermark becomes the higher of the stored date and the batch's maximum; and Skip can also set a lower
+date than the stored one.
+```
+
+#### C-4 DES (the query)
+
+old:
+```text
+  by `date` with an optional `LIMIT` (`BackupQueryBuilder.java:60-63`, `:103-116`).
+```
+new:
+```text
+  by `date` with an optional `LIMIT` (`BackupQueryBuilder.java:60-63`, `:103-116`). From story U-084
+  on, a run reads the watermark, the marker and the record once, together, under the record's lock,
+  and both SMS queries of the run use that watermark. While the record holds an entry above it, the
+  forward query has no `LIMIT`; the per-run limit is applied to the rows left after filtering, and
+  those above a raise that came meanwhile go first.
+```
+
+#### C-5 DES (the restore)
+
+old:
+```text
+    higher (`RestoreWorker.kt:463-467`).
+```
+new:
+```text
+    higher (`RestoreWorker.kt:463-467`). From story U-084 on the comparison and the write are one step
+    under the record's lock; before, a restore beside a backup could lower the watermark.
+```
+
+#### C-6 DES (the stop rule)
+
+old:
+```text
+  shows t = date(B), later than the code message's date at T0.
+
+A run also needs
+```
+new:
+```text
+  shows t = date(B), later than the code message's date at T0;
+- (iv) none of the backups of the run logs `SMS are left to the next backup`, `this backup does not
+  look back` or `error querying DB`: such a line means that a query failed (the last one also for MMS
+  or the call log), and that run can also end in `nothing to backup` (story U-082).
+
+A run also needs
+```
+
+#### C-7 DES (outcome "Measured not affected")
+
+old:
+```text
+| **Measured not affected** | (i) to (iii) hold, and at M5 the app logs `starting backup (1 messages)` and `BackupWorker: watermark advanced for SMS to <t>` (`BackupWorker.kt:423`), with t equal to the code row's `date` as the shell lists it at M4. If the shell does not list the row, t is later than date(B), and every code message from an earlier run or case is accounted for (backed up, or recorded as not visible by T0 + 6 h). |
+```
+new:
+```text
+| **Measured not affected** | (i) to (iv) hold, and at M5 the app logs `starting backup (1 messages)` and one of two lines. `BackupWorker: watermark advanced for SMS to <t>`, with t later than date(B): the released message carries a later date, and a build without the look-back would have picked it up too: **measured not affected**. `BackupWorker: append confirmed for SMS dated <t>, watermark stays at <date(B)>`: the message kept its date and the watermark had passed it; only the look-back (U-070) picked it up. That is **gap confirmed, closed by the look-back**, not this row. The second line exists from story U-084 on. The record names the commit of the build used for Run A; on a build with U-070 but without U-084 the first line appears in both cases, and t must be compared with date(B). In both cases every code message from an earlier run or case is accounted for (backed up, or recorded as not visible by T0 + 6 h), and t is compared with the code row's `date` where the shell lists the row at M4. |
+```
+
+#### C-8 DES (outcome "Gap confirmed")
+
+old:
+```text
+| **Gap confirmed** | (i) to (iii) hold, M5 logs `nothing to backup`, and
+```
+new:
+```text
+| **Gap confirmed** | (i) to (iv) hold, M5 logs `nothing to backup` (on a build without U-070; on a build with it, see the second line of the row above), and
+```
+
+#### C-9 DES (outcome "Gap not ruled out")
+
+old:
+```text
+| **Gap not ruled out** | (i) to (iii) hold, M5 logs `nothing to backup`, and Run T shows it later than M5's time, never by T0 + 6 h, or was not run |
+```
+new:
+```text
+| **Gap not ruled out** | (i) to (iv) hold, M5 logs `nothing to backup`, and Run T shows it later than M5's time, never by T0 + 6 h, or was not run. On a build with U-070, `nothing to backup` at M5 means that the app did not see the message yet; a run that logs a failed query is excluded by (iv); a forward query that returns no cursor leaves no line and looks the same as nothing found |
+```
+
+#### C-10 DES (after the fix)
+
+old:
+```text
+- the next two manual backups log `nothing to backup` or `backup complete, backedUp=0`.
+```
+new:
+```text
+- the next two manual backups log `nothing to backup` or `backup complete, backedUp=0`;
+- from story U-084 on, `BackupWorker: append confirmed for SMS dated <t>, watermark stays at <w>` shows
+  that the look-back found the message.
+```
+
+### 10.3 REQ-MODERNIZATION-020, two dated notes (C-11, C-12)
+
+`<date>` is the date of the change record.
+
+#### C-11 REQ (after the Description's sentence on the two duplicates; U-084)
+
+old:
+```text
+(AC-10), and the one after Android's own app backup when the platform changed a row (AC-19).
+```
+new:
+```text
+(AC-10), and the one after Android's own app backup when the platform changed a row (AC-19).
+
+> **Note (<date>): overlapping operations (rulings 89, 119, 139, 146, 150, 153, 155 and 162).** Besides the two duplicates named above, these are accepted, once per SMS and run: an SMS that two backups running at the same time have both selected; and a restored SMS when a first restore on a phone without a watermark was cut off before it raised the watermark. AC-15 describes a Reset while no backup is running; a backup that is running may still store a watermark afterwards. In AC-21, rows above the watermark that are already recorded, and further rows the provider returns while such an entry is known to the run, are not counted: the app stops reading when its per-run limit is filled. No row dated W or more below the watermark is requested. When a restore or another backup raises the watermark while a backup is choosing its SMS, the late-visible SMS are uploaded first, then those above the raise, then the others, oldest first. AC-6's date order holds within each of these groups and not between them, nor, with a per-run limit, between that run and the next. An SMS that has to wait, for a place of the per-run limit or because the upload stops, can be left without a backup if a restore, another backup or that run itself puts the watermark six hours or more above it before the next backup; to that extent AC-9 and AC-11 do not hold beside such a raise. No SMS is ever recorded as backed up because of it.
+```
+
+#### C-12 REQ (under "Completeness of the SMS backup"; U-082, H-1)
+
+old:
+```text
+### Completeness of the SMS backup
+
+```
+new:
+```text
+### Completeness of the SMS backup
+
+> **Note (<date>): a query that gets no answer (rulings 92 and 132; story U-082).** A backup whose look-back query got no answer from the phone takes no SMS, leaves the SMS watermark, backs up MMS and the call log and ends without an error. In AC-1 ("the first backup that completes without error after it became visible uploads it"), AC-4 and AC-14 "the first backup" is the first one whose SMS queries were answered. In AC-18 "the first backup after the upgrade" is the first one whose seeding query was answered. The backup whose seeding failed may already have raised the watermark. So an SMS that becomes visible before the backup that seeds, and is dated at or below the watermark of that backup, counts as backed up and can be missed, also when its date is above the old watermark; this is accepted. A Skip that cannot read the phone's SMS fails and changes nothing.
+
+```
 ### 10.4 Sentences for the story's Implementation Notes
 
-**New, in front of all other notes:**
+**New, in front of all other notes** (replaces the text "For the owner, in short" of 2026-12-23; the last three paragraphs are those of Amendment A8):
 
 > **For the owner, in short.** With your settings (no limit per backup) the new code misses an SMS that today's code would have saved only if all this meets: a restore, or a second backup, writes in the very moments in which a backup picks its SMS; one of the backups is then cut off within its first few uploads, or the SMS appears on the phone late while another backup starts; and the SMS is dated six hours or more before one that was backed up or restored ahead of it. Without a restore this concerns only SMS that the phone itself held back for about six hours or more, or, more rarely still, one of two SMS with exactly the same time.
-> Today's code loses SMS in the same situations, and more often: in 1,139,417 cases on a computer, built to provoke losses, the new code did worse in 506 and better in 90,606. That is no forecast for your phone. A missed SMS stays on the phone, but nothing tells you that it is not in the backup.
-> *What you can do.* **Back up before you restore:** switch auto backup off, press Backup and wait until it is done, restore, then switch auto backup on again. Then no SMS is waiting that the restore could pass over. If you think an SMS is missing, press "Reset" while no backup runs: the next backup saves everything on the phone once more. That puts a second copy of every message into the mailbox, MMS and calls included if you back them up, and can take hours; a later restore is not harmed by it.
+> Today's code loses SMS in the same situations, and more often: in 1,139,417 cases in a model on a computer, built to provoke losses, the new code did worse in 506 and better in 90,606. That is no forecast for your phone. A missed SMS stays on the phone, but nothing tells you that it is not in the backup.
+> **What to do: back up before you restore.** Switch auto backup off; press Backup and wait until the screen says "Done"; restore; switch auto backup on again. Then no SMS that this backup could read is still waiting for the restore to pass over it. Do it when no automatic backup is due, some time after the last one.
+> **What you cannot see.** (1) What the backup did: after every successful backup the screen says "There were no items to backup", also when messages were uploaded. That line is wrong at present (BUG-045). A backup that could not read the phone's SMS ends as "Done" too. Only the mailbox shows what arrived. (2) An automatic backup that was already running when you switched auto backup off: it goes on to its end, normally within seconds to minutes, a first backup much longer, and the screen neither shows it nor stops it. (3) A backup that another app starts: it runs although auto backup is off, if you have switched on "3rd party integration".
+> **The worst case.** Your Backup, or the restore, runs beside such an unseen backup. Then a message can land in the mailbox twice or, very rarely, be missed as described above. Once "backups wait for one another" is built (the next planned change), your Backup waits for the one that is running; a restore still does not.
+> **If you think an SMS is missing,** press "Reset" while no backup runs, and mind the unseen ones here too: switch auto backup off and wait a while first, because a backup that is still running takes away part of the Reset's effect. The next backup then saves everything on the phone once more. That puts a second copy of every message into the mailbox, MMS and calls included if you back them up, and can take hours; a later restore is not harmed by it.
+
+*What that rests on:* the switch-off: story U-083, its QA (Q-2), and the orchestrator's note of 2026-12-24 in the story. "Done" and the line about no items: BUG-045, seen on a virtual device on 2026-12-23; ruling 92 for the backup that could not read. The missed SMS beside a restore: 2.5, kind B, and C together with D. The other app: `BackupBroadcastReceiver` asks only for the setting `third_party_integration`, off by default, and U-083's rule covers `INCOMING` and `REGULAR` only (read). The Reset: the story's "Changed on purpose". The waiting: story U-086's file (B-1, B-4), not built yet.
+
+**Replaces the words "eight corrections of design D14 and a dated note on REQ-MODERNIZATION-020 (the plan's sections 10.2 and 10.3)" in the note on hand-overs after the commit:**
+
+> ten corrections of design D14 and two dated notes on REQ-MODERNIZATION-020, story U-082's two corrections H-1 and H-2 among them (the plan's sections 10.1 to 10.3)
 
 **Replaces the bullet "What stays possible after this story" of the note on ruling 139:**
 
@@ -2327,7 +2754,7 @@ To be placed after the Description, which says "This requirement accepts two dup
 
 > In `DataTypePreferences` new methods stand beside the old ones, and five existing methods that add to the record now prune it through a new private method that first tells the running backups; their signatures and the values they store are unchanged.
 
-**Planned size after Amendments A3 to A6:** 32 edits in seven files, 20 tests (16 failing first, 4 guards), 18 injections, eight re-runs, 31 Gradle runs in two sessions (13 and 18).
+**Planned size after Amendment A7:** 32 edits in seven files, 22 tests (17 failing first, 5 guards), 20 injections, eight re-runs, 33 Gradle runs in two sessions (4 and 29); 1017 tests at the end.
 
 ### 10.5 Brief for a later story: a waiting SMS is never put out of reach (the root cure)
 
@@ -2353,9 +2780,11 @@ The table is reasoning from the code; nothing of it has been built or run.
 **Texts that change** (completed from the contract gate). *REQ-MODERNIZATION-020:* Description; the terms "Watermark" and "Late-visible message"; AC-1, AC-3 to AC-6; AC-9 to AC-11 (one stored value more; their restriction in the note of 10.3 could go); AC-12 to AC-18; AC-21 to AC-23; "Why W is 6 hours"; the note of 10.3. AC-19: record and date must travel to a new phone together; its unit test changes if the record becomes a file or a database. *DES-MODERNIZATION-014:* D14, row A5 (line 251) and lines 89 to 91; a design of its own if a database is chosen. *The backup descriptor:* to be checked, probably unchanged, since it only excludes files.
 *Tests:* U-070's test of the pruning by a restore, and this story's tests of `chooseBesideARaise`, change on purpose. No contract speaks of the watermark.
 
-**The owner decides:** (a) whether the cases left after U-084 and 10.6 are worth a story at all, when a backup before each restore already closes most of them (10.4); (b) full or cheap form, that is whether an SMS that arrived after the last backup must also survive a restore; (c) what "last sync" shows; (d) whether a phone that restores first then uploads its own SMS; (e) what a cut or lost record does: *lowering* the date uploads perhaps thousands of SMS again, *raising* it passes over every SMS that waits. The requirement says "a duplicate is preferred to a lost message", which speaks for lowering. *My advice:* first 10.6 and U-085, then decide on (a) again, because with auto backup off during a restore little is left for the default settings. If it is built, the full form; the cheap form only if storage must not change. Size: one story of two to three sessions, with a requirement change first.
+**The owner decides:** (a) whether the cases left after U-084 and 10.6 are worth a story at all, when a backup before each restore already closes most of them (10.4); (b) full or cheap form, that is whether an SMS that arrived after the last backup must also survive a restore; (c) what "last sync" shows; (d) whether a phone that restores first then uploads its own SMS; (e) what a cut or lost record does: *lowering* the date uploads perhaps thousands of SMS again, *raising* it passes over every SMS that waits. The requirement says "a duplicate is preferred to a lost message", which speaks for lowering. *My advice:* first 10.6 and U-085, then decide on (a) again, because with auto backup off during a restore, and no automatic backup still running from before (2.5), little is left for the default settings. If it is built, the full form; the cheap form only if storage must not change. Size: one story of two to three sessions, with a requirement change first.
 
 ### 10.6 Brief for the next story: backups wait for one another (ruling 157; BUG-032, item 2)
+
+**Story U-086 is written from this brief, and its file governs** (A7): its bound decisions B-1 to B-4, its scope concerns (SC-4 on `SKIP` speaks against the brief), and the additions of U-083 and U-082 in its notes (a regular backup left running after the switch-off; a test from the switch to the event; two tests of the start rule with a schedule of "Never"; BUG-035, item 2). For it from this plan: of this story's 22 tests still only the two named below start a second backup inside the first; `lookDuringAWrite_…`, `forwardQueryThrows_…` and U-082's `UpgradeSeedLockTest` start none and do not hang. This story's hearing must still be shown when they are rewritten: M-G11, M-G12 and M-G14 again.
 
 **What changes.** One process-wide lock around a whole backup run, so that at most one backup reads, chooses and uploads at a time. `service/BackupWorker.kt`, `doWork()`: a `kotlinx.coroutines` `Mutex` held by the process (all workers run in the app's process), taken once around everything from `mailTransportFactory.create()` to the result, `SKIP` included. That is before the first reading of the watermark, the record, the limit or the account. After the foreground request, so that a waiting manual backup has its notification; and the check of U-083 (auto backup off) comes, or comes again, **after** the wait.
 Not further in: after a refused login `handleAuthError` fetches and uploads a second time, still inside the same run, and a `Mutex` cannot be entered twice. `BackupTriggerWorker` does not take it. No change to the scheduler or to stored data. **Inside the `try` of `doWork()`:** a cancelled wait throws a `CancellationException`, and the broad `catch` there passes it on through `rethrowIfCancelled` (U-074), so that it is not reported as a failure. Waiting runs go in order of arrival, as `Mutex` serves them (ruling 162, as advice).
@@ -2384,27 +2813,153 @@ Not further in: after a refused login `handleAuthError` fetches and uploads a se
 
 **What a test would show** (red today unless noted): a second worker started while the first is blocked in an upload asks the provider nothing until the first has ended, and an SMS both would have chosen is uploaded once; a waiting run that is cancelled ends without a query; a run that fails, is stopped or repeats after a refused login frees the lock (guards).
 
-**To decide.** *(a) Does a restore take the same lock?* Appendix row 119 does not state the reason; the story does ("Assessed and not chosen", item 8): "One of the two would have to wait or give up. A restore can run for hours, and a first backup too. A backup that asks for a retry instead would run into the retry cap of story U-081. It would also need a rule in the scheduler contract. It can still be decided with BUG-032, item 2." The first reason still holds for a lock that waits: either side could wait for hours. The one about the retry cap does not, since a waiting run asks for no retry. And the lock would not save SMS that wait: a restore that raises the watermark by six hours passes them beside a backup or after it; only 10.5 cures that. *Advice (ruling 162), to be decided with the story: no.* Auto backup off during a restore does the same, except for a backup started by hand or by another app; and what helps the SMS that wait is a backup before the restore, which the restore screen could offer. *(b)* The words a waiting manual backup shows; the worker needs a progress value for it. *(c)* A manual backup ahead of automatic ones that wait: *advice (ruling 162): no, order of arrival.* *(d) For whoever touches the choice again:* counting an SMS dated exactly at the raise as "above" cures B-7 without a restore, but beside one the restored SMS that raised the watermark then takes a place. In 440,000 orders beside a restore the losses against today go from 286 / 46 to 683 / 725 with a limit, and from 101 / 17 to 89 / 56 without. It would lose elsewhere.
+**To decide.** *(a) Does a restore take the same lock?* Appendix row 119 does not state the reason; the story does ("Assessed and not chosen", item 8): "One of the two would have to wait or give up. A restore can run for hours, and a first backup too. A backup that asks for a retry instead would run into the retry cap of story U-081. It would also need a rule in the scheduler contract. It can still be decided with BUG-032, item 2." The first reason still holds for a lock that waits: either side could wait for hours. The one about the retry cap does not, since a waiting run asks for no retry. And the lock would not save SMS that wait: a restore that raises the watermark by six hours passes them beside a backup or after it; only 10.5 cures that. *Advice (ruling 162), to be decided with the story: no.* Auto backup off during a restore does the same, except for a backup started by hand or by another app, and for an automatic one that was already running at the switch-off (U-083); and what helps the SMS that wait is a backup before the restore, which the restore screen could offer. *(b)* The words a waiting manual backup shows; the worker needs a progress value for it. *(c)* A manual backup ahead of automatic ones that wait: *advice (ruling 162): no, order of arrival.* *(d) For whoever touches the choice again:* counting an SMS dated exactly at the raise as "above" cures B-7 without a restore, but beside one the restored SMS that raised the watermark then takes a place. In 440,000 orders beside a restore the losses against today go from 286 / 46 to 683 / 725 with a limit, and from 101 / 17 to 89 / 56 without. It would lose elsewhere.
 
-## 11. Files, Hand-over, Constraints
+## 11. Files, Sessions, Hand-over, Constraints
 
-**For the orchestrator's commit** (the developer commits nothing): `$SEVEN`, the new test file; `$W/implementation-log.md`; `$E/tools/` (2); `$E/I0-*`, `I1-red`, `I2-part1`, `I3-checks`, `I3-green`, `I6-*`; `$E/mutation-log.md`; `$E/mutations/` (26).
+**For the orchestrator's commit** (the developer commits nothing): `$SEVEN`, the new test file; `$W/implementation-log.md`; `$E/tools/` (2); `$E/I0-{start,gate,junit-totals,jacoco-packages,classes}.txt`, `I1-red`, `I2-part1`, `I3-checks`, `I3-suite`, `I6-{gate,junit-totals,jacoco-packages,classes,final-checks}`; `$ML`; `$E/mutations/` (28, plus one per repeat).
+Not in it: `sdlc/.skill-context.json`, and what the framework's hooks write into the story's front matter and the sprint plan, unless the orchestrator wants it.
 
 **After the commit** (`END` = that commit; 4.0 first; orchestrator or QA):
 ```bash
 git diff --name-status $START $END -- app/src/test        # one line, A
 git diff --name-only $START $END -- app/src/main          # the seven files
 git diff --name-only $START $END -- build.gradle app/build.gradle k9mail-vendored settings.gradle gradle sdlc/artifacts/design sdlc/artifacts/requirements   # nothing
-git grep -h "@Test" $END -- 'app/src/test/**/*.java' 'app/src/test/**/*.kt' | grep -c "@Test"     # C0 + 20
+git grep -h "@Test" $END -- 'app/src/test/**/*.java' 'app/src/test/**/*.kt' | grep -c "@Test"     # C0 + 22 = 1017
 git grep -n "setMaxSyncedDate(DataType.SMS" $END -- app/src/main                                  # one line, BackupWorker.kt
 for l in '        val confirmedMaxDate: Long = transport.appendMessages(folder, result)' '                    if (cursor.type == DataType.SMS) {' '                if (type == DataType.SMS) {'; do git show $END:$MS/service/BackupWorker.kt | grep -c -x -F -- "$l"; done   # 1 1 1
 for l in '            preferences.dataTypePreferences.recordRestoredSms(values)' '            val uri = ctx.contentResolver.insert(Consts.SMS_PROVIDER, values)'; do git show $END:$MS/service/RestoreWorker.kt | grep -c -x -F -- "$l"; done   # 1 1
 ```
+Then the change record (10.1 to 10.3) and the story's texts (10.4).
 
-**Safe stopping points** (never while Gradle runs): after I0, I1, I3, I4, between two injections, before I6.
+### 11.1 Two developer sessions
 
-**Constraints.** No external `diff` or `cmp`, no `unzip` or `zipinfo`. No adb, no device. No commit, stash, reset, checkout or restore by Git. No change to an existing test, a build file, the verification file or a floor. No `@Ignore`. No e-mail address, host
-name, user name or profile path in a repository file. Scratch work outside the repository behind a guard (ruling 116). Stop and report when a tool disappears or a process is killed.
+| Session | Steps | Gradle runs | Ends with |
+|---------|-------|-------------|-----------|
+| **1** | I0 to I4 | 4 | the fix in the tree, the whole suite green, the pristine copies and the mutation log's header made. It **always** ends there |
+| **2**, a fresh one | I5 and I6 | 29 | the end gate and the finished log |
+
+A session that has to stop earlier (a stop row, or it knows part of its own work only from a summary because its context was shortened) stops at a safe point: after I0, I1, I2, I3 or I4, or after a finished injection (its `- verdict:` line is written). **Never while Gradle runs, never between `APPLYING` and `- restored:`.** The best place to divide session 2 is after M-G20: the eight re-runs and I6 (9 runs) are then a third session.
+
+*What the implementation log holds at any time,* section "Hand-over", brought up to date after every finished step:
+
+| Item | Value |
+|------|-------|
+| Last finished step; next step | `I…` or an injection's id; what comes next |
+| The plan's blob the session worked from | `git hash-object $W/plan.md` |
+| `START`; `C0`, `T0`, `S0`; the missed lines of the five classes | from I0 |
+| State of the tree | what `u84 text … <mode>` prints; "no injection applied" |
+| Repeats (`r2`) and rows of section 7 that fired | each with its step, or "none" |
+| Gradle runs so far; `refusal=none` after each | number |
+
+*What the next session runs first,* after block 4.0, by the last finished step; `$START` must be the log's, and `git log --oneline $START..HEAD -- app k9mail-vendored build.gradle settings.gradle gradle` must print nothing (D13):
+
+| Stopped after | Command | Must print | Next step |
+|---------------|---------|------------|-----------|
+| I0 | `u84 text $W/plan.md start \| tail -n 1` | `RESULT mode=start mismatches=0` | I1 |
+| I1 | `u84 text $W/plan.md red \| tail -n 1` | `RESULT mode=red mismatches=0` | I2 |
+| I2 | `u84 text $W/plan.md part1 \| tail -n 1` | `RESULT mode=part1 mismatches=0` | I3 |
+| I3 | `u84 text $W/plan.md fixed \| tail -n 1`; `tail -n 2 $E/I3-suite.txt` | `RESULT mode=fixed mismatches=0`; the totals of I3 (without them the suite run of I3 is still to do) | I4 |
+| I4, or an injection | the resume check of I5 | `resume-ok` with equal numbers, `mismatches=0`, `next=<id>` | that id; at `next=none: go to I6` step I6 |
+
+Another result: D8; nothing is repaired by hand. If the work folder is lost before I4, make it, `$L` and `$WORK/pristine` again (`mkdir -p "$L" "$WORK/pristine"`) and write `start.txt` from the log.
+
+**Constraints.** No external `diff` or `cmp`, no `unzip` or `zipinfo`. No adb, no device. Gradle one run at a time, never with `--refresh-dependencies` or `--write-verification-metadata`; a refusal ends the session (D12). No commit, stash, reset, checkout or restore by Git. No change to an existing test, a build file, the verification file or a floor. No change under `sdlc/artifacts/design` or `sdlc/artifacts/requirements` (10.1). No `@Ignore`. No e-mail address, host
+name, user name or profile path in a repository file; raw logs stay in `$WORK`. Scratch work outside the repository behind a guard (ruling 116). Stop and report when a tool disappears or a process is killed.
+
+## 11a. Runtime Claims of the Implementation Log
+
+The framework's checklist (`knowledge/checklists/live-verification-checklist.md` of the plugin) asks for a probe, or a true reason, for every claim that no reading can settle, and it rejects a probe that could not fail. **The log makes these eleven claims and no others.** Each has a probe that is seen failing; **no escape-hatch entry is planned.** A claim says what its probe observes: one order of events, forced.
+
+| # | Claim | Probe: tests | Seen failing |
+|---|-------|--------------|--------------|
+| C1 | If another thread commits a higher SMS watermark after a restore has read it for its raise, the higher value stays | `restoreRaise_overlappingBackup` (two threads) | I1; M-G1 |
+| C2 | A Reset or a restore that another thread begins after a backup has read the watermark has to wait until the backup has read the marker and the record too; the late SMS is uploaded and no recorded one again | `resetBetweenWatermarkAndRecord`, `restorePrunes_betweenWatermarkAndRecord_lateSmsUploaded` (two threads) | I1; M-G9 |
+| C3 | A Reset at the window query or at the forward query of a backup: this backup uploads the late and the new SMS once each and nothing else, the next one the two others | `resetBetweenTheQueries`, `resetDuringTheForwardQuery` | I1; M-G2, M-G3 |
+| C4 | A restore at the window or the forward query of a backup with limit 2 that raises the watermark and prunes the record: over this and the next backup the late SMS is uploaded once, no old and no restored one. In the first backup after an upgrade, at the seed query: nothing is uploaded | `restorePrunes_duringForwardQuery_…`, `…duringWindowQuery_…`, `upgradeSeeding_…` | I1; M-G3, M-G4 (the first two), M-G10 (the last) |
+| C5 | A backup that is choosing knows every entry written meanwhile, by each of the five writing methods, also one that is pruned at once; two backups choosing at the same time both do | `everyWayIntoTheRecord_isHeard`, `restoredRowPrunedAtOnce_…`, `otherBackupsUploadAndPrune_…`, `twoBackupsChooseAtOnce_bothHear` | I1; M-G10, M-G11, M-G12, M-G14 |
+| C6 | A look at these entries that begins while another thread is writing one, and holds the record's lock, waits for it and then has the entry | `lookDuringAWrite_waitsForItsEntry` (two threads) | M-G20, and only M-G20, shows the lock. (I1 fails because the methods do not exist) |
+| C7 | A backup is told only while it chooses: the list is empty after a first run, a look-back, an exception from either query and a failed window query | `selectionEndsWithTheFetch_alsoWhenItFails` | M-G13. (I1 fails because there is no list) |
+| C8 | When a restore raises the watermark while a backup chooses: with a limit of 2 the SMS above the raise is uploaded first and then the oldest of the others; without a limit the SMS above the raise is uploaded first, and when the upload stops after it, the next backup uploads the other one. In the two orders of the other guards (limit 1) the older SMS is not passed over | `raiseDuringWindowQuery_…`, `uploadStops_…`, `recordedRowAboveARaise_…`, `raiseDuringTheSeedQuery_…` | I1 (the first); M-G15, M-G16, M-G17, M-G18 |
+| C9 | Recorded rows above the watermark take no place of the per-run limit, also when two rows share one entry or a restore adds them during the window query; with a limit of 1 a backup uploads one SMS | `limitOne_twoRowsShareARecordedKey_…`, `restoredRowsAboveTheWatermark_…` | I1 (the first); M-G7, M-G8, M-G11 |
+| C10 | After a late SMS the log says that the watermark stays, and at which date; for an SMS that advances it, an MMS and a call it is the line of before | `logLine_lateSms` | I1; M-G5, M-G6 |
+| C11 | When the forward query fails with an exception the fetch does not tolerate, so that there is no forward cursor, the window cursor is closed | `forwardQueryThrows_windowCursorClosed` | M-G19 (green at the start: a guard) |
+
+*One thread or two.* C3, C4, C5 and C8 let the other operation run on the same thread, from the provider's hook, between two queries. That is a true picture there: the backup holds no lock at that point, and the claim is about this one order. Where the backup is between two reads of the preferences, or a write is under way (C1, C2, C6), a lock decides, and there the other operation has a thread of its own and is seen `BLOCKED`, the state of a thread that waits for a `synchronized` block.
+
+**Not claimed, so that nobody has to prove it** (the log repeats these lines):
+- *One hold of the lock, not two,* in `beginSmsSelection` (three readings and the entry on the list) and in `raiseSmsWatermark` (comparison and write): read, not observed. With two holds one after the other the tests can pass, because the other thread gets the lock only by chance in between, and no test can force that moment without a hook in the production code. **The code review has to read these two methods for this, and so does whoever edits them later.**
+- *That the five writing methods and the end of a selection hold the lock when they touch the list and the sets:* read (L12; one `synchronized` block each). For four of the five methods (all but Skip) U-070's `recordLock_twoThreadsWithSeparatePreferences_everyEntryIsKept` shows with two threads that no entry of the **stored** record is lost; it passes unedited in I2 and I3. For Skip, the list and the sets it is reading alone. The code review reads `tellSelectionsAndPrune`, its five callers and `close()`.
+- *That no deadlock is possible* (2.2): read. There is one lock of the app; inside it stand no query, upload or suspension and no other lock of the app, and the preferences' own locks are always taken inside it.
+- *Which SMS are lost or saved over all possible orders* (section 2.5: 2,280,000 orders, among them 1,139,417 without a limit; Amendment A6's 1,160,000 with equal dates). These figures come from **a model the planner ran outside the build,** with the production classes for the fetch, the preferences, the queries, the record and the cursors, and stand-ins for the worker's loop, the converter, the provider and the storage. They were not run again for Amendment A7, because no production text has changed, and the build does not repeat them. The log may cite them as that and as nothing else. They are no frequencies.
+- *Two workers at once on WorkManager's own threads,* on a phone or in the test library: the tests force single orders. That WorkManager runs all workers in the app's process is recalled (L4).
+- *An SMS that two backups have both chosen* is uploaded by each: stated in 2.5, not cured, not probed here (`overlap_secondBackupInsideTheFirst_…` of U-070 shows it).
+- *How long an operation waits for the lock,* and what a query without `LIMIT` costs on a phone.
+- *Process death and cancellation while a backup chooses:* the list is a static field, the fetch does not suspend: read.
+- *The second way to C11's state,* a read error in the first pass over the window rows: it goes through the same `catch` with no forward cursor; read. Story U-085 edits that pass.
+- *Anything on a device:* AC-13.
+
+**Skeleton for the log** (`<…>` from the evidence, message lines without the test's name; nothing else is changed). A probe that did not behave as stated is a stop (D6, D7, D10, D10a) and is never rewritten as an escape hatch. In each entry the probe command is a function or script of the plan (3.3, 4.0), and `<suite>` is the `RESULT` line of `I3-suite`:
+
+~~~markdown
+## Runtime Claims
+
+Eleven claims, each with a probe that was seen failing; no escape-hatch entry. Raw output stands in `evidence/` under the name of the run.
+
+- **Claim:** If another thread commits a higher SMS watermark after a restore has read the watermark for its raise, the higher value stays.
+  **Class:** concurrency/races
+  **Probe design:** `RestoreWorker`'s insert loop over preferences that, when the raise has read the watermark, start a backup's commit on a second thread and go on only when that thread has ended or is `BLOCKED` at 50 looks in a row. It can fail: at the start commit and under M-G1 the watermark ends at the lower date.
+  **Probe command + raw output:** `tests I1-red $NEW`: `<FAIL line>`; `tests I3-suite`: `<suite>`; `u084_inject.sh M-G1`: `<FAIL and RESULT line>`
+  **Limits:** this one order. That comparison and write are one hold of the lock is read.
+- **Claim:** A Reset or a restore that another thread begins after a backup has read the SMS watermark waits until the backup has read the marker and the record as well; the late SMS is uploaded, and no recorded one again.
+  **Class:** concurrency/races
+  **Probe design:** The whole worker over the same kind of preferences; the second thread runs a Reset, or a restore that raises the watermark by three hours and prunes. It can fail: at the start commit and under M-G9 (the lock taken away).
+  **Probe command + raw output:** `<two FAIL lines of I1-red>`; `<suite>`; `<RESULT line of M-G9>`
+  **Limits:** that the three readings and the entry on the list are one hold of the lock is read.
+- **Claim:** After a Reset at the start of a backup's window query, or of its forward query, this backup uploads the late and the new SMS once each and nothing else; the next one uploads the two recorded SMS.
+  **Class:** concurrency/races
+  **Probe design:** The whole worker; the Reset runs from the provider's hook, where the backup holds no lock. It can fail: at the start commit, and under M-G2 and M-G3.
+  **Probe command + raw output:** `<two FAIL lines of I1-red>`; `<suite>`; `<RESULT lines of M-G2, M-G3>`
+  **Limits:** these two points. What else a Reset beside a backup changes is accepted by rulings 119 and 149.
+- **Claim:** A restore at the window or the forward query of a backup with a per-run limit of 2, which raises the watermark by three hours and prunes the record, causes no second upload: over this and the next backup the late SMS is uploaded once, no old and no restored SMS. At the seed query of the first backup after an upgrade: nothing is uploaded.
+  **Class:** concurrency/races
+  **Probe design:** `BackupWorker` with `RestoreWorker`'s insert loop inside it, at the provider's hook. It can fail: at the start commit the late SMS is missing and two old ones are uploaded; under M-G3, M-G4 (a restored one is uploaded) and M-G10 (upgrade).
+  **Probe command + raw output:** `<three FAIL lines of I1-red>`; `<suite>`; `<RESULT lines of M-G3, M-G4, M-G10>`
+  **Limits:** these points in time.
+- **Claim:** A backup that is choosing its SMS knows every entry written to the record meanwhile, by each of the five methods that write one, also an entry that is pruned at once; two backups that choose at the same time both do, and the end of one does not end the other's.
+  **Class:** concurrency/races
+  **Probe design:** At the window query the five methods write entries that do not stay, or a restore or other backups run; the backup must upload none of these SMS. It can fail: at the start commit, and under M-G10, M-G11, M-G12 (told after pruning) and M-G14.
+  **Probe command + raw output:** `<four FAIL lines of I1-red>`; `<suite>`; `<RESULT lines of M-G10, M-G11, M-G12, M-G14>`
+  **Limits:** the writes run between two queries, on the same thread. A write during a look is the next claim.
+- **Claim:** A look at the known entries that begins while another write holds the record's lock waits for it and then has its entry.
+  **Class:** concurrency/races
+  **Probe design:** `lookDuringAWrite_waitsForItsEntry`: a restore's write-ahead entry is held at its reading of the watermark, inside the lock; a second thread looks, must be `BLOCKED` at 50 looks in a row or end, and must have seen one entry. It can fail: without the lock around the copy (M-G20) it has seen none.
+  **Probe command + raw output:** `<suite>`; `<FAIL and RESULT line of M-G20>`. At the start commit it fails for another reason, the methods do not exist: `<FAIL line of I1-red>`
+  **Limits:** this one order; that writers and the end of a selection hold the lock is read.
+- **Claim:** A backup is told only while it chooses: afterwards it is off the list, also after an exception from the window or the forward query and after a failed window query.
+  **Class:** other: resource
+  **Probe design:** The fetch itself, with the list read by reflection during and after it. It can fail: under M-G13 the list is not empty after the first run.
+  **Probe command + raw output:** `<suite>`; `<FAIL and RESULT line of M-G13>`. At the start commit there is no list: `<FAIL line of I1-red>`
+- **Claim:** If a restore raises the watermark while a backup chooses, then with a limit of 2 the SMS above the raise is uploaded first and then the oldest of the others; without a limit the SMS above the raise is uploaded first, and when the upload stops after it, the next backup uploads the other one; and in two orders with a limit of 1 (a recorded row above the raise; the first backup after an upgrade) the older SMS is not passed over.
+  **Class:** concurrency/races
+  **Probe design:** Whole backups with a restore at the window or seed query, one with an upload that stops after one SMS. The first can fail at the start commit; the three guards fail under M-G16, M-G17 and M-G18, two of the four under M-G15.
+  **Probe command + raw output:** `<FAIL line of raiseDuringWindowQuery in I1-red>`; `<suite>`; `<RESULT lines of M-G15 to M-G18>`
+  **Limits:** four orders. Without a limit there is one other SMS, so no order among several others is shown. Which SMS are lost or saved over all orders is not claimed (plan 2.5: a model outside the build).
+- **Claim:** Recorded rows above the watermark take no place of the per-run limit, also when two rows share one entry or a restore adds them during the window query; with a limit of 1 a backup uploads one SMS.
+  **Class:** other: selection against the provider's rows
+  **Probe design:** Four backups with a limit of 1 over two rejected rows with one key and two later SMS; and a backup with a limit of 2 beside a restore of two rows. It can fail: at the start commit the four backups upload nothing; under M-G7, M-G8 (no stop at the limit) and M-G11.
+  **Probe command + raw output:** `<FAIL line of limitOne in I1-red>`; `<suite>`; `<RESULT lines of M-G7, M-G8, M-G11>`
+- **Claim:** After the upload of a late SMS the log says "append confirmed for SMS dated <t>, watermark stays at <w>"; after an SMS that advances the watermark, an MMS and a call it says "watermark advanced for …", as before.
+  **Class:** other: log output
+  **Probe design:** One backup with one of each; all lines about the watermark, in order. It can fail: at the start commit, and under M-G5 and M-G6.
+  **Probe command + raw output:** `<FAIL line of I1-red>`; `<suite>`; `<RESULT lines of M-G5, M-G6>`
+- **Claim:** When the forward query fails with an exception the fetch does not tolerate, so that there is no forward cursor yet, the window cursor is closed.
+  **Class:** other: resource
+  **Probe design:** The fetch over a provider that answers the window query and throws at the forward query. A guard: it passes at the start commit. It can fail: under M-G19.
+  **Probe command + raw output:** `<suite>`; `<FAIL and RESULT line of M-G19>`
+
+**Not claimed:** <the ten lines of plan 11a>
+~~~
 
 ## 12. Contracts and Quality Attributes
 
@@ -2413,7 +2968,7 @@ name, user name or profile path in a repository file. Scratch work outside the r
 
 | Characteristic (ISO/IEC 25010) | Finding |
 |--------------------------------|---------|
-| Functional suitability | Ten overlap defects (four of them can lose an SMS under a per-run limit) and one permanent stall removed; each has a failing test. Against today: four rare kinds in which an SMS is lost that is kept now (2.5, A to D; SC-10, SC-11) |
+| Functional suitability | Ten overlap defects (four of them can lose an SMS under a per-run limit) and one permanent stall removed; each has a failing test. U-082's closed cursors stay closed (guard, M-G19). Against today: four rare kinds in which an SMS is lost that is kept now (2.5, A to D; SC-10, SC-11) |
 | Performance efficiency | No added query. One query without `LIMIT` in a rare state. The lock is held for a read, never over a query |
 | Compatibility | Preference keys, record format unchanged; an older build can read what this one writes |
 | Usability | No screen changes. A Reset during a running backup has the outcome the story states |
@@ -2424,7 +2979,7 @@ name, user name or profile path in a repository file. Scratch work outside the r
 
 ## 13. Self-Test of the Plan's Commands (ruling 73)
 
-Run in Git Bash on this machine, in the planner's scratch folder outside the repository, behind the guard of ruling 116. The scratch repository holds `git archive HEAD`, U-081's edits and new files, U-082's by its own tool, and U-083's edit of `BW`, cloned with `core.autocrlf=true` (production files CRLF).
+Run in Git Bash on this machine, in the planner's scratch folder outside the repository, behind the guard of ruling 116. **S1 to S32 belong to iteration 1 and Amendments A1 to A6 (old tools, 20 tests, 18 injections, the predicted start text); S33 to S43 to Amendment A7, S44 and S45 to Amendment A8.** For S1 to S32 the scratch repository holds `git archive HEAD`, U-081's edits and new files, U-082's by its own tool, and U-083's edit of `BW`, cloned with `core.autocrlf=true` (production files CRLF).
 
 | # | Command as it stands in the plan | Input | Expected | Observed |
 |---|----------------------------------|-------|----------|----------|
@@ -2458,14 +3013,27 @@ Run in Git Bash on this machine, in the planner's scratch folder outside the rep
 | S30 | (A6) The sentence of 2.5 with equal dates | the same | 0 more, 0 another | 0 / 0 of 277,224 |
 | S31 | (A6) `> raised` changed to `>= raised` in a scratch copy, the same orders | the same | - | cures B-7 without a restore, loses elsewhere beside one: 10.6, (d) |
 | S32 | (A6) Every embedded code block against A5's plan; the ten blobs | `plan.md` | equal | equal |
+| S33 | (A7) The old tools as they stood in this plan at `1c35323b`: `text start`, `files`, `apply 1`, `2`, `text fixed` | a fresh clone of the repository at `1c35323b` | `mismatches=0`; the end blobs of section 3 | as expected; `BW` `ced4ea53…` → `30479589…`, as predicted. The numstat of section 3 |
+| S34 | (A7) Compile F-1 | Kotlin 2.4.21, API 37, Robolectric 4.18.1, Truth 1.4.5, WorkManager 2.9.1 with its testing artifact, coroutines 1.7.3, the app's and the tests' own classes as last built; once with the start text and once with the end text of `Prefs`, `Fetcher`, `Builder` | no error | no error; the one warning of S5, "cast is redundant" |
+| S35 | (A7) The 22 tests by simulation | as S6, now with Kotlin 2.4.21 and Truth 1.4.5: start; part 1; fixed | 17 red with the reasons of `WHY`, five guards green; 1; 0 | as expected |
+| S36 | (A7) Existing tests in the same simulation | start; part 1; fixed | green | `LateVisibleSmsOverlapAndGuardsTest` (6), 16 of `SmsProviderFaultsTest`'s 17, `UpgradeSeedLockTest`, 25 of `LateVisibleSmsBackupTest` and `…SkipResetRestoreTest`: green on all three |
+| S37 | (A7) M-G1 to M-G20 in the simulation, judged by the new `check` with the reasons; U-082's M-F1 to M-F13 on this story's end text | the same | the sets of I5; U-082's sets | as expected, 20 of 20 and 13 of 13 (but for `realBinaryNewestDate_skip`, which the simulation cannot run) |
+| S38 | (A7) Compile all 28 injected states of the Java files (`javac --release 17 -Werror -Xlint:unchecked`, API 37); `BackupWorker.kt` and `RestoreWorker.kt` with this plan's edits, Kotlin 2.4.21 | the real libraries; one stand-in, the annotation `HiltWorker` | no error | no error |
+| S39 | (A7) Measured lines | JaCoCo 0.8.16's own analysis of the compiled classes, start and end text | the start figures of the report of 2026-12-24 | 110, 50, 111 as in the report; at the end 132, 50, 125 and 11 for `SmsSelection`; `BackupWorker` 188, `RestoreWorker` 258 |
+| S40 | (A7) I0 to I6, "After the commit" and the resume check, every command taken from this text by script | a clone with CRLF files; a stand-in `gradlew` that recognises the tree by its blobs and writes result files in Gradle's form: the new class with the simulation's messages, U-070's cases with its recorded ones, every other class with its real number of tests | the figures of section 4 | as expected: ten `done`, `C0` 995; red 17 of 22; part 1: 1, 54 other classes with 578 tests and no failure; the suite `files=104 tests=1017`, `judged: OK`; 28 injections, each id from `u84 next`, all `detected`, then `next=none: go to I6`; 476 and 471 of 574; `scan-exit=1`; after a commit in the clone one `A`, 1017, the lines of section 11. A first version of the new tool gave its path of the mutation log and a test's name the same variable, so that `next` found no log, and counted the pruning place in mode `red`; both corrected. This tests the tools and the text; for the tests' behaviour see S35 to S37 |
+| S41 | (A7) The twelve edits of 10.2 and 10.3 | the two documents at `1c35323b`, in a scratch copy | each old text once; all twelve apply, in this order and in the reverse one, with the same result | as expected; the blobs of 10.1. AC-1's phrase that ends in "uploads it" stands once, the shorter one twice |
+| S42 | (A7) Verdicts and refusals | an expected failure missing; another reason; a skipped test; an extra failure in U-070's cases; the lock-file error, then `r2`; the same id again; another second argument; status code 429; the script killed during the run, the next id, `resume`, `restore` twice; the work folder lost; the log without `START`; an existing test that fails at I2 and at I3; one test less; a third skipped test; a green result with `exit=1`; an old `check` on the same failed run | `survived`; `not conclusive` each time (429 with `refusal=YES`); `r2`: `detected`; refused; `judged: NOT OK` each time | as expected; the files restored each time; `resume` made the lost folder again. The old `check` says "matches" for a run in which another class failed, the new one `DOES NOT MATCH` |
+| S43 | (A7) Every embedded code block against A6's plan | `plan.md` | E-1 to E-32 equal; F-1, T-1 and T-2 as listed in A7 | as expected |
+| S44 | (A8) The twelve edits of 10.2 and 10.3, C-6 and C-9 as reworded | as S41 | as S41, another blob for the design | each old text once; both orders give `d8200810…` and `498d1450…` |
+| S45 | (A8) Every embedded code block against A7's plan: E-1 to E-32, F-1, T-1, T-2, every shell block of section 4; the seven end blobs and all 28 injections by the tools | `plan.md`; a clone at `1c35323b` | equal; the blobs of A7; `mismatches=0` in all four modes | as expected. The replay of S40 and S42 was not repeated, because no tool and no command has changed |
 | S19 | (A2) Every old text of U-082's injections M-F1 to M-F12 on the end text | U-082's own tool | once each | once each |
 | S20 | (A2) `resume`; the script killed during the stand-in Gradle run; the next id; `restore` | the new tree | as S10 | as expected |
 
 **Not verified**
-1. Nothing ran on Robolectric or with Gradle, `--status` included. The simulation uses the real text of `Fetcher`, `Prefs`, `Builder`, `Window`, `LateVisibleSmsCursor`, `BulkFetcher`, `BackupCursors`, of the changed functions of `BW` and `RW`, of the provider double and of the tests; Android's `MatrixCursor` and `MergeCursor` come from an old platform jar; the worker's loop, the converter, the content resolver and the preferences' storage are stand-ins.
-2. The set of M-L8a, which the build therefore checks first among the re-runs: the stand-in converter does not treat an SMS row as an MMS as the real one does. Shown instead: the mutation has the same effect on the start and on the fixed text (S8).
-3. The coverage figures; `jacoco_classes.py` on the new report.
-4. The state after U-071, U-072 and U-076 to U-078: read from plans and stories.
+1. Nothing ran on Robolectric or with Gradle, `--status` included, neither for A7. **All 22 tests run on Robolectric for the first time at I1; a difference is a stop by D6,** at I2 and I3 by D7. The two tests of A7 rest on the same means as the others: the state `BLOCKED` of a second thread, which U-082's lock test has shown on Robolectric, and U-082's fixture. The simulation uses the real text of `Fetcher`, `Prefs`, `Builder`, `Window`, `LateVisibleSmsCursor`, `BulkFetcher`, `BackupCursors`, of the changed functions of `BW` and `RW`, of the provider double and of the tests; Android's `MatrixCursor` and `MergeCursor` come from an old platform jar; the worker's loop, the converter, the content resolver and the preferences' storage are stand-ins.
+2. The set of M-L8a (and that M-L21 and M-L25 still give the words U-070 recorded; six others did in U-082), which the build therefore checks first among the re-runs: the stand-in converter does not treat an SMS row as an MMS as the real one does. Shown instead: the mutation has the same effect on the start and on the fixed text (S8).
+3. The missed lines at the end; the numbers of lines are measured (S39).
+4. (Settled by A7: those stories are built; the start state was read at `1c35323b`.) Open instead: that no existing test is affected (5.2) is reading and a model until the suite run of I3. The model figures of 2.5 were not run again.
 5. That WorkManager runs all workers in the app's process (L4), and how long the lock is waited for on a phone.
 6. The statements on the cursor's count (section 10) are read in the source, not observed.
 
@@ -2486,14 +3054,21 @@ Run in Git Bash on this machine, in the planner's scratch folder outside the rep
 | Other approved requirements and designs | `sdlc/artifacts/requirements/`, `sdlc/artifacts/design/` | Searched for the look-back and for `type: standard`; not read in full |
 | Production code at HEAD | `Fetcher`, `Prefs`, `Builder`, `Window`, `LateVisibleSmsCursor.java`, `BulkFetcher.java`, `BackupCursors.java`, `mail/DataType.java`, `mail/ConversionResult.java` (full); `BW`, `RW`, `mail/MessageConverter.java`, `mail/HeaderGenerator.java`, `mail/transport/K9MailTransport.java`, `MailTransport.java`, `preferences/Preferences.java` (parts) | Sections 1 to 3 |
 | Tests at HEAD | `LateVisibleSmsFixtures.kt`, `LateVisibleSmsOverlapAndGuardsTest.kt`, `SmsBinaryColumnTest.kt`, `SmsBinaryColumnFixtures.kt`, `WorkerLogs.kt` (full); `LateVisibleSmsBackupTest.kt`, `LateVisibleSmsSkipResetRestoreTest.kt`, `RestoreWorkerCheckpointTest.kt`, `RestoreWorkerIntegrationTest.kt`, `BackupWorkerWatermarkTest.kt` (parts) | Fixtures, P-1, L9 |
+| **For Amendment A7:** plan U-082 (Amendments A1 to A4, sections 3.3, 4, 5.3, 7, 10, 10a), its `implementation-log.md`, `review-code.md`, `qa-results.md`, `contract-verification.md`; `review-security.md` by search; U-083's `review-code.md` and `qa-results.md` by search | `sdlc/artifacts/build/sprints/sprint-025/U-082/`, `U-083/` | Rules, tools, hand-overs, F-1, B-1, Q-2, H-1, H-2 |
+| Decision appendix, Records 66 to 69 | as above | In full |
+| Stories U-085, U-086 | `sdlc/artifacts/stories/` | U-085 in full; U-086 from its scope to its notes |
+| REQ-MODERNIZATION-020; DES-MODERNIZATION-014 at `1c35323b` | as above | Every passage the change record touches |
+| At `1c35323b`: `Fetcher`, `Prefs` (from the look-back on), `SmsProviderFaults.kt`, `SmsProviderFaultsTest.kt`, `UpgradeSeedLockTest.kt`, `LateVisibleSmsFixtures.kt`, `LateVisibleSmsOverlapAndGuardsTest.kt`; the other test classes of 5.2 by search and in parts | `app/` | Start state, 5.2, the two new tests |
 | SDK sources, API 36 | `AbstractCursor`, `BulkCursorToCursorAdaptor`, `CursorToBulkCursorAdaptor`, `SQLiteCursor` (parts) | 2.5, section 10 |
 
 ## Verdict
 
 **PASS.** The story can be built as planned. Each of the ten defects in the table of interleavings, the stall of item 10 and the false log line has a test that fails on the predicted start text for the stated reason; all pass on the fixed text. Every injection is detected with exactly the planned set in the simulation, except that M-L8a could only be shown by comparison. What the new text loses that today's keeps is stated exactly in four kinds (2.5). **Ruling 150 (a) holds if no upload ends early and no SMS becomes visible after a backup has asked.**
 **Before the build the owner has seen the text of 10.4 (SC-10 and SC-11 are confirmed by ruling 162, subject to the last re-check).** Open until the build: the tests have not run on Robolectric (D6, D7).
+**Amendment A7** finds the start state as predicted at `1c35323b` and changes no production edit. It brings the start checks, rules, sessions, tools and claims to the present standard, adds the test U-082's QA asked for and one for the only claim without a proof, and runs the whole suite before the injections. By reading no existing test is affected. SC-12 and SC-13 are accepted by ruling 174; SC-14 is on the owner's list.
+**Amendment A8** takes the findings of the plan review of A7. It is wording only: no file text of the build and no count has changed. No condition for the build is open.
 
-**What the gate must re-check.** Text only; no edit, embedded file or blob has changed since A3. *Plan review:* the corrected statement of A6 and "Equal dates" in 2.5; T1 and T2 in the table of fixed cases, T1's kinds above all; the new sentence in 2.3; the owner's text and the note in 10.4; the additions to 10.6.
+**What changed since the plan review of A7:** the texts named in A8's table, above all the edits C-6 and C-9 of 10.2, claim C8 and the owner's text of 10.4.
 
 ## Phase Completion Report
 ---
@@ -2504,5 +3079,5 @@ artifact_path: "sdlc/artifacts/build/sprints/sprint-025/U-084/plan.md"
 story_status: "in-progress"
 current_build_phase: "planning"
 errors: []
-notes: "Amendment A6 (rulings 153, 157, 162): text only, no blob changed. 32 edits in seven production files, 20 tests (16 red, 4 guards), 18 injections, 8 re-runs, 31 Gradle runs, two sessions split after M-G9. Four kinds A to D stand. B-7: without a restore an SMS is lost only if it became visible late, or if another backup uploads an SMS with exactly the same date while a backup chooses, the latter only with a limit or if an upload ends early (178 of 178 lost SMS; 0 of 331,497 orders outside). Plan and code agree that above the raise means a later date. Nothing was run with Gradle."
+notes: "Amendment A8 after the plan review of A7 (PASS); ruling 174 accepts SC-12 and SC-13. Wording only: test file, both tools, 28 injections and seven end blobs unchanged. 22 tests (17 red, 5 guards), 20 injections, 8 re-runs, 33 Gradle runs (4 and 29), 1017 tests at the end. Corrected: design edits C-6 and C-9, claims C8 and C11, the advice to the owner. Document corrections: ten in the design, two in the requirement. Nothing was run with Gradle."
 ---

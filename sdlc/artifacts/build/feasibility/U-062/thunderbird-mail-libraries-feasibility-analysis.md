@@ -3346,3 +3346,21 @@ Recorder: Orchestrator.
 Ruling in this record: 173.
 
 Recorder: Orchestrator.
+
+### Record 70 — 2026-12-24 (story U-084: the plan brought up to date before the build; ruling 174)
+
+**Why.** U-084's plan (a restore or a Reset that overlaps a backup no longer loses a late SMS, lowers the SMS watermark or selects a row twice) had six amendments, the last on 2026-12-23, before stories U-081, U-083 and U-082 were closed. All seven of its production start blobs are met at the commit that closes U-082, so the design and the edits stand. It lacked what the last two stories showed to be needed before a build: a search for existing tests the change turns red (Record 69), the runtime claims each with a probe (Record 67), and the newer session rules.
+
+**Amendment A7 (the planner).** No production edit and none of the 20 planned tests or 26 injection runs changed. Added: a run of the whole suite on the complete change before any injection; the regression set brought up to date; two tests, one that U-082's QA made binding (a cursor closed on one narrow order of failures) and one for a claim that had no proof (a backup's look at the known entries waits for a write in progress: without that lock every other planned test would pass). **The plan's checking tool had the blind spot of U-082's tool in every mode:** it judged only the story's own classes; it now judges every class that ran, the reason of each failure and Gradle's exit code. Eleven runtime claims are listed with their probes; none uses an "unverifiable" reason. The figure the story quotes to the owner (1,139,417 cases) is named for what it is: a model run by the planner outside the build, not a test result.
+
+**Ruling 174 (orchestrator):** SC-12 (the added lock test, its injection and its Gradle run) and SC-13 (in the merged document corrections a failed query is excluded by a new condition of design D14's stop rule instead of being listed as a reason) are accepted. SC-14 (a restore beside a running automatic backup that nothing on the screen shows has no story) stays on the owner's list, to be decided with story U-086.
+
+**One plan review on the amendment: PASS,** no blocker; it replayed the tools in a scratch clone without a mismatch (the seven end blobs, all 28 injected states, the document corrections in both orders) and found both new tests sound. Three "should", all wording: two sentences of the planned design corrections contradicted the code (a log line the design would read as "an SMS query failed" is also written for MMS and call-log queries; a forward SMS query that returns no cursor writes no line at all); one runtime claim said more than its test shows; the advice to the owner left out that a restore beside an unseen backup can also cost an SMS, and that the screen cannot show what a backup did (BUG-045). Amendment A8 takes them; no file of the build changed by it.
+
+**The plan now:** 22 tests (17 fail first), 20 injections and eight re-runs of story U-070's, 33 Gradle runs in two sessions, 1017 tests expected at the end (995 at the start). After the commit one change record carries twelve document corrections (ten in design D14, two notes in REQ-MODERNIZATION-020), U-082's two among them.
+
+**Not verified before the build:** none of the 22 tests has run on Robolectric.
+
+Ruling in this record: 174.
+
+Recorder: Orchestrator.
