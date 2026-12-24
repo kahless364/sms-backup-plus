@@ -3563,3 +3563,15 @@ Recorder: Orchestrator.
 Rulings in this record: 186 and 187.
 
 Recorder: Orchestrator.
+
+### Record 81 — 2026-12-24 (sprint 025, plan Revision 6: BUG-045 placed)
+
+By the product owner's decision PO-Q ("Right after U-086"), bug record BUG-045 (after a finished backup the screen always says "There were no items to backup") is a work item of its own in sprint 025: **wave 14**, built through the story pipeline against the record's own criteria (AC-1 to AC-7, IC-1), without a story written from it, because the record already holds the criteria, the code lines and the device observation. U-085 moves to wave 15 and U-073 to wave 16. Sixteen work items in sixteen waves, strictly serial; thirteen are done. The bug record moved into the sprint's folder and is `planned`; its text is unchanged.
+
+For its planner, from the Sprint Manager's reading at `4ba54bdb`: the mapping the record names in `MainViewModel.kt` is where it was (`:245-248`); `StatusPreference.finishedBackup` moved to `:344`; the worker's result data is now at `BackupWorker.kt:419-430`; since U-083 and U-086 the worker also returns a success without data where an automatic run ends because auto backup is off, which is the record's AC-4. Its device criterion AC-6 allows "not run" with the reason; the virtual device's storage is still as Record 80 says.
+
+Not placed: BUG-049 (the owner says when), the later story on the screen (PO-P), a small story for BUG-035 item 2, and the other open bug records.
+
+No ruling in this record.
+
+Recorder: Orchestrator.

@@ -1,6 +1,6 @@
 ---
 type: bug
-status: ready
+status: planned
 artifact_type: bug
 severity: medium
 priority: medium
@@ -20,7 +20,7 @@ id: BUG-045
 title: After a finished backup the screen always says "There were no items to backup", also when items were uploaded
 domain: build
 origin: code-review
-updated_at: '2026-12-24T02:18:05.756Z'
+updated_at: '2026-12-24T19:01:57.961Z'
 ---
 
 # BUG-045: After a Finished Backup the Screen Always Says "There were no items to backup", Also When Items Were Uploaded

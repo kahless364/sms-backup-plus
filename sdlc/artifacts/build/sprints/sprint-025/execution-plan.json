@@ -281,6 +281,27 @@
         "parallel_group": "wave-13"
       },
       {
+        "step_id": "BUG-045",
+        "agent": "story-build-manager",
+        "agent_model": null,
+        "expected_artifacts": [
+          "sdlc/artifacts/build/sprints/sprint-025/BUG-045/plan.md",
+          "sdlc/artifacts/build/sprints/sprint-025/BUG-045/implementation-log.md",
+          "sdlc/artifacts/build/sprints/sprint-025/BUG-045/review-code.md",
+          "sdlc/artifacts/build/sprints/sprint-025/BUG-045/review-security.md",
+          "sdlc/artifacts/build/sprints/sprint-025/BUG-045/qa-results.md"
+        ],
+        "gate": {
+          "name": "wave-gate",
+          "verdict_type": "audit_gate",
+          "max_iterations": 1
+        },
+        "enabled": true,
+        "skip_reason": null,
+        "depends_on": ["U-086"],
+        "parallel_group": "wave-14"
+      },
+      {
         "step_id": "U-085",
         "agent": "story-build-manager",
         "agent_model": null,
@@ -298,8 +319,8 @@
         },
         "enabled": true,
         "skip_reason": null,
-        "depends_on": ["U-086"],
-        "parallel_group": "wave-14"
+        "depends_on": ["BUG-045"],
+        "parallel_group": "wave-15"
       },
       {
         "step_id": "U-073",
@@ -320,7 +341,7 @@
         "enabled": true,
         "skip_reason": null,
         "depends_on": ["U-085"],
-        "parallel_group": "wave-15"
+        "parallel_group": "wave-16"
       }
     ],
     "checkpoints": [
@@ -469,7 +490,7 @@
       },
       {
         "checkpoint_id": "wave-14-complete",
-        "after_steps": ["U-085"],
+        "after_steps": ["BUG-045"],
         "gates": [
           {
             "gate_id": "wave-14-gate",
@@ -480,10 +501,21 @@
       },
       {
         "checkpoint_id": "wave-15-complete",
-        "after_steps": ["U-073"],
+        "after_steps": ["U-085"],
         "gates": [
           {
             "gate_id": "wave-15-gate",
+            "agent": "deterministic",
+            "severity": "blocking"
+          }
+        ]
+      },
+      {
+        "checkpoint_id": "wave-16-complete",
+        "after_steps": ["U-073"],
+        "gates": [
+          {
+            "gate_id": "wave-16-gate",
             "agent": "deterministic",
             "severity": "blocking"
           }
@@ -498,9 +530,9 @@
     "metadata": {
       "created_by": "sprint-manager",
       "created_at": "2026-11-21T12:00:00Z",
-      "context_summary": "Sprint sprint-025 with 15 stories across 15 waves (strictly serial); starts after sprint 024 (including U-080, wave 5) is completed",
-      "plan_revision": 5,
-      "re_consultation_reason": "Revision 2, 2026-11-21: U-076, U-077 and U-078 inserted as waves 4 to 6 before U-073 (ruling 75, Record 23); U-073 moved from wave 4 to wave 7 and now depends on U-078; entries of U-074, U-071 and U-072 unchanged; Revision 3, 2026-12-22: U-079 (early fix for item 1 of BUG-031, ruling 92) inserted as wave 2 after U-074, U-071 now depends on U-079, later stories renumbered by one wave; Revision 4, 2026-12-22: U-081 (fix for BUG-030), U-083 (auto backup off cancels waiting backups), U-082 and U-084 (BUG-031, two parts) inserted as waves 8 to 11 after U-078 (ruling 119); U-073 moved from wave 8 to wave 12 and now depends on U-084; Revision 5, 2026-12-24: U-087 (the Hilt component back in its fast-init form, BUG-037), U-086 (backups wait for one another, ruling 157) and U-085 (BUG-031, third part, ruling 139) inserted as waves 12 to 14 after U-084; U-073 moved from wave 12 to wave 15 and now depends on U-085",
+      "context_summary": "Sprint sprint-025 with 16 work items (15 stories and BUG-045) across 16 waves (strictly serial); starts after sprint 024 (including U-080, wave 5) is completed",
+      "plan_revision": 6,
+      "re_consultation_reason": "Revision 2, 2026-11-21: U-076, U-077 and U-078 inserted as waves 4 to 6 before U-073 (ruling 75, Record 23); U-073 moved from wave 4 to wave 7 and now depends on U-078; entries of U-074, U-071 and U-072 unchanged; Revision 3, 2026-12-22: U-079 (early fix for item 1 of BUG-031, ruling 92) inserted as wave 2 after U-074, U-071 now depends on U-079, later stories renumbered by one wave; Revision 4, 2026-12-22: U-081 (fix for BUG-030), U-083 (auto backup off cancels waiting backups), U-082 and U-084 (BUG-031, two parts) inserted as waves 8 to 11 after U-078 (ruling 119); U-073 moved from wave 8 to wave 12 and now depends on U-084; Revision 5, 2026-12-24: U-087 (the Hilt component back in its fast-init form, BUG-037), U-086 (backups wait for one another, ruling 157) and U-085 (BUG-031, third part, ruling 139) inserted as waves 12 to 14 after U-084; U-073 moved from wave 12 to wave 15 and now depends on U-085; Revision 6, 2026-12-24: BUG-045 (a finished backup always shows that there was nothing to back up; the product owner's decision PO-Q) inserted as wave 14 after U-086; U-085 moved from wave 14 to wave 15 and now depends on BUG-045; U-073 moved from wave 15 to wave 16",
       "file_overlap_flags": []
     }
   }
