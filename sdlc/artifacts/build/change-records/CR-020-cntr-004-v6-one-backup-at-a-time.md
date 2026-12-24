@@ -1923,7 +1923,7 @@ The script of the section "Applier's check", taken out of this record after its 
 |--------|------|--------|-------|--------|
 | the commit that adds this record (its message names CR-020) | 2026-12-24 | `sdlc/modernization-plan` | this record, the seven documents, the decision appendix (Record 78) | Orchestrator |
 
-**Open after this commit:** the close-out edits Z-1 to Z-8, applied by the orchestrator when story U-086 closes, in a documents commit after that story's end commit.
+**The close-out edits Z-1 to Z-8 are applied (2026-12-24, after story U-086's end commit `4f1d4fae`).** The conditions were read on that commit: `git grep -n "BackupTurn" 4f1d4fae -- app/src/main` shows the declaration (`service/BackupTurn.kt:35`) and one use (`service/BackupWorker.kt:154`); `git diff --name-only e4200ee4 4f1d4fae` prints nothing for `scheduler`, `service/RestoreWorker.kt` and `worker`; `git grep -c "WAITING_BACKUP" 4f1d4fae -- app/src/main` names `SmsSyncState.java`, `State.java`, `MainViewModel.kt`, `StatusPreference.java` and the worker; story U-086's AC-1 to AC-9 and IC-1, IC-2 pass in its end gate and in QA's own gate run (`sdlc/artifacts/build/sprints/sprint-025/U-086/qa-results.md`). The script, run from a folder outside the repository: `closeout` printed `mode closeout texts 72 close-out 8 bad 0`; `close` printed `written: 3 documents` and `mode close texts 72 close-out 8 bad 0`. `git hash-object` of the three documents gives the blobs of the table "After the close-out edits" in both forms (CNTR-004 `dfdcd6ce…` and, with `--no-filters`, `64e13bf9…`; CNTR-006 `63277172…` and `396e716e…`; REQ-020 `6a9845ce…`). CNTR-004 holds neither "K-5" nor "Code not yet at v6" any more; both contracts are still `approved`. Committed with the close of story U-086 (the commit names CR-020). **Nothing of this record is open.** One sentence of Rule 9 stays to be corrected by a later change record: its "Accepted limit" does not say that a blocked read has no total time limit (bug record BUG-049, AC-5).
 
 ---
 
@@ -1931,5 +1931,5 @@ The script of the section "Applier's check", taken out of this record after its 
 
 - **Root Cause Category:** A decided behaviour (ruling 157; the product owner's decisions of 2026-12-24) that the approved contracts did not yet allow: a contract change ahead of the story that builds it
 - **Prevention Recommendation:** When a contract gives each kind of work its own name, it also says whether two kinds may work at the same time.
-- **Closed By:** Orchestrator (the record is implemented; its close-out edits stay open until story U-086 closes)
+- **Closed By:** Orchestrator (the record is implemented; its close-out edits were applied on 2026-12-24 when story U-086 closed)
 - **Date Closed:** 2026-12-24

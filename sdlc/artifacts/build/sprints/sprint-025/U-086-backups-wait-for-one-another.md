@@ -1,6 +1,6 @@
 ---
 type: story
-status: in-progress
+status: done
 sprint: '025'
 artifact_type: user-story
 priority: medium
@@ -42,7 +42,9 @@ title: Backups wait for one another, so that two backups never read, choose and 
 pipeline: ''
 domain: modernization
 requirement_source: bug:BUG-032
-updated_at: '2026-12-24T15:48:08.574Z'
+updated_at: '2026-12-24T18:58:31.895Z'
+resolution: done
+updated_date: 2026-12-24
 ---
 
 # U-086: Backups Wait for One Another, So That Two Backups Never Read, Choose and Upload at the Same Time
@@ -372,14 +374,30 @@ Checked and unchanged (contract verification of U-084, re-check of A5, section 3
 - **Planned size:** one new production file (`service/BackupTurn.kt`: one lock for the process), edits of `BackupWorker.kt` and of five files for the screen and its string, one sentence in `README.md`; 32 new tests in three new files (20 fail first, 12 guards); five places in four existing tests rewritten as this story's table says; 22 failure injections and seven re-runs of injections of stories U-082 and U-084; 34 Gradle runs in two sessions (4 and 30); 1017 tests at the start, 1049 at the end.
 - **Ruling 184: the plan's scope concerns SC-1 to SC-9 are accepted as the planner recommends.** Two labels differ from this story's (AC-2 (a) has a guard and a red test; AC-7 is red); six injections beyond the fifteen; the README sentence; a second start of a manual backup shows "Calculating…" once more; the screen tests have a class of their own; the device check is done once, as optional evidence. **Not taken in this story:** the test of the settings switch that story U-083 handed over (to the later story on what the screen shows, PO-P; noted in BUG-039), BUG-035 item 2 (a small story after U-085), and story U-084's two test gaps (to story U-085).
 - **Ruling 185:** a test that the second fetch and upload after a refused login stand inside the turn is added; it also fails under injection M-13, whose cell in AC-11's table ("no other test fails") is read as the least that must fail.
-- **Read in the libraries by the gates, not assumed:** the lock serves waiters in order of arrival and a newcomer cannot overtake; a cancel that races with the hand-over passes the lock on; WorkManager keeps a worker's progress across a stop, so every start of a manual run publishes its first ordinary state before anything else.
+- **Read in the libraries by the gates, not assumed:** the lock serves waiters in order of arrival and a newcomer cannot overtake; a cancel that races with the hand-over passes the lock on; WorkManager keeps a worker's progress across a stop, so a manual run that has waited, and every start after the first of a manual run, publishes `CALC` before anything else (corrected at the close: the first start of a run that does not wait publishes nothing before its login, as before this story; code review, O-5).
 - **Stated limits found by the gates (no code change; for the later story on the screen, PO-P):** if the screen is closed while a manual backup waits and the process lives on, the row shows the waiting state after reopening until the process ends; from the row nothing can be started meanwhile ("Stop" then cancels nothing, Restore stays disabled). The same happens today with a running backup's state; a wait makes it more likely. After a rotation during the first states of a run the button's label and the Restore button are as for an idle row until the next state arrives; the button still cancels.
 - **Met by reading and not tested** (the log says so): a broadcast that replaces a waiting broadcast, as one sequence.
 - **Not verified before the build:** none of the 32 new or the rewritten tests has run on Robolectric. The test most likely to surprise is the one that drives a waiting manual backup through WorkManager's real threads and the bound status row. A test that does not behave as planned stops the build; no test is adjusted.
 - **For story U-085** (it receives `LateVisibleSmsOverlapAndGuardsTest.kt`): the comment above that class still says its two overlap tests run "on one thread"; since this story the first backup of one of them has a thread of its own (plan review, N-1).
 
+**Orchestrator note, 2026-12-24 (story closed; rulings 186 and 187; decision appendix, Record 80).**
+
+- **Built as planned, in three developer sessions.** Code commit `4f1d4fae`: one new production file (`service/BackupTurn.kt`), edits of `BackupWorker.kt` and of five files for the screen and its string, one sentence in `README.md`; 32 new tests in three new files; five places in four existing tests rewritten. 1049 tests, 0 failures, 2 skipped (1017 at the start). 34 failure-injection runs (25 injections, seven re-runs of injections of stories U-082 and U-084, two repeated after Amendment A2), all `detected` with exactly their planned sets. 41 Gradle runs by the developer, one by QA; no repeat.
+- **Ruling 186: the code review's one "Should" was closed before the close, in the tests only (plan Amendment A2, session 3).** A turn that was not given back on the path "an automatic run waited and finds auto backup off" would have passed every test, because the test fixture freed the turn silently. Now both tests of that path end with a backup that must be served, and the fixture fails a passing test if it had to free the turn by force (32 tests use it). The whole suite stayed green with the stricter fixture, and the lines that take the turn away were never executed in the end gate. The amendment had no plan gate of its own; the code review's second pass and QA read it.
+- **Ruling 187: package `preferences` reads 481 or 476 covered lines of 574 from this story on** (476 when the five timing-dependent lines of `CredentialMigrationGate.java` are missed; BUG-039, item 3). The five lines more than before are `Preferences.getMostRecentSyncedDate()` (four, through the status row the new screen tests bind) and `Preferences.java:205` (through `autoBackupOn_regularScheduleNever_backsUp`). Package `activity`: 295 or 294 of 1016 here, with the ten ruled lines of BUG-039, item 4, as before.
+- **The device check (plan section 9a; optional evidence) was not run:** the virtual device had too little free storage to install the build (`evidence/device-check.txt`). Freeing storage on the device is the owner's. Nobody has seen the waiting state on a screen; the unit tests bind the status row and read its texts, buttons, icon and progress bar. AC-12's device line is "not run", as the criterion says.
+- **This story's limit 1 is worded too favourably, and a bug record follows from it: BUG-049 (medium).** The limit says a blocked read ends after 120 s; that holds for each single read from the socket, not for a server command (fact F-12 says "for each read", correctly). A run whose thread is blocked in the mail library keeps the turn when it is cancelled, so every later backup waits until the app's process ends; before this story a new start ran beside the hung one. Nothing is lost; automatic backups are silently late. The owner's remedy until BUG-049 is fixed: force-stop the app, open it and back up. The corrected wording of this limit and of the contract's "Accepted limit" comes with BUG-049's change record (its AC-5).
+- **Hand-overs done at this close:** the contract's close-out edits Z-1 to Z-8 of change record CR-020 are applied (hand-overs 1 and 5 above); BUG-032 item 2 is answered and item 3 has an addendum; BUG-035 item 1 has an addendum; BUG-039 has the coverage figures and the test of the settings switch that this story did not take; story U-085 has the comments, the test name and the time limit for older tests; story U-073 has what must be read again when the coroutine and WorkManager libraries are raised. For the later story on what the screen shows (PO-P): the list in the decision appendix, Record 80.
+- **Hand-over 2 above, read at the close:** DES-MODERNIZATION-005's rows on Rule 4b and Rule 9 name no tests (contract verification, point 8), so no text follows a test name; DES-MODERNIZATION-014 holds nothing on overlapping backups.
+- **Not verified by anyone:** anything on a device, among it what Android and WorkManager do to a waiting run on a stop; the lock's fairness beyond the orders the tests force (read in the library's class files by two gates and the code review).
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
+
+- **Plan gates** (`U-086/plan-review.md`, `contract-verification.md`, `expert-depth-check.md`): contract verification PASS; depth check PASS with recommendations; plan review FAIL at iteration 1 on one Blocker in a rewritten test (its busy backup was an automatic type while auto backup is off by default in that class), PASS at iteration 2 on Amendment A1. No fault found in the production design.
+- **Code review** (`U-086/review-code.md`, two passes): PASS both times. Pass 1: one "Should" (S-1: a turn not given back on the switch-off path would pass every test) and one "Could" on the waiting row (C-1), both closed by Amendment A2 and confirmed at pass 2. Open and handed over: C-2, O-1, O-2 (story U-085). The lock is given back on every way out; five ways out are taken by no test with the fixture and leave through the same `finally`.
+- **Security review** (`U-086/review-security.md`): PASS; no Critical or High. S-1 (Medium): a hung network call keeps the turn until the process ends: BUG-049. S-2 (Low, accepted): broadcasts can delay but not stop the owner's backups; each joins the end of the line. S-3 (Low): BUG-035, item 1. S-4 (Low): a waiting state that stays on a reopened screen: the later story on the screen (PO-P). I-1: BUG-032, item 3.
+- **QA** (`U-086/qa-results.md`): PASS; 16 of 16 criteria; its own gate run green (1049 tests, 0 failures, 2 skipped); five injections applied to a copy and compared with the log; AC-12's device line "not run".
 
 ## Notes
 

@@ -187,7 +187,6 @@ The other eleven constants keep their meaning.
   `com.zegoggles.smssync.BACKUP` broadcast started, has no state here, neither while it works nor while
   it waits; `isRunning()` says nothing about it. This is as before. That the screen shows when any backup runs, and blocks a restore meanwhile, is a later story
   (the product owner's decision PO-P) and not part of this amendment.
-- **Not yet in the code, until story U-086 (CR-020).** `SmsSyncState` has the eleven other constants, `isRunning()` does not know this one, and a waiting backup does not exist.
 
 ### Type: SyncEvent (sealed hierarchy — one-shot transient events)
 

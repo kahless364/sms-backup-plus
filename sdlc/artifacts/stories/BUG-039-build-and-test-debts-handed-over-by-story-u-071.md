@@ -239,6 +239,12 @@ Items 1, 2, 6 and 9 are older than U-071 or follow from the versions as they are
 - **No unit test creates a worker through `HiltWorkerFactory`:** the tests build workers through test factories. That the app's `Configuration.Provider` and the generated worker map produce the three workers is shown only on a device (last on 2026-12-24, U-087's device step).
 - **The laziness of the Java compile block in `app/build.gradle` is guarded by a comment only** (ruling 178): any other build line that configures `JavaCompile` tasks, or a supertype of them, eagerly loses Hilt's fast-init option again without a sign. A build check that counts `SwitchingProvider` in the generated component would tie the build to a generated name; not decided.
 
+**Added by the orchestrator on 2026-12-24 (story U-086 closed, commit `4f1d4fae`; rulings 184 and 187):**
+
+- **To item 3:** package `preferences` now reads **481 or 476** covered lines of 574 (it was 476 or 471): U-086's tests reach `Preferences.getMostRecentSyncedDate()` (four lines) and `Preferences.java:205`. The five timing-dependent lines of `CredentialMigrationGate.java` are unchanged; 476 no longer means "as before", it means those five were missed.
+- **To item 4:** package `activity` reads 295 or 294 of 1016 after U-086 (the developer's end gate 295, QA's run 294); the ten ruled lines are as before.
+- **A test not written:** story U-083 handed over a test of the settings switch (auto backup switched off on the settings screen cancels the waiting automatic backups, driven through the screen and not through the handler). U-086 did not take it (ruling 184, SC-6). It belongs to the later story on what the screen shows (the owner's decision PO-P); until that story exists it is recorded here.
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
 

@@ -3531,3 +3531,35 @@ Recorder: Orchestrator.
 Rulings in this record: 184 and 185.
 
 Recorder: Orchestrator.
+
+### Record 80 — 2026-12-24 (story U-086 closed: backups wait for one another; rulings 186 and 187; BUG-049 raised; CR-020's close-out edits applied)
+
+**Story U-086 is built and closed** (code commit `4f1d4fae`). One lock for the process stands around the work of a backup run of the types `INCOMING`, `REGULAR`, `BROADCAST_INTENT` and `MANUAL`: a second backup waits, in order of arrival, and then runs; the wait is cancellable; Skip and a restore stay outside. An automatic backup whose turn comes while auto backup is off ends without reading or connecting. A manual backup that has to wait publishes a waiting state, which the main screen shows as "Working", "Waiting for another backup to finish…", with the button "Stop" and a disabled Restore button (the owner's decision PO-N). 1049 tests, 0 failures, 2 skipped (1017 before).
+
+**How it was shown.** 20 of the 32 new tests and one rewritten test failed against the old code because the second backup ran beside the busy one or the waiting state did not exist; 12 are guards. 34 failure-injection runs, each caught by exactly the tests planned for it. Two injections make a run hang on purpose; both ended as named failures on the tests' own ten-second limits. QA: 16 of 16 criteria, with a gate run of its own.
+
+**Ruling 186 (orchestrator): the code review's one "Should" was closed before the close.** A turn that was not given back on one early way out (an automatic run that waited and finds auto backup off) would have passed every test, because the test fixture freed the turn silently afterwards. The code was right; the tests could not have told. Plan Amendment A2 and a third developer session changed tests only: the two tests of that path end with a backup that must be served, and the fixture now fails a passing test if it had to free the turn by force. The suite stayed green with that, which is itself evidence that no way out keeps the turn. The amendment had no plan gate of its own; the code review's second pass and QA read it.
+
+**Ruling 187 (orchestrator): the coverage figure of package `preferences` is 481 or 476 of 574 from here on** (476 when the five timing-dependent lines are missed; BUG-039, item 3). The developer could explain four of the five new lines; the code review found the fifth.
+
+**BUG-049 raised (medium), from the security review:** a backup whose thread is blocked in a network call keeps the turn when it is cancelled, so every later backup waits until the app's process ends. Before U-086 a new start ran beside the hung one and the app recovered by itself. Nothing is lost; automatic backups are silently late, and after "Stop" the next manual backup shows the waiting state. The story had this as an accepted limit (ruling 182), but worded it too favourably: the mail library's 120 seconds bound each single read, not a server command. Proposed cure: close the connection when a run is cancelled, and a total time limit per command. The owner's remedy until then: force-stop the app, open it, back up. **When it is fixed is the owner's to say.**
+
+**The device check was not run.** The virtual device `Pixel_9_Pro` had about 5 % of its storage free and refused the install (`INSTALL_FAILED_INSUFFICIENT_STORAGE`); other install sessions on it, not of this app, had failed the same way. Freeing storage there is the owner's; the app on the device was left as it was. Nobody has seen the waiting state on a screen.
+
+**CR-020's close-out edits Z-1 to Z-8 are applied**, after their conditions were read on the end commit: the scheduler contract's list of open code is gone, the screen-state contract's marker is gone, and the requirement's note no longer names two backups at the same time. The three documents have the blobs the record states.
+
+**For the later story on what the screen shows (the owner's decision PO-P), collected here:**
+1. The screen shows any running backup, not only a manual one, and Restore cannot start until it has finished (PO-P itself; BUG-032, item 4).
+2. A waiting or running state that stays on a reopened screen while the process lives: "Stop" then cancels nothing and Restore stays disabled until the process ends (U-086's stated limit; depth check S-3; security review S-4). "Stop" should cancel the manual work even when no observer is alive.
+3. After a rotation during the first states of a run, the button's label and the Restore button are as for an idle row until the next state arrives (plan review F-5).
+4. The test of the settings switch that story U-083 handed over (recorded in BUG-039 until this story exists).
+5. The waiting row's colour is not asserted by a test (every colour reads as 0 in the tests' set-up).
+6. BUG-045 (a finished backup always says there was nothing to back up) is fixed before, on its own (PO-Q).
+
+**Open for the owner after this record (none blocks the work in hand):** when BUG-049 is fixed; storage on the virtual device, if a device check is wanted (for this story's waiting state, or for BUG-045's fix); and the earlier open points (BUG-046 Q-1 to Q-3; story U-085's SC-4 and SC-5; the questions in BUG-040 to BUG-044).
+
+**Agents' conduct:** nothing to report beyond Record 79 (the planner's one call of external `diff`). A compiled Python cache with an old tool version lay among the evidence tools; the code review saw it and it was deleted before the commit.
+
+Rulings in this record: 186 and 187.
+
+Recorder: Orchestrator.

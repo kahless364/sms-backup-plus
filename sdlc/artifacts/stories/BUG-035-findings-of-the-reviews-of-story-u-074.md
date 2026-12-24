@@ -134,6 +134,8 @@ Not done. Item 1's extra is older than this engagement; item 2's retry path was 
 
 **Added by the orchestrator on 2026-12-23 (security review of story U-081, finding S-4), to item 1:** nothing limits how often another app can start a backup through the main screen's extra (or through the broadcast, when the third-party-integration setting is on; see BUG-032 item 1). Each start connects to the mail server and sends the login. Story U-081 makes this neither easier nor harder.
 
+**Added by the orchestrator on 2026-12-24 (security review of story U-086, finding S-3), to item 1:** since U-086 a manual backup can wait for its turn, and a further request for a manual backup replaces the waiting one, which then joins the end of the line. Another app that starts manual backups through the main screen (this item) can so keep the owner's manual backup at the end of the line for as long as other backups keep arriving. It needs no "3rd party integration" setting, it is visible (the app comes to the front), and a replaced waiting backup has uploaded nothing, so nothing is lost. One more reason for this item's cure; no new record.
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
 
