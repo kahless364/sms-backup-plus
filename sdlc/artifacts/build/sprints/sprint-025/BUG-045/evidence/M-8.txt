@@ -1,0 +1,20 @@
+exit=1
+ok  passed backupOfOneSms_saysOneItem
+ok  passed restoreOfTwoSms_saysTwoItems
+ok  passed backupThatStopsAtTheLimit_saysSo
+ok  passed backupOfTwoSms_showsOneOfTwo_thenTwoItems
+ok  passed backupOfNothing_saysNoItems
+ok  failed failedBackup_isStillAnError
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: expected:
+          ERROR 0 of 0: Error, Error during backup/restore:
+          Error
+      but was:
+          ERROR 3 of 0: Error, Error during backup/restore:
+          Errorexpected:
+          ERROR 0 of 0: Error, Error during backup/restore:
+          Error
+ok  passed backupResultWithoutData_saysNoItems
+ok  passed backupResultWithTwoDifferentCounts_showsTheItemsBackedUp
+ok  passed restoreResultWithoutCounts_saysZeroItems
+RESULT run=M-8 cases=9 expected-failures=1 matches
+judge-exit=0

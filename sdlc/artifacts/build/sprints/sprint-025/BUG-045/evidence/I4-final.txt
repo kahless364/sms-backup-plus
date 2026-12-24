@@ -1,0 +1,7 @@
+ok  aaccd8d405c20d1fe622b42e4722df31fcf1f314 app/src/test/java/com/zegoggles/smssync/activity/FinishedRunScreenTest.kt
+ok  b70e0d004e177af6b3167c934e5537b9e0150324 app/src/main/java/com/zegoggles/smssync/activity/MainViewModel.kt
+ M app/src/main/java/com/zegoggles/smssync/activity/MainViewModel.kt
+?? app/src/test/java/com/zegoggles/smssync/activity/FinishedRunScreenTest.kt
+12	4	app/src/main/java/com/zegoggles/smssync/activity/MainViewModel.kt
+1058
+mirrors-end

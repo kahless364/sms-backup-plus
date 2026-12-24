@@ -1,0 +1,12 @@
+exit=0
+ok  passed backupOfOneSms_saysOneItem
+ok  passed restoreOfTwoSms_saysTwoItems
+ok  passed backupThatStopsAtTheLimit_saysSo
+ok  passed backupOfTwoSms_showsOneOfTwo_thenTwoItems
+ok  passed backupOfNothing_saysNoItems
+ok  passed failedBackup_isStillAnError
+ok  passed backupResultWithoutData_saysNoItems
+ok  passed backupResultWithTwoDifferentCounts_showsTheItemsBackedUp
+ok  passed restoreResultWithoutCounts_saysZeroItems
+RESULT run=FIXED cases=9 expected-failures=0 matches
+judge-exit=0

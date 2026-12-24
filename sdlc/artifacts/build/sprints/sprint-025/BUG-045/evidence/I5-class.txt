@@ -1,0 +1,24 @@
+BUILD SUCCESSFUL in 37s
+exit=0
+refusal=none
+ok  passed backupOfOneSms_saysOneItem
+ok  passed restoreOfTwoSms_saysTwoItems
+ok  passed backupThatStopsAtTheLimit_saysSo
+ok  passed backupOfTwoSms_showsOneOfTwo_thenTwoItems
+ok  passed backupOfNothing_saysNoItems
+ok  passed failedBackup_isStillAnError
+ok  passed backupResultWithoutData_saysNoItems
+ok  passed backupResultWithTwoDifferentCounts_showsTheItemsBackedUp
+ok  passed restoreResultWithoutCounts_saysZeroItems
+RESULT run=FIXED cases=9 expected-failures=0 matches
+judge-exit=0
+class 9.008 s, 9 tests
+  6.957 s backupOfOneSms_saysOneItem
+  0.393 s restoreOfTwoSms_saysTwoItems
+  0.18 s backupThatStopsAtTheLimit_saysSo
+  0.17 s backupOfTwoSms_showsOneOfTwo_thenTwoItems
+  0.137 s backupOfNothing_saysNoItems
+  0.096 s failedBackup_isStillAnError
+  0.095 s backupResultWithoutData_saysNoItems
+  0.096 s backupResultWithTwoDifferentCounts_showsTheItemsBackedUp
+  0.115 s restoreResultWithoutCounts_saysZeroItems

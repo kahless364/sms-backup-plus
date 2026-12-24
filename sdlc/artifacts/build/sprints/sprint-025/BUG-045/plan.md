@@ -5,9 +5,9 @@ gate_id: "planning"
 checkpoint: "planning"
 verdict: "PASS"
 agent: "Solution Architect"
-timestamp: "2026-12-24T19:39:40Z"
+timestamp: "2026-12-24T20:09:26Z"
 iteration: 1
-amendment: "A1"   # after the plan gates, 2026-12-24
+amendment: "A2"   # after the code review, 2026-12-24 (A1: after the plan gates)
 base_commit: "8e7edc69"   # HEAD at planning; the code is as at 4f1d4fae
 contracts_verified:
   - CNTR-MODERNIZATION-004
@@ -19,9 +19,45 @@ risks_identified: 5
 
 **The change:** in `activity/MainViewModel.kt` the two "succeeded" branches read their counts from `workInfo.outputData` instead of passing literal zeros: the backup's, and **the restore's, which is wrong in the same way** (AC-7). No other production file changes.
 **The tests:** one new file with 9 tests (1049 becomes **1058**). Five fail first, four are guards. No existing test changes.
-**The work:** one developer session, **12 Gradle runs** (gate, red run, whole suite, 8 injections, gate). The developer commits nothing and decides nothing: what is not expected is a row of section 6.
+**The work:** one developer session, 12 Gradle runs (gate, red run, whole suite, 8 injections, gate): **done.** Then one short session for Amendment A2, 3 runs: **15 in all.** The developer commits nothing and decides nothing: what is not expected is a row of section 6.
 
 Short names: `VM` = `app/src/main/java/com/zegoggles/smssync/activity/MainViewModel.kt`; "row" = the bound `StatusPreference`.
+
+## Amendment A2 (after the code review, 2026-12-24; one short session before the commit)
+
+The build ended as planned and both reviews passed. This amendment changes the test file's wait, sentences of the log and figures of this plan. **No production line changes: `VM` stays at `b70e0d004e177af6b3167c934e5537b9e0150324`.** Session 2 is step I5; the sections below are corrected in place. **I0 to I4 are done and are not run again;** they ran with A1's forms of the test and the tool (blobs in the last table), while F-1 and T-1 now show the new ones. Everything asked for is taken; nothing is declined.
+
+| Finding | Taken | Place |
+|---------|-------|-------|
+| Code review S-1: the 10 s limit is tight on a slow machine | Yes: three times `TURN_LIMIT_MS`, 30 s; `TURN_LIMIT_MS` itself stays | F-1; 4; I5 |
+| C-1: a wait that runs out says nothing | Yes: `waitForTheEnd` asserts that the run has ended | F-1; 4; D3, D13 |
+| S-2: the range of `activity` | Yes: **390 to 420 of 1023**; the 30 lines are right | I4; D9; 10; the tool's `cover end` |
+| S-3: a backup's count is that of its last attempt | Yes, with the retry and the renewed login | 2; 10 |
+| C-2: figures that no evidence file holds | Yes: the log says so, and session 2 saves what it states | 5.0; I5 |
+| O-1, O-2 | One line each, the orchestrator's to carry | 10 |
+| O-3, O-4 (observations) | Nothing was asked | - |
+| Security review | Nothing for this plan; its SR-1 (a refused `APPEND` counted as backed up) becomes a bug record of its own | 10 |
+
+**The recorded results stand for the changed test file.** Read from the test's code: each of the nine tests passes `waitForTheEnd` exactly once (eight through `afterBackup` or `afterRestore`, the held one directly) and reads its text after it. The new assertion stands between the wait and that reading and asks only whether the state is a finished one. So it can fail only where the text read next is not that of a finished state. All recorded texts are:
+
+| Run | Tests that failed, and the state each had read | The new assertion |
+|-----|-----------------------------------------------|-------------------|
+| Red | the four backup tests `FINISHED_BACKUP`, `restoreOfTwoSms_…` `FINISHED_RESTORE` | true in all five |
+| M-1, M-2 | the same four, `FINISHED_BACKUP` | true |
+| M-3; M-4 | `…TwoDifferentCounts…`; `backupResultWithoutData_…`: `FINISHED_BACKUP` | true |
+| M-5, M-6; M-7 | `restoreOfTwoSms_…`; `restoreResultWithoutCounts_…`: `FINISHED_RESTORE` | true |
+| M-8 | `failedBackup_…`: `ERROR`, which counts as finished | true |
+
+The tests that passed had read a finished state too, by their expected texts. So every failing set and every text is as before. A longer limit changes nothing for a run that ends within the old one.
+
+**Therefore run again:** the class alone (the changed file, with its times), **M-1** (the defect itself; it shows on the changed file that a wrong count still reaches the comparison), and the end gate. **Not again:** the red run, which for the backup is M-1's code; M-5, because the restore tests wait through the same function; the other injections, by the table above.
+
+| Item | Before | Now |
+|------|--------|-----|
+| `FinishedRunScreenTest.kt` | `aaccd8d4…` | `058d5e90d46e5d6e30f244afd651e673aeead9fd` |
+| `bug045.py` (new: `retest`, `times`, the range in `cover end`; the injections are unchanged) | `ad2b1dde…` | `3c1a164d44c56b0418b73e2db296d0e1f74a893d` |
+| Tests; injections | 9, 1058; 8 | unchanged; M-1 once more, as `M-1-a2` |
+| Gradle runs; sessions | 12; 1 | **15; 2** |
 
 ## Amendment A1 (after the plan gates, 2026-12-24; before the build)
 
@@ -30,7 +66,7 @@ Plan review, contract verification and depth check: PASS, no blocker, no "must".
 | Finding | Taken | Place |
 |---------|-------|-------|
 | Plan review F-1: the figures of `activity` at I0 | Yes: 285 to 295 of 1016, if every line of `VM` missed beyond the 295 state is one of the ten ruled ones. `bug cover start` prints and judges it | I0; D1, D2 |
-| F-2; depth check S-4: one figure although lines vary | Yes: `bug cover end` lists both files; 30 named lines, range 389 to 419 of 1023, noise inside the set | I4; D9; 10 |
+| F-2; depth check S-4: one figure although lines vary | Yes: `bug cover end` lists both files; 30 named lines, their range (390 to 420 of 1023, corrected in A2), noise inside the set | I4; D9; 10 |
 | F-3: hold a backup at "1 of 2" | **Yes, a ninth test.** It can be made deterministic, by reading (section 4). It takes 14 lines out of the variation | F-1; 4; I4 |
 | F-4: injection M-8 | Yes. Its text has two lines, which Truth prints in another form; the tool knows both forms | T-1; 4 |
 | F-5: the quote for a cancelled restore | Yes | SC-2 |
@@ -93,7 +129,7 @@ Plan review, contract verification and depth check: PASS, no blocker, no "must".
 ### Limits that stay (existing behaviour, stated, not changed)
 
 - **The limit text goes by the number alone.** A backup that uploaded exactly as many items as the limit says "Maximum of N items per backup reached…", also when nothing more was waiting. Conversely the limit counts rows before conversion. Rows that give no message (no address, a person outside the chosen contact group, a call type that is switched off) use up places, so a run cut at the limit can upload far fewer, or none, and then says "Successfully backed up N items." or "There were no items to backup." without the hint. The limit is read when the text is made.
-- **The count is that of the last attempt.** A backup that uploaded some items, lost the connection and was repeated reports only what the repetition uploaded. A backup whose login was renewed part-way (`handleAuthError`) reports only what it uploaded after the renewal, also within one attempt.
+- **A backup's count is that of its last attempt.** `BackupWorker.kt:377` starts it at 0 on each pass. After a lost connection and a retry (`:323-326`), and after a login renewed part-way (`:520-532`, also within one attempt), the items uploaded earlier are missing. Example: 40 of 100 uploaded, the connection lost, the run retried: the screen says 60.
 - **The restore's number is what the last attempt inserted.** A restore that lost its connection still ends as a success (BUG-036), and one that starts from a leftover checkpoint leaves messages out (BUG-040, item 2): the number is then true, but "Successfully restored" is not the whole truth. On Android 10 and later the app is ended about a second after a restore that gives the SMS role back (BUG-040, item 1), so the text may hardly be seen.
 - **If the activity is destroyed before the run ends, the observer goes with it:** the finished state and its count never reach the screen, and the stored state stays "running" while the process lives (read; BUG-040 says so for the restore, and the backup has the same code).
 - **AC-4 is a safety default.** A `MANUAL` run never ends without data (L3, L4), and starting one deletes the older entry. Without data: 0, "There were no items to backup.", nothing throws.
@@ -126,7 +162,7 @@ RestoreState(SmsSyncState.FINISHED_RESTORE,
 
 #### F-1 `app/src/test/java/com/zegoggles/smssync/activity/FinishedRunScreenTest.kt`
 
-Blob `aaccd8d405c20d1fe622b42e4722df31fcf1f314`.
+Blob `058d5e90d46e5d6e30f244afd651e673aeead9fd`.
 
 ```kotlin
 package com.zegoggles.smssync.activity
@@ -151,6 +187,7 @@ import androidx.work.WorkerParameters
 import androidx.work.testing.WorkManagerTestInitHelper
 import androidx.work.workDataOf
 import com.google.common.truth.Truth.assertThat
+import com.google.common.truth.Truth.assertWithMessage
 import com.zegoggles.smssync.App
 import com.zegoggles.smssync.R
 import com.zegoggles.smssync.contacts.ContactAccessor
@@ -340,11 +377,20 @@ class FinishedRunScreenTest {
 
     private fun idle() = shadowOf(Looper.getMainLooper()).idle()
 
-    private fun waitForTheEnd() = waitUntil { repository.state.value.isFinished }
+    /** A run that does not end in time fails here, by name. */
+    private fun waitForTheEnd() {
+        waitUntil { repository.state.value.isFinished }
+        assertWithMessage("the run has ended within the limit; state: " + repository.state.value)
+            .that(repository.state.value.isFinished).isTrue()
+    }
 
-    /** Runs the main thread's tasks until [reached], for TURN_LIMIT_MS at most; the assertion then judges. */
+    /**
+     * Runs the main thread's tasks until [reached], for three times TURN_LIMIT_MS at most: the first test
+     * of a process also loads the worker's classes in here. It says nothing when the time runs out; what
+     * follows judges.
+     */
     private fun waitUntil(reached: () -> Boolean) {
-        val end = System.nanoTime() + TURN_LIMIT_MS * 1_000_000
+        val end = System.nanoTime() + 3 * TURN_LIMIT_MS * 1_000_000
         idle()
         while (!reached() && System.nanoTime() < end) {
             Thread.sleep(10)
@@ -396,7 +442,7 @@ class FinishedRunScreenTest {
 
 #### T-1 `sdlc/artifacts/build/sprints/sprint-025/BUG-045/evidence/tools/bug045.py`
 
-Blob `ad2b1ddecd55cb1e3d6e5b23fa7e08c865332227`.
+Blob `3c1a164d44c56b0418b73e2db296d0e1f74a893d`.
 
 ```python
 """BUG-045: the fix, the injections and the verdict on a run. From the repository root:
@@ -406,6 +452,8 @@ Blob `ad2b1ddecd55cb1e3d6e5b23fa7e08c865332227`.
   python -I -X utf8 bug045.py restore <WORK>         the pristine copy back
   python -I -X utf8 bug045.py judge RED|FIXED|<id> <test-results-dir>
   python -I -X utf8 bug045.py cover start|end <jacocoTestReport.xml>
+  python -I -X utf8 bug045.py retest                 (A2) the test file's edit, T-A2
+  python -I -X utf8 bug045.py times <test-results-dir>
 Texts are compared with LF; a file keeps the line ends it has. A blob is what Git would store."""
 import glob, hashlib, os, sys
 import xml.etree.ElementTree as ET
@@ -413,7 +461,7 @@ import xml.etree.ElementTree as ET
 VM = 'app/src/main/java/com/zegoggles/smssync/activity/MainViewModel.kt'
 TEST = 'app/src/test/java/com/zegoggles/smssync/activity/FinishedRunScreenTest.kt'
 CLASS = 'com.zegoggles.smssync.activity.FinishedRunScreenTest'
-START, FIXED, TESTBLOB = '73d7ecba4fe976b250bdef001080525dc40fabd9', 'b70e0d004e177af6b3167c934e5537b9e0150324', 'aaccd8d405c20d1fe622b42e4722df31fcf1f314'
+START, FIXED, TESTBLOB = '73d7ecba4fe976b250bdef001080525dc40fabd9', 'b70e0d004e177af6b3167c934e5537b9e0150324', '058d5e90d46e5d6e30f244afd651e673aeead9fd'
 
 B_OLD = '''                BackupState(SmsSyncState.FINISHED_BACKUP, 0, 0, backupType, null, null)
 '''
@@ -433,6 +481,32 @@ R_NEW = '''                RestoreState(SmsSyncState.FINISHED_RESTORE,
                     workInfo.outputData.getInt(RestoreWorker.PROGRESS_KEY_RESTORED_COUNT, 0),
                     0, null, null)
 '''
+TEST_A1 = 'aaccd8d405c20d1fe622b42e4722df31fcf1f314'
+RETEST = [
+    ('''import com.google.common.truth.Truth.assertThat
+''', '''import com.google.common.truth.Truth.assertThat
+import com.google.common.truth.Truth.assertWithMessage
+'''),
+    ('''    private fun waitForTheEnd() = waitUntil { repository.state.value.isFinished }
+
+    /** Runs the main thread's tasks until [reached], for TURN_LIMIT_MS at most; the assertion then judges. */
+''', '''    /** A run that does not end in time fails here, by name. */
+    private fun waitForTheEnd() {
+        waitUntil { repository.state.value.isFinished }
+        assertWithMessage("the run has ended within the limit; state: " + repository.state.value)
+            .that(repository.state.value.isFinished).isTrue()
+    }
+
+    /**
+     * Runs the main thread's tasks until [reached], for three times TURN_LIMIT_MS at most: the first test
+     * of a process also loads the worker's classes in here. It says nothing when the time runs out; what
+     * follows judges.
+     */
+'''),
+    ('''        val end = System.nanoTime() + TURN_LIMIT_MS * 1_000_000
+''', '''        val end = System.nanoTime() + 3 * TURN_LIMIT_MS * 1_000_000
+'''),
+]
 EDITS = [
     ('''     * Mirrors SmsBackupService.mapWorkInfoToBackupState().
 ''', '''     * BUG-045: the counts of a finished run are in the worker's result (none there: 0), not in its progress.
@@ -514,22 +588,22 @@ def must(path, wanted):
         sys.exit(1)
 
 
-def swap(pairs):
-    data = read(VM)
+def swap(pairs, path=VM):
+    data = read(path)
     crlf = b'\r\n' in data
     text = data.decode('utf-8').replace('\r\n', '\n')
     for old, new in pairs:
         if text.count(old) != 1:
             sys.exit(f'BAD old text found {text.count(old)} times, nothing written:\n{old}')
         text = text.replace(old, new)
-    open(VM, 'wb').write((text.replace('\n', '\r\n') if crlf else text).encode('utf-8'))
+    open(path, 'wb').write((text.replace('\n', '\r\n') if crlf else text).encode('utf-8'))
 
 
 def cover(when, report):
     package = next(p for p in ET.parse(report).getroot().iter('package') if p.get('name') == 'com/zegoggles/smssync/activity')
     count = next(c for c in package.findall('counter') if c.get('type') == 'LINE')
     covered = int(count.get('covered'))
-    print(f"activity {covered}/{covered + int(count.get('missed'))}")
+    print(f"activity {covered}/{covered + int(count.get('missed'))}" + (' (range by the plan: 390 to 420 of 1023)' if when == 'end' else ''))
     missed = {s.get('name'): {int(n.get('nr')) for n in s.iter('line') if n.get('ci') == '0'} for s in package.iter('sourcefile')}
     for name, (never, timing) in END.items():
         print(name, 'missed:', *sorted(missed[name]))
@@ -570,11 +644,25 @@ def judge(run, results):
     sys.exit(1 if bad else 0)
 
 
+def times(results):
+    suite = ET.parse(os.path.join(results, f'TEST-{CLASS}.xml')).getroot()
+    print(f"class {suite.get('time')} s, {suite.get('tests')} tests")
+    for case in suite.iter('testcase'):
+        print(f"  {case.get('time')} s {case.get('name')}")
+
+
 cmd = sys.argv[1]
 if cmd == 'judge':
     judge(sys.argv[2], sys.argv[3])
 elif cmd == 'cover':
     cover(sys.argv[2], sys.argv[3])
+elif cmd == 'times':
+    times(sys.argv[2])
+elif cmd == 'retest':
+    must(VM, FIXED)
+    must(TEST, TEST_A1)
+    swap(RETEST, TEST)
+    must(TEST, TESTBLOB)
 elif cmd == 'state':
     must(TEST, TESTBLOB)
     must(VM, {'start': START, 'fixed': FIXED}[sys.argv[2]])
@@ -602,7 +690,7 @@ else:
 
 **The way in.** Not by reflection into the private mapping, but as `WaitingBackupScreenTest` does: `MainViewModel.startBackup` / `startRestore`, the real `WorkManagerScheduler`, WorkManager's test library, the view model's observer, the app's repository, the bound row. Six tests run the **real worker** over the existing fixtures. Three use a stand-in worker that returns a fixed result: two different counts, no data, a failure with a count in its data; a real `MANUAL` run does not produce these on demand. Expected texts come from the resources.
 
-**Is it deterministic?** By reading, yes: a test waits until the state is a finished one (10 s at most) and asserts only then; the end state is the last thing the observer publishes, and intermediate states are not asserted, with one exception. The way up to a cancelled `MANUAL` run is proved by `WaitingBackupScreenTest`; **an observed success has never run in this project's tests, so the red run is its first trial** (row D3). Cost: nine small Robolectric tests; no sleep decides a result.
+**Is it deterministic?** By reading, yes: a test waits until the state is a finished one (30 s at most, A2) and asserts only then; a run that has not ended by then fails by name; the end state is the last thing the observer publishes, and intermediate states are not asserted, with one exception. The way up to a cancelled `MANUAL` run is proved by `WaitingBackupScreenTest`; **an observed success has never run in this project's tests, so the red run is its first trial** (row D3). Cost: nine small Robolectric tests; no sleep decides a result. **If every run hangs,** the class has ten waits (the held test has two) of 30 s: five minutes, and the start. The gate of the held test waits 120 s, so it does not give up first.
 
 **The held backup** (`backupOfTwoSms_…`). `RecordingTransport.beforeAppend` lets the first upload pass and holds the second at a `Gate`. Before the second upload the worker has published "BACKUP, 1 of 2" and waited until that was stored, so while it stands at the gate this is the last word, and merged updates cannot swallow it. Why the held thread blocks nobody (read in the byte code): the worker runs on a thread of the coroutines' default pool, not inside WorkManager's serial executor, which others use to deliver the state. The gate is opened in `finally`, and both texts are asserted only after the end, so also a failing test leaves no backup and no turn behind. `TurnBench` is not used and not needed: this backup is WorkManager's, and no second one waits.
 
@@ -654,12 +742,13 @@ WORK="<the work folder the brief names>"; L=$WORK/logs              # raw logs, 
 bug() { python -I -X utf8 $TL/bug045.py "$@"; }
 san() { rm -f "$2"; python -I -X utf8 $T/sanitize.py "$@"; echo "san-exit=$?"; }
 ref() { if grep -nE 'HTTP[^ ]* (403|429)|status code (403|429)|Too Many Requests|Could not (GET|HEAD)|[Rr]ate.?limit' "$L/$1.log"; then echo "refusal=YES: row D7"; else echo "refusal=none"; fi; }
+# A2: judge and gate also save Gradle's own time, the refusal check and the per-test times; the evidence of session 1 was made without that.
 gate() { rm -rf app/build/test-results/testDebugUnitTest app/build/reports/jacoco/jacocoTestReport/jacocoTestReport.xml
   ./gradlew --console=plain :app:assembleDebug :app:testDebugUnitTest :app:jacocoTestCoverageVerification :app:jacocoTestReport > "$L/$1.log" 2>&1; echo "exit=$?" >> "$L/$1.log"; tail -n 1 "$L/$1.log"; ref "$1"
   python -I -X utf8 $T/junit_totals.py $R | tee $E/$1-totals.txt; python -I -X utf8 $T/jacoco_pkgs.py $JX > $E/$1-coverage.txt; grep -E 'smssync\.(activity|preferences|service) ' $E/$1-coverage.txt; }
 tests() { local n=$1; shift; rm -rf app/build/test-results/testDebugUnitTest
   ./gradlew --console=plain :app:testDebugUnitTest "$@" > "$L/$n.log" 2>&1; echo "exit=$?" >> "$L/$n.log"; tail -n 1 "$L/$n.log"; ref "$n"; }
-judge() { { grep -E '^exit=' "$L/$2.log"; bug judge "$1" $R; echo "judge-exit=$?"; } > "$L/$2-cases.log" 2>&1; san "$L/$2-cases.log" "$E/$2.txt"; cat "$E/$2.txt"; }
+judge() { { grep -E '^BUILD |^exit=' "$L/$2.log"; ref "$2"; bug judge "$1" $R; echo "judge-exit=$?"; bug times $R; } > "$L/$2-cases.log" 2>&1; san "$L/$2-cases.log" "$E/$2.txt"; cat "$E/$2.txt"; }
 lines() { bug cover "$1" $JX > "$E/$2-lines.txt" 2>&1; echo "cover-exit=$?" >> "$E/$2-lines.txt"; cat "$E/$2-lines.txt"; }
 ONLY="--tests com.zegoggles.smssync.activity.FinishedRunScreenTest"
 ```
@@ -687,7 +776,7 @@ git grep -h "@Test" HEAD -- 'app/src/test/**/*.java' 'app/src/test/**/*.kt' | gr
 gate I0; lines start I0
 ```
 
-Expected: two file names; HEAD, noted as `START`; nothing before `porcelain-end`; the four blobs of L1; `aaccd8d405c20d1fe622b42e4722df31fcf1f314`, `ad2b1ddecd55cb1e3d6e5b23fa7e08c865332227`; `1049`; no daemon `BUSY`. Gate: `exit=0`, `refusal=none`, `files=106 tests=1049 failures=0 errors=0 skipped=2`; `activity` **285 to 295 of 1016** (295 or 294 so far), `preferences` 481 or 476 of 574, `service` 1474 of 1645. `lines`: `RESULT cover start OK`, `cover-exit=0`: every line of `MainViewModel.kt` missed beyond the 295 state is one of the ten ruled ones (`:203-206`, `:209`, `:213`, `:246`, `:255`, `:256`, `:266`). (The test file waits in `WORK`, so that the baseline gate runs without it.) **Begin the implementation log now.**
+Expected: two file names; HEAD, noted as `START`; nothing before `porcelain-end`; the four blobs of L1; `058d5e90d46e5d6e30f244afd651e673aeead9fd`, `3c1a164d44c56b0418b73e2db296d0e1f74a893d`; `1049`; no daemon `BUSY`. Gate: `exit=0`, `refusal=none`, `files=106 tests=1049 failures=0 errors=0 skipped=2`; `activity` **285 to 295 of 1016** (295 or 294 so far), `preferences` 481 or 476 of 574, `service` 1474 of 1645. `lines`: `RESULT cover start OK`, `cover-exit=0`: every line of `MainViewModel.kt` missed beyond the 295 state is one of the ten ruled ones (`:203-206`, `:209`, `:213`, `:246`, `:255`, `:256`, `:266`). (The test file waits in `WORK`, so that the baseline gate runs without it.) **Begin the implementation log now.**
 
 ### I1 — Red (run 2)
 
@@ -725,7 +814,7 @@ git grep --untracked -h "@Test" -- 'app/src/test/**/*.java' 'app/src/test/**/*.k
 
 Expected: `exit=0`, `refusal=none`, `files=107 tests=1058 failures=0 errors=0 skipped=2`; ` M` for `VM` and `??` for the new test, nothing else; `12 4`; `1058`; nothing before `mirrors-end`.
 
-**Coverage of package `activity`.** The total grows by 7 lines, to **1023** (line tables of both versions compared). **Judged:** `RESULT cover end OK`: none of the nine lines of the two finished branches (`VM:248-251`, `:293-297`) is missed; and the figure is above 295. **Expected: 389 to 419** (counted by reading, from the last report's lines). The width is these 30 lines, covered or not by timing because WorkManager's updates are merged:
+**Coverage of package `activity`.** The total grows by 7 lines, to **1023** (line tables of both versions compared). **Judged:** `RESULT cover end OK`: none of the nine lines of the two finished branches (`VM:248-251`, `:293-297`) is missed; and the figure is above 295. **Expected: 390 to 420** (A2; `StatusPreferenceFlowHelper.kt:34` is certain in every run and was missing in A1's count. Seen in session 1: 418, with `:269` and `:312` missed). The width is these 30 lines, covered or not by timing because WorkManager's updates are merged:
 
 | File, new line numbers | Lines | What |
 |------------------------|-------|------|
@@ -744,21 +833,69 @@ grep -rnE '[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[A-Za-z]{2,}|Users[/\\]|AppData' $W/
 
 **Files for the orchestrator's commit:** `VM`; the new test; `$W/implementation-log.md`; `$E/tools/bug045.py`; `$E/I0-{start,totals,coverage,lines}.txt`, `I1-red`, `I2-suite`, `M-1` to `M-8`, `I4-{totals,coverage,lines,final}.txt`.
 
+### I5 — Session 2, Amendment A2 (runs 13 to 15)
+
+The block of 5.0 opens every call, with the work folder of session 1. `VM` is not edited except by the one injection, which is restored.
+
+1. **Start checks, then the tool of this plan and the edit** (no Gradle run):
+```bash
+{ git rev-parse HEAD; git hash-object $W/plan.md; git hash-object --no-filters $TL/bug045.py
+git status --porcelain --untracked-files=all -- app k9mail-vendored build.gradle settings.gradle gradle; echo "porcelain-end"
+bug state fixed; echo "state-exit=$?"; [ -s "$WORK/MainViewModel.kt.fixed" ] && echo "pristine-copy=yes"; ./gradlew --status; } > "$L/I5-start.log" 2>&1; cat "$L/I5-start.log"
+```
+   Expected: HEAD (`a569a1e4…`, or later commits of documents only); the plan's blob as the brief names it; `ad2b1ddecd55cb1e3d6e5b23fa7e08c865332227`; ` M` for `VM` and `??` for the test, nothing else; two `ok` (`aaccd8d4…`, `b70e0d004e177af6b3167c934e5537b9e0150324`: so no fault is applied); `state-exit=0`; `pristine-copy=yes`; no daemon `BUSY`. Row D14.
+```bash
+python -I -X utf8 -c "
+import re, sys
+t = open(sys.argv[1], encoding='utf-8', newline='').read().replace('\r\n', '\n')
+p, b = re.search(r'^#### T-1 \x60([^\x60]+)\x60\n.*?^\x60{3}\w+\n(.*?)^\x60{3}$', t, re.S | re.M).groups()
+open(p, 'wb').write(b.encode()); print(p.split('/')[-1])
+" $W/plan.md
+{ git hash-object --no-filters $TL/bug045.py; bug retest; echo "retest-exit=$?"; bug state fixed; } >> "$L/I5-start.log" 2>&1
+san "$L/I5-start.log" $E/I5-start.txt; tail -n 8 $E/I5-start.txt
+```
+   Expected: `bug045.py`; `3c1a164d44c56b0418b73e2db296d0e1f74a893d`; `ok` for `VM`, for the test's old blob and for its new one, `058d5e90d46e5d6e30f244afd651e673aeead9fd`; `retest-exit=0`; two `ok`.
+2. **The class alone** (run 13): `tests I5-class $ONLY; judge FIXED I5-class`. Expected: `BUILD SUCCESSFUL in …`, `exit=0`, `refusal=none`, `RESULT run=FIXED cases=9 expected-failures=0 matches`, `judge-exit=0`, then the time of the class and of each test. The times are reported, not judged.
+3. **The spot check** (run 14), in one call: `I=M-1; bug inject "$WORK" $I && { tests $I-a2 $ONLY; bug restore "$WORK"; judge $I $I-a2; }`. Expected: `ok` lines only; `exit=1`; the four backup tests failed, each with "0 of 0 … no items"; `RESULT run=M-1 cases=9 expected-failures=4 matches`. The entry is `M-1-a2.txt`; session 1's `M-1.txt` stays.
+4. **The end gate** (run 15) and the final checks:
+```bash
+bug state fixed; gate I5-gate; judge FIXED I5-gate; lines end I5-gate
+cp app/build/outputs/apk/debug/*.apk "$WORK/apk/end-app-debug.apk"
+{ sha256sum < "$WORK/apk/end-app-debug.apk"; bug state fixed; git status --porcelain --untracked-files=all -- app k9mail-vendored build.gradle settings.gradle gradle; git diff --numstat -- app
+git grep --untracked -h "@Test" -- 'app/src/test/**/*.java' 'app/src/test/**/*.kt' | grep -c "@Test"; } > "$L/I5-final.log" 2>&1; san "$L/I5-final.log" $E/I5-final.txt; cat $E/I5-final.txt
+```
+   Expected: `exit=0`, `refusal=none`, `files=107 tests=1058 failures=0 errors=0 skipped=2`; `RESULT run=FIXED … matches`; `cover end OK`, `activity` 390 to 420 of 1023; two `ok`; ` M` for `VM`, `??` for the test; `12 4`; `1058`. Rows D2, D9, D13. The saved APK replaces session 1's; its hash is in `I5-final.txt`. The production code is the same, but another build may have another hash.
+5. **The log** (`$W/implementation-log.md`): a section "Session 2 (Amendment A2)" with the start checks, the edit and its two blobs, the three runs with their evidence files, the per-test times, and one sentence: "The new assertion has not been seen failing; that the results of session 1 stand for the changed file is read from the test's code (plan, Amendment A2)." In the summary table: the plan's new blob, the test's and the tool's new blobs, the new APK hash, "15 (12 and 3)" Gradle runs. The front matter as it then is. **Sentences corrected, old to new:**
+
+| Place | Old | New |
+|-------|-----|-----|
+| "Regression Results", table | `(range by the plan: 389 to 419)` | `(range: 390 to 420)` |
+| "Regression Results", last bullet, whole | "**The upper end of the range is probably 420, not 419.** …" to "… not compared line by line." | "**The range is 390 to 420 of 1023;** the plan said 389 to 419 until its Amendment A2. The 30 named lines are right. The one further line is `StatusPreferenceFlowHelper.kt:34` (a restore's state handed to the row). It is certain in every run, because two tests read the row's text after a restore, so it raises both ends. Inferred here in session 1, confirmed by reading in the code review (S-2)." |
+| "Notes", third bullet | "The upper end of the coverage range: see Regression Results. For later work items: 420." | "The coverage range for later work items: 390 to 420 of 1023; the 30 named lines; `StatusPreferenceFlowHelper.kt:34` is certain. See Regression Results." |
+| "Test Results", below the first table | - | "Gradle's times in this section, and `refusal=none` after each run, were in session 1 read from the console and the result files, not saved." |
+| "Waits", first paragraph, at the end | - | "The limit was 10 s in session 1 and is 30 s since session 2; a wait that runs out now fails by name." |
+| "Waits", second paragraph | "How much of it lies inside the test's own 10 s limit was not measured." | "How much of it lies inside the test's wait was not measured; the code review infers about 3 s at most for the end gate (S-1). The 11.4 s, the 5.9 s and the start times of the processes were read from the console and the result files, not saved; the 10.4 s was confirmed by the code review." |
+| "What Is Shown", below the table | - | "A backup's count is that of its last attempt: items uploaded before a retry or before a renewed login are not in it (plan, section 2; `BackupWorker.kt:377`)." |
+
+   Then the scan of I4. **Files for the commit, besides those of I4:** `I5-{start,class,gate,gate-totals,gate-coverage,gate-lines,final}.txt`, `M-1-a2.txt`.
+
 ## 6. Decision Table (no row is a repair)
 
 | Row | Observation | What the developer does |
 |-----|-------------|-------------------------|
 | D1 | At I0 another blob, another count, an uncommitted change under the checked paths, a daemon `BUSY` | Stop and report. The figure of `activity` is judged by D2, not here |
 | D2 | A gate or the suite fails; another total; a figure at I0 other than those named, or `cover start NOT OK` | Except in D5: stop and report. **No stop:** `activity` between 285 and 295 of 1016 when `cover start` says OK. A failing **existing** test is a stop, never an edit |
-| D3 | The red run does not match: a red test passes, a guard fails, another text | Except in D5: **stop and report** the case and its text; nothing is adjusted. A state that is not finished, or "cannot be cast to RestoreState", means the run did not end within 10 s: a finding about the fixture, for the planner |
+| D3 | The red run does not match: a red test passes, a guard fails, another text | Except in D5: **stop and report** the case and its text; nothing is adjusted. A state that is not finished meant in session 1 that the run did not end in time; since A2 that is D13 |
 | D4 | An injection does not match | It is restored already (check with `bug state fixed`). Stop and report; no repeat |
 | D5 | The only extra failures are class-level ones with no test case run and "Couldn't create lock file … `.robolectric-download-lock`" | Not conclusive: infrastructure. The same step **once** more, its files named with `-r2`. A second occurrence is a stop |
 | D6 | The tool prints `BAD`, or `restore` fails | Stop and report. Nothing else runs; never by Git |
 | D7 | `refusal=YES`, or a dependency's verification fails | The session ends at once |
 | D8 | A log without `exit=`, or a run that reaches the 600000 ms | With a fault injected first `bug restore "$WORK"`, once `./gradlew --status` shows no `BUSY` daemon. Then stop and report |
-| D9 | `cover end NOT OK`, or `activity` not above 295 at I4 | Stop and report. **No stop:** any difference inside the 30 named lines; other missed lines, or a figure outside 389 to 419: into the log with the lines |
+| D9 | `cover end NOT OK`, or `activity` not above 295 at I4 or I5 | Stop and report. **No stop:** any difference inside the 30 named lines; other missed lines, or a figure outside 390 to 420: into the log with the lines |
 | D10 | `sanitize.py` refuses, or the scan finds a line | Leave the file out, stop and report the line numbers |
 | D11 | The brief names no work folder | Ask; start nothing |
+| D13 | (A2) A failure text "the run has ended within the limit; state: …", "expected to be true" | The run did not end within 30 s; the text names the state it stood in. `judge` prints `BAD` for it in every run, also under M-1, because the planned text is missing. Stop and report the test and the state. No repeat, no longer limit |
+| D14 | (A2) At I5 a start blob differs, a fault is still applied, or the work folder has no pristine copy | Stop and report; nothing is edited or repaired |
 | D12 | A test passes in one run and fails in another on the same code | Stop and report: a finding, also if a repeat would pass |
 
 ## 7. Device Step, AC-6 (orchestrator only, after the reviews)
@@ -810,13 +947,14 @@ The orchestrator raises one low bug record for SC-1, SC-2 and SC-5 at the close;
 
 ## 10. Hand-Overs
 
-- **U-085 (next):** `VM` is now `b70e0d004e177af6b3167c934e5537b9e0150324`; `BackupWorker.kt` and its result are unchanged, so its start blobs hold. The suite starts at 1058 tests. `activity` of 1023 lines; the covered figure varies between runs by up to 30 lines, those named in I4 (range 389 to 419, by reading), so U-085 judges it against the range or by the named lines (`bug045.py cover end` lists them) and never stops on a difference from I4's figure. Whatever U-085 changes in how many rows a run takes shows in the text at once, because the count is now real. If it adds a way out with success for a `MANUAL` run, it must return both counts; without data the screen says "no items".
+- **U-085 (next):** `VM` is now `b70e0d004e177af6b3167c934e5537b9e0150324`; `BackupWorker.kt` and its result are unchanged, so its start blobs hold. The suite starts at 1058 tests. `activity` of 1023 lines; the covered figure varies between runs by up to 30 lines, those named in I4 (range 390 to 420), so U-085 judges it against the range or by the named lines (`bug045.py cover end` lists them) and never stops on a difference from I4's figure. Whatever U-085 changes in how many rows a run takes shows in the text at once, because the count is now real. If it adds a way out with success for a `MANUAL` run, it must return both counts; without data the screen says "no items".
 - **The later story on what the screen shows (PO-P; Record 80):** SC-1, SC-2, SC-5; an automatic run can end in success **without data** because auto backup was off (that is not "no items"); a regular backup is periodic and never shows as `SUCCEEDED` nor keeps its output, so its count needs another way (its progress, or a stored value); the row drops all background types (`StatusPreference.java:234`).
-- **QA's own run of this work item:** the same. A difference from I4's figure inside the named set is noise and never a stop.
-- **BUG-039, item 4:** eight of the ten lines should be covered in every run; the timing-dependent set of the package is now the 30 lines named in I4, range 389 to 419 of 1023, and a difference inside it is noise and never a stop.
+- **QA's own run of this work item:** the same range, 390 to 420 of 1023, and the same 30 lines. A difference from I4's figure inside the named set is noise and never a stop.
+- **BUG-039, item 4:** eight of the ten lines should be covered in every run; the timing-dependent set of the package is now the 30 lines named in I4, range 390 to 420 of 1023 (`StatusPreferenceFlowHelper.kt:34` is certain and not in the set), and a difference inside it is noise and never a stop.
 - **U-073 (raises WorkManager):** that a finished one-time run keeps its output data and not its progress, and that state and output arrive together, was read at WorkManager 2.9.1. `FinishedRunScreenTest` is the test that would move.
 - **Neighbours of the restore's number:** BUG-036 (a restore that loses its connection still ends as a success) and BUG-040 (the app is ended when the SMS role is given back; a leftover checkpoint leaves messages out).
-- **The orchestrator carries:** that BUG-040 names only the restore although an observer lost with its activity concerns the backup too (C-4); the contract reviewer's R-1 (a sentence in CNTR-MODERNIZATION-004 on what a success carries) and R-3 (two older untrue sentences) for a later change record and documentation pass.
+- **The orchestrator carries, from the reviews after the build:** (S-3) into the note of BUG-045's record, where ruling 188 names only the restore, and into the low bug record of ruling 188: a backup's count covers only its last attempt, after a retry and after a renewed login. (O-1) Into BUG-036 or BUG-040: if the app loses the default-SMS role during a restore, a rejected insert could be counted as one restored item (`RestoreWorker.kt:461-463`; general knowledge, not verified). (O-2) Into the low bug record: the limit is read when the text is made, so a limit set later to exactly the last count turns "Successfully backed up N items." into the limit text (`StatusPreference.java:347`). The security review's SR-1 is a bug record of its own.
+- **The orchestrator carries, from the plan gates:** that BUG-040 names only the restore although an observer lost with its activity concerns the backup too (C-4); the contract reviewer's R-1 (a sentence in CNTR-MODERNIZATION-004 on what a success carries) and R-3 (two older untrue sentences) for a later change record and documentation pass.
 
 ## 11. Criteria, Contracts, Quality
 
@@ -848,7 +986,9 @@ The orchestrator raises one low bug record for SC-1, SC-2 and SC-5 at the close;
 
 **Done outside the repository, in the planner's scratch folder; no Gradle, no test, no device, no network:** the new test, the fixed `VM` and its eight injected forms compiled with Kotlin 2.4.21 against the build's class files, WorkManager and its test library 2.9.1: no error. The tool run on copies with CRLF files: fix, second fix (refused), each injection, a second injection on top (refused), each restore; all blobs as in the text. The failure texts printed by Truth 1.4.5 itself, put into result files of Gradle's form: `judge` accepts each run's own set and refuses each different one, and an empty folder. `cover start` accepts the last report in the checkout (294: beyond the 295 state only `:266`), and `cover end` refuses that same old report. All shell blocks of section 5 taken from this text and run in a clone, with a stand-in for `gradlew` that writes the expected results and without the block's `rm -rf` lines: every figure as stated, except the coverage, which the stand-in cannot give. This tests the tool and the commands, not the behaviour of the tests.
 
-**Not verified:** that the nine tests behave on Robolectric as planned (they have never run); the lists of covered and timing-dependent lines and the range 389 to 419 (by reading); the order of enqueue and query (inferred); anything on a device.
+**For A2:** the changed test compiled in the same way; the new assertion's text printed by Truth; I5 replayed in a new clone with the working tree's two files, the log and the evidence, the same stand-in, without the `rm -rf` lines: every blob, set and total as stated. That the recorded results stand is read from the test's code and the evidence files.
+
+**Verified by session 1:** the tests on Robolectric, all failing sets and texts, the 30 lines as far as one run can show. **Not verified:** the lower end of the range (by reading); of session 2: the changed test has been compiled, not run, and no wait has been seen running out; the order of enqueue and query (inferred); anything on a device.
 
 ## 13. Artifacts Consulted
 
@@ -857,6 +997,7 @@ The orchestrator raises one low bug record for SC-1, SC-2 and SC-5 at the close;
 | BUG-045 | `sdlc/artifacts/build/sprints/sprint-025/BUG-045-finished-backup-always-shows-no-items-to-backup.md` | The specification |
 | Sprint plan; decision appendix, Records 80 and 81 | `sdlc/artifacts/build/sprints/sprint-025/sprint-plan.md`; `sdlc/artifacts/build/feasibility/U-062/thunderbird-mail-libraries-feasibility-analysis.md` | Order, PO-P, PO-Q, the device's storage |
 | The three gate reports of this plan | `sdlc/artifacts/build/sprints/sprint-025/BUG-045/` | Amendment A1 |
+| `review-code.md`, `review-security.md`, `implementation-log.md`, `evidence/` (parts) | `sdlc/artifacts/build/sprints/sprint-025/BUG-045/` | Amendment A2 |
 | BUG-032 (item 4), BUG-039 (items 3, 4); BUG-036, BUG-040 (item titles) | `sdlc/artifacts/stories/` | Neighbouring findings; coverage flicker |
 | CNTR-MODERNIZATION-006; CNTR-MODERNIZATION-004 (searched) | `sdlc/artifacts/design/contracts/` | State types; one backup at a time |
 | Approved requirements and designs (searched for the finished states and texts, not read in full) | `sdlc/artifacts/requirements/`, `sdlc/artifacts/design/` | No rule on the count |
@@ -882,5 +1023,5 @@ artifact_path: "sdlc/artifacts/build/sprints/sprint-025/BUG-045/plan.md"
 story_status: "in-progress"
 current_build_phase: "planning"
 errors: []
-notes: "Amendment A1 after the plan gates (all PASS). No production line changes. One more test and one more injection: 9 tests, 1058 in all, 8 injections, 12 Gradle runs. The tests have not run."
+notes: "Amendment A2 after the code review. No production line changes. The test's wait is 30 s and fails by name; the range of package activity is 390 to 420 of 1023. One developer session, 3 Gradle runs (15 in all); still 9 new tests, 1058 in all. The changed test has been compiled, not run."
 ---

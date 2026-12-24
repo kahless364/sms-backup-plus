@@ -1,0 +1,27 @@
+exit=1
+ok  failed backupOfOneSms_saysOneItem
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: expected: FINISHED_BACKUP 1 of 1: Done, Successfully backed up 1 item.
+      but was : FINISHED_BACKUP 0 of 0: Done, There were no items to backup.expected: FINISHED_BACKUP 1 of 1: Done, Successfully backed up 1 item.
+      but was : FINISHED_BACKUP 0 of 0: Done, There were no items to backup.
+ok  failed restoreOfTwoSms_saysTwoItems
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: expected: FINISHED_RESTORE 2 of 3: Done, Successfully restored 2 items (0 dups).
+      but was : FINISHED_RESTORE 0 of 0: Done, Successfully restored 0 items (0 dups).expected: FINISHED_RESTORE 2 of 3: Done, Successfully restored 2 items (0 dups).
+      but was : FINISHED_RESTORE 0 of 0: Done, Successfully restored 0 items (0 dups).
+ok  failed backupThatStopsAtTheLimit_saysSo
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: expected: FINISHED_BACKUP 2 of 2: Done, Maximum of 2 items per backup reached. Restart backup to continue.
+      but was : FINISHED_BACKUP 0 of 0: Done, There were no items to backup.expected: FINISHED_BACKUP 2 of 2: Done, Maximum of 2 items per backup reached. Restart backup to continue.
+      but was : FINISHED_BACKUP 0 of 0: Done, There were no items to backup.
+ok  failed backupOfTwoSms_showsOneOfTwo_thenTwoItems
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: expected: FINISHED_BACKUP 2 of 2: Done, Successfully backed up 2 items.
+      but was : FINISHED_BACKUP 0 of 0: Done, There were no items to backup.expected: FINISHED_BACKUP 2 of 2: Done, Successfully backed up 2 items.
+      but was : FINISHED_BACKUP 0 of 0: Done, There were no items to backup.
+ok  passed backupOfNothing_saysNoItems
+ok  passed failedBackup_isStillAnError
+ok  passed backupResultWithoutData_saysNoItems
+ok  failed backupResultWithTwoDifferentCounts_showsTheItemsBackedUp
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: expected: FINISHED_BACKUP 3 of 5: Done, Successfully backed up 3 items.
+      but was : FINISHED_BACKUP 0 of 0: Done, There were no items to backup.expected: FINISHED_BACKUP 3 of 5: Done, Successfully backed up 3 items.
+      but was : FINISHED_BACKUP 0 of 0: Done, There were no items to backup.
+ok  passed restoreResultWithoutCounts_saysZeroItems
+RESULT run=RED cases=9 expected-failures=5 matches
+judge-exit=0

@@ -1,0 +1,13 @@
+a569a1e4902f96ba835117dec3ba5389d4333d19
+porcelain-end
+73d7ecba4fe976b250bdef001080525dc40fabd9
+c3e0693c7f9bd8bc6450eb89ca8763f6efe91850
+d01ac664b88b0eee86022141b7987d602d714a28
+f5b9c5e5c2a7f12dc30c51dba15560a86c653d09
+aaccd8d405c20d1fe622b42e4722df31fcf1f314
+ad2b1ddecd55cb1e3d6e5b23fa7e08c865332227
+1049
+Picked up JAVA_TOOL_OPTIONS:  -Djava.nio.channels.spi.SelectorProvider=sun.nio.ch.WindowsSelectorProvider -Djdk.net.unixdomain.tmpdir=/nonexistent
+No Gradle daemons are running.
+
+Only Daemons for the current Gradle version are displayed. For more on this, please refer to https://docs.gradle.org/9.9.2/userguide/gradle_daemon.html#sec:status in the Gradle documentation.

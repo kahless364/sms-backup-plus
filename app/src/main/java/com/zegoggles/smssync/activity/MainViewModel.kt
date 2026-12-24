@@ -240,12 +240,15 @@ class MainViewModel @Inject constructor(
 
     /**
      * U-049 AC-3: Maps a WorkInfo to a BackupState. Terminal and RUNNING states are handled.
-     * Mirrors SmsBackupService.mapWorkInfoToBackupState().
+     * BUG-045: the counts of a finished run are in the worker's result (none there: 0), not in its progress.
      */
     private fun mapWorkInfoToBackupState(workInfo: WorkInfo, backupType: BackupType): BackupState? {
         return when (workInfo.state) {
             WorkInfo.State.SUCCEEDED ->
-                BackupState(SmsSyncState.FINISHED_BACKUP, 0, 0, backupType, null, null)
+                BackupState(SmsSyncState.FINISHED_BACKUP,
+                    workInfo.outputData.getInt(BackupWorker.PROGRESS_KEY_BACKED_UP, 0),
+                    workInfo.outputData.getInt(BackupWorker.PROGRESS_KEY_ITEMS_TO_SYNC, 0),
+                    backupType, null, null)
             WorkInfo.State.FAILED ->
                 BackupState(SmsSyncState.ERROR, 0, 0, backupType, null,
                     MailException("BackupWorker failed"))
@@ -281,12 +284,17 @@ class MainViewModel @Inject constructor(
 
     /**
      * U-049 AC-3: Maps a WorkInfo to a RestoreState. Terminal and RUNNING states are handled.
-     * Mirrors SmsRestoreService.mapWorkInfoToRestoreState().
+     * BUG-045: as for a backup, the counts of a finished run are in the worker's result. RestoreWorker
+     * does not report duplicates, so their number stays 0.
      */
     private fun mapWorkInfoToRestoreState(workInfo: WorkInfo): RestoreState? {
         return when (workInfo.state) {
             WorkInfo.State.SUCCEEDED ->
-                RestoreState(SmsSyncState.FINISHED_RESTORE, 0, 0, 0, 0, null, null)
+                RestoreState(SmsSyncState.FINISHED_RESTORE,
+                    workInfo.outputData.getInt(RestoreWorker.PROGRESS_KEY_CURRENT_ITEM, 0),
+                    workInfo.outputData.getInt(RestoreWorker.PROGRESS_KEY_ITEMS_TO_RESTORE, 0),
+                    workInfo.outputData.getInt(RestoreWorker.PROGRESS_KEY_RESTORED_COUNT, 0),
+                    0, null, null)
             WorkInfo.State.FAILED ->
                 RestoreState(SmsSyncState.ERROR, 0, 0, 0, 0, null,
                     MailException("RestoreWorker failed"))

@@ -1,0 +1,23 @@
+BUG-045 device step (AC-6; plan section 7)
+Date: 2026-12-24. Orchestrator. Virtual device Pixel_9_Pro, SDK level 36.
+Build that would have been installed: the end gate's debug APK, SHA-256 d4d02fa28ce973c01b6aa188588d02b4ee40cd4423226ea7d25028ad70dcf0fb.
+
+Outcome: NOT RUN. Reason: the device has too little free storage to install a build.
+
+Read on the started device, before any install was tried:
+  df -h /data            5.8G size, 5.3G used, 331M available, 95% in use
+  dumpsys diskstats      Data-Free: 338576K / 6082144K total = 5% free
+Earlier the same day an install of a 7 MB debug build on this device ended with
+INSTALL_FAILED_INSUFFICIENT_STORAGE at nearly the same figures (329640K free then, 338576K now; story U-086,
+evidence/device-check.txt). The plan's section 7 asks
+for room before an install is tried; there is none, so no install was tried this time.
+
+What was not done, and why: freeing storage means removing other apps' data or updates, or enlarging the virtual device's
+storage. Both are the owner's to do. The app was not uninstalled and its data was not cleared.
+
+State left behind: the app on the device is unchanged (the build of story U-087, installed 2026-12-24, 00:26 device time).
+No setting was changed, no SMS was sent, no backup was started. The device was flushed (sync) and shut down.
+
+What this leaves open: nobody has seen "Successfully backed up 1 item." on a device screen with this build. The unit tests
+drive the real worker through WorkManager's test library to the bound status row and read the row's text
+(FinishedRunScreenTest). AC-6: "the record says so, or 'not run' with the reason": not run.
