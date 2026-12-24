@@ -3513,3 +3513,21 @@ Recorder: Orchestrator.
 Ruling in this record: 183.
 
 Recorder: Orchestrator.
+
+### Record 79 — 2026-12-24 (CR-020 applied; story U-086 planned and gated; rulings 184 and 185)
+
+**CR-020 is applied and implemented** (commit `f0c5c96a`): seventy edits in three contracts, two designs and the texts of stories U-073 and U-086, by the record's own script, with every document at the blob the record states. Its independent review passed twice; the second pass found that story U-086's own criteria still contradicted the ruling that Skip does not wait, and the record corrects them. The scheduler contract is at version 6 with one item of open code; eight close-out edits wait for U-086's close.
+
+**Story U-086 (backups wait for one another) has its plan.** One lock for the process, in a new file, taken once in the backup worker after its start checks and before it reads anything, by type, so that Skip never takes it; after a wait an automatic run reads the auto-backup setting again; a manual run that finds the lock taken publishes a waiting state, which the screen shows with "Stop" and a disabled Restore button. 32 new tests, five rewritten places in four existing tests, 22 failure injections and seven re-runs, 34 Gradle runs in two sessions, 1049 tests expected at the end.
+
+**The gates.** Contract verification: PASS. Depth check: PASS with recommendations; it read the libraries' byte code and found no deadlock, no lost turn and no lost backup in the planned code. **Plan review: FAIL at iteration 1, on a test, not on the design:** one rewritten test started its busy backup as an automatic type, while auto backup is off by default in that test class, so the run would have ended at the switch-off rule and never reached the point where the test holds it. The depth check had found the same independently. The planner's model of expected results had covered only the tests of the main new file; it now covers the rewritten test too, and everything it cannot cover was traced by hand from the harness's defaults to the point where each run is held. Iteration 2 on Amendment A1: PASS.
+
+**Ruling 184 (orchestrator):** the plan's nine scope concerns are accepted as the planner recommends; three hand-overs of earlier stories are not taken in this story and have their homes (the later story on what the screen shows; a small story after U-085; story U-085). **Ruling 185:** a test for the second upload after a refused login is added, and the story's wording for one injection is read as the least that must fail.
+
+**What the gates added besides:** a test for auto backup switched off and on again during a wait; two points that were only read became assertions; the test fixture's forced unlock no longer takes the lock from a run that was rightfully served; a stated limit for the later story on the screen (a waiting state that stays on a reopened screen until the process ends).
+
+**A rule broken and reported by the planner:** it called the external program `diff` once in its scratch folder. No repository file was involved and no process was killed; the plan's own commands and tools call neither `diff` nor `cmp` (checked by the orchestrator and by the plan review).
+
+Rulings in this record: 184 and 185.
+
+Recorder: Orchestrator.

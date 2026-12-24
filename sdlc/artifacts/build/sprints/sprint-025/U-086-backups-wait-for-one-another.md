@@ -1,6 +1,6 @@
 ---
 type: story
-status: planned
+status: in-progress
 sprint: '025'
 artifact_type: user-story
 priority: medium
@@ -42,7 +42,7 @@ title: Backups wait for one another, so that two backups never read, choose and 
 pipeline: ''
 domain: modernization
 requirement_source: bug:BUG-032
-updated_at: '2026-12-24T04:51:21.234Z'
+updated_at: '2026-12-24T15:48:08.574Z'
 ---
 
 # U-086: Backups Wait for One Another, So That Two Backups Never Read, Choose and Upload at the Same Time
@@ -366,6 +366,17 @@ Checked and unchanged (contract verification of U-084, re-check of A5, section 3
 - **The restore (the product owner, 2026-12-24, PO-P): "Later story: show and block".** This story stays as planned for backups only (bound decision B-4). A later story makes the screen show when any backup is running, automatic ones included, and stops a Restore from starting until it has finished. Recorded in BUG-032, item 4.
 - **Start (updated):** the commit that closes story U-087 or a documentation commit on it. Stories U-074, U-081, U-082, U-083 and U-084 are done; `service/BackupWorker.kt` is at U-084's end blob `30479589add1695a439adfcf3de5407beefe9b6f` and `service/RestoreWorker.kt` at `f5b9c5e5c2a7f12dc30c51dba15560a86c653d09`; 1017 tests. The contract CNTR-MODERNIZATION-004 is at version 5 **without** a list "Code not yet at v5" (story U-083's close removed it): the change record for version 6 writes the list anew for this story's item.
 - **After this story:** BUG-045 (the status line after a backup) is fixed next, by the owner's decision of 2026-12-24 (PO-Q); then story U-085.
+
+**Orchestrator note, 2026-12-24 (rulings 184 and 185; decision appendix, Record 79): the plan is written and gated.** Contract verification PASS; depth check PASS with recommendations; plan review FAIL at iteration 1 on one Blocker (a rewritten test started its busy backup as an automatic type while auto backup is off by default in that test class, so the run would never have reached the point where it is held), PASS at iteration 2 on Amendment A1. No reviewer found a fault in the production design. Binding on the developer in addition to the plan's text:
+
+- **Planned size:** one new production file (`service/BackupTurn.kt`: one lock for the process), edits of `BackupWorker.kt` and of five files for the screen and its string, one sentence in `README.md`; 32 new tests in three new files (20 fail first, 12 guards); five places in four existing tests rewritten as this story's table says; 22 failure injections and seven re-runs of injections of stories U-082 and U-084; 34 Gradle runs in two sessions (4 and 30); 1017 tests at the start, 1049 at the end.
+- **Ruling 184: the plan's scope concerns SC-1 to SC-9 are accepted as the planner recommends.** Two labels differ from this story's (AC-2 (a) has a guard and a red test; AC-7 is red); six injections beyond the fifteen; the README sentence; a second start of a manual backup shows "Calculating…" once more; the screen tests have a class of their own; the device check is done once, as optional evidence. **Not taken in this story:** the test of the settings switch that story U-083 handed over (to the later story on what the screen shows, PO-P; noted in BUG-039), BUG-035 item 2 (a small story after U-085), and story U-084's two test gaps (to story U-085).
+- **Ruling 185:** a test that the second fetch and upload after a refused login stand inside the turn is added; it also fails under injection M-13, whose cell in AC-11's table ("no other test fails") is read as the least that must fail.
+- **Read in the libraries by the gates, not assumed:** the lock serves waiters in order of arrival and a newcomer cannot overtake; a cancel that races with the hand-over passes the lock on; WorkManager keeps a worker's progress across a stop, so every start of a manual run publishes its first ordinary state before anything else.
+- **Stated limits found by the gates (no code change; for the later story on the screen, PO-P):** if the screen is closed while a manual backup waits and the process lives on, the row shows the waiting state after reopening until the process ends; from the row nothing can be started meanwhile ("Stop" then cancels nothing, Restore stays disabled). The same happens today with a running backup's state; a wait makes it more likely. After a rotation during the first states of a run the button's label and the Restore button are as for an idle row until the next state arrives; the button still cancels.
+- **Met by reading and not tested** (the log says so): a broadcast that replaces a waiting broadcast, as one sequence.
+- **Not verified before the build:** none of the 32 new or the rewritten tests has run on Robolectric. The test most likely to surprise is the one that drives a waiting manual backup through WorkManager's real threads and the bound status row. A test that does not behave as planned stops the build; no test is adjusted.
+- **For story U-085** (it receives `LateVisibleSmsOverlapAndGuardsTest.kt`): the comment above that class still says its two overlap tests run "on one thread"; since this story the first backup of one of them has a thread of its own (plan review, N-1).
 
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
