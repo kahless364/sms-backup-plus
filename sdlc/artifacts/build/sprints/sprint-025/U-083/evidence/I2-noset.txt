@@ -1,0 +1,4 @@
+FAIL service.BackupWorkerForegroundTest.automaticTypes_foregroundRefused_runAsToday [com.google.common.truth.Platform$ComparisonFailureWithFacts] com.google.common.truth.Platform$ComparisonFailureWithFacts: INCOMING: Result / expected: Retry / but was : Success {mOutputData=Data {}}
+FAIL service.BackupWorkerForegroundTest.automaticTypes_doNotRequestForeground [com.google.common.truth.Platform$ComparisonFailureWithFacts] com.google.common.truth.Platform$ComparisonFailureWithFacts: INCOMING: transport factory create() calls / expected: 1 / but was : 0
+RESULT run=NOSET cases=58 failed=2 expected=2 matches
+cases-exit=0

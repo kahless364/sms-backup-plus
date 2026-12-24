@@ -1,0 +1,4 @@
+CLASS com.zegoggles.smssync.scheduler.WorkManagerScheduler covered=162 missed=25
+PACKAGE com.zegoggles.smssync.scheduler covered=170 total=219 ratio=0.7763 percent=77.6 floor=0.75 ruled_floor=0.75
+CLASS com.zegoggles.smssync.service.BackupWorker covered=166 missed=16
+PACKAGE com.zegoggles.smssync.service covered=1176 total=1342 ratio=0.8763 percent=87.6 floor=0.85 ruled_floor=0.85

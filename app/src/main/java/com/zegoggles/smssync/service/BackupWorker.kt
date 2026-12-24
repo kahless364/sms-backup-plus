@@ -126,6 +126,15 @@ class BackupWorker @AssistedInject constructor(
             setForegroundOrContinue(createBackupForegroundInfo(), TAG, "BackupWorker")
         }
 
+        // U-083 (CNTR-MODERNIZATION-004 v5, Rule 4b): no automatic backup starts while auto backup
+        // is off. Switching it off cancels only what waits; a run left to finish can come back for
+        // its next period or a retry, and ends here. BROADCAST_INTENT has its own setting. The
+        // setting is read once, so a run that has started is not cut short.
+        if ((backupType == BackupType.INCOMING || backupType == BackupType.REGULAR) && !preferences.isAutoBackupEnabled) {
+            Log.i(TAG, "BackupWorker: skipped, auto backup is off (type=$backupType)")
+            return Result.success()
+        }
+
         val runAttempt = runAttemptCount
 
         val ctx = applicationContext

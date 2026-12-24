@@ -1,0 +1,45 @@
+ok  d37fa56ca079a4d7a1a2acc84741d12453211208 app/src/test/java/com/zegoggles/smssync/service/WorkManagerSchedulerRegularBootTest.kt
+ok  fdad0ea2dabab19d5a464815c9ece6dad90110ef app/src/main/java/com/zegoggles/smssync/App.java
+ok  fc0f2472d4b521d6e399370d7f4d357f820da5bf app/src/main/java/com/zegoggles/smssync/scheduler/BackupScheduler.java
+ok  352de240704597caf7ea55f7667bda053d0708e8 app/src/main/java/com/zegoggles/smssync/scheduler/WorkManagerScheduler.kt
+ok  ced4ea5341d4608f2ab945f770ec76e10c553c28 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  020e764b10cc4bdfbb4a0550b4ede8a2a76757c4 app/src/test/java/com/zegoggles/smssync/service/BackupWorkerForegroundTest.kt
+ok  3300853fb596a73a2f4dfa81d2322f2f4a37a5c9 app/src/test/java/com/zegoggles/smssync/service/AutoBackupOffSwitchTest.kt
+ok  8068b9b3d8ae379ad277924b77b3325c4d2c4761 app/src/test/java/com/zegoggles/smssync/service/AutoBackupOffRunTest.kt
+ok  f0326b2310adfb6d0d41d7c1f4c555c359be0405 app/src/test/java/com/zegoggles/smssync/AppSettingsEventTest.java
+ok  3b6e8ad1452809b56531ccc79b7193c98b175430 app/src/test/java/com/zegoggles/smssync/service/RegularRegistrationTest.kt
+ok  found=1 expected=1 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt: internal class LateSmsHarness(val context: Context) {
+ok  found=1 expected=1 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt: var onCheckSettings: (() -> Unit)? = null
+ok  found=1 expected=1 app/src/main/java/com/zegoggles/smssync/service/WorkerRetry.kt: internal fun ListenableWorker.retryOrGiveUp(tag: String, site: String): ListenableWorker.Result {
+ok  found=1 expected=1 app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt: const val RESTORE_WORK_NAME = "RESTORE"
+ok  found=1 expected=1 app/src/main/java/com/zegoggles/smssync/preferences/Preferences.java: ENABLE_AUTO_BACKUP("enable_auto_sync"),
+ok  found=1 expected=1 app/src/main/java/com/zegoggles/smssync/preferences/Preferences.java: INCOMING_TIMEOUT_SECONDS("auto_backup_incoming_schedule"),
+ok  found=1 expected=1 app/src/main/java/com/zegoggles/smssync/FlowCollectHelper.kt: val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+ok  found=1 expected=1 app/build.gradle: implementation 'androidx.work:work-runtime-ktx:2.9.1'
+ok  found=1 expected=1 app/build.gradle: testImplementation 'androidx.work:work-testing:2.9.1'
+RESULT text end mismatches=0
+text-exit=0
+clean=yes
+app/src/main/java/com/zegoggles/smssync/App.java
+app/src/main/java/com/zegoggles/smssync/scheduler/BackupScheduler.java
+app/src/main/java/com/zegoggles/smssync/scheduler/WorkManagerScheduler.kt
+app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+main-end
+warning: in the working copy of 'app/src/test/java/com/zegoggles/smssync/service/BackupWorkerForegroundTest.kt', LF will be replaced by CRLF the next time Git touches it
+app/src/test/java/com/zegoggles/smssync/service/BackupWorkerForegroundTest.kt
+app/src/test/java/com/zegoggles/smssync/AppSettingsEventTest.java
+app/src/test/java/com/zegoggles/smssync/service/AutoBackupOffRunTest.kt
+app/src/test/java/com/zegoggles/smssync/service/AutoBackupOffSwitchTest.kt
+app/src/test/java/com/zegoggles/smssync/service/RegularRegistrationTest.kt
+tests-end
+must-be-empty-end
+no-commit-end
+app/src/main/java/com/zegoggles/smssync/App.java:384:            scheduler.cancelWaitingAutomatic();
+app/src/main/java/com/zegoggles/smssync/scheduler/BackupScheduler.java:168:     * a waiting incoming one; switching auto backup off uses {@link #cancelWaitingAutomatic()}.
+app/src/main/java/com/zegoggles/smssync/scheduler/BackupScheduler.java:187:    void cancelWaitingAutomatic();
+app/src/main/java/com/zegoggles/smssync/scheduler/WorkManagerScheduler.kt:520:    override fun cancelWaitingAutomatic() {
+app/src/test/java/com/zegoggles/smssync/service/AutoBackupOffSwitchTest.kt:0
+app/src/test/java/com/zegoggles/smssync/service/AutoBackupOffRunTest.kt:0
+app/src/test/java/com/zegoggles/smssync/AppSettingsEventTest.java:0
+app/src/test/java/com/zegoggles/smssync/service/RegularRegistrationTest.kt:0
+974

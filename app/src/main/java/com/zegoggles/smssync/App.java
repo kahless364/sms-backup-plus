@@ -369,9 +369,8 @@ public class App extends Application implements Configuration.Provider {
     }
 
     private void rescheduleJobs() {
-        scheduler.cancelAll();
-
         if (preferences.isAutoBackupEnabled()) {
+            scheduler.cancelAll();
             scheduler.scheduleRegular();
 
             // U-017: isUseOldScheduler() guard removed. WorkManagerScheduler enqueues the
@@ -379,6 +378,10 @@ public class App extends Application implements Configuration.Provider {
             if (preferences.getIncomingTimeoutSecs() > 0) {
                 scheduler.scheduleContentTrigger();
             }
+        } else {
+            // U-083 (CNTR-MODERNIZATION-004 v5, Rule 4b): cancel what waits, let a running backup
+            // finish. cancelAll() would stop a running regular backup and leave a waiting incoming one.
+            scheduler.cancelWaitingAutomatic();
         }
     }
 

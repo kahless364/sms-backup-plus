@@ -1,0 +1,5 @@
+FAIL service.RegularRegistrationTest.boot_overOneTimeSeed_enqueued_firstRunAfter60s [com.google.common.truth.Platform$ComparisonFailureWithFacts] com.google.common.truth.Platform$ComparisonFailureWithFacts: first-run delay in ms / value of: getInitialDelayMillis() / expected: 60000 / but was : 0
+FAIL service.RegularRegistrationTest.boot_overOneTimeSeed_cancelled_firstRunAfter60s [com.google.common.truth.Platform$ComparisonFailureWithFacts] com.google.common.truth.Platform$ComparisonFailureWithFacts: first-run delay in ms / value of: getInitialDelayMillis() / expected: 60000 / but was : 0
+FAIL service.RegularRegistrationTest.boot_overOneTimeSeed_succeeded_firstRunAfter60s [com.google.common.truth.Platform$ComparisonFailureWithFacts] com.google.common.truth.Platform$ComparisonFailureWithFacts: first-run delay in ms / value of: getInitialDelayMillis() / expected: 60000 / but was : 0
+RESULT run=M-A26 cases=46 failed=3 expected=3 matches
+cases-exit=0

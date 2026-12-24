@@ -1,0 +1,5 @@
+FAIL service.WorkManagerSchedulerRegularBootTest.boot_degraded_never_cancelsNothing [com.google.common.truth.Platform$ComparisonFailureWithFacts] com.google.common.truth.Platform$ComparisonFailureWithFacts: state / value of: getState() / expected: ENQUEUED / but was : CANCELLED
+FAIL service.WorkManagerSchedulerRegularBootTest.boot_degraded_afterRegistered_leavesItUnchanged [com.google.common.truth.AssertionErrorWithFacts] com.google.common.truth.AssertionErrorWithFacts: scheduleBootup() while degraded / expected: null / but was : ScheduledJob{tag='REGULAR', description='WorkManagerScheduler:REGULAR @ 3600s'}
+FAIL service.WorkManagerSchedulerRegularBootTest.boot_autoBackupOff_cancelsAll [com.google.common.truth.AssertionErrorWithFacts] com.google.common.truth.AssertionErrorWithFacts: scheduleBootup() with auto backup off / expected: null / but was : ScheduledJob{tag='REGULAR', description='WorkManagerScheduler:REGULAR @ 3600s'}
+RESULT run=M-A22 cases=78 failed=3 expected=3 matches
+cases-exit=0

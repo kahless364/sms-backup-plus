@@ -5,13 +5,13 @@ gate_id: "planning"
 checkpoint: "planning"
 verdict: "PASS"
 agent: "Solution Architect"
-timestamp: "2026-12-23T23:00:00Z"
+timestamp: "2026-12-24T00:06:00Z"
 iteration: 1
-amendment: "A3"
+amendment: "A4"
 base_commit: "6df7393f"   # PLAN_HEAD of iteration 1 and A1; A2 and A3 were written at addddad1, where every start blob is met; the start commit is read at I0
 contracts_verified:
   - CNTR-MODERNIZATION-004   # version 5, approved
-risks_identified: 13
+risks_identified: 14
 ---
 
 # Implementation Plan: U-083 — Switching Auto Backup Off Cancels the Automatic Backups That Are Waiting and Lets One That Is Running Finish (CNTR-MODERNIZATION-004 v5, Rule 4b)
@@ -22,6 +22,23 @@ Every `INCOMING` or `REGULAR` run that starts while auto backup is off ends at o
 
 **Planning state.** Planned at `6df7393f` on `sdlc/modernization-plan`; the start texts were those the plans of U-076, U-077 and U-081 produce. **Amended (A2) at `addddad1`:** those three stories are built and closed, and the start
 blobs are exactly the predicted ones. Nothing was built or run with Gradle, and no test was run. All Kotlin and Java below was compiled for A2, and what A3 changed again for A3, in a scratch folder with the build's compiler and library versions (section 10, S22, S29).
+
+## Amendment A4 (after the code review; a rework step, I6)
+
+I0 to I5 are done and confirmed: 14 of 46 tests red at the start, 30 of 30 injections detected, 974 tests green, all blobs as planned. The code review found no fault in the code and one blocker in the evidence (B-1): the log calls the order of reading, cancel and start untestable, and that is not true for work-testing 2.9.1. **A4 plans one step, I6, for a third developer session.**
+**Nothing recorded in I0 to I5 changes:** the four production files, the five test files and M-A1 to M-A30 keep their blobs. New: `$ORT`, M-A31. Changed: the tool.
+
+| Point | Change | Place |
+|-------|--------|-------|
+| B-1, S-5: the unverified claim | A probe with a task executor the test steps by hand: a start before the reading, between the reading and the cancel, and behind the cancel. Three tests in a fifth new file; M-A31 breaks all three. One run as written; otherwise the fallback, which restores the tree of I5 | I6; N-5; M-A31; D16; 2.2; L19 |
+| The log | The replacement of the last runtime claim, for both outcomes | I6, "The log" |
+| The tool | Writes and checks N-5; `text end`, and with it `clean`, is right with and without the probe and says which (`probe=yes`, `probe=no`) | 3.3; section 3 |
+| The end gate | Once more if the probe is kept (977 tests). The APK of record stays I5's: same production blobs | I6 step 5 |
+| Counts for both outcomes | Kept: 49 new tests, 977, 31 injections, 38 Gradle runs. Fallback: 46, 974, 30, 36 | 5.3 |
+| W-2: the step from the switch to the event | Declined here, with reasons and a sketch; to story U-086 | 8.5 |
+| W-3: what U-073 has to read again | The list in full | Section 9 |
+| Commit list and commands | Both outcomes | Section 9 |
+| S31, and the remark on `App` in I5 step 2 | Corrected | Section 10; I5 |
 
 ## Amendment A3 (2026-12-23, after the plan gates' second pass; ruling 171; before the build)
 
@@ -128,6 +145,7 @@ later edit of that file can add the half-sentence.
 | Rulings 73, 81, 104, 116, 118, 121, 122; Record 18 | Self-test; dependency checks; patterns section; scratch guard; lock-file rule; coverage by production file; no `diff` or `cmp` |
 | REQ-MODERNIZATION-015 AC-13 (as amended by CR-016) | The counting rule (5.3) |
 | (A2) The story's three orchestrator notes of 2026-12-23; ruling 169 (Record 62) | The additions of Amendment A2 |
+| (A4) `review-code.md` (B-1, W-2, W-3), `review-security.md` (S-5) | Step I6 |
 | (A3) Ruling 171 (2026-12-23), and the three gate reports at iteration 2 | SC-8 to SC-11 accepted; the changes of Amendment A3 |
 | (A2) Rulings 133, 136, 138, 168; Records 20, 62, 63, 65 | Work folder; repository refusals; Truth's class; device settings, the flush after an installation, the APK, the log extract |
 
@@ -156,6 +174,7 @@ the AARs of the local Gradle cache).
 | L16 | (A2) `UPDATE` asks for the type (one-time or periodic) before it asks for the state, so a one-time entry fails it in every state; over a `CANCELLED` periodic entry it deletes it and inserts the new request | read (`WorkerUpdater.enqueueUniquelyNamedPeriodic`); G3 to G6 |
 | L17 | (A2) A run that ends after its entry was updated is resolved by its id, not by its generation: it goes back to `ENQUEUED` with the next period | read (`WorkerWrapper.onWorkFinished`, `resetPeriodicAndResolve`); **shown by G1** |
 | L18 | (A2) With the stand-in, `scheduleBootup()`, the listener on the `UPDATE` and `cancelWaitingAutomatic()` run on whatever thread calls them, and an open `SettableFuture` holds a reader until it is completed or interrupted | read; **shown by G7, G8, S12** at the red run and M-A27 to M-A30 |
+| L19 | (A4) With a configured task executor the test helper builds `SerialExecutorImpl` over it (first in, first out, one task handed over at a time) and keeps its main-thread step synchronous; a start is two tasks, and a reading and a cancel are one task each | read (`WorkManagerTestInitHelper`, `TestWorkManagerImplKt`, `SerialExecutorImpl`, `WorkLauncherImpl`, `StartWorkRunnable`, `Processor.startWork`, `WorkerWrapper`, `CancelWorkRunnable`, `StatusRunnable`); **shown or not at I6** (O1 to O3) |
 
 ### 1.1 The start text of each file
 
@@ -218,7 +237,8 @@ Facts: the setting is stored (L7), *then* the handler posts the reading (L2). A 
 - **An entry read as waiting that starts before its cancel runs** is stopped. That run reads the setting after "off" was stored, so it would have ended at once. The one exception is Q4.
 
 As long as auto backup is not switched on again in the same moment, the two rules together leave no case in which a backup that has begun to work is stopped by the switch. The contract's known limit (1)
-stays true as written (such a run is stopped), and apart from Q4 it costs nothing. This rests on reading, not on a test: the harness runs every task at once.
+stays true as written (such a run is stopped), and apart from Q4 it costs nothing. The tests of I1 to I5 run every task at once and cannot show this order. Step I6 probes it on WorkManager's own queue (N-5): O2 for the first bullet, O1 for the second, O3 for a start that comes behind the cancel. If the probe has to be
+taken out again, the order rests on reading, and the log says what was tried.
 
 What remains:
 
@@ -284,7 +304,7 @@ continues above the watermark. A left `INCOMING` run is not touched. See SC-3.
 If one does not behave as labelled, row D6 stops the build; nothing is adjusted.
 
 **What the held-worker tests prove, and what not.** They run against WorkManager's own database, processor and cancel code, so they show that the
-operation leaves a truly running entry alone and that its worker is not stopped. They do not show the order of tasks on a phone (2.2), the
+operation leaves a truly running entry alone and that its worker is not stopped. They do not show the order of tasks (2.2; for that N-5, step I6), the
 behaviour of the real `BackupWorker` while held (a plain worker stands in; the operation never looks at the class), or anything about Android's job scheduler.
 
 ### 2.6 Alternatives not chosen
@@ -326,7 +346,7 @@ Books are recalled, not opened.
 Short names: `$APP`, `$BS`, `$WMS`, `$BW` are the four production files of 1.1 under `app/src/main/java/com/zegoggles/smssync/`. Tests, under
 `app/src/test/java/com/zegoggles/smssync/`: `$SWT` = `service/AutoBackupOffSwitchTest.kt`, `$RNT` = `service/AutoBackupOffRunTest.kt`,
 `$APT` = `AppSettingsEventTest.java`, `$RGT` = `service/RegularRegistrationTest.kt`, `$FGT` = `service/BackupWorkerForegroundTest.kt`. `$RBT` in the tool is U-076's
-`service/WorkManagerSchedulerRegularBootTest.kt`, which is checked and run but never edited.
+`service/WorkManagerSchedulerRegularBootTest.kt`, which is checked and run but never edited. `$ORT` = `service/AutoBackupOffOrderTest.kt`, the probe of step I6.
 
 | File | Edits | End blob | numstat |
 |------|-------|----------|---------|
@@ -339,7 +359,8 @@ Short names: `$APP`, `$BS`, `$WMS`, `$BW` are the four production files of 1.1 u
 | `$RNT` (new) | N-2 | `8068b9b3d8ae379ad277924b77b3325c4d2c4761` | - |
 | `$APT` (new) | N-3 | `f0326b2310adfb6d0d41d7c1f4c555c359be0405` | - |
 | `$RGT` (new) | N-4 | `3b6e8ad1452809b56531ccc79b7193c98b175430` | - |
-| `$TL/u083_tool.py` (new, evidence) | - | `76926b586f1b9c1b1a26ccaed9a3b639e187f339` | - |
+| `$ORT` (new, step I6; absent in the fallback) | N-5 | `5ef3549f5878322473bed6df1ed2a2b574ed0fda` | - |
+| `$TL/u083_tool.py` (new, evidence) | - | `4402c7d5315b7225714e4e5be580e4ebb22ca4e4` from I6 on; I0 to I5 ran with `76926b586f1b9c1b1a26ccaed9a3b639e187f339` (the plan's text at Amendment A3) | - |
 
 The tool of 3.3 writes the new files and applies the edits **from this plan's text**, so nothing is typed twice. It checks every old text (exactly once) and
 every blob. Blobs are those of the LF form.
@@ -1640,6 +1661,237 @@ class RegularRegistrationTest {
 new request (generation + 1), the worker is not stopped, and the run ends into the next period. It does **not** show the boot path of a phone (a restart ends the process, WorkManager first puts interrupted
 work back to waiting, and `BootReceiver` then calls while a run may have begun), Android's job scheduler, the real `BackupWorker`, or WorkManager 2.12.0; there story U-073 runs this test again.
 
+**N-5**, `$ORT` (3 tests; Amendment A4, step I6 only: the probe of the order in 2.2, kept as a test if it works):
+```kotlin
+package com.zegoggles.smssync.service
+
+import android.content.Context
+import android.util.Log
+import androidx.work.Configuration
+import androidx.work.ExistingWorkPolicy
+import androidx.work.OneTimeWorkRequest
+import androidx.work.WorkManager
+import androidx.work.testing.WorkManagerTestInitHelper
+import com.google.common.truth.Truth.assertWithMessage
+import com.zegoggles.smssync.preferences.Preferences
+import com.zegoggles.smssync.preferences.SecretStore
+import com.zegoggles.smssync.scheduler.WorkManagerScheduler
+import org.junit.After
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.mockito.Mock
+import org.mockito.Mockito.`when`
+import org.mockito.MockitoAnnotations
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+import org.robolectric.shadows.ShadowLog
+import java.util.UUID
+import java.util.concurrent.ConcurrentLinkedQueue
+import java.util.concurrent.Executor
+import java.util.concurrent.ExecutorService
+import java.util.concurrent.Executors
+import java.util.concurrent.TimeUnit
+
+/**
+ * U-083 (CNTR-MODERNIZATION-004 v5, Rule 4b, known limit (1)): the switch-off reads the state of an entry and
+ * cancels it in a later task, so a start can come before the reading, between the two, or after the cancel.
+ *
+ * WorkManager runs its tasks one after the other on a serial executor over Configuration's task executor. The
+ * test helper replaces that executor by a synchronous one only when none is configured. Here it is
+ * [SteppedExecutor]: a task waits until the test runs it, so the test decides what comes between two tasks.
+ * Nothing is counted: each test checks by the scheduler's own line and by the stored state that the order it
+ * means is the order it got. The worker is AutoBackupOffSwitchTest's held one.
+ *
+ * Not shown: Android's job scheduler, and the main looper, which on a phone lies between the state RUNNING and
+ * the call of doWork (the test helper runs that step at once).
+ */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [29])
+class AutoBackupOffOrderTest {
+
+    private lateinit var context: Context
+    private lateinit var scheduler: WorkManagerScheduler
+    private lateinit var workerExecutor: ExecutorService
+    private val tasks = SteppedExecutor()
+
+    @Mock private lateinit var preferences: Preferences
+    @Mock private lateinit var secretStore: SecretStore
+
+    @Before
+    fun setUp() {
+        MockitoAnnotations.openMocks(this)
+        @Suppress("DEPRECATION")
+        context = RuntimeEnvironment.application
+        HeldRun.current = HeldRun()
+
+        workerExecutor = Executors.newSingleThreadExecutor()
+        val config = Configuration.Builder()
+            .setMinimumLoggingLevel(Log.DEBUG)
+            .setExecutor(workerExecutor)
+            .setTaskExecutor(tasks)
+            .setWorkerFactory(BackupWorker.TestableBackupWorkerFactory())
+            .build()
+        WorkManagerTestInitHelper.initializeTestWorkManager(context, config)
+        tasks.runAll()
+
+        // "off" is stored before the switch-off is handled, so every run in these tests starts after it.
+        `when`(preferences.isAutoBackupEnabled).thenReturn(false)
+        scheduler = WorkManagerScheduler(context, preferences, secretStore)
+        ShadowLog.clear()
+    }
+
+    @After
+    fun tearDown() {
+        HeldRun.current.release.countDown()
+        workerExecutor.shutdownNow()
+        workerExecutor.awaitTermination(10L, TimeUnit.SECONDS)
+    }
+
+    /** Known limit (1). The run began after "off" was stored; the start rule would have ended it at once. */
+    @Test
+    fun startBetweenTheReadingAndTheCancel_isStopped() {
+        val id = seedWaitingIncoming()
+
+        askForStart(id)
+        scheduler.cancelWaitingAutomatic()
+        tasks.runUntil("the entry runs") { state(id) == "RUNNING" }
+
+        assertWithMessage("placement: the start came before the cancel").that(run(id)).isEqualTo("RUNNING, worker stopped: false")
+        assertWithMessage("placement: the reading came before the start").that(readings()).containsExactly("left 0 running")
+
+        tasks.runAll()
+
+        assertWithMessage("the entry after its cancel").that(run(id)).isEqualTo("CANCELLED, worker stopped: true")
+        endTheRun()
+        assertWithMessage("the entry after its run (it does not come back)").that(state(id)).isEqualTo("CANCELLED")
+    }
+
+    /** The start is under way when the switch-off is handled, and overtakes the reading. */
+    @Test
+    fun startBeforeTheReading_isLeft_andFinishes() {
+        val id = seedWaitingIncoming()
+
+        askForStart(id)
+        runUpToHere()
+        assertWithMessage("placement: the entry still waits at the switch-off").that(state(id)).isEqualTo("ENQUEUED")
+        scheduler.cancelWaitingAutomatic()
+        tasks.runAll()
+
+        assertWithMessage("the entry that ran before the reading").that(run(id)).isEqualTo("RUNNING, worker stopped: false")
+        assertWithMessage("placement: the start came before the reading").that(readings()).containsExactly("left 1 running")
+        endTheRun()
+        assertWithMessage("the entry after its run").that(state(id)).isEqualTo("SUCCEEDED")
+    }
+
+    /** The start is asked for after the switch-off, but before the cancel has run. */
+    @Test
+    fun cancelBeforeTheStart_theWorkerNeverRuns() {
+        val id = seedWaitingIncoming()
+
+        scheduler.cancelWaitingAutomatic()
+        askForStart(id)
+        assertWithMessage("placement: the entry still waits when its start is asked for").that(state(id)).isEqualTo("ENQUEUED")
+        tasks.runAll()
+
+        assertWithMessage("the entry whose cancel came first").that(state(id)).isEqualTo("CANCELLED")
+        workerExecutor.submit(Runnable {}).get(10L, TimeUnit.SECONDS)
+        assertWithMessage("a worker was started").that(HeldRun.current.worker != null).isFalse()
+    }
+
+    // ---- Helpers ----------------------------------------------------------------------------
+
+    private fun workManager(): WorkManager = WorkManager.getInstance(context)
+
+    /** An entry under INCOMING that waits one hour; when it is started, it is held until the test releases it. */
+    private fun seedWaitingIncoming(): UUID {
+        val request = OneTimeWorkRequest.Builder(HeldSeedWorker::class.java).setInitialDelay(1L, TimeUnit.HOURS).build()
+        workManager().enqueueUniqueWork("INCOMING", ExistingWorkPolicy.REPLACE, request)
+        tasks.runAll()
+        assertWithMessage("precondition: the seed").that(state(request.id)).isEqualTo("ENQUEUED")
+        return request.id
+    }
+
+    /** What the end of the delay does: WorkManager is asked to start the entry. The start itself is two later tasks. */
+    private fun askForStart(id: UUID) = WorkManagerTestInitHelper.getTestDriver(context)!!.setInitialDelayMet(id)
+
+    /** Runs the tasks that are queued now, and none of those they queue. */
+    private fun runUpToHere() {
+        var reached = false
+        val taskExecutor = Class.forName(IMPL + "WorkManagerImpl").getMethod("getWorkTaskExecutor").invoke(workManager())
+        val serial = Class.forName(IMPL + "utils.taskexecutor.TaskExecutor").getMethod("getSerialTaskExecutor").invoke(taskExecutor)
+        (serial as Executor).execute { reached = true }
+        tasks.runUntil("the tasks queued so far") { reached }
+    }
+
+    /** The stored state, read past the queue: getWorkInfoById would itself be a task and wait behind the others. */
+    private fun state(id: UUID): String {
+        val database = Class.forName(IMPL + "WorkManagerImpl").getMethod("getWorkDatabase").invoke(workManager())
+        val dao = Class.forName(IMPL + "WorkDatabase").getMethod("workSpecDao").invoke(database)
+        val stored = Class.forName(IMPL + "model.WorkSpecDao").getMethod("getState", String::class.java).invoke(dao, id.toString())
+        return "$stored"
+    }
+
+    private fun run(id: UUID): String {
+        assertWithMessage("the held worker started").that(HeldRun.current.started.await(10L, TimeUnit.SECONDS)).isTrue()
+        return "${state(id)}, worker stopped: ${HeldRun.current.worker!!.isStopped}"
+    }
+
+    /** What the switch-off has read under INCOMING so far: the end of the line it writes with the reading. */
+    private fun readings(): List<String> = ShadowLog.getLogsForTag(BackupWorker.TAG).mapNotNull { it.msg }
+        .filter { it.startsWith("WorkManagerScheduler: auto backup is off, INCOMING: ") }.map { it.substringAfterLast(", ") }
+
+    private fun endTheRun() {
+        HeldRun.current.release.countDown()
+        workerExecutor.submit(Runnable {}).get(10L, TimeUnit.SECONDS)
+        tasks.runAll()
+    }
+
+    private companion object {
+        const val IMPL = "androidx.work.impl."
+    }
+}
+
+/** U-083: an executor whose tasks wait until the test runs them, in their order, on the test's thread. */
+internal class SteppedExecutor : Executor {
+    private val queue = ConcurrentLinkedQueue<Runnable>()
+
+    override fun execute(command: Runnable) {
+        queue.add(command)
+    }
+
+    /** Runs one task after the other until [reached]; fails when none is left, or after a thousand. */
+    fun runUntil(label: String, reached: () -> Boolean) {
+        var left = 1000
+        while (!reached()) {
+            val task = queue.poll()
+            assertWithMessage("a task is left to run until: $label").that(task != null && left-- > 0).isTrue()
+            task!!.run()
+        }
+    }
+
+    /** Runs every task, those included that are queued meanwhile. */
+    fun runAll() = runUntil("nothing is queued") { queue.isEmpty() }
+}
+```
+
+**Why these orders come out (read in WorkManager and work-testing 2.9.1).** `initializeTestWorkManager(context, config)` puts in its synchronous executors only if `isUsingDefaultTaskExecutor()`; with `setTaskExecutor` it builds the library's own
+`SerialExecutorImpl` over the given one, which hands over one task at a time, in the order of arrival. A start is two tasks: `StartWorkRunnable`, which queues `WorkerWrapper.run`, which writes `RUNNING` and starts the worker. The switch-off queues the
+cancel of the trigger and two readings; the listener on a reading queues the cancel of the entry.
+
+| Test | Queue, in order | What the library gives |
+|------|-----------------|------------------------|
+| O1 | start asked, trigger cancel, readings (`ENQUEUED`), **run**, **cancel** | the worker starts and is stopped by the cancel: `CANCELLED` |
+| O2 | start asked, **run**, trigger cancel, readings (`RUNNING`) | left; the run ends `SUCCEEDED` |
+| O3 | trigger cancel, readings (`ENQUEUED`), start asked, **cancel**, run | the run finds itself interrupted; the worker never starts |
+
+`PRESERVE_EXECUTORS` was not chosen: it also puts the main-thread step on the real main looper, which the test would have to idle in step with the queue, for no further order of these tasks.
+
+**What the probe proves, and what not.** It proves the order argument of 2.2 for WorkManager's own queue, database, processor and cancel, on the same serial executor class a phone uses: in all three orders the switch-off does what 2.2 says. The run is a held plain worker;
+that a real automatic run which starts with auto backup off does nothing is proved by R1, R2, R13 and R14, and that "off" is stored before the switch-off is handled is still read (L7). It does not show the real main looper (on a phone the call of `doWork` waits there after
+`RUNNING`, so a cancel can also fall in between; then the worker never works), Android's job scheduler, several threads at once, or a phone.
+
 **Test toolchain.** The tests use APIs that existing tests already use (`TestListenableWorkerBuilder` with tag and attempt always set, `WorkManagerTestInitHelper`,
 `ShadowLog`, Mockito mocks with an `Answer`, U-076's `setDelegate` stand-in, Guava's `SettableFuture`), and four that none uses yet: `Mockito.mockingDetails`, `Mockito.clearInvocations`,
 `Shadows.shadowOf(Looper)` and `WorkInfo`'s public constructor. All were compiled for Amendment A2 against Mockito 5.24.0, Robolectric 4.18.1 and WorkManager 2.9.1 (section 10, S22).
@@ -1650,6 +1902,7 @@ work back to waiting, and `BootReceiver` then calls while a run may have begun),
 """U-083: the plan's edits, injections and checks. From the repository root:
   python -I -X utf8 u083_tool.py text start|red|noset|end    every blob and every relied-on text, against the plan
   python -I -X utf8 u083_tool.py files PLAN                  write the new test files N-1 to N-4
+  python -I -X utf8 u083_tool.py files PLAN N-5              write the probe of step I6 (N-5)
   python -I -X utf8 u083_tool.py apply PLAN E-1 [E-2 ...]    apply edits; checks all old texts first, then writes
   python -I -X utf8 u083_tool.py mutate PLAN M-A1            apply one injection to a file that has its end blob
   python -I -X utf8 u083_tool.py cases RUN RESULTS           the failing set of one run against plan table 4.8
@@ -1663,7 +1916,9 @@ S, T = 'app/src/main/java/com/zegoggles/smssync/', 'app/src/test/java/com/zegogg
 FILES = {'$APP': S + 'App.java', '$BS': S + 'scheduler/BackupScheduler.java', '$WMS': S + 'scheduler/WorkManagerScheduler.kt',
          '$BW': S + 'service/BackupWorker.kt', '$FGT': T + 'service/BackupWorkerForegroundTest.kt',
          '$SWT': T + 'service/AutoBackupOffSwitchTest.kt', '$RNT': T + 'service/AutoBackupOffRunTest.kt', '$APT': T + 'AppSettingsEventTest.java',
-         '$RGT': T + 'service/RegularRegistrationTest.kt', '$RBT': T + 'service/WorkManagerSchedulerRegularBootTest.kt'}
+         '$RGT': T + 'service/RegularRegistrationTest.kt', '$RBT': T + 'service/WorkManagerSchedulerRegularBootTest.kt',
+         '$ORT': T + 'service/AutoBackupOffOrderTest.kt'}
+PROBE = '5ef3549f5878322473bed6df1ed2a2b574ed0fda'   # $ORT, step I6; the end state is right with it and without it
 RBT = 'd37fa56ca079a4d7a1a2acc84741d12453211208'   # U-076's tests, never edited; M-A21 to M-A24 run them
 START = {'$RBT': RBT,
          '$APP': '474f54a6d800c2e814934df3ae3c74e28551c2f6',
@@ -1712,7 +1967,8 @@ MUT = {'M-A1': '1dc50e1c74d93e1558fe523d8d5010d85699570b',
          'M-A27': '6bd863877b236c5ef3064fc59060ed41a13c1c1e',
          'M-A28': '2b46faee2e294cd1fe197c3880b26f9c46d70a7c',
          'M-A29': '6944a1dadf25c57b8aeb36a72be73f4dff5d9406',
-         'M-A30': 'e0e49c0a91186f904a2924d8479f15e8914dfd49'}
+         'M-A30': 'e0e49c0a91186f904a2924d8479f15e8914dfd49',
+         'M-A31': '203d1706c59e41073d4ede1940954193bdb10f9f'}
 # texts of files this story does not change: (file, text)
 RELY = [
     (T + 'service/LateVisibleSmsFixtures.kt', 'internal class LateSmsHarness(val context: Context) {\n'),
@@ -1746,6 +2002,10 @@ A1, A2 = A + 'settingsEvent_autoBackupOff_cancelsOnlyWhatWaits', A + 'settingsEv
 W12, W13 = W + 'switchOff_stateStillOpen_callerDoesNotWait', W + 'switchOff_encryptionDegraded_waitingIncoming_cancelled'
 R19, R20 = R + 'autoBackupOff_broadcastAtHighAttempts_backsUp', R + 'autoBackupOff_skipAtHighAttempts_setsTheWatermark'
 G9 = G + 'boot_beforeTheFirstRun_keepsTheEntry_firstRunAfter60s'
+O = 'service.AutoBackupOffOrderTest.'
+O1, O2 = O + 'startBetweenTheReadingAndTheCancel_isStopped', O + 'startBeforeTheReading_isLeft_andFinishes'
+O3 = O + 'cancelBeforeTheStart_theWorkerNeverRuns'
+ORD = {O1, O2, O3}
 R13, R14 = (R + f'autoBackupOff_{x}AtHighAttempts_endsAtOnce' for x in ('incoming', 'regular'))
 R15, R16 = (R + f'autoBackupOn_{x}AtHighAttempts_backsUp' for x in ('incoming', 'regular'))
 R17, R18 = R + 'autoBackupOff_manualAtHighAttempts_backsUp', R + 'autoBackupOn_manualAtAnyAttempt_backsUp'
@@ -1775,11 +2035,13 @@ SETS = {
     'M-A16': CAP | {R15, R16, R17, R18, R19, R20}, 'M-A17': {F6, F7}, 'M-A18': {R15, R16, R19}, 'M-A19': {R13, R14}, 'M-A20': {A3},
     'M-A21': {G1, G9, T1, T29, T31}, 'M-A22': {T27, T28, T30}, 'M-A23': {T24, T25}, 'M-A24': {T26},
     'M-A25': {G2, G3}, 'M-A26': {G4, G5, G6}, 'M-A27': {G7, G8}, 'M-A28': {G8}, 'M-A29': {W12}, 'M-A30': {W12},
+    'PROBE': set(), 'M-A31': ORD,
 }
 THREE = [W[:-1], R[:-1], A[:-1]]
 FOUR = THREE + [G[:-1]]
 CLASSES = {'RED': FOUR, 'NOSET': FOUR + [F[:-1]], 'GREEN': FOUR + [F[:-1], C[:-1], B[:-1]], 'M-A16': [C[:-1], R[:-1]], 'M-A17': [F[:-1]]}   # others: THREE
 CLASSES.update({f'M-A{i}': FOUR + ([B[:-1]] if i < 25 else []) for i in range(21, 29)})
+CLASSES.update({'PROBE': [O[:-1]], 'M-A31': [O[:-1]]})
 AFTER, MANUAL = r'Result of a start with auto backup off', r'SMS a manual backup uploads afterwards'
 AT4, OPEN = r'Result at attempt 4', r'scheduleBootup\(\) while its UPDATE is open.*still waiting'
 UNREAD, DELAY = r'warnings about the unreadable state', r'first-run delay in ms'
@@ -1814,7 +2076,9 @@ WHY = {'RED': {W1: S1C, W2: S2C, W5: r'the running REGULAR entry.*CANCELLED, wor
        'M-A24': {T26: r'scheduleIncoming\(\)'}, 'M-A25': {G2: DELAY, G3: DELAY}, 'M-A26': {G4: DELAY, G5: DELAY, G6: DELAY},
        'M-A27': {G7: OPEN, G8: OPEN}, 'M-A28': {G8: r'the listener on the failed UPDATE.*still waiting'},
        'M-A29': {W12: r'the switch-off while the state is open.*still waiting'},
-       'M-A30': {W12: r'the listener while its cancels are open.*still waiting'}}
+       'M-A30': {W12: r'the listener while its cancels are open.*still waiting'},
+       'M-A31': {O1: r'the entry after its cancel.*RUNNING, worker stopped: false', O2: r'the entry that ran before the reading.*CANCELLED, worker stopped: true',
+                 O3: r'the entry whose cancel came first.*RUNNING'}}
 
 
 def read(path):
@@ -1857,7 +2121,10 @@ def text_state(state):
         n = read(path)[0].count(needle) if os.path.isfile(path) else -1
         bad += n != 1
         print(f"{'ok ' if n == 1 else 'BAD'} found={n} expected=1 {path}: {needle.strip().splitlines()[0]}")
-    print(f'RESULT text {state} mismatches={bad}')
+    probe = os.path.exists(FILES['$ORT'])   # step I6: the probe belongs to the end state, or is absent
+    if probe:
+        bad += not is_blob(FILES['$ORT'], PROBE) or state != 'end'
+    print(f"RESULT text {state} mismatches={bad} probe={'yes' if probe else 'no'}")
     return bad == 0
 
 
@@ -1877,8 +2144,8 @@ def block(plan, key, count):
     return FILES[heads[0][0]], texts[:count]
 
 
-def files(plan):
-    todo = [(k, *block(plan, k, 1)) for k in ('N-1', 'N-2', 'N-3', 'N-4')]
+def files(plan, keys):
+    todo = [(k, *block(plan, k, 1)) for k in keys]
     there = [path for _, path, _ in todo if os.path.exists(path)]
     if there:
         print(f'BAD exists already, nothing written: {there}')
@@ -1886,7 +2153,7 @@ def files(plan):
     ok = True
     for _, path, (text,) in todo:
         write(path, text, False)
-        ok &= is_blob(path, RED[next(k for k in FILES if FILES[k] == path)])
+        ok &= is_blob(path, dict(RED, **{'$ORT': PROBE})[next(k for k in FILES if FILES[k] == path)])
     return ok
 
 
@@ -1943,9 +2210,9 @@ def cases(run, results):
             want = WHY.get(run, {}).get(name)
             if want and not re.search(want, message):
                 bad.append(f'failed for another reason: {name}')
-    due = {n for n in NEW | {F6, F7} | CAP | BOOT if n.rsplit('.', 1)[0] in classes}
+    due = {n for n in NEW | {F6, F7} | CAP | BOOT | ORD if n.rsplit('.', 1)[0] in classes}
     bad += [f'not run: {n}' for n in sorted(due - seen)]
-    bad += [f'unknown test in a new class: {n}' for n in sorted(seen - NEW) if n.startswith((W, R, A, G))]
+    bad += [f'unknown test in a new class: {n}' for n in sorted(seen - NEW - ORD) if n.startswith((W, R, A, G, O))]
     bad += [f'expected to fail, passed: {n}' for n in sorted(SETS[run] - failed)]
     bad += [f'failed, not expected: {n}' for n in sorted(failed - SETS[run])]
     for b in bad:
@@ -1962,7 +2229,9 @@ if __name__ == '__main__':
     if len(a) == 2 and a[0] == 'text' and a[1] in ('start', 'red', 'noset', 'end'):
         ok = text_state(a[1])
     elif len(a) == 2 and a[0] == 'files':
-        ok = files(read(a[1])[0])
+        ok = files(read(a[1])[0], ('N-1', 'N-2', 'N-3', 'N-4'))
+    elif len(a) == 3 and a[0] == 'files' and a[2] == 'N-5':
+        ok = files(read(a[1])[0], ('N-5',))
     elif len(a) > 2 and a[0] == 'apply':
         ok = edit(read(a[1])[0], a[2:])
     elif len(a) == 3 and a[0] == 'mutate' and a[2] in MUT:
@@ -1990,6 +2259,7 @@ R=app/build/test-results/testDebugUnitTest; JX=app/build/reports/jacoco/jacocoTe
 P=com.zegoggles.smssync
 RN="--tests $P.service.AutoBackupOffRunTest"; THREE="--tests $P.service.AutoBackupOffSwitchTest $RN --tests $P.AppSettingsEventTest"
 FOUR="$THREE --tests $P.service.RegularRegistrationTest"; RB="--tests $P.service.WorkManagerSchedulerRegularBootTest"
+ORT=$TS/service/AutoBackupOffOrderTest.kt; OT="--tests $P.service.AutoBackupOffOrderTest"   # step I6
 FG="--tests $P.service.BackupWorkerForegroundTest"; CAP="--tests $P.service.BackupWorkerRetryCapTest"
 REG="--tests $P.service.WorkManagerScheduler* --tests $P.receiver.BootReceiverTest --tests $P.worker.BackupTriggerWorkerTest --tests $P.activity.MainViewModelTest --tests $P.service.BackupWorker*"
 WORK="<the work folder the orchestrator's brief names>"   # raw logs, pristine copies, the end APK; never chosen by the developer, never named in a repository file
@@ -2007,7 +2277,7 @@ clean() { local f; ( cd "$WORK/pristine" 2>/dev/null && sha256sum -c --quiet pri
 back() { cp "$WORK/pristine/$(basename "$1")" "$1" && clean; }
 inj() { local id=$1 run=${2:-$1} f c k s v; now() { date -u +%Y-%m-%dT%H:%M:%SZ; }
   case $id in M-A6|M-A7|M-A20) f=$APP;; M-A8|M-A9|M-A10|M-A11|M-A12|M-A16|M-A17|M-A18|M-A19) f=$BW;; *) f=$WMS;; esac
-  case $id in M-A16) c="$CAP $RN";; M-A17) c=$FG;; M-A21|M-A22|M-A23|M-A24) c="$FOUR $RB";; M-A25|M-A26|M-A27|M-A28) c=$FOUR;; *) c=$THREE;; esac
+  case $id in M-A16) c="$CAP $RN";; M-A17) c=$FG;; M-A21|M-A22|M-A23|M-A24) c="$FOUR $RB";; M-A25|M-A26|M-A27|M-A28) c=$FOUR;; M-A31) c=$OT;; *) c=$THREE;; esac
   clean || return 1
   printf '\n### %s APPLYING %s\n- file: %s, sha256 %s\n- edit and expected failing set: plan, row %s of table 4.8\n' "$run" "$(now)" "$f" "$(sha256sum < "$f" | cut -c1-64)" "$id" >> $ML
   if $U83 mutate $PLAN $id > "$L/$run-mutate.log"; then if tests "$run" $c; then k=$(tail -n 1 "$L/$run.log"); else k="not judged: a repository refused (D11)"; fi; else k="not run: the edit does not match"; tail -n 3 "$L/$run-mutate.log"; fi
@@ -2097,7 +2367,7 @@ shows nothing. D8, D10.
 2. `gate I5-gate && cp app/build/outputs/apk/debug/app-debug.apk "$WORK/apk/end-app-debug.apk" && sha256sum < "$WORK/apk/end-app-debug.apk"`: this copy, saved at once, is the one the device check installs; a later build replaces the
    one under `app/build` with other bytes. Evidence as at I0 step 3 with the prefix `I5-`. Expected `exit=0`; `tests=T0 + 46` (974); failures 0; skipped not above `S0`; **coverage of the production files:** `WorkManagerScheduler` and
    `BackupWorker` with `missed` not above I0's. A line that is missed and new is named with the test that shows it runs; a line that always throws may stay unmarked by JaCoCo.
-   `App` is not in the measured classes (U-077 plan, 2.5). D5.
+   The class `App` itself is not in the measured classes (U-077 plan, 2.5); its nested classes are (`App.java`, 14 of 20 lines in this gate), and nothing depends on them. D5.
 3. Final checks:
    ```bash
    START=$(cat "$WORK/start.txt")
@@ -2115,6 +2385,52 @@ shows nothing. D8, D10.
 5. Read the diff for AC-4 (cancel by id only), AC-5 (`get()` only in the listener, and only on the state it was called for) and IC-2 (no parameter, no `androidx.work` type in the port). Finish `$W/implementation-log.md` (begun at I0 step 4): the 46 tests with
    their labels; the outcomes of P-3 to P-5 (P-1 and P-2 are there since I1); the reading; the `sha256sum` of the saved end APK with the four production blobs beside it, and where in the work folder the copy lies.
 6. Hygiene scan, last: `grep -rnE '[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[A-Za-z]{2,}|Users[/\\]|AppData' $W/implementation-log.md $E; echo "scan-exit=$?"` gives `scan-exit=1`. D13.
+
+### I6 — Rework: a probe of the order (Amendment A4; code review B-1); a third developer session
+
+I0 to I5 stand as they are recorded; nothing of them is run again or rewritten. **The session starts only when the orchestrator's brief says so:** the device check must be over or no Gradle run may touch it. Work folder, constraints and decision table as before.
+
+1. **Before the tool changes:** block 4.0; `START=$(cat "$WORK/start.txt")` equals the log's; `git log --oneline $START..HEAD -- app k9mail-vendored build.gradle settings.gradle gradle` prints nothing; `git status --porcelain --untracked-files=all -- app` lists the nine files; `clean` prints `clean=yes`. D8, D14.
+2. **The tool.** Write the tool of 3.3 again over `$TL/u083_tool.py`; `git hash-object $TL/u083_tool.py` equals its blob in section 3 (D4). `$U83 text end | tail -n 1` gives `RESULT text end mismatches=0 probe=no`; `clean` gives `clean=yes`.
+3. **The probe.** `$U83 files $PLAN N-5; echo "files-exit=$?"` gives one `ok` line and 0; `$U83 text end | tail -n 1` gives `mismatches=0 probe=yes`. Then **one run as written:** `tests I6-probe $OT` (expected `exit=0`), `cases PROBE $E/I6-probe.txt`.
+   Expected `RESULT run=PROBE cases=3 failed=0 expected=0 matches`, `cases-exit=0`. Otherwise D16.
+4. **It can fail.** `inj M-A31`: `RESULT run=M-A31 cases=3 failed=3 expected=3 matches`, `verdict: detected`, `restored: … clean=yes`. Otherwise D16. `applied`, `restored` and `detected` in `$ML` are then 31.
+5. **The end gate again,** because the tree has three tests more: `gate I6-gate`; evidence as at I0 step 3 with the prefix `I6-`. Expected `exit=0`, `refusal=none`, **977 tests**, 0 failures, 0 errors, 2 skipped, floors held; `WorkManagerScheduler` missed 25 and `BackupWorker` 16 as at I5
+   (JaCoCo counts the new helper `SteppedExecutor` in package `service`, as it does the other test helpers). A failure of one of the three new tests: D16; any other mismatch: D5.
+   **The APK of record stays that of I5.** The four production blobs are the same, so this gate's APK holds the same code; it is not copied, and `$WORK/apk/end-app-debug.apk` is not touched.
+6. **Final checks:** the block of I5 step 3 with `I5-` replaced by `I6-` and `$NEW` by `$NEW $ORT`. Expected as there, but `probe=yes`, **five** new files, five times `0`, and `@Test` count **977**.
+7. **The log** (below), then the hygiene scan of I5 step 6. D13.
+
+**Outcome A, the probe is kept:** 49 new tests in five files, 977 at the end, 31 injections, **38 Gradle runs** (35 and probe, M-A31, gate).
+
+**Outcome B, the fallback (D16).** No second try and no correction: the plan names none in advance, because every library call of N-5 was read and compiled. Whatever the reason, the steps are:
+```bash
+san "$L/I6-probe.log" $E/I6-probe-failed.txt --grep "$GF|AutoBackupOffOrderTest|Exception|Error"   # the log of the run that failed: I6-probe, M-A31 or I6-gate
+rm app/src/test/java/com/zegoggles/smssync/service/AutoBackupOffOrderTest.kt
+{ $U83 text end; echo "text-exit=$?"; clean; git status --porcelain --untracked-files=all -- app
+git grep --untracked -h "@Test" -- 'app/src/test/**/*.java' 'app/src/test/**/*.kt' | grep -c "@Test"; } > "$L/I6-fallback.log" 2>&1; san "$L/I6-fallback.log" $E/I6-fallback.txt; tail -n 13 $E/I6-fallback.txt
+```
+Expected `mismatches=0 probe=no`, `clean=yes`, the nine files, **974**: byte for byte the tree of I5, so I5's gate stands and no gate is run. 46 new tests, 30 injections (31 if M-A31 had been applied), 36 Gradle runs (37 or 38 if the probe failed later).
+`$E/I6-probe.txt`, if `cases` wrote it, stays as evidence.
+
+**The log.** In both outcomes: a section "I6: Rework" (the steps, their results, the runs), "Hand-over" brought up to date, the front matter's `timestamp`. In outcome A also `tests_added: 49`, `tests_passing: 975`, `files_created: 5`; the heading "The 49 New Tests" with a row `AutoBackupOffOrderTest` (3), red none, guard O1 to O3;
+the file in "Files", in the blob table (marked: added at I6, after the APK) and in the completion report (`tests_run: 977`, `tests_passed: 975`). The **last entry of "Runtime Claims" is replaced** as follows; `<…>` is filled from the evidence, nothing else is changed.
+
+*Outcome A:*
+~~~markdown
+- **Claim:** Whichever of the reading, the cancel and a starting run comes first, the switch-off does what plan section 2.2 says: a start before the reading is left and finishes; a start between the reading and the cancel is stopped; a start behind the cancel never runs its worker.
+  **Class:** concurrency/races
+  **Probe design:** `AutoBackupOffOrderTest` gives WorkManager a task executor whose tasks the test runs one by one (`Configuration.Builder.setTaskExecutor`; work-testing then keeps the library's own `SerialExecutorImpl`). O1 to O3 place the start at the three points and check the place by the stored state and by the line written at the reading. It can fail: with the states swapped in the operation (M-A31) all three did.
+  **Probe command + raw output:** `tests I6-probe $OT`: `<RESULT line of I6-probe.txt>`; `inj M-A31`: `<the three FAIL lines of mutations/M-A31.txt, message only>`, `<its RESULT line>`; the gate I6: `<totals>`
+  **What it shows about a phone:** the order argument on WorkManager 2.9.1's own queue, database, processor and cancel. **What it does not:** the real main looper (there a cancel can also fall between the state RUNNING and the call of doWork), Android's job scheduler, several threads at once. The worker is a held stand-in; that a real automatic run started with auto backup off does nothing is shown by R1, R2, R13 and R14. That "off" is stored before the event is handled is read, not observed.
+~~~
+*Outcome B:*
+~~~markdown
+- **Claim:** On a phone, the order of the reading, the cancels and a starting run is the one of plan section 2.2.
+  **Class:** concurrency/races
+  **Escape-hatch justification:** UNVERIFIED, rests on reading. A probe was written and run once: `AutoBackupOffOrderTest` (plan, N-5) gives WorkManager a task executor whose tasks the test runs one by one and places a start before the reading, between the reading and the cancel, and behind the cancel. It did not work: `<command>`: `<the FAIL lines or the error, from I6-probe-failed.txt>`. `<One sentence: at which point it failed: set-up, placement, or a claim itself.>` A narrower probe fails too: with the synchronous executor the reading and the cancel run inside one call, so nothing can come between them; `PRESERVE_EXECUTORS` uses the same queue and adds the real main looper; and a stand-in for WorkManager would show the test's own order, not the library's. What is proved without the order: a running entry is left (S5 to S7), and an automatic run that starts with auto backup off does nothing (R1, R2, R13, R14). No device step is allowed to the developer, and the device check does not cover this order.
+~~~
+If the test failed at a **claim** and its "placement" assertions held, the library or the code does not do what 2.2 says: then outcome B's text is not used; stop and report (D16).
 
 ### 4.8 The injections
 
@@ -2157,6 +2473,7 @@ eight tests the reasons are those its own evidence `mutations/M-R13.txt` shows).
 
 **The rows stand in the order of the runs** (`ORDER` in block 4.0): this story's own faults first, U-076's guards last, so that an early stop costs only those. The ids are not renumbered.
 M-A1 to M-A12 are the story's; M-A13 to M-A15 are added so that each decision in the operation, and test S11, has an injection. S8 fails under none: AC-13 allows that. M-A18 to M-A29 are Amendment A2's, M-A30 is A3's.
+Injection M-A31 (Amendment A4) belongs to step I6 only and is not in `ORDER`: `$WMS`, the two states are swapped (what runs is cancelled, what waits is left), blob `203d1706c59e41073d4ede1940954193bdb10f9f`, run on `$ORT` alone, failing set O1, O2, O3, each at the claim, after its placement assertions have passed.
 Under M-A27 to M-A30 a call waits for ten seconds before the test fails. Under M-A29 and M-A30 the run takes about 20 s longer than others: the interrupt of `CallerThread.end()` ends only the wait for the first name, the call then waits for the second one,
 and `end()` gives up after its own ten seconds. One idle daemon thread is left until the test process ends; it holds the stand-in, never the real WorkManager.
 
@@ -2451,6 +2768,15 @@ new:
         waiting.forEach { workManager.cancelWorkById(it.id).result.get() }
 ```
 
+**M-A31**, `$WMS`, old:
+```kotlin
+        val waiting = infos.filter { it.state == WorkInfo.State.ENQUEUED || it.state == WorkInfo.State.BLOCKED }
+```
+new:
+```kotlin
+        val waiting = infos.filter { it.state == WorkInfo.State.RUNNING }
+```
+
 **A repeat after a lock-file failure** (D12): `inj M-A5 M-A5-r2`; for another run `tests I1-red-r2 $FOUR`, `cases RED $E/I1-red-r2.txt`, and so on.
 
 **Earlier stories' injections**
@@ -2508,7 +2834,12 @@ new:
 | R20 | `autoBackupOff_skipAtHighAttempts_setsTheWatermark` (4 and 10) | AC-10; U-081 F-1 | guard |
 | G9 | `boot_beforeTheFirstRun_keepsTheEntry_firstRunAfter60s` | Rule 4; E-11, first new sentence | guard |
 
-14 red, 32 guards.
+| | **Amendment A4 (step I6; not in the fallback)** | | |
+| O1 | `startBetweenTheReadingAndTheCancel_isStopped` | 2.2; the contract's known limit (1) | written after the change; it calls the new operation, so it does not compile at the start commit |
+| O2 | `startBeforeTheReading_isLeft_andFinishes` | AC-3; 2.2 | the same |
+| O3 | `cancelBeforeTheStart_theWorkerNeverRuns` | AC-1; 2.2 | the same |
+
+14 red, 32 guards; O1 to O3 are seen failing under M-A31 only.
 
 **The start rule by type, setting and attempt number:**
 
@@ -2535,6 +2866,16 @@ test (the credential migration), at any moment; they are not the run's. A `start
 ### 5.3 Counts and Gradle runs
 
 The end count is `C0 + 46` and `T0 + 46`: 928 + 46 = **974**, 2 skipped; none is deleted; the changed set-up adds no test. **35 Gradle runs:** two gates (I0, I5), three test runs (red, without the set-up line, green), 30 injections; 4 in the first session, 31 in the second.
+
+**With step I6:**
+
+| | Tests of this story | End count | Injections | Gradle runs |
+|---|---|---|---|---|
+| After I5 (done) | 46 in four files | 974 | 30 | 35 |
+| Outcome A, probe kept | 49 in five files | `C0 + 49` = **977** | 31 | **38** |
+| Outcome B, fallback | 46 in four files | **974** | 30 (31 if the probe failed after M-A31) | **36** (37 or 38 if it failed later) |
+
+2 skipped in every row.
 Lock-file repeats come on top. `./gradlew --status` is not counted.
 
 ## 6. Criterion-to-Step Map
@@ -2547,6 +2888,7 @@ Lock-file repeats come on top. `./gradlew --status` is not counted.
 | AC-7 | A1 to A4; M-A6, M-A7, M-A20 |
 | AC-8, AC-9, AC-10 | R1 to R20; M-A8 to M-A12, M-A16, M-A18, M-A19 |
 | Ruling 169, point 1 (a criterion since 2026-12-23) | G1; M-A21; 2.5 |
+| Code review B-1 (the unverified runtime claim) | I6: O1 to O3 with M-A31, or D16 and the rewritten claim |
 | Ruling 169, points 2 to 4 | G2 to G8, M-A25 to M-A28; 2.2 (Q3, Q6) and SC-8; M-A21 to M-A24 |
 | U-081 F-1 and Q-1; U-077 F-3; U-076 R-10 | R13 to R20, M-A18, M-A19; A3, A4, M-A20; E-11 with G9 |
 | AC-11 | 1.2; I2 steps 3 to 5; the I5 gate; M-A17 |
@@ -2580,6 +2922,7 @@ Lock-file repeats come on top. `./gradlew --status` is not counted.
 | D13 | The hygiene scan finds a line | Write the file again through `sanitize.py`; scan again |
 | D14 | A code or build commit after `START` | Stop and report |
 | D15 | The front matter of the story file, this story's row in the sprint plan or `sdlc/.skill-context.json` changes during the session | The framework's hooks did it. Leave it, do not stage it, go on; name it in the log |
+| D16 | I6: the probe's run, M-A31 or the gate does not give the expected result for `AutoBackupOffOrderTest` (a compile or set-up error, a "placement" assertion, a missing failure under M-A31) | **Outcome B at once:** no correction, no second run (except D12; D9 and D11 as always). **One exception, no fallback:** O1, O2 or O3 fails in I6-probe or in the gate at an assertion whose label does not begin with "placement", "precondition", "the held worker" or "a task is left": the order claim itself may be wrong. Leave the file, `clean`, stop and report |
 
 ## 8. Contracts, Risks, Scope Concerns
 
@@ -2680,6 +3023,7 @@ The operation keeps the contract's name, so no name has to be corrected.
 | R11 | (A2) A guard of A2 fails on the unchanged code: a library fact read wrongly, or a fault of U-076's code (G1 above all) | Low / medium | 2.5; the red run; D6 |
 | R12 | (A2) A ten-second limit in `CallerThread` or a held-run test runs out on a very slow machine and fails a sound test | Very low / low | The calls take milliseconds; D6, D10 |
 | R13 | (A2) The repair's race under "Never" registers a backup the owner has switched off (2.2, Q6) | Very low / medium | Stated; SC-8 |
+| R14 | (A4) The probe does not behave on Robolectric as read, or needs a second try | Low / low: evidence only | One run as written; D16 |
 
 ### 8.4 Scope concerns for the orchestrator (all accepted: SC-1 to SC-7 by ruling 137, SC-8 to SC-11 by ruling 171)
 
@@ -2704,21 +3048,28 @@ it stopped. The same happens when any other automatic-backup setting is changed 
 
 BUG-033: disconnecting the account stores "off" without the event. Its registrations stay, and with E-8 each start ends at once. Not fixed here.
 
+**Code review W-2, the step from the switch to the settings event: no test in this story (Amendment A4); it goes to story U-086, which works on the same screen.** It looks feasible. `MainSettings.onResume()` puts the listener on `enable_auto_sync`; `SMSBackupPreferenceFragment` posts the event with a handler. A test would add the real `MainSettings` to a
+themed host activity (`EnrollmentDialogThemeTest` has one), call the preference's public `performClick()`, idle the main looper and expect the stored value false and `cancelWaitingAutomatic` on a mock scheduler; its injection is another key in `addPreferenceListener`. Reasons against it here: the wiring is unchanged code; no test of this app
+has yet brought a settings fragment to its resumed state (the preference tree with the app's own status row, its bindings and its collectors), so the first run is an experiment of its own; and beside the probe it would give this step four outcomes instead of two. Until then the device check covers the step (9a, step 5: `event` at least 1 and the
+operation's two lines), so AC-17 must not be closed as "not run" for step 5 without telling the owner that this wiring is unproved.
+
 ## 9. Files, Session, Hand-over
 
-**For the orchestrator's commit** (the developer commits nothing): the nine files under `app/` of section 3 (five changed, four new); `$W/implementation-log.md`; `$E/tools/u083_tool.py`;
+**For the orchestrator's commit** (the developer commits nothing): the nine files under `app/` of section 3 (five changed, four new), **in outcome A of I6 ten (five new, `$ORT` with them)**; `$W/implementation-log.md`; `$E/tools/u083_tool.py`;
 `$E/I0-{start,gate,junit-totals,jacoco-packages,classes}.txt`; `$E/I1-red.txt`; `$E/I2-{noset,text-end,green}.txt`; `$E/mutation-log.md`; `$M/*.txt` (30, plus one per repeat);
-`$E/I5-{gate,junit-totals,jacoco-packages,classes,final-checks}.txt`. Not in it: `sdlc/.skill-context.json`, and what the framework's hooks write into the story's front matter and the sprint plan, unless the orchestrator wants it.
+`$E/I5-{gate,junit-totals,jacoco-packages,classes,final-checks}.txt`; outcome A: `$E/I6-{probe,gate,junit-totals,jacoco-packages,classes,final-checks}.txt` and `$M/M-A31.txt`; outcome B: `$E/I6-{probe-failed,fallback}.txt` and whatever `I6-` file or `$M/M-A31.txt` was written before. Not in it: `sdlc/.skill-context.json`, and what the framework's hooks write into the story's front matter and the sprint plan, unless the orchestrator wants it.
 
 **After the commit, before any close-out edit** (`START`, `END` = the commits; block 4.0 first):
 ```bash
 git diff --name-only $START $END -- app/src/main        # the four production files
-git diff --name-status $START $END -- app/src/test      # M BackupWorkerForegroundTest.kt and four A
+git diff --name-status $START $END -- app/src/test      # M BackupWorkerForegroundTest.kt and five A; in the fallback of I6 four A
 git diff --name-only $START $END -- build.gradle app/build.gradle k9mail-vendored settings.gradle gradle sdlc/artifacts/design sdlc/artifacts/requirements; echo "ac14-end"   # nothing before ac14-end
-git grep -h "@Test" $END -- 'app/src/test/**/*.java' 'app/src/test/**/*.kt' | grep -c "@Test"      # C0 + 46 = 974
+git grep -h "@Test" $END -- 'app/src/test/**/*.java' 'app/src/test/**/*.kt' | grep -c "@Test"      # C0 + 49 = 977; in the fallback of I6 C0 + 46 = 974
 ```
 
-**Two developer sessions** (Amendment A3): the first I0 to I3 (4 Gradle runs; it ends with the change in place, the green run recorded and the pristine copies taken), the second I4 and I5 (31 runs). Both use the same `WORK` folder, the one the orchestrator's brief names.
+**A third developer session** (Amendment A4) does step I6 alone: 1 to 3 Gradle runs. If it has to stop, it stops with `clean=yes`, never between `APPLYING` and `restored`, and writes the finished step of I6 into "Hand-over"; `text end` then says by `probe=yes` or `probe=no` which state the tree is in.
+
+**Two developer sessions** (Amendment A3; done): the first I0 to I3 (4 Gradle runs; it ends with the change in place, the green run recorded and the pristine copies taken), the second I4 and I5 (31 runs). Both use the same `WORK` folder, the one the orchestrator's brief names.
 
 *When the first session stops.* **After I3: the default hand-over point.** It goes on into I4 only if all three hold when `clean=yes` of I3 is printed: (a) every step ended as expected at the first attempt (no row of section 7 fired, no `-r2`); (b) at most 60 minutes have passed since the time in the first line of `$E/I0-start.txt`;
 (c) nothing of its own work is known to it only from a summary (its context was not shortened). Once in I4 it stops after the injection during which (c) ceases to hold, or 150 minutes after that first line, whichever comes first. A session that has to stop earlier (a stop row, or (c) fails) stops at the next safe point: after I0, I1, I2 or I3, or after a finished
@@ -2737,9 +3088,24 @@ injection (its `restored … clean=yes` line is written). Never while Gradle run
 
 Another result: D8; nothing is repaired by hand. If the folder is lost: `START` is in the log and in `$E/I0-start.txt`; make the folder, `$L` and `apk` again, `$U83 text end` must pass (`back` by the recovery note if not), then repeat I3 (its commands, not the header of `$ML`).
 
-**Hand-over.** U-082: no file shared. U-084: `BackupWorker.kt` starts from the end blob of section 3. U-073: the 46 tests carry Rule 4b, and the part of Rule 4 on a running backup, across WorkManager 2.12.0; they depend on the synchronous task executor of the test helper, on the single worker thread as completion barrier (U-076's R-5), on `setDelegate`, on `WorkInfo`'s public constructor
+**Hand-over.** U-082: no file shared. U-084: `BackupWorker.kt` starts from the end blob of section 3. U-073: see the list below; the 46 tests, and in outcome A the 49, carry Rule 4b, and the part of Rule 4 on a running backup, across WorkManager 2.12.0; they depend on the synchronous task executor of the test helper, on the single worker thread as completion barrier (U-076's R-5), on `setDelegate`, on `WorkInfo`'s public constructor
 and on L2 to L5 and L15 to L17, which its plan re-reads. BUG-043 or the next story in the registration path: SC-8 and SC-11. The next contract change (contract verification R-4): a call of the port does not wait for WorkManager; if the state of the entries cannot be read, nothing is cancelled by state. The next edit of the port
 (R-5): the javadoc of `scheduleRegular()` gets the condition on the fallback that E-11 gives `scheduleBootup()`.
+
+**For U-073, in full** (code review W-3; its hand-over item 6 names L2 to L5 only, and its AC-23 has to name `RegularRegistrationTest` and `AutoBackupOffOrderTest` beside the tests "for switching auto backup off"):
+
+| What the tests rely on in WorkManager 2.9.1 | Used by |
+|---------------------------------------------|---------|
+| The library facts L1 to L5, L8, L9 and L15 to L18 of section 1 | S1 to S13, G1 to G9 |
+| The helper's synchronous task executor when none is configured | all but O1 to O3 |
+| The single worker thread as completion barrier: a run's end reaches the task executor before the next task of that thread | S2, S5 to S7, G1, G6, O1 to O3 |
+| `WorkManagerImpl.setDelegate`, and the method **names** `enqueueUniquePeriodicWork`, `getWorkInfosForUniqueWork`, `cancelUniqueWork`, `cancelWorkById` on that class: a stand-in answers by name, and an unknown name gives null | S11, S12, G7, G8 |
+| `WorkInfo`'s public constructor with id, state and tags | S12 |
+| `WorkInfo.generation`, `periodicityInfo`, `initialDelayMillis`, `runAttemptCount` | S2, S5, G1 to G6, G9 |
+| `Operation.result` of a mocked `Operation` | S12, G7, G8 |
+| *With the probe:* the helper keeps a task executor set with `setTaskExecutor` and builds `SerialExecutorImpl` over it; its main-thread step stays synchronous | O1 to O3 |
+| *With the probe:* the three kinds of task are queued separately: a reading, a cancel, and a start in two tasks (`StartWorkRunnable`, then `WorkerWrapper.run`). In 2.12.0 `WorkerWrapper` is a coroutine on the task dispatcher (code review of U-076, R-5). If the places move, a "placement" assertion fails, not the claim | O1 to O3 |
+| *With the probe:* by reflection `WorkManagerImpl.getWorkTaskExecutor`, `getWorkDatabase`, `TaskExecutor.getSerialTaskExecutor`, `WorkDatabase.workSpecDao`, `WorkSpecDao.getState(String)`; `TestDriver.setInitialDelayMet` starts the entry | O1 to O3 |
 
 **Constraints for the developer.** Gradle one run at a time, never with `--refresh-dependencies` or `--write-verification-metadata`; a repository's refusal ends the session (D11); no device; no external `diff` or `cmp`; no `unzip` or `zipinfo`; production and existing test files change only through the tool, restores only through `back`; no commit, stash, reset or
 checkout; no change to a build file, a floor or another test; no e-mail address, host name, user name or profile path in a repository file; raw logs stay in `$WORK`; stop and report when a tool disappears or a process is killed.
@@ -2905,11 +3271,23 @@ Gradle was a stand-in that recognises the state of the tree by its blobs and wri
 |---|-----------------|-------|----------|----------|
 | S29 | Compile as in S22 | N-1, N-2 and N-4 against the unchanged classes and after the edits; the scheduler with M-A30; as a control N-1 with a wrong name. The production files, N-3 and M-A1 to M-A29 are byte-equal to A2 and were not compiled again | exit 0; the control fails | as expected |
 | S30 | The failing sets, second derivation as in S23, with the four new tests and M-A30 | RED, GREEN, M-A1 to M-A16, M-A18 to M-A30 | equal to the tool's sets | 31 of 31 equal; 45 of 46 tests hit, S8 not. S12 by hand as before. The reasons for U-081's eight tests match all eight messages of its evidence `M-R13.txt` |
-| S31 | I0 to I5 as in S24, in the new order; before every injection `nxt`; the disturbances of S25; a run in which one expected failure passes, alone and together with a wrong reason; `nxt` with an entry that is not `detected`, with its `-r2` repeat, and without `$ML` | the clone; a new stand-in for Gradle | `cases=46 failed=14`; `59` and 2; `102` and 0; `due=30 applied=30 restored=30 detected=30`; 974; `nxt` names each id of `ORDER` in turn, then `none`; `survived` only when nothing else is wrong | as expected. In a first pass M-A16 was `not conclusive`, because the stand-in's messages for U-081's tests were made up badly; with that story's real messages it matches |
+| S31 | I0 to I5 as in S24, in the new order; before every injection `nxt`; the disturbances of S25; a run in which one expected failure passes, alone and together with a wrong reason; `nxt` with an entry that is not `detected`, with its `-r2` repeat, and without `$ML` | the clone; a new stand-in for Gradle | `cases=46 failed=14`; `58` and 2; `101` and 0 (Amendment A4: this row first said 59 and 102. The stand-in counted the thirteenth `@Test` of `BackupWorkerForegroundTest.kt`, which belongs to a second class in that file, `BackupWorkerForegroundApi24Test`; S24's 55 and 98 were one too high for the same reason. The real runs read 58 and 101); `due=30 applied=30 restored=30 detected=30`; 974; `nxt` names each id of `ORDER` in turn, then `none`; `survived` only when nothing else is wrong | as expected. In a first pass M-A16 was `not conclusive`, because the stand-in's messages for U-081's tests were made up badly; with that story's real messages it matches |
 | S32 | X-5a, X-7, X-8, X-5b, then X-10 to X-13, in memory on the contract of `addddad1` | - | each old text once before its edit, 0 after all; each new text once; no "Code not yet at"; the ids unused in CR-018 | as expected |
 | S33 | 9a, steps 5 and 6 as extracted, `jobs` | an `adb` stand-in and simplified helpers: auto backup off; on; another value than `NOTED` shown; the label missing | wake key before `am start`; the schedule read back, then `KEYCODE_BACK`; the wrong value shows as `checked=1 h`; no reading back after `NOT TAPPED`; one job counted of two apps' | as expected |
 
-**Not tested, and not verified, in one place.** Every real Gradle command; that the Kotlin and Java compile **on Gradle's own class path**; the tests on Robolectric, and with them L8 to L10 (P-1, P-2) and L15, L17, L18 (G1, G7, G8, S12); L7's library half; `sdk_dir.py`, every real `adb` command, the
+**Amendment A4.** The real runs of I0 to I5 have since confirmed the rows above, as far as Gradle was needed (implementation log).
+
+| # | Command or text | Input | Expected | Observed |
+|---|-----------------|-------|----------|----------|
+| S34 | Compile as in S22 | N-5 beside the end texts; the scheduler with M-A31 | exit 0 | exit 0 |
+| S35 | O1 to O3: a model of the serial queue, once with extra tasks of the database thrown in | as built; M-A31 | every placement holds in both; every claim holds as built and fails under M-A31 | as expected, 12 of 12 |
+| S36 | I6, outcome A, from the tree and the tool of I5 | the clone; the stand-in for Gradle | the plan's values | as expected: `probe=no`, then `probe=yes`; `cases=3 failed=0`; M-A31 `detected`, `clean=yes`; 977; the APK copy untouched |
+| S37 | I6, outcome B: after a failing probe run, and once after a kept probe | the same | `probe=no`, `clean=yes`, nine files, 974; the tree under `app/src` byte-equal to I5 | as expected both times |
+| S38 | I5's tool on the new plan, and the new tool on I5's tree | - | the old tool still says `clean=yes` before it is replaced | as expected |
+
+**Not verified for A4:** N-5 on Robolectric (whether the helper takes the stepped executor as read, and whether the queue holds what the model holds); that Gradle's class path compiles it; the figures 25 and 16 at the gate of I6.
+
+**Not tested, and not verified before the build, in one place** (state of Amendment A3). Every real Gradle command; that the Kotlin and Java compile **on Gradle's own class path**; the tests on Robolectric, and with them L8 to L10 (P-1, P-2) and L15, L17, L18 (G1, G7, G8, S12); L7's library half; `sdk_dir.py`, every real `adb` command, the
 labels on the real screen; that Android delivers the SMS trigger in the time allowed; that WorkManager 2.12.0 behaves like 2.9.1 (story U-073); the order argument of 2.2 on a phone.
 
 ## 11. Quality Attribute Coverage (ISO/IEC 25010)
@@ -2947,13 +3325,18 @@ labels on the real screen; that Android delivers the SMS trigger in the time all
 | (A2) CR-018, the contract | The close-out edits; the `scheduleBootup()` block, Rules 1 to 8, the list of open code | 8.1, 8.2, E-11 |
 | (A2) BUG-043; device evidence of U-076 and U-077 | `sdlc/artifacts/stories/BUG-043-*.md` (by search); `AC21-emulator.txt`, `IC3-emulator.txt`, `IC3-log.txt` | SC-8; 9a |
 | (A2) WorkManager 2.9.1, work-testing 2.9.1 | `WorkerUpdater`, `WorkerWrapper`, `Processor`, `ForceStopRunnable`, `TestScheduler` with `javap` | L15 to L17; N-4 |
+| (A4) Code review; security review (S-5); implementation log; mutation log (part) | beside this plan, working tree | The blocker; the log's text; the state after I5 |
+| (A4) work-testing and WorkManager 2.9.1 | the classes of L19, `WorkDatabase.Companion`, `Schedulers`, `WorkManagerTaskExecutor`, `WorkerWrapper$1`, with `javap` | N-5 |
+| (A4) `MainSettings.java`, `SMSBackupPreferenceFragment.java`, `MainSettingsFlowHelper.kt`, `ThemeActivity.java` (full or nearly), `StatusPreference.java`, `preferences.xml`, `EnrollmentDialogThemeTest.java` (parts); `Preference` and `TwoStatePreference` 1.1.0 with `javap` | under `app/src/` | W-2 (8.5) |
 | (A3) Gate reports on Amendment A2 (iteration 2) | the same three files, in the working tree | In full; their recommendations |
 | (A3) `BackupItemsFetcher.java` (`skipSms`); U-081's `evidence/mutations/M-R13.txt`; `ui_find.py` | under `service/`; `sprint-025/U-081/`; `sprint-025/U-076/evidence/tools/` | R20; the reasons in `CAPWHY`; the reading back in 9a |
 | Tools of earlier stories | `sanitize.py`, `junit_totals.py`, `jacoco_pkgs.py`, `jacoco_classes.py`, `workdb_rows.py`, `ui_find.py`, `u076_edits.py` | Used unchanged |
 
 ## Verdict
 
-**PASS.** The story can be built as planned (iteration 1 with Amendments A1 to A3). The contract is approved and says what the code will do; the start state is the predicted one, blob by blob, at `addddad1`; every old text occurs once; all new code compiles outside Gradle; the feasibility points have a
+**PASS.** I0 to I5 are built as planned and confirmed by the log; the rework step I6 (Amendment A4) can be done as written, with a fallback that restores the tree of I5. It touches no production file. Open until it runs: whether the probe behaves on Robolectric as read (D16).
+
+*Before the build (Amendment A3):* the story can be built as planned (iteration 1 with Amendments A1 to A3). The contract is approved and says what the code will do; the start state is the predicted one, blob by blob, at `addddad1`; every old text occurs once; all new code compiles outside Gradle; the feasibility points have a
 positive answer by reading, a probe in the first test run and a stop rule; every criterion and every binding addition has a step or a stated reason (SC-8). All eleven scope concerns are accepted (rulings 137 and 171). Open until the build: the behaviour of the tests on Robolectric (D6).
 
 ## Phase Completion Report
@@ -2965,5 +3348,5 @@ artifact_path: "sdlc/artifacts/build/sprints/sprint-025/U-083/plan.md"
 story_status: "in-progress"
 current_build_phase: "planning"
 errors: []
-notes: "Amendments A2 (ruling 169 and the hand-overs of U-077 and U-081) and A3 (the plan gates' second pass): one new port operation, nine production edits in four files (the ninth is javadoc), two test edits, four new test files with 46 tests (14 red, 32 guards), 30 injections, 35 Gradle runs, two sessions; 928 tests before, 974 after. SC-1 to SC-7 accepted by ruling 137, SC-8 to SC-11 by ruling 171. All new code was compiled outside Gradle; nothing was run with Gradle and no test was run."
+notes: "Amendment A4: rework step I6 for code review B-1, a probe of the order of reading, cancel and start (three tests in a fifth new file, injection M-A31), third session; probe kept: 49 new tests, 977, 31 injections, 38 Gradle runs; fallback: 46, 974, 30, 36. No production file changes; compiled outside Gradle, no test run. W-2 declined, to U-086. Before it, Amendments A2 (ruling 169 and the hand-overs of U-077 and U-081) and A3 (the plan gates' second pass): one new port operation, nine production edits in four files (the ninth is javadoc), two test edits, four new test files with 46 tests (14 red, 32 guards), 30 injections, 35 Gradle runs, two sessions; 928 tests before, 974 after. SC-1 to SC-7 accepted by ruling 137, SC-8 to SC-11 by ruling 171. All new code was compiled outside Gradle; nothing was run with Gradle and no test was run."
 ---

@@ -1,0 +1,85 @@
+U-083, AC-17: device check (orchestrator), plan section 9a
+===========================================================
+Run: 2026-12-23, 23:55 to 23:58 UTC (device clock 17:55 to 17:58; the times below are the device's).
+Device: Android virtual device Pixel_9_Pro, SDK level 36 (Android 16), serial emulator-5554. No other device was addressed.
+Build: the debug APK the developer saved at the end gate (I5), SHA-256 0c17472cf895a46b7d3c035059509f6b3002c9b09332f8b132c92682ab4894ad,
+installed with `install -r` over the configured app (no uninstall, no data cleared). The four production files of the working tree
+it was built from (uncommitted at the time of this run; the commit follows the reviews and QA):
+  App.java                 fdad0ea2dabab19d5a464815c9ece6dad90110ef
+  BackupScheduler.java     fc0f2472d4b521d6e399370d7f4d357f820da5bf
+  WorkManagerScheduler.kt  352de240704597caf7ea55f7667bda053d0708e8
+  BackupWorker.kt          ced4ea5341d4608f2ab945f770ec76e10c553c28
+A reading of WorkManager's database counts when two copies taken one after the other have the listed size and agree; every reading
+below did (copy=1 and copy=2: listed=2 size-ok=2 summary=1; agree=yes). UI dumps were read by a tool that prints one label or one
+coordinate, kept outside the repository and deleted at the end.
+
+Outcome: PASS. With an incoming backup waiting (one-hour delay) and the regular backup waiting for its next period, switching
+auto backup off cancelled both and the trigger; nothing started; no crash. Both changed settings were put back and read back.
+
+Step 1, install and precondition (D1=12-23 17:55:10)
+  install: Success; sync and a wait of 10 s; the update's registration line appeared (exit=0); am start: Status: ok
+  ENTRY name=CONTENT_TRIGGER id8=d1bc15fe state=ENQUEUED periodic=yes interval_ms=900000 period_count=0
+  ENTRY name=INCOMING id8=2f3d3d1e state=SUCCEEDED periodic=no initial_delay_ms=60000 (an earlier check's entry)
+  ENTRY name=REGULAR id8=7b4c504c state=ENQUEUED periodic=yes interval_ms=7200000 period_count=1
+  SUMMARY regular-nonterminal-periodic=1 content-trigger-nonterminal=1 incoming-nonterminal=0
+  -> auto backup is on.
+
+Step 2, incoming schedule to one hour (D2=12-23 17:55:37)
+  tapped: Auto backup settings; tapped: Incoming schedule; checked=1 min   -> NOTED = "1 min"
+  tapped: 1 h; mark=1 crash=0; registered=1; HOME
+
+Step 3, one SMS (H=12-23 17:56:03)
+  `emu sms send 5550100 "U-083 test"`: OK
+  the line "WorkManagerScheduler.scheduleIncoming: enqueued INCOMING with delay=3600s" appeared within the first wait (exit=0 lines=1),
+  about 11 s after the SMS.
+
+Step 4, it waits
+  ENTRY name=CONTENT_TRIGGER id8=ae17b7f3 state=ENQUEUED periodic=yes period_count=1
+  ENTRY name=INCOMING id8=54de0292 state=ENQUEUED periodic=no initial_delay_ms=3600000 run_attempts=0
+  ENTRY name=REGULAR id8=079ceeeb state=ENQUEUED periodic=yes interval_ms=7200000 period_count=1 run_attempts=0
+  SUMMARY regular-nonterminal=1 content-trigger-nonterminal=1 incoming-nonterminal=1
+  -> ID8 = 54de0292. The regular backup was waiting (ENQUEUED), not running.
+
+Step 5, the switch (D5=12-23 17:56:33; process id 4322 before and after)
+  jobs-before=3 (the app's jobs in Android's job scheduler; information only)
+  The app opened on the settings page of step 2; KEYCODE_BACK first, as the plan says. tapped: Auto backup
+  after 5 s:
+  ENTRY name=CONTENT_TRIGGER id8=ae17b7f3 state=CANCELLED
+  ENTRY name=INCOMING id8=54de0292 state=CANCELLED run_attempts=0
+  ENTRY name=REGULAR id8=079ceeeb state=CANCELLED run_attempts=0
+  SUMMARY regular-nonterminal=0 regular-nonterminal-periodic=0 content-trigger-nonterminal=0 incoming-nonterminal=0
+  noted-cancelled=1 (the entry noted in step 4 is the one read as cancelled)
+  mark=1 crash=0; event=1; incoming=1; regular=1; started=0; unreadable=0
+  jobs-after=0 (information only)
+  -> PASS by the plan's rule: all three nonterminal counts 0, the noted entry CANCELLED, both "cancelled 1 waiting, left 0 running"
+     lines once, no backup of type INCOMING or REGULAR started, the state was readable.
+  Seen in the log extract: the two "auto backup is off" lines were written on a thread other than the main thread (4389 against 4322),
+  28 to 29 ms after the settings event.
+
+Step 6, back (D6=12-23 17:57:22)
+  database: content-trigger-nonterminal=0 -> "auto backup is off: switching it on"; tapped: Auto backup
+  tapped: Auto backup settings; tapped: Incoming schedule; tapped: 1 min; tapped: Incoming schedule; checked=1 min; BACK
+  ENTRY name=CONTENT_TRIGGER id8=a5b5d17c state=ENQUEUED periodic=yes period_count=0
+  ENTRY name=INCOMING id8=54de0292 state=CANCELLED (the entry of this check)
+  ENTRY name=REGULAR id8=0c9610ec state=ENQUEUED periodic=yes interval_ms=7200000 period_count=1
+  SUMMARY regular-nonterminal-periodic=1 content-trigger-nonterminal=1 incoming-nonterminal=0
+  mark=1 crash=0; trigger=2
+  -> both settings are back: auto backup on, incoming schedule "1 min" (read back from the screen).
+  Each of the two setting changes registered the regular backup anew with no first-run delay, so a regular backup ran each time
+  (17:57:33, result SUCCESS after 4.6 s and without the line "nothing to backup": by inference it took this check's test SMS; the upload itself was not read; 17:57:50, "nothing to backup", SUCCESS).
+
+Step 7
+  UI dumps deleted; the database copies deleted after each reading (only the directory listings remain, outside the repository).
+
+What this check does not show
+  - A running backup that is left to finish: the device's message store is small and a run lasts seconds; the plan says so.
+    That case rests on the tests S5 to S7 and G1 and their injections.
+  - A switch that meets an entry in the moment it starts (the order of plan section 2.2).
+  - Nothing was done with the third-party-integration setting (on, unchanged), the regular schedule (2 h, unchanged), any system
+    setting or any permission.
+State left on the device: this story's end build installed; auto backup on; incoming schedule 1 min; regular schedule 2 h;
+one more test SMS from 5550100 ("U-083 test"), by inference uploaded to the mail account by the regular backup of step 6.
+Log extract: AC17-log.txt (the scheduler's, the trigger's and the workers' fixed lines and WorkManager's result lines only).
+
+Corrected 2026-12-24 after QA (finding Q-3): the interval in step 5 read "23 to 29 ms" (the log gives 28 and 29 ms), and the upload of the
+test SMS in step 6 was stated as observed; it is inferred.

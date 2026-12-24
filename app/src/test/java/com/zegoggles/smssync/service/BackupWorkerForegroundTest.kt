@@ -210,6 +210,7 @@ class BackupWorkerForegroundTest {
         PreferenceManager.getDefaultSharedPreferences(context).edit()
             .putString("imap_folder", SMS_FOLDER)
             .putString("imap_folder_calllog", CALL_FOLDER)
+            .putBoolean("enable_auto_sync", true) // U-083: with auto backup off, INCOMING and REGULAR end at once
             .commit()
         // A known contact, so that PersonLookup does not take its verbose "unknown address" branch
         // (an existing line outside this story, ruling 39 of the decision appendix).

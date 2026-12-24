@@ -1,0 +1,3 @@
+FAIL service.AutoBackupOffSwitchTest.switchOff_blockedIncoming_cancelled_theRunningOneFinishes [com.google.common.truth.Platform$ComparisonFailureWithFacts] com.google.common.truth.Platform$ComparisonFailureWithFacts: state of the blocked entry / value of: state(...) / expected: CANCELLED / but was : BLOCKED
+RESULT run=M-A13 cases=37 failed=1 expected=1 matches
+cases-exit=0

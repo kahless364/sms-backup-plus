@@ -1,0 +1,3 @@
+FAIL service.RegularRegistrationTest.fallback_enqueueStillOpen_callerDoesNotWait [com.google.common.truth.Platform$ComparisonFailureWithFacts] com.google.common.truth.Platform$ComparisonFailureWithFacts: the listener on the failed UPDATE while the fallback's enqueue is open / expected: returned / but was : still waiting after 10 s
+RESULT run=M-A28 cases=46 failed=1 expected=1 matches
+cases-exit=0

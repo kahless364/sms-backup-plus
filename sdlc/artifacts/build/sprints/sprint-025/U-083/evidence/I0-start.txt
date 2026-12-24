@@ -1,0 +1,38 @@
+2026-12-23T23:03:46Z
+162bdb116edbf59fe2c709ed6f504a5d0853085f
+plan-head-ancestor-exit=0
+U-074 status: done
+U-079 status: done
+U-071 status: done
+U-072 status: done
+U-076 status: done
+U-077 status: done
+U-078 status: done
+U-081 status: done
+status: approved
+1
+1
+porcelain-end
+ok  d37fa56ca079a4d7a1a2acc84741d12453211208 app/src/test/java/com/zegoggles/smssync/service/WorkManagerSchedulerRegularBootTest.kt
+ok  474f54a6d800c2e814934df3ae3c74e28551c2f6 app/src/main/java/com/zegoggles/smssync/App.java
+ok  c804cb4701f9f645036d4d76f0258a7f30cdf861 app/src/main/java/com/zegoggles/smssync/scheduler/BackupScheduler.java
+ok  bc397dda565d19272bb8b651b9103a384bfb32be app/src/main/java/com/zegoggles/smssync/scheduler/WorkManagerScheduler.kt
+ok  e59f4e6dd3293c6f49102c95d4c6c0ef01f201a7 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  4eddf9226a10d3b311334e430eea5a08dbdb0fe0 app/src/test/java/com/zegoggles/smssync/service/BackupWorkerForegroundTest.kt
+ok  found=1 expected=1 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt: internal class LateSmsHarness(val context: Context) {
+ok  found=1 expected=1 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt: var onCheckSettings: (() -> Unit)? = null
+ok  found=1 expected=1 app/src/main/java/com/zegoggles/smssync/service/WorkerRetry.kt: internal fun ListenableWorker.retryOrGiveUp(tag: String, site: String): ListenableWorker.Result {
+ok  found=1 expected=1 app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt: const val RESTORE_WORK_NAME = "RESTORE"
+ok  found=1 expected=1 app/src/main/java/com/zegoggles/smssync/preferences/Preferences.java: ENABLE_AUTO_BACKUP("enable_auto_sync"),
+ok  found=1 expected=1 app/src/main/java/com/zegoggles/smssync/preferences/Preferences.java: INCOMING_TIMEOUT_SECONDS("auto_backup_incoming_schedule"),
+ok  found=1 expected=1 app/src/main/java/com/zegoggles/smssync/FlowCollectHelper.kt: val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+ok  found=1 expected=1 app/build.gradle: implementation 'androidx.work:work-runtime-ktx:2.9.1'
+ok  found=1 expected=1 app/build.gradle: testImplementation 'androidx.work:work-testing:2.9.1'
+RESULT text start mismatches=0
+text-exit=0
+new-names-exit=1
+928
+Picked up JAVA_TOOL_OPTIONS:  -Djava.nio.channels.spi.SelectorProvider=sun.nio.ch.WindowsSelectorProvider -Djdk.net.unixdomain.tmpdir=/nonexistent
+No Gradle daemons are running.
+
+Only Daemons for the current Gradle version are displayed. For more on this, please refer to https://docs.gradle.org/9.9.2/userguide/gradle_daemon.html#sec:status in the Gradle documentation.

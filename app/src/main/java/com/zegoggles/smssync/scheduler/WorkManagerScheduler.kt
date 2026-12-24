@@ -57,9 +57,10 @@ import javax.inject.Inject
  *   `newRetryStrategy(RETRY_POLICY_EXPONENTIAL, 30, 300)` at `BackupJobs.java:205`.
  *   **IMPORTANT SPLIT-RESPONSIBILITY**: WorkManager's internal [WorkRequest.MAX_BACKOFF_MILLIS]
  *   is ~5 hours, much larger than 300s. The 300s ceiling MUST be re-imposed at the worker
- *   layer by [BackupWorker] in U-015 (by checking run attempt count and returning
- *   [ListenableWorker.Result.failure] when effective delay would exceed 300s). This is not
- *   implementable here because the WorkManager API does not provide a cap parameter.
+ *   layer, where a run asks for a retry (`retryOrGiveUp` in service/WorkerRetry.kt, U-081): it
+ *   returns [ListenableWorker.Result.failure] instead when WorkManager would delay the retry by
+ *   more than 300s, and it never refuses a start. This is not implementable here because the
+ *   WorkManager API does not provide a cap parameter.
  *
  * - **INV-4 content-URI trigger**: [Constraints.Builder.addContentUriTrigger] with
  *   `triggerForDescendants = true`, on every supported level (minSdk 24; no version branch,
@@ -500,6 +501,44 @@ class WorkManagerScheduler @Inject constructor(
     override fun cancelRegular() {
         WorkManager.getInstance(context).cancelUniqueWork(BackupType.REGULAR.name)
         Log.d(TAG, "WorkManagerScheduler.cancelRegular: cancelled REGULAR")
+    }
+
+    /**
+     * Auto backup was switched off (CNTR-MODERNIZATION-004 v5, Rule 4b; U-083): cancels the content
+     * trigger and every REGULAR and INCOMING entry that waits, and leaves a running one.
+     *
+     * WorkManager has no call that cancels only what is not running: cancelUniqueWork and
+     * cancelWorkById both stop a running worker. So the state of each entry is read first and a
+     * waiting one is cancelled by its id. The state arrives on WorkManager's task thread through a
+     * listener; nothing here blocks the caller, which is the main thread.
+     *
+     * A backup can start between the reading and the cancel. It started after the setting was
+     * stored, so [BackupWorker] ends it at once anyway; a run that has passed that check was already
+     * RUNNING when its state was read, and is left. [BackupWorker] also ends the later starts of a
+     * run left here (the next period, a retry).
+     */
+    override fun cancelWaitingAutomatic() {
+        val workManager = WorkManager.getInstance(context)
+        workManager.cancelUniqueWork(CONTENT_TRIGGER_UNIQUE_NAME)
+        for (name in listOf(BackupType.REGULAR.name, BackupType.INCOMING.name)) {
+            val entries = workManager.getWorkInfosForUniqueWork(name)
+            entries.addListener({ cancelWaitingEntries(workManager, name, entries) }, Executor { it.run() })
+        }
+    }
+
+    /** Listener on the entries of one unique name: [entries] is complete, so get() does not wait. */
+    private fun cancelWaitingEntries(workManager: WorkManager, name: String, entries: Future<out List<WorkInfo>>) {
+        val failure = failureOf(entries)
+        if (failure != null) {
+            Log.w(TAG, "WorkManagerScheduler: auto backup is off, $name: state not readable " +
+                    "(${failure.javaClass.simpleName}); nothing cancelled, a later start ends at once")
+            return
+        }
+        val infos = entries.get()
+        val waiting = infos.filter { it.state == WorkInfo.State.ENQUEUED || it.state == WorkInfo.State.BLOCKED }
+        waiting.forEach { workManager.cancelWorkById(it.id) }
+        val running = infos.count { it.state == WorkInfo.State.RUNNING }
+        Log.d(TAG, "WorkManagerScheduler: auto backup is off, $name: cancelled ${waiting.size} waiting, left $running running")
     }
 
     /** Single-flight cancellation by job kind. */

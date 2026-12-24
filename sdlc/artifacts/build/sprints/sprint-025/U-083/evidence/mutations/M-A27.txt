@@ -1,0 +1,4 @@
+FAIL service.RegularRegistrationTest.boot_updateStillOpen_callerDoesNotWait [com.google.common.truth.Platform$ComparisonFailureWithFacts] com.google.common.truth.Platform$ComparisonFailureWithFacts: scheduleBootup() while its UPDATE is open / expected: returned / but was : still waiting after 10 s
+FAIL service.RegularRegistrationTest.fallback_enqueueStillOpen_callerDoesNotWait [com.google.common.truth.Platform$ComparisonFailureWithFacts] com.google.common.truth.Platform$ComparisonFailureWithFacts: scheduleBootup() while its UPDATE is open / expected: returned / but was : still waiting after 10 s
+RESULT run=M-A27 cases=46 failed=2 expected=2 matches
+cases-exit=0

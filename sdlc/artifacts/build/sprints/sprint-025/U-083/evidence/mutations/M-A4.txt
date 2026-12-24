@@ -1,0 +1,5 @@
+FAIL service.AutoBackupOffSwitchTest.switchOff_runningIncoming_finishes [com.google.common.truth.Platform$ComparisonFailureWithFacts] com.google.common.truth.Platform$ComparisonFailureWithFacts: the running INCOMING entry / value of: heldRun(...) / expected: RUNNING, worker stopped: false / but was : CANCELLED, worker stopped: true
+FAIL service.AutoBackupOffSwitchTest.switchOff_runningRegular_finishes [com.google.common.truth.Platform$ComparisonFailureWithFacts] com.google.common.truth.Platform$ComparisonFailureWithFacts: the running REGULAR entry / value of: heldRun(...) / expected: RUNNING, worker stopped: false / but was : CANCELLED, worker stopped: true
+FAIL service.AutoBackupOffSwitchTest.switchOff_blockedIncoming_cancelled_theRunningOneFinishes [com.google.common.truth.Platform$ComparisonFailureWithFacts] com.google.common.truth.Platform$ComparisonFailureWithFacts: the running entry of the same name / value of: heldRun(...) / expected: RUNNING, worker stopped: false / but was : CANCELLED, worker stopped: true
+RESULT run=M-A4 cases=37 failed=3 expected=3 matches
+cases-exit=0

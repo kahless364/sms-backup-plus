@@ -1,0 +1,5 @@
+FAIL service.AutoBackupOffOrderTest.startBeforeTheReading_isLeft_andFinishes [com.google.common.truth.Platform$ComparisonFailureWithFacts] com.google.common.truth.Platform$ComparisonFailureWithFacts: the entry that ran before the reading / expected: RUNNING, worker stopped: false / but was : CANCELLED, worker stopped: true
+FAIL service.AutoBackupOffOrderTest.cancelBeforeTheStart_theWorkerNeverRuns [com.google.common.truth.Platform$ComparisonFailureWithFacts] com.google.common.truth.Platform$ComparisonFailureWithFacts: the entry whose cancel came first / expected: CANCELLED / but was : RUNNING
+FAIL service.AutoBackupOffOrderTest.startBetweenTheReadingAndTheCancel_isStopped [com.google.common.truth.Platform$ComparisonFailureWithFacts] com.google.common.truth.Platform$ComparisonFailureWithFacts: the entry after its cancel / expected: CANCELLED, worker stopped: true / but was : RUNNING, worker stopped: false
+RESULT run=M-A31 cases=3 failed=3 expected=3 matches
+cases-exit=0

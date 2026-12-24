@@ -1,0 +1,23 @@
+=== off
+12-23 17:56:59.239  4322  4322 V SMSBackup+: autoBackupSettingsChanged()
+12-23 17:56:59.239  4322  4322 V SMSBackup+: enableOrDisableComponent(false, BootReceiver)
+12-23 17:56:59.267  4322  4389 D SMSBackup+: WorkManagerScheduler: auto backup is off, REGULAR: cancelled 1 waiting, left 0 running
+12-23 17:56:59.268  4322  4389 D SMSBackup+: WorkManagerScheduler: auto backup is off, INCOMING: cancelled 1 waiting, left 0 running
+=== on
+12-23 17:57:33.238  4322  4322 V SMSBackup+: autoBackupSettingsChanged()
+12-23 17:57:33.238  4322  4322 V SMSBackup+: enableOrDisableComponent(true, BootReceiver)
+12-23 17:57:33.242  4322  4322 D SMSBackup+: WorkManagerScheduler.cancelRegular: cancelled REGULAR
+12-23 17:57:33.242  4322  4322 D SMSBackup+: WorkManagerScheduler.cancelAll: cancelled REGULAR + CONTENT_TRIGGER
+12-23 17:57:33.242  4322  4322 D SMSBackup+: WorkManagerScheduler.scheduleRegular: registered REGULAR (UPDATE) with interval=7200s, firstRunDelay=0s, network=CONNECTED
+12-23 17:57:33.243  4322  4322 D SMSBackup+: WorkManagerScheduler.scheduleContentTrigger: enqueued CONTENT_TRIGGER
+12-23 17:57:33.292  4322  4392 D SMSBackup+: BackupWorker.doWork: starting backup, type=REGULAR, attempt=0
+12-23 17:57:37.919  4322  4388 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=7ad14942-42f9-4392-a7b1-5eaa9830de94, tags={ com.zegoggles.smssync.service.BackupWorker, REGULAR } ]
+12-23 17:57:50.150  4322  4322 V SMSBackup+: autoBackupSettingsChanged()
+12-23 17:57:50.150  4322  4322 V SMSBackup+: enableOrDisableComponent(true, BootReceiver)
+12-23 17:57:50.151  4322  4322 D SMSBackup+: WorkManagerScheduler.cancelRegular: cancelled REGULAR
+12-23 17:57:50.151  4322  4322 D SMSBackup+: WorkManagerScheduler.cancelAll: cancelled REGULAR + CONTENT_TRIGGER
+12-23 17:57:50.151  4322  4322 D SMSBackup+: WorkManagerScheduler.scheduleRegular: registered REGULAR (UPDATE) with interval=7200s, firstRunDelay=0s, network=CONNECTED
+12-23 17:57:50.151  4322  4322 D SMSBackup+: WorkManagerScheduler.scheduleContentTrigger: enqueued CONTENT_TRIGGER
+12-23 17:57:50.201  4322  4392 D SMSBackup+: BackupWorker.doWork: starting backup, type=REGULAR, attempt=0
+12-23 17:57:50.222  4322  4392 I SMSBackup+: BackupWorker: nothing to backup
+12-23 17:57:50.227  4322  4389 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=0c9610ec-8d31-4d5d-84b8-3120709c9280, tags={ com.zegoggles.smssync.service.BackupWorker, REGULAR } ]

@@ -33,7 +33,7 @@ import com.zegoggles.smssync.service.BackupType;
  * SmsBackupService, App) are routed through this port.
  * U-017: binding flipped from LegacyScheduler to WorkManagerScheduler (Gate G3).
  * <p>
- * <strong>Contract: CNTR-MODERNIZATION-004 v4</strong> — all ten operations below,
+ * <strong>Contract: CNTR-MODERNIZATION-004 v5</strong> — all eleven operations below,
  * the {@link ScheduledJob} return type, and the {@link SchedulerObservable} observable
  * state surface are binding clauses of that contract.
  */
@@ -92,11 +92,14 @@ public interface BackupScheduler {
      * {@code null}. Otherwise registers the regular recurring backup exactly as
      * {@link #scheduleRegular()} does, with the 60-second boot delay as the first-run delay of
      * a new registration. An existing registration is kept (its schedule once it has run), and
-     * a running regular backup is not cancelled. It never schedules a one-off regular backup and
-     * starts no separate boot backup. A regular schedule of "Never" (a non-positive interval)
-     * registers nothing, cancels an existing regular backup and returns {@code null}
-     * (CNTR-MODERNIZATION-004 v4, Rule 4). Legacy source: {@code BackupJobs.java:86-97}, both
-     * branches.
+     * a running regular backup is not cancelled. A registration that has not run yet gets a new
+     * first run, 60 seconds after it was first registered. When WorkManager reports a storage or
+     * scheduling error, the registration is replaced as a one-off left by an earlier build is,
+     * also a healthy or a running one, and its period starts again. It never schedules a one-off
+     * regular backup and starts no separate boot backup. A regular schedule of "Never" (a
+     * non-positive interval) registers nothing, cancels an existing regular backup and returns
+     * {@code null} (CNTR-MODERNIZATION-004 v5, Rule 4). Legacy source:
+     * {@code BackupJobs.java:86-97}, both branches.
      *
      * @return the registered job, or {@code null} ("Never", auto-backup disabled, or
      *         encryption degraded)
@@ -161,7 +164,8 @@ public interface BackupScheduler {
 
     /**
      * Cancels all scheduled jobs (equivalent to {@link #cancelRegular()} plus cancel
-     * of the content-trigger job).
+     * of the content-trigger job). It also stops a running regular backup, and it does not touch
+     * a waiting incoming one; switching auto backup off uses {@link #cancelWaitingAutomatic()}.
      */
     void cancelAll();
 
@@ -169,6 +173,18 @@ public interface BackupScheduler {
      * Cancels the periodic backup job only.
      */
     void cancelRegular();
+
+    /**
+     * Cancels the content-trigger job and every automatic backup that is waiting, and leaves an
+     * automatic backup that is running (CNTR-MODERNIZATION-004 v5, Rule 4b). Used when auto
+     * backup is switched off.
+     * <p>
+     * Automatic backups are {@link BackupType#INCOMING} and {@link BackupType#REGULAR}. One is
+     * waiting when it is not running and not finished: in its delay, between two periods, without
+     * a network, or after a retry or a stop by the system. Backups started by another app, manual
+     * backups, Skip and restores are not affected. This method does not block.
+     */
+    void cancelWaitingAutomatic();
 
     /**
      * Cancels a single job by kind.

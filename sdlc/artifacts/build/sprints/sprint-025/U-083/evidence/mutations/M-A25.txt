@@ -1,0 +1,4 @@
+FAIL service.RegularRegistrationTest.regular_overOneTimeSeed_firstRunHasNoDelay [com.google.common.truth.Platform$ComparisonFailureWithFacts] com.google.common.truth.Platform$ComparisonFailureWithFacts: first-run delay in ms / value of: getInitialDelayMillis() / expected: 0 / but was : 60000
+FAIL service.RegularRegistrationTest.regular_nothingRegistered_firstRunHasNoDelay [com.google.common.truth.Platform$ComparisonFailureWithFacts] com.google.common.truth.Platform$ComparisonFailureWithFacts: first-run delay in ms / value of: getInitialDelayMillis() / expected: 0 / but was : 60000
+RESULT run=M-A25 cases=46 failed=2 expected=2 matches
+cases-exit=0

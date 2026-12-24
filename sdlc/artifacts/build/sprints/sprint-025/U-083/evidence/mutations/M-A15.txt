@@ -1,0 +1,3 @@
+FAIL service.AutoBackupOffSwitchTest.switchOff_stateUnreadable_warnsAndCancelsNothingByState [com.google.common.truth.Platform$ComparisonFailureWithFacts] com.google.common.truth.Platform$ComparisonFailureWithFacts: warnings about the unreadable state / value of    : iterable.size() / expected    : 2 / but was     : 0 / iterable was: []
+RESULT run=M-A15 cases=37 failed=1 expected=1 matches
+cases-exit=0

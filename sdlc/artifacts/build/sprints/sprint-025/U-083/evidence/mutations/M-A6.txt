@@ -1,0 +1,3 @@
+FAIL AppSettingsEventTest.settingsEvent_autoBackupOff_cancelsOnlyWhatWaits [com.google.common.truth.Platform$ComparisonFailureWithFacts] com.google.common.truth.Platform$ComparisonFailureWithFacts: calls to the scheduler / value of: callsAfterSettingsEvent().onlyElement() / expected: cancelWaitingAutomatic / but was : cancelAll
+RESULT run=M-A6 cases=37 failed=1 expected=1 matches
+cases-exit=0

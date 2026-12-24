@@ -1,0 +1,4 @@
+FAIL service.BackupWorkerForegroundTest.automaticTypes_foregroundRefused_runAsToday [com.google.common.truth.AssertionErrorWithFacts] com.google.common.truth.AssertionErrorWithFacts: INCOMING: refusal warnings / expected to be empty / but was: /     [LogItem{ /       timeString='null' /       type=5 /       tag='SMSBackup+' /       msg='BackupWorker: foreground start not allowed; continuing without the foreground (ForegroundServiceStartNotAllowedException)' /       throwable=null /     }]
+FAIL service.BackupWorkerForegroundTest.automaticTypes_doNotRequestForeground [com.google.common.truth.Platform$ComparisonFailureWithFacts] com.google.common.truth.Platform$ComparisonFailureWithFacts: INCOMING: foreground requests / expected: 0 / but was : 1
+RESULT run=M-A17 cases=12 failed=2 expected=2 matches
+cases-exit=0

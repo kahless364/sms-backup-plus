@@ -1,0 +1,4 @@
+FAIL service.WorkManagerSchedulerRegularBootTest.regular_offeredValues_useOwnInterval [com.google.common.truth.Platform$ComparisonFailureWithFacts] com.google.common.truth.Platform$ComparisonFailureWithFacts: regularTimeoutSecs=1800: repeatIntervalMillis / value of: getRepeatIntervalMillis() / expected: 1800000 / but was : 3600000
+FAIL service.WorkManagerSchedulerRegularBootTest.regular_belowMinimum_raisedTo900s [com.google.common.truth.Platform$ComparisonFailureWithFacts] com.google.common.truth.Platform$ComparisonFailureWithFacts: regularTimeoutSecs=60: repeatIntervalMillis / value of: getRepeatIntervalMillis() / expected: 900000 / but was : 3600000
+RESULT run=M-A23 cases=78 failed=2 expected=2 matches
+cases-exit=0

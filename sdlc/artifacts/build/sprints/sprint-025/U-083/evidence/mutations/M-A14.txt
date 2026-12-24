@@ -1,0 +1,4 @@
+FAIL service.AutoBackupOffSwitchTest.switchOff_stateStillOpen_callerDoesNotWait [com.google.common.truth.AssertionErrorWithFacts] com.google.common.truth.AssertionErrorWithFacts: cancels once the state is there / expected to contain: cancelWorkById 6c15f22b-ac51-4f2e-b7fe-7a5330170d7b / but was            : [cancelUniqueWork CONTENT_TRIGGER, cancelUniqueWork REGULAR, cancelUniqueWork INCOMING]
+FAIL service.AutoBackupOffSwitchTest.switchOff_blockedIncoming_cancelled_theRunningOneFinishes [com.google.common.truth.Platform$ComparisonFailureWithFacts] com.google.common.truth.Platform$ComparisonFailureWithFacts: the running entry of the same name / value of: heldRun(...) / expected: RUNNING, worker stopped: false / but was : CANCELLED, worker stopped: true
+RESULT run=M-A14 cases=37 failed=2 expected=2 matches
+cases-exit=0

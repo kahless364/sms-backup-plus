@@ -1,0 +1,3 @@
+FAIL AppSettingsEventTest.settingsEvent_autoBackupOn_incomingDelayZero_noContentTrigger [com.google.common.truth.AssertionErrorWithFacts] com.google.common.truth.AssertionErrorWithFacts: calls to the scheduler, incoming delay 0 / value of      : callsAfterSettingsEvent() / unexpected (1): scheduleContentTrigger / --- / expected      : [cancelAll, scheduleRegular] / but was       : [cancelAll, scheduleRegular, scheduleContentTrigger]
+RESULT run=M-A20 cases=37 failed=1 expected=1 matches
+cases-exit=0
