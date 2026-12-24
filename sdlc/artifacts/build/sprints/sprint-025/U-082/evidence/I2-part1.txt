@@ -1,0 +1,6 @@
+FAIL com.zegoggles.smssync.service.SmsProviderFaultsTest#forwardRowsNotRead_nothingLate [com.google.common.truth.Platform$ComparisonFailureWithFacts] com.google.common.truth.Platform$ComparisonFailureWithFacts: moves of the forward cursor for 100 rows, compared with 10 / expected: 10 / but was : 100
+FAIL com.zegoggles.smssync.service.SmsProviderFaultsTest#forwardRowsNotRead_oneLateSms [com.google.common.truth.Platform$ComparisonFailureWithFacts] com.google.common.truth.Platform$ComparisonFailureWithFacts: moves of the forward cursor for 100 rows, compared with 10 / expected: 10 / but was : 100
+FAIL com.zegoggles.smssync.service.SmsProviderFaultsTest#lateException_forward [com.google.common.truth.AssertionErrorWithFacts] com.google.common.truth.AssertionErrorWithFacts: window cursor closed / expected to be true
+FAIL com.zegoggles.smssync.service.SmsProviderFaultsTest#lateException_window [com.google.common.truth.AssertionErrorWithFacts] com.google.common.truth.AssertionErrorWithFacts: window cursor closed / expected to be true
+RESULT run=PART1 cases=18 failed=4 expected=4 matches
+cases-exit=0

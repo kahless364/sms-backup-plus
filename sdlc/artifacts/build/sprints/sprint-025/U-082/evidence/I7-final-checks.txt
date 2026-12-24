@@ -1,0 +1,54 @@
+ok  blob=10f5afba expected=10f5afba app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java
+ok  blob=59575cd3 expected=59575cd3 app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
+ok  blob=2572525b expected=2572525b app/src/test/java/com/zegoggles/smssync/service/BackupWorkerIntegrationTest.kt
+ok  lock-test-seeds found=1 expected=1 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsOverlapAndGuardsTest.kt
+ok  seed-method found=1 expected=1 app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
+ok  unless-marked found=1 expected=1 app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
+ok  unless-marked-use found=1 expected=1 app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java
+ok  queryOrFail found=6 expected=6 app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java
+ok  performQuery found=4 expected=4 app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java
+ok  selectRows found=2 expected=2 app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java
+ok  key-window found=2 expected=2 app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java
+ok  key-forward found=1 expected=1 app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java
+ok  key-seed found=1 expected=1 app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java
+ok  BW-skip found=1 expected=1 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  BW-newest found=1 expected=1 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  BW-broad-catch found=1 expected=1 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  BW-reason found=1 expected=1 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  BW-permission found=1 expected=1 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  FX-double found=1 expected=1 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt
+ok  FX-hook found=1 expected=1 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt
+ok  memory-prefs found=1 expected=1 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsOverlapAndGuardsTest.kt
+ok  FX-backup found=1 expected=1 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt
+ok  MMS-fixture found=1 expected=1 app/src/test/java/com/zegoggles/smssync/service/SmsBinaryColumnFixtures.kt
+ok  log-helper found=1 expected=1 app/src/test/java/com/zegoggles/smssync/service/WorkerLogs.kt
+ok  81bc4458 app/src/test/java/com/zegoggles/smssync/service/SmsProviderFaults.kt
+ok  26b6707e app/src/test/java/com/zegoggles/smssync/service/SmsProviderFaultsTest.kt
+ok  f2307dc2 app/src/test/java/com/zegoggles/smssync/service/UpgradeSeedLockTest.kt
+RESULT mode=end mismatches=0
+text-exit=0
+sha-exit=0
+ M app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
+ M app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java
+ M app/src/test/java/com/zegoggles/smssync/service/BackupWorkerIntegrationTest.kt
+?? app/src/test/java/com/zegoggles/smssync/service/SmsProviderFaults.kt
+?? app/src/test/java/com/zegoggles/smssync/service/SmsProviderFaultsTest.kt
+?? app/src/test/java/com/zegoggles/smssync/service/UpgradeSeedLockTest.kt
+app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
+app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java
+M	app/src/test/java/com/zegoggles/smssync/service/BackupWorkerIntegrationTest.kt
+4	1	app/src/test/java/com/zegoggles/smssync/service/BackupWorkerIntegrationTest.kt
+tests-end
+build-end
+commits-end
+995
+app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java:57:        return performQuery(queryBuilder.buildQueryForDataType(dataType, group, max));
+app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java:79:                final Set<String> seed = entriesOf(queryOrFail(queryBuilder.buildSmsSeedQuery(watermark), "seed query"));
+app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java:97:            window = lookBack ? queryOrFail(queryBuilder.buildSmsWindowQuery(group, watermark), "window query") : emptyCursor();
+app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java:114:                forward = performQuery(queryBuilder.buildQueryForDataType(DataType.SMS, group,
+app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java:187:                    ? entriesOf(queryOrFail(queryBuilder.buildSmsSeedQuery(newest), "seed query"))
+app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java:202:        final Cursor cursor = queryOrFail(queryBuilder.buildMostRecentQueryForDataType(DataType.SMS), "newest-date query");
+app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java:242:        Cursor cursor = performQuery(query);
+app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java:265:    private @NonNull Cursor performQuery(@Nullable BackupQueryBuilder.Query query) {
+app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java:268:            return queryOrFail(query, "query");
+app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java:277:    private @NonNull Cursor queryOrFail(@NonNull BackupQueryBuilder.Query query, @NonNull String name)

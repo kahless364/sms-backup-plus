@@ -1,0 +1,6 @@
+CLASS com.zegoggles.smssync.service.BackupItemsFetcher covered=86 missed=3
+PACKAGE com.zegoggles.smssync.service covered=1216 total=1384 ratio=0.8786 percent=87.9 floor=0.85 ruled_floor=0.85
+CLASS com.zegoggles.smssync.preferences.CredentialMigrationGate covered=24 missed=6
+CLASS com.zegoggles.smssync.preferences.DataTypePreferences covered=96 missed=13
+CLASS com.zegoggles.smssync.preferences.DataTypePreferences$DataTypeListener covered=0 missed=0
+PACKAGE com.zegoggles.smssync.preferences covered=449 total=547 ratio=0.8208 percent=82.1 floor=0.80 ruled_floor=0.80

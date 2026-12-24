@@ -164,6 +164,20 @@ public class DataTypePreferences implements SharedPreferences.OnSharedPreference
     }
 
     /**
+     * U-082 (BUG-031, item 2 d): {@link #seedSmsBackupRecord} for a backup that found no marker and
+     * then queried the phone. If an overlapping backup has written the marker since, nothing is
+     * written: an SMS that became visible in between would be recorded although nobody uploaded it.
+     * The check and the write are under one hold of the lock, which this thread may take again.
+     *
+     * @return true when the entries and the marker were written
+     */
+    public boolean seedSmsBackupRecordUnlessMarked(@NonNull Collection<String> entries) {
+        synchronized (SMS_RECORD_LOCK) {
+            return !hasSmsBackupRecordMarker() && seedSmsBackupRecord(entries);
+        }
+    }
+
+    /**
      * Skip (REQ-MODERNIZATION-020 AC-13): the SMS watermark is set outright, as Skip always did,
      * and the entries of the SMS visible now within W below it join the record, with the marker,
      * in one commit.

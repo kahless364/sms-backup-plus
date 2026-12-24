@@ -1,0 +1,5 @@
+ok  other classes=101 tests=977 failed=0 skipped=2
+RESULT run=SUITE cases=18 failed=0 expected=0 matches
+cases-exit=0
+judged: OK (Gradle exit=0)
+files=103 tests=995 failures=0 errors=0 skipped=2

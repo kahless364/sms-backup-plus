@@ -1,0 +1,4 @@
+FAIL com.zegoggles.smssync.service.SmsProviderFaultsTest#failedSeed_upgrade_noCursor [com.google.common.truth.AssertionErrorWithFacts] com.google.common.truth.AssertionErrorWithFacts: unexpected (2): SMS 1, SMS 2 / --- / expected      : [SMS 3] / but was       : [SMS 1, SMS 2, SMS 3]
+FAIL com.zegoggles.smssync.service.SmsProviderFaultsTest#failedSeed_upgrade_exception [com.google.common.truth.AssertionErrorWithFacts] com.google.common.truth.AssertionErrorWithFacts: unexpected (2): SMS 1, SMS 2 / --- / expected      : [SMS 3] / but was       : [SMS 1, SMS 2, SMS 3]
+ok  other classes=0 tests=0 failed=0 skipped=0
+RESULT run=M-F1 cases=18 failed=2 expected=2 matches

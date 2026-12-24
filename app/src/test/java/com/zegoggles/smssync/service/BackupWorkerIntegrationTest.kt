@@ -276,10 +276,13 @@ class BackupWorkerIntegrationTest {
      *
      * This covers the entire [BackupWorker.executeSkip] method (15 lines, previously 0%).
      * The SKIP path queries content providers for the most recent timestamp and sets the
-     * watermark; with an empty Robolectric provider the timestamps default to 0.
+     * watermark; with an empty SMS provider that is -1, "no message".
+     * U-082: the empty provider is registered here. Without any provider the query gives no cursor,
+     * and Skip fails on purpose, because it cannot tell what the phone holds.
      */
     @Test
     fun doWork_skipTag_executesSkipWithoutConnectingToImap() {
+        registerProvider(context, "sms", ProviderDouble(DataType.SMS))
         // Transport throws if ever called — SKIP should never reach transport operations
         val transport = ThrowingMailTransport(checkSettingsBehavior = { throw AssertionError("Transport must not be called in SKIP path") })
         val worker = TestListenableWorkerBuilder<BackupWorker>(context)

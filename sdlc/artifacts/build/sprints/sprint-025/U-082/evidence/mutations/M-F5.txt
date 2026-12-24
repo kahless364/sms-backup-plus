@@ -1,0 +1,4 @@
+FAIL com.zegoggles.smssync.service.SmsProviderFaultsTest#failedWindow_nothingPassedOver_exception [com.google.common.truth.AssertionErrorWithFacts] com.google.common.truth.AssertionErrorWithFacts: unexpected (1): SMS 3 / --- / expected      : [MMS 1, CALLLOG 1] / but was       : [SMS 3, MMS 1, CALLLOG 1]
+FAIL com.zegoggles.smssync.service.SmsProviderFaultsTest#failedWindow_nothingPassedOver_noCursor [com.google.common.truth.AssertionErrorWithFacts] com.google.common.truth.AssertionErrorWithFacts: unexpected (1): SMS 3 / --- / expected      : [MMS 1, CALLLOG 1] / but was       : [SMS 3, MMS 1, CALLLOG 1]
+ok  other classes=0 tests=0 failed=0 skipped=0
+RESULT run=M-F5 cases=18 failed=2 expected=2 matches

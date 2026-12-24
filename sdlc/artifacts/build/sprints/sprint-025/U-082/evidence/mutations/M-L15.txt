@@ -1,0 +1,5 @@
+FAIL com.zegoggles.smssync.service.LateVisibleSmsSkipResetRestoreTest#ac12b_skip_smsHiddenAtSkipAndReleasedWithinW_isUploadedOnce [com.google.common.truth.AssertionErrorWithFacts] com.google.common.truth.AssertionErrorWithFacts: unexpected (1): 1 / --- / expected      : [2] / but was       : [2, 1]
+FAIL com.zegoggles.smssync.service.LateVisibleSmsSkipResetRestoreTest#ac13_reset_thenSkip_nothingVisibleIsUploaded [com.google.common.truth.AssertionErrorWithFacts] com.google.common.truth.AssertionErrorWithFacts: expected to be empty / but was: [com.zegoggles.smssync.service.AppendedMessage@417c50ad, com.zegoggles.smssync.service.AppendedMessage@1b1026ae]
+FAIL com.zegoggles.smssync.service.LateVisibleSmsSkipResetRestoreTest#ac12a_skip_everySmsVisibleAtSkip_isNeverUploaded [com.google.common.truth.AssertionErrorWithFacts] com.google.common.truth.AssertionErrorWithFacts: expected to be empty / but was: [com.zegoggles.smssync.service.AppendedMessage@5391f288, com.zegoggles.smssync.service.AppendedMessage@64c3d35]
+ok  other classes=0 tests=0 failed=0 skipped=0
+RESULT run=M-L15 cases=49 failed=3 expected=3 matches

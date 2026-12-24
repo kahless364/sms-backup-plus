@@ -1,0 +1,3 @@
+FAIL com.zegoggles.smssync.service.UpgradeSeedLockTest#markerLookedForAgain_anotherBackupsWriteWaitsForTheSeeding [com.google.common.truth.Platform$ComparisonFailureWithFacts] com.google.common.truth.Platform$ComparisonFailureWithFacts: the other backup's write at the second look for the marker / expected: waits / but was : has written
+ok  other classes=0 tests=0 failed=0 skipped=0
+RESULT run=M-F13 cases=18 failed=1 expected=1 matches

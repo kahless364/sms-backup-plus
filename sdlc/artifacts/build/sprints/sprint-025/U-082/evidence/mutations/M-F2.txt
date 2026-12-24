@@ -1,0 +1,4 @@
+FAIL com.zegoggles.smssync.service.SmsProviderFaultsTest#failedSeed_skip_noCursor [com.google.common.truth.AssertionErrorWithFacts] com.google.common.truth.AssertionErrorWithFacts: expected instance of: androidx.work.ListenableWorker.Result.Failure / but was instance of : androidx.work.ListenableWorker.Result.Success / with value          : Success {mOutputData=Data {backed_up : 0, items_to_sync : 0, }}
+FAIL com.zegoggles.smssync.service.SmsProviderFaultsTest#failedSeed_skip_exception [com.google.common.truth.AssertionErrorWithFacts] com.google.common.truth.AssertionErrorWithFacts: expected instance of: androidx.work.ListenableWorker.Result.Failure / but was instance of : androidx.work.ListenableWorker.Result.Success / with value          : Success {mOutputData=Data {backed_up : 0, items_to_sync : 0, }}
+ok  other classes=0 tests=0 failed=0 skipped=0
+RESULT run=M-F2 cases=18 failed=2 expected=2 matches

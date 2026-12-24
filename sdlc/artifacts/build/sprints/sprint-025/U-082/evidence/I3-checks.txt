@@ -1,0 +1,35 @@
+ok  blob=10f5afba expected=10f5afba app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java
+ok  blob=59575cd3 expected=59575cd3 app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
+ok  lock-test-seeds found=1 expected=1 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsOverlapAndGuardsTest.kt
+ok  seed-method found=1 expected=1 app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
+ok  unless-marked found=1 expected=1 app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
+ok  unless-marked-use found=1 expected=1 app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java
+ok  queryOrFail found=6 expected=6 app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java
+ok  performQuery found=4 expected=4 app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java
+ok  selectRows found=2 expected=2 app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java
+ok  key-window found=2 expected=2 app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java
+ok  key-forward found=1 expected=1 app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java
+ok  key-seed found=1 expected=1 app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java
+ok  BW-skip found=1 expected=1 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  BW-newest found=1 expected=1 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  BW-broad-catch found=1 expected=1 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  BW-reason found=1 expected=1 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  BW-permission found=1 expected=1 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  FX-double found=1 expected=1 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt
+ok  FX-hook found=1 expected=1 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt
+ok  memory-prefs found=1 expected=1 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsOverlapAndGuardsTest.kt
+ok  FX-backup found=1 expected=1 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt
+ok  MMS-fixture found=1 expected=1 app/src/test/java/com/zegoggles/smssync/service/SmsBinaryColumnFixtures.kt
+ok  log-helper found=1 expected=1 app/src/test/java/com/zegoggles/smssync/service/WorkerLogs.kt
+ok  81bc4458 app/src/test/java/com/zegoggles/smssync/service/SmsProviderFaults.kt
+ok  26b6707e app/src/test/java/com/zegoggles/smssync/service/SmsProviderFaultsTest.kt
+ok  f2307dc2 app/src/test/java/com/zegoggles/smssync/service/UpgradeSeedLockTest.kt
+RESULT mode=fixed mismatches=0
+text-exit=0
+14	0	app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
+96	24	app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java
+ M app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
+ M app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java
+?? app/src/test/java/com/zegoggles/smssync/service/SmsProviderFaults.kt
+?? app/src/test/java/com/zegoggles/smssync/service/SmsProviderFaultsTest.kt
+?? app/src/test/java/com/zegoggles/smssync/service/UpgradeSeedLockTest.kt

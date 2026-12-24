@@ -1,0 +1,47 @@
+2026-12-24T01:13:19Z
+91faada18948939ee7ffa325c22b8d2592512861
+plan-head-ancestor-exit=0
+U-071 status: done
+U-072 status: done
+U-074 status: done
+U-076 status: done
+U-077 status: done
+U-078 status: done
+U-079 status: done
+U-081 status: done
+U-083 status: done
+three-files-end
+porcelain-end
+ok  blob=6af6f455 expected=6af6f455 app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java
+ok  blob=38de9961 expected=38de9961 app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
+ok  lock-test-seeds found=1 expected=1 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsOverlapAndGuardsTest.kt
+ok  seed-method found=1 expected=1 app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
+ok  unless-marked found=0 expected=0 app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
+ok  unless-marked-use found=0 expected=0 app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java
+ok  queryOrFail found=0 expected=0 app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java
+ok  performQuery found=6 expected=6 app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java
+ok  selectRows found=0 expected=0 app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java
+ok  key-window found=2 expected=2 app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java
+ok  key-forward found=1 expected=1 app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java
+ok  key-seed found=1 expected=1 app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java
+ok  BW-skip found=1 expected=1 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  BW-newest found=1 expected=1 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  BW-broad-catch found=1 expected=1 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  BW-reason found=1 expected=1 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  BW-permission found=1 expected=1 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  FX-double found=1 expected=1 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt
+ok  FX-hook found=1 expected=1 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt
+ok  memory-prefs found=1 expected=1 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsOverlapAndGuardsTest.kt
+ok  FX-backup found=1 expected=1 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt
+ok  MMS-fixture found=1 expected=1 app/src/test/java/com/zegoggles/smssync/service/SmsBinaryColumnFixtures.kt
+ok  log-helper found=1 expected=1 app/src/test/java/com/zegoggles/smssync/service/WorkerLogs.kt
+ok  absent app/src/test/java/com/zegoggles/smssync/service/SmsProviderFaults.kt
+ok  absent app/src/test/java/com/zegoggles/smssync/service/SmsProviderFaultsTest.kt
+ok  absent app/src/test/java/com/zegoggles/smssync/service/UpgradeSeedLockTest.kt
+RESULT mode=start mismatches=0
+text-exit=0
+977
+Picked up JAVA_TOOL_OPTIONS:  -Djava.nio.channels.spi.SelectorProvider=sun.nio.ch.WindowsSelectorProvider -Djdk.net.unixdomain.tmpdir=/nonexistent
+No Gradle daemons are running.
+
+Only Daemons for the current Gradle version are displayed. For more on this, please refer to https://docs.gradle.org/9.9.2/userguide/gradle_daemon.html#sec:status in the Gradle documentation.

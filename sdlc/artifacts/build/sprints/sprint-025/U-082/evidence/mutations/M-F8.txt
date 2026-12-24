@@ -1,0 +1,4 @@
+FAIL com.zegoggles.smssync.service.SmsProviderFaultsTest#lateException_forward [com.google.common.truth.AssertionErrorWithFacts] com.google.common.truth.AssertionErrorWithFacts: window cursor closed / expected to be true
+FAIL com.zegoggles.smssync.service.SmsProviderFaultsTest#lateException_window [com.google.common.truth.AssertionErrorWithFacts] com.google.common.truth.AssertionErrorWithFacts: window cursor closed / expected to be true
+ok  other classes=0 tests=0 failed=0 skipped=0
+RESULT run=M-F8 cases=18 failed=2 expected=2 matches

@@ -1,0 +1,4 @@
+FAIL com.zegoggles.smssync.service.SmsProviderFaultsTest#overlappingUpgradeSeeding_lateSmsUploaded [com.google.common.truth.AssertionErrorWithFacts] com.google.common.truth.AssertionErrorWithFacts: missing (1): SMS 2 / --- / expected   : [SMS 2] / but was    : []
+FAIL com.zegoggles.smssync.service.UpgradeSeedLockTest#markerLookedForAgain_anotherBackupsWriteWaitsForTheSeeding [com.google.common.truth.Platform$ComparisonFailureWithFacts] com.google.common.truth.Platform$ComparisonFailureWithFacts: the other backup's write at the second look for the marker / expected: waits / but was : not started, no second look
+ok  other classes=0 tests=0 failed=0 skipped=0
+RESULT run=M-F6 cases=18 failed=2 expected=2 matches

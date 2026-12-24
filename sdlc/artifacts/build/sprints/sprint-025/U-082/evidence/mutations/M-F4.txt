@@ -1,0 +1,3 @@
+FAIL com.zegoggles.smssync.service.SmsProviderFaultsTest#emptyPhone_skip [com.google.common.truth.AssertionErrorWithFacts] com.google.common.truth.AssertionErrorWithFacts: expected instance of: androidx.work.ListenableWorker.Result.Success / but was instance of : androidx.work.ListenableWorker.Result.Failure / with value          : Failure {mOutputData=Data {failure_reason : Skip not done, the newest-date query failed (no cursor), }}
+ok  other classes=0 tests=0 failed=0 skipped=0
+RESULT run=M-F4 cases=18 failed=1 expected=1 matches

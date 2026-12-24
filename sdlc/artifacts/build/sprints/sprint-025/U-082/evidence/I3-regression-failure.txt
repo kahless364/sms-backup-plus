@@ -1,0 +1,29 @@
+com.zegoggles.smssync.preferences.SmsBackupWindowTest tests=6 failures=0 errors=0 skipped=0
+com.zegoggles.smssync.service.AutoBackupOffRunTest tests=20 failures=0 errors=0 skipped=0
+com.zegoggles.smssync.service.BackupCursorsTest tests=9 failures=0 errors=0 skipped=0
+com.zegoggles.smssync.service.BackupItemsFetcherTest tests=7 failures=0 errors=0 skipped=0
+com.zegoggles.smssync.service.BackupQueryBuilderTest tests=8 failures=0 errors=0 skipped=0
+com.zegoggles.smssync.service.BackupQueryBuilderWindowTest tests=3 failures=0 errors=0 skipped=0
+com.zegoggles.smssync.service.BackupWorkerIntegrationTest tests=8 failures=1 errors=0 skipped=0
+com.zegoggles.smssync.service.BackupWorkerRetryCapTest tests=11 failures=0 errors=0 skipped=0
+com.zegoggles.smssync.service.BackupWorkerWatermarkTest tests=6 failures=0 errors=0 skipped=0
+com.zegoggles.smssync.service.BulkFetcherTest tests=3 failures=0 errors=0 skipped=0
+com.zegoggles.smssync.service.LateVisibleSmsBackupTest tests=26 failures=0 errors=0 skipped=0
+com.zegoggles.smssync.service.LateVisibleSmsOverlapAndGuardsTest tests=6 failures=0 errors=0 skipped=0
+com.zegoggles.smssync.service.LateVisibleSmsRegressionTest tests=3 failures=0 errors=0 skipped=0
+com.zegoggles.smssync.service.LateVisibleSmsSkipResetRestoreTest tests=11 failures=0 errors=0 skipped=0
+com.zegoggles.smssync.service.SmsBackupRecordSizeTest tests=1 failures=0 errors=0 skipped=0
+com.zegoggles.smssync.service.SmsBinaryColumnTest tests=17 failures=0 errors=0 skipped=0
+com.zegoggles.smssync.service.SmsProviderFaultsTest tests=17 failures=0 errors=0 skipped=0
+com.zegoggles.smssync.service.UpgradeSeedLockTest tests=1 failures=0 errors=0 skipped=0
+FAIL com.zegoggles.smssync.service.BackupWorkerIntegrationTest#doWork_skipTag_executesSkipWithoutConnectingToImap
+expected instance of: androidx.work.ListenableWorker.Result.Success
+but was instance of : androidx.work.ListenableWorker.Result.Failure
+with value          : Failure {mOutputData=Data {failure_reason : Skip not done, the newest-date query failed (no cursor), }}
+	at com.zegoggles.smssync.service.BackupWorkerIntegrationTest.doWork_skipTag_executesSkipWithoutConnectingToImap(BackupWorkerIntegrationTest.kt:293)
+
+104:BackupWorkerIntegrationTest > doWork_skipTag_executesSkipWithoutConnectingToImap FAILED
+1055:163 tests completed, 1 failed
+1057:> Task :app:testDebugUnitTest FAILED
+1076:BUILD FAILED in 54s
+1078:exit=1

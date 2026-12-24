@@ -1,0 +1,4 @@
+FAIL com.zegoggles.smssync.service.SmsProviderFaultsTest#forwardRowsNotRead_nothingLate [com.google.common.truth.Platform$ComparisonFailureWithFacts] com.google.common.truth.Platform$ComparisonFailureWithFacts: moves of the forward cursor for 100 rows, compared with 10 / expected: 10 / but was : 100
+FAIL com.zegoggles.smssync.service.SmsProviderFaultsTest#forwardRowsNotRead_oneLateSms [com.google.common.truth.Platform$ComparisonFailureWithFacts] com.google.common.truth.Platform$ComparisonFailureWithFacts: moves of the forward cursor for 100 rows, compared with 10 / expected: 10 / but was : 100
+ok  other classes=0 tests=0 failed=0 skipped=0
+RESULT run=M-F10 cases=18 failed=2 expected=2 matches

@@ -1,0 +1,3 @@
+FAIL com.zegoggles.smssync.service.SmsProviderFaultsTest#failedSeed_upgrade_restoredSmsAboveTheWatermark_notUploaded [com.google.common.truth.AssertionErrorWithFacts] com.google.common.truth.AssertionErrorWithFacts: unexpected (1): SMS 1 / --- / expected      : [SMS 2] / but was       : [SMS 1, SMS 2]
+ok  other classes=0 tests=0 failed=0 skipped=0
+RESULT run=M-F12 cases=18 failed=1 expected=1 matches
