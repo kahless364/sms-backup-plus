@@ -1,6 +1,6 @@
 ---
 type: bug
-status: planned
+status: in-progress
 sprint: '025'
 artifact_type: bug
 severity: high
@@ -8,9 +8,12 @@ priority: high
 complexity: medium
 parallel_eligible: true
 iteration: 1
-requirements: []
-design_docs: []
-integration_contracts: []
+requirements:
+  - REQ-MODERNIZATION-020
+design_docs:
+  - DES-MODERNIZATION-009
+integration_contracts:
+  - CNTR-MODERNIZATION-007
 dependencies: []
 related_items:
   - BUG-045
@@ -23,7 +26,7 @@ id: BUG-051
 title: A message the mail server refuses is counted as backed up, the watermark moves past it, and it is never sent again
 domain: build
 origin: code-review
-updated_at: '2026-12-24T20:31:06.509Z'
+updated_at: '2026-12-24T20:51:20.011Z'
 ---
 
 # BUG-051: A Message the Mail Server Refuses Is Counted as Backed Up, the Watermark Moves Past It, and It Is Never Sent Again

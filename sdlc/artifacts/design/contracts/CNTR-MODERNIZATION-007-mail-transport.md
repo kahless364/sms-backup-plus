@@ -4,11 +4,13 @@ artifact_type: interface-contract
 consumers: []
 related_requirements:
   - REQ-MODERNIZATION-012
+  - REQ-MODERNIZATION-020
 related_design_docs:
   - DES-MODERNIZATION-012
 related_stories: []
 change_records:
   - CR-002
+  - CR-021
 id: CNTR-MODERNIZATION-007
 title: ''
 domain: modernization
@@ -106,11 +108,14 @@ Methods:
         // .preferences.DataTypePreferences) — they may appear in the signature.
         // Returns an OPAQUE app-owned handle; the engine never sees ImapFolder.
 
-  - appendMessages(folder: BackupFolderHandle, result: ConversionResult): void
-        throws MailException
+  - appendMessages(folder: BackupFolderHandle, result: ConversionResult): long
+        throws MailException, RequiresLoginException
         // replaces folder.appendMessages(result.getMessages()) (BackupTask.java:280).
         // ConversionResult is Preserved-Core and app-owned; the adapter unwraps the k-9
         // Message list from it INSIDE mail.* — the k-9 List<Message> never crosses the port.
+        // Returns only after the server has stored every message of the call, and then the
+        // highest message date among them. Throws otherwise, also when the server refuses
+        // a message (Validation Rule 6; v3, CR-021).
 
   - getMessages(folder: BackupFolderHandle,
                 max: int, flagged: boolean, since: java.util.Date): List<MailMessageHandle>
@@ -220,7 +225,7 @@ to `MailException`, so no k-9 type can escape.
 | `MessagingException` with message `"Unable to get IMAP prefix"` | `State.java:32-34` (string-match — REMOVED) | `TemporaryImapException` | `State` LocalizableException branch (by TYPE) |
 | `com.fsck.k9.mail.AuthenticationFailedException` | `BackupTask.java:170`, `RestoreTask.java:143`, `State.java:79` | `RequiresLoginException` (existing) | `State.isAuthException()` |
 | `com.fsck.k9.mail.store.imap.XOAuth2AuthenticationFailedException` | `BackupTask.java:168,183`, `RestoreTask.java:141,157`, `State.java:79` | `XOAuth2FailedException` (preserves `getStatus()`) | `State.isAuthException()`; engine `getStatus()==400` retry |
-| generic `MessagingException` (connect/folder/append/getMessages/fetch failure) | `BackupTask.java:172`, `RestoreTask.java:145`, `SmsRestoreService.java:105`, `ServiceBase.java:99,102` | `MailException` (base) | `State.getErrorMessage` LocalizableException branch |
+| generic `MessagingException` (connect/folder/append/getMessages/fetch failure; an `APPEND` the server refuses is an append failure, Rule 6) | `BackupTask.java:172`, `RestoreTask.java:145`, `SmsRestoreService.java:105`, `ServiceBase.java:99,102` | `MailException` (base) | `State.getErrorMessage` LocalizableException branch |
 | any other `com.fsck.k9.mail.*` throwable (incl. `IllegalArgumentException` re-wrapped at `BackupImapStore.java:129-133`) | adapter internals | `MailException` (backstop) | generic error |
 
 > **`ServiceBase.getBackupImapStore()` (`:99` method, `:104` construction)** today declares
@@ -316,10 +321,19 @@ REQ-MODERNIZATION-012 it MUST:
 > interface (§"Interface: `MailTransport`") is not edited.
 
 ## Versioning
-- **Current version:** v2 (amended in place by DES-MODERNIZATION-012 / REQ-MODERNIZATION-012; v1 introduced by MU-008 / DES-MODERNIZATION-009). Amended in place — not yet implemented against the v2 surface; `status` remains `approved`. The amendment is below-the-port (adapter construction + converter collaborator) and **non-breaking for consumers** (it narrows `throws` clauses and strengthens the ACL invariant; no port signature changes).
+- **Current version:** v3 (amended in place by CR-021, 2026-12-24). The signature of `appendMessages` changes in this text from `void` to `long`, and its `throws` clause gains `RequiresLoginException`; the policy below calls a changed signature breaking for the engine. No consumer has to change: the code has had this signature since stories U-025 and U-042 (BUG-010), and its one caller, `BackupWorker`, uses the returned date. New is what a return and a throw mean (Rule 6). `status` remains `approved`.
+- **Previous version:** v2 (amended in place by DES-MODERNIZATION-012 / REQ-MODERNIZATION-012; v1 introduced by MU-008 / DES-MODERNIZATION-009), implemented by story U-030. That amendment is below-the-port (adapter construction + converter collaborator) and **non-breaking for consumers** (it narrows `throws` clauses and strengthens the ACL invariant; no port signature changes).
+
+> **Code not yet at v3 (CR-021), until bug record BUG-051 is done.** v3 states the target. The code differs in one point: when the server refuses a message (a tagged `NO` or `BAD`, also instead of the continuation request), `appendMessages` returns normally, with the date, because the vendored `ImapFolder.appendMessages` does not test the final reply. The caller then counts the message as backed up and passes over it. Affected here: Rule 6, its known gap on a message refused every time included, and the places that point to it. The orchestrator deletes this note when BUG-051 closes.
 
 ### Changelog
 
+- **v3 — 2026-12-24 (CR-021; BUG-010, BUG-051; the product owner's decision PO-R, decision appendix Record 84).**
+  1. **`appendMessages` returns `long`,** the highest message date of the call, and its `throws` clause also names `RequiresLoginException`. The contract catches up with the code (stories U-025 and U-042).
+  2. **Confirmed append (new Rule 6):** what a return and a throw mean, what the caller may do only after a return, and the accepted limits and known gaps. A change of the mail library must preserve it (Backward compatibility).
+  3. Consequences in the translation table, in Error Handling (a refused login is not a `MailException`) and in the backup example.
+  4. **Frontmatter:** `CR-021` in `change_records`; `REQ-MODERNIZATION-020` in `related_requirements`.
+  5. The code reaches Rule 6 with BUG-051; until then the note above says how it differs.
 - **v2 — 2026-06-04 (DES-MODERNIZATION-012 / REQ-MODERNIZATION-012).** Added §"Adapter-construction & converter-boundary clauses (v2)" capturing the relocation of the two surviving `service.*` k-9 exception leaks **below** the ACL boundary:
   1. **Clause C-1** — `K9MailTransport`'s public constructor narrows from `throws MailException, MessagingException` to `throws MailException` only; the `com.fsck.k9.mail.MessagingException` from `new BackupImapStoreDelegate(...)` is translated **inside** the constructor body (`new MailException(e)`, cause preserved). The k-9 import stays in `K9MailTransport.java` (permitted zone); only the *signature* narrows. The `ServiceBase.java:171-175` FQN catch collapses. `BinaryTempFileBody.setTempDirectory(...)` is preserved. The package-private test constructor is unchanged.
   2. **Clause C-2** (related-boundary, converter) — `MessageConverter.convertMessages` narrows from `throws com.fsck.k9.mail.MessagingException` to throwing app-owned `mail.transport.MailException` (cause preserved), so the `BackupTask.java:306-310` FQN catch collapses; `BackupWorker.kt:310` already catches `MailException`. Auth-escalation (AC-5) is unaffected (the converter performs no transport op).
@@ -337,8 +351,8 @@ REQ-MODERNIZATION-012 it MUST:
   error rather than leaking — that is **not** a break, but it is a contract defect to be fixed.
 - **Backward compatibility:** The producer may change *which* k-9 mechanism implements an
   operation (e.g. swap the resolved k-9 coordinate for the vendored `:k9mail-vendored` module
-  per DES-009 ADR-009-A) without affecting consumers, as long as the port signatures and the
-  exception mapping are preserved. This swappability is the entire point of the ACL.
+  per DES-009 ADR-009-A) without affecting consumers, as long as the port signatures, the
+  exception mapping and the confirmed append (Rule 6) are preserved. This swappability is the entire point of the ACL.
 
 ## Validation Rules
 
@@ -354,11 +368,57 @@ REQ-MODERNIZATION-012 it MUST:
 4. **Opaque handles.** `BackupFolderHandle` / `MailMessageHandle` expose no k-9 type via any
    public accessor; the wrapped k-9 reference is package-private to `mail.transport`.
 5. **MIME residual stays behind the adapter** (see Notes — `BinaryTempFileBody`).
+6. **Confirmed append (v3, CR-021; BUG-010, BUG-051; for SMS REQ-MODERNIZATION-020 AC-9 and
+   AC-11).** `appendMessages` returns only after the server has stored **every** message of the
+   call. "Stored" rests on the server's final, tagged reply to each message's `APPEND`: only
+   `OK` counts.
+   - **Return value.** The highest message date among the messages of the call
+     (`ConversionResult.getMaxDate()`), in the unit of the phone's own record (SMS and call log:
+     milliseconds; MMS: seconds). Never a wall-clock time. A call without a message uploads
+     nothing and returns -1; the caller makes none
+     (`K9MailTransportTest.appendMessages_emptyResult_returnsDefaultMaxDate`).
+   - **Throw.** If the server refuses a message (a tagged `NO` or `BAD`, also one that comes
+     instead of the continuation request), if the connection fails, or if the reply cannot be
+     read, the operation MUST throw and returns no date. A refused `APPEND` is a `MailException`,
+     whatever its text says, and so is an I/O error. A login refused as the connection is opened
+     is translated as in the translation table (`RequiresLoginException`; XOAUTH2:
+     `XOAuth2FailedException`); a login the server breaks off before it has asked for the
+     credentials (`AUTHENTICATE PLAIN` or CRAM-MD5) is a plain `MailException`.
+   - **Caller.** Only after a normal return may the caller, for the messages of that call,
+     advance the watermark (from the returned date and no other), enter them into the look-back
+     record or count them as backed up. After a throw, of whatever type, it MUST NOT. Messages of
+     earlier calls that returned stay stored, and the watermark and the look-back record written
+     for them stand; the count of a run that throws is not carried into the next attempt.
+   - **Accepted limit: the tag is not compared.** The first tagged reply after an `APPEND` is
+     taken for its answer, so an `OK` under any tag counts as stored. By reading, this cannot
+     arise with a server that keeps to the protocol: an I/O error closes the connection, so no
+     late reply is left over on an open one (BUG-051, plan, SC-3).
+   - **Accepted limit: a message can be uploaded twice.** A call can throw although the server
+     has stored some or all of its messages: the connection fails before the `OK` is read; the
+     search for the new message's id fails after the `OK`; a later message of the same call is
+     refused. A later backup can then upload them again.
+   - **Not promised here:** what the owner is shown about the server's reason.
+   - **Known gap: a malformed reply.** A reply that is not valid IMAP (for example a malformed
+     number) can surface as an unchecked exception, which the adapter does not translate. No date
+     is returned and nothing is recorded or counted, but the backup ends as failed at once
+     instead of asking for a retry.
+   - **Known gap: a message the server refuses every time.** Each backup tries it again
+     (exception: the next gap), and until the cause is removed it holds back what comes after
+     it: a refused SMS the SMS after it in the run and all MMS and call-log entries; a refused
+     MMS the later MMS and all call-log entries; a refused call-log entry the later ones. The
+     product owner has not decided otherwise (BUG-051, plan, SC-1).
+   - **Known gap: the same date.** An MMS or call-log entry whose call throws is **not** tried
+     again if an entry of its type with the same date was stored just before it: the next query
+     asks only for later dates. SMS are safe through the look-back record, unless two are the
+     same in date, address and text (BUG-051, plan, SC-2).
 
 ## Error Handling
 
-All cross-boundary failures are communicated as app-owned `MailException` (or a subtype). The
-adapter never lets a k-9 `MessagingException` (or subtype) propagate to a consumer. The
+All cross-boundary failures are communicated as app-owned `MailException` (or a subtype), or as
+`RequiresLoginException`, which is not a subtype of it (translation table; v3, CR-021); the one known
+exception is a malformed reply (Rule 6). `checkSettings`, `openFolder`, `getMessages` and `fetch` throw
+`RequiresLoginException` too, although their clauses above name only `MailException`. It carries no
+cause: what is said of `getCause()` below holds for `MailException`. The adapter never lets a k-9 `MessagingException` (or subtype) propagate to a consumer. The
 original k-9 throwable is preserved as `getCause()` so existing diagnostic output continues to
 work: `State.getDetailedErrorMessage()` (`State.java:42-57`) reads
 `exception.getCause().toString()` for the "underlying=" suffix — behavior preserved (AC-5).
@@ -381,13 +441,14 @@ try {
         if (!result.isEmpty()) {
             BackupFolderHandle folder =
                 transport.openFolder(cursor.type, preferences.getDataTypePreferences());
-            transport.appendMessages(folder, result);   // adapter unwraps k-9 Message list INSIDE mail.*
-            // ... maxSyncedDate bookkeeping unchanged ...
+            long confirmedMaxDate =
+                transport.appendMessages(folder, result);   // throws unless the server has stored it (Rule 6)
+            // ... only now: watermark (from confirmedMaxDate), look-back record, count ...
         }
     }
 } catch (XOAuth2FailedException e) {                     // app-owned (was k-9 XOAuth2AuthenticationFailedException)
     return handleAuthError(config, e);                   // branches on e.getStatus() == 400
-} catch (MailException e) {                              // app-owned (was MessagingException)
+} catch (RequiresLoginException | MailException e) {     // app-owned (was AuthenticationFailedException, MessagingException)
     return transition(ERROR, e);
 } finally {
     transport.closeFolders();
@@ -459,4 +520,5 @@ DataType dataType = converter.getDataType(/* adapter-resolved message */);   // 
   of this port's invariant (they do not cross `MailTransport`).
 - **One-line note:** Contract content for CNTR-MODERNIZATION-007; v2 amended in place per
   DES-MODERNIZATION-012 / REQ-MODERNIZATION-012 (adapter-construction + converter-boundary clauses;
-  `MailTransport` interface unchanged). Status: approved.
+  `MailTransport` interface unchanged); v3 amended in place per CR-021 (`appendMessages`: return
+  value and Rule 6). Status: approved.

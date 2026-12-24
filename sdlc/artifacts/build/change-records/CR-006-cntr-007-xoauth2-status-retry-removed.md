@@ -29,6 +29,8 @@ updated_at: '2026-11-17T18:01:48.627Z'
 
 # CR-006: CNTR-MODERNIZATION-007 XOAUTH2 failure signalling: no status, no engine status-400 retry, refresh behind the token provider (P-2)
 
+> **Note by the orchestrator, 2026-12-24 (ruling 192; decision appendix, Record 86).** CR-021 has taken version 3 of CNTR-MODERNIZATION-007. Read every 'v3' of this record, in inserted text too, as the next free version (4 today). Apply by the quoted text; the line numbers have moved.
+
 ## Metadata
 
 | Field | Value |

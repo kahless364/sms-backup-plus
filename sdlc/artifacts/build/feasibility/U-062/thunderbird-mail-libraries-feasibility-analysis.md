@@ -3650,3 +3650,21 @@ Eleven test SMS were added to the device and the owner's mail account (allowed: 
 No ruling in this record.
 
 Recorder: Orchestrator.
+
+### Record 86 — 2026-12-24 (BUG-051 planned; CR-021 written, reviewed twice and applied: CNTR-MODERNIZATION-007 at version 3; rulings 191 and 192)
+
+**BUG-051's plan is written.** The fix is six lines in the vendored mail library: after an upload, a final reply that is not "OK" throws, by the same test the library applies to its other commands. The planner ran today's code against the library's own class files in a probe: it returns normally while the server has stored nothing. Thirteen new tests through a small scripted mail server on the loopback address, seven failure injections, eleven Gradle runs. The plan gates follow this record's change.
+
+**What the app does after the fix when a server refuses a message** (by the plan's reading of the code): nothing is passed over; the run is retried four times over about seven and a half minutes and then fails; a manual backup ends with "Error" without the server's reason; an automatic one shows nothing. **A message that is refused every time holds back what comes after it** (a refused SMS: the later SMS and all MMS and call-log entries; a refused MMS: the later MMS and all call-log entries) until the cause is removed.
+
+**Ruling 191 (orchestrator) on the plan's scope concerns:** SC-1: the build is option (i), fail and lose nothing; whether a message that can never be uploaded is to be passed over is **the product owner's to decide** and is put to them when BUG-051 closes, with what the build showed. SC-2 (an MMS or call-log entry with the same date as the one stored just before it is not tried again after a throw): a low bug record at the close. SC-3 (an "OK" under another command's tag counts as stored): accepted; the contract states it as a limit. SC-4 (the restore's fetch does not test its reply; a repeated upload when the search for the message's id fails): added to BUG-036 at the close.
+
+**CR-021 is applied and implemented.** CNTR-MODERNIZATION-007 (mail transport) is at version 3: the upload operation's signature matches the code (it returns the date, and names both exceptions), and a new Rule 6 says what a return means: every message of the call is stored, which rests on the server's final "OK"; on any refusal it throws, and the caller may advance the watermark, the look-back record and the count only after a normal return and only from the returned date. Two accepted limits (a message can be uploaded twice; the reply's tag is not compared) and three known gaps (a malformed reply ends the backup at once instead of retrying; a message refused every time; the same date) are stated. A note says the code is not yet there for a refusal; two close-out edits remove it when BUG-051 closes, under three conditions, one of them that the owner's answer to SC-1 is open or does not pass over messages. The record's independent review passed twice; sixteen and five points were taken, none declined.
+
+**Ruling 192 (orchestrator): version numbers.** CR-021 takes version 3 of CNTR-MODERNIZATION-007. CR-005 and CR-006, approved long ago and never applied, both name their coming revision "v3"; they are not withdrawn, and each now carries a note that its "v3" means the next free version (4 today) and that it is applied by quoted text.
+
+**Handed to BUG-051's plan gates as musts:** the port's javadoc says the returned date is in milliseconds, and for MMS it is seconds; and the plan's javadoc text "a duplicate, never a loss" is too strong (a message refused every time has no backup).
+
+Rulings in this record: 191 and 192.
+
+Recorder: Orchestrator.

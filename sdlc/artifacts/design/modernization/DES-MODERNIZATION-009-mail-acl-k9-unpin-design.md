@@ -12,7 +12,8 @@ related_design_docs: []
 integration_contracts:
   - CNTR-MODERNIZATION-007
   - CNTR-MODERNIZATION-001
-change_records: []
+change_records:
+  - CR-021
 type: ''
 id: DES-MODERNIZATION-009
 title: ''
@@ -144,7 +145,7 @@ sites in `BackupTask`/`RestoreTask`/`ServiceBase`, not invented:
 |----------------|-------------------------------|------------------------------|
 | `connect()` / construction | `new BackupImapStore(ctx, uri, trustAll)` via `ServiceBase.getBackupImapStore()` (`ServiceBase.java:99` method / `:104` construction) | `MailTransportConfig` (uri + TLS policy handle from DES-002), throws `MailException` |
 | `openFolder(DataType, DataTypePreferences)` | `getFolder(dataType, prefs)` (`BackupTask.java:70,135`; `RestoreTask.java:85`) | returns `BackupFolderHandle` (app-owned), throws `MailException` |
-| `appendMessages(BackupFolderHandle, List<ConversionResult>)` | `folder.appendMessages(...)` (backup write path) | app-owned `ConversionResult` (already Preserved-Core), throws `MailException` |
+| `appendMessages(BackupFolderHandle, ConversionResult)` | `folder.appendMessages(...)` (backup write path) | app-owned `ConversionResult` (already Preserved-Core); returns the confirmed highest message date (`long`); throws `MailException`, also when the server refuses a message, or `RequiresLoginException` (CNTR-MODERNIZATION-007 v3, Rule 6; CR-021) |
 | `getMessages(BackupFolderHandle, max, flagged, since)` | `BackupFolder.getMessages(...)` (`BackupImapStore.java:148`) | returns an app-owned message-handle list (restore read path), throws `MailException` |
 | `fetch(BackupFolderHandle, handles, profile)` | `fetch(msgs, fp, null)` (`RestoreTask`, `BackupImapStore.java:169`) | app-owned `FetchSpec` enum, throws `MailException` |
 | `closeFolders()` / `close()` | `store.closeFolders()` (`BackupTask.java:99`) | none |
