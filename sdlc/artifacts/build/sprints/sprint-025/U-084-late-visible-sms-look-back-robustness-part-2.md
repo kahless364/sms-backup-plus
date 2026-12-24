@@ -282,6 +282,14 @@ Today's code loses SMS in the same situations, and more often: in 1,139,417 case
 
 **Orchestrator note, 2026-12-24 (story U-083 closed; its QA finding Q-2; binding for this story's planning and for what the owner is told):** the advice "For the owner, in short" above says: switch auto backup off, press Backup and wait until it is done, restore, then switch auto backup on again. Since U-083, switching auto backup off cancels the automatic backups that are waiting and **lets one that is already running finish; nothing on the screen shows that run**, and it cannot be stopped there. A Backup or a Restore started in that time runs beside it. The advice therefore needs a sentence when it is given to the owner: after switching off, an automatic backup that was already running goes on to its end unseen (seconds to minutes on a store that is backed up already; a first backup can take much longer); the manual Backup of the advice then runs beside it, and after story U-086 waits for it. This story's plan expects `BackupWorker.kt` at U-083's end blob `ced4ea5341d4608f2ab945f770ec76e10c553c28`, which is the committed one.
 
+**Handed over by story U-082 at its close (2026-12-24; decision appendix, Record 69). Binding for this story's planning:**
+
+1. **Start blobs:** `service/BackupItemsFetcher.java` `10f5afbab75dddf79ad682bba122b7d337624ba4` and `preferences/DataTypePreferences.java` `59575cd3494a4d7ad258f5808a8bdb47a1132068` (U-082's end blobs, as this story's plan expects); `service/BackupWorkerIntegrationTest.kt` is now `2572525b…` (one test's set-up was corrected under ruling 173).
+2. **The regression set names `UpgradeSeedLockTest`** (U-082's lock test; code review W-4, QA) and `SmsProviderFaultsTest`.
+3. **One test this story adds** (U-082 QA, F-1): the window cursor is closed when the forward query throws before a forward cursor exists. Left open there, all tests of U-082 pass; the production code is right today, and this story edits that method.
+4. **A change record comes before this story's build:** it carries U-082's two document corrections (H-1 in REQ-MODERNIZATION-020, H-2 in design D14 of DES-MODERNIZATION-014, with the three corrections named in U-082's close-out notes) together with this story's own correction of D14.
+5. **U-082's plan was amended four times after its gates; this story's plan was written before them.** Before the build it gets the same refresh U-082's got (the start state, the newer session rules, the runtime claims each with a probe, a search for existing tests that the change turns red: U-082 stopped on one, ruling 173).
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
 

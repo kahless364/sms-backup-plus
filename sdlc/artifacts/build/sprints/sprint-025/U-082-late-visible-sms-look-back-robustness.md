@@ -1,6 +1,6 @@
 ---
 type: story
-status: in-progress
+status: done
 sprint: '025'
 artifact_type: user-story
 priority: medium
@@ -43,8 +43,9 @@ title: A failed SMS query is no longer taken for "no SMS", Skip fails cleanly wh
 pipeline: ''
 domain: modernization
 requirement_source: bug:BUG-031
-updated_at: '2026-12-23T04:00:15.333Z'
-current_build_phase: implementation
+updated_at: '2026-12-24T02:19:17.996Z'
+resolution: done
+updated_date: 2026-12-24
 ---
 
 # U-082: A Failed SMS Query Is No Longer Taken for "No SMS", Skip Fails Cleanly When It Cannot Read the Phone's Messages, and the Look-Back Closes Every Cursor It Opens
@@ -258,8 +259,40 @@ None. No port, scheduler, preference key or stored format changes.
 - **Not verified before the build:** no test has run on Robolectric. Two are most likely to differ at their first run: the real-database test of a binary date (it decides a platform fact; the plan's row stops the build if it does not throw) and the new lock test. A stop there is a result; no test is adjusted.
 - **For the code review:** that the second look for the marker and the seeding's write are under **one** hold of the lock is read, not observed; no test can force two separate holds apart without a hook in the production code (plan review, O-4).
 
+**Orchestrator notes at the close, 2026-12-24 (decision appendix, Record 69; ruling 173).** The story is one commit, `b73d503d`, on start commit `91faada1` (a documentation commit on the commit that closes story U-083): two production files, three new test files (18 tests), one existing test's set-up (977 to 995 tests, 0 failures, 2 skipped), the plan's Amendment A4, the log and the evidence. Two developer sessions, 28 Gradle runs, no repeat; no repository refused.
+
+- **What changed:** the SMS queries of the look-back, of the seeding and of Skip report a failure instead of answering "no SMS". After a failed seeding no marker is stored and the next run seeds again. After a failed look-back query the run takes no SMS and keeps the watermark. A Skip that cannot read the phone's SMS fails and changes nothing. The seeding looks for its marker a second time under the record's lock. Every cursor of the changed paths is closed, also when an exception leaves.
+- **Ruling 173 (the stop in the first session).** One existing test, `BackupWorkerIntegrationTest#doWork_skipTag_executesSkipWithoutConnectingToImap`, ran Skip with no `sms` provider at all and passed only because "no cursor" counted as "no SMS". AC-2 makes that a failure on purpose; AC-11 says every existing test passes unedited. AC-11 is read with this one exception: the test registers an empty `sms` provider, so that the premise its own comment states holds; no assertion changed (its comment was also corrected: the stored value with an empty provider is -1, not 0). The whole suite was then run on the fix before any injection: 995 green, no second test affected. Both reviews and QA judged the ruling right on the facts.
+- **Failing first and the injections:** 16 of the 18 new tests failed on the unchanged code for the planned reasons; both platform questions were answered yes (reading a binary date as a number throws; it sorts first). 22 injection runs (13 of this story, 9 of story U-070's repeated) were each detected by exactly the planned tests, each restore proven; QA repeated three.
+- **The lock:** that the second look for the marker and the seeding's write are under **one** hold of the lock was read by the code review, the security review and QA (`DataTypePreferences.java:174-178`); no test can tell one hold from two. The SMS query runs before the lock is taken.
+- **AC-15 (device):** not run: not reachable, as the criterion says. A provider failure or a binary date cannot be produced on the virtual device with the app's own state.
+- **Two sentences of the log's runtime claims were narrowed after the code review (W-1),** before the commit: a Skip whose *query* fails is claimed, not one whose seed row cannot be read (story U-085, AC-4); a binary date sorts above the number in the probe, not "every number".
+- **What the owner should know:**
+  - *Skip when the phone's SMS store does not answer:* until now Skip reported success although it had read nothing, and the next backup would have uploaded every SMS on the phone. Now it fails: the screen shows "Error", nothing is changed, and the next tap on Backup asks again. On an ordinary phone this is hardly ever met; a phone without any SMS is not an error. With a binary date in the newest SMS, trying Skip again does not help. For MMS and calls Skip is unchanged (a failed query there still counts as "nothing found").
+  - *A backup whose look-back query fails* takes no SMS, keeps its position, still backs up MMS and calls, and **ends in "Done" and "There were no items to backup"** (ruling 92; BUG-032, item 4). It repeats as long as the query fails; the next backup whose query is answered catches up.
+  - *After a failed seeding* (the first backup after the upgrade could not read the SMS store), an SMS that the phone shows late, before the next run that seeds, can be missed for good; the code before this story would have uploaded it, at the price of duplicates (accepted by ruling 132).
+  - *Not detectable by any app:* if Android withholds SMS through its app-operations setting, it answers with an empty result, which looks like a phone without SMS.
+  - **Found on the way and confirmed on a device (BUG-045):** after every successful backup the screen says "There were no items to backup", also when items were uploaded. The backup is right; the text is wrong. Until BUG-045 is fixed the "Done / no items" of a failed look-back query cannot be told from an ordinary backup.
+- **The two document corrections that waited for this commit (H-1 in REQ-MODERNIZATION-020, H-2 in design D14 of DES-MODERNIZATION-014) are not applied by hand:** both documents are approved, and the contract verification asks for H-1 "by change record". They go into one change record, raised before story U-084 is built, together with U-084's own correction of D14. Texts: `sdlc/artifacts/build/sprints/sprint-025/U-082/contract-verification.md`, section 4, with three corrections from the reviews: H-1 is anchored on the longer AC-1 phrase that ends in "uploads it" (the shorter one occurs twice); H-1 also says that after a failed seeding an SMS dated above the old watermark can be missed (code review O-3); H-2's three outcome rows "(i) to (iii) hold" become "(i) to (iv)" (QA).
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
+
+**Closed 2026-12-24.**
+
+| Gate | Verdict | Report | Findings |
+|------|---------|--------|----------|
+| Plan review, second pass | PASS | `sdlc/artifacts/build/sprints/sprint-025/U-082/plan-review.md` | On Amendment A2; its three "should" taken in Amendment A3 (Record 68) |
+| Code review | PASS WITH FINDINGS | `sdlc/artifacts/build/sprints/sprint-025/U-082/review-code.md` | Nothing above Low; no production line to change. The lock is one hold; ruling 173 right on the facts; all 22 injected texts rebuilt, every blob equal. W-1 (Low): two runtime claims worded too widely (corrected before the commit). W-2: no test reads the two backup warnings. W-3: no test sends a `SecurityException` through an SMS query. W-4: U-084's regression set does not name `UpgradeSeedLockTest`. Eight faults named that all 995 tests would pass |
+| Security review | PASS WITH FINDINGS | `sdlc/artifacts/build/sprints/sprint-025/U-082/review-security.md` | Nothing Critical or High. Both losses of BUG-031 item 2 closed; the query runs before the lock; no cursor left open; no personal data in the new log lines or reasons. S-1 (Medium, known): a failed window query still ends as "Done" (BUG-032 item 4). S-2 (Low, older): every successful backup shows "no items" (now BUG-045). S-3 (Low, accepted by ruling 132): the loss after a failed seeding. S-4: the owner's text covered Skip only (completed above) |
+| QA | PASS | `sdlc/artifacts/build/sprints/sprint-025/U-082/qa-results.md` | 16 of 17 criteria met; AC-15 recorded as "not run: not reachable", not as passed. Its own clean gate (995 tests); three injections repeated with the planned sets and messages. F-1 (Low): a window cursor left open when the forward query throws before a forward cursor exists passes every test (the production code is right there). Package `preferences` read 446 of 549, the second known value |
+
+**Hand-overs recorded at close (orchestrator; decision appendix, Record 69):**
+
+- **To story U-084:** its expected start blobs for the two production files are this story's end blobs (`10f5afba…`, `59575cd3…`); its regression set names `UpgradeSeedLockTest`; one test for QA's F-1; the change record for H-1, H-2 and its own D14 correction comes before its build.
+- **To story U-085:** tests that read the two backup warnings (W-2) and that send a `SecurityException` through an SMS query (W-3); the row case of Skip (its AC-4).
+- **To story U-086:** BUG-035 item 2 ("with or after U-082"): the worker file was outside this story.
+- **To BUG-032 item 4 and the new BUG-045:** what "Done / no items" means.
 
 ## Notes
 

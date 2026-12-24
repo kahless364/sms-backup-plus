@@ -341,6 +341,8 @@ Checked and unchanged (contract verification of U-084, re-check of A5, section 3
 2. **A test of the step from the settings switch to the settings event** (U-083 code review W-2; declined there by Amendment A4): the real `MainSettings` in a themed host activity, `performClick()` on the auto-backup preference, the main looper idled, then the stored value false and `cancelWaitingAutomatic` on a mock scheduler; its injection is another key in `addPreferenceListener`. Sketch and reasons: U-083's plan, section 8.5. It would be the first test that brings a settings fragment to its resumed state. Until it exists only a device check covers that wiring.
 3. **Two tests of the start rule** (U-083 QA, Q-1): a rule that also ends an automatic run when its own schedule is "Never" (the stored value -1) passes all 977 tests. One test per automatic type with auto backup on and that type's schedule at -1 would catch it: the run is not ended by the rule.
 
+**Handed over by story U-082 at its close (2026-12-24):** BUG-035, item 2 says "with or after U-082". U-082 did not take it, because `BackupWorker.kt` was outside that story; no story carries it yet, and this one is the next to edit that code (security review of U-082). To be decided when this story is planned: taken here, or given a story of its own.
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
 

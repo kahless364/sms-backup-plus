@@ -343,6 +343,13 @@ None. No port, scheduler, preference key or stored format changes.
 ## Implementation Notes
 <!-- Added by agents during build -->
 
+**Handed over by story U-082 at its close (2026-12-24; decision appendix, Record 69). To be planned with this story:**
+
+1. **Tests that read the two backup warnings** of `BackupItemsFetcher` (the lines at `:88` and `:101` after U-082; the second is the only trace of a failed look-back query): no test of U-082 reads them (code review W-2).
+2. **A test that sends a `SecurityException` through an SMS query** (code review W-3): a wider catch in the strict query would go unnoticed today.
+3. **The row case of Skip** (this story's AC-4): when the seed query answers and a row of it cannot be read, Skip fails and changes nothing, but writes no Skip warning, and the provider's exception text reaches the log and the failure reason. U-082's log claims only the failed query (its claim was narrowed after the code review, W-1).
+4. Since ruling 139 this story carries the three items U-082's first notes gave to U-084 (a provider that dies between two pages of rows; a read error during the seed's rows; looking for the marker again after a failed seeding).
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
 

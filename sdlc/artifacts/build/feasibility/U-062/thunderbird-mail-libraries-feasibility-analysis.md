@@ -3317,3 +3317,32 @@ Recorder: Orchestrator.
 Ruling in this record: 172.
 
 Recorder: Orchestrator.
+
+### Record 69 — 2026-12-24 (story U-082 built and closed; ruling 173; BUG-045 raised)
+
+**Story U-082** (a failed SMS query is no longer taken for "no SMS", Skip fails cleanly when it cannot read the phone's messages, every cursor of the look-back is closed; BUG-031 items 2, 3, 9 and one row of item 7). One commit, `b73d503d`: two production files, 18 tests added (977 to 995; 0 failures, 2 skipped). Two developer sessions, 28 Gradle runs, no repeat; no repository refused.
+
+**The build stopped once, as its rules require.** On the fix one existing test failed: it ran Skip with no SMS provider registered at all and had passed only because "no cursor" counted as "no SMS". The story's AC-2 makes that a failure on purpose; its AC-11 says every existing test passes unedited. The developer changed nothing and reported.
+
+**Ruling 173 (orchestrator).** AC-11 is read with one exception: in that one test an empty SMS provider is registered, so that the premise the test's own comment states holds. No assertion changes, no other test changes, and the production code stays as planned; the other way would have undone the fix. The planner's Amendment A4 made the edit, made the plan run the whole suite on the fix before any injection (995 green: no second test was in that position), and made the plan's checking tool fail visibly when a class outside the story's fails (it had printed "matches" for the failed run). The planner named the cause as the plan's own: it knew that a missing provider gives no cursor and had not searched for existing tests that run Skip without one. Both reviews and QA judged the ruling right on the facts. **For later plans: a change that makes a tolerated state an error is checked against every existing test that reaches that state, by search, before the build** (written into U-084's hand-over).
+
+**The rest of the build.** 16 of the 18 new tests failed on the unchanged code for the planned reasons; the two platform facts the Skip fix rests on were observed (reading a binary date as a number throws; it sorts first). 22 injection runs, the story's 13 and nine of story U-070's repeated, were each detected by exactly the planned tests. All seven runtime claims of the log have a probe that was seen failing; none is marked unverifiable.
+
+**Reviews and QA.** Code review: pass with findings, nothing above Low; it read the lock (one hold for the second look and the write) and rebuilt all 22 injected texts. Security review: pass, nothing Critical or High; one Medium that was known (a failed look-back query still ends as "Done"). QA: pass, 16 of 17 criteria; the seventeenth, the device criterion, is recorded as "not run: not reachable", as it says itself. QA's own fault that no test detects (a cursor left open on one narrow order of failures; the production code is right) goes to story U-084.
+
+**BUG-045, raised (medium).** Both reviewers and QA read that the screen's state for a finished backup is built with a count of 0. The orchestrator confirmed it on the Android 16 virtual device on 2026-12-23: one SMS, "Backup" tapped, the log shows one message uploaded, and the screen says "Done" and "There were no items to backup". The backup is right; the text is wrong, after every successful backup. It hides the one case this story leaves open on purpose: a backup whose look-back query failed also ends in "Done / no items" (ruling 92; BUG-032 item 4). One more test SMS (from 5550100) is on the device and in the mail account.
+
+**For the owner.**
+
+- Skip no longer reports success when it could not read the phone's SMS; it fails and changes nothing. Hardly ever met on an ordinary phone.
+- A backup that cannot read the SMS store for its look-back takes no SMS, keeps its position and catches up at the next backup that can; meanwhile the screen says "Done".
+- If the first backup after the upgrade could not read the SMS store, an SMS that the phone shows late, before the next backup, can be missed for good (accepted, ruling 132).
+- The status line after a backup is wrong today whatever happened (BUG-045).
+
+**Open after the close.** The two document corrections that waited for this commit (a note in REQ-MODERNIZATION-020, a condition in design D14) are not made by hand: both documents are approved. They go into one change record before story U-084 is built, with U-084's own correction of D14 and three corrections of their texts from the reviews. Hand-overs are in the files of stories U-084, U-085 and U-086 and of BUG-032.
+
+**Next in sprint 025:** that change record; then story U-084, whose plan gets the same refresh before its build that U-082's got.
+
+Ruling in this record: 173.
+
+Recorder: Orchestrator.

@@ -191,6 +191,8 @@ Not done. Items 1 to 4 are older than story U-075; they were carried over from t
 
 **Added by the orchestrator on 2026-12-24 (security review of story U-083, finding S-1), to item 4:** since U-083 a backup that is running when auto backup is switched off finishes (the owner's decision of 2026-12-22); for the regular backup that is new. Nothing on the screen shows that run and nothing there stops it; with no per-run limit set it uploads everything that is new. Whatever item 4 gives the owner to see about automatic backups should cover this run too.
 
+**Added by the orchestrator on 2026-12-24 (security review of story U-082, S-1; QA), to item 4:** since U-082 a backup whose look-back query got no answer takes no SMS, keeps the SMS watermark, uploads MMS and calls and ends without an error (ruling 92). On the screen that is "Done" and "There were no items to backup"; "last item backed up" can even move forward through MMS or calls. It repeats as long as the query fails. Nothing tells the owner. **BUG-045** (raised the same day, confirmed on a device) shows that today *every* successful backup ends on "There were no items to backup"; item 4 should not be planned without it, because the two cases cannot be told apart otherwise.
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
 

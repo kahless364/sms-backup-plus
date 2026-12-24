@@ -1,0 +1,141 @@
+---
+type: bug
+status: ready
+artifact_type: bug
+severity: medium
+priority: medium
+complexity: low
+parallel_eligible: true
+iteration: 1
+requirements: []
+design_docs: []
+integration_contracts: []
+dependencies: []
+related_items:
+  - BUG-032
+  - U-082
+platforms: []
+tags: []
+id: BUG-045
+title: After a finished backup the screen always says "There were no items to backup", also when items were uploaded
+domain: build
+origin: code-review
+updated_at: '2026-12-24T02:18:05.756Z'
+---
+
+# BUG-045: After a Finished Backup the Screen Always Says "There were no items to backup", Also When Items Were Uploaded
+
+## Description
+
+When a backup that the main screen observes finishes with success, the status shows "Done" and below it "There were no items to backup.", whatever the backup uploaded. The line "Successfully backed up N item(s)." is never shown, and neither is "Maximum of N items per backup reached. Restart backup to continue."
+
+The backup itself is right: the messages are uploaded and the watermark is advanced. Only the status text is wrong. The defect is older than story U-082 and has nothing to do with its change; it was found by reading in the reviews and QA of U-082 (security review S-2, code review, QA item 6) and then confirmed on a device by the orchestrator.
+
+**Why it is more than a wrong word.** Since story U-082 a backup whose look-back query got no answer from the phone takes no SMS, keeps the SMS watermark and ends without an error (ruling 92): the screen shows "Done" and "There were no items to backup." (BUG-032, item 4). As long as *every* finished backup shows that line, the owner cannot tell a backup that uploaded messages from one that could not read them, and "Maximum of N items per backup reached" (the hint to start the backup again) is never seen by an owner who has set a limit per backup.
+
+## Steps to Reproduce
+
+1. On a phone or virtual device with the app configured for a mail account, receive one SMS that is not backed up yet.
+2. Open the app and tap "Backup" (before an automatic backup takes the message).
+3. Wait until the status shows "Done".
+4. Read the line below "Done".
+
+## Expected Behavior
+
+"Successfully backed up 1 item." (the plural form for more; "Maximum of N items per backup reached. Restart backup to continue." when the run stopped at the configured limit; "There were no items to backup." only when the run uploaded nothing).
+
+## Actual Behavior
+
+"There were no items to backup."
+
+## Evidence
+
+**Device observation, 2026-12-23 (orchestrator; Android virtual device `Pixel_9_Pro`, SDK level 36; the app at story U-083's end build, whose `MainViewModel.kt` is the one at this record's commit).** One SMS sent to the device, "Backup" tapped four seconds later. The app's log (fixed lines only):
+
+```
+WorkManagerScheduler.scheduleManual: enqueued MANUAL with Constraints.NONE
+BackupWorker.doWork: starting backup, type=MANUAL, attempt=0
+BackupWorker: starting backup (1 messages)
+BackupWorker: sending 1 SMS message(s) to server.
+BackupWorker: backup complete, backedUp=1
+WM-WorkerWrapper: Worker result SUCCESS for Work [ … tags={ com.zegoggles.smssync.service.BackupWorker, MANUAL } ]
+```
+
+On the screen afterwards, read from the view hierarchy by exact label: "Done" present once; "There were no items to backup." present once; "Successfully backed up 1 item." absent; "Error" absent.
+
+**The code.** `activity/MainViewModel.kt:245-248`, in `mapWorkInfoToBackupState`:
+
+```kotlin
+WorkInfo.State.SUCCEEDED ->
+    BackupState(SmsSyncState.FINISHED_BACKUP, 0, 0, backupType, null, null)
+```
+
+The second argument is the count of items backed up; it is the constant 0. `activity/StatusPreference.java:338-347` (`finishedBackup`) chooses the text from that count: the limit text when it equals the limit per backup, the "Successfully backed up" plural when it is above 0, "There were no items to backup." when it is 0. The worker does return the real count: `service/BackupWorker.kt:385-386` puts `PROGRESS_KEY_BACKED_UP` and `PROGRESS_KEY_ITEMS_TO_SYNC` into the data of `Result.success(...)`; the mapping does not read `workInfo.outputData`. (While a backup runs, the same function reads both keys from `workInfo.progress`, lines 257-258, so the running display is right.)
+
+## Acceptance Criteria
+
+- [ ] AC-1: Given a manual backup that uploaded N items (N above 0 and not equal to the limit per backup), when it finishes, then the state given to the screen carries N and the status text is the "Successfully backed up" plural for N. A test of the mapping with a succeeded `WorkInfo` whose output data holds N proves it and fails on today's code.
+- [ ] AC-2: Given a backup that uploaded nothing, then the text is "There were no items to backup.", as today. A test proves it (a guard).
+- [ ] AC-3: Given a limit per backup of L and a backup that uploaded exactly L items, then the text is "Maximum of L items per backup reached. Restart backup to continue." A test proves it and fails on today's code.
+- [ ] AC-4: Given a succeeded `WorkInfo` without output data (work finished by an older build, or pruned data), then the count is 0 and nothing throws.
+- [ ] AC-5: The failed, cancelled and running mappings are unchanged; existing tests pass unedited; no coverage floor is lowered.
+- [ ] AC-6 (device): the steps above are repeated on a virtual device with one unsent SMS, and the screen shows "Successfully backed up 1 item."; the record says so, or "not run" with the reason. Not reported as passed without the observation.
+- [ ] AC-7: Every other place that builds a finished state from a `WorkInfo` is listed with what it passes as the count (the function's comment says it mirrors `SmsBackupService.mapWorkInfoToBackupState()`; the notification of a finished backup, if one shows a count; the restore's finished state and its "Restored N items" text), and each is either corrected or shown to be right.
+
+### Integration Criteria (if fix modifies component boundaries)
+
+- [ ] IC-1: The keys read from the output data are the constants `BackupWorker` writes (`PROGRESS_KEY_BACKED_UP`, `PROGRESS_KEY_ITEMS_TO_SYNC`); no new key and no change to the worker's result.
+
+## Impact Analysis
+
+- **Who is affected:** every user after every successful backup that the main screen observes (manual; and automatic ones if the screen is open, to be checked under AC-7). The owner uses the app with no limit per backup, so the limit text is not missed in practice; the wrong "no items" line is seen every time.
+- **Data:** none lost; the backup is complete. The harm is a status that says the opposite of what happened, and that hides the one case in which "no items" means "could not read" (BUG-032, item 4).
+- **Since when:** not established. The mapping carries the comment "U-049 AC-3"; whether the count was 0 from the start of that story is for the planner to read from the history.
+
+## Suggested Approach
+
+Read the two counts from `workInfo.outputData` in the `SUCCEEDED` branch (default 0), as the `RUNNING` branch reads them from `workInfo.progress`. A change of a few lines in one function, with tests of the mapping. It can be planned alone or with the story for BUG-032, item 4, which decides what the owner sees about a backup that could not read the phone's messages; that story should not be planned without this one, because its "no items" case cannot be told apart otherwise.
+
+## Affected Code
+
+- `app/src/main/java/com/zegoggles/smssync/activity/MainViewModel.kt:245-248` (the mapping; the restore's mapping near line 229 is read under AC-7)
+- `app/src/main/java/com/zegoggles/smssync/activity/StatusPreference.java:338-347` (the text; expected to stay as it is)
+- `app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt:376-386` (the result data; read, not changed)
+
+## Existing Behavior to Preserve
+
+- The running display (progress, counts, data type) and the texts of the failed and cancelled states.
+- "There were no items to backup." when nothing was uploaded.
+- The worker's result data and its keys.
+
+## Verification Steps
+
+1. Tests of `mapWorkInfoToBackupState` for AC-1 to AC-4, failing first where the criteria say so.
+2. The gate: `./gradlew :app:assembleDebug :app:testDebugUnitTest :app:jacocoTestCoverageVerification`.
+3. The device step of AC-6.
+
+## Root Cause Analysis
+
+The finished state is built from the `WorkInfo`'s state alone; the count the worker returns in its output data is not read, and a literal 0 stands in its place. Why no test saw it: to be established by the planner (a search of `app/src/test` at this record's commit finds no test that names `mapWorkInfoToBackupState`).
+
+## Technical Context
+
+- WorkManager 2.9.1: `WorkInfo.outputData` holds the data of `Result.success(data)` for a finished one-time work; for periodic work the output of a finished period is not kept in the same way: the planner states what the screen can show after a regular backup.
+- The screen observes one unique work name per backup type; which types it observes is read under AC-7.
+
+## Supporting Documentation
+
+- Story U-082's reports: `sdlc/artifacts/build/sprints/sprint-025/U-082/review-security.md` (S-1, S-2), `review-code.md` (its note on BUG-032 item 4), `qa-results.md` (item 6 of "what needs attention").
+- BUG-032, item 4 (a failed automatic backup is shown nowhere) and its owner question Q-2.
+- Decision appendix, Record 69.
+
+## Implementation Notes
+<!-- Added by agents during build -->
+
+## Review Findings
+<!-- Summarized from workspace artifacts -->
+
+## Notes
+
+- Raised by the orchestrator on 2026-12-24 from the reviews and QA of story U-082, after the device observation above. Severity medium: no data is lost, but the status says the opposite of what happened after every successful backup, and it hides a real failure case.
+- Not verified: an automatic backup finishing while the screen is open; the restore's finished text; a backup that stops at the limit per backup (read from the code only).
