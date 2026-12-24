@@ -1,6 +1,7 @@
 ---
 type: story
-status: ready
+status: planned
+sprint: '025'
 artifact_type: user-story
 priority: medium
 complexity: medium
@@ -37,7 +38,7 @@ title: A read of the phone's SMS that ends early is no longer taken for a comple
 pipeline: ''
 domain: modernization
 requirement_source: bug:BUG-031
-updated_at: '2026-12-23T09:48:14.037Z'
+updated_at: '2026-12-24T04:51:21.887Z'
 ---
 
 # U-085: A Read of the Phone's SMS That Ends Early Is No Longer Taken for a Complete One, a First Backup With a Per-Run Limit Always Gets Going, and the First-Run Marker No Longer Overwrites a Restore's Watermark

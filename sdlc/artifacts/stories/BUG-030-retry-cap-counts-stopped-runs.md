@@ -1,6 +1,6 @@
 ---
 type: bug
-status: ready
+status: done
 artifact_type: bug
 severity: medium
 priority: medium
@@ -42,7 +42,8 @@ id: BUG-030
 title: The retry cap refuses the fifth start of a backup or restore before it does any work, even when the earlier starts were only stopped by the system
 domain: build
 origin: code-review
-updated_at: '2026-12-22T21:26:09.407Z'
+updated_at: '2026-12-24T04:55:18.720Z'
+resolution: done
 ---
 
 # BUG-030: The retry cap refuses the fifth start of a backup or restore before it does any work, even when the earlier starts were only stopped by the system
@@ -336,6 +337,8 @@ No device run is required: the change is fully visible to unit tests, and reachi
 
 ## Implementation Notes
 <!-- Added by agents during build -->
+
+**Closed by the orchestrator on 2026-12-24.** Fixed by story U-081 (commit `59e7eca3`, closed 2026-12-23): neither worker refuses a start by its attempt number; the retry cap counts only runs that asked for a retry. Contract item K-3 was deleted at that story's close (CR-018, close-out edit X-4). Tests for the automatic types at a high attempt number were added by story U-083.
 
 ## Review Findings
 <!-- Summarized from workspace artifacts -->

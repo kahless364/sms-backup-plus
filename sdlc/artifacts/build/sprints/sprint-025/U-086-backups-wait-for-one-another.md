@@ -1,6 +1,7 @@
 ---
 type: story
-status: ready
+status: planned
+sprint: '025'
 artifact_type: user-story
 priority: medium
 complexity: medium
@@ -39,7 +40,7 @@ title: Backups wait for one another, so that two backups never read, choose and 
 pipeline: ''
 domain: modernization
 requirement_source: bug:BUG-032
-updated_at: '2026-12-23T09:48:14.676Z'
+updated_at: '2026-12-24T04:51:21.234Z'
 ---
 
 # U-086: Backups Wait for One Another, So That Two Backups Never Read, Choose and Upload at the Same Time

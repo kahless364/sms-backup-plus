@@ -21,6 +21,9 @@ updated_at: '2026-11-21T13:12:34.179Z'
 - Make switching auto backup off cancel the automatic backups that are waiting and let one that is running finish (U-083, the product owner's decision of 2026-12-22).
 - Stop taking a failed SMS query for "no SMS", make Skip fail cleanly when it cannot read the phone's messages, and close every cursor the look-back opens (U-082, BUG-031, first part).
 - Make a restore or a Reset that overlaps a backup lose no late SMS, lower no watermark and select no row twice, and make the look-back's log line and comments true (U-084, BUG-031, second part).
+- Bring the Hilt component back to its fast-init form, after a build has confirmed or refuted the cause, with nothing else in the build moved (U-087, BUG-037).
+- Make backups wait for one another, so that two backups never read, choose and upload at the same time (U-086, BUG-032, item 2).
+- Stop taking a read of the phone's SMS that ends early for a complete one, get a first backup with a per-run limit past SMS it cannot convert, and keep the first-run marker from overwriting a restore's watermark (U-085, BUG-031, third part; closes BUG-031).
 - Raise the runtime libraries to latest stable, one family at a time, and show that backup, restore, scheduling and the default-SMS role behave as before (U-073, story S4, REQ-MODERNIZATION-016).
 - This follows the product owner's goal "get the app completed" and the order ruled in Records 15 to 18 of the decision appendix of `sdlc/artifacts/build/feasibility/U-062/thunderbird-mail-libraries-feasibility-analysis.md`: BUG-024's fix after U-070 and before the toolchain story, then U-071, U-072, U-073.
 
@@ -51,6 +54,41 @@ The three stories expected in the first revision are written and `planned`. By r
 - **The order, not a frontmatter edit, carries the new sequence.** U-071's story file is in planning state with a plan through its gates; its `dependencies` stay as they are, and no other story's frontmatter is changed by this revision.
 - **Expected, not planned (no IDs, no waves assigned):** stories still to be written before U-073: one that cancels waiting automatic backups when auto backup is switched off (the owner's decision of 2026-12-22); one for BUG-030 (the retry cap); the second story for BUG-031 (its items 2 to 8). The change record that takes the scheduler contract to v5 is to be closed before U-073 is planned. A later revision places them.
 - The Revision 2 paragraphs below stay as written; where they name a wave or "U-075 done", this revision supersedes them.
+
+## Revision 5, 2026-12-24
+
+Three written stories are added before the last story, in the order the orchestrator set on 2026-12-24. The first eleven stories of the sprint are `done`; U-073 is the only earlier story still `planned`.
+
+- **U-087, wave 12:** the Hilt component back in its fast-init form (BUG-037, which it closes). It has no open precondition in the plan, and it touches the build and the Hilt set-up, not the scheduler or the look-back. Its text wants it after U-072 and recommends a place before U-073 (its Scope Concern 2).
+- **U-086, wave 13:** backups wait for one another (ruling 157; answers BUG-032, item 2). It needs its contract change record first; that record is written while U-087 is built.
+- **U-085, wave 14:** the third part of the look-back's robustness (ruling 139). It depends on U-086, and **BUG-031 closes with it**. Revision 4's sentence that BUG-031 can be closed with U-084 is superseded.
+- **New order:** U-074, U-079, U-071, U-072, U-076, U-077, U-078, U-081, U-083, U-082, U-084, U-087, U-086, U-085, U-073, strictly serial, one story per wave. Waves 1 to 11 are unchanged.
+- **U-073 moves from wave 12 to wave 15** and now depends on U-085 in the execution plan. It stays last because it raises libraries under everything. Its story file is not edited by this revision; its start condition SC-5a still gives Revision 4's order and names the scheduler contract's version 5, and is due for a correction once version 6 is approved.
+- **Difference from ruling 157:** that ruling and U-086's "Placement" say "right after U-084". With this order U-087 runs between the two. No dependency or start condition is broken by it: U-086's condition is that no other story is being built, and U-087 is closed before U-086 starts.
+- **The order, not a frontmatter edit, carries the sequence.** The three new story files have `parallel_eligible: true`; this revision does not change it, and they run serially by this plan's waves, as in Revision 4.
+- **Rulings needed before planning, as the stories say:** U-086: SC-1 (product owner), SC-2 and SC-4 (its start condition 3). U-085: SC-1 (its start condition 1). U-087: the commit rule (its SC-5) before its first commit.
+- **Expected, not planned (no waves assigned; no IDs for what is still to be written):**
+  - **The change record that takes the scheduler contract (CNTR-MODERNIZATION-004) to version 6** and adds a sentence to CNTR-MODERNIZATION-005. It is start condition 2 of U-086 and does not exist yet. It must be approved before U-086 is planned in detail and built.
+  - **Stories for the open bug records** BUG-032 to BUG-047, all `ready`, except where a story of this sprint covers them:
+    - BUG-032 (findings on automatic backups): item 2 is covered by U-086. Items 1 and 4 wait for the owner (Q-1, Q-2), and item 4 also for BUG-045; the other items wait for nothing named, except that item 7 is open only if U-074 has not covered it.
+    - BUG-033 (disconnecting the account leaves automatic backups registered): waits for nothing; U-083, which it was to follow, is done.
+    - BUG-034 (the Greek texts are in a folder Android does not read as Greek): waits for the owner (move the folder or delete it).
+    - BUG-035 (another app can start a manual backup through the main screen; cursors left open after a token refresh): item 1 waits for the owner's answer to BUG-032, Q-1; item 2 waits for a decision at U-086's planning (taken there or a story of its own).
+    - BUG-036 (a restore that loses its mail connection reports success): waits for nothing; U-081 is done. The record asks for a place before U-073's device checks if the sprint has room, otherwise the next sprint.
+    - BUG-037 (the Hilt component lost its fast-init form): **covered by U-087**, no further story expected.
+    - BUG-038 (development documents and code comments out of date): waits for nothing; U-072, which it was to follow, is done.
+    - BUG-039 (build and test debts of U-071): several items are proposed for U-073 and are to be ruled when U-073 is planned; the first hosted CI run and the app log wait for the owner; the rest has no named story.
+    - BUG-040 (the system kills the app when a restore gives the SMS role back; a leftover checkpoint skips messages): waits for the owner (Q-1, Q-2); item 2 is proposed together with BUG-036.
+    - BUG-041 (an enrolled certificate pin is ignored for some server addresses; the password can reach the device log): waits for the owner (Q-1 to Q-3).
+    - BUG-042 (the backup exclusions do not cover a device-to-device transfer): waits for the owner (Q-1, Q-2).
+    - BUG-043 (automatic backup on, but nothing registered): waits for the owner (Q-1, Q-2) and needs a contract change record of its own. The record proposes its item 2 before or together with U-073.
+    - BUG-044 (the browser sign-in has no state value and no PKCE): waits for the owner (Q-1, Q-2).
+    - BUG-045 (a finished backup always shows "no items to backup"): waits for nothing; alone, or with BUG-032, item 4.
+    - BUG-046 (one SMS dated in the future stops the SMS backup): waits for the owner (Q-1 to Q-3) and is to be planned after U-085 and U-086 or with one of them.
+    - BUG-047 (a message skipped or repeated when a long backup reads several cursor pages): waits for no decision; its first criterion is a test that shows the mechanism. It concerns code U-085 also changes.
+  - **BUG-030 and BUG-031:** BUG-030 is fixed by U-081 (`done`), but its record is still `ready`. BUG-031 is `ready` and closes with U-085.
+  - The later targetSdk 37 story and the mail-library migration stay outside this sprint.
+- The earlier revision paragraphs and notes stay as written; where they name a wave that moved (U-073 as wave 4, 7, 8 or 12) or list what is not planned, this revision supersedes them.
 
 ## Revision 4, 2026-12-22
 
@@ -87,7 +125,10 @@ Sprint 025 does not make any code change and does not run Gradle until sprint 02
 | U-083 | Switching auto backup off cancels the automatic backups that are waiting and lets one that is running finish | - | developer | sonnet | (unassigned) | U-074, U-076, U-077, U-078, U-081 | done | medium |
 | U-082 | A failed SMS query is no longer taken for "no SMS", Skip fails cleanly when it cannot read the phone's messages, and the look-back closes every cursor it opens (BUG-031, first part) | - | developer | sonnet | (unassigned) | U-078, U-079, U-081, U-083 | done | medium |
 | U-084 | A restore or a Reset that overlaps a backup no longer loses a late SMS, lowers the SMS watermark or selects a row twice, and the look-back's log line and comments are true (BUG-031, second part) | - | developer | sonnet | (unassigned) | U-074, U-079, U-081, U-082, U-083 | done | medium |
-| U-073 | Raise the runtime libraries to latest stable one family at a time; confirm security-crypto, JUnit and jutf7 unchanged | - | developer | sonnet | (unassigned) | U-067 to U-072, U-076 to U-078, U-084 (order) | planned | medium |
+| U-087 | The Hilt component is back in its fast-init form: the cause confirmed or refuted by a build, the Java compile block of app/build.gradle made lazy, and nothing else in the build moved | - | developer | sonnet | (unassigned) | U-071, U-072, U-084 (order) | planned | medium |
+| U-086 | Backups wait for one another, so that two backups never read, choose and upload at the same time | - | developer | sonnet | (unassigned) | U-074, U-081, U-082, U-083, U-084, U-087 (order) | planned | medium |
+| U-085 | A read of the phone's SMS that ends early is no longer taken for a complete one, a first backup with a per-run limit always gets going, and the first-run marker no longer overwrites a restore's watermark | - | developer | sonnet | (unassigned) | U-081, U-082, U-084, U-086 | planned | medium |
+| U-073 | Raise the runtime libraries to latest stable one family at a time; confirm security-crypto, JUnit and jutf7 unchanged | - | developer | sonnet | (unassigned) | U-067 to U-072, U-074 to U-084, U-085 (order) | planned | medium |
 
 ## Execution Waves
 
@@ -104,24 +145,31 @@ Sprint 025 does not make any code change and does not run Gradle until sprint 02
 | 9 | U-083 | developer | No (single story) | wave-gate |
 | 10 | U-082 | developer | No (single story) | wave-gate |
 | 11 | U-084 | developer | No (single story) | wave-gate |
-| 12 | U-073 | developer | No (single story) | wave-gate |
+| 12 | U-087 | developer | No (single story) | wave-gate |
+| 13 | U-086 | developer | No (single story) | wave-gate |
+| 14 | U-085 | developer | No (single story) | wave-gate |
+| 15 | U-073 | developer | No (single story) | wave-gate |
 
 ## Dependency Graph & Wave Assignment
 
+- **Revision 5, 2026-12-24:** the order is now U-074 (wave 1) -> U-079 (2) -> U-071 (3) -> U-072 (4) -> U-076 (5) -> U-077 (6) -> U-078 (7) -> U-081 (8) -> U-083 (9) -> U-082 (10) -> U-084 (11) -> U-087 (12) -> U-086 (13) -> U-085 (14) -> U-073 (15). In the execution plan U-087 depends on U-084 (order only), U-086 on U-087 (order only), U-085 on U-086 and U-073 on U-085 (order only). Every in-sprint dependency in the three new stories' frontmatter points to an earlier wave, so there is no cycle. The wave numbers in the earlier notes below are superseded by this line.
 - **Revision 4, 2026-12-22:** the order is now U-074 (wave 1) -> U-079 (2) -> U-071 (3) -> U-072 (4) -> U-076 (5) -> U-077 (6) -> U-078 (7) -> U-081 (8) -> U-083 (9) -> U-082 (10) -> U-084 (11) -> U-073 (12). In the execution plan U-081 depends on U-078, U-083 on U-081, U-082 on U-083, U-084 on U-082 and U-073 on U-084; every in-sprint dependency in the four new stories' frontmatter points to an earlier wave, so there is no cycle. The wave numbers in the earlier notes below are superseded by this line.
 - **Revision 3, 2026-12-22:** the order is now U-074 (wave 1) -> U-079 (2) -> U-071 (3) -> U-072 (4) -> U-076 (5) -> U-077 (6) -> U-078 (7) -> U-073 (8). U-079 depends on U-074 (order only); U-071 follows U-079 by ruling 92, not by a frontmatter dependency. All eight stories have `parallel_eligible: false`. The wave numbers in the earlier notes below (Revision 2 and the original paragraph) are superseded by this line.
 - **Revision 2, 2026-11-21:** the order is now U-074 (wave 1) -> U-071 (2) -> U-072 (3) -> U-076 (4) -> U-077 (5) -> U-078 (6) -> U-073 (7). U-076 depends on U-072 and U-075 (sprint 024); U-077 on U-075 and U-076; U-078 on U-075 and U-077 (order); U-073 moves from wave 4 to wave 7. All seven stories have `parallel_eligible: false`. The paragraph below describes the original four-story order; read its "wave 4" for U-073 as wave 7.
 - U-074 depends on U-067 (done) and U-070 (sprint 024, external, a start condition of the sprint), so it has no in-sprint dependency and is wave 1. By ruling (Records 15 to 18) it also runs before the toolchain story. U-071 depends on U-067, U-068, U-069 and U-070, all outside this sprint; it is wave 2 by ruling (not by dependency). U-072 depends on U-071 and U-068, so wave 3. U-073 depends on U-067 to U-072, so wave 4. The chain is strictly serial: U-074 -> U-071 -> U-072 -> U-073 (the execution plan encodes each step as depending on the previous). All four stories have `parallel_eligible: false`.
 - No circular dependencies.
+- Contract gate (Revision 5): U-087, U-086 and U-085 list no contract (`integration_contracts: []`). No CONTRACT GATE BLOCK, with one start condition. **U-086** changes behaviour that CNTR-MODERNIZATION-004 (`approved`, version 5) and CNTR-MODERNIZATION-005 (`approved`) describe; both are in its `related_items`, and it edits neither. It is built against CNTR-MODERNIZATION-004 version 6 once the change record is approved; until then its start condition 2 stops the build. **U-085** changes no port, scheduler, preference key or stored format and crosses no contract boundary. **U-087** changes one line of the build file and crosses none; CNTR-MODERNIZATION-004 (the persisted worker class names) is only a constraint it checks (its IC-2).
 - Contract gate (Revision 4): U-081, U-083, U-082 and U-084 list no contract (`integration_contracts: []`). Each changes code inside this one app and does not cross a component boundary in the sense of the gate. No CONTRACT GATE BLOCK. U-081 and U-083 touch behaviour that CNTR-MODERNIZATION-004 (`approved`, v4) describes, and U-083 adds one operation to its scheduler port; both name it in `related_items`, hand their wording to the contract's version-5 change record and edit no contract themselves. Their own start condition 3 stops the build if the version-5 text is not approved.
 - Contract gate (Revision 3): U-079 lists no contract (`integration_contracts: []`), changes one production file inside this app and does not cross a component boundary. No CONTRACT GATE BLOCK.
 - Contract gate (Revision 2): U-076 and U-077 list CNTR-MODERNIZATION-004, which is `approved` at v4 (CR-017 `implemented`); U-078 lists none. No CONTRACT GATE BLOCK. For the original four stories: all have `integration_contracts: []`; each changes build configuration or code inside this one app and does not cross a component boundary in the sense of the gate. No CONTRACT GATE BLOCK.
+- Design coverage and completeness (Revision 5): U-087, U-086 and U-085 have empty `design_docs` and `requirements` (sources: BUG-037, BUG-032, BUG-031), so no alignment audit applies to them. The Solution Architect completeness check was not run as a separate delegation for this revision; it is left to the plan gates of each story, as before.
 - Design coverage: U-071, U-072 and U-073 carry design DES-MODERNIZATION-014 (approved), slices S2, S3 and S4. Slice S1 was sprint 024 (U-068); slice S5 (targetSdk 37) is a later story and is out of this sprint on purpose. U-074 has empty `design_docs` and empty `requirements` (a bug fix). Revision 3: U-079 has empty `design_docs` and `requirements` (source: BUG-031), so no alignment audit applies. Revision 2: U-076, U-077 and U-078 have no `design_docs`, so no alignment audit applies to them. Revision 4: U-081, U-083, U-082 and U-084 have empty `design_docs` and `requirements` (sources: BUG-030, the owner's decision, BUG-031), so no alignment audit applies to them.
 - Sprint completeness: each wave leaves the tree valid (every story is self-contained: change, tests, gates), and the input each later wave needs (U-071's toolchain for U-072; U-072's compileSdk 37 for U-073) is produced by an earlier wave or by sprint 024. The Solution Architect completeness check is left to the orchestrator's plan gates of each story; it was not run as a separate delegation by this manager.
 
 ### Freshness Checks (Step 4)
 
 - REQ-MODERNIZATION-015 (U-071): `approved`. REQ-MODERNIZATION-017 (U-072): `approved`. REQ-MODERNIZATION-016 (U-073): `approved`. DES-MODERNIZATION-014: `approved`. U-074 links no requirement or design.
+- Revision 5, 2026-12-24: U-087, U-086 and U-085 were `ready` and are now `planned`. **BUG-031** closes with U-085 (its items 11 and 12 and the leftovers ruling 139 moved there). **BUG-032**, item 2, is answered by U-086; its other items stay open. **BUG-037** is answered by U-087 and stays open if U-087's diagnosis stops the story. Handed to U-086 and still to be decided at its planning: BUG-035, item 2. Change records: CR-019 (`implemented`) names U-085 and U-086 and changes neither; no other record in `sdlc/artifacts/build/change-records/` mentions the three stories (searched); the version-6 record for CNTR-MODERNIZATION-004 is still to be raised. The start blobs that the hand-overs of U-084 name for `BackupItemsFetcher.java`, `DataTypePreferences.java`, `BackupWorker.kt` and `RestoreWorker.kt` are those at `a392c41e` (checked).
 - Revision 4, 2026-12-22: U-081, U-083, U-082 and U-084 were `ready` and are now `planned`. BUG-030 is covered by U-081, and BUG-031 items 2 to 9 by U-082 and U-084. No change record in `sdlc/artifacts/build/change-records/` mentions the four stories (searched); the version-5 record for CNTR-MODERNIZATION-004 is still to be raised. The Solution Architect completeness check was not run as a separate delegation for this revision.
 - Revision 3, 2026-12-22: U-079 was `ready` and is now `planned`; BUG-031 item 1 is covered by it, items 2 to 8 by a story still to be written. No change record applies to U-079.
 - Revision 2: CR-017 is `implemented` (CNTR-MODERNIZATION-004 at v4, `approved`); BUG-025, BUG-026 and BUG-027 are covered by U-078 and U-076. U-076, U-077 and U-078 were `ready` and are now `planned`.
@@ -129,6 +177,26 @@ Sprint 025 does not make any code change and does not run Gradle until sprint 02
 - U-071, U-072 and U-073: alignment audit `passed` (as stated by the orchestrator). All four stories were `ready`.
 
 ### File-Overlap Advisories
+
+Revision 5, 2026-12-24: every wave still holds one story, so same-wave overlap is impossible; the `detectFileOverlaps` module was run over the fifteen stories and returned no flag (`metadata.file_overlap_flags` stays `[]`). Production files each new story changes, from its "Affected Code" (paths under `app/src/main/java/com/zegoggles/smssync/` unless they begin with `app/`), and the story that last touched each before this revision (from `git log` at `a392c41e`):
+
+| Story | Production file | Last touched by | Also changed in waves 12 to 14 by |
+|-------|-----------------|-----------------|-----------------------------------|
+| U-087 | `app/build.gradle` | U-072 | none |
+| U-086 | `service/BackupWorker.kt` | U-084 | U-085 |
+| U-086 | `activity/MainViewModel.kt` (SC-1) | U-054 (earlier sprint) | none |
+| U-086 | `activity/StatusPreference.java` (SC-1) | U-054 (earlier sprint) | none |
+| U-086 | `service/state/SmsSyncState.java` (SC-1) | no story (commit `536fb09d`, 2017) | none |
+| U-086 | `service/state/State.java` (SC-1) | U-030 (earlier sprint) | none |
+| U-086 | `app/src/main/res/values/strings.xml` (SC-1) | U-078 | none |
+| U-086 | a file or Hilt module that holds the lock (new, only if its plan wants one) | none | none |
+| U-085 | `service/BackupItemsFetcher.java` | U-084 | none |
+| U-085 | `preferences/DataTypePreferences.java` | U-084 | none |
+| U-085 | `service/BackupWorker.kt` | U-084 | U-086 (before it) |
+| U-085 | `service/RestoreWorker.kt` (comment lines only) | U-084 | none |
+| U-085 | `service/LateVisibleSmsCursor.java` (comment lines only) | U-070 (sprint 024) | none |
+
+U-073 (wave 15) also edits `app/build.gradle`, after U-087. The files marked SC-1 depend on the owner's answer to that scope concern of U-086.
 
 Revision 4, 2026-12-22: not run again; every wave still holds one story, so same-wave overlap is impossible (`metadata.file_overlap_flags` stays `[]`). Production files each new story changes, from its "Affected Code" (paths under `app/src/main/java/com/zegoggles/smssync/`), and the earlier stories of this sprint that change the same file:
 
@@ -192,6 +260,12 @@ None. Each wave holds exactly one story, and a file-overlap flag needs two or mo
 | U-082 | model | 2 | sdlc/config.yaml | sonnet |
 | U-084 | agent | 3 | {plugin_cache}/registries/pipelines/story-build/process.yaml | amp/agents/developer |
 | U-084 | model | 2 | sdlc/config.yaml | sonnet |
+| U-087 | agent | 3 | {plugin_cache}/registries/pipelines/story-build/process.yaml | amp/agents/developer |
+| U-087 | model | 2 | sdlc/config.yaml | sonnet |
+| U-086 | agent | 3 | {plugin_cache}/registries/pipelines/story-build/process.yaml | amp/agents/developer |
+| U-086 | model | 2 | sdlc/config.yaml | sonnet |
+| U-085 | agent | 3 | {plugin_cache}/registries/pipelines/story-build/process.yaml | amp/agents/developer |
+| U-085 | model | 2 | sdlc/config.yaml | sonnet |
 | U-073 | agent | 3 | {plugin_cache}/registries/pipelines/story-build/process.yaml | amp/agents/developer |
 | U-076 | agent | 3 | {plugin_cache}/registries/pipelines/story-build/process.yaml | amp/agents/developer |
 | U-076 | model | 2 | sdlc/config.yaml | sonnet |

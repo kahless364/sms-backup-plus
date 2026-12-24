@@ -1,6 +1,6 @@
 ---
 type: bug
-status: review
+status: done
 artifact_type: bug
 severity: medium
 priority: high
@@ -31,7 +31,8 @@ id: BUG-021
 title: A text message that becomes visible to the app late, with its original date, is never backed up once a later message has moved the backup watermark past it
 domain: build
 origin: code-review
-updated_at: '2026-12-22T22:07:28.633Z'
+updated_at: '2026-12-24T04:55:29.702Z'
+resolution: done
 ---
 
 # BUG-021: A text message that becomes visible to the app late, with its original date, is never backed up once a later message has moved the backup watermark past it
@@ -360,6 +361,8 @@ Only real decisions. Each has a recommended default that applies unless the owne
 
 ## Implementation Notes
 <!-- Added by agents during build -->
+
+**Closed by the orchestrator on 2026-12-24.** The fix was built by story U-070 (commit `20035bfb`, closed 2026-12-22) and made more robust by stories U-082 (commit `b73d503d`) and U-084 (commit `9b7618d4`); requirement REQ-MODERNIZATION-020 and design DES-MODERNIZATION-014 describe the result (change record CR-019). What remains of the late-SMS work has its own records: BUG-031 (closes with story U-085), BUG-046 and BUG-047.
 
 ## Review Findings
 

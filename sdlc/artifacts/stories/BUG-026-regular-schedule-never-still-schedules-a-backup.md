@@ -1,6 +1,6 @@
 ---
 type: bug
-status: ready
+status: done
 artifact_type: bug
 severity: low
 priority: medium
@@ -34,7 +34,8 @@ id: BUG-026
 title: A regular schedule of "Never" still schedules a backup every fifteen minutes
 domain: build
 origin: code-review
-updated_at: '2026-11-21T14:32:17.134Z'
+updated_at: '2026-12-24T04:55:22.062Z'
+resolution: done
 ---
 
 # BUG-026: A regular schedule of "Never" still schedules a backup every fifteen minutes
@@ -243,6 +244,8 @@ Preliminary, from the code:
 
 ## Implementation Notes
 <!-- Added by agents during build -->
+
+**Closed by the orchestrator on 2026-12-24.** Fixed by story U-076 (commit `6c3586c0`, closed 2026-12-23): with the regular schedule "Never" no regular backup is registered and an existing one is cancelled (Rule 4a of CNTR-MODERNIZATION-004); observed on the Android 16 virtual device in that story's check AC-21. One narrow window after a failed in-place update stays and is BUG-043, Item 3.
 
 ## Review Findings
 <!-- Summarized from workspace artifacts -->

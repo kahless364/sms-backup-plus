@@ -1,6 +1,6 @@
 ---
 type: bug
-status: ready
+status: done
 artifact_type: bug
 severity: medium
 priority: medium
@@ -41,7 +41,8 @@ id: BUG-025
 title: A second incoming SMS within fifteen minutes does not start a backup on time, and the scheduler's quota can hold every incoming backup until the app is opened
 domain: build
 origin: code-review
-updated_at: '2026-11-21T14:32:17.111Z'
+updated_at: '2026-12-24T04:55:28.635Z'
+resolution: done
 ---
 
 # BUG-025: A second incoming SMS within fifteen minutes does not start a backup on time, and the scheduler's quota can hold every incoming backup until the app is opened
@@ -532,6 +533,8 @@ Intake note (not the planning-phase analysis). Mechanism 1: the content trigger 
 
 ## Implementation Notes
 <!-- Added by agents during build -->
+
+**Closed by the orchestrator on 2026-12-24, by the product owner's decision of 2026-11-21 ("Only correct the text").** The behaviour stays as it is: the content trigger fires at most once per fifteen minutes and the system's quota can hold an incoming backup. Story U-078 (commit `240313e0`, closed 2026-12-23) corrected the help text and the README, which no longer promise a backup after the configured delay; the corrected text was read in full on a device. No code change is planned for this record.
 
 ## Review Findings
 <!-- Summarized from workspace artifacts -->

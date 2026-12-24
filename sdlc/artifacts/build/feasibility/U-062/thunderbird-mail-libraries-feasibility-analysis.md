@@ -3422,3 +3422,19 @@ Recorder: Orchestrator.
 No ruling in this record.
 
 Recorder: Orchestrator.
+
+### Record 74 — 2026-12-24 (sprint plan, Revision 5; five fixed bug records closed; rulings 177 and 178)
+
+**Revision 5 of sprint 025's plan** places the three stories that were written and never scheduled: U-087 (the Hilt component back in its fast-init form) as wave 12, U-086 (backups wait for one another) as wave 13, U-085 (the third part of the look-back's robustness; closes BUG-031) as wave 14; U-073 (the runtime libraries) moves from wave 12 to wave 15 and stays last. Strictly serial, one story per wave, as before. The three story files moved into the sprint's folder and are `planned`. The execution plan is at revision 5 with fifteen steps. The revision lists every open bug record with what it waits for.
+
+**Ruling 177 (orchestrator): the order differs from ruling 157 and from Record 73's list.** Ruling 157 put U-086 "right after U-084", and Record 73 listed U-087 after U-085. U-087 now runs first of the three: it has no open precondition and touches the build and the Hilt set-up, not the scheduler or the look-back; U-086 cannot start before a change record has taken the scheduler contract to version 6, and that record is written while U-087 is built. No dependency or start condition of any story is broken by the order.
+
+**Ruling 178 (orchestrator): story U-087's start conditions and scope concerns.** The developer commits nothing and the orchestrator commits after the reviews and QA, as in every story since U-076. Ruling 164 (five timing-dependent coverage lines of one class are recorded and are no stop) is extended to this story, and the known pattern of package `activity` is treated the same way. The device step is made under the owner's allowance of 2026-11-21 to change app settings on the virtual device and put them back; the start time is evidence, not a pass condition. Debug figures only; a comment at the changed block says why it is lazy. If the one-line cure does not bring the form back, the story stops and the orchestrator rules then. The notes are in the story file.
+
+**Five bug records whose fixes are built were still open and are closed** (each with a dated note that names its story and commit): BUG-021 (the late SMS never backed up; story U-070, with U-082 and U-084), BUG-025 (the incoming backup's delay; closed by the owner's decision of 2026-11-21 to correct the text only, story U-078), BUG-026 and BUG-027 (the regular schedule "Never"; the regular backup lost at a restart; story U-076), BUG-030 (the retry cap; story U-081). Open bug records now: BUG-018 and BUG-031 to BUG-047, of which BUG-031 closes with U-085 and BUG-037 with U-087.
+
+**What the revision found that does not fit, and where it goes:** story U-073's text still gives Revision 4's order and the contract's version 5, and one of its start checks would pass without checking anything once the contract's list is renamed for version 6: corrected when U-073 is planned. U-086 needs rulings on three of its scope concerns before its plan (one is the owner's), and U-085 on one: taken up when each is planned. Three bug records ask for a place before U-073 (BUG-036, BUG-043 item 2, BUG-032 item 3): none is placed in this sprint; said to the owner with the sprint's end. Two references to the three stories' old paths remain in change record CR-019, which is implemented and is left as written.
+
+Rulings in this record: 177 and 178.
+
+Recorder: Orchestrator.

@@ -1,6 +1,7 @@
 ---
 type: story
-status: ready
+status: planned
+sprint: '025'
 artifact_type: user-story
 priority: medium
 complexity: low
@@ -28,7 +29,7 @@ title: 'The Hilt component is back in its fast-init form: the cause confirmed or
 pipeline: ''
 domain: modernization
 requirement_source: bug:BUG-037
-updated_at: '2026-12-23T09:48:15.320Z'
+updated_at: '2026-12-24T04:51:13.207Z'
 ---
 
 # U-087: The Hilt Component Is Back in Its Fast-Init Form
@@ -212,6 +213,16 @@ None is created or changed. `CNTR-MODERNIZATION-004` (the scheduler; persisted w
 
 **Added by the orchestrator on 2026-12-23, at the close of story U-071:** the launch check of U-071 (`sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/IC4-launch.txt`) gives no cold start-time figure: the system had started the new build's process for the package-replaced receiver before the screen was opened, so the start was warm. A before-and-after run for this story has to stop the process first. The same log shows six StrictMode disk-write notices (about 200 ms each) from the key store calls of the encrypted settings on the main thread; nobody has compared them with earlier builds (QA of U-071, finding Q-5). The before-and-after runs of this story can show whether they are older than the toolchain change.
 
+**Orchestrator notes, 2026-12-24 (rulings 177 and 178; decision appendix, Record 74): rulings on this story's scope concerns and start conditions. Binding on the plan and the developer.**
+
+- **Place (Scope Concern 2; ruling 177):** wave 12 of sprint 025, after U-084 and before U-086, U-085 and U-073 (sprint plan, Revision 5). The start is the commit that closes story U-084 or a documentation commit on it; U-072's end blob of `app/build.gradle` is what this story finds, unless the plan's first step shows otherwise. 1017 tests at the start.
+- **Commit rule (start condition SC-5; ruling 178):** as in every story since U-076, **the developer commits nothing; the orchestrator commits by explicit path after the reviews and QA.** Where a criterion speaks of "one commit per increment" or of the diff of a commit, it is read on the working tree against the start commit, and the orchestrator repeats it on the commit.
+- **Scope Concern 1** (the form does not come back) stays as written: the edit is taken back, the readings are reported, the story stops, and the orchestrator rules then. No second cure is tried.
+- **Scope Concern 3 (the device step, AC-9):** option (b). The owner allowed on 2026-11-21 that app settings are changed and put back on `Pixel_9_Pro` (Record 20, item PO-G; ruling 165 applied it to the third-party-integration setting). For the measurement the orchestrator may switch off "3rd party integration" and auto backup, measures, and puts both back and reads them back. The start time is evidence, not a pass condition. If the device step cannot be made conclusive, AC-9 is recorded "not run" with the reason and BUG-037's AC-5 is noted as open.
+- **Scope Concern 4 (a figure for the release build):** option (a), debug figures only. A release build is not put over the configured app. If the owner wants the release figure, it is a step of its own.
+- **Scope Concern 5 (ruling 164 extended; ruling 178):** in this story's coverage comparisons a difference limited to the five timing-dependent lines of `CredentialMigrationGate.java` (157, 164, 165, 172, 173; BUG-039, item 3), in either direction, is recorded with the tool's output and is not a stop. Since stories U-083 and U-084 the package `preferences` reads 476 or 471 covered lines of 574. The known pattern of package `activity` (188, 197 or 198 of 1008; BUG-039, item 4) is treated the same way. Anything else in a coverage comparison is a stop.
+- **Scope Concern 6 (a guard against the next loss):** option (b): a comment at the block that says why it is lazy, in the same change; the diff is then the one changed line and the comment, and AC-8 is read so. The count of AC-1 (c) is handed to every story that raises Hilt or the Android plugin (story U-073's scope excludes Hilt; the hand-over goes into its file at this story's close).
+- **The engagement's present session rules apply** (they are newer than this story's text where they differ): the work folder is named by the orchestrator's brief; no Gradle run with `--refresh-dependencies` or `--write-verification-metadata`, a repository's refusal ends the session; a session stops no process it did not start; the plan lists every runtime claim the log will make with its probe (this story's claims are about the build's output and a start time: the plan says which are measured, which are read), and its checking tools judge every class that ran.
 
 ## Review Findings
 <!-- Summarized from workspace artifacts -->

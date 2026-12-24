@@ -1,6 +1,6 @@
 ---
 type: bug
-status: ready
+status: done
 artifact_type: bug
 severity: medium
 priority: high
@@ -40,7 +40,8 @@ id: BUG-027
 title: After a phone restart the boot backup deletes the regular backup schedule, and it does not come back on its own
 domain: build
 origin: code-review
-updated_at: '2026-11-21T15:11:34.701Z'
+updated_at: '2026-12-24T04:55:25.340Z'
+resolution: done
 ---
 
 # BUG-027: After a phone restart the boot backup deletes the regular backup schedule, and it does not come back on its own
@@ -352,6 +353,8 @@ Preliminary, from the code:
 
 ## Implementation Notes
 <!-- Added by agents during build -->
+
+**Closed by the orchestrator on 2026-12-24.** Fixed by story U-076 (commit `6c3586c0`, closed 2026-12-23): the regular backup stays registered across a restart, and an entry an earlier build left in its place is healed at install; both observed on the Android 16 virtual device (AC-21). That a running regular backup is not stopped by a restart's registration is shown by a test of story U-083 (ruling 169).
 
 ## Review Findings
 <!-- Summarized from workspace artifacts -->

@@ -56,7 +56,7 @@ By the reading: one message skipped (and lost if it is an SMS more than six hour
 ## Evidence
 
 - Plan of story U-084, `sdlc/artifacts/build/sprints/sprint-025/U-084/plan.md`, section 2.5 ("A result of several pages") and section 10, row 11: the mechanism, the classes read, the places in the app (`LateVisibleSmsCursor.java:43` and the plain forward cursor that `BackupCursors` moves), and two possible cures.
-- Story U-085, `sdlc/artifacts/stories/U-085-…md`: its table of items (P-11), its technical note 2 ("What the count check does not see: a row deleted between two pages. `SQLiteCursor` keeps its first count and fills a further window by running the query again"), and SC-6.
+- Story U-085, `sdlc/artifacts/build/sprints/sprint-025/U-085-…md`: its table of items (P-11), its technical note 2 ("What the count check does not see: a row deleted between two pages. `SQLiteCursor` keeps its first count and fills a further window by running the query again"), and SC-6.
 - REQ-MODERNIZATION-020 names the case as not covered (its note of 2026-12-24, change record CR-019).
 
 ## Acceptance Criteria
@@ -112,7 +112,7 @@ The backup treats a cursor over another process's database as a fixed list. It i
 ## Supporting Documentation
 
 - `sdlc/artifacts/build/sprints/sprint-025/U-084/plan.md` (2.5; section 10 row 11; "Sources read, SDK 36")
-- `sdlc/artifacts/stories/U-085-…md` (P-11, SC-6, SC-8)
+- `sdlc/artifacts/build/sprints/sprint-025/U-085-…md` (P-11, SC-6, SC-8)
 - Decision appendix, Record 73
 
 ## Implementation Notes
