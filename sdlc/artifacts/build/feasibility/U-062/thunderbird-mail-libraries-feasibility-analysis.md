@@ -3668,3 +3668,23 @@ Recorder: Orchestrator.
 Rulings in this record: 191 and 192.
 
 Recorder: Orchestrator.
+
+### Record 87 — 2026-12-24 (BUG-051's plan gated; the question SC-1 for the product owner)
+
+**BUG-051's three plan gates passed** on the plan as amended after CR-021 (plan review, contract verification, depth check); a second amendment takes their findings. The fix stays six lines. Read by the gates: every refusal reaches the new test; no message the server stored is newly refused; a message refused because its folder in the mailbox was deleted is lost today and is uploaded after the fix (the retry creates the folder). 15 new tests, nine failure injections, 13 Gradle runs.
+
+**Found by the plan review:** the plans' own scan for private data at the end of a build did not read the implementation log (its file filter also filtered the file named on the command line); BUG-045's plan had the same command. The orchestrator's own check before each commit read those logs, and the plan review searched BUG-045's log again: nothing. The command is corrected in this plan.
+
+**The work item's criterion AC-5 is met in its first half only.** With what is built ("stop and keep trying") a message the server refuses every time holds back what is behind it, automatic backups fail without a sign, and a manual backup shows "Error" without the reason. The contract states this as a known gap (Rule 6). It is put to the product owner:
+
+- **(i) Stop and keep trying** (what is built): nothing is skipped; everything behind the refused message waits until the cause is gone.
+- **(ii) Skip a message the server will never accept, and say so:** the app must judge from the server's reply that the refusal is for good; a wrong guess leaves a message out of the backup.
+- **(iii) As (i), and show the server's reason** on the screen after a manual backup.
+- **(iv) Ask the server for its size limit first and skip only what is larger:** works only where the server announces a limit, and covers size only.
+- **(v) Stop only the refused kind of message:** a refused SMS no longer holds back MMS and call-log entries; nothing is skipped.
+
+The planner and the depth check recommend (i) now, then (iii) together with (v), and (ii) or (iv) only if a refusal that never ends is ever seen; the depth check adds a notification when automatic backups have failed for about a day. Its figures for a refusal that never ends, with a regular backup every two hours: about 56 uploads and 170 logins a day; little battery; with a large MMS noticeable data; the provider could slow the account down (general knowledge).
+
+No ruling in this record.
+
+Recorder: Orchestrator.
