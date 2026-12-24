@@ -34,6 +34,7 @@ change_records:
   - CR-016
   - CR-017
   - CR-018
+  - CR-019
 type: ''
 id: DES-MODERNIZATION-014
 title: 'Toolchain, Runtime Libraries and Platform Level 37: One Sequenced Upgrade Plan (REQ-MODERNIZATION-015, -016, -017)'
@@ -63,6 +64,10 @@ updated_at: '2026-11-21T08:45:43.427Z'
 > "Operator practicalities", now says what the backup type decides. Where story S4 relies on
 > CNTR-MODERNIZATION-004, v5 is meant.
 
+> Note added 2026-12-24 by CR-019 (no decision of this design changes). Overview item 1, row A5, D14 and
+> the information to the owner under PO-1 follow the code after stories U-070, U-082 and U-084. The stop rule
+> of D14 has a fourth condition, (iv), and its outcomes tell two log lines apart.
+
 ## Overview
 
 This design covers the first three requirements of EPIC-MODERNIZATION-006. REQ-MODERNIZATION-015
@@ -87,7 +92,7 @@ that compile. The headline findings:
 1. **One finding blocks only the targetSdk raise (S5).** On Android 17, an app targeting 37 cannot
    see an SMS that contains a one-time code for three hours. The backup selects
    `date > watermark`, and the watermark only moves forward. A withheld message that keeps its
-   original date is therefore skipped for ever once any later message has been backed up (D14).
+   original date is therefore skipped for ever (before story U-070) once any later message has been backed up (D14).
    **Orchestrator ruling (decision appendix Record 13, row 4, made under Record 12): fix first, then
    targetSdk 37.** S5 measures the gap first, with a positive control. BUG-021 has been raised; it
    covers the WebOTP all-targets case and the target-37 case. If the measurement confirms the gap,
@@ -248,7 +253,7 @@ an explicit first step of a story with a stop rule. That step is named in the la
 | A2 | Exactly 7 SDK-level sites at level 24 or lower and 12 at 25 or higher exist in `app/src/main` (19 lines, import lines excluded) | verified | `grep -rnE "SDK_INT\|VERSION_CODES\|TargetApi\|RequiresApi" app/src/main`; agrees with CR-011 Verification Evidence item 9 |
 | A3 | Exactly 5 tests run below SDK 24 (4 at LOLLIPOP, 1 at `sdk = [23]`) | verified | `SmsReceiverTest.java:27,32,37,42`; `WorkManagerSchedulerTest.kt:378` |
 | A4 | The authoritative test count is 732, with 2 `@Ignore` | verified | project command; `AppTest.java:13`, `AuthPreferencesTest.java:1079` |
-| A5 | A message whose provider `date` is at or below the SMS watermark is never selected again | verified (code) | `BackupQueryBuilder.java:103-116`, `BackupWorker.kt:403-423`, `ConversionResult.java:19-30`, `mail/HeaderGenerator.java:67` (sets `X-smssync-date` from the provider `date`). The watermark also moves forward on restore (`RestoreWorker.kt:463-467`) and on the skip path (`BackupWorker.kt:198-217`) |
+| A5 | A message whose provider `date` is at or below the SMS watermark is never selected again (before story U-070; since then it is selected if it is less than six hours below the watermark and not in the record) | verified (code) | `BackupQueryBuilder.java:103-116`, `BackupWorker.kt:403-423`, `ConversionResult.java:19-30`, `mail/HeaderGenerator.java:67` (sets `X-smssync-date` from the provider `date`). The watermark also moves forward on restore (`RestoreWorker.kt:463-467`) and on the skip path (`BackupWorker.kt:198-217`) |
 | A6 | On Android 17 at target 37 a withheld OTP SMS keeps its receipt-time `date` when it becomes visible | needs_check | S5-I1 measurement M0–M7 with a positive control (M1a) and a stop rule (D14) |
 | A7 | `coroutineContext.ensureActive()` at `BackupWorker.kt:331`, `RestoreWorker.kt:311`, `:399` binds to `CoroutineWorker`'s deprecated `coroutineContext: CoroutineDispatcher` and so has no Job to check | verified | U-060 compiler warnings ("'val coroutineContext: CoroutineDispatcher' is deprecated", same three lines, `sdlc/artifacts/build/sprints/sprint-017/U-060/implementation-log.md` §1e); kotlinx.coroutines `CoroutineContext.ensureActive()` does nothing without a Job |
 | A8 | An API 37.0 system image (`google_apis_playstore_ps16k`, x86_64) and platform `android-37.0` revision 2 are installed. AVD `Pixel_10_Pro` targets android-37.0. No API 24 image exists. `cmdline-tools` (sdkmanager, avdmanager) are not installed. Build Tools 36.0.0 and 36.1.0 are installed, 37.0.0 is not | verified | listing of the SDK folder named in `local.properties`; `emulator -list-avds`; AVD `.ini` files |
@@ -1315,10 +1320,22 @@ unpublished.
 
 ### D14 — The SMS one-time-code delay and the backup watermark
 
-**What the code does, verified.**
+**What the code does, verified.** This describes the code before story U-070 (commit `20035bfb`).
+Since then there are a look-back of six hours and a record of the SMS already backed up; for SMS the
+watermark becomes the higher of the stored date and the batch's maximum; and Skip, as before, sets its
+date outright, which can be lower than the stored one (the last bullet below leaves that out).
 
 - The SMS backup query is `date > ? AND type <> ?`. The argument is `getMaxSyncedDate(SMS)`, sorted
-  by `date` with an optional `LIMIT` (`BackupQueryBuilder.java:60-63`, `:103-116`).
+  by `date` with an optional `LIMIT` (`BackupQueryBuilder.java:60-63`, `:103-116`). From story U-084
+  on, a run that has a watermark chooses from one reading of the watermark, the marker and the
+  record, taken together under the record's lock, and from the entries written to the record while it
+  chooses; its look-back query and this query both use that watermark. It reads the stored record and
+  the stored watermark once more, only for the order of the rows (with a per-run limit the order also
+  decides which SMS wait). While the run knows an entry above its watermark, this query has no
+  `LIMIT`, and the per-run limit is applied to the rows left after filtering. If the stored watermark
+  has been raised before this query is sent, the late SMS go first, then those above the raise that a
+  run before story U-084 would have taken (without a per-run limit: all of them), then the others,
+  oldest first.
 - After every confirmed IMAP append, the watermark is set to the batch's confirmed maximum
   (`BackupWorker.kt:416-422`). That maximum is the largest `X-smssync-date` header
   (`ConversionResult.java:19-30`). The header is set from the provider's `date` column in
@@ -1326,13 +1343,14 @@ unpublished.
   the message's sent date.
 - Two other paths move the SMS watermark forward:
   - **Restore.** Each inserted inbox or sent SMS raises the watermark to its `date` when that is
-    higher (`RestoreWorker.kt:463-467`).
+    higher (`RestoreWorker.kt:463-467`). From story U-084 on the comparison and the write are one step
+    under the record's lock; before, a restore beside a backup could lower the watermark.
   - **Skip.** The SKIP backup type sets the watermark to the newest provider `date` without
     uploading anything (`BackupWorker.kt:198-217`).
 - There is no look-back window and no record of which rows were backed up. The watermark only
   moves back if the user clears the sync data (`DataTypePreferences.clearLastSyncData`, `:79`).
 
-**Answer.** Yes, on the code: a message that becomes visible to the app three hours late *with its
+**Answer.** Yes, on the code before story U-070: a message that becomes visible to the app three hours late *with its
 original date* is never backed up, if a later SMS was backed up in the meantime. "Later" means any
 incoming or sent SMS with a later `date`; drafts are excluded. On a phone in normal use that is the
 likely case, not an edge case. The incoming-SMS debounce (CNTR-004 INV-4) usually backs up the next
@@ -1446,7 +1464,11 @@ A run counts only if all of these hold:
 - (ii) M1a passes: the app's count excludes the code message. A count of 0 appears as
   "BackupWorker: nothing to backup" (`BackupWorker.kt:262`);
 - (iii) at M3 the line "BackupWorker: watermark advanced for SMS to <t>" (`BackupWorker.kt:423`)
-  shows t = date(B), later than the code message's date at T0.
+  shows t = date(B), later than the code message's date at T0;
+- (iv) none of the backups of the run logs `SMS are left to the next backup`, `this backup does not
+  look back` or `error querying DB`: such a line means that a query failed (the last one also for MMS
+  or the call log), and that run can also end in `nothing to backup` (story U-082). On a build without
+  U-082 only the last of the three lines exists.
 
 A run also needs the counting control (M0b) to pass and auto backup to be off.
 
@@ -1454,9 +1476,9 @@ The outcomes, and what each means for sequencing:
 
 | Outcome | When | Meaning | Sequencing |
 |---|---|---|---|
-| **Measured not affected** | (i) to (iii) hold, and at M5 the app logs `starting backup (1 messages)` and `BackupWorker: watermark advanced for SMS to <t>` (`BackupWorker.kt:423`), with t equal to the code row's `date` as the shell lists it at M4. If the shell does not list the row, t is later than date(B), and every code message from an earlier run or case is accounted for (backed up, or recorded as not visible by T0 + 6 h). | — | The targetSdk 37 change (S5-I4) does **not** wait for REQ-MODERNIZATION-020's fix (BUG-021). Row 37-5 or 17-2 is NA, with the run as evidence |
-| **Gap confirmed** | (i) to (iii) hold, M5 logs `nothing to backup`, and Run T shows the message visible to the app at or before M5's time | The watermark skipped it | S5-I4 waits for BUG-021. Once BUG-021 has landed, the row is A-F by BUG-021, with this outcome recorded. |
-| **Gap not ruled out** | (i) to (iii) hold, M5 logs `nothing to backup`, and Run T shows it later than M5's time, never by T0 + 6 h, or was not run | On the unfixed build `nothing to backup` fits both a skip by the watermark and a delay longer than the check time | S5-I4 waits for BUG-021. Once BUG-021 has landed, the row is A-F by BUG-021, with this outcome recorded. |
+| **Measured not affected** | (i) to (iv) hold, and at M5 the app logs `starting backup (1 messages)` and one of two lines. `BackupWorker: watermark advanced for SMS to <t>`, with t later than date(B): the released message carries a later date, and a build without the look-back would have picked it up too: **measured not affected**. `BackupWorker: append confirmed for SMS dated <t>, watermark stays at <date(B)>`: the message kept its date and the watermark had passed it; only the look-back (U-070) picked it up. That is **gap confirmed, closed by the look-back**, not this row. The second line exists from story U-084 on. The record names the commit of the build used for Run A; on a build with U-070 but without U-084 the first line appears in both cases, and t must be compared with date(B). In both cases every code message from an earlier run or case is accounted for (backed up, or recorded as not visible by T0 + 6 h), and t is compared with the code row's `date` where the shell lists the row at M4. | — | The targetSdk 37 change (S5-I4) does **not** wait for REQ-MODERNIZATION-020's fix (BUG-021). Row 37-5 or 17-2 is NA, with the run as evidence |
+| **Gap confirmed** | (i) to (iv) hold, M5 logs `nothing to backup` (on a build without U-070; on a build with it, see the second line of the row above), and Run T shows the message visible to the app at or before M5's time | The watermark skipped it | S5-I4 waits for BUG-021. Once BUG-021 has landed, the row is A-F by BUG-021, with this outcome recorded. |
+| **Gap not ruled out** | (i) to (iv) hold, M5 logs `nothing to backup`, and Run T shows it later than M5's time, never by T0 + 6 h, or was not run. On a build with U-070, `nothing to backup` at M5 means that the app did not see the message yet; a run that logs a failed query is excluded by (iv); a forward query that returns no cursor leaves no line and looks the same as nothing found | On the unfixed build `nothing to backup` fits both a skip by the watermark and a delay longer than the check time | S5-I4 waits for BUG-021. Once BUG-021 has landed, the row is A-F by BUG-021, with this outcome recorded. |
 | **Inconclusive: app sees the code message** | M1a's count includes it | The platform did not treat this text as a one-time code, or the app is not filtered; never "not affected". May be repeated once with another message form, and the record says which form each run used | S5-I4 waits for BUG-021. Once BUG-021 has landed, the row is A-F by BUG-021, with this outcome recorded. |
 | **Inconclusive: other** | Anything else, including no account, a failed counting control, a failed or missing M3 append, or an unknown WebOTP format | — | S5-I4 waits for BUG-021. Once BUG-021 has landed, the row is A-F by BUG-021, with this outcome recorded. |
 | **Not run** | The measurement was not run | — | S5-I4 waits for BUG-021. Once BUG-021 has landed, the row is A-F by BUG-021, with this outcome recorded. |
@@ -1473,7 +1495,11 @@ The outcomes, and what each means for sequencing:
 to S5-I1. On the fixed build, repeat Run A to M4. Then:
 - the first manual backup after release logs `BackupWorker: backup complete, backedUp=1`
   (`BackupWorker.kt:369`);
-- the next two manual backups log `nothing to backup` or `backup complete, backedUp=0`.
+- the next two manual backups log `nothing to backup` or `backup complete, backedUp=0`;
+- two lines show that the look-back found the message: from story U-070 on
+  `BackupItemsFetcher: look-back selected <n> late SMS, skipped <m> already backed up`, which also decides
+  M5 of Run A on such a build, and from story U-084 on
+  `BackupWorker: append confirmed for SMS dated <t>, watermark stays at <w>`.
 
 **Operator practicalities.**
 - **Starting a backup from adb.** `BackupBroadcastReceiver` is exported with action
@@ -1518,7 +1544,8 @@ to S5-I1. On the fixed build, repeat Run A to M4. Then:
    `MailTransport` port nor depends on the mail library that Part B replaces (BUG-021 AC-11).
 
 **For the product owner's information.** Does any of your devices run Android 17? If so, the
-all-targets WebOTP case may already affect you today, whatever this work does.
+WebOTP case may have left such messages out of backups made by a build before story U-070. A build with
+it also backs up a message that becomes visible less than six hours below the SMS watermark.
 
 ### D15 — TLS: certificate transparency, ECH, local network at target 37
 
@@ -2073,8 +2100,9 @@ device or server in use, or needs the owner's machine, accounts or password.
    - The ruling keeps Record 4 and costs no device in use, so you are informed, not asked.
 
    *For your information:*
-   - Does any of your devices run Android 17? If so, the WebOTP case may already leave such
-     messages out of your backups today, whatever this work does.
+   - Does any of your devices run Android 17? If so, the WebOTP case may have left such
+     messages out of backups made by a build before story U-070. A build with it also backs up a
+     message that becomes visible less than six hours below the SMS watermark.
    - BUG-021's decision-point defaults apply unless you overrule them (Record 14, row 10). The
      defaults are a bounded look-back of 6 hours; SMS only; a message hidden at Skip time is backed
      up; a duplicate is preferred to a loss.

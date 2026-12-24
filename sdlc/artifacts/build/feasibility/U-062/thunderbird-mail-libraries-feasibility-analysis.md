@@ -3386,3 +3386,23 @@ Recorder: Orchestrator.
 Ruling in this record: 175.
 
 Recorder: Orchestrator.
+
+### Record 72 — 2026-12-24 (change record CR-019 written and reviewed; ruling 176)
+
+**CR-019** brings design DES-MODERNIZATION-014 (decision D14, the measurement run for the late-SMS gap) and requirement REQ-MODERNIZATION-020 (completeness of the SMS backup) in line with the code after stories U-082 and U-084. The code is the reference; no behaviour changes. It started from the twelve corrections prepared in the plan of U-084 (story U-082's two among them) and has 19 edits: sixteen in the design and the requirement's two dated notes with its closing line, three of them for bookkeeping in the form of the earlier records. A check script in the record finds every old text exactly once before its edit and none after it.
+
+**How it was made.** A requirements analyst wrote it and verified the code review's rewording of two texts against the code instead of copying it (one sentence of that rewording was itself inexact and is written as the code has it). An independent reviewer then failed the record on one sentence of the requirement's note: "the app stops reading when its per-run limit is filled" is not what the code does, in two situations. The author amended it, and in three places wrote more exactly than the reviewer had proposed. Six further corrections were taken, among them a paragraph of the design that the edits would have left in contradiction, and two sentences to the owner in the design that said late messages "may already" be missing from backups "whatever this work does": they now say that this concerns backups made by a build before story U-070, and that a build with it also backs up a message that becomes visible less than six hours below the SMS watermark.
+
+**Ruling 176 (orchestrator).** The review found, and the author confirmed in the code, an outcome no ruling named: a first backup that chooses its SMS while a first restore is at work uploads restored SMS too, because a first backup, with no watermark yet, does not consult the record. It is known and accepted: it costs second copies in the mailbox and no message; it is older than stories U-082 and U-084 and unchanged by them; the owner's text says to back up first and to restore only when no backup runs. Whether a restore should wait for, or refuse to start beside, a running backup is the owner's open question, to be decided with story U-086. Ruling 89 stays attached to the case it covers, a restore that was cut off.
+
+**One more case is named in the requirement's note by the orchestrator's decision** (the author had held it back because the reviewer had not named it): a first restore that raises the watermark between a first backup's first reading of it and the building of that backup's query makes this and later backups pass over the phone's own older SMS. It is an open scope concern of story U-085 (its SC-4, on the owner's list; the story itself takes only a comment there), as is the several-pages case (its SC-6, a bug of its own still to be raised). A note that lists what can still be missed does not leave out a case its author knows of. (The first wording of this record said "carried by story U-085"; the reviewer's second pass corrected it.)
+
+**An incident, reported by the author:** while ending a hung command of its own it stopped a process it had not started, a leftover `cat` of a status script from story U-071's scratch work that had hung in the session's scratch folder since 2026-12-23. No file there and nothing in the repository changed. Since then every brief carries the rule: a session stops no process it did not start; a hung command is reported and left.
+
+**The reviewer's second pass: PASS,** all eleven findings closed; four further wording points taken. On the question whether a note that says two criteria "do not hold" in one accepted case is still a note: yes, as long as the criteria stay the rule, each exception was ruled on before, and no test is loosened because of it; it would need more if the exception became the promised behaviour.
+
+**Next:** approval, application with the record's script, the blobs verified, and the record set to implemented.
+
+Ruling in this record: 176.
+
+Recorder: Orchestrator.
