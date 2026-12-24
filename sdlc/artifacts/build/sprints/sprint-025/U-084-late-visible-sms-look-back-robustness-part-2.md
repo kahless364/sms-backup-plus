@@ -280,6 +280,8 @@ Today's code loses SMS in the same situations, and more often: in 1,139,417 case
 - **The story that follows this one, "backups wait for one another" (ruling 157),** is written from the plan's section 10.6; the root cure (a second stored date) has its brief in 10.5; story U-085 takes section 10's items. After this story's commit: the corrections of design D14 and the dated note on REQ-MODERNIZATION-020 (the plan's 10.2 and 10.3), by change record.
 - **For the owner before the build:** the text "For the owner, in short" above, and the choice ruling 162 leaves open (the four kinds accepted for the build unless the owner says otherwise).
 
+**Orchestrator note, 2026-12-24 (story U-083 closed; its QA finding Q-2; binding for this story's planning and for what the owner is told):** the advice "For the owner, in short" above says: switch auto backup off, press Backup and wait until it is done, restore, then switch auto backup on again. Since U-083, switching auto backup off cancels the automatic backups that are waiting and **lets one that is already running finish; nothing on the screen shows that run**, and it cannot be stopped there. A Backup or a Restore started in that time runs beside it. The advice therefore needs a sentence when it is given to the owner: after switching off, an automatic backup that was already running goes on to its end unseen (seconds to minutes on a store that is backed up already; a first backup can take much longer); the manual Backup of the advice then runs beside it, and after story U-086 waits for it. This story's plan expects `BackupWorker.kt` at U-083's end blob `ced4ea5341d4608f2ab945f770ec76e10c553c28`, which is the committed one.
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
 

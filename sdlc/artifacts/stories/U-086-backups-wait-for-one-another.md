@@ -335,6 +335,12 @@ Checked and unchanged (contract verification of U-084, re-check of A5, section 3
 
 **Orchestrator note, 2026-12-23 (story U-078 closed):** the app's description of "Incoming schedule" now ends "… or tap Backup to back up now", and the README says "tap Backup to back up at once". If this story makes a manual backup wait behind a running one, both sentences are kept true or changed in the same story (code review and QA of U-078).
 
+**Handed over by story U-083 at its close (2026-12-24; decision appendix, Record 67). To be planned with this story:**
+
+1. **A regular backup that was left running after auto backup was switched off** (U-083, the owner's decision that a running backup finishes) **overlaps a manual backup the user starts meanwhile** (U-083 code review W-1): `startBackup` has no guard and the screen shows nothing of the regular run; an SMS can be uploaded twice. The same overlap exists whenever auto backup is on. This story's waiting closes it for backups. Its decision B-4 leaves restores out: a restore beside such a run is on the owner's list.
+2. **A test of the step from the settings switch to the settings event** (U-083 code review W-2; declined there by Amendment A4): the real `MainSettings` in a themed host activity, `performClick()` on the auto-backup preference, the main looper idled, then the stored value false and `cancelWaitingAutomatic` on a mock scheduler; its injection is another key in `addPreferenceListener`. Sketch and reasons: U-083's plan, section 8.5. It would be the first test that brings a settings fragment to its resumed state. Until it exists only a device check covers that wiring.
+3. **Two tests of the start rule** (U-083 QA, Q-1): a rule that also ends an automatic run when its own schedule is "Never" (the stored value -1) passes all 977 tests. One test per automatic type with auto backup on and that type's schedule at -1 would catch it: the run is not ended by the rule.
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
 

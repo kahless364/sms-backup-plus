@@ -107,6 +107,8 @@ Not done beyond the Description.
 ## Implementation Notes
 <!-- Added by agents during build -->
 
+**Added by the orchestrator on 2026-12-24 (story U-083 closed; its security review S-4 and QA):** this record stays open. U-083 changed what the settings switch does; disconnecting the account still stores "off" without the settings event, so the registrations stay. What U-083 changes for this record: every automatic backup that such a leftover registration starts now ends at once, before it reads a message or connects (the start rule in `BackupWorker`), with one log line. Still open: the registrations themselves, and a backup that is running at the moment of the disconnect, which finishes and can write the "last backup" position again, so that a new account could miss older messages (S-4).
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
 

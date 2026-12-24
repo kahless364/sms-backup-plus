@@ -189,6 +189,8 @@ Not done. Items 1 to 4 are older than story U-075; they were carried over from t
 ## Implementation Notes
 <!-- Added by agents during build -->
 
+**Added by the orchestrator on 2026-12-24 (security review of story U-083, finding S-1), to item 4:** since U-083 a backup that is running when auto backup is switched off finishes (the owner's decision of 2026-12-22); for the regular backup that is new. Nothing on the screen shows that run and nothing there stops it; with no per-run limit set it uploads everything that is new. Whatever item 4 gives the owner to see about automatic backups should cover this run too.
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
 

@@ -1,6 +1,6 @@
 ---
 type: story
-status: in-progress
+status: done
 sprint: '025'
 artifact_type: user-story
 priority: medium
@@ -49,8 +49,9 @@ title: Switching auto backup off cancels the automatic backups that are waiting 
 pipeline: ''
 domain: modernization
 requirement_source: improvement:po-d-auto-backup-off-cancels-waiting-backups
-updated_at: '2026-12-23T04:00:15.353Z'
-current_build_phase: implementation
+updated_at: '2026-12-24T00:28:40.067Z'
+resolution: done
+updated_date: 2026-12-24
 ---
 
 # U-083: Switching Auto Backup Off Cancels the Automatic Backups That Are Waiting and Lets One That Is Running Finish
@@ -321,8 +322,39 @@ This story's plan was written before U-076's change: it expects the scheduler at
 - **Not verified before the build:** the behaviour of the new tests on Robolectric (everything was compiled outside Gradle; no test was run). The plan's decision rows stop the build if a test does not behave as planned; no test is adjusted.
 - The front matter's `integration_contracts` is still empty (ruling 137 accepted adding CNTR-MODERNIZATION-004); the framework's check passes either way (plan review, F-5).
 
+**Orchestrator notes at the close, 2026-12-24 (decision appendix, Record 67).** The story is one commit, `456664ca`, on start commit `162bdb11` (a documentation commit on the commit that closes story U-081; nothing under `app` lies between them): four production files, one line in an existing test, five new test files (49 tests; 928 to 977, 0 failures, 2 skipped), the plan's Amendment A4, the log and the evidence. Three developer sessions, 38 Gradle runs, no repeat; no repository refused.
+
+- **What changed for the user:** when auto backup is switched off, the automatic backups that are waiting are cancelled (an incoming backup in its delay, the regular backup waiting for its next period, the SMS trigger); one that is running finishes, unseen, and cannot be stopped from the screen (the owner's decision of 2026-12-22). An automatic backup that starts while auto backup is off ends at once, before it reads a message or connects.
+- **Failing first and the injections:** 14 of the first 46 new tests failed on the unchanged code for the planned reasons; one of them showed the bug itself (a running regular backup was stopped by the switch). 31 injected faults were each detected by exactly the planned tests, each restore proven; 48 of the 49 new tests failed under at least one, the one exception (S8) is the one AC-13 allows. QA repeated three injections with the planned sets.
+- **The rework (code review, first pass: FAIL on evidence, blocker B-1).** The log had called the order of state reading, cancel and starting run unverifiable by test, for a reason both reviewers found untrue. Amendment A4 added a probe on a hand-stepped task executor (`AutoBackupOffOrderTest`, three tests) and injection M-A31; it worked on its one run as written. Observed on WorkManager's own queue: a start before the reading is left and finishes; a start between the reading and the cancel is stopped; a start behind the cancel never runs its worker. Not shown: the real main looper, Android's job scheduler, several threads at once. The second pass closed B-1.
+- **AC-17, the device check (orchestrator, Android 16 virtual device, the end gate's build):** passed. With an incoming backup waiting under a one-hour delay and the regular backup waiting, the switch cancelled both and the trigger, read from WorkManager's database by the noted id; nothing started, no crash; both changed settings were put back and read back. It does not show a running backup left to finish (a run lasts seconds on that device); that rests on the tests. It is also the only cover of the step from the settings switch to the settings event (code review W-2, handed to story U-086). Two sentences of the record were corrected after QA (Q-3).
+- **What the owner should know (not all of it is in the story's text above):**
+  - *Switched off and on again during a regular backup:* the backup is stopped by the switch-on and a new one starts; it continues where the first stopped (known, ruling 137).
+  - *A Backup or a Restore started while a regular backup that was left running still runs:* the two overlap; nothing on screen shows the running one. An SMS can be uploaded twice; beside a restore an SMS can, rarely, be missed. The same overlap exists today whenever auto backup is on. Story U-086 (backups wait for one another) closes the backup half; the restore half has no story yet and is on the owner's list.
+  - *With the regular schedule "Never":* the narrow window of BUG-043, Item 3 stays (ruling 171); the contract now says so.
+- **Coverage figure to expect from now on:** package `preferences` reads 449 (or 444) covered lines instead of 448 (or 443): `AppSettingsEventTest` runs one getter for real (`Preferences.java:201`); the five lines that come and go are in `CredentialMigrationGate.java` (QA).
+- **The contract** is at version 5 with no open-code list: the close-out edits X-5a, X-7, X-8 and X-5b of change record CR-018 and four further ones (X-10 to X-13, a dated addition to CR-018) are applied, after the plan's checks on the commit.
+- **BUG-033 stays open.** It is about disconnecting the account: the registrations stay after a disconnect. Since this story each automatic start then ends at once.
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
+
+**Closed 2026-12-24.**
+
+| Gate | Verdict | Report | Findings |
+|------|---------|--------|----------|
+| Plan gates, second pass | PASS (three) | `sdlc/artifacts/build/sprints/sprint-025/U-083/plan-review.md`, `contract-verification.md`, `expert-depth-check.md` | On Amendment A2; every recommendation taken in Amendment A3 (Record 66) |
+| Code review | FAIL, then PASS WITH FINDINGS | `sdlc/artifacts/build/sprints/sprint-025/U-083/review-code.md` | First pass: no fault in the production code; blocker B-1 on evidence (an unverified claim with an untrue reason). Second pass, after the probe of Amendment A4: B-1 closed. W-1 (Low): a regular backup left running can overlap a Backup or Restore started after the switch-off. W-2 (Low): no test of the step from the switch to the settings event. W-3 (Low): U-073's hand-over was narrower than the plan's list. O-7: the third order test does not assert that its start was queued; only M-A31 shows it |
+| Security review | PASS WITH FINDINGS | `sdlc/artifacts/build/sprints/sprint-025/U-083/review-security.md` | Nothing Critical or High. Every automatic start passes the start rule before a message is read or a connection opened. S-1 (Low, by the owner's decision): a running backup finishes and cannot be stopped in the app. S-2 (older): another app's broadcast can still start a backup. S-3: BUG-043 Item 3. S-4 (older): BUG-033. S-5: the log's untrue reason (the same as B-1; corrected by the rework) |
+| QA | PASS | `sdlc/artifacts/build/sprints/sprint-025/U-083/qa-results.md` | 21 of 21 criteria, eight with a stated reading; its own clean gate (977 tests); three injections repeated; the device record judged step by step. Q-1 (Low): a start rule that also ends a run whose own schedule is "Never" passes every test. Q-2: story U-084's advice to the owner needs a sentence. Q-3: two sentences of the device record (corrected). Q-4: as O-7 |
+
+**Hand-overs recorded at close (orchestrator; decision appendix, Record 67):**
+
+- **To story U-086:** the backup half of W-1; the test of W-2 (sketch in the plan, section 8.5); two tests for Q-1.
+- **To story U-084:** the sentence for its advice to the owner (Q-2); its plan expects `BackupWorker.kt` at this story's end blob `ced4ea53…`, which is the committed one.
+- **To story U-073:** the plan's full list of library internals the 49 tests depend on (W-3); after the library raise M-A31 is run again, and the third order test gets an assertion that its start was queued (O-7, Q-4).
+- **To BUG-032** (item 4, S-1), **BUG-033** (what this story changes for it), **BUG-043** (Item 3 stands; the optional log change).
+- **To the owner's list:** a restore beside a regular backup that was left running.
 
 ## Notes
 

@@ -3274,3 +3274,30 @@ Recorder: Orchestrator.
 Ruling in this record: 171.
 
 Recorder: Orchestrator.
+
+### Record 67 — 2026-12-24 (story U-083 built and closed)
+
+**Story U-083** (switching auto backup off cancels the automatic backups that are waiting and lets one that is running finish; Rule 4b of the scheduler contract). One commit, `456664ca`: a new operation of the scheduler that reads which automatic backups wait and cancels those; the settings handler calls it instead of cancelling everything; an automatic backup that starts while auto backup is off ends at once. 49 tests added (928 to 977; 0 failures, 2 skipped). Three developer sessions, 38 Gradle runs, no repeat; no repository refused.
+
+**The build.** On the unchanged code 14 of the first 46 new tests failed for the planned reasons; one showed the bug itself, a running regular backup stopped by the switch. 31 injected faults were each detected by exactly the planned tests, each restore proven. The two questions the plan had left for the first real run were answered yes (the harness can hold a backup in the running state; the settings event reaches the real handler).
+
+**The code review failed the story once, on evidence.** It found no fault in the production code. The build log had called one claim unverifiable by test, the order of state reading, cancel and starting run, with the reason that the test library cannot interleave them; both reviewers read the library and found that it can. The planner's Amendment A4 added a probe on a hand-stepped task executor (three tests) with an injection of its own; the plan allowed one run as written and otherwise a fallback to the earlier state. It worked on that run. Observed on WorkManager's own queue: a start before the reading is left and finishes; a start between the reading and the cancel is stopped; a start behind the cancel never runs. Not shown: a real phone's main thread and job scheduler. The second pass closed the blocker. The lesson for later briefs: an "unverifiable" claim in a log is checked against the test library's classes before it is accepted.
+
+**Security review:** pass, five Low findings; every automatic start passes the start rule before a message is read or a connection opened. **QA:** pass, 21 of 21 criteria, with its own clean gate, three injections repeated, and one fault of its own that no test detects (a start rule that also ends a run whose own schedule is "Never"; tests handed to U-086).
+
+**The device check (orchestrator; Android 16 virtual device; the end gate's build; 2026-12-23).** Passed: with an incoming backup waiting under a one-hour delay and the regular backup waiting, the switch cancelled both and the trigger, read from WorkManager's database by the id noted before; nothing started; no crash; the cancels were issued off the main thread. The incoming schedule was set to one hour for the check and put back to one minute, auto backup was switched on again, and the restored value was read back from the screen. One more test SMS (from 5550100) is on the device and, by inference, in the mail account. The check does not show a running backup left to finish.
+
+**For the owner.**
+
+- When auto backup is switched off, what waits is cancelled; a backup that is already running finishes, and nothing on the screen shows it or stops it.
+- A Backup or a Restore started in that time runs beside it (an SMS can be uploaded twice; beside a restore one can, rarely, be missed). The same is true today whenever auto backup is on. Story U-086 makes backups wait for one another; **a restore beside a running automatic backup has no story yet: a question for the owner** (should a restore wait for, or refuse to start beside, a running backup).
+- With the regular schedule "Never" the rare window of BUG-043, Item 3 stays.
+- BUG-033 (disconnecting the account leaves the registrations) stays open; since this story the backups they start end at once.
+
+**At the close:** the scheduler contract is at version 5 with no list of open code left: close-out edits X-5a, X-7, X-8 and X-5b of change record CR-018, and four further ones (X-10 to X-13: the known-limit sentences of ruling 171 and two changelog pointers), written into CR-018 as a dated addition. One close-out edit of that record stays open (X-6, story U-073). Hand-overs are in the files of stories U-086, U-084 and U-073 and of BUG-032 and BUG-033.
+
+**Next in sprint 025:** story U-082 (a failed SMS query is no longer taken for "no SMS"), whose plan passed its gates on 2026-12-22; then U-084.
+
+No ruling in this record.
+
+Recorder: Orchestrator.

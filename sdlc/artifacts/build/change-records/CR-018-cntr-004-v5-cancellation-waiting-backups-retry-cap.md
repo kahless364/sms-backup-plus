@@ -2616,3 +2616,54 @@ The independent check of the applied text (`sdlc/artifacts/build/change-records/
 - **T-4** (this record's own row for S-12): Record 35 of the decision appendix exists, with rulings 122 to 126.
 
 The record is set to implemented. The close-out edits X-1a to X-9 stay open and are applied by the orchestrator when their stories close.
+
+## Addition of 2026-12-24: four further close-out edits at the close of story U-083 (ruling 171)
+
+Story U-083 is closed. Its plan (section 8.2, Amendments A3 and A4) and its contract verification of 2026-12-23 (recommendations R-1 and R-3) found
+four texts of the contract that the close needs and that are not among the 18 close-out edits above. The orchestrator accepted them with ruling 171
+(decision appendix, Record 66). The contract stays `approved` at version 5; no item is added to the list of open code. They are applied after X-5a, X-7,
+X-8 and X-5b, in this order.
+
+**Close-out X-10. [CNTR-004] when U-083 closes — Rule 4a: a known limit (BUG-043, Item 3)**
+Old:
+~~~text
+The encryption-degraded check comes first and changes nothing (U-054). (v4, CR-017; the legacy rule, `BackupJobs.java:132`.
+~~~
+New:
+~~~text
+The encryption-degraded check comes first and changes nothing (U-054). Known limit: when an `UPDATE` has failed, the gates are read again before the `CANCEL_AND_REENQUEUE` fallback. If the schedule is set to "Never" between that reading and the fallback's enqueue, the regular backup is registered at the old interval; the next restart, app update or settings event cancels it (BUG-043). (v4, CR-017; the legacy rule, `BackupJobs.java:132`.
+~~~
+
+**Close-out X-11. [CNTR-004] when U-083 closes — Rule 4b, the end of known limit (2)**
+Old:
+~~~text
+each later start ends at once, until the next settings event or app update cancels it. (3) Disconnecting
+~~~
+New:
+~~~text
+each later start ends at once, until the next settings event or app update cancels it. The same holds for an entry that is enqueued just after the switch by a call that had still read "on". (3) Disconnecting
+~~~
+
+**Close-out X-12. [CNTR-004] when U-083 closes — Changelog of v5, item 9**
+Old:
+~~~text
+9. Story U-081 brings the code to item 3 and story U-083 to item 2; an open one is listed under "Code not yet at v5".
+~~~
+New:
+~~~text
+9. Story U-081 brought the code to item 3 and story U-083 to item 2; both are done.
+~~~
+
+**Close-out X-13. [CNTR-004] when U-083 closes — Changelog of v4, item 7**
+Old:
+~~~text
+; until then see "Code not yet at v4".
+~~~
+New:
+~~~text
+; both are done (stories U-076 and U-077).
+~~~
+
+With these there are 22 close-out edits. Applied so far: X-1a, X-1b (U-076); X-2a to X-2i, X-9 (U-077); X-4 (U-081); X-5a, X-7, X-8, X-5b and X-10 to X-13 (U-083).
+Open: X-6 (story U-073). Each old text above is a part of a longer line. X-10 states that the remaining window breaks Rule 4a as worded until BUG-043's
+Item 3 is fixed (its criterion AC-16 removes the sentence again). X-12 and X-13 correct two changelog sentences that pointed to the list X-5b removes.
