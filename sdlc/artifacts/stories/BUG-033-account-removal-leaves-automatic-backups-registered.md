@@ -109,6 +109,8 @@ Not done beyond the Description.
 
 **Added by the orchestrator on 2026-12-24 (story U-083 closed; its security review S-4 and QA):** this record stays open. U-083 changed what the settings switch does; disconnecting the account still stores "off" without the settings event, so the registrations stay. What U-083 changes for this record: every automatic backup that such a leftover registration starts now ends at once, before it reads a message or connects (the start rule in `BackupWorker`), with one log line. Still open: the registrations themselves, and a backup that is running at the moment of the disconnect, which finishes and can write the "last backup" position again, so that a new account could miss older messages (S-4).
 
+**Added by the orchestrator on 2026-12-24 (security review of story U-084, S-3), to AC-2:** a backup that is still uploading when the account is disconnected stores the SMS watermark again when it commits; a new mailbox connected afterwards then never gets the older SMS. Since U-084 the watermark is only ever raised, so nothing but Reset lowers it afterwards. The same holds for a Reset pressed during a backup (story U-085, SC-5).
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
 

@@ -343,6 +343,13 @@ Checked and unchanged (contract verification of U-084, re-check of A5, section 3
 
 **Handed over by story U-082 at its close (2026-12-24):** BUG-035, item 2 says "with or after U-082". U-082 did not take it, because `BackupWorker.kt` was outside that story; no story carries it yet, and this one is the next to edit that code (security review of U-082). To be decided when this story is planned: taken here, or given a story of its own.
 
+**Handed over by story U-084 at its close (2026-12-24; decision appendix, Record 71). To be planned with this story:**
+
+1. **Two test gaps** (code review of U-084, W-2 and W-3): no test fails if the condition `raised == watermark` is removed at `BackupItemsFetcher.java:220` (it matters when a contact group is set); none fails if the record's lock is removed from Skip or from the end of a selection (both are right by reading).
+2. **What this story removes and what it does not:** of the kinds of loss that remain after U-084 (ruling 162, and the order of ruling 175), those that need a second backup beside the first go when backups wait for one another; those beside a restore stay (this story's decision B-4 leaves restores out; the owner's open question, plan of U-084, SC-14: should a restore wait for, or refuse to start beside, a running automatic backup that nothing on the screen shows).
+3. **Another app can start a backup and cut it off by starting it again** (security review of U-084, S-5; BUG-032 item 2, BUG-035): through the main screen this also hits the owner's own manual backup. Waiting instead of replacing changes that: say how.
+4. **Start blobs after U-084:** `service/BackupWorker.kt` `30479589add1695a439adfcf3de5407beefe9b6f`, `service/RestoreWorker.kt` `f5b9c5e5c2a7f12dc30c51dba15560a86c653d09`.
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
 

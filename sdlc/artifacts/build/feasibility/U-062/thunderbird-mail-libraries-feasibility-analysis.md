@@ -3364,3 +3364,25 @@ Recorder: Orchestrator.
 Ruling in this record: 174.
 
 Recorder: Orchestrator.
+
+### Record 71 — 2026-12-24 (story U-084 built and closed; ruling 175; BUG-046 raised)
+
+**Story U-084** (a restore or a Reset that overlaps a backup no longer loses a late SMS, lowers the SMS watermark or selects a row twice; BUG-031 items 4, 5, 6, 8, 10 and the rest of 7). One commit, `9b7618d4`: seven production files, 22 tests added in one file (995 to 1017; 0 failures, 2 skipped), no existing test changed. Two developer sessions, 33 Gradle runs, no repeat; no repository refused.
+
+**The build ran without a stop.** The search for existing tests the change could turn red, made before the build (Record 70), held: the whole suite was green on the complete change before any injection. On the unchanged code 17 of the 22 new tests failed for the planned reasons, three of them showing the defects themselves. 28 injection runs were each detected by exactly the planned tests and messages.
+
+**What could only be read was read three times.** That the two new methods each hold the record's lock once for all their steps cannot be shown by a test; the code review, the security review and QA each read them so. The developer's log names, claim by claim, what was seen failing only in part; the code review judged that none of those gaps hides a fault that matters, and QA injected two faults from them, one of which no test detects (a count that matters only with a limit per backup; handed to story U-085).
+
+**Reviews and QA.** Code review: pass with findings, nothing above Low. Security review: pass, nothing Critical or High; backups are more complete than before. QA: pass, 15 of 16 criteria; the sixteenth, the device criterion, is recorded as "not run: not reachable", as it says itself.
+
+**Ruling 175 (orchestrator; QA's O-1).** One very narrow order ends worse than before and is outside the wording of ruling 162's four accepted kinds: a restore has read the watermark for its raise, a backup stores a much later date in that instant, and an SMS dated in between becomes visible only afterwards. The old code kept that SMS because the restore then lowered the watermark, which is the defect this story removes. Accepted: the story's first criterion demands this end value, and an SMS that appears many hours below the watermark is outside what the look-back promises (ruling 91). The owner's text names it.
+
+**BUG-046, raised (medium; older than this story, unchanged by it; found by reading, not reproduced).** No date is compared with the clock. One SMS dated far in the future, uploaded or restored, raises the SMS watermark to that date; every SMS received afterwards lies below it and beyond the look-back, and is left out without a sign. Reset alone does not cure it: the next backup uploads everything, the future-dated SMS last, and the watermark is back. The cure today is to delete that SMS and then press Reset. The trigger is rare and, as far as read, not open to a remote sender; the effect is the worst this app can have. Three questions for the owner are in the record.
+
+**For the owner.** The story file now carries one text, "For the owner, in short", that replaces the earlier one: what to do (back up before you restore; on a new phone back up first), what cannot be seen on the screen (what a backup did: BUG-045; an automatic backup that was already running; a backup another app starts), the worst case, and the two cases in which Reset does not help (BUG-046; a change of account while a backup runs).
+
+**Next.** One change record with the twelve document corrections that waited for this commit (ten in design D14, two notes in REQ-MODERNIZATION-020; story U-082's two among them), with two of them reworded as the code review found (the order of upload beside a raise) and a half-sentence for ruling 175. Then story U-086, which needs its own change record for the scheduler contract first, and the sprint plan's revision that places U-085, U-086 and U-087.
+
+Ruling in this record: 175.
+
+Recorder: Orchestrator.

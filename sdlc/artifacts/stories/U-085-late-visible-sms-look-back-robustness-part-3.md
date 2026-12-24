@@ -350,6 +350,14 @@ None. No port, scheduler, preference key or stored format changes.
 3. **The row case of Skip** (this story's AC-4): when the seed query answers and a row of it cannot be read, Skip fails and changes nothing, but writes no Skip warning, and the provider's exception text reaches the log and the failure reason. U-082's log claims only the failed query (its claim was narrowed after the code review, W-1).
 4. Since ruling 139 this story carries the three items U-082's first notes gave to U-084 (a provider that dies between two pages of rows; a read error during the seed's rows; looking for the marker again after a failed seeding).
 
+**Handed over by story U-084 at its close (2026-12-24; decision appendix, Record 71). To be planned with this story:**
+
+1. **Start blobs:** `service/BackupItemsFetcher.java` `a48a5138f3e26e44398e86c53e6480af7fbf8372` and `preferences/DataTypePreferences.java` `4c62b6bca1bfde464480518b0ce38ad82790df3c` (U-084's end blobs); `service/BackupWorker.kt` is `30479589add1695a439adfcf3de5407beefe9b6f` and `service/RestoreWorker.kt` `f5b9c5e5c2a7f12dc30c51dba15560a86c653d09`. The regression set names `SmsRecordOverlapTest` (22 tests) beside U-082's two classes.
+2. **One test this story adds** (U-084 QA, F-1): the count of rows above the watermark at `BackupItemsFetcher.java:152` (`+ countAbove(stored, watermark)`); dropped, all tests pass. It matters only with a limit per backup.
+3. **The account-disconnect case belongs to this story's SC-5** (security review of U-084, S-3): a backup that is still uploading when the mail account is disconnected (or Reset is pressed) stores the watermark again; a new mailbox then never gets the older SMS. Also in BUG-033.
+4. **What stays of BUG-031 after U-084:** items 11 and 12 and the three leftovers ruling 139 moved here. The first-run marker (`BackupWorker.kt:267`) is the one caller that can still lower the SMS watermark by accident (code review of U-084); U-084 excluded it by its scope.
+5. **This story's plan gets the refresh U-082's and U-084's got** before its build: the start state, the newer session rules, every runtime claim with a probe, a search for existing tests the change turns red with a whole-suite run before the injections, and a checking tool that judges every class that ran.
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
 

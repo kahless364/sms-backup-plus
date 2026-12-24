@@ -1,6 +1,6 @@
 ---
 type: story
-status: in-progress
+status: done
 sprint: '025'
 artifact_type: user-story
 priority: medium
@@ -44,8 +44,9 @@ title: A restore or a Reset that overlaps a backup no longer loses a late SMS, l
 pipeline: ''
 domain: modernization
 requirement_source: bug:BUG-031
-updated_at: '2026-12-23T04:00:15.369Z'
-current_build_phase: implementation
+updated_at: '2026-12-24T04:14:12.380Z'
+resolution: done
+updated_date: 2026-12-24
 ---
 
 # U-084: A Restore or a Reset That Overlaps a Backup No Longer Loses a Late SMS, Lowers the SMS Watermark or Selects a Row Twice, and the Look-Back's Log Line and Comments Are True
@@ -301,8 +302,48 @@ Today's code loses SMS in the same situations, and more often: in 1,139,417 case
 - **Not verified before the build:** none of the 22 tests has run on Robolectric. A test that does not behave as planned at its first run stops the build; no test is adjusted.
 - **For the code review:** that the readings at a backup's start, and the raise of the watermark, each happen under one hold of the record's lock is read, not observed (plan 11a, "Not claimed").
 
+**Orchestrator notes at the close, 2026-12-24 (decision appendix, Record 71; ruling 175).** The story is one commit, `9b7618d4`, on start commit `7f1dbd1d` (a documentation commit on the commit that closes story U-082): seven production files (two of them comment lines only), one new test file with 22 tests (995 to 1017, 0 failures, 2 skipped); no existing test changed. Two developer sessions, 33 Gradle runs, no repeat; no repository refused.
+
+- **What changed:** a backup reads its watermark, its marker and its record under the record's lock and is told of every entry written while it chooses its rows; a restore only raises the SMS watermark, under the same lock; a Reset or a restore that begins during a backup's first reading waits for it; rows that are already recorded take no place of the limit per backup, and no row is selected twice; the log line for a late SMS says what happened.
+- **Failing first and the injections:** 17 of the 22 new tests failed on the unchanged code for the planned reasons, three of them showing the defects themselves (a watermark left an hour too low after an overlapping restore; two recorded SMS uploaded again after a Reset between two readings; a late SMS missing after a restore pruned the record). The whole suite ran green on the complete change before any injection; no existing test was affected. 28 injection runs (20 of this story, eight of story U-070's repeated) were each detected by exactly the planned tests and messages; QA repeated four and added two faults of its own, one detected.
+- **The lock:** that `beginSmsSelection` and `raiseSmsWatermark` each hold the record's lock once for all their steps was read by the code review, the security review and QA; no test can tell one hold from two. No provider query runs under the lock.
+- **What was seen failing only in part** (the log's "Limits" lines; judged by the code review to hide no fault that matters): of "a backup is told only while it chooses" the first of five checks; of two claims what the next backup uploads; of the log-line claim the MMS and call lines; of "every entry written meanwhile is heard" the seeding alone, the other four writing methods together.
+- **AC-13 (device):** not run: not reachable, as the criterion says. An overlap within one query cannot be produced on the virtual device on purpose.
+- **Ruling 175 (QA's O-1).** One very narrow order ends worse than before and is not covered by the wording of ruling 162's four kinds: a restore has read the watermark for its raise; in that instant a backup stores an upload dated much later; an SMS dated in between becomes visible only after that backup has asked. Before, the restore then set the watermark back and the next backup found the SMS by accident; now the watermark stays and the SMS is out of the look-back's reach. It needs no limit, no broken upload and no second backup. Accepted: AC-1 demands exactly this end value, the old code kept the SMS only through the defect this story removes, and an SMS that appears eight hours below the watermark is outside what the look-back promises (ruling 91). The list of accepted kinds is read with this fifth, and the owner is told (below). Derived from the code by QA; not run.
+- **Found on the way, older than this story and unchanged by it: BUG-046** (medium): one SMS dated far in the future raises the watermark to that date, every later SMS is then left out without a sign, and Reset alone does not cure it.
+
+**For the owner, in short (2026-12-24; this text replaces the paragraph of 2026-12-23 above; the plan's section 10.4 with the additions the security review and QA asked for).**
+
+With your settings (no limit per backup) the new code misses an SMS that the code before it would have saved only if all this meets: a restore, or a second backup, writes in the very moments in which a backup picks its SMS; one of the backups is then cut off within its first few uploads, or the SMS appears on the phone late while another backup starts; and the SMS is dated six hours or more before one that was backed up or restored ahead of it. Without a restore this concerns only SMS that the phone itself held back for about six hours or more, or, more rarely still, one of two SMS with exactly the same time. One more order was found at the close (ruling 175): a restore and a backup write in the same instant, and an SMS dated between what the two of them saved shows up on the phone only afterwards.
+
+The code before this story lost SMS in the same situations, and more often: in 1,139,417 cases in a model on a computer, built to provoke losses (the planner's model, run outside the build; not a test of the app), the new code did worse in 506 and better in 90,606. That is no forecast for your phone. A missed SMS stays on the phone, but nothing tells you that it is not in the backup.
+
+*What to do: back up before you restore.* Switch auto backup off; press Backup and wait until the screen says "Done"; restore; switch auto backup on again. Then no SMS that this backup could read is still waiting for the restore to pass over it. Do it when no automatic backup is due, some time after the last one. **On a phone that has never been backed up, back up first: a restore before the first backup passes over the phone's own older messages, and they are then never saved.**
+
+*What you cannot see.* (1) What the backup did: after every successful backup the screen says "There were no items to backup", also when messages were uploaded. That line is wrong at present (BUG-045). A backup that could not read the phone's SMS ends as "Done" too. Only the mailbox shows what arrived. (2) An automatic backup that was already running when you switched auto backup off: it goes on to its end, normally within seconds to minutes, a first backup much longer, and the screen neither shows it nor stops it. (3) A backup that another app starts: through "3rd party integration" if you have switched that on, and, also with it off, by opening this app's main screen with a request to back up.
+
+*The worst case.* Your Backup, or the restore, runs beside such an unseen backup. Then a message can land in the mailbox twice or, very rarely, be missed as described above. Once "backups wait for one another" is built (story U-086), your Backup waits for the one that is running; a restore still does not.
+
+*If you think an SMS is missing,* press "Reset" while no backup runs, and mind the unseen ones here too: switch auto backup off and wait a while first, because a backup that is still running takes away part of the Reset's effect. The next backup then saves everything on the phone once more. That puts a second copy of every message into the mailbox, MMS and calls included if you back them up, and can take hours; a later restore is not harmed by it. **Two cases in which Reset does not help:** an SMS on the phone that is dated in the future (delete it first, then Reset: BUG-046); and a change of the mail account while a backup is still running (that backup stores its position again, and the new mailbox then never gets the older SMS: wait until no backup runs before you disconnect; story U-085 and BUG-033).
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
+
+**Closed 2026-12-24.**
+
+| Gate | Verdict | Report | Findings |
+|------|---------|--------|----------|
+| Plan review of Amendment A7 | PASS | `sdlc/artifacts/build/sprints/sprint-025/U-084/plan-review.md` | No blocker; three "should", all wording, taken in Amendment A8 (Record 70) |
+| Code review | PASS WITH FINDINGS | `sdlc/artifacts/build/sprints/sprint-025/U-084/review-code.md` | Nothing above Low; no production line to change. The lock read and right in both methods; no provider query under it. Six traced cases end better or the same, apart from the accepted kinds and a Reset during a backup (ruling 149). W-1 (Low): the waiting document corrections C-4 and C-11 state the order of upload more simply than the code has it (to correct before the change record). W-2, W-3 (Low): two test gaps (the `raised == watermark` condition; the lock in Skip and at the end of a selection). Seven faults named that all 1017 tests would pass; all 28 injected texts recomputed |
+| Security review | PASS WITH FINDINGS | `sdlc/artifacts/build/sprints/sprint-025/U-084/review-security.md` | Nothing Critical or High; backups more complete than before; no upload loop, no deadlock, no new way in, no change of the stored format. S-1 (Medium, older, unchanged): an SMS dated in the future stops the SMS backup for good (now BUG-046). S-2 (Low): the accepted kinds; no practical way for a remote sender to cause one. S-3 (Low, mostly older): a backup still uploading during a Reset or an account disconnect stores the watermark again. S-4 (Low): the owner's text (completed above). S-5 (Low, older): another app can start and cut off backups |
+| QA | PASS | `sdlc/artifacts/build/sprints/sprint-025/U-084/qa-results.md` | 15 of 16 criteria met; AC-13 recorded as "not run: not reachable", not as passed. Its own clean gate (1017 tests); four injections repeated; two own faults, one undetected (F-1, Low: the count of rows above the watermark dropped at `BackupItemsFetcher.java:152`; it matters only with a limit per backup). O-1: the narrow order of ruling 175. All twelve waiting document corrections found once each |
+
+**Hand-overs recorded at close (orchestrator; decision appendix, Record 71):**
+
+- **One change record, next:** the twelve document corrections of the plan's sections 10.1 to 10.3 (ten in design D14 of DES-MODERNIZATION-014, two dated notes in REQ-MODERNIZATION-020; story U-082's H-1 and H-2 among them), with the code review's rewording of C-4 and C-11 (W-1) and a half-sentence for the order of ruling 175.
+- **To story U-085:** the start blobs `service/BackupItemsFetcher.java` `a48a5138…` and `preferences/DataTypePreferences.java` `4c62b6bc…`; a test for QA's F-1; the account-disconnect case in its SC-5 (security review S-3); BUG-031's items 11 and 12 and the three leftovers of ruling 139.
+- **To story U-086:** tests for W-2 and W-3; the kinds of loss it removes (a second backup) and the one it does not (beside a restore).
+- **To BUG-033** (a backup running at a disconnect stores the watermark again), **BUG-032 and BUG-035** (another app starts and cuts off backups), **BUG-046** (raised).
 
 ## Notes
 

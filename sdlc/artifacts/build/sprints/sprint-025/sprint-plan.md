@@ -86,7 +86,7 @@ Sprint 025 does not make any code change and does not run Gradle until sprint 02
 | U-081 | A backup or restore is never refused at its start; the 300-second retry cap is applied only where a run asks for a retry (fix for BUG-030) | - | developer | sonnet | (unassigned) | U-074, U-075 (sprint 024), U-078 | done | medium |
 | U-083 | Switching auto backup off cancels the automatic backups that are waiting and lets one that is running finish | - | developer | sonnet | (unassigned) | U-074, U-076, U-077, U-078, U-081 | done | medium |
 | U-082 | A failed SMS query is no longer taken for "no SMS", Skip fails cleanly when it cannot read the phone's messages, and the look-back closes every cursor it opens (BUG-031, first part) | - | developer | sonnet | (unassigned) | U-078, U-079, U-081, U-083 | done | medium |
-| U-084 | A restore or a Reset that overlaps a backup no longer loses a late SMS, lowers the SMS watermark or selects a row twice, and the look-back's log line and comments are true (BUG-031, second part) | - | developer | sonnet | (unassigned) | U-074, U-079, U-081, U-082, U-083 | in-progress | medium |
+| U-084 | A restore or a Reset that overlaps a backup no longer loses a late SMS, lowers the SMS watermark or selects a row twice, and the look-back's log line and comments are true (BUG-031, second part) | - | developer | sonnet | (unassigned) | U-074, U-079, U-081, U-082, U-083 | done | medium |
 | U-073 | Raise the runtime libraries to latest stable one family at a time; confirm security-crypto, JUnit and jutf7 unchanged | - | developer | sonnet | (unassigned) | U-067 to U-072, U-076 to U-078, U-084 (order) | planned | medium |
 
 ## Execution Waves
