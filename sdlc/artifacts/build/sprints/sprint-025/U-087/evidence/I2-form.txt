@@ -1,0 +1,18 @@
+debug dex classes=9948 component=46 SwitchingProvider=6
+  com.zegoggles.smssync.DaggerApp_HiltComponents_SingletonC$ActivityRetainedCImpl$SwitchingProvider
+  com.zegoggles.smssync.DaggerApp_HiltComponents_SingletonC$SingletonCImpl$SwitchingProvider
+  com.zegoggles.smssync.DaggerApp_HiltComponents_SingletonC$SingletonCImpl$SwitchingProvider$1
+  com.zegoggles.smssync.DaggerApp_HiltComponents_SingletonC$SingletonCImpl$SwitchingProvider$2
+  com.zegoggles.smssync.DaggerApp_HiltComponents_SingletonC$SingletonCImpl$SwitchingProvider$3
+  com.zegoggles.smssync.DaggerApp_HiltComponents_SingletonC$ViewModelCImpl$SwitchingProvider
+release mapping classes=3517 component=19 SwitchingProvider=6
+  com.zegoggles.smssync.DaggerApp_HiltComponents_SingletonC$ActivityRetainedCImpl$SwitchingProvider
+  com.zegoggles.smssync.DaggerApp_HiltComponents_SingletonC$SingletonCImpl$SwitchingProvider
+  com.zegoggles.smssync.DaggerApp_HiltComponents_SingletonC$SingletonCImpl$SwitchingProvider$1
+  com.zegoggles.smssync.DaggerApp_HiltComponents_SingletonC$SingletonCImpl$SwitchingProvider$2
+  com.zegoggles.smssync.DaggerApp_HiltComponents_SingletonC$SingletonCImpl$SwitchingProvider$3
+  com.zegoggles.smssync.DaggerApp_HiltComponents_SingletonC$ViewModelCImpl$SwitchingProvider
+WORKER com.zegoggles.smssync.service.BackupWorker dotted=1 slashed=1 mapping=com.zegoggles.smssync.service.BackupWorker
+WORKER com.zegoggles.smssync.service.RestoreWorker dotted=1 slashed=1 mapping=com.zegoggles.smssync.service.RestoreWorker
+WORKER com.zegoggles.smssync.worker.BackupTriggerWorker dotted=1 slashed=1 mapping=com.zegoggles.smssync.worker.BackupTriggerWorker
+form-exit=0

@@ -1,0 +1,2 @@
+12-24 00:29:32.366  8444  8544 D SMSBackup+: BackupWorker.doWork: starting backup, type=REGULAR, attempt=0
+12-24 00:29:32.437  8444  8540 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=ce00f115-cbda-496d-9b86-75822192013d, tags={ com.zegoggles.smssync.service.BackupWorker, REGULAR } ]

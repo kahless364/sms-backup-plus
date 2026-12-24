@@ -1,0 +1,11 @@
+456:    private static final class SwitchingProvider<T> implements Provider<T> {
+503:      this.provideActivityRetainedLifecycleProvider = DoubleCheck.provider(new SwitchingProvider<ActivityRetainedLifecycle>(singletonCImpl, activityRetainedCImpl, 0));
+516:    private static final class SwitchingProvider<T> implements Provider<T> {
+616:      this.bindSyncStateRepositoryProvider = DoubleCheck.provider((Provider) (flowSyncStateRepositoryProvider));
+617:      this.providePreferencesProvider = DoubleCheck.provider(new SwitchingProvider<Preferences>(singletonCImpl, 1));
+618:      this.provideSecretStoreProvider = DoubleCheck.provider(new SwitchingProvider<SecretStore>(singletonCImpl, 4));
+620:      this.bindBackupSchedulerProvider = DoubleCheck.provider((Provider) (workManagerSchedulerProvider));
+622:      this.provideAuthPreferencesProvider = DoubleCheck.provider(new SwitchingProvider<AuthPreferences>(singletonCImpl, 6));
+623:      this.workerEngineFactoryProvider = DoubleCheck.provider(new SwitchingProvider<WorkerEngineFactory>(singletonCImpl, 7));
+626:      this.bindRestoreCheckpointStoreProvider = DoubleCheck.provider((Provider) (sharedPreferencesCheckpointStoreProvider));
+658:    private static final class SwitchingProvider<T> implements Provider<T> {

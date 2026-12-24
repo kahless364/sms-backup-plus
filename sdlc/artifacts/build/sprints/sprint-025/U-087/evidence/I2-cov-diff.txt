@@ -1,0 +1,8 @@
+coverage vs I0:
+FELL com/zegoggles/smssync/contacts/ContactAccessor_Factory$InstanceHolder 1/1 -> 0/1
+FELL com/zegoggles/smssync/di/CheckpointModule_Companion_ProvideRestoreInsertInterceptorFactory$InstanceHolder 1/1 -> 0/1
+FELL com/zegoggles/smssync/service/state/FlowSyncStateRepository_Factory$InstanceHolder 1/1 -> 0/1
+LINE-LOST com/zegoggles/smssync/contacts/ContactAccessor_Factory.java:40
+LINE-LOST com/zegoggles/smssync/di/CheckpointModule_Companion_ProvideRestoreInsertInterceptorFactory.java:42
+LINE-LOST com/zegoggles/smssync/service/state/FlowSyncStateRepository_Factory.java:40
+coverage-not-accepted=6

@@ -187,7 +187,13 @@ dependencies {
     kspTest 'com.google.dagger:hilt-compiler:2.60.1'
 }
 
-tasks.withType(JavaCompile) {
+// U-087: this block has to stay lazy (configureEach). Written as withType(JavaCompile) { ... } it configures every Java compile
+// task the moment the task is registered. Hilt's own tasks (hiltJavaCompile<Variant>) then copy the annotation processor options
+// of their variant before Hilt's plugin has added its own, and lose -Adagger.fastInit=enabled (Hilt 2.60.1; BUG-037). The
+// generated component then has no SwitchingProvider and creates its factories when the app starts. No test or gate notices that:
+// after a raise of Hilt or of the Android Gradle plugin, count the lines with "SwitchingProvider" (0 = lost again) in
+// app/build/generated/hilt/component_sources/<variant>/com/zegoggles/smssync/DaggerApp_HiltComponents_SingletonC.java
+tasks.withType(JavaCompile).configureEach {
     if (!it.name.toLowerCase().contains('test')) {
         // U-003 S3: -Xlint:deprecation removed from javac args after raising targetSdk to 35.
         // AsyncTask, Handler(), stopForeground(boolean), getSystemUiVisibility, getNetworkInfo,

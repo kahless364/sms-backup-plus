@@ -1,0 +1,8 @@
+479:      this.provideActivityRetainedLifecycleProvider = DoubleCheck.provider(ActivityRetainedComponentManager_LifecycleModule_ProvideActivityRetainedLifecycleFactory.create());
+567:      this.bindSyncStateRepositoryProvider = DoubleCheck.provider((Provider) (FlowSyncStateRepository_Factory.create()));
+569:      this.providePreferencesProvider = DoubleCheck.provider(PreferencesModule_ProvidePreferencesFactory.create(provideContextProvider));
+570:      this.provideSecretStoreProvider = DoubleCheck.provider(SecretModule_ProvideSecretStoreFactory.create(provideContextProvider));
+572:      this.bindBackupSchedulerProvider = DoubleCheck.provider((Provider) (workManagerSchedulerProvider));
+575:      this.provideAuthPreferencesProvider = DoubleCheck.provider(PreferencesModule_ProvideAuthPreferencesFactory.create(provideContextProvider));
+577:      this.workerEngineFactoryProvider = DoubleCheck.provider(WorkerEngineFactory_Factory.create(provideContextProvider, providePreferencesProvider, provideAuthPreferencesProvider));
+581:      this.bindRestoreCheckpointStoreProvider = DoubleCheck.provider((Provider) (sharedPreferencesCheckpointStoreProvider));

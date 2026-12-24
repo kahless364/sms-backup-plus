@@ -1,0 +1,8 @@
+unchecked=1 werror=1 task-failed=1
+> Task :app:compileDebugJavaWithJavac
+app\src\main\java\com\zegoggles\smssync\U087Inject.java:3: warning: [unchecked] unchecked call to add(E) as a member of the raw type List
+error: warnings found and -Werror specified
+> Task :app:compileDebugJavaWithJavac FAILED
+BUILD FAILED in 46s
+exit=1
+ts-b vs ts-a exit=0

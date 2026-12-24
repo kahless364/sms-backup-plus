@@ -1,0 +1,19 @@
+// U-087: prints the javac options of five tasks at the moment each is about to run or to be found up to date.
+// It only listens: it touches no task container; it looks up, creates and configures no task, adds no task action and changes no option.
+// Use it with --no-configuration-cache (the project's default is off, too): with that cache Gradle reports the two listeners as a problem.
+def five = [':app:hiltJavaCompileDebug', ':app:hiltJavaCompileRelease', ':app:compileDebugJavaWithJavac',
+            ':app:compileReleaseJavaWithJavac', ':app:compileDebugUnitTestJavaWithJavac'] as Set
+gradle.taskGraph.beforeTask { t ->
+    if (t.path in five) {
+        def o = t.options, n = 0, out = ["U087 ${t.path} begin"]
+        out << "U087 ${t.path} set source=${t.sourceCompatibility} target=${t.targetCompatibility} release=${o.release.orNull} encoding=${o.encoding}"
+        out << "U087 ${t.path} set debug=${o.debug} warnings=${o.warnings} deprecation=${o.deprecation} fork=${o.fork}"
+        o.compilerArgumentProviders.each { p -> out << "U087 ${t.path} from ${p.getClass().name} ${p.asArguments().size()}" }
+        o.allCompilerArgs.each { a -> out << "U087 ${t.path} arg ${n++} ${a}" }
+        out << "U087 ${t.path} end args=${n}"
+        println out.join('\n')
+    }
+}
+gradle.taskGraph.afterTask { t ->
+    if (t.path in five) println "U087 ${t.path} outcome ${t.state.failure ? 'FAILED' : (t.state.skipMessage ?: 'EXECUTED')}"
+}

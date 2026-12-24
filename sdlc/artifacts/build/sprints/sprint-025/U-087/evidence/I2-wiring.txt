@@ -1,0 +1,34 @@
+'*': the one shared instance (DoubleCheck). SingleCheck keeps the object named in the row, here the small factory, not the worker it makes.
+
+| Made | Scope before | Scope after | Dependencies in order, before | After |
+|---|---|---|---|---|
+| ActivityRetainedComponentManager_LifecycleModule.ProvideActivityRetainedLifecycle | DoubleCheck | DoubleCheck | - | equal |
+| ApplicationContextModule.ProvideContext | none | absent | - | only before |
+| BackupTriggerWorker | none | absent | WorkManagerScheduler*, PreferencesModule.ProvidePreferences* | only before |
+| BackupTriggerWorker_AssistedFactory | none | SingleCheck | BackupTriggerWorker(WorkManagerScheduler*, PreferencesModule.ProvidePreferences*) | equal |
+| BackupWorker | none | absent | PreferencesModule.ProvidePreferences*, PreferencesModule.ProvideAuthPreferences*, MailModule.ProvideMailTransportFactory, ContactAccessor, WorkerEngineFactory* | only before |
+| BackupWorker_AssistedFactory | none | SingleCheck | BackupWorker(PreferencesModule.ProvidePreferences*, PreferencesModule.ProvideAuthPreferences*, MailModule.ProvideMailTransportFactory, ContactAccessor, WorkerEngineFactory*) | equal |
+| FlowSyncStateRepository | DoubleCheck | DoubleCheck | - | equal |
+| MailModule.ProvideMailTransportFactory | none | none | ApplicationContextModule.ProvideContext, PreferencesModule.ProvideAuthPreferences* | equal |
+| MainViewModel | none | none | ApplicationContextModule.ProvideContext, FlowSyncStateRepository*, WorkManagerScheduler*, SecretModule.ProvideSecretStore* | equal |
+| PreferencesModule.ProvideAuthPreferences | DoubleCheck | DoubleCheck | ApplicationContextModule.ProvideContext | equal |
+| PreferencesModule.ProvidePreferences | DoubleCheck | DoubleCheck | ApplicationContextModule.ProvideContext | equal |
+| RestoreWorker | none | absent | PreferencesModule.ProvidePreferences*, PreferencesModule.ProvideAuthPreferences*, MailModule.ProvideMailTransportFactory, SharedPreferencesCheckpointStore*, CheckpointModule_Companion.ProvideRestoreInsertInterceptor, ContactAccessor, WorkerEngineFactory* | only before |
+| RestoreWorker_AssistedFactory | none | SingleCheck | RestoreWorker(PreferencesModule.ProvidePreferences*, PreferencesModule.ProvideAuthPreferences*, MailModule.ProvideMailTransportFactory, SharedPreferencesCheckpointStore*, CheckpointModule_Companion.ProvideRestoreInsertInterceptor, ContactAccessor, WorkerEngineFactory*) | equal |
+| SecretModule.ProvideSecretStore | DoubleCheck | DoubleCheck | ApplicationContextModule.ProvideContext | equal |
+| SharedPreferencesCheckpointStore | DoubleCheck | DoubleCheck | ApplicationContextModule.ProvideContext | equal |
+| WorkManagerScheduler | DoubleCheck | DoubleCheck | ApplicationContextModule.ProvideContext, PreferencesModule.ProvidePreferences*, SecretModule.ProvideSecretStore* | equal |
+| WorkerEngineFactory | DoubleCheck | DoubleCheck | ApplicationContextModule.ProvideContext, PreferencesModule.ProvidePreferences*, PreferencesModule.ProvideAuthPreferences* | equal |
+
+| Map or injection | Before | After |
+|---|---|---|
+| worker map: com.zegoggles.smssync.worker.BackupTriggerWorker | BackupTriggerWorker_AssistedFactory | BackupTriggerWorker_AssistedFactory |
+| worker map: com.zegoggles.smssync.service.BackupWorker | BackupWorker_AssistedFactory | BackupWorker_AssistedFactory |
+| worker map: com.zegoggles.smssync.service.RestoreWorker | RestoreWorker_AssistedFactory | RestoreWorker_AssistedFactory |
+| view-model map: MainViewModel_HiltModules_BindsModule_Binds_LazyMapKey | MainViewModel | MainViewModel |
+| App: injectSyncStateRepository | FlowSyncStateRepository* | FlowSyncStateRepository* |
+| App: injectPreferences | PreferencesModule.ProvidePreferences* | PreferencesModule.ProvidePreferences* |
+| App: injectHiltWorkerFactory | the worker map | the worker map |
+| App: injectScheduler | WorkManagerScheduler* | WorkManagerScheduler* |
+
+Reference file sha256=2d437f00e929e3dc04998a7ec20f7ae379026321fe13c83aa96992132593ff47: bindings that differ from the changed component: none; maps and injections equal

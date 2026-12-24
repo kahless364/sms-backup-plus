@@ -1,0 +1,30 @@
+2026-12-24T05:53:31Z
+START 7ffe5ffd0f01ae3d1522a99060c6feeaa616048e
+sdlc/modernization-plan
+plan-head-ancestor-exit=0
+U-071 status: done
+U-072 status: done
+U-084 status: done
+build.gradle=start
+numstat-end
+porcelain-end
+commits-end
+tools=ok
+c1645f2c0ada27d8be292f2c1b394a0986973a0f u087_check.py
+2cae7650b93aa5a589c3c988ad8d5ccc3781c3b7 s87.sh
+928bd6dccb90c1f9069f1f0c8fc8174359ca1225 u087-read.init.gradle.txt
+copies-end
+gstate-end
+i/lf    w/lf    attr/                 	app/build.gradle
+old-line=1 at 190
+build.gradle:21:        classpath 'com.google.dagger:hilt-android-gradle-plugin:2.60.1'
+app/build.gradle:182:    implementation 'com.google.dagger:hilt-android:2.60.1'
+app/build.gradle:183:    ksp 'com.google.dagger:hilt-compiler:2.60.1'
+app/build.gradle:186:    testImplementation 'com.google.dagger:hilt-android-testing:2.60.1'
+app/build.gradle:187:    kspTest 'com.google.dagger:hilt-compiler:2.60.1'
+fastInit-grep-exit=1
+fastInit not set
+fastInit not set
+environment not set
+init-scripts=0
+1017

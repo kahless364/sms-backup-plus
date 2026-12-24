@@ -1,0 +1,79 @@
+:app:hiltJavaCompileDebug begin 
+:app:hiltJavaCompileDebug set source=17 target=17 release=null encoding=UTF-8
+:app:hiltJavaCompileDebug set debug=true warnings=true deprecation=false fork=false
+:app:hiltJavaCompileDebug from dagger.hilt.android.plugin.HiltCommandLineArgumentProvider 4
+:app:hiltJavaCompileDebug arg 0 -Werror
+:app:hiltJavaCompileDebug arg 1 -Xlint:unchecked
+:app:hiltJavaCompileDebug arg 2 -XDstringConcat=inline
+:app:hiltJavaCompileDebug arg 3 -parameters
+:app:hiltJavaCompileDebug arg 4 -Adagger.hilt.internal.useAggregatingRootProcessor=false
+:app:hiltJavaCompileDebug arg 5 -Adagger.hilt.android.internal.disableAndroidSuperclassValidation=true
+:app:hiltJavaCompileDebug arg 6 -Adagger.fastInit=enabled
+:app:hiltJavaCompileDebug arg 7 -Adagger.hilt.android.internal.disableAndroidSuperclassValidation=true
+:app:hiltJavaCompileDebug arg 8 -Adagger.hilt.android.internal.projectType=APP
+:app:hiltJavaCompileDebug arg 9 -Adagger.hilt.internal.useAggregatingRootProcessor=false
+:app:hiltJavaCompileDebug end args=10
+:app:hiltJavaCompileRelease begin 
+:app:hiltJavaCompileRelease set source=17 target=17 release=null encoding=UTF-8
+:app:hiltJavaCompileRelease set debug=true warnings=true deprecation=false fork=false
+:app:hiltJavaCompileRelease from dagger.hilt.android.plugin.HiltCommandLineArgumentProvider 4
+:app:hiltJavaCompileRelease arg 0 -Werror
+:app:hiltJavaCompileRelease arg 1 -Xlint:unchecked
+:app:hiltJavaCompileRelease arg 2 -XDstringConcat=inline
+:app:hiltJavaCompileRelease arg 3 -parameters
+:app:hiltJavaCompileRelease arg 4 -Adagger.hilt.internal.useAggregatingRootProcessor=false
+:app:hiltJavaCompileRelease arg 5 -Adagger.hilt.android.internal.disableAndroidSuperclassValidation=true
+:app:hiltJavaCompileRelease arg 6 -Adagger.fastInit=enabled
+:app:hiltJavaCompileRelease arg 7 -Adagger.hilt.android.internal.disableAndroidSuperclassValidation=true
+:app:hiltJavaCompileRelease arg 8 -Adagger.hilt.android.internal.projectType=APP
+:app:hiltJavaCompileRelease arg 9 -Adagger.hilt.internal.useAggregatingRootProcessor=false
+:app:hiltJavaCompileRelease end args=10
+:app:compileDebugJavaWithJavac begin 
+:app:compileDebugJavaWithJavac set source=17 target=17 release=null encoding=UTF-8
+:app:compileDebugJavaWithJavac set debug=true warnings=true deprecation=false fork=false
+:app:compileDebugJavaWithJavac from com.android.build.gradle.tasks.JdkImageInput 2
+:app:compileDebugJavaWithJavac from com.android.build.gradle.tasks.CommandLineArgumentProviderAdapter 0
+:app:compileDebugJavaWithJavac from dagger.hilt.android.plugin.HiltCommandLineArgumentProvider 4
+:app:compileDebugJavaWithJavac from com.android.build.gradle.tasks.JavaCompileOptionsForRoom 0
+:app:compileDebugJavaWithJavac arg 0 -Werror
+:app:compileDebugJavaWithJavac arg 1 -Xlint:unchecked
+:app:compileDebugJavaWithJavac arg 2 -XDstringConcat=inline
+:app:compileDebugJavaWithJavac arg 3 --system
+:app:compileDebugJavaWithJavac arg 4 <home>\.gradle\caches\9.9.2\transforms\b5a0928ae246c79b115df5dcf4c3f415\transformed\output\jdkImage
+:app:compileDebugJavaWithJavac arg 5 -Adagger.fastInit=enabled
+:app:compileDebugJavaWithJavac arg 6 -Adagger.hilt.android.internal.disableAndroidSuperclassValidation=true
+:app:compileDebugJavaWithJavac arg 7 -Adagger.hilt.android.internal.projectType=APP
+:app:compileDebugJavaWithJavac arg 8 -Adagger.hilt.internal.useAggregatingRootProcessor=false
+:app:compileDebugJavaWithJavac end args=9
+:app:compileReleaseJavaWithJavac begin 
+:app:compileReleaseJavaWithJavac set source=17 target=17 release=null encoding=UTF-8
+:app:compileReleaseJavaWithJavac set debug=true warnings=true deprecation=false fork=false
+:app:compileReleaseJavaWithJavac from com.android.build.gradle.tasks.JdkImageInput 2
+:app:compileReleaseJavaWithJavac from com.android.build.gradle.tasks.CommandLineArgumentProviderAdapter 0
+:app:compileReleaseJavaWithJavac from dagger.hilt.android.plugin.HiltCommandLineArgumentProvider 4
+:app:compileReleaseJavaWithJavac from com.android.build.gradle.tasks.JavaCompileOptionsForRoom 0
+:app:compileReleaseJavaWithJavac arg 0 -Werror
+:app:compileReleaseJavaWithJavac arg 1 -Xlint:unchecked
+:app:compileReleaseJavaWithJavac arg 2 -XDstringConcat=inline
+:app:compileReleaseJavaWithJavac arg 3 --system
+:app:compileReleaseJavaWithJavac arg 4 <home>\.gradle\caches\9.9.2\transforms\b5a0928ae246c79b115df5dcf4c3f415\transformed\output\jdkImage
+:app:compileReleaseJavaWithJavac arg 5 -Adagger.fastInit=enabled
+:app:compileReleaseJavaWithJavac arg 6 -Adagger.hilt.android.internal.disableAndroidSuperclassValidation=true
+:app:compileReleaseJavaWithJavac arg 7 -Adagger.hilt.android.internal.projectType=APP
+:app:compileReleaseJavaWithJavac arg 8 -Adagger.hilt.internal.useAggregatingRootProcessor=false
+:app:compileReleaseJavaWithJavac end args=9
+:app:compileDebugUnitTestJavaWithJavac begin 
+:app:compileDebugUnitTestJavaWithJavac set source=17 target=17 release=null encoding=UTF-8
+:app:compileDebugUnitTestJavaWithJavac set debug=true warnings=true deprecation=false fork=false
+:app:compileDebugUnitTestJavaWithJavac from com.android.build.gradle.tasks.JdkImageInput 2
+:app:compileDebugUnitTestJavaWithJavac from com.android.build.gradle.tasks.CommandLineArgumentProviderAdapter 0
+:app:compileDebugUnitTestJavaWithJavac from dagger.hilt.android.plugin.HiltCommandLineArgumentProvider 4
+:app:compileDebugUnitTestJavaWithJavac from com.android.build.gradle.tasks.JavaCompileOptionsForRoom 0
+:app:compileDebugUnitTestJavaWithJavac arg 0 -XDstringConcat=inline
+:app:compileDebugUnitTestJavaWithJavac arg 1 --system
+:app:compileDebugUnitTestJavaWithJavac arg 2 <home>\.gradle\caches\9.9.2\transforms\b5a0928ae246c79b115df5dcf4c3f415\transformed\output\jdkImage
+:app:compileDebugUnitTestJavaWithJavac arg 3 -Adagger.fastInit=enabled
+:app:compileDebugUnitTestJavaWithJavac arg 4 -Adagger.hilt.android.internal.disableAndroidSuperclassValidation=true
+:app:compileDebugUnitTestJavaWithJavac arg 5 -Adagger.hilt.android.internal.projectType=APP
+:app:compileDebugUnitTestJavaWithJavac arg 6 -Adagger.hilt.internal.useAggregatingRootProcessor=false
+:app:compileDebugUnitTestJavaWithJavac end args=7

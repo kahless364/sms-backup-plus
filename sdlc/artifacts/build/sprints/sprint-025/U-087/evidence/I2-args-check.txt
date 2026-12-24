@@ -1,0 +1,7 @@
+:app:hiltJavaCompileDebug UP-TO-DATE args=10 fast-init=1
+:app:hiltJavaCompileRelease UP-TO-DATE args=10 fast-init=1
+:app:compileDebugJavaWithJavac UP-TO-DATE args=9 fast-init=1
+:app:compileReleaseJavaWithJavac UP-TO-DATE args=9 fast-init=1
+:app:compileDebugUnitTestJavaWithJavac UP-TO-DATE args=7 fast-init=1
+answer=expected
+args-exit=0

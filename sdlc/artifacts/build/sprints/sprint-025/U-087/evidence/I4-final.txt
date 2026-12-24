@@ -1,0 +1,31 @@
+2026-12-24T06:05:52Z
+build.gradle=changed
+warning: in the working copy of 'app/build.gradle', LF will be replaced by CRLF the next time Git touches it
+7	1	app/build.gradle
+numstat-end
+ M app/build.gradle
+porcelain-end
+commits-end
+tools=ok
+c1645f2c0ada27d8be292f2c1b394a0986973a0f u087_check.py
+2cae7650b93aa5a589c3c988ad8d5ccc3781c3b7 s87.sh
+928bd6dccb90c1f9069f1f0c8fc8174359ca1225 u087-read.init.gradle.txt
+copies-end
+net=ok exit=1
+gstate-end
+warning: in the working copy of 'app/build.gradle', LF will be replaced by CRLF the next time Git touches it
+--- a/app/build.gradle
++++ b/app/build.gradle
+-tasks.withType(JavaCompile) {
++// U-087: this block has to stay lazy (configureEach). Written as withType(JavaCompile) { ... } it configures every Java compile
++// task the moment the task is registered. Hilt's own tasks (hiltJavaCompile<Variant>) then copy the annotation processor options
++// of their variant before Hilt's plugin has added its own, and lose -Adagger.fastInit=enabled (Hilt 2.60.1; BUG-037). The
++// generated component then has no SwitchingProvider and creates its factories when the app starts. No test or gate notices that:
++// after a raise of Hilt or of the Android Gradle plugin, count the lines with "SwitchingProvider" (0 = lost again) in
++// app/build/generated/hilt/component_sources/<variant>/com/zegoggles/smssync/DaggerApp_HiltComponents_SingletonC.java
++tasks.withType(JavaCompile).configureEach {
+sources-end
+1017
+I0 head=7ffe5ffd debug-apk 4186523826d883ed1bed5ccafb913210a7eb2401198d9530a4f049755e10ef17 recorded=1
+I2 head=7ffe5ffd debug-apk d0200547c0c0a2c1ab5ec6454846d366d589d9a2e3284219db9052f9d78de561 recorded=1
+blobs c017a4d9b47745f1377db91ea7f61d831743c639 82cc027eb313c39f774b33c440972c0ef26ecd74

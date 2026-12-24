@@ -1,0 +1,6 @@
+debug dex classes=9942 component=40 SwitchingProvider=0
+release mapping classes=3528 component=13 SwitchingProvider=0
+WORKER com.zegoggles.smssync.service.BackupWorker dotted=1 slashed=1 mapping=com.zegoggles.smssync.service.BackupWorker
+WORKER com.zegoggles.smssync.service.RestoreWorker dotted=1 slashed=1 mapping=com.zegoggles.smssync.service.RestoreWorker
+WORKER com.zegoggles.smssync.worker.BackupTriggerWorker dotted=1 slashed=1 mapping=com.zegoggles.smssync.worker.BackupTriggerWorker
+form-exit=0

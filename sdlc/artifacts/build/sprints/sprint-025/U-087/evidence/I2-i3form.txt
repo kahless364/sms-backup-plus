@@ -1,0 +1,17 @@
+debug lines=722 SwitchingProvider=18 DoubleCheck.provider=8
+I3 lines=722 SwitchingProvider=18 DoubleCheck.provider=8
+I2-component-lines.txt vs i3-lines exit=0
+full file of I3 sha256=2d437f00e929e3dc04998a7ec20f7ae379026321fe13c83aa96992132593ff47, line by line:
+@@ -596 +596 @@ public final class DaggerApp_HiltComponents_SingletonC {
+-    Map mapOfStringAndProviderOfWorkerAssistedFactoryOfBuilder() {
++    Map mapOfStringAndProviderOfWorkerAssistedFactoryOfListenableWorkerBuilder() {
+@@ -604 +604 @@ public final class DaggerApp_HiltComponents_SingletonC {
+-    Map<String, javax.inject.Provider<WorkerAssistedFactory<? extends ListenableWorker>>> mapOfStringAndProviderOfWorkerAssistedFactoryOf(
++    Map<String, javax.inject.Provider<WorkerAssistedFactory<? extends ListenableWorker>>> mapOfStringAndProviderOfWorkerAssistedFactoryOfListenableWorker(
+@@ -606 +606 @@ public final class DaggerApp_HiltComponents_SingletonC {
+-      return mapOfStringAndProviderOfWorkerAssistedFactoryOfBuilder();
++      return mapOfStringAndProviderOfWorkerAssistedFactoryOfListenableWorkerBuilder();
+@@ -610 +610 @@ public final class DaggerApp_HiltComponents_SingletonC {
+-      return WorkerFactoryModule_ProvideFactoryFactory.provideFactory(mapOfStringAndProviderOfWorkerAssistedFactoryOf());
++      return WorkerFactoryModule_ProvideFactoryFactory.provideFactory(mapOfStringAndProviderOfWorkerAssistedFactoryOfListenableWorker());
+full-file-end

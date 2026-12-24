@@ -1,0 +1,191 @@
+t-I2 vs t-I0 exit=0
+I2-cases.txt vs I0-cases.txt exit=0
+I2-count.txt vs I0-count.txt exit=0
+bound exit=0
+classes I0 472 I2 472
+form FELL com/zegoggles/smssync/contacts/ContactAccessor_Factory$InstanceHolder 1/1 -> 0/1
+form FELL com/zegoggles/smssync/di/CheckpointModule_Companion_ProvideRestoreInsertInterceptorFactory$InstanceHolder 1/1 -> 0/1
+form FELL com/zegoggles/smssync/service/state/FlowSyncStateRepository_Factory$InstanceHolder 1/1 -> 0/1
+form LINE-LOST com/zegoggles/smssync/contacts/ContactAccessor_Factory.java:40
+form LINE-LOST com/zegoggles/smssync/di/CheckpointModule_Companion_ProvideRestoreInsertInterceptorFactory.java:42
+form LINE-LOST com/zegoggles/smssync/service/state/FlowSyncStateRepository_Factory.java:40
+activity 198/1008 -> 198/1008
+preferences 476/574 -> 476/574
+contacts 43/53 -> 42/53
+di 3/29 -> 2/29
+service.state 116/122 -> 115/122
+differences [form]=6
+cov-exit=0
+coverage-ruled exit=0
+:app:hiltJavaCompileDebug 6 -> 10, added: -Adagger.fastInit=enabled -Adagger.hilt.android.internal.disableAndroidSuperclassValidation=true -Adagger.hilt.android.internal.projectType=APP -Adagger.hilt.internal.useAggregatingRootProcessor=false
+:app:hiltJavaCompileRelease 6 -> 10, added: -Adagger.fastInit=enabled -Adagger.hilt.android.internal.disableAndroidSuperclassValidation=true -Adagger.hilt.android.internal.projectType=APP -Adagger.hilt.internal.useAggregatingRootProcessor=false
+:app:compileDebugJavaWithJavac EQUAL 9 9
+:app:compileReleaseJavaWithJavac EQUAL 9 9
+:app:compileDebugUnitTestJavaWithJavac EQUAL 7 7
+argdiff-exit=0
+arguments exit=0
+I0 kotlin-warnings exit=0
+I2 kotlin-warnings exit=0
+I0 javac exit=0
+I2 javac exit=0
+new-warnings exit=0
+I2-kept-names.txt vs I0-kept-names.txt exit=0
+I2-kept-names-all.txt vs I0-kept-names-all.txt exit=0
+I2-seeds-core.txt vs I0-seeds-core.txt exit=0
+I2-ksp-files.txt vs I0-ksp-files.txt exit=0
+I2-backup-descriptor.txt vs I0-backup-descriptor.txt exit=0
+I2-manifest-debug.txt vs I0-manifest-debug.txt exit=0
+I2-manifest-release.txt vs I0-manifest-release.txt exit=0
+seeds-I2 vs seeds-I0 exit=0
+bytes=equal text=equal cr=0/0 lines=374/374
+merged-debug exit=0
+bytes=equal text=equal cr=0/0 lines=373/373
+merged-release exit=0
+ALL EQUAL
+configuration-norm exit=0
+rules exit=0
+closure exit=0
+pairs-I2 vs pairs-I0 exit=0
+mapping component: com.zegoggles.smssync.DaggerApp_HiltComponents_SingletonC$ActivityRetainedCImpl$SwitchingProvider only now
+mapping component: com.zegoggles.smssync.DaggerApp_HiltComponents_SingletonC$SingletonCImpl -5 +4
+mapping component: com.zegoggles.smssync.DaggerApp_HiltComponents_SingletonC$SingletonCImpl$SwitchingProvider only now
+mapping component: com.zegoggles.smssync.DaggerApp_HiltComponents_SingletonC$SingletonCImpl$SwitchingProvider$1 only now
+mapping component: com.zegoggles.smssync.DaggerApp_HiltComponents_SingletonC$SingletonCImpl$SwitchingProvider$2 only now
+mapping component: com.zegoggles.smssync.DaggerApp_HiltComponents_SingletonC$SingletonCImpl$SwitchingProvider$3 only now
+mapping component: com.zegoggles.smssync.DaggerApp_HiltComponents_SingletonC$ViewModelCImpl$SwitchingProvider only now
+mapping factory (generated source found): com.zegoggles.smssync.activity.MainViewModel_Factory only before
+mapping factory (generated source found): com.zegoggles.smssync.contacts.ContactAccessor_Factory only before
+mapping factory (generated source found): com.zegoggles.smssync.contacts.ContactAccessor_Factory$InstanceHolder only before
+mapping factory (generated source found): com.zegoggles.smssync.di.CheckpointModule_Companion_ProvideRestoreInsertInterceptorFactory -4 +0
+mapping factory (generated source found): com.zegoggles.smssync.di.CheckpointModule_Companion_ProvideRestoreInsertInterceptorFactory$InstanceHolder only before
+mapping factory (generated source found): com.zegoggles.smssync.di.MailModule_ProvideMailTransportFactoryFactory -6 +0
+mapping factory (generated source found): com.zegoggles.smssync.di.PreferencesModule_ProvideAuthPreferencesFactory -5 +0
+mapping factory (generated source found): com.zegoggles.smssync.di.PreferencesModule_ProvidePreferencesFactory -5 +0
+mapping factory (generated source found): com.zegoggles.smssync.di.SecretModule_ProvideSecretStoreFactory -5 +0
+mapping factory (generated source found): com.zegoggles.smssync.scheduler.WorkManagerScheduler_Factory only before
+mapping factory (generated source found): com.zegoggles.smssync.service.BackupWorker_AssistedFactory_Impl only before
+mapping factory (generated source found): com.zegoggles.smssync.service.BackupWorker_Factory only before
+mapping factory (generated source found): com.zegoggles.smssync.service.RestoreWorker_AssistedFactory_Impl only before
+mapping factory (generated source found): com.zegoggles.smssync.service.RestoreWorker_Factory only before
+mapping factory (generated source found): com.zegoggles.smssync.service.SharedPreferencesCheckpointStore_Factory only before
+mapping factory (generated source found): com.zegoggles.smssync.service.WorkerEngineFactory_Factory only before
+mapping factory (generated source found): com.zegoggles.smssync.service.state.FlowSyncStateRepository_Factory only before
+mapping factory (generated source found): com.zegoggles.smssync.service.state.FlowSyncStateRepository_Factory$InstanceHolder only before
+mapping factory (generated source found): com.zegoggles.smssync.worker.BackupTriggerWorker_AssistedFactory_Impl only before
+mapping factory (generated source found): com.zegoggles.smssync.worker.BackupTriggerWorker_Factory only before
+mapping dagger: dagger.hilt.android.internal.managers.ActivityRetainedComponentManager_LifecycleModule_ProvideActivityRetainedLifecycleFactory -4 +0
+mapping dagger: dagger.hilt.android.internal.managers.ActivityRetainedComponentManager_LifecycleModule_ProvideActivityRetainedLifecycleFactory$InstanceHolder only before
+mapping dagger: dagger.hilt.android.internal.modules.ApplicationContextModule_ProvideContextFactory -5 +0
+mapping dagger: dagger.internal.Factory only before
+mapping dagger: dagger.internal.InstanceFactory only before
+mapping dagger: dagger.internal.Preconditions -1 +0
+mapping dagger: dagger.internal.SingleCheck only now
+mapping classes that differ: 34 [component]=7 [dagger]=7 [factory (generated source found)]=20
+mapping: only R8's running number in a lambda's internal name differs: 7 androidx.work.impl.WorkerUpdater$$ExternalSyntheticLambda0 androidx.work.impl.WorkerUpdater$$ExternalSyntheticLambda1 com.zegoggles.smssync.di.MailModule$$ExternalSyntheticLambda0 com.zegoggles.smssync.scheduler.WorkManagerScheduler$$ExternalSyntheticLambda0 com.zegoggles.smssync.scheduler.WorkManagerScheduler$$ExternalSyntheticLambda2 com.zegoggles.smssync.scheduler.WorkManagerScheduler$$ExternalSyntheticLambda4 com.zegoggles.smssync.service.SharedPreferencesCheckpointStore$$ExternalSyntheticLambda0
+usage factory (generated source found): com.zegoggles.smssync.activity.MainViewModel_Factory only now
+usage factory (generated source found): com.zegoggles.smssync.contacts.ContactAccessor_Factory only now
+usage factory (generated source found): com.zegoggles.smssync.contacts.ContactAccessor_Factory$InstanceHolder -2 +1
+usage factory (generated source found): com.zegoggles.smssync.di.CheckpointModule_Companion_ProvideRestoreInsertInterceptorFactory only now
+usage factory (generated source found): com.zegoggles.smssync.di.CheckpointModule_Companion_ProvideRestoreInsertInterceptorFactory$InstanceHolder -2 +1
+usage factory (generated source found): com.zegoggles.smssync.di.MailModule_ProvideMailTransportFactoryFactory only now
+usage factory (generated source found): com.zegoggles.smssync.di.PreferencesModule_ProvideAuthPreferencesFactory only now
+usage factory (generated source found): com.zegoggles.smssync.di.PreferencesModule_ProvidePreferencesFactory only now
+usage factory (generated source found): com.zegoggles.smssync.di.SecretModule_ProvideSecretStoreFactory only now
+usage factory (generated source found): com.zegoggles.smssync.scheduler.WorkManagerScheduler_Factory only now
+usage factory (generated source found): com.zegoggles.smssync.service.BackupWorker_AssistedFactory_Impl -2 +1
+usage factory (generated source found): com.zegoggles.smssync.service.BackupWorker_Factory only now
+usage factory (generated source found): com.zegoggles.smssync.service.RestoreWorker_AssistedFactory_Impl -2 +1
+usage factory (generated source found): com.zegoggles.smssync.service.RestoreWorker_Factory only now
+usage factory (generated source found): com.zegoggles.smssync.service.SharedPreferencesCheckpointStore_Factory only now
+usage factory (generated source found): com.zegoggles.smssync.service.WorkerEngineFactory_Factory only now
+usage factory (generated source found): com.zegoggles.smssync.service.state.FlowSyncStateRepository_Factory only now
+usage factory (generated source found): com.zegoggles.smssync.service.state.FlowSyncStateRepository_Factory$InstanceHolder -2 +1
+usage factory (generated source found): com.zegoggles.smssync.worker.BackupTriggerWorker_AssistedFactory_Impl -2 +1
+usage factory (generated source found): com.zegoggles.smssync.worker.BackupTriggerWorker_Factory only now
+usage dagger: dagger.hilt.android.internal.managers.ActivityRetainedComponentManager_LifecycleModule_ProvideActivityRetainedLifecycleFactory only now
+usage dagger: dagger.hilt.android.internal.managers.ActivityRetainedComponentManager_LifecycleModule_ProvideActivityRetainedLifecycleFactory$InstanceHolder -2 +1
+usage dagger: dagger.hilt.android.internal.modules.ApplicationContextModule_ProvideContextFactory only now
+usage dagger: dagger.internal.Factory only now
+usage dagger: dagger.internal.InstanceFactory -3 +1
+usage dagger: dagger.internal.Preconditions -0 +1
+usage dagger: dagger.internal.SingleCheck -1 +3
+usage classes that differ: 27 [dagger]=7 [factory (generated source found)]=20
+renamed only: 2461 classes have another short name; no difference by original names
+r8-exit=0
+mapping-and-usage exit=0
+CONTENT classes18.dex (98252, 2257308144) -> (102712, 4191349293)
+entries 537 -> 537, so=0
+apk-exit=0
+apk-debug exit=0
+CONTENT assets/dexopt/baseline.prof (1406, 841291051) -> (1395, 4157791677)
+CONTENT assets/dexopt/baseline.profm (207, 669310393) -> (202, 195820208)
+CONTENT classes.dex (2441884, 3866789320) -> (2437736, 378918967)
+entries 517 -> 517, so=0
+apk-exit=0
+apk-release exit=0
+META-INF/version-control-info.textproto: 7ffe5ffd -> 7ffe5ffd
+vcs-exit=0
+vcs exit=0
+dex component: com.zegoggles.smssync.DaggerApp_HiltComponents_SingletonC$ActivityRetainedCImpl members changed=1 gone=0 new=0: m initialize(Ldagger.hilt.android.internal.managers.SavedStateHandleHolder;)V
+dex component: com.zegoggles.smssync.DaggerApp_HiltComponents_SingletonC$ActivityRetainedCImpl$SwitchingProvider only now
+dex component: com.zegoggles.smssync.DaggerApp_HiltComponents_SingletonC$SingletonCImpl members changed=2 gone=5 new=4: m <init>(Ldagger.hilt.android.internal.modules.ApplicationContextModule;)V ; m initialize(Ldagger.hilt.android.internal.modules.ApplicationContextModule;)V ; f backupTriggerWorkerProviderLcom.zegoggles.smssync.worker.BackupTriggerWorker_Factory; ; f backupWorkerProviderLcom.zegoggles.smssync.service.BackupWorker_Factory;
+dex component: com.zegoggles.smssync.DaggerApp_HiltComponents_SingletonC$SingletonCImpl$SwitchingProvider only now
+dex component: com.zegoggles.smssync.DaggerApp_HiltComponents_SingletonC$SingletonCImpl$SwitchingProvider$1 only now
+dex component: com.zegoggles.smssync.DaggerApp_HiltComponents_SingletonC$SingletonCImpl$SwitchingProvider$2 only now
+dex component: com.zegoggles.smssync.DaggerApp_HiltComponents_SingletonC$SingletonCImpl$SwitchingProvider$3 only now
+dex component: com.zegoggles.smssync.DaggerApp_HiltComponents_SingletonC$ViewModelCImpl members changed=1 gone=0 new=0: m initialize(Landroidx.lifecycle.SavedStateHandle;Ldagger.hilt.android.ViewModelLifecycle;)V
+dex component: com.zegoggles.smssync.DaggerApp_HiltComponents_SingletonC$ViewModelCImpl$SwitchingProvider only now
+dex classes that differ: 9 [component]=9
+classes read 9942 -> 9948, members 106810 -> 106843, instructions and facts 1150326 -> 1150653
+dex-exit=0
+dex-debug exit=0
+dex factory (library, by name): androidx.hilt.work.WorkerFactoryModule_ProvideFactoryFactory members changed=1 gone=0 new=0: class
+dex component: com.zegoggles.smssync.DaggerApp_HiltComponents_SingletonC$ActivityRetainedCImpl members changed=1 gone=0 new=0: m initialize(Ldagger.hilt.android.internal.managers.SavedStateHandleHolder;)V
+dex component: com.zegoggles.smssync.DaggerApp_HiltComponents_SingletonC$ActivityRetainedCImpl$SwitchingProvider only now
+dex component: com.zegoggles.smssync.DaggerApp_HiltComponents_SingletonC$SingletonCImpl members changed=2 gone=5 new=4: m <init>(Ldagger.hilt.android.internal.modules.ApplicationContextModule;)V ; m initialize(Ldagger.hilt.android.internal.modules.ApplicationContextModule;)V ; f backupTriggerWorkerProviderLcom.zegoggles.smssync.worker.BackupTriggerWorker_Factory; ; f backupWorkerProviderLcom.zegoggles.smssync.service.BackupWorker_Factory;
+dex component: com.zegoggles.smssync.DaggerApp_HiltComponents_SingletonC$SingletonCImpl$SwitchingProvider only now
+dex component: com.zegoggles.smssync.DaggerApp_HiltComponents_SingletonC$SingletonCImpl$SwitchingProvider$1 only now
+dex component: com.zegoggles.smssync.DaggerApp_HiltComponents_SingletonC$SingletonCImpl$SwitchingProvider$2 only now
+dex component: com.zegoggles.smssync.DaggerApp_HiltComponents_SingletonC$SingletonCImpl$SwitchingProvider$3 only now
+dex component: com.zegoggles.smssync.DaggerApp_HiltComponents_SingletonC$ViewModelCImpl members changed=1 gone=0 new=0: m initialize(Landroidx.lifecycle.SavedStateHandle;Ldagger.hilt.android.ViewModelLifecycle;)V
+dex component: com.zegoggles.smssync.DaggerApp_HiltComponents_SingletonC$ViewModelCImpl$SwitchingProvider only now
+dex factory (generated source found): com.zegoggles.smssync.activity.MainViewModel_Factory only before
+dex factory (generated source found): com.zegoggles.smssync.contacts.ContactAccessor_Factory only before
+dex factory (generated source found): com.zegoggles.smssync.contacts.ContactAccessor_Factory$InstanceHolder only before
+dex factory (generated source found): com.zegoggles.smssync.di.CheckpointModule_Companion_ProvideRestoreInsertInterceptorFactory members changed=1 gone=4 new=0: class ; m <init>()V ; m create()Lcom.zegoggles.smssync.di.CheckpointModule_Companion_ProvideRestoreInsertInterceptorFactory; ; m get()Lcom.zegoggles.smssync.service.RestoreInsertInterceptor;
+dex factory (generated source found): com.zegoggles.smssync.di.CheckpointModule_Companion_ProvideRestoreInsertInterceptorFactory$InstanceHolder only before
+dex factory (generated source found): com.zegoggles.smssync.di.MailModule_ProvideMailTransportFactoryFactory members changed=1 gone=6 new=0: class ; f authPreferencesProviderLdagger.internal.Provider; ; f contextProviderLdagger.internal.Provider; ; m <init>(Ldagger.internal.Provider;Ldagger.internal.Provider;)V
+dex factory (generated source found): com.zegoggles.smssync.di.PreferencesModule_ProvideAuthPreferencesFactory members changed=1 gone=5 new=0: class ; f contextProviderLdagger.internal.Provider; ; m <init>(Ldagger.internal.Provider;)V ; m create(Ldagger.internal.Provider;)Lcom.zegoggles.smssync.di.PreferencesModule_ProvideAuthPreferencesFactory;
+dex factory (generated source found): com.zegoggles.smssync.di.PreferencesModule_ProvidePreferencesFactory members changed=1 gone=5 new=0: class ; f contextProviderLdagger.internal.Provider; ; m <init>(Ldagger.internal.Provider;)V ; m create(Ldagger.internal.Provider;)Lcom.zegoggles.smssync.di.PreferencesModule_ProvidePreferencesFactory;
+dex factory (generated source found): com.zegoggles.smssync.di.SecretModule_ProvideSecretStoreFactory members changed=1 gone=5 new=0: class ; f contextProviderLdagger.internal.Provider; ; m <init>(Ldagger.internal.Provider;)V ; m create(Ldagger.internal.Provider;)Lcom.zegoggles.smssync.di.SecretModule_ProvideSecretStoreFactory;
+dex factory (generated source found): com.zegoggles.smssync.scheduler.WorkManagerScheduler_Factory only before
+dex factory (generated source found): com.zegoggles.smssync.service.BackupWorker_AssistedFactory_Impl only before
+dex factory (generated source found): com.zegoggles.smssync.service.BackupWorker_Factory only before
+dex factory (generated source found): com.zegoggles.smssync.service.RestoreWorker_AssistedFactory_Impl only before
+dex factory (generated source found): com.zegoggles.smssync.service.RestoreWorker_Factory only before
+dex factory (generated source found): com.zegoggles.smssync.service.SharedPreferencesCheckpointStore_Factory only before
+dex factory (generated source found): com.zegoggles.smssync.service.WorkerEngineFactory_Factory only before
+dex factory (generated source found): com.zegoggles.smssync.service.state.FlowSyncStateRepository_Factory only before
+dex factory (generated source found): com.zegoggles.smssync.service.state.FlowSyncStateRepository_Factory$InstanceHolder only before
+dex factory (generated source found): com.zegoggles.smssync.worker.BackupTriggerWorker_AssistedFactory_Impl only before
+dex factory (generated source found): com.zegoggles.smssync.worker.BackupTriggerWorker_Factory only before
+dex dagger: dagger.hilt.android.internal.lifecycle.DefaultViewModelFactories_InternalFactoryFactory_Factory members changed=1 gone=0 new=0: class
+dex dagger: dagger.hilt.android.internal.managers.ActivityRetainedComponentManager_LifecycleModule_ProvideActivityRetainedLifecycleFactory members changed=1 gone=4 new=0: class ; m <init>()V ; m create()Ldagger.hilt.android.internal.managers.ActivityRetainedComponentManager_LifecycleModule_ProvideActivityRetainedLifecycleFactory; ; m get()Ldagger.hilt.android.ActivityRetainedLifecycle;
+dex dagger: dagger.hilt.android.internal.managers.ActivityRetainedComponentManager_LifecycleModule_ProvideActivityRetainedLifecycleFactory$InstanceHolder only before
+dex dagger: dagger.hilt.android.internal.modules.ApplicationContextModule_ProvideContextFactory members changed=1 gone=5 new=0: class ; f moduleLdagger.hilt.android.internal.modules.ApplicationContextModule; ; m <init>(Ldagger.hilt.android.internal.modules.ApplicationContextModule;)V ; m create(Ldagger.hilt.android.internal.modules.ApplicationContextModule;)Ldagger.hilt.android.internal.modules.ApplicationContextModule_ProvideContextFactory;
+dex dagger: dagger.internal.Factory only before
+dex dagger: dagger.internal.InstanceFactory only before
+dex dagger: dagger.internal.Preconditions members changed=0 gone=1 new=0: m checkNotNull(Ljava.lang.Object;Ljava.lang.String;)Ljava.lang.Object;
+dex dagger: dagger.internal.SingleCheck only now
+dex classes that differ: 38 [component]=9 [dagger]=8 [factory (generated source found)]=20 [factory (library, by name)]=1
+classes read 3525 -> 3514, members 31851 -> 31743, instructions and facts 332480 -> 332085
+dex-exit=0
+dex-release exit=0
+workers-I2 vs workers-I0 exit=0
+bindings 17 -> 13, maps and injections 8 -> 8
+Reference file sha256=2d437f00e929e3dc04998a7ec20f7ae379026321fe13c83aa96992132593ff47: bindings that differ from the changed component: none; maps and injections equal
+wire-exit=0
+wiring exit=0
+san I2-wiring.txt written=0
+comp exit=0
+form exit=0

@@ -1,0 +1,170 @@
+U-087, AC-9: start times (orchestrator), plan section 9a
+========================================================
+Run: 2026-12-24, 06:16 to 06:31 UTC (device clock 00:16 to 00:31), after the code review and the security review.
+Device: Android virtual device Pixel_9_Pro, SDK level 36 (Android 16), serial emulator-5554, one boot for all four series.
+No other device was addressed. No system setting, no permission, no force-stop, no pm clear, no uninstall.
+
+Debug builds on a virtual device; this says little about the release build (R27).
+The figures are evidence and never a pass condition (story, AC-9).
+
+Builds (the two debug APKs the developer saved; identified by SHA-256; app/build.gradle's blob beside each):
+  before  4186523826d883ed1bed5ccafb913210a7eb2401198d9530a4f049755e10ef17  app/build.gradle c017a4d9 (start)
+  after   d0200547c0c0a2c1ab5ec6454846d366d589d9a2e3284219db9052f9d78de561  app/build.gradle 82cc027eb313c39f774b33c440972c0ef26ecd74
+Both hashes equal the "debug" lines of I0-apk.txt and I2-apk.txt.
+
+Step 1, read only
+  SDK level 36; versionCode=1602; the installed build was story U-083's end build.
+  third_party_integration=true  enable_auto_sync=true   (the values to put back)
+  Credential migration (security review, advice for this step): the entries login_password, oauth2_token and oauth2_refresh_token
+  occur 0, 0 and 0 times in the app's credentials file (counts only; no value read out): the one-time migration has finished on
+  this device, so a start writes nothing there.
+
+Step 2, switched off for the measurement (ruling 178; the owner's allowance of 2026-11-21, Record 20)
+  tapped: Auto backup settings; tapped: 3rd party integration; BACK; tapped: Auto backup
+  third_party_integration=false  enable_auto_sync=false
+  WorkManager's database: regular-nonterminal=0 content-trigger-nonterminal=0 incoming-nonterminal=0 (no backup runs or is due)
+
+How the process was ended between starts: KEYCODE_HOME, a wait of 4 s, `am kill <package>`, a wait of 2 s, until `pidof` was
+empty (it was at the first try every time; the fall-back of ruling 179, SC-5, was not needed). Each start: `am start -W` of the
+main activity; counted only with "LaunchState: COLD". After each start a wait of 3 s and the log of that step saved.
+
+Step 3, trial (not counted)
+  trial 1 Status: ok LaunchState: COLD TotalTime: 697
+  trial 2 Status: ok LaunchState: COLD TotalTime: 780
+
+Step 4, four series; each: install -r (Success), sync, a wait of 15 s, one start that is made and not counted ("first"), ten counted
+  before-1 first Status: ok LaunchState: COLD TotalTime: 782
+  before-1 1 Status: ok LaunchState: COLD TotalTime: 707
+  before-1 2 Status: ok LaunchState: COLD TotalTime: 715
+  before-1 3 Status: ok LaunchState: COLD TotalTime: 697
+  before-1 4 Status: ok LaunchState: COLD TotalTime: 841
+  before-1 5 Status: ok LaunchState: COLD TotalTime: 713
+  before-1 6 Status: ok LaunchState: COLD TotalTime: 923
+  before-1 7 Status: ok LaunchState: COLD TotalTime: 704
+  before-1 8 Status: ok LaunchState: COLD TotalTime: 777
+  before-1 9 Status: ok LaunchState: COLD TotalTime: 750
+  before-1 10 Status: ok LaunchState: COLD TotalTime: 853
+  after-1 first Status: ok LaunchState: COLD TotalTime: 807
+  after-1 1 Status: ok LaunchState: COLD TotalTime: 743
+  after-1 2 Status: ok LaunchState: COLD TotalTime: 733
+  after-1 3 Status: ok LaunchState: COLD TotalTime: 811
+  after-1 4 Status: ok LaunchState: COLD TotalTime: 764
+  after-1 5 Status: ok LaunchState: COLD TotalTime: 712
+  after-1 6 Status: ok LaunchState: COLD TotalTime: 715
+  after-1 7 Status: ok LaunchState: COLD TotalTime: 673
+  after-1 8 Status: ok LaunchState: COLD TotalTime: 721
+  after-1 9 Status: ok LaunchState: COLD TotalTime: 1417
+  after-1 10 Status: ok LaunchState: COLD TotalTime: 796
+  before-2 first Status: ok LaunchState: COLD TotalTime: 710
+  before-2 1 Status: ok LaunchState: COLD TotalTime: 799
+  before-2 2 Status: ok LaunchState: COLD TotalTime: 740
+  before-2 3 Status: ok LaunchState: COLD TotalTime: 728
+  before-2 4 Status: ok LaunchState: COLD TotalTime: 728
+  before-2 5 Status: ok LaunchState: COLD TotalTime: 814
+  before-2 6 Status: ok LaunchState: COLD TotalTime: 843
+  before-2 7 Status: ok LaunchState: COLD TotalTime: 812
+  before-2 8 Status: ok LaunchState: COLD TotalTime: 742
+  before-2 9 Status: ok LaunchState: COLD TotalTime: 769
+  before-2 10 Status: ok LaunchState: COLD TotalTime: 821
+  after-2 first Status: ok LaunchState: COLD TotalTime: 758
+  after-2 1 Status: ok LaunchState: COLD TotalTime: 746
+  after-2 2 Status: ok LaunchState: COLD TotalTime: 759
+  after-2 3 Status: ok LaunchState: COLD TotalTime: 703
+  after-2 4 Status: ok LaunchState: COLD TotalTime: 678
+  after-2 5 Status: ok LaunchState: COLD TotalTime: 722
+  after-2 6 Status: ok LaunchState: COLD TotalTime: 732
+  after-2 7 Status: ok LaunchState: COLD TotalTime: 802
+  after-2 8 Status: ok LaunchState: COLD TotalTime: 785
+  after-2 9 Status: ok LaunchState: COLD TotalTime: 902
+  after-2 10 Status: ok LaunchState: COLD TotalTime: 781
+
+Summary (milliseconds, TotalTime of `am start -W`)
+  before-1 n=10 median 732.5 low 697 high 923
+  after-1  n=10 median 738.0 low 673 high 1417
+  before-2 n=10 median 784.0 low 728 high 843
+  after-2  n=10 median 752.5 low 678 high 902
+  medians of the same build differ by up to 51.5 ; after minus before -13.0 ; not distinguishable
+  No start had to be replaced; all 44 were cold.
+
+Step 5, the log of every step (saved per installation and per start; a line counts only with its mark)
+  captures=48 unmarked=0 errors=0
+  (errors: a crash, a Hilt or dagger line, an illegal-argument or illegal-state exception, a security exception, a
+   foreground-service exception in the app's own lines; and, added after the code review's W-3, "Could not create Worker" or
+   "Could not instantiate" in any line: worker=0 in all 48)
+  StrictMode notices per series, a number only (plan, SC-4): before-1 66, after-1 66, before-2 66, after-2 66
+  before-1-install mark=1 app-lines=27 crash=0 hilt=0 illegal=0 security=0 fgs=0 worker=0 strictmode=0
+  before-1-first mark=1 app-lines=625 crash=0 hilt=0 illegal=0 security=0 fgs=0 worker=0 strictmode=6
+  before-1-1 mark=1 app-lines=625 crash=0 hilt=0 illegal=0 security=0 fgs=0 worker=0 strictmode=6
+  before-1-2 mark=1 app-lines=625 crash=0 hilt=0 illegal=0 security=0 fgs=0 worker=0 strictmode=6
+  before-1-3 mark=1 app-lines=626 crash=0 hilt=0 illegal=0 security=0 fgs=0 worker=0 strictmode=6
+  before-1-4 mark=1 app-lines=625 crash=0 hilt=0 illegal=0 security=0 fgs=0 worker=0 strictmode=6
+  before-1-5 mark=1 app-lines=625 crash=0 hilt=0 illegal=0 security=0 fgs=0 worker=0 strictmode=6
+  before-1-6 mark=1 app-lines=625 crash=0 hilt=0 illegal=0 security=0 fgs=0 worker=0 strictmode=6
+  before-1-7 mark=1 app-lines=626 crash=0 hilt=0 illegal=0 security=0 fgs=0 worker=0 strictmode=6
+  before-1-8 mark=1 app-lines=625 crash=0 hilt=0 illegal=0 security=0 fgs=0 worker=0 strictmode=6
+  before-1-9 mark=1 app-lines=625 crash=0 hilt=0 illegal=0 security=0 fgs=0 worker=0 strictmode=6
+  before-1-10 mark=1 app-lines=625 crash=0 hilt=0 illegal=0 security=0 fgs=0 worker=0 strictmode=6
+  after-1-install mark=1 app-lines=26 crash=0 hilt=0 illegal=0 security=0 fgs=0 worker=0 strictmode=0
+  after-1-first mark=1 app-lines=626 crash=0 hilt=0 illegal=0 security=0 fgs=0 worker=0 strictmode=6
+  after-1-1 mark=1 app-lines=625 crash=0 hilt=0 illegal=0 security=0 fgs=0 worker=0 strictmode=6
+  after-1-2 mark=1 app-lines=625 crash=0 hilt=0 illegal=0 security=0 fgs=0 worker=0 strictmode=6
+  after-1-3 mark=1 app-lines=625 crash=0 hilt=0 illegal=0 security=0 fgs=0 worker=0 strictmode=6
+  after-1-4 mark=1 app-lines=626 crash=0 hilt=0 illegal=0 security=0 fgs=0 worker=0 strictmode=6
+  after-1-5 mark=1 app-lines=625 crash=0 hilt=0 illegal=0 security=0 fgs=0 worker=0 strictmode=6
+  after-1-6 mark=1 app-lines=625 crash=0 hilt=0 illegal=0 security=0 fgs=0 worker=0 strictmode=6
+  after-1-7 mark=1 app-lines=625 crash=0 hilt=0 illegal=0 security=0 fgs=0 worker=0 strictmode=6
+  after-1-8 mark=1 app-lines=626 crash=0 hilt=0 illegal=0 security=0 fgs=0 worker=0 strictmode=6
+  after-1-9 mark=1 app-lines=628 crash=0 hilt=0 illegal=0 security=0 fgs=0 worker=0 strictmode=6
+  after-1-10 mark=1 app-lines=625 crash=0 hilt=0 illegal=0 security=0 fgs=0 worker=0 strictmode=6
+  before-2-install mark=1 app-lines=26 crash=0 hilt=0 illegal=0 security=0 fgs=0 worker=0 strictmode=0
+  before-2-first mark=1 app-lines=626 crash=0 hilt=0 illegal=0 security=0 fgs=0 worker=0 strictmode=6
+  before-2-1 mark=1 app-lines=625 crash=0 hilt=0 illegal=0 security=0 fgs=0 worker=0 strictmode=6
+  before-2-2 mark=1 app-lines=625 crash=0 hilt=0 illegal=0 security=0 fgs=0 worker=0 strictmode=6
+  before-2-3 mark=1 app-lines=625 crash=0 hilt=0 illegal=0 security=0 fgs=0 worker=0 strictmode=6
+  before-2-4 mark=1 app-lines=625 crash=0 hilt=0 illegal=0 security=0 fgs=0 worker=0 strictmode=6
+  before-2-5 mark=1 app-lines=626 crash=0 hilt=0 illegal=0 security=0 fgs=0 worker=0 strictmode=6
+  before-2-6 mark=1 app-lines=625 crash=0 hilt=0 illegal=0 security=0 fgs=0 worker=0 strictmode=6
+  before-2-7 mark=1 app-lines=625 crash=0 hilt=0 illegal=0 security=0 fgs=0 worker=0 strictmode=6
+  before-2-8 mark=1 app-lines=625 crash=0 hilt=0 illegal=0 security=0 fgs=0 worker=0 strictmode=6
+  before-2-9 mark=1 app-lines=627 crash=0 hilt=0 illegal=0 security=0 fgs=0 worker=0 strictmode=6
+  before-2-10 mark=1 app-lines=625 crash=0 hilt=0 illegal=0 security=0 fgs=0 worker=0 strictmode=6
+  after-2-install mark=1 app-lines=26 crash=0 hilt=0 illegal=0 security=0 fgs=0 worker=0 strictmode=0
+  after-2-first mark=1 app-lines=625 crash=0 hilt=0 illegal=0 security=0 fgs=0 worker=0 strictmode=6
+  after-2-1 mark=1 app-lines=626 crash=0 hilt=0 illegal=0 security=0 fgs=0 worker=0 strictmode=6
+  after-2-2 mark=1 app-lines=625 crash=0 hilt=0 illegal=0 security=0 fgs=0 worker=0 strictmode=6
+  after-2-3 mark=1 app-lines=625 crash=0 hilt=0 illegal=0 security=0 fgs=0 worker=0 strictmode=6
+  after-2-4 mark=1 app-lines=625 crash=0 hilt=0 illegal=0 security=0 fgs=0 worker=0 strictmode=6
+  after-2-5 mark=1 app-lines=626 crash=0 hilt=0 illegal=0 security=0 fgs=0 worker=0 strictmode=6
+  after-2-6 mark=1 app-lines=625 crash=0 hilt=0 illegal=0 security=0 fgs=0 worker=0 strictmode=6
+  after-2-7 mark=1 app-lines=625 crash=0 hilt=0 illegal=0 security=0 fgs=0 worker=0 strictmode=6
+  after-2-8 mark=1 app-lines=625 crash=0 hilt=0 illegal=0 security=0 fgs=0 worker=0 strictmode=6
+  after-2-9 mark=1 app-lines=625 crash=0 hilt=0 illegal=0 security=0 fgs=0 worker=0 strictmode=6
+  after-2-10 mark=1 app-lines=626 crash=0 hilt=0 illegal=0 security=0 fgs=0 worker=0 strictmode=6
+
+Step 6, put back (the build of after-2, the changed one, is installed; D6=12-24 00:29:28)
+  tapped: Auto backup; tapped: Auto backup settings; tapped: 3rd party integration; BACK
+  third_party_integration=true  enable_auto_sync=true   -> the values of step 1; read back from the app's settings file
+  After 60 s: mark=1 crash=0; "BackupWorker.doWork: starting backup" 1; "Worker result SUCCESS" for the app 1;
+  "Could not create Worker" or "Could not instantiate" 0.
+  WorkManager's database: regular-nonterminal-periodic=1 content-trigger-nonterminal=1 incoming-nonterminal=0
+  -> WorkManager created a backup worker of the changed build through Hilt, and the worker returned success 71 ms after its
+     start (IC-2 at run time). The worker also returns success when there is nothing to back up, and this run was that short:
+     it shows that the worker was created and ran, not that anything was uploaded.
+
+Step 7
+  sync and a wait; the device shut down. The raw captures (48 logs, the database copies, the two APK copies) were deleted after
+  this record was written (security review, SR-2); starts and counts are in this file.
+
+What this step shows and what it does not
+  - Shown: both builds install over the configured app and start cold without a crash, a Hilt error or a worker that cannot be
+    created; in the changed build WorkManager creates a backup worker, which runs and returns success.
+  - The start times of the two builds are not distinguishable on this device: the difference between the builds (13 ms, the
+    changed one lower) is smaller than the difference between two series of the same build (up to 51.5 ms). No proof of a
+    difference in either direction, as the depth check expected.
+  - Not shown: anything about the release build (it is unsigned and was not installed; nobody has started it since this change).
+State left on the device: the changed debug build (SHA-256 d0200547...) installed; auto backup on; "3rd party integration" on;
+incoming schedule 1 min and regular schedule 2 h, both unchanged by this step.
+Log extract: AC9-log.txt (three line patterns only).
+
+Corrected 2026-12-24 after QA: the first wording said the changed build "runs a real regular backup"; the log shows a start and a
+success 71 ms later, which proves the worker's creation and run, not an upload.

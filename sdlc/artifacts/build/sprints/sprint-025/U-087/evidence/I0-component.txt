@@ -1,0 +1,12 @@
+debug lines=614 SwitchingProvider=0 DoubleCheck.provider=8 sha256=b3a885bdd5afbf24f56119df82608735eec08fd04c45da3748086daec97ede5d
+release lines=614 SwitchingProvider=0 DoubleCheck.provider=8 sha256=b3a885bdd5afbf24f56119df82608735eec08fd04c45da3748086daec97ede5d
+scoped bindBackupSchedulerProvider
+scoped bindRestoreCheckpointStoreProvider
+scoped bindSyncStateRepositoryProvider
+scoped provideActivityRetainedLifecycleProvider
+scoped provideAuthPreferencesProvider
+scoped providePreferencesProvider
+scoped provideSecretStoreProvider
+scoped workerEngineFactoryProvider
+answer=expected
+comp-exit=0
