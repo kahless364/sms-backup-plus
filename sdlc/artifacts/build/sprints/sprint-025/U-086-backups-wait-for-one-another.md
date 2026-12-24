@@ -351,6 +351,19 @@ Checked and unchanged (contract verification of U-084, re-check of A5, section 3
 3. **Another app can start a backup and cut it off by starting it again** (security review of U-084, S-5; BUG-032 item 2, BUG-035): through the main screen this also hits the owner's own manual backup. Waiting instead of replacing changes that: say how.
 4. **Start blobs after U-084:** `service/BackupWorker.kt` `30479589add1695a439adfcf3de5407beefe9b6f`, `service/RestoreWorker.kt` `f5b9c5e5c2a7f12dc30c51dba15560a86c653d09`.
 
+**Orchestrator note, 2026-12-24 (the product owner's decisions PO-N and PO-O; ruling 182; decision appendix, Record 77): this story's scope concerns are settled. Binding on the change record, the plan and the developer.**
+
+- **SC-1, decided by the product owner on 2026-12-24: option (a), "Waiting state".** While a manual backup waits its turn the screen shows the headline "Working", the details "Waiting for another backup to finish…", the button says "Stop" and cancels the waiting backup, and the Restore button is disabled. AC-8 stands as written.
+- **SC-7, decided by the product owner on 2026-12-24: option (a), "Leave it".** The notification of a waiting manual backup keeps "Backing up"; no second foreground request.
+- **SC-2 (ruling 182): reading 2.** An automatic run that is waiting for its turn has not begun: if auto backup is off when its turn comes, it ends with success without reading messages or connecting. The contract's Rule 4b gets the sentence of C-2 by the change record. The owner was told on 2026-12-24.
+- **SC-3 (ruling 182): option (a).** The second run waits (AC-1, AC-2). The stored-mark form is not built.
+- **SC-4 (ruling 182): option (b).** `SKIP` does not take the lock: it acts at once, as today, and story U-084 already handles a Skip beside a running backup. `SKIP` leaves the Terms and C-1 ("`SKIP` likewise" is added to Rule 9's last sentence), and AC-9 gets a Skip case. The owner was told on 2026-12-24.
+- **SC-5 (ruling 182): option (a).** Stops while a run waits count as attempts; stated as a limit (C-3).
+- **SC-6 (ruling 182): option (a).** A blocked upload holds the lock until its call returns; a known limit of this story. A time limit on writes in the mail transport would be a story of its own.
+- **The restore (the product owner, 2026-12-24, PO-P): "Later story: show and block".** This story stays as planned for backups only (bound decision B-4). A later story makes the screen show when any backup is running, automatic ones included, and stops a Restore from starting until it has finished. Recorded in BUG-032, item 4.
+- **Start (updated):** the commit that closes story U-087 or a documentation commit on it. Stories U-074, U-081, U-082, U-083 and U-084 are done; `service/BackupWorker.kt` is at U-084's end blob `30479589add1695a439adfcf3de5407beefe9b6f` and `service/RestoreWorker.kt` at `f5b9c5e5c2a7f12dc30c51dba15560a86c653d09`; 1017 tests. The contract CNTR-MODERNIZATION-004 is at version 5 **without** a list "Code not yet at v5" (story U-083's close removed it): the change record for version 6 writes the list anew for this story's item.
+- **After this story:** BUG-045 (the status line after a backup) is fixed next, by the owner's decision of 2026-12-24 (PO-Q); then story U-085.
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
 

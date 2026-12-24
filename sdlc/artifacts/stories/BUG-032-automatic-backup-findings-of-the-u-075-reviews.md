@@ -193,6 +193,8 @@ Not done. Items 1 to 4 are older than story U-075; they were carried over from t
 
 **Added by the orchestrator on 2026-12-24 (security review of story U-082, S-1; QA), to item 4:** since U-082 a backup whose look-back query got no answer takes no SMS, keeps the SMS watermark, uploads MMS and calls and ends without an error (ruling 92). On the screen that is "Done" and "There were no items to backup"; "last item backed up" can even move forward through MMS or calls. It repeats as long as the query fails. Nothing tells the owner. **BUG-045** (raised the same day, confirmed on a device) shows that today *every* successful backup ends on "There were no items to backup"; item 4 should not be planned without it, because the two cases cannot be told apart otherwise.
 
+**Added by the orchestrator on 2026-12-24 (the product owner's decision PO-P, decision appendix, Record 77), to item 4:** asked what should happen with a Restore beside a running backup that nothing on the screen shows, the owner chose **"Later story: show and block"**: story U-086 stays as planned (backups wait for one another; a restore neither waits nor is waited for), and a later story makes the screen show when any backup is running, automatic ones included, and stops a Restore from starting until it has finished. That story is to be written with item 4 (what the owner can see about automatic backups); BUG-045 (the status line after a backup) is fixed before it, right after U-086 (the owner's decision PO-Q).
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
 

@@ -132,6 +132,8 @@ The finished state is built from the `WorkInfo`'s state alone; the count the wor
 ## Implementation Notes
 <!-- Added by agents during build -->
 
+**The product owner's decision, 2026-12-24 (PO-Q; decision appendix, Record 77): "Right after U-086".** This record is fixed as a small change of its own in sprint 025, after story U-086 and before story U-085; it is placed by the next revision of the sprint plan.
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
 

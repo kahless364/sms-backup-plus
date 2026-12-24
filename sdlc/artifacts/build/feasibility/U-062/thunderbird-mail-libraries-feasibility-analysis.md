@@ -3474,3 +3474,22 @@ Recorder: Orchestrator.
 No ruling in this record.
 
 Recorder: Orchestrator.
+
+### Record 77 — 2026-12-24 (the product owner's decisions PO-N to PO-Q; ruling 182; story U-086 can be planned)
+
+**Asked and answered on 2026-12-24.** Story U-086 (backups wait for one another) could not be planned before two of its scope concerns were decided by the product owner; two related questions were put with them. The owner chose the recommended option in each.
+
+| Item | Question | The owner's decision |
+|---|---|---|
+| PO-N | What the main screen shows while a backup started from the Backup button waits its turn (U-086, SC-1) | **A waiting state:** headline "Working", details "Waiting for another backup to finish…", the button says "Stop" and cancels the waiting backup, the Restore button is disabled meanwhile |
+| PO-O | Whether the notification of that waiting backup says that it waits (U-086, SC-7) | **Leave it:** it keeps "Backing up" |
+| PO-P | What happens with a Restore beside a running backup, since an automatic backup that runs shows nothing on the screen (plan of U-084, SC-14) | **A later story, show and block:** U-086 stays as planned for backups only; a later story makes the screen show when any backup is running and stops a Restore from starting until it has finished |
+| PO-Q | When BUG-045 is fixed (after every successful backup the screen says "There were no items to backup") | **Right after U-086,** as a small fix of its own in this sprint |
+
+**Ruling 182 (orchestrator): U-086's other scope concerns, as the story recommends.** SC-2: an automatic run that is still waiting for its turn when auto backup is switched off has not begun, and ends at its turn without reading messages or connecting (the contract's Rule 4b gets a sentence for it). SC-3: the second run waits; the stored-mark form is not built. SC-4: Skip does not take the lock; it acts at once as today, because waiting would be a new way to miss an SMS. SC-5: stops while a run waits count as attempts, stated as a limit. SC-6: a blocked upload holds the lock until its call returns, a known limit. The owner was told of SC-2 and SC-4 with the questions.
+
+**What follows.** The change record that takes the scheduler contract to version 6 (a new Rule 9 on one backup at a time; the sentence for Rule 4b; the limit on attempts; "immediate" describes the enqueueing; one sentence in the broadcast contract; a list of open code for U-086's item, since U-083's close removed the old list). Then U-086's plan and gates. The sprint plan gets BUG-045 after U-086 with its next revision. PO-P's later story is noted in BUG-032, item 4.
+
+Ruling in this record: 182. Owner's decisions: PO-N, PO-O, PO-P, PO-Q.
+
+Recorder: Orchestrator.
