@@ -5,9 +5,9 @@ gate_id: "planning"
 checkpoint: "planning"
 verdict: "PASS"
 agent: "Solution Architect"
-timestamp: "2026-12-24T16:58:11Z"
+timestamp: "2026-12-24T18:26:56Z"
 iteration: 1
-amendment: "A1"
+amendment: "A2"
 base_commit: "f0c5c96a"   # HEAD when this plan was written; the start commit is read at I0
 contracts_verified:
   - "CNTR-MODERNIZATION-004 (v6)"
@@ -17,6 +17,33 @@ risks_identified: 10
 ---
 
 # Implementation Plan: U-086 — Backups Wait for One Another, So That Two Backups Never Read, Choose and Upload at the Same Time (BUG-032, item 2)
+
+## Amendment A2 (after the code review; one small session before the story closes)
+
+**Where the story stands.** Sessions 1 and 2 ended as planned at `e4200ee4`: the red run with its 21 failures, the suite with 1049 tests, 29 injections each detected with exactly its set, the end gate green. Code review and security review: PASS. The change is in the working tree, uncommitted, with all 14 files at the end blobs of A1. **No production line changes in this amendment.** Three test files and two tools do. The work is step I7.
+
+| Finding | Taken? | Place |
+|---------|--------|-------|
+| **Code review S-1:** a turn lost where a waiting run ends because auto backup is off passes every test | **Taken, both cures; both are sound** | |
+| (a) one more backup at the end | `switchedOffDuringTheWait_incoming…` and `…regular…` end with a manual backup that must be served, end with "success" and upload the SMS the skipped run left | F-3 |
+| (b) a passing test must not need the bench's help | `TurnBench.close()` throws "the turn was still taken after the test: a run has not given it back" when it had to take the turn away. It covers the 32 tests that use the bench: all 30 of `BackupsWaitTest`, the rewritten overlap test, the whole-way screen test. *Not hiding a failure:* in `BackupsWaitTest` a JUnit rule (`TestWatcher`) closes the bench: after a passed test the exception fails it, after a failed one it is dropped. The two others close it with `use`, which adds it to the test's own exception as a suppressed one | F-2, F-3 |
+| Its injection | **M-23:** the check moved into `take`, between `lock()` and the `try`, with a `return` there: the fault the reviewer named | I5, T-1 |
+| Added: **M-25** | Under M-23 cure (a) speaks first, so nothing would show cure (b) failing. M-25 (a run that had to wait does not give the turn back) leaves the turn taken at the end of 11 tests whose own assertions all pass; only (b) makes these fail | I5, T-1 |
+| **Code review C-1:** icon, colour, progress bar | **Taken for the icon and the bar.** Both can be read without production code: `currentIconKind` is package-private "to allow direct access from same-package unit tests", and `StatusPreferenceTest` reads it; the bar is a view of the bound row. **M-24** removes the waiting case from `setViewAttributes`. *The colour is not asserted:* the row is made without its XML attributes, so all four colours are 0 there. It is set in the same three lines as the icon. *The bar's assertion is a guard:* M-24 does not touch it, because `stateChanged` sets the bar afterwards | F-4 |
+| **Code review O-3:** after a failed test `close()` can take the turn from a slow run | (b) makes it neither better nor worse: after a failed test the clean-up is the same. After a *passed* test it is better, because it is no longer silent. **No line added:** `close()` first waits up to 10 s for each run's thread and only then 2 s for the lock, so a run beside the test has 12 s, not 2 s, before its turn is taken, and is waited for again afterwards. A run that needs longer than that is itself a finding. A stricter rule ("never while a run is alive") would leave the turn taken under M-13 and poison the tests that follow | F-2 |
+| **Code review O-6:** "6 to 12 s, start-up included" | Taken: the developer replaces the sentence | I7 step 6 |
+| Code review O-5 | The orchestrator's own note | - |
+| Coverage of package `preferences` | Taken: 481, or 476 when the five timing lines are missed. The fifth line is `Preferences.java:205` | I6 step 2, D5 |
+| C-2, O-1, O-2 | Not here: story U-085 | 10 |
+| Security review S-1 | Not here: BUG-049 | 10 |
+
+**Does a test that passes today leave the turn taken?** No, by reading all 32 and by the model: every run held at a gate is released and joined in the test's own body (`finish()` is asserted "success" or "cancelled"), every waiting run is awaited to its end, and the manual run of the whole-way test ends cancelled before the test does. So the suite stays green. **1049 stays 1049:** the additions stand inside existing tests.
+
+**Earlier injections.** By the model, with cure (b) in it, no set and no reason of M-1 to M-22 changes: wherever a turn stays taken (M-6, M-13) the test has failed already, and the rule drops the bench's own complaint. **M-6 and M-13 are run again all the same** (`M-6 a2`, `M-13 a2`): they are the two runs in which a failed test leaves the turn taken, so they show on the real JUnit and Robolectric that cure (b) does not hide or replace the original failure. The seven re-runs of U-082 and U-084 touch no changed file.
+
+**In numbers.** Tests 32 new, 1049 in all, as before. Injections 25 (22 + M-23, M-24, M-25). Gradle runs 41: 4, 30 and **7 in session 3** (the suite, five injection runs, the end gate).
+
+**Changed blobs** (A1 → A2): `BackupTurnFixtures.kt` `d3217d99…` → `b46ffae4…`; `BackupsWaitTest.kt` `97603d06…` → `f1c0d1a6…`; `WaitingBackupScreenTest.kt` `23b5cf27…` → `9e1f9900…`; T-1 `u086.py` `befcf07b…` → `68df69fc…`; T-2 `u086_inject.sh` `1814249b…` → `ea8b9739…`. T-3, the overlap test and the two other edited test classes are unchanged. Sessions 1 and 2 ran with the A1 forms; the texts below are the A2 forms. New injected states: M-23 `7ef11c72…`, `c2e78f8b…` (`BackupTurn.kt`, `BackupWorker.kt`), M-24 `0d701f1f…` (`StatusPreference.java`), M-25 `08bd4807…` (`BackupTurn.kt`); all others keep their blobs.
 
 ## Amendment A1 (after the plan gates; before the build)
 
@@ -53,9 +80,9 @@ risks_identified: 10
 
 **The change in short.** One lock for the whole process, a Kotlin `object` named `BackupTurn` around a `kotlinx.coroutines` `Mutex`. `BackupWorker.doWork()` takes it once, inside its `try`, around the work of an `INCOMING`, `REGULAR`, `BROADCAST_INTENT` or `MANUAL` run. A run that finds it taken is suspended, blocks no thread, and goes on in order of arrival. `SKIP` branches off before the lock; `RestoreWorker` never sees it. After a wait an automatic run reads the auto-backup setting again and ends with success if it is off. A manual run that has to wait publishes the progress state `WAITING_BACKUP`; the screen shows "Working", "Waiting for another backup to finish…", the button "Stop", and a disabled Restore button.
 
-**Size.** 12 production edits in seven files, one new production file (`BackupTurn.kt`), three new test files with **32 tests**, six edits in three existing test files (the story's five places). Of the 32 tests 20 fail first and 12 are guards. 22 injections and 7 re-runs of earlier stories' injections. **34 Gradle runs in two sessions** (4 and 30). 1017 tests at the start, **1049** at the end, 2 skipped.
+**Size.** 12 production edits in seven files, one new production file (`BackupTurn.kt`), three new test files with **32 tests**, six edits in three existing test files (the story's five places). Of the 32 tests 20 fail first and 12 are guards. 25 injections and 7 re-runs of earlier stories' injections; two of the 25 run twice (A2). **41 Gradle runs in three sessions** (4, 30 and 7). 1017 tests at the start, **1049** at the end, 2 skipped.
 
-**Planning state.** Everything was read at `f0c5c96a`. No Gradle run, no build, no test, no device. The changed and new files, the tests against the unchanged code, and all 29 injected states were compiled outside Gradle with the real libraries (S3 to S5). The order of the runs was tried in a small model with the real coroutine library and no class of the app (S6). **None of the 32 tests has run** (section 14).
+**Planning state.** Everything was read at `f0c5c96a`. No Gradle run, no build, no test, no device. The changed and new files, the tests against the unchanged code, and all injected states were compiled outside Gradle with the real libraries (S3 to S5). The order of the runs was tried in a small model with the real coroutine library and no class of the app (S6). When A1 was written none of the 32 tests had run; since then all have (A2). The changes of A2 have not.
 
 Short names, under `app/src/main/java/com/zegoggles/smssync/`: `BW` = `service/BackupWorker.kt`, `Turn` = `service/BackupTurn.kt`, `RW` = `service/RestoreWorker.kt`, `VM` = `activity/MainViewModel.kt`, `Row` = `activity/StatusPreference.java`. Test classes are under `app/src/test/java/com/zegoggles/smssync/service/` unless a path is given. D is the fixtures' base date.
 
@@ -94,7 +121,7 @@ Short names, under `app/src/main/java/com/zegoggles/smssync/`: `BW` = `service/B
 
 *A Hilt `@Singleton`, not chosen.* It would be a new constructor parameter. Without a default value it breaks the six factories in the tests and the two in `BW` (AC-10: "every other existing test passes unedited"). With one (`= BackupTurn()`) every place that forgets it gets a lock of its own, silently: that is injection M-3 as a production seam.
 
-**For tests:** no door in production. `TurnBench` reads the private field by reflection, only to wait until the lock is free at the start and to free it after a failed test. If the field is renamed, the bench fails at once.
+**For tests:** no door in production. `TurnBench` reads the private field by reflection, only to wait until the lock is free at the start, to free it after a failed test, and to fail a passed one that has left it taken (A2). If the field is renamed, the bench fails at once.
 
 `take` tries `tryLock()` first. If that fails it calls `ifBusy` (not suspending), then `lock()`. `work` is told whether the run had to wait. The turn is given back in a `finally`. Between a `lock()` that has returned and the `try` nothing can suspend or throw, so the lock cannot be lost there.
 
@@ -191,9 +218,9 @@ All texts are written by the tool from this file and checked by blob; nothing is
 | `OverlapT` | `app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsOverlapAndGuardsTest.kt` | 0 | `f8daee05a6c810675079bd6b21ce031eea6d758d` | `1ccf5ed053ad423137c37b0ec79db1b85028e417` |
 | `FaultsT` | `app/src/test/java/com/zegoggles/smssync/service/SmsProviderFaultsTest.kt` | 0 | `26b6707e2655d20225a06d69d5a4e0165f3804ce` | `279b0258ca455247bfe0f142a60abb6d34aa7749` |
 | `RecordT` | `app/src/test/java/com/zegoggles/smssync/service/SmsRecordOverlapTest.kt` | 0 | `9e40da701107f74b67330b289f2b4c557b7a35dc` | `0441b8f47735d0323819d5504be2720f80e2e7dc` |
-| F-2 (new) | `app/src/test/java/com/zegoggles/smssync/service/BackupTurnFixtures.kt` | 0 | - | `d3217d9941bb28a656105646127ffab8c72265b8` |
-| F-3 (new) | `app/src/test/java/com/zegoggles/smssync/service/BackupsWaitTest.kt` | 0 | - | `97603d061c7026ac12f192b5e0a2ccf00dff2f63` |
-| F-4 (new) | `app/src/test/java/com/zegoggles/smssync/activity/WaitingBackupScreenTest.kt` | 0 | - | `23b5cf2760747a9dc6d997c79ecef65e33adc7c1` |
+| F-2 (new) | `app/src/test/java/com/zegoggles/smssync/service/BackupTurnFixtures.kt` | 0 | - | `b46ffae48715df1666ee3fa08cd7a73bafe5aa18` |
+| F-3 (new) | `app/src/test/java/com/zegoggles/smssync/service/BackupsWaitTest.kt` | 0 | - | `f1c0d1a6ab2476a8d0b3b3e675c404b525f48ea8` |
+| F-4 (new) | `app/src/test/java/com/zegoggles/smssync/activity/WaitingBackupScreenTest.kt` | 0 | - | `9e1f99000ecbdbdae18ee3b42af4bb1b4c8ba30c` |
 | `BW` | `app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt` | 1 | `30479589add1695a439adfcf3de5407beefe9b6f` | `d01ac664b88b0eee86022141b7987d602d714a28` |
 | F-1 (new) | `app/src/main/java/com/zegoggles/smssync/service/BackupTurn.kt` | 1 | - | `0e892529f97c43bb685e2ce7cbae4dd2377151d4` |
 | `Enum` | `app/src/main/java/com/zegoggles/smssync/service/state/SmsSyncState.java` | 2 | `0c9a5d7c6a2c3c09c224932026e0b252b3101d0f` | `cdcfc087b4eb1311e1e58633e50da096ff63ea08` |
@@ -785,7 +812,8 @@ import kotlinx.coroutines.withTimeoutOrNull
  *
  * Every wait has a limit of TURN_LIMIT_MS, so a run that waits for ever fails its test by name. What
  * stands inside [bounded] ends after six times that; thread waits outside it have the limit only.
- * [TurnBench.close] ends what is left and gives the turn back for the tests that follow.
+ * [TurnBench.close] ends what is left and gives the turn back for the tests that follow. If it had to
+ * take the turn away, a run has lost it: then it throws, so that a test that had passed fails.
  */
 
 internal const val TURN_LIMIT_MS = 10_000L
@@ -951,17 +979,26 @@ internal class TurnBench(private val harness: LateSmsHarness) : AutoCloseable {
         return backup to gate
     }
 
+    /**
+     * Called after every test that uses the bench. Throws when the turn was still taken. A test that has
+     * failed already keeps its own failure: `use` adds this one to it, the rule of BackupsWaitTest drops it.
+     */
     override fun close() {
         gates.forEach { it.open() }
         runs.forEach { it.finish() }
         // After a failed test the turn can still be taken. A run that was just served has it rightfully and
         // gives it back by itself, so each round waits for that first; only what is then left is taken away.
         val mutex = mutex() ?: return
+        var takenAway = false
         repeat(5) {
             for (look in 1..200) if (mutex.isLocked) Thread.sleep(10)
-            if (mutex.isLocked) runCatching { mutex.unlock() }
+            if (mutex.isLocked) {
+                takenAway = true
+                runCatching { mutex.unlock() }
+            }
         }
         runs.forEach { it.finish() }
+        check(!takenAway) { "the turn was still taken after the test: a run has not given it back" }
     }
 
     /** The lock itself, by reflection, so that production has no door for tests. Null before the change. */
@@ -1031,9 +1068,11 @@ import com.zegoggles.smssync.service.TurnBackup.Companion.FOREGROUND
 import com.zegoggles.smssync.service.TurnBackup.Companion.WAITING
 import java.util.concurrent.CopyOnWriteArrayList
 import kotlinx.coroutines.CoroutineScope
-import org.junit.After
 import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
+import org.junit.rules.TestWatcher
+import org.junit.runner.Description
 import org.junit.runner.RunWith
 import org.mockito.Mockito
 import org.robolectric.RobolectricTestRunner
@@ -1062,8 +1101,14 @@ class BackupsWaitTest {
         bench = TurnBench(h)
     }
 
-    @After
-    fun tearDown() = bench.close()
+    /** Every test here ends with this check: no run has kept the turn. It fails only a test that had passed. */
+    @get:Rule
+    val everyRunGivesTheTurnBack: TestWatcher = object : TestWatcher() {
+        override fun succeeded(description: Description) = bench.close()
+        override fun failed(e: Throwable, description: Description) {
+            if (::bench.isInitialized) runCatching { bench.close() }
+        }
+    }
 
     // ---- AC-1: one at a time -------------------------------------------------------------------------
 
@@ -1337,10 +1382,11 @@ class BackupsWaitTest {
         val old = sms(0)
         val (busy, gate) = bench.heldInItsUpload(BROADCAST_INTENT)
         val waiting = TurnBackup(h, type)
+        var new = 0L
         bounded {
             arriveAndWait(waiting)
             setAutoBackup(false)
-            sms(1)
+            new = sms(1)
             gate.open()
             assertWithMessage("end of the busy backup").that(busy.finish()).isEqualTo("success")
             val before = storedProgress()
@@ -1352,6 +1398,10 @@ class BackupsWaitTest {
         assertWithMessage("transports it created").that(waiting.transportsCreated).isEqualTo(0)
         assertWithMessage("lines that say why it ended").that(skippedLines()).hasSize(1)
         assertWithMessage("uploads of the busy backup").that(busy.uploads).containsExactly(old)
+        // It ended early while it had the turn, and has given it back: the next backup is served.
+        val next = TurnBackup(h, MANUAL)
+        bounded { assertRunsNow("a backup after one that ended at its turn", next, "success") }
+        assertWithMessage("uploads of the next backup").that(next.uploads).containsExactly(new)
     }
 
     /** Rule 4b asks for the setting when the turn comes, not for what it was in between. */
@@ -1594,6 +1644,7 @@ class BackupsWaitTest {
         bounded {
             arrive(backup)
             end = backup.awaitEnd()
+            backup.run.job.cancel() // only a run that still waits is left here; the caller's assertion then speaks
         }
         return end
     }
@@ -1672,6 +1723,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.widget.Button
 import android.widget.FrameLayout
+import android.widget.ProgressBar
 import android.widget.TextView
 import androidx.preference.PreferenceManager
 import androidx.preference.PreferenceViewHolder
@@ -1837,8 +1889,14 @@ class WaitingBackupScreenTest {
 
     private fun state(): String = repository.state.value.state.name
 
-    private fun assertShowsTheWait() = assertWithMessage("the row while the backup waits").that(shown())
-        .containsExactly("Working", WAITING_TEXT, "Stop", "enabled", "Restore disabled").inOrder()
+    private fun assertShowsTheWait() {
+        assertWithMessage("the row while the backup waits").that(shown())
+            .containsExactly("Working", WAITING_TEXT, "Stop", "enabled", "Restore disabled").inOrder()
+        // The colour is set beside the icon; without the row's own attributes every colour is 0 here.
+        val bar = view.findViewById<ProgressBar>(R.id.details_sync_progress)
+        assertWithMessage("icon and moving bar while the backup waits").that(listOf(row.currentIconKind.name, bar.isIndeterminate))
+            .containsExactly("SYNCING", true).inOrder()
+    }
 
     /** Headline, details, label and state of the backup button, state of the restore button. */
     private fun shown(): List<String> {
@@ -1903,7 +1961,7 @@ class WaitingBackupScreenTest {
 
 ### 3.3 Tools
 
-Blobs: T-1 `befcf07b2d38742fa8fc2fb06042e2a4e96440a8`, T-2 `1814249bd1e633f5d9e174025f7892edf672d9e4`, T-3 `d4f569844ab90ec12b5d62d1f62a80bb51389d11`. T-1 applies the parts, checks texts, applies an injection, compares failing sets with the reason of each failure, judges every other class that ran, and names the next injection. T-2 runs one injection: clean check, write-ahead entry with the expected set, one edit, one Gradle run, restore by copy, proof (sha256 of ten files and the exact porcelain lines), `- restored:` line, search for a refusal, comparison, `- verdict:` line. T-3 ends a test task after six minutes; it is given with `-I` to every test run, never to the gate, and changes no build file.
+Blobs: T-1 `68df69fc27d50a60ad2f36922d05e888d15999be`, T-2 `ea8b973955c67f1405ba4e79bc4b47a8d2027da2`, T-3 `d4f569844ab90ec12b5d62d1f62a80bb51389d11`. T-1 applies the parts, checks texts, applies an injection, compares failing sets with the reason of each failure, judges every other class that ran, and names the next injection. T-2 runs one injection: clean check, write-ahead entry with the expected set, one edit, one Gradle run, restore by copy, proof (sha256 of ten files and the exact porcelain lines), `- restored:` line, search for a refusal, comparison, `- verdict:` line. `renew` in T-1 and the argument `a2` of T-2 belong to A2. T-3 ends a test task after six minutes; it is given with `-I` to every test run, never to the gate, and changes no build file.
 
 #### T-1 `sdlc/artifacts/build/sprints/sprint-025/U-086/evidence/tools/u086.py`
 
@@ -1911,13 +1969,15 @@ Blobs: T-1 `befcf07b2d38742fa8fc2fb06042e2a4e96440a8`, T-2 `1814249bd1e633f5d9e1
 """U-086 tool. From the repository root, always: python -I -X utf8 u086.py <command> ...
   apply <plan.md> 0|1|2        part 0: the test files F-2 to F-4 and E-13 to E-18; part 1: F-1 and E-1 to E-4;
                                part 2: E-5 to E-12. All or none; a part only on the state before it
-  text <plan.md> start|red|part1|fixed   blobs, and every old text (before) or new text (after) exactly once
+  renew <plan.md>              Amendment A2: write F-2, F-3 and F-4 of the plan over their A1 forms; all or none
+  text <plan.md> start|red|part1|a1|fixed   blobs, and every old text (before) or new text (after) exactly once;
+                               a1: the end of sessions 1 and 2, that is "fixed" with the A1 forms of F-2 to F-4
   inject <id>                  apply one injection and compare the blobs; refuses unless the files are the fixed ones
   expect <id>                  print the expected failing set
   classes <run>                print the --tests arguments of RED or of an injection run
   check <run> <results>        failing set and reasons of RED, PART1, SUITE or an injection; every other class that ran
                                must have no failure; PART1 and SUITE: also the totals of the whole suite
-  next                         counts of the mutation log, and the next injection without the verdict "detected"
+  next                         counts of the mutation log, and the next run without the verdict "detected" (a re-run of A2 as "<id> a2")
 Exit 0 only when everything matches. Files keep their line endings. A failure is judged by the test's name and the
 message, never by the exception's class. SURVIVED: the run is sound, but a test that should have failed passed;
 DOES NOT MATCH: anything else, so the run shows nothing."""
@@ -1944,9 +2004,14 @@ FILES = {  # name in the edits -> (path, part, blob at the start, blob after its
 }
 NEW = {  # new file -> (part, blob)
     TURN: (1, '0e892529f97c43bb685e2ce7cbae4dd2377151d4'),
-    T + 'service/BackupTurnFixtures.kt': (0, 'd3217d9941bb28a656105646127ffab8c72265b8'),
-    T + 'service/BackupsWaitTest.kt': (0, '97603d061c7026ac12f192b5e0a2ccf00dff2f63'),
-    T + 'activity/WaitingBackupScreenTest.kt': (0, '23b5cf2760747a9dc6d997c79ecef65e33adc7c1'),
+    T + 'service/BackupTurnFixtures.kt': (0, 'b46ffae48715df1666ee3fa08cd7a73bafe5aa18'),
+    T + 'service/BackupsWaitTest.kt': (0, 'f1c0d1a6ab2476a8d0b3b3e675c404b525f48ea8'),
+    T + 'activity/WaitingBackupScreenTest.kt': (0, '9e1f99000ecbdbdae18ee3b42af4bb1b4c8ba30c'),
+}
+A1 = {  # the forms of F-2 to F-4 that sessions 1 and 2 ran with
+    T + 'service/BackupTurnFixtures.kt': 'd3217d9941bb28a656105646127ffab8c72265b8',
+    T + 'service/BackupsWaitTest.kt': '97603d061c7026ac12f192b5e0a2ccf00dff2f63',
+    T + 'activity/WaitingBackupScreenTest.kt': '23b5cf2760747a9dc6d997c79ecef65e33adc7c1',
 }
 KEPT = {  # not edited by this story: what it relies on, and what an injection changes
     RW: 'f5b9c5e5c2a7f12dc30c51dba15560a86c653d09', FE: 'a48a5138f3e26e44398e86c53e6480af7fbf8372',
@@ -1958,7 +2023,7 @@ KEPT = {  # not edited by this story: what it relies on, and what an injection c
     T + 'service/SmsBinaryColumnFixtures.kt': 'a9c0c6285883d30a8ae4c8f24753bf7dea496225',
 }
 EDITS = [f'E-{i}' for i in range(1, 19)]
-STATE = {'start': -1, 'red': 0, 'part1': 1, 'fixed': 2}
+STATE = {'start': -1, 'red': 0, 'part1': 1, 'a1': 2, 'fixed': 2}
 
 BRANCH = '            if (backupType == BackupType.SKIP) {\n                backUp(backupType)\n'
 TAKE = '                BackupTurn.take(ifBusy = { announceWait(backupType) }) { waited -> backUpAtItsTurn(backupType, waited) }\n'
@@ -1990,7 +2055,7 @@ OUTSIDE = '''    /** Injection M-7: the wait stands outside the try. */
 ENTRIES = '            final Set<String> record = run.entries();\n'
 TELL = '        for (SmsSelection selection : SMS_SELECTIONS) {\n            selection.entries.addAll(record);\n        }\n'
 PRUNE = '        SmsBackupWindow.prune(record, watermark);\n'
-# id -> [(file, old, new), ...] in the order of the runs. M-1 to M-15 are the story's, M-16 to M-22 this plan's;
+# id -> [(file, old, new), ...] in the order of the runs. M-1 to M-15 are the story's, M-16 to M-25 this plan's;
 # M-F6 is U-082's and the M-G are U-084's: those the rewritten tests detect, word for word.
 INJ = {
     'M-1': [(BW, BRANCH, BRANCH.replace('backupType == BackupType.SKIP', 'true'))],
@@ -2026,6 +2091,12 @@ INJ = {
 
 ''' + ANNOUNCE + '        androidx.preference.PreferenceManager.getDefaultSharedPreferences(applicationContext).registerOnSharedPreferenceChangeListener(watcher)\n'),
              (BW, LATER, LATER + '        if (waited && offSeen && (backupType == BackupType.INCOMING || backupType == BackupType.REGULAR)) return Result.success()\n')],
+    'M-23': [(TURN, 'ifBusy: () -> Unit, work', 'ifBusy: () -> Unit, endsAtItsTurn: () -> T? = { null }, work'),
+             (TURN, LOCK, LOCK + '            endsAtItsTurn()?.let { return it }\n'),
+             (BW, LATER, ''),
+             (BW, TAKE, TAKE.replace(') { waited', ', endsAtItsTurn = { if (endsBecauseAutoBackupIsOff(backupType)) Result.success() else null }) { waited'))],
+    'M-24': [(ROW, '            case WAITING_BACKUP:\n            case BACKUP:\n', '            case BACKUP:\n')],
+    'M-25': [(TURN, '            mutex.unlock()\n', '            if (!waited) mutex.unlock()\n')],
     'M-F6': [(PR, 'return !hasSmsBackupRecordMarker() && seedSmsBackupRecord(entries);', 'return seedSmsBackupRecord(entries);')],
     'M-G11': [(FE, 'SmsBackupWindow.countAbove(run.entries(), watermark) > 0', 'SmsBackupWindow.countAbove(before, watermark) > 0')],
     'M-G12': [(PR, TELL + PRUNE, PRUNE + TELL)],
@@ -2035,13 +2106,15 @@ INJ = {
     'M-G7': [(FE, 'queryBuilder.getQueryForSMS(group, watermark, recordedAbove ? -1 : remaining)',
               'queryBuilder.getQueryForSMS(group, watermark, max > 0 ? remaining + SmsBackupWindow.countAbove(before, watermark) : max)')],
 }
+RERUN_A2 = ('M-6', 'M-13')   # run again with the A2 forms of the tests
 INJ_BLOBS = {
     'M-1': ('54fcf6def5ff',), 'M-3': ('d2188cc2a7f1',), 'M-2': ('b8d26e463ea5',), 'M-6': ('ab5bc6de2082',), 'M-13': ('a68f44bad0a7',),
     'M-7': ('fdda9065067a',), 'M-8': ('a02f0bbc6396',), 'M-9': ('7af1ba986948',), 'M-10': ('bbc35207a426',), 'M-11': ('a4367aacc5ca',),
     'M-12': ('2a840ade65de',), 'M-15': ('03f34ee58b52',), 'M-14': ('d806618a5219',), 'M-4': ('17fa63dda4f4',), 'M-5': ('6b382eacbfff',),
     'M-16': ('ebf7941a8011',), 'M-17': ('5c66476e1ebf', '14e8a11804b8'), 'M-18': ('25da8cbb05d6',), 'M-19': ('e36a11bde85d',),
-    'M-20': ('5d6cc5db3d52',), 'M-21': ('8b6c57c19909',), 'M-22': ('4b2b7f893928',), 'M-F6': ('7b179897963c',), 'M-G11': ('f627baacc3e1',),
-    'M-G12': ('a018bcf5cf27',), 'M-G14': ('6459f013cdd0',), 'M-G3': ('3643b97a79dd',), 'M-G4': ('876611a88cf9',), 'M-G7': ('0523b050bbf1',),
+    'M-20': ('5d6cc5db3d52',), 'M-21': ('8b6c57c19909',), 'M-22': ('4b2b7f893928',), 'M-23': ('7ef11c723c93', 'c2e78f8bbeed'),
+    'M-24': ('0d701f1f4533',), 'M-25': ('08bd480771e8',), 'M-F6': ('7b179897963c',), 'M-G11': ('f627baacc3e1',), 'M-G12': ('a018bcf5cf27',),
+    'M-G14': ('6459f013cdd0',), 'M-G3': ('3643b97a79dd',), 'M-G4': ('876611a88cf9',), 'M-G7': ('0523b050bbf1',),
 }
 
 WAIT, SCREEN = P + 'service.BackupsWaitTest', P + 'activity.WaitingBackupScreenTest'
@@ -2070,7 +2143,9 @@ BUSY, STATES, UPLOADS = 'backup beside a busy one', 'states of a second start', 
 SCREENSTATE = 'state of the screen while the backup waits'
 # what the message of a failure must contain, so that a test does not fail for another reason:
 # a text; a tuple: all of them; a list: one of them (where the moment decides which assertion is met first)
-ANYSCREEN = [SCREENSTATE, 'the row while the backup waits', 'state of the screen after the button', '"run cancelled" lines', 'transports the manual backup created']
+ICON, TAKEN = 'icon and moving bar while the backup waits', 'the turn was still taken after the test'
+ATITSTURN = ('end of a backup after one that ended at its turn', 'no result')
+ANYSCREEN = [SCREENSTATE, ICON, 'the row while the backup waits', 'state of the screen after the button', '"run cancelled" lines', 'transports the manual backup created']
 ENDED = {WAIT: {**dict.fromkeys(WAITERS, (BUSY, 'has ended')), T1: UPLOADS, STALE: STATES}, SCREEN: {WHOLEWAY: SCREENSTATE}}
 def beside(end, before, t1):
     return {WAIT: {**dict.fromkeys(WAITERS, (BUSY, 'has ended: ' + end)), BEFORE: before, T1: t1}, SCREEN: {WHOLEWAY: ANYSCREEN}}
@@ -2099,6 +2174,12 @@ WHY = {
     'M-18': {WAIT: {OFFSTART: ('a INCOMING backup that starts with auto backup off', 'waits')}},
     'M-19': {WAIT: dict.fromkeys((NEVERIN, NEVERREG), 'uploads with the schedule at Never')},
     'M-22': {WAIT: {ONAGAIN: 'uploads with auto backup on again'}},
+    'M-23': {WAIT: dict.fromkeys((OFFIN, OFFREG), ATITSTURN)},
+    'M-24': {SCREEN: dict.fromkeys((ROWTEST, WHOLEWAY), ICON)},
+    'M-25': {WAIT: {**dict.fromkeys((ONE, TWO, THREE, BEFORE, DURING, INSIDE, ONAGAIN, CANCEL, SERVED, REPLACED, SHOWN), TAKEN),
+                    **dict.fromkeys((OFFIN, OFFREG), ATITSTURN), T1: ('end of the third backup', 'no result'), ORDER: ('end of the REGULAR backup', 'no result'),
+                    PLACE: ('end of the INCOMING backup', 'no result'), OFFMAN: ('end of the MANUAL backup', 'no result'), FOUR: ('end of the backup that works', 'no result')},
+             OVERLAP: {TWOPLACES: ('end of the third backup', 'no result')}},
     'M-20': {SCREEN: dict.fromkeys((ROWTEST, WHOLEWAY), 'the row while the backup waits')},
     'M-21': {SCREEN: {ROWTEST: 'counts as running', WHOLEWAY: 'state of the screen after the button'}},
     'M-F6': {FAULTS: {'overlappingUpgradeSeeding_lateSmsUploaded': 'missing (1)'}},
@@ -2124,7 +2205,7 @@ def ran(run):
         return list(SIZE)
     if run == 'M-F6':
         return [FAULTS]
-    return [RECORD] if run.startswith('M-G') else [WAIT, SCREEN] + ([OVERLAP] if run == 'M-1' else [])
+    return [RECORD] if run.startswith('M-G') else [WAIT, SCREEN] + ([OVERLAP] if run in ('M-1', 'M-25') else [])
 
 
 def load(path):
@@ -2194,6 +2275,14 @@ def apply(plan, part):
     return write(done)
 
 
+def renew(plan):
+    texts = new_files(plan)
+    for path, want in A1.items():
+        if blob(load(path)[0]) != want:
+            sys.exit(f'BAD {path} is not its A1 form; nothing written')
+    return write([(path, texts[path], load(path)[1], NEW[path][1]) for path in A1])
+
+
 def text(plan, mode):
     bad = 0
 
@@ -2206,13 +2295,14 @@ def text(plan, mode):
         want, got = end if STATE[mode] >= part else start, blob(load(path)[0])
         say(got == want, f'blob={got} expected={want} {path}')
     for path, (part, want) in NEW.items():
+        want = A1.get(path, want) if mode == 'a1' else want
         want, got = want if STATE[mode] >= part else 'absent', blob(load(path)[0]) if os.path.isfile(path) else 'absent'
         say(got == want, f'blob={got} expected={want} {path}')
     for i, name, part, old, new in edits(plan):
         after = STATE[mode] >= int(part)
         n = load(FILES[name][0])[0].count(new if after else old)
         say(n == 1, f"{i} {'new' if after else 'old'} text found={n} {FILES[name][0]}")
-    if mode == 'fixed':
+    if mode in ('a1', 'fixed'):
         for i, pairs in INJ.items():
             for path, old, _ in pairs:
                 n = load(path)[0].count(old)
@@ -2306,14 +2396,15 @@ def following():
     print(f"applied={len(verdict)} restored={len(re.findall('^- restored: ', log, re.M))} detected={count('detected')} "
           f"survived={count('survived')} not-conclusive={count('not conclusive')} no-verdict={count('none')}")
     due = [i for i in INJ if 'detected' not in (verdict.get(i), verdict.get(i + '-r2'))]
-    print(f"next={due[0] if due else 'none: go to I6'}")
+    due += [i + ' a2' for i in RERUN_A2 if 'detected' not in (verdict.get(i + '-a2'), verdict.get(i + '-a2r2'))]
+    print(f"next={due[0] if due else 'none: go to the end gate'}")
     return True
 
 
 if __name__ == '__main__':
     a = sys.argv[1:]
     usage = {'apply': lambda: len(a) == 3 and a[2] in ('0', '1', '2'), 'text': lambda: len(a) == 3 and a[2] in STATE,
-             'inject': lambda: len(a) == 2 and a[1] in INJ, 'expect': lambda: len(a) == 2 and a[1] in WHY,
+             'renew': lambda: len(a) == 2, 'inject': lambda: len(a) == 2 and a[1] in INJ, 'expect': lambda: len(a) == 2 and a[1] in WHY,
              'classes': lambda: len(a) == 2 and a[1] in WHY, 'check': lambda: len(a) == 3 and a[1] in WHY, 'next': lambda: len(a) == 1}
     if not a or a[0] not in usage or not usage[a[0]]():
         sys.exit(__doc__)
@@ -2325,9 +2416,10 @@ if __name__ == '__main__':
 ```bash
 #!/usr/bin/env bash
 # U-086: one failure injection, start to end. From the repository root, one id per call:
-#   WORK=<work folder> bash sdlc/artifacts/build/sprints/sprint-025/U-086/evidence/tools/u086_inject.sh <id> [r2]
+#   WORK=<work folder> bash sdlc/artifacts/build/sprints/sprint-025/U-086/evidence/tools/u086_inject.sh <id> [r2|a2|a2r2]
 # Order: clean check, write-ahead entry, edit, one Gradle run, restore at once, proof, comparison, verdict.
 # "r2" after the id: the one repeat the decision table allows, as its own entry <id>-r2.
+# "a2" after the id: the run again that Amendment A2 plans, as <id>-a2; "a2r2" its one repeat.
 # "restore" as the only argument puts the fixed files back (after an interrupted call) and proves it.
 set -u
 unset MSYS_NO_PATHCONV
@@ -2361,7 +2453,7 @@ if [ "$id" = restore ]; then
   restore || stop "RESTORE FAILED: recovery note of the log"
   echo "restored"; exit 0
 fi
-case ${2:-} in ''|r2) ;; *) stop "the second argument can only be r2" ;; esac
+case ${2:-} in ''|r2|a2|a2r2) ;; *) stop "the second argument can only be r2, a2 or a2r2" ;; esac
 expected=$(python -I -X utf8 "$TOOL" expect "$id" 2>/dev/null) && tests=$(python -I -X utf8 "$TOOL" classes "$id" | tr -d '\r') || stop "unknown id; nothing done"
 [ "$applied" -eq "$restored" ] || stop "an entry is open ($applied applied, $restored restored)"
 ! grep -q "^### $run APPLYING " "$LOG" || stop "$run has an entry already; nothing done"
@@ -2521,7 +2613,7 @@ u86 next                                                                        
 ```
 **Hand-over point.** Session 1 ends here, always: the change in the working tree, the whole suite green, no injection applied, "Hand-over" written (11.1).
 
-### I5 — Injections (29 runs)
+### I5 — Injections (session 2: 29 runs; session 3: I7)
 
 **Resume check**, at the start of session 2 and of every later one (4.0 first):
 ```bash
@@ -2547,7 +2639,7 @@ Expected: `resume-ok` with two equal numbers, `mismatches=0`, the next id, nothi
 
 Then, one call per id: `WORK=$WORK bash $TL/u086_inject.sh M-1` and so on; **`u86 next` always names the next one.** Expected: an `ok` line for each changed file, `RESULT run=<id> … matches`, `written <n> lines`, `verdict: detected`, exit 0. Verdicts as in U-084: `detected`; `survived` (a finding about the tests: D10a); `not conclusive` (the run shows nothing: D10 to D12, D17).
 
-The order puts the strongest evidence first. Each run of M-1 to M-22 holds `BackupsWaitTest` (30) and `WaitingBackupScreenTest` (2); M-1 also `LateVisibleSmsOverlapAndGuardsTest` (6).
+The order puts the strongest evidence first. M-23 to M-25 belong to I7. Each run of M-1 to M-25 holds `BackupsWaitTest` (30) and `WaitingBackupScreenTest` (2); M-1 and M-25 also `LateVisibleSmsOverlapAndGuardsTest` (6).
 
 | Id | The one change (exact text: `INJ` in T-1) | Blob while applied | Failing | Failing set (exact; full names: `u86 expect <id>`) |
 |----|------------------------------------------|--------------------|---------|-----------------------------------------------|
@@ -2573,6 +2665,9 @@ The order puts the strongest evidence first. Each run of M-1 to M-22 holds `Back
 | M-20 | **added:** the row does not touch the buttons for a waiting backup | `5d6cc5db…` | 2 | `row_whileABackupWaits_thenAtIt…`, `manualBackupThatWaits_isShown…` |
 | M-21 | **added:** the state does not count as running | `8b6c57c1…` | 2 | `row_whileABackupWaits_thenAtIt…`, `manualBackupThatWaits_isShown…` |
 | M-22 | **added (A1):** a switch-off during the wait is remembered, also when auto backup is on again | `4b2b7f89…` | 1 | `switchedOffAndOnAgainDuringThe…` |
+| M-23 | **added (A2), I7:** the check after the wait stands between `lock()` and the `try`, with a `return` there | `7ef11c72…`, `c2e78f8b…` | 2 | `switchedOffDuringTheWait_incom…`, `switchedOffDuringTheWait_regul…` |
+| M-24 | **added (A2), I7:** no waiting case in `setViewAttributes` | `0d701f1f…` | 2 | `row_whileABackupWaits_thenAtIt…`, `manualBackupThatWaits_isShown…` |
+| M-25 | **added (A2), I7:** a run that had to wait does not give the turn back | `08bd4807…` | 19 | **the 16 tests in which a run waits** (`arriveAndWait`), `smsBeforeTheWait_uploadedByThe…`, `limitOne_secondBeginsBeforeThe…`, `overlap_secondBackupInsideTheF…` |
 | M-F6 | U-082: the marker is not looked for again | `7b179897…` | 1 | `overlappingUpgradeSeeding_late…` |
 | M-G11 | U-084: the look before the forward query left out | `f627baac…` | 4 | `restoredRowsAboveTheWatermark…`, `restoredRowPrunedAtOnce_newSms…`, `otherBackupsUploadAndPrune_new…`, `raiseDuringWindowQuery_smsAbov…` |
 | M-G12 | U-084: told after pruning | `a018bcf5…` | 3 | `upgradeSeeding_restorePrunesDu…`, `everyWayIntoTheRecord_isHeard`, `twoBackupsChooseAtOnce_bothHear` |
@@ -2593,6 +2688,9 @@ The order puts the strongest evidence first. Each run of M-1 to M-22 holds `Back
 | M-12 / M-15 | the two restore guards / the two Skip guards |
 | M-18 / M-19 | `autoBackupOff_startBeside…` / the two `…ScheduleNever…` |
 | M-22 | `switchedOffAndOnAgain…`, and nothing else: the only fault that breaks what it is there for |
+| M-23 | the last assertion of the two `switchedOffDuringTheWait_…EndsAtItsTurn` |
+| M-24 | the icon in both screen tests |
+| M-25 | the check of `TurnBench.close()` itself, in 11 tests in which nothing else fails |
 | M-20, M-21 | `row_whileABackupWaits_…` |
 
 **A hang under an injection is a failed test.** M-6, M-12, M-13, M-15 and M-17 make a run wait for ever. The test's `awaitEnd()` gives up after 10 s, the assertion names the run ("no result"), the test's coroutine is cancelled and with it the waiting run, and `TurnBench.close()` gives the turn back. What stands inside `bounded` ends after 60 s. In `refusedLogin_theSecondAttemptIsInsideTheTurn` under M-13 the run that hangs has a thread of its own: the test ends at "the run has not reached the gate", and `close()` lets that run finish.
@@ -2601,7 +2699,7 @@ The order puts the strongest evidence first. Each run of M-1 to M-22 holds `Back
 
 ### I6 — End (1 run)
 
-1. `u86 next`: `applied` and `restored` equal, 29 plus one for each `r2` entry; `detected=29`; `next=none: go to I6`. D8.
+1. `u86 next`: `applied` and `restored` equal, 29 plus one for each `r2` entry; `detected=29`; `next=none: go to the end gate`. D8.
 2. `gate I6-gate`; evidence as in I0 step 3 (`I6-…`); then `mkdir -p "$WORK/apk"; cp app/build/outputs/apk/debug/*.apk "$WORK/apk/end-app-debug.apk"; sha256sum "$WORK/apk/end-app-debug.apk"` (for section 9a). Expected `exit=0`, `refusal=none`, `files=106 tests=1049 failures=0 errors=0`, skipped not above `S0`. **Then, on the end gate's own results** (CR-020's close-out conditions ask for proof from the end gate):
 ```bash
 u86 check SUITE $R > "$L/I6-suite.log"; echo "cases-exit=$?" >> "$L/I6-suite.log"; san "$L/I6-suite.log" $E/I6-suite.txt; cat $E/I6-suite.txt
@@ -2613,7 +2711,7 @@ u86 check SUITE $R > "$L/I6-suite.log"; echo "cases-exit=$?" >> "$L/I6-suite.log
    | `BackupTurn`, `State`, `SmsSyncState` | 0 missed | yes, D5 |
    | `BackupWorker` | not more missed lines than at I0 | yes, D5 |
    | `RestoreWorker` | as at I0 | yes, D5 |
-   | package `preferences` | 476 or 471 of 574: the five timing-dependent lines of `CredentialMigrationGate` (BUG-039, item 3). No class of this story is in it | reported |
+   | package `preferences` | **481, or 476** of 574 when the five timing-dependent lines of `CredentialMigrationGate` are missed (BUG-039, item 3; corrected in A2). Five lines more than before the story: four of `DataTypePreferences.getMostRecentSyncedDate()`, which the bound status row reads, and `Preferences.java:205`, which `autoBackupOn_regularScheduleNever_backsUp` reads. So 476 no longer means "as before" | reported |
    | package `activity` | clearly above the 188 to 198 of 1008 of today, and a few lines more in total: the two screen tests bind the row and drive the observer. **How to tell it from the flicker:** the flicker is ten lines of `MainViewModel` and its collector (BUG-039, item 4); this story's gain stands in the row of `StatusPreference`, which does not flicker. The whole-way test waits for the collector, so those ten lines are probably covered in every run from now on; that is not claimed | reported; a figure below 188 is D5 |
    | package `service` | grows with `BackupTurn` and the fixtures (it counts test helpers in the package) | reported |
 3. Run, then `san "$L/I6-final.log" $E/I6-final-checks.txt; cat $E/I6-final-checks.txt`:
@@ -2634,7 +2732,63 @@ git grep --untracked -n "@Ignore" -- app/src/test | wc -l; git grep -n "@Ignore"
 4. Read the production diff for IC-1 and IC-4, and the contracts for IC-3 (section 12). Finish the implementation log: the 32 tests with label and criterion; the six edits in existing tests; the counts; **the section "Runtime Claims" from section 9**; for AC-12's device line: "**not run**", with the reason of section 9a.
 5. Hygiene, last: `grep -rnE '[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[A-Za-z]{2,}|Users[/\\]|AppData' $W/implementation-log.md $E --include='*.txt' --include='*.md'; echo "scan-exit=$?"` → `scan-exit=1`.
 
-**Gradle runs: 34.** Session 1: I0, I1, I2, I3 (4). Session 2: 29 injections and I6 (30). Repeats (`r2`) come on top.
+### I7 — Amendment A2 (session 3; 7 runs)
+
+The work folder is the one of sessions 1 and 2. No production file changes; the pristine copies stay valid.
+
+1. **Tools and start checks.** Write the three tools again with the block of I0 step 1; expected the three blobs of 3.3 (two are new) and `syntax-exit=0`. Then, with `resume` defined as in I5:
+```bash
+resume
+{ git rev-parse HEAD; git hash-object $W/plan.md; u86 text $W/plan.md a1; echo "text-exit=$?"; u86 next
+git status --porcelain --untracked-files=all -- app README.md; git log --oneline $START..HEAD -- app k9mail-vendored build.gradle settings.gradle gradle README.md; echo "commits-end"; ./gradlew --status; } > "$L/I7-start.log" 2>&1
+san "$L/I7-start.log" $E/I7-start.txt; cat $E/I7-start.txt
+```
+   Expected: `resume-ok applied=29 restored=29`; the plan's blob is the one the brief names; `RESULT mode=a1 mismatches=0` (the 14 files at the end blobs of A1), `text-exit=0`; `applied=29 restored=29 detected=29`, `next=M-23`; ten ` M`, four `??`; nothing between them and `commits-end`; no daemon `BUSY`. Rows D2, D3, D8, D13.
+2. **The edits.** `u86 renew $W/plan.md` → three `ok` lines; `u86 text $W/plan.md fixed | tail -n 1` → `RESULT mode=fixed mismatches=0`; `sha256sum -c --quiet "$WORK/pristine.sha256"; echo "sha-exit=$?"` → `sha-exit=0`: production is untouched (D4).
+3. **The whole suite on the unchanged production code (1 run).** `tests I7-suite`, expected `exit=0`; `judge SUITE I7-suite` → `ok  other classes=101 tests=972 failed=0 skipped=2`, `RESULT run=SUITE cases=77 failed=0 expected=0 matches`, `judged: OK (Gradle exit=0)`; `python -I -X utf8 $T/junit_totals.py $R >> $E/I7-suite.txt; tail -n 1 $E/I7-suite.txt` → `files=106 tests=1049 failures=0 errors=0 skipped=2`. **A test that passed before and fails now with "the turn was still taken after the test" is D21: a stop.** Everything else D7.
+4. **Injections (5 runs),** one call each, as `u86 next` names them:
+```bash
+WORK=$WORK bash $TL/u086_inject.sh M-23
+WORK=$WORK bash $TL/u086_inject.sh M-24
+WORK=$WORK bash $TL/u086_inject.sh M-25
+WORK=$WORK bash $TL/u086_inject.sh M-6 a2
+WORK=$WORK bash $TL/u086_inject.sh M-13 a2
+```
+   Expected each time `verdict: detected`, exit 0:
+
+   | Run | Failing | The reasons |
+   |-----|---------|-------------|
+   | M-23 | 2: `switchedOffDuringTheWait_incomingEndsAtItsTurn`, `…regularEndsAtItsTurn` | "end of a backup after one that ended at its turn", "no result" |
+   | M-24 | 2: both screen tests | "icon and moving bar while the backup waits" |
+   | M-25 | 19. **11 by the bench alone,** "the turn was still taken after the test": the three of AC-1, `smsBeforeTheWait_…`, `smsDuringTheWait_…`, `refusedLogin_theSecondAttempt…`, `switchedOffAndOnAgain…`, the two `waitingBackup_cancelled…`, `cancelledInsideAnUpload_…`, `manualThatWaits_…`. **8 where a later run gets no turn,** "no result": the two `…EndsAtItsTurn`, `limitOne_…`, `waitingBackups_workInOrder…`, `manualWhoseWait…`, `…broadcastAndManualBackUp`, `waitAtAttemptsFourAndTen_…`, the overlap test | as said |
+   | M-6 a2 | 3, as in session 2, **with the reasons of session 2** | the test's own failure, not the bench's |
+   | M-13 a2 | 2, the same | the same |
+
+   *How derived:* M-23, M-25, M-6 and M-13 by the model (S9), set and reason, compared with the tool by script; the two screen tests under M-23 and M-25 (they pass) by reading: their waiting run is cancelled and never has the turn. M-24 by reading: `setViewAttributes` falls into its `default` branch, which sets the idle icon; `stateChanged` and `backupStateChanged` then set texts, bar and buttons as before. No set is left open. A set that differs is D10a.
+   M-25 takes longer than the others: 10 s for each of the 8, 2 s for each of the 11, so about two minutes of waiting.
+   `u86 next` afterwards: `applied=34 restored=34 detected=34`, `next=none: go to the end gate`.
+5. **The end gate again (1 run).** `gate I7-gate`, expected `exit=0`, `refusal=none`; then
+```bash
+san "$L/I7-gate.log" $E/I7-gate.txt --grep "$GF"
+u86 check SUITE $R > "$L/I7-end-suite.log"; echo "cases-exit=$?" >> "$L/I7-end-suite.log"; san "$L/I7-end-suite.log" $E/I7-end-suite.txt; cat $E/I7-end-suite.txt
+python -I -X utf8 $T/junit_totals.py $R > $E/I7-junit-totals.txt; python -I -X utf8 $T/jacoco_pkgs.py $JX > $E/I7-jacoco-packages.txt; classes I7; cat $E/I7-junit-totals.txt
+{ u86 text $W/plan.md fixed; echo "text-exit=$?"; sha256sum -c --quiet "$WORK/pristine.sha256"; echo "sha-exit=$?"; u86 next
+git status --porcelain --untracked-files=all -- app README.md
+git diff --name-only $START -- build.gradle app/build.gradle k9mail-vendored settings.gradle gradle sdlc/artifacts/design sdlc/artifacts/requirements; echo "build-end"
+git diff --name-only $START -- $MS/scheduler $MS/service/RestoreWorker.kt $MS/worker; echo "ic2-end"
+git grep --untracked -h "@Test" -- 'app/src/test/**/*.java' 'app/src/test/**/*.kt' | grep -c "@Test"; git grep --untracked -n "BackupTurn" -- app/src/main; } > "$L/I7-final.log" 2>&1
+san "$L/I7-final.log" $E/I7-final-checks.txt; cat $E/I7-final-checks.txt
+```
+   Expected: `RESULT run=SUITE cases=77 failed=0 expected=0 matches`, `cases-exit=0`; `files=106 tests=1049 failures=0 errors=0 skipped=2`; `BackupTurn`, `State`, `SmsSyncState` 0 missed, `BackupWorker` 16, `RestoreWorker` 42 as at I6; `preferences` 481 or 476; `activity` not below I6 but for the flicker; `mismatches=0`, `sha-exit=0`; `applied=34 restored=34`; ten ` M`, four `??`; nothing before `build-end` and `ic2-end`; 1049; the two lines of `BackupTurn`. Rows D5, D8. The APK is not kept: production is unchanged, so the one of I6 stays the one of section 9a.
+6. **The log.** In `$W/implementation-log.md`:
+   - A section "Session 3 (Amendment A2)": the start checks, the three files and two tools with old and new blob, the suite, the five runs as further rows of the table of I5 (id, change, expected, observed, verdict, time), the end gate, the final checks. The section "Hand-over" and the front matter follow (41 Gradle runs: 4, 30, 7; `tests_added` stays 32).
+   - Replace `It is the first test of its JVM; it takes 6 to 12 s, start-up included, when nothing hangs` by `It is the first test of its JVM, so the JVM's start-up is in its time`. No time without evidence is put in its place.
+   - In "What Is Shown, and by What": the row of the two `switchedOffDuringTheWait_…` gets "a backup afterwards is served (M-23)"; the two screen rows get "the icon (M-24); the bar never seen failing; the colour not asserted"; and one sentence: "Since session 3 every test that uses the bench also asserts that no run has kept the turn; seen failing alone in 11 tests by M-25."
+   - In the row on package `preferences` and in note 1 on the plan: the fifth line is `Preferences.java:205` (code review, section 6).
+   - Claims C4, C8 and C11 follow section 9. The points only read do not change.
+7. Hygiene: the scan of I6 step 5 → `scan-exit=1`.
+
+**Gradle runs: 41.** Session 1: I0, I1, I2, I3 (4). Session 2: 29 injections and I6 (30). Session 3: I7 (7). Repeats (`r2`) come on top.
 
 ## 5. Tests
 
@@ -2667,7 +2821,7 @@ Label R = red at the start, G = guard. In `BackupsWaitTest`:
 | `waitingBackup_cancelled_endsAtOnce_theNextOneIsServed` | AC-5 (a) | R | nothing waits |
 | `waitingBackup_cancelledAsItsTurnComes_theNextOneIsServed` | AC-5 (a), P-1 | R | nothing waits |
 | `cancelledInsideAnUpload_theReplacementWaitsUntilItHasReturned` | AC-5 (b) | R | the replacement "has ended: success" |
-| `switchedOffDuringTheWait_incomingEndsAtItsTurn`, `…regularEndsAtItsTurn` | AC-6 | R | nothing waits |
+| `switchedOffDuringTheWait_incomingEndsAtItsTurn`, `…regularEndsAtItsTurn` | AC-6; the turn is given back on this early way out: the next backup is served (A2) | R | nothing waits |
 | `switchedOffAndOnAgainDuringTheWait_theRunWorks` | AC-6, Rule 4b: "if auto backup is off *then*" | R | nothing waits |
 | `switchedOffDuringTheWait_broadcastAndManualBackUp` | AC-6; also the limit, which is set during the wait and must be read at the turn | R | nothing waits |
 | `autoBackupOff_startBesideABusyBackup_endsWithoutWaiting` | AC-6, last sentence | G | |
@@ -2682,7 +2836,7 @@ In `WaitingBackupScreenTest` (a class of its own instead of additions to `MainVi
 
 | Test | Criterion | Label | Reason of the failure at the start |
 |------|-----------|-------|------------------------------------|
-| `row_whileABackupWaits_thenAtItsLogin_thenStopped` | AC-8 (b), (c), the row | R | there is no state `WAITING_BACKUP` |
+| `row_whileABackupWaits_thenAtItsLogin_thenStopped` | AC-8 (b), (c), the row; icon and bar (A2) | R | there is no state `WAITING_BACKUP` |
 | `manualBackupThatWaits_isShown_andStoppedFromTheScreen` | AC-8 (b), (c), the whole way | R | the state is `FINISHED_BACKUP`: the manual backup did not wait |
 
 **Two labels differ from the story's,** which calls its labels derived. AC-2 (a) is a guard in the story; the guard is there, and beside it the same case to the letter ("arrives … while a second one waits"), which cannot pass where nothing waits. AC-7 is a guard in the story; the test asserts that both runs wait before it looks at their results, so it is red. A guard would have to pass without a wait and could not show what AC-7 says (SC-1).
@@ -2690,6 +2844,8 @@ In `WaitingBackupScreenTest` (a class of its own instead of additions to `MainVi
 **T1 by hand (P-4), on U-084's end text.** The second run reads watermark D, marker and record under the record's lock. At its window query the first run stores a and the watermark D + 4 h, and the second run is told of a. It reads the raised watermark just before its forward query. An entry above D is known, so the query has no `LIMIT`; a is recorded; b's date is not *above* the raise, so it goes to "the others"; c is above it and takes the one place. c is uploaded, the watermark is D + 12 h, and b lies eight hours below it: out of reach. With the lock the second run reads D + 4 h; b lies in its look-back window and takes the place; the third run takes c. The first run is released by the second one's window query or by the test, whichever comes first, so the test works with and without the lock.
 
 **The six ways of AC-4** use the worker's own paths: a refused login stage (`MailException` at `checkSettings`, caught inside), an `IllegalStateException` from the upload (leaves the turn as an exception), a cancel between two uploads. A `MailException` from the transport's creation takes the same way out as the unexpected exception.
+
+**The end of every test (A2).** `TurnBench.close()` runs after each of the 32 tests that use it and throws if a run has kept the turn. So each of them also asserts, for its own path, that the turn was given back.
 
 **Toolchain.** `Mockito.spy` on `WorkerEngineFactory` and a mocked `TokenRefresher` are used as `LateVisibleSmsBackupTest` uses them. Binding the row to its layout is new in this project (no test does it yet): `PreferenceViewHolder.createInstanceForTests` is the library's own door for it.
 
@@ -2737,14 +2893,14 @@ No row allows a change to a test, a time limit or the production code.
 | D2 | `text start` reports a mismatch | Stop and report the whole output: the planner writes a re-anchoring amendment |
 | D3 | A Gradle daemon is `BUSY` | Start nothing and report. `IDLE` is not a build in progress |
 | D4 | A blob, or a check after `apply`, differs | Stop and report. The tool writes nothing when a text or file is not as expected |
-| D5 | A gate fails; failures above 0; `S0` above 2; another count than stated; more missed lines in a judged class; `activity` below 188 | Except in row D11: stop and report. No floor is lowered. The five lines of `CredentialMigrationGate` are known and no stop |
+| D5 | A gate fails; failures above 0; `S0` above 2; another count than stated; more missed lines in a judged class; `activity` below 188 | Except in row D11: stop and report. No floor is lowered. The five lines of `CredentialMigrationGate` are known and no stop: package `preferences` reads 481 or 476 from this story on; another figure is reported, not a stop |
 | D6 | The red run does not match: a red test passes, a guard fails, a reason differs | Except in row D11: stop and report. **This is the first run of all 32 tests on Robolectric.** Name the assertion that failed. Most likely to differ is `manualBackupThatWaits_…` (real WorkManager threads, the row's layout): a state `ERROR` instead of `FINISHED_BACKUP`, or an exception in `setUp`, is a fixture finding for the planner. If **only** `failed for another reason` lines appear and each printed failure states the reason of 5.2 in other words, record it and go on |
 | D7 | I2 or I3 does not match: `judged: NOT OK`, or another total | Except in rows D11 and D17: stop and report. **An existing test that fails or hangs is a stop for the orchestrator;** none is edited beyond the five places (ruling 173). A new test that was red for its reason at I1 and does not turn green is the same stop |
 | D8 | A final check, a hash or the porcelain differs | Stop; `restore` if an entry is open; a gate that ran on that tree is void; report |
 | D9 | A log without `exit=`; a killed process; a missing tool | With an open entry first `restore` (after `./gradlew --status` shows no `BUSY` daemon). Then stop and report. No rerun on a guess |
 | D10 | An injection ends `not conclusive`, or `STOP` is printed | If `RESTORE FAILED`: first `sha256sum -c $WORK/pristine.sha256`; if all files are right, only the log could not be written; otherwise the recovery note. Nothing else runs. Then, except in row D11, stop and report with the `BAD` and `FAIL` lines of `$E/mutations/<id>.txt` |
 | D10a | An injection ends `survived`, or its set differs | It is already restored. A finding about the tests: no repeat, no change to a test. Stop and report the injection and the tests; the planner amends |
-| D11 | The only extra failures are class-level ones with "Couldn't create lock file … `.robolectric-download-lock`" (rulings 118, 122) | Not conclusive; run the same step **once** more as its own run and entry (`… u086_inject.sh <id> r2`, or `tests <name>-r2` with `judge <RUN> <name>-r2`, or `gate <name>-r2` with its evidence under that name). A second occurrence on the same step: stop |
+| D11 | The only extra failures are class-level ones with "Couldn't create lock file … `.robolectric-download-lock`" (rulings 118, 122) | Not conclusive; run the same step **once** more as its own run and entry (`… u086_inject.sh <id> r2`, for a re-run of A2 `a2r2`, or `tests <name>-r2` with `judge <RUN> <name>-r2`, or `gate <name>-r2` with its evidence under that name). A second occurrence on the same step: stop |
 | D12 | Gradle downloads a dependency; a refusal | A download that verification accepts is no stop; a verification failure always is (ruling 81). **`refusal=YES`:** the session ends at once. No second run, no other mirror or proxy, never `--refresh-dependencies` or `--write-verification-metadata`. Report the matched lines |
 | D13 | A code or build commit after `START` | Stop and report. Commits of documents are no matter |
 | D14 | `sanitize.py` refuses, or the scan finds a line | Correct the input file's machine details and repeat; never edit a result by hand |
@@ -2753,6 +2909,7 @@ No row allows a change to a test, a time limit or the production code.
 | D17 | "Timeout has been exceeded", or a run that reaches the tool's 600000 ms | A test waits for ever. The run is not conclusive and is **not** repeated. Report which classes have no result file (`command ls $R` against the classes of the run). With an open entry the script has restored already |
 | D18 | A test reports "is suspended, but does not wait for its turn", "fixture: the run has not reached the gate", or "an earlier test has not given the turn back" | The order was not forced; nothing is shown. Stop and report, also when a second run would pass |
 | D19 | Gradle does not accept T-3 (an error that names `u086_limit.init.gradle`) | Stop and report. No run without the limit |
+| D21 | (A2) A test that passed in sessions 1 and 2 fails with "the turn was still taken after the test" on the unchanged production code, or a failed test's own reason is replaced by that text | **Stop and report the test.** Either a real leak or an error in the bench. Nothing is adjusted: not the bench, not the test, not the 2 s |
 | D20 | A test of the new classes fails once and passes on another run | Stop and report: every order is forced, so a flicker is a finding |
 
 ## 8. Risks
@@ -2765,7 +2922,7 @@ No row allows a change to a test, a time limit or the production code.
 | R4 | The whole-way screen test behaves otherwise on WorkManager's real threads | Medium / one stop | I1 shows it before any production edit; D6; the row test does not depend on it |
 | R5 | A hung test holds Gradle | Low / one run | 4.0: 10 s for each wait; 60 s for what stands inside `bounded`; six minutes for everything else. T-3 is no part of the repository's build afterwards |
 | R6 | An existing test starts a backup inside a backup and reading missed it | Low / one stop | 5.3; I2 runs the whole suite |
-| R7 | A test leaves the lock taken for later tests | Low / misleading failures | `TurnBench.close()`; the check at its start names the case |
+| R7 | A test leaves the lock taken for later tests | Low / misleading failures | `TurnBench.close()` frees it and, since A2, fails a passed test that left it taken; the check at the bench's start names the case |
 | R8 | An injection stays in the tree | Low / high | Write-ahead entry, `restore`, final hashes |
 | R9 | A manual backup keeps the foreground service while it waits and reaches Android's limit (limit 4) | Low / the backup is stopped | Accepted; story U-073 raises WorkManager. If Android ends the process for overrunning the foreground limit, the busy backup ends with it; what it had uploaded is stored |
 | R10 | The screen is closed while a manual backup waits: after reopening the row can say "waiting" for good, and "Stop" does nothing (2.4) | Low / the row is wrong until the process ends or something is started there | As today with `BACKUP`; the story's limit 5; handed to PO-P's story |
@@ -2779,14 +2936,14 @@ The framework's checklist asks for a probe, or a true reason, for every claim th
 | C1 | While one backup is held inside an upload, a second one of another type makes no provider query, creates no transport and makes no transport call; when the first has returned it runs and ends with its own result, and the SMS both could have chosen is uploaded once (three pairs of types) | the three tests of AC-1 | I1; M-1, M-2, M-3 |
 | C2 | The waiting backup finds what arrived before and during its wait; in case T1 with a limit of 1 no SMS is passed over | the three tests of AC-2 | I1 (two of them); M-4 |
 | C3 | Three waiting backups work one after the other in order of arrival; a manual one whose waiting state WorkManager has not stored yet keeps its place | the two tests of AC-3 and P-5 | I1; M-14, M-17 |
-| C4 | After a run that ended with success, with nothing to back up, with a retry, with a failure after an unexpected exception, or cancelled during an upload, the next backup works | the two `turnIsGivenBack_…` | M-6 (after the exception and after the cancel). **Limit:** the ways out by a normal return (success, nothing to back up, retry) are guards; no injection makes them fail |
+| C4 | After a run that ended with success, with nothing to back up, with a retry, with a failure after an unexpected exception, or cancelled during an upload, the next backup works | the two `turnIsGivenBack_…` | M-6 (after the exception and after the cancel). **Limit:** the ways out by a normal return (success, nothing to back up, retry) are guards in these two tests; no injection makes them fail. For a run that *waited*, M-25 shows the normal return failing (A2) |
 | C5 | A run whose login is refused with status 400 fetches and uploads again without waiting for itself, and the next backup works; while it is held in that second upload, another backup waits | the two `refusedLogin_…` | I1 (the second); M-13 (both); M-2 (the second: there the second attempt is outside the lock) |
 | C6 | A waiting backup that is cancelled ends as a cancellation while the busy one is still held, having read nothing (no provider query after the cancel either), with one line `run cancelled`; the next one waits on and is served. The same if it is cancelled when it has been given the turn and has not gone on yet | the two `waitingBackup_cancelled…` | I1; M-1, M-7 |
 | C7 | A backup that is cancelled inside a blocked upload keeps the turn until it has returned; its replacement then uploads what is left, not the SMS that was in flight | `cancelledInsideAnUpload_…` | I1; M-1, M-6 |
-| C8 | If auto backup is switched off during the wait, an `INCOMING` or `REGULAR` run ends at its turn with success and one line, having read and changed nothing; `BROADCAST_INTENT` and `MANUAL` back up. If it is on again when the turn comes, the run backs up. An automatic run that starts while it is off ends without waiting | the five tests of AC-6 | I1; M-8, M-9, M-18, M-22 |
+| C8 | If auto backup is switched off during the wait, an `INCOMING` or `REGULAR` run ends at its turn with success and one line, having read and changed nothing, and the next backup is served; `BROADCAST_INTENT` and `MANUAL` back up. If it is on again when the turn comes, the run backs up. An automatic run that starts while it is off ends without waiting | the five tests of AC-6 | I1; M-8, M-9, M-18, M-22; M-23 (the next backup is served after such an end; A2) |
 | C9 | Two runs that wait at attempts 4 and 10 return their own results: one gives up after its own failed login, the other backs up | `waitAtAttemptsFourAndTen_…` | I1; M-5 |
 | C10 | A manual backup asks for the foreground once, before it waits; publishes the waiting state only when it waits; and replaces it before its login, also an old one at a second start | the three `manual…` tests of AC-8 | I1; M-10, M-11, M-16 |
-| C11 | The screen shows the waiting state as decided; its button cancels the waiting backup and asks for no second one; the screen then says "Canceled" while the other backup is still held | the two screen tests | I1; M-10, M-20, M-21 |
+| C11 | The screen shows the waiting state as decided; its button cancels the waiting backup and asks for no second one; the screen then says "Canceled" while the other backup is still held | the two screen tests | I1; M-10, M-20, M-21; M-24 (the icon; the bar is a guard, the colour is not asserted; A2) |
 | C12 | A restore and a Skip end while a backup is held; a backup ends while a restore or a Skip is held | the four tests of AC-9 | M-12, M-15 |
 
 **What the lock removes** is claimed in the words of the story's table, kinds A to D and the double upload, and only so far as C1 and C2 show the mechanism. The figures (0 of 200,000 orders and so on) come from models outside the build and may be cited only as that.
@@ -2870,11 +3027,13 @@ Then CR-020's own script, mode `close`, as that record describes it. Z-2 only af
 | **REQ-MODERNIZATION-020** | Z-4 to Z-7 |
 | **The owner's text in story U-084** | "only cases beside a restore are left" becomes true in its sense, compared with the code before U-084. The advice to back up before a restore stays |
 
+**From the reviews, not taken here (A2).** To U-085: the older tests that run `doWork()` in a bare `runBlocking` have no time limit (C-2); comments and a test name that still speak of overlapping backups (O-1; O-2, in `BackupItemsFetcher.java` and `DataTypePreferences.java`). BUG-049: a hung network call keeps the turn until the process ends (security review, S-1).
+
 For the owner, in short: two backups never run at the same time any more; the second one waits and then runs. A backup started from the screen says so and can be stopped. A Restore still runs beside a backup (PO-P). If a connection hangs, later backups wait until it has given up.
 
 ## 11. Files, Sessions, Constraints
 
-**For the orchestrator's commit** (the developer commits nothing): the ten changed files and the four new ones of section 3; `$W/implementation-log.md`; `$E/tools/` (3); `$E/I0-{start,gate,junit-totals,jacoco-packages,classes}.txt`, `I1-red`, `I2-part1`, `I3-checks`, `I3-suite`, `I6-{gate,suite,junit-totals,jacoco-packages,classes,final-checks}`; `$ML`; `$E/mutations/` (29, plus one per repeat). Not in it: `sdlc/.skill-context.json` and what the hooks write, unless the orchestrator wants it.
+**For the orchestrator's commit** (the developer commits nothing): the ten changed files and the four new ones of section 3; `$W/implementation-log.md`; `$E/tools/` (3); `$E/I0-{start,gate,junit-totals,jacoco-packages,classes}.txt`, `I1-red`, `I2-part1`, `I3-checks`, `I3-suite`, `I6-{gate,suite,junit-totals,jacoco-packages,classes,final-checks}`; `$ML`; `$E/mutations/` (34, plus one per repeat); `$E/I7-{start,suite,gate,end-suite,junit-totals,jacoco-packages,classes,final-checks}.txt`. Not in it: `sdlc/.skill-context.json` and what the hooks write, unless the orchestrator wants it.
 
 **After the commit** (`END` = that commit; 4.0 first; orchestrator or QA):
 ```bash
@@ -2887,12 +3046,13 @@ git grep -n "BackupTurn" $END -- app/src/main                                   
 
 **For QA.** The story's table "Affected Code" does not name `README.md`, `WaitingBackupScreenTest.kt` or `BackupTurnFixtures.kt`. Ruling 184 covers the first two (SC-3, SC-5); the third is a test fixture. AC-12's command covers `app/src/main` only, so it lists none of them. Two comments in `AutoBackupOffRunTest` ("the setting is read once, at the start") stay; they are true for a run that does not wait. The overlap test keeps its name `…_atMostTwice_…` although it now asserts "once".
 
-### 11.1 Two developer sessions
+### 11.1 Three developer sessions
 
 | Session | Steps | Gradle runs | Ends with |
 |---------|-------|-------------|-----------|
 | **1** | I0 to I4 | 4 | the change in the tree, the whole suite green, the pristine copies and the mutation log's header made. It **always** ends there |
 | **2**, a fresh one | I5 and I6 | 30 | the end gate and the finished log |
+| **3** (A2), a fresh one | I7 | 7 | the end gate again and the additions to the log |
 
 A session that has to stop earlier (a stop row, or it knows part of its own work only from a summary) stops at a safe point: after I0, I1, I2, I3 or I4, or after a finished injection (its `- verdict:` line is written). **Never while Gradle runs, never between `APPLYING` and `- restored:`.** The best place to divide session 2 is after M-22: the seven re-runs and I6 are then a third session.
 
@@ -2906,7 +3066,10 @@ A session that has to stop earlier (a stop row, or it knows part of its own work
 | I1 | `u86 text $W/plan.md red \| tail -n 1` | `RESULT mode=red mismatches=0` | I2 |
 | I2 | `u86 text $W/plan.md part1 \| tail -n 1` | `RESULT mode=part1 mismatches=0` | I3 |
 | I3 | `u86 text $W/plan.md fixed \| tail -n 1`; `tail -n 1 $E/I3-suite.txt` | `RESULT mode=fixed mismatches=0`; the totals of I3 (without them the suite run of I3 is still to do) | I4 |
-| I4, or an injection | the resume check of I5 | `resume-ok` with equal numbers, `mismatches=0`, `next=<id>` | that id; at `next=none: go to I6` step I6 |
+| I4, or an injection | the resume check of I5 | `resume-ok` with equal numbers, `mismatches=0`, `next=<id>` | that id; at `next=none: go to the end gate` step I6 |
+
+| I7 step 1 or 2 | `u86 text $W/plan.md a1 \| tail -n 1`; `… fixed` | `mismatches=0` in the first: step 2 is still to do; in the second: step 3 | as said |
+| I7 step 3 or later | the resume check of I5 | equal numbers, `next=<id>` | that id; at `next=none: go to the end gate` I7 step 5 |
 
 Another result: D8; nothing is repaired by hand.
 
@@ -2969,6 +3132,9 @@ Run in Git Bash on this machine, in the planner's own scratch folder outside the
 | S4 | The same with the unchanged production code and the new and rewritten tests | no error: I1 does not fail at compiling |
 | S5 | All injected states of the production code, compiled the same way (Java with `-Werror`): the 22 of this story again for A1; the seven re-runs, whose blobs are as before, in iteration 1 | no error |
 | S6 | **A model of the order of the runs** (extended for A1): `doWork()`'s structure, a tiny phone and server, the fixtures' way to start and hold runs, on the real coroutine library 1.7.3. No class of the app, no Android, no JUnit. **It holds** the steps and assertions of all 30 tests of `BackupsWaitTest` (auto backup switched on, as their `setUp` does); both places of the rewritten overlap test (auto backup left at its default, off), with the old `REGULAR` form as a control; and the order of the whole-way screen test without screen and WorkManager. **It does not hold** the row, WorkManager, the three tests below the turn, the real fetch | Fixed: all as wanted, and the control fails with "the run has not reached the gate". Start: 18 of 30 fail, and the overlap and the whole-way order, with the reasons of 5.2. M-1 to M-19 and M-22: for `BackupsWaitTest` each set **and each reason** compared with the tool's by script: equal |
+| S8 | (A2) The three test files, compiled against the production files of the working tree; M-23, M-24, M-25, compiled the same way | no error, no warning in them |
+| S9 | (A2) **The model of S6, extended:** the end of a test takes the turn away and says so, only after a passed test; the added backup of cure (a); M-23 and M-25 | All 30 of `BackupsWaitTest`, the overlap places and the whole-way order pass with nothing left taken. For `BackupsWaitTest` each set and each reason of M-1 to M-19, M-22, M-23 and M-25 compared with the tool's by script: equal; no earlier one has changed. The overlap place under M-25: as expected. *By hand, not in the model:* the rule on JUnit and Robolectric, `use` with a suppressed exception, the icon and the bar, M-24 |
+| S10 | (A2) I7 replayed, every command taken from this text, in a new clone into which the 14 files of the working tree, the mutation log and a rebuilt work folder were put, with the stand-in for Gradle | the figures of I7: `resume-ok applied=29 restored=29`, `mode=a1 mismatches=0`, `next=M-23`; `renew` three `ok`, a second time refused, `sha-exit=0`; the suite `files=106 tests=1049`, `judged: OK`; five runs `detected`; `applied=34 restored=34 detected=34`, `next=none: go to the end gate`; the end gate and the final checks as stated. Also: another reason gives `not conclusive`, then `r2` `detected`; `M-6` without `a2` and an unknown second argument are refused; the lock-file error under `M-6 a2`, then `a2r2`: `detected`. This tests the tools and the text, not the behaviour of the tests |
 | S7 | Verdicts and refusals of T-2: an expected failure missing; another reason; an extra failure in another class; the lock-file error, then `r2`; the same id again; status code 429; the time limit; a kill during the run, then the next id, `resume`, `restore`; the work folder lost | `survived`; `not conclusive` four times; `r2`: `detected`; refused; `refusal=YES`; row D17; after the kill the next id is refused, `resume` stops, `restore` puts the file back; the lost folder is made again and the file comes back with `git cat-file`. An existing test that fails, or a smaller total, gives `judged: NOT OK` |
 
 ### 14.1 Traced by hand: from the harness's defaults to the gate (A1)
@@ -2989,7 +3155,8 @@ Defaults of `LateSmsHarness`: auto backup **off** (`Defaults.ENABLE_AUTO_BACKUP`
 No second error of this kind was found.
 
 **Not verified before the build,** with the row that stops it:
-1. **None of the 32 tests, and none of the rewritten ones, has run** (D6, D7). The model and the traces say what the order gives, not what Robolectric does.
+0. (A2) **The changes of A2 have not run:** that the rule closes the bench inside Robolectric's environment and keeps a failed test's own failure (I7 step 3, M-6 a2, M-13 a2; D21), that the bar reads as moving in the bound row (D7), the sets of M-23 to M-25 (D10a). *Points 1 to 3 below are settled by sessions 1 and 2 for the A1 forms.*
+1. **None of the 32 tests, and none of the rewritten ones, has run** (D6, D7; written before the build). The model and the traces say what the order gives, not what Robolectric does.
 2. The whole-way screen test most of all: a manual run on WorkManager's real threads with its foreground request, the progress through Room to `MainViewModel`, the row's layout under a theme (D6). The failing sets of `WaitingBackupScreenTest` under injections are derived by reading; where the moment decides, the tool accepts one of several assertions.
 3. That Gradle accepts T-3 and ends the task as described (D19; its form follows the init scripts of U-060 and U-063).
 4. The failing sets of the seven re-runs on the rewritten tests: taken from U-082's and U-084's plans, on the reading that a backup below the turn does what the nested one did (D10a).
@@ -2997,6 +3164,8 @@ No second error of this kind was found.
 6. L8 on a device, L12, L15, and everything marked general knowledge.
 
 ## 15. Artifacts Consulted
+
+For Amendment A2 also, in full: `review-code.md`, `implementation-log.md`; `review-security.md` from its findings on; `evidence/mutation-log.md` and six of `evidence/mutations/`, `I6-classes.txt`, `I6-suite.txt`, in `sdlc/artifacts/build/sprints/sprint-025/U-086/`; `BackupTurnFixtures.kt` as built; JUnit 4.13.2 (`TestWatcher`, class file).
 
 For Amendment A1 also, in full: `plan-review.md`, `contract-verification.md`, `expert-depth-check.md` in `sdlc/artifacts/build/sprints/sprint-025/U-086/`; `preferences/Defaults.java`; `build.gradle` (the test JVMs).
 
@@ -3018,7 +3187,7 @@ For Amendment A1 also, in full: `plan-review.md`, `contract-verification.md`, `e
 
 ## Verdict
 
-**PASS** (Amendment A1; the plan review is to be run again on it). The start state is as the story and CR-020 describe it; all three contracts are approved, and the plan meets each clause (section 12). The lock has one place, by type, that keeps `SKIP` and the restore outside without a further rule. The library gives what B-3 and AC-5 need. One gap that CR-020 left to this plan is real (WorkManager keeps old progress after a stop) and is closed with a test. Every wait in the tests is forced and bounded; the search found no sixth nested backup. The one error the gates found stood in a test and is corrected; every rewritten test and every test outside the model has been traced from the defaults (14.1). Open until the build: no test has run (D6, D7). The scope concerns are ruled.
+**PASS** (Amendment A2, for session 3; sessions 1 and 2 ended as planned). The start state is as the story and CR-020 describe it; all three contracts are approved, and the plan meets each clause (section 12). The lock has one place, by type, that keeps `SKIP` and the restore outside without a further rule. The library gives what B-3 and AC-5 need. One gap that CR-020 left to this plan is real (WorkManager keeps old progress after a stop) and is closed with a test. Every wait in the tests is forced and bounded; the search found no sixth nested backup. The one error the gates found stood in a test and is corrected; every rewritten test and every test outside the model has been traced from the defaults (14.1). Open until the build: no test has run (D6, D7). The scope concerns are ruled.
 
 ## Phase Completion Report
 ---
@@ -3029,5 +3198,5 @@ artifact_path: "sdlc/artifacts/build/sprints/sprint-025/U-086/plan.md"
 story_status: "in-progress"
 current_build_phase: "planning"
 errors: []
-notes: "Amendment A1 after the plan gates; rulings 184 and 185. The Blocker (a test whose busy run ended at the start rule) is corrected, all findings are taken. No production statement changes, two comments do (BackupTurn.kt, StatusPreference.java). 32 new tests (20 red, 12 guards), five places in four existing tests rewritten, 22 injections and 7 re-runs, 34 Gradle runs in two sessions (4 and 30), 1049 tests at the end. Compiled outside Gradle; model extended, the rest traced by hand; commands replayed with a stand-in. No test has run."
+notes: "Amendment A2 after the code review (PASS, one Should). Both cures of S-1 are taken: a further backup after the switch-off path, and a bench that fails a passed test which left the turn taken; icon and bar of the waiting row are asserted. No production line changes. Three test files and two tools changed; injections M-23, M-24, M-25 new, M-6 and M-13 again; 7 Gradle runs in session 3, 41 in all; still 1049 tests. Compiled outside Gradle, model extended, session replayed with a stand-in. The changes of A2 have not run."
 ---

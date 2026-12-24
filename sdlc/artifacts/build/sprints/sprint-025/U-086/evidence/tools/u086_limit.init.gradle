@@ -1,0 +1,7 @@
+// U-086: a test that waits for ever must not hold Gradle for ever. Ends the test task after six minutes; the build then fails.
+// Given on the command line of the test runs of this story (-I); no build file changes.
+gradle.projectsEvaluated { g ->
+    g.rootProject.allprojects { p ->
+        p.tasks.withType(Test).configureEach { t -> t.timeout.set(java.time.Duration.ofMinutes(6)) }
+    }
+}

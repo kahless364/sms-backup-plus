@@ -1,0 +1,3 @@
+FAIL com.zegoggles.smssync.service.BackupsWaitTest#switchedOffDuringTheWait_broadcastAndManualBackUp [com.google.common.truth.AssertionErrorWithFacts] com.google.common.truth.AssertionErrorWithFacts: uploads, one by each / missing (2)   : [2], [3] / unexpected (2): [] [2 copies] / --- / expected      : [[2], [3]] / but was       : [[], []]
+ok  other classes=0 tests=0 failed=0 skipped=0
+RESULT run=M-9 cases=32 failed=1 expected=1 matches

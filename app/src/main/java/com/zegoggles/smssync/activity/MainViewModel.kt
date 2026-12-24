@@ -269,6 +269,7 @@ class MainViewModel @Inject constructor(
 
     private fun mapBackupProgressState(progressState: String): SmsSyncState? {
         return when (progressState) {
+            BackupWorker.STATE_WAITING  -> SmsSyncState.WAITING_BACKUP
             BackupWorker.STATE_LOGIN    -> SmsSyncState.LOGIN
             BackupWorker.STATE_CALC     -> SmsSyncState.CALC
             BackupWorker.STATE_BACKUP   -> SmsSyncState.BACKUP

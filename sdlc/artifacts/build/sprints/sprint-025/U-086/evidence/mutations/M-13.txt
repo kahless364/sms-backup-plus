@@ -1,0 +1,4 @@
+FAIL com.zegoggles.smssync.service.BackupsWaitTest#refusedLogin_theSecondAttemptIsInsideTheTurn [java.lang.IllegalStateException] java.lang.IllegalStateException: fixture: the run has not reached the gate
+FAIL com.zegoggles.smssync.service.BackupsWaitTest#refusedLogin_theRunDoesNotWaitForItself_andGivesTheTurnBack [com.google.common.truth.Platform$ComparisonFailureWithFacts] com.google.common.truth.Platform$ComparisonFailureWithFacts: end of a backup with a refused login / expected: success / but was : no result
+ok  other classes=0 tests=0 failed=0 skipped=0
+RESULT run=M-13 cases=32 failed=2 expected=2 matches

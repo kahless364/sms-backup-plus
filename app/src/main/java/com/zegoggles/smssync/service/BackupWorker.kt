@@ -129,38 +129,30 @@ class BackupWorker @AssistedInject constructor(
         // U-083 (CNTR-MODERNIZATION-004 v5, Rule 4b): no automatic backup starts while auto backup
         // is off. Switching it off cancels only what waits; a run left to finish can come back for
         // its next period or a retry, and ends here. BROADCAST_INTENT has its own setting. The
-        // setting is read once, so a run that has started is not cut short.
-        if ((backupType == BackupType.INCOMING || backupType == BackupType.REGULAR) && !preferences.isAutoBackupEnabled) {
-            Log.i(TAG, "BackupWorker: skipped, auto backup is off (type=$backupType)")
-            return Result.success()
-        }
+        // setting is read here and, if the run then has to wait for another backup, once more when
+        // its turn comes (U-086, backUpAtItsTurn). A run that has begun its work is not cut short.
+        if (endsBecauseAutoBackupIsOff(backupType)) return Result.success()
 
         val runAttempt = runAttemptCount
 
-        val ctx = applicationContext
         // U-024: preferences and authPreferences are now @AssistedInject-injected fields;
         // no more manual construction here.
 
         Log.d(TAG, "BackupWorker.doWork: starting backup, type=$backupType, attempt=$runAttempt")
 
         return try {
-            // U-024: mailTransportFactory.create() replaces buildMailTransport() — factory is injected
-            // via Hilt and constructs a fresh K9MailTransport per run (preserves per-run semantics
-            // for the auth-retry path per DES-MODERNIZATION-008 §Behavior-preservation, point 2).
-            val transport = mailTransportFactory.create()
-            val typesToBackup = getEnabledBackupTypes(preferences)
-
-            val config = BackupConfig(
-                transport,
-                0,
-                preferences.maxItemsPerSync,
-                preferences.backupContactGroup,
-                backupType,
-                typesToBackup,
-                preferences.isAppLogDebug
-            )
-
-            executeBackup(config, preferences, authPreferences, ctx)
+            if (backupType == BackupType.SKIP) {
+                backUp(backupType)
+            } else {
+                // U-086 (CNTR-MODERNIZATION-004 v6, Rule 9): one backup at a time. The turn covers the
+                // whole work of the run, from its first reading of the watermark, the record, the
+                // limit, the types or the account to its result, the second fetch and upload after a
+                // refused login (handleAuthError) included. It must not be taken a second time in
+                // there: the run would wait for itself. SKIP and a restore do not take it. The wait
+                // stands inside this try, so that a run cancelled while it waits ends as a
+                // cancellation (rethrowIfCancelled below).
+                BackupTurn.take(ifBusy = { announceWait(backupType) }) { waited -> backUpAtItsTurn(backupType, waited) }
+            }
         } catch (e: MailException) {
             // U-026: MailException replaces MessagingException
             Log.w(TAG, "BackupWorker: MailException — retrying", e)
@@ -170,6 +162,57 @@ class BackupWorker @AssistedInject constructor(
             Log.e(TAG, "BackupWorker: unrecoverable error", e)
             Result.failure(workDataOf(KEY_FAILURE_REASON to (e.message ?: "unknown")))
         }
+    }
+
+    /** Rule 4b: true, with one line in the log, for an automatic run while auto backup is off. */
+    private fun endsBecauseAutoBackupIsOff(backupType: BackupType): Boolean {
+        val automatic = backupType == BackupType.INCOMING || backupType == BackupType.REGULAR
+        if (!automatic || preferences.isAutoBackupEnabled) return false
+        Log.i(TAG, "BackupWorker: skipped, auto backup is off (type=$backupType)")
+        return true
+    }
+
+    /**
+     * U-086: this run has found another backup busy and is about to wait. Only MANUAL has a screen to
+     * tell. The state is handed to WorkManager without waiting for it to be stored: a suspension here
+     * would let a run that came later get into the line first.
+     */
+    private fun announceWait(backupType: BackupType) {
+        Log.i(TAG, "BackupWorker: waiting for another backup to finish (type=$backupType)")
+        if (backupType == BackupType.MANUAL) setProgressAsync(workDataOf(PROGRESS_KEY_STATE to STATE_WAITING))
+    }
+
+    /** U-086: what a run does when its turn has come; [waited] says whether it found another one busy. */
+    private suspend fun backUpAtItsTurn(backupType: BackupType, waited: Boolean): Result {
+        // Rule 4b: a run that had to wait has not begun yet, so the setting counts as it is now.
+        if (waited && endsBecauseAutoBackupIsOff(backupType)) return Result.success()
+        // The waiting state ends here. WorkManager keeps the progress of a run the system has stopped,
+        // so a later start can still show the waiting state of an earlier one: it is replaced too.
+        if (backupType == BackupType.MANUAL && (waited || runAttemptCount > 0)) {
+            setProgress(workDataOf(PROGRESS_KEY_STATE to STATE_CALC))
+        }
+        return backUp(backupType)
+    }
+
+    /** The work of a run, SKIP's included: everything from its first reading to its result. */
+    private suspend fun backUp(backupType: BackupType): Result {
+        // U-024: mailTransportFactory.create() replaces buildMailTransport() — factory is injected
+        // via Hilt and constructs a fresh K9MailTransport per run (preserves per-run semantics
+        // for the auth-retry path per DES-MODERNIZATION-008 §Behavior-preservation, point 2).
+        val transport = mailTransportFactory.create()
+        val typesToBackup = getEnabledBackupTypes(preferences)
+
+        val config = BackupConfig(
+            transport,
+            0,
+            preferences.maxItemsPerSync,
+            preferences.backupContactGroup,
+            backupType,
+            typesToBackup,
+            preferences.isAppLogDebug
+        )
+
+        return executeBackup(config, preferences, authPreferences, applicationContext)
     }
 
     /**
@@ -579,6 +622,8 @@ class BackupWorker @AssistedInject constructor(
         /** WorkData key: failure reason in Result.failure output */
         const val KEY_FAILURE_REASON = "failure_reason"
 
+        /** U-086: a MANUAL run waits for another backup; the screen's SmsSyncState.WAITING_BACKUP. */
+        const val STATE_WAITING = "WAITING_BACKUP"
         const val STATE_LOGIN = "LOGIN"
         const val STATE_CALC = "CALC"
         const val STATE_BACKUP = "BACKUP"

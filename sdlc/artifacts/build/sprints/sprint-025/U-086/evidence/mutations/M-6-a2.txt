@@ -1,0 +1,5 @@
+FAIL com.zegoggles.smssync.service.BackupsWaitTest#turnIsGivenBack_afterACancelDuringAnUpload [com.google.common.truth.Platform$ComparisonFailureWithFacts] com.google.common.truth.Platform$ComparisonFailureWithFacts: end of a backup after a cancelled one / expected: success / but was : no result
+FAIL com.zegoggles.smssync.service.BackupsWaitTest#turnIsGivenBack_afterSuccess_nothing_retry_failure [com.google.common.truth.Platform$ComparisonFailureWithFacts] com.google.common.truth.Platform$ComparisonFailureWithFacts: end of a backup after an unexpected exception / expected: success / but was : no result
+FAIL com.zegoggles.smssync.service.BackupsWaitTest#cancelledInsideAnUpload_theReplacementWaitsUntilItHasReturned [com.google.common.truth.Platform$ComparisonFailureWithFacts] com.google.common.truth.Platform$ComparisonFailureWithFacts: end of the replacement / expected: success / but was : no result
+ok  other classes=0 tests=0 failed=0 skipped=0
+RESULT run=M-6 cases=32 failed=3 expected=3 matches

@@ -245,7 +245,11 @@ class SmsProviderFaultsTest {
 
     // ---- AC-4: overlapping first runs after an upgrade ---------------------------------------------
 
-    /** AC-4: the second backup seeds and writes the marker while the first one is about to query. */
+    /**
+     * AC-4: a second backup seeds and writes the marker while the first one is about to query. Since
+     * U-086 backups wait for one another, so the second one is run below the turn: this test guards the
+     * second look for the marker, which stays in the code.
+     */
     @Test
     fun overlappingUpgradeSeeding_lateSmsUploaded() {
         preferences.setMaxSyncedDate(DataType.SMS, D)
@@ -255,7 +259,7 @@ class SmsProviderFaultsTest {
         val inner = RecordingTransport()
         h.sms.beforeQuery = {
             h.sms.beforeQuery = null
-            h.backup(inner)
+            h.backupBelowTheTurn(inner)
             assertWithMessage("marker after the second backup").that(preferences.hasSmsBackupRecordMarker()).isTrue()
             h.sms.release(hidden)
         }

@@ -259,14 +259,19 @@ class SmsRecordOverlapTest {
         assertThat(backup().calls).isEmpty()
     }
 
-    /** Nor does an SMS that other backups have uploaded, and pruned, since this one began. */
+    /**
+     * Nor does an SMS that other backups have uploaded, and pruned, since this one began. Since U-086
+     * backups wait for one another, so the others are run below the turn: this test and
+     * [twoBackupsChooseAtOnce_bothHear] guard what a run hears, which a restore still needs.
+     */
     @Test
     fun otherBackupsUploadAndPrune_newSmsUploaded() {
         watermarkAtDAndLimit(1)
         val before = later(1.0, 8.0)
         var new = emptyList<Long>()
         atTheNextQuery(WINDOW) {
-            assertThat(ids(backup()) + ids(backup())).isEqualTo(before)
+            val others = List(2) { RecordingTransport().also { h.backupBelowTheTurn(it) } }
+            assertThat(others.flatMap { ids(it) }).isEqualTo(before)
             new = later(9.0)
         }
         val overlapped = backup()
@@ -361,7 +366,7 @@ class SmsRecordOverlapTest {
         val inner = RecordingTransport()
         atTheNextQuery(WINDOW) {
             atTheNextQuery(WINDOW) { restore(h.preferences, restored(D + 8 * HOUR), restored(D + HOUR)) }
-            h.backup(inner)
+            h.backupBelowTheTurn(inner)
             restore(h.preferences, restored(D + 90 * MINUTE))
         }
         val outer = backup()

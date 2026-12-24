@@ -80,7 +80,8 @@ public abstract class State {
             SmsSyncState.CALC,
             SmsSyncState.BACKUP,
             SmsSyncState.RESTORE,
-            SmsSyncState.UPDATING_THREADS).contains(state);
+            SmsSyncState.UPDATING_THREADS,
+            SmsSyncState.WAITING_BACKUP).contains(state);
     }
 
     public boolean isFinished() {

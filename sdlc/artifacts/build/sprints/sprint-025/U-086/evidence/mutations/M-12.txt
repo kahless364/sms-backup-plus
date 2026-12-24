@@ -1,0 +1,4 @@
+FAIL com.zegoggles.smssync.service.BackupsWaitTest#restoreBesideABusyBackup_ends [com.google.common.truth.Platform$ComparisonFailureWithFacts] com.google.common.truth.Platform$ComparisonFailureWithFacts: end of the restore while the backup is held / expected: success / but was : no result
+FAIL com.zegoggles.smssync.service.BackupsWaitTest#backupBesideAHeldRestore_ends [com.google.common.truth.Platform$ComparisonFailureWithFacts] com.google.common.truth.Platform$ComparisonFailureWithFacts: end of the backup while the restore is held / expected: success / but was : no result
+ok  other classes=0 tests=0 failed=0 skipped=0
+RESULT run=M-12 cases=32 failed=2 expected=2 matches

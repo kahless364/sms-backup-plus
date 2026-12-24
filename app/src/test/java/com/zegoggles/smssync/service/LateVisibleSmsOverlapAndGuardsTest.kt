@@ -82,52 +82,71 @@ class LateVisibleSmsOverlapAndGuardsTest {
     // ---- M-2: overlapping runs ---------------------------------------------------------------
 
     /**
-     * A complete second backup runs inside the first, at two points in turn.
+     * A second backup starts beside the first, at two points in turn, and waits for it (U-086; until
+     * then it ran inside the first, and a row could be uploaded twice).
      *
-     * (a) At the start of the first run's forward query. The second run commits before the first
-     * run's last read of the record, so this point alone does not reach the bound of two uploads.
+     * (a) At the start of the first run's forward query.
      * (b) At the first run's login, after it selected its rows and before it uploaded any, with
-     * newer SMS arriving in between: both runs upload the late rows, and the first run then
-     * confirms dates below the watermark the second one stored.
+     * newer SMS arriving in between: the second run uploads those.
      *
-     * After each: every row uploaded once or twice, the watermark at the newest row's date, and a
-     * third run uploads nothing.
+     * After each: every row uploaded once, the watermark at the newest row's date, and a third run
+     * uploads nothing.
      */
     @Test
     fun overlap_secondBackupInsideTheFirst_noRowLost_atMostTwice_thirdRunUploadsNothing() {
         establishWatermarkAtD()
+        TurnBench(h).use { bench ->
+            val rowsA = listOf(
+                h.sms.add(D - 2 * HOUR, "+15550100001", "late 1"),
+                h.sms.add(D - HOUR, "+15550100002", "late 2"),
+                h.sms.add(D + 1000, "+15550100003", "forward 1"),
+                h.sms.add(D + 2000, "+15550100004", "forward 2")
+            )
+            val atTheQuery = bench.gate()
+            duringTheNextForwardQuery { atTheQuery.pass() }
+            assertThat(uploadsOfTwoBackups(bench, atTheQuery, TurnBackup(h, BackupType.BROADCAST_INTENT))).containsExactlyElementsIn(rowsA)
+            assertThat(h.watermark()).isEqualTo(D + 2000)
+            assertAThirdRunUploadsNothing()
 
-        val rowsA = listOf(
-            h.sms.add(D - 2 * HOUR, "+15550100001", "late 1"),
-            h.sms.add(D - HOUR, "+15550100002", "late 2"),
-            h.sms.add(D + 1000, "+15550100003", "forward 1"),
-            h.sms.add(D + 2000, "+15550100004", "forward 2")
-        )
-        val innerA = RecordingTransport()
-        duringTheNextForwardQuery { h.backup(innerA) }
-        val outerA = h.backupRecording()
-        assertWithMessage("the second backup ran inside the first").that(innerA.appended).isNotEmpty()
-        assertEachUploadedOnceOrTwice(rowsA, ids(innerA) + ids(outerA))
-        assertThat(h.watermark()).isEqualTo(D + 2000)
-        assertThat(h.backupRecording().appended).isEmpty()
-
-        val rowsB = mutableListOf(
-            h.sms.add(D - 90 * 60_000L, "+15550100005", "late 3"),
-            h.sms.add(D - 30 * 60_000L, "+15550100006", "late 4")
-        )
-        val innerB = RecordingTransport()
-        val outerB = RecordingTransport().apply {
-            onCheckSettings = {
+            val rowsB = mutableListOf(
+                h.sms.add(D - 90 * 60_000L, "+15550100005", "late 3"),
+                h.sms.add(D - 30 * 60_000L, "+15550100006", "late 4")
+            )
+            val atTheLogin = bench.gate()
+            val first = TurnBackup(h, BackupType.BROADCAST_INTENT)
+            first.transport.onCheckSettings = {
                 rowsB += h.sms.add(D + 3000, "+15550100007", "arrived during the first run 1")
                 rowsB += h.sms.add(D + 4000, "+15550100008", "arrived during the first run 2")
-                h.backup(innerB)
+                atTheLogin.pass()
             }
+            assertThat(uploadsOfTwoBackups(bench, atTheLogin, first)).containsExactlyElementsIn(rowsB)
+            assertWithMessage("watermark after both runs").that(h.watermark()).isEqualTo(D + 4000)
+            assertAThirdRunUploadsNothing()
         }
-        h.backup(outerB)
-        assertWithMessage("rows both runs uploaded").that(ids(innerB).intersect(ids(outerB).toSet())).isNotEmpty()
-        assertEachUploadedOnceOrTwice(rowsB, ids(innerB) + ids(outerB))
-        assertWithMessage("watermark after the overlapping runs").that(h.watermark()).isEqualTo(D + 4000)
-        assertThat(h.backupRecording().appended).isEmpty()
+    }
+
+    private fun assertAThirdRunUploadsNothing() {
+        val third = TurnBackup(h, BackupType.MANUAL)
+        bounded {
+            arrive(third)
+            assertWithMessage("end of the third backup").that(third.awaitEnd()).isEqualTo("success")
+        }
+        assertWithMessage("uploads of the third backup").that(third.uploads).isEmpty()
+    }
+
+    /** [first] is held at [gate]; a manual backup starts and waits; the gate opens and both end. What both uploaded. */
+    private fun uploadsOfTwoBackups(bench: TurnBench, gate: Gate, first: TurnBackup): List<Long> {
+        val second = TurnBackup(h, BackupType.MANUAL)
+        bench.beside(first)
+        gate.awaitReached()
+        bounded {
+            arrive(second)
+            assertWithMessage("the second backup while the first is held").that(second.situation()).isEqualTo("waits")
+            gate.open()
+            assertWithMessage("end of the first backup").that(first.finish()).isEqualTo("success")
+            assertWithMessage("end of the second backup").that(second.awaitEnd()).isEqualTo("success")
+        }
+        return first.uploads + second.uploads
     }
 
     /**

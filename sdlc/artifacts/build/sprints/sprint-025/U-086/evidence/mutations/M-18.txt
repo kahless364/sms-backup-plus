@@ -1,0 +1,3 @@
+FAIL com.zegoggles.smssync.service.BackupsWaitTest#autoBackupOff_startBesideABusyBackup_endsWithoutWaiting [com.google.common.truth.Platform$ComparisonFailureWithFacts] com.google.common.truth.Platform$ComparisonFailureWithFacts: a INCOMING backup that starts with auto backup off / expected: has ended: success / but was : waits
+ok  other classes=0 tests=0 failed=0 skipped=0
+RESULT run=M-18 cases=32 failed=1 expected=1 matches

@@ -1,0 +1,4 @@
+FAIL com.zegoggles.smssync.activity.WaitingBackupScreenTest#row_whileABackupWaits_thenAtItsLogin_thenStopped [com.google.common.truth.AssertionErrorWithFacts] com.google.common.truth.AssertionErrorWithFacts: a waiting backup counts as running, as finished / contents match, but order was wrong / expected: [true, false] / but was : [false, true]
+FAIL com.zegoggles.smssync.activity.WaitingBackupScreenTest#manualBackupThatWaits_isShown_andStoppedFromTheScreen [com.google.common.truth.Platform$ComparisonFailureWithFacts] com.google.common.truth.Platform$ComparisonFailureWithFacts: state of the screen after the button / expected: CANCELED_BACKUP / but was : WAITING_BACKUP
+ok  other classes=0 tests=0 failed=0 skipped=0
+RESULT run=M-21 cases=32 failed=2 expected=2 matches

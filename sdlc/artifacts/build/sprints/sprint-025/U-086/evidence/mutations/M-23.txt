@@ -1,0 +1,4 @@
+FAIL com.zegoggles.smssync.service.BackupsWaitTest#switchedOffDuringTheWait_incomingEndsAtItsTurn [com.google.common.truth.Platform$ComparisonFailureWithFacts] com.google.common.truth.Platform$ComparisonFailureWithFacts: end of a backup after one that ended at its turn / expected: success / but was : no result
+FAIL com.zegoggles.smssync.service.BackupsWaitTest#switchedOffDuringTheWait_regularEndsAtItsTurn [com.google.common.truth.Platform$ComparisonFailureWithFacts] com.google.common.truth.Platform$ComparisonFailureWithFacts: end of a backup after one that ended at its turn / expected: success / but was : no result
+ok  other classes=0 tests=0 failed=0 skipped=0
+RESULT run=M-23 cases=32 failed=2 expected=2 matches

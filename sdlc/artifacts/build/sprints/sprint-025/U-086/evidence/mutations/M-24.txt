@@ -1,0 +1,4 @@
+FAIL com.zegoggles.smssync.activity.WaitingBackupScreenTest#row_whileABackupWaits_thenAtItsLogin_thenStopped [com.google.common.truth.AssertionErrorWithFacts] com.google.common.truth.AssertionErrorWithFacts: icon and moving bar while the backup waits / missing (1)   : SYNCING / unexpected (1): IDLE / --- / expected      : [SYNCING, true] / but was       : [IDLE, true]
+FAIL com.zegoggles.smssync.activity.WaitingBackupScreenTest#manualBackupThatWaits_isShown_andStoppedFromTheScreen [com.google.common.truth.AssertionErrorWithFacts] com.google.common.truth.AssertionErrorWithFacts: icon and moving bar while the backup waits / missing (1)   : SYNCING / unexpected (1): IDLE / --- / expected      : [SYNCING, true] / but was       : [IDLE, true]
+ok  other classes=0 tests=0 failed=0 skipped=0
+RESULT run=M-24 cases=32 failed=2 expected=2 matches

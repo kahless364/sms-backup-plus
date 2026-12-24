@@ -1,0 +1,4 @@
+FAIL com.zegoggles.smssync.service.BackupsWaitTest#switchedOffDuringTheWait_incomingEndsAtItsTurn [com.google.common.truth.Platform$ComparisonFailureWithFacts] com.google.common.truth.Platform$ComparisonFailureWithFacts: provider queries at its turn / expected: 0 / but was : 2
+FAIL com.zegoggles.smssync.service.BackupsWaitTest#switchedOffDuringTheWait_regularEndsAtItsTurn [com.google.common.truth.Platform$ComparisonFailureWithFacts] com.google.common.truth.Platform$ComparisonFailureWithFacts: provider queries at its turn / expected: 0 / but was : 2
+ok  other classes=0 tests=0 failed=0 skipped=0
+RESULT run=M-8 cases=32 failed=2 expected=2 matches

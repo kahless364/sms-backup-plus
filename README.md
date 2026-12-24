@@ -315,7 +315,8 @@ most about once every 15 minutes, so a backup can start up to about 15 minutes
 later than the incoming schedule. With a schedule of 30 minutes or 1 hour, a
 further message noticed during the wait starts the wait again. If you rarely
 open SMS Backup+, Android can hold the app's background work for longer.
-Opening the app lets a held backup run; tap Backup to back up at once. With
+Opening the app lets a held backup run; tap Backup to back up at once. If
+another backup is already running, yours starts when that one has finished. With
 "Require Wifi" on, a scheduled backup also waits for a Wi-Fi connection.
 
 Regular schedule is used to perform backups in specific intervals. 2 hours here

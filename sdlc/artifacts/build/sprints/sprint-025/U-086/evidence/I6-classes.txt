@@ -1,0 +1,21 @@
+CLASS com.zegoggles.smssync.service.BackupTurn covered=9 missed=0
+CLASS com.zegoggles.smssync.service.BackupWorker covered=183 missed=16
+CLASS com.zegoggles.smssync.service.BackupWorker$doWork$3 covered=1 missed=0
+CLASS com.zegoggles.smssync.service.RestoreWorker covered=216 missed=42
+CLASS com.zegoggles.smssync.service.RestoreWorker$MessageWithFolder covered=1 missed=0
+PACKAGE com.zegoggles.smssync.service covered=1472 total=1641 ratio=0.8970 percent=89.7 floor=0.85 ruled_floor=0.85
+CLASS com.zegoggles.smssync.service.state.SmsSyncState covered=13 missed=0
+CLASS com.zegoggles.smssync.service.state.State covered=37 missed=0
+PACKAGE com.zegoggles.smssync.service.state covered=116 total=123 ratio=0.9431 percent=94.3 floor=0.90 ruled_floor=0.90
+CLASS com.zegoggles.smssync.preferences.CredentialMigrationGate covered=24 missed=6
+PACKAGE com.zegoggles.smssync.preferences covered=481 total=574 ratio=0.8380 percent=83.8 floor=0.80 ruled_floor=0.80
+CLASS com.zegoggles.smssync.activity.MainViewModel covered=61 missed=50
+CLASS com.zegoggles.smssync.activity.MainViewModel$observeBackupWork$1 covered=3 missed=1
+CLASS com.zegoggles.smssync.activity.MainViewModel$observeBackupWork$1$1 covered=9 missed=0
+CLASS com.zegoggles.smssync.activity.MainViewModel$observeRestoreWork$1 covered=0 missed=4
+CLASS com.zegoggles.smssync.activity.MainViewModel$observeRestoreWork$1$1 covered=0 missed=9
+CLASS com.zegoggles.smssync.activity.StatusPreference covered=130 missed=141
+CLASS com.zegoggles.smssync.activity.StatusPreference$IconKind covered=2 missed=0
+CLASS com.zegoggles.smssync.activity.StatusPreference$SavedState covered=21 missed=0
+CLASS com.zegoggles.smssync.activity.StatusPreference$SavedState$1 covered=2 missed=1
+PACKAGE com.zegoggles.smssync.activity covered=295 total=1016 ratio=0.2904 percent=29.0 floor=0.25 ruled_floor=0.25

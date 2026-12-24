@@ -11,5 +11,7 @@ public enum SmsSyncState {
     CANCELED_RESTORE,
     FINISHED_BACKUP,
     FINISHED_RESTORE,
-    UPDATING_THREADS
+    UPDATING_THREADS,
+    /** U-086: a backup started on the screen waits until another backup has ended; counts as running. */
+    WAITING_BACKUP
 }

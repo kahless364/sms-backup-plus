@@ -1,0 +1,4 @@
+FAIL com.zegoggles.smssync.service.BackupsWaitTest#waitingBackups_workInOrderOfArrival [com.google.common.truth.AssertionErrorWithFacts] com.google.common.truth.AssertionErrorWithFacts: order of work / contents match, but order was wrong / expected: [INCOMING begins, INCOMING ends, REGULAR begins, REGULAR ends, MANUAL begins, MANUAL ends] / but was : [MANUAL begins, MANUAL ends, INCOMING begins, INCOMING ends, REGULAR begins, REGULAR ends]
+FAIL com.zegoggles.smssync.service.BackupsWaitTest#switchedOffDuringTheWait_broadcastAndManualBackUp [com.google.common.truth.AssertionErrorWithFacts] com.google.common.truth.AssertionErrorWithFacts: uploads, one by each / contents match, but order was wrong / expected: [[2], [3]] / but was : [[3], [2]]
+ok  other classes=0 tests=0 failed=0 skipped=0
+RESULT run=M-14 cases=32 failed=2 expected=2 matches

@@ -1,0 +1,62 @@
+2026-12-24T17:11:21Z
+e4200ee44030380658a6735b1c1b75a98c1581a1
+plan-head-ancestor-exit=0
+U-074 status: done
+U-081 status: done
+U-082 status: done
+U-083 status: done
+U-084 status: done
+U-087 status: done
+1
+1
+porcelain-end
+ok  blob=f8daee05a6c810675079bd6b21ce031eea6d758d expected=f8daee05a6c810675079bd6b21ce031eea6d758d app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsOverlapAndGuardsTest.kt
+ok  blob=26b6707e2655d20225a06d69d5a4e0165f3804ce expected=26b6707e2655d20225a06d69d5a4e0165f3804ce app/src/test/java/com/zegoggles/smssync/service/SmsProviderFaultsTest.kt
+ok  blob=9e40da701107f74b67330b289f2b4c557b7a35dc expected=9e40da701107f74b67330b289f2b4c557b7a35dc app/src/test/java/com/zegoggles/smssync/service/SmsRecordOverlapTest.kt
+ok  blob=30479589add1695a439adfcf3de5407beefe9b6f expected=30479589add1695a439adfcf3de5407beefe9b6f app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  blob=0c9a5d7c6a2c3c09c224932026e0b252b3101d0f expected=0c9a5d7c6a2c3c09c224932026e0b252b3101d0f app/src/main/java/com/zegoggles/smssync/service/state/SmsSyncState.java
+ok  blob=8b6c57c1990996d0204f88c035e41457f4604df9 expected=8b6c57c1990996d0204f88c035e41457f4604df9 app/src/main/java/com/zegoggles/smssync/service/state/State.java
+ok  blob=a574059c1b399f4c100e0489822bb078a3cfd47e expected=a574059c1b399f4c100e0489822bb078a3cfd47e app/src/main/java/com/zegoggles/smssync/activity/MainViewModel.kt
+ok  blob=e2ab698e5ed5fde4481a961a639de1ceac013b29 expected=e2ab698e5ed5fde4481a961a639de1ceac013b29 app/src/main/java/com/zegoggles/smssync/activity/StatusPreference.java
+ok  blob=47781ae9b442a8015eeb33277f135559e62e1f4c expected=47781ae9b442a8015eeb33277f135559e62e1f4c app/src/main/res/values/strings.xml
+ok  blob=e8204ff7c109ce7d374112a80ff542e04832de9a expected=e8204ff7c109ce7d374112a80ff542e04832de9a README.md
+ok  blob=absent expected=absent app/src/main/java/com/zegoggles/smssync/service/BackupTurn.kt
+ok  blob=absent expected=absent app/src/test/java/com/zegoggles/smssync/service/BackupTurnFixtures.kt
+ok  blob=absent expected=absent app/src/test/java/com/zegoggles/smssync/service/BackupsWaitTest.kt
+ok  blob=absent expected=absent app/src/test/java/com/zegoggles/smssync/activity/WaitingBackupScreenTest.kt
+ok  E-1 old text found=1 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  E-2 old text found=1 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  E-3 old text found=1 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  E-4 old text found=1 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  E-5 old text found=1 app/src/main/java/com/zegoggles/smssync/service/state/SmsSyncState.java
+ok  E-6 old text found=1 app/src/main/java/com/zegoggles/smssync/service/state/State.java
+ok  E-7 old text found=1 app/src/main/java/com/zegoggles/smssync/activity/MainViewModel.kt
+ok  E-8 old text found=1 app/src/main/java/com/zegoggles/smssync/activity/StatusPreference.java
+ok  E-9 old text found=1 app/src/main/java/com/zegoggles/smssync/activity/StatusPreference.java
+ok  E-10 old text found=1 app/src/main/java/com/zegoggles/smssync/activity/StatusPreference.java
+ok  E-11 old text found=1 app/src/main/res/values/strings.xml
+ok  E-12 old text found=1 README.md
+ok  E-13 old text found=1 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsOverlapAndGuardsTest.kt
+ok  E-14 old text found=1 app/src/test/java/com/zegoggles/smssync/service/SmsProviderFaultsTest.kt
+ok  E-15 old text found=1 app/src/test/java/com/zegoggles/smssync/service/SmsProviderFaultsTest.kt
+ok  E-16 old text found=1 app/src/test/java/com/zegoggles/smssync/service/SmsRecordOverlapTest.kt
+ok  E-17 old text found=1 app/src/test/java/com/zegoggles/smssync/service/SmsRecordOverlapTest.kt
+ok  E-18 old text found=1 app/src/test/java/com/zegoggles/smssync/service/SmsRecordOverlapTest.kt
+ok  blob=f5b9c5e5c2a7f12dc30c51dba15560a86c653d09 expected=f5b9c5e5c2a7f12dc30c51dba15560a86c653d09 app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt
+ok  blob=a48a5138f3e26e44398e86c53e6480af7fbf8372 expected=a48a5138f3e26e44398e86c53e6480af7fbf8372 app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java
+ok  blob=4c62b6bca1bfde464480518b0ce38ad82790df3c expected=4c62b6bca1bfde464480518b0ce38ad82790df3c app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
+ok  blob=e00ce4bb75d20e9b36d0c8c0b8abc03e668b91b0 expected=e00ce4bb75d20e9b36d0c8c0b8abc03e668b91b0 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt
+ok  blob=d4650cb79c309de49f1077a4ae1dd150ad376e84 expected=d4650cb79c309de49f1077a4ae1dd150ad376e84 app/src/test/java/com/zegoggles/smssync/service/RetryCapFixtures.kt
+ok  blob=cfe7f9334f148ae34557ab8b8ca6b14c562fc836 expected=cfe7f9334f148ae34557ab8b8ca6b14c562fc836 app/src/test/java/com/zegoggles/smssync/service/WorkerLogs.kt
+ok  blob=81bc44588cce30dc3fe4b0ac58f65f65324d132c expected=81bc44588cce30dc3fe4b0ac58f65f65324d132c app/src/test/java/com/zegoggles/smssync/service/SmsProviderFaults.kt
+ok  blob=a9c0c6285883d30a8ae4c8f24753bf7dea496225 expected=a9c0c6285883d30a8ae4c8f24753bf7dea496225 app/src/test/java/com/zegoggles/smssync/service/SmsBinaryColumnFixtures.kt
+RESULT mode=start mismatches=0
+text-exit=0
+118:    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.3'
+133:    // WorkManagerScheduler (work-runtime-ktx:2.9.1 below) is now the sole scheduler.
+155:    implementation 'androidx.work:work-runtime-ktx:2.9.1'
+1017
+Picked up JAVA_TOOL_OPTIONS:  -Djava.nio.channels.spi.SelectorProvider=sun.nio.ch.WindowsSelectorProvider -Djdk.net.unixdomain.tmpdir=/nonexistent
+No Gradle daemons are running.
+
+Only Daemons for the current Gradle version are displayed. For more on this, please refer to https://docs.gradle.org/9.9.2/userguide/gradle_daemon.html#sec:status in the Gradle documentation.

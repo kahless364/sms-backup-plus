@@ -1,0 +1,4 @@
+FAIL com.zegoggles.smssync.service.SmsRecordOverlapTest#otherBackupsUploadAndPrune_newSmsUploaded [com.google.common.truth.Platform$ComparisonFailureWithFacts] com.google.common.truth.Platform$ComparisonFailureWithFacts: uploads after the other backups / value of: iterable.onlyElement() / expected: 4 / but was : 2
+FAIL com.zegoggles.smssync.service.SmsRecordOverlapTest#twoBackupsChooseAtOnce_bothHear [com.google.common.truth.AssertionErrorWithFacts] com.google.common.truth.AssertionErrorWithFacts: uploads of restored SMS / expected to be empty / but was: [4]
+ok  other classes=0 tests=0 failed=0 skipped=0
+RESULT run=M-G14 cases=22 failed=2 expected=2 matches

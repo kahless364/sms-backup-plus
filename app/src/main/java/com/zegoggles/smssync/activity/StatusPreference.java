@@ -239,6 +239,12 @@ public class StatusPreference extends Preference implements View.OnClickListener
             case FINISHED_BACKUP:
                 finishedBackup(newState);
                 break;
+            case WAITING_BACKUP:
+                // U-086: the button cancels the waiting backup. LOGIN and CALC leave both buttons as
+                // they are, so for as long as the row stays bound this holds until the end of the run.
+                restoreButton.setEnabled(false);
+                backupButton.setText(R.string.ui_sync_button_label_syncing);
+                break;
             case BACKUP:
                 restoreButton.setEnabled(false);
                 backupButton.setText(R.string.ui_sync_button_label_syncing);
@@ -395,6 +401,11 @@ public class StatusPreference extends Preference implements View.OnClickListener
             case CALC:
                 calc();
                 break;
+            case WAITING_BACKUP:
+                statusLabel.setText(R.string.status_working);
+                syncDetailsLabel.setText(R.string.status_waiting_backup_details);
+                progressBar.setIndeterminate(true);
+                break;
             case ERROR:
                 if (state.isAuthException()) {
                     onAuthFailed();
@@ -423,6 +434,7 @@ public class StatusPreference extends Preference implements View.OnClickListener
         switch (state) {
             case LOGIN:
             case CALC:
+            case WAITING_BACKUP:
             case BACKUP:
             case RESTORE:
                 currentStatusColor = syncingColor;

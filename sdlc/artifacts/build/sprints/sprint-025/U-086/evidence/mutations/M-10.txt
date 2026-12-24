@@ -1,0 +1,5 @@
+FAIL com.zegoggles.smssync.service.BackupsWaitTest#manualThatWaits_foregroundOnce_waitPublished_replacedBeforeTheLogin [com.google.common.truth.AssertionErrorWithFacts] com.google.common.truth.AssertionErrorWithFacts: what it did before its turn / missing (1): state WAITING_BACKUP / --- / expected   : [foreground, state WAITING_BACKUP] / but was    : [foreground]
+FAIL com.zegoggles.smssync.service.BackupsWaitTest#regularBusy_manualWaits [com.google.common.truth.AssertionErrorWithFacts] com.google.common.truth.AssertionErrorWithFacts: states published while it waits / missing (1): state WAITING_BACKUP / --- / expected   : [state WAITING_BACKUP] / but was    : []
+FAIL com.zegoggles.smssync.activity.WaitingBackupScreenTest#manualBackupThatWaits_isShown_andStoppedFromTheScreen [com.google.common.truth.Platform$ComparisonFailureWithFacts] com.google.common.truth.Platform$ComparisonFailureWithFacts: state of the screen while the backup waits / expected: WAITING_BACKUP / but was : INITIAL
+ok  other classes=0 tests=0 failed=0 skipped=0
+RESULT run=M-10 cases=32 failed=3 expected=3 matches

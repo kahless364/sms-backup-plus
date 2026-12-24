@@ -1,0 +1,4 @@
+FAIL com.zegoggles.smssync.service.BackupsWaitTest#autoBackupOn_regularScheduleNever_backsUp [com.google.common.truth.AssertionErrorWithFacts] com.google.common.truth.AssertionErrorWithFacts: uploads with the schedule at Never / missing (1): 1 / --- / expected   : [1] / but was    : []
+FAIL com.zegoggles.smssync.service.BackupsWaitTest#autoBackupOn_incomingScheduleNever_backsUp [com.google.common.truth.AssertionErrorWithFacts] com.google.common.truth.AssertionErrorWithFacts: uploads with the schedule at Never / missing (1): 1 / --- / expected   : [1] / but was    : []
+ok  other classes=0 tests=0 failed=0 skipped=0
+RESULT run=M-19 cases=32 failed=2 expected=2 matches

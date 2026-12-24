@@ -1,0 +1,22 @@
+U-086 device check (plan section 9a; optional evidence, not a criterion)
+Date: 2026-12-24. Orchestrator. Virtual device Pixel_9_Pro, SDK level 36.
+Build to install: the end gate's debug APK, SHA-256 3c17d145b250e673a64c4a840c8a368cb19104ca6c95009aed194aa186c0e2a2, 7,154,567 bytes.
+
+Outcome: NOT RUN. The build could not be installed.
+
+Step 1 (install): `adb install -r` ended with
+  Failure [INSTALL_FAILED_INSUFFICIENT_STORAGE: Failed to override installation location]
+The device's data partition has 5% free (about 322 MB of 5.8 GB; `dumpsys diskstats`: "Data-Free: 329640K / 6082144K total = 5% free").
+The package installer's own record shows other install sessions ended for the same reason (final status -4), and several
+more that were abandoned (final status -115); they belong to Google's packages on the device, not to this app.
+
+What was not done, and why: freeing space means removing other apps' data or updates, or enlarging the virtual device's
+storage. Both are changes to the device that are the owner's to make. The app was not uninstalled and its data was not cleared.
+
+State left behind: the app on the device is unchanged (the build installed for story U-087 on 2026-12-24, 00:26 device time;
+it opens: `am start -W` Status ok). No setting was changed, no SMS was sent, no backup was started. The device was flushed
+(`sync`, 10 s) and shut down.
+
+What this leaves open: nobody has seen the waiting state (PO-N) on a screen. The unit tests bind the status row and read its
+texts and buttons (WaitingBackupScreenTest); the device check would have added a picture and the two backups' order in a real
+log. Plan section 9a: "If the orchestrator leaves it out, nothing is missing for the close." AC-12's device entry stays "not run".
