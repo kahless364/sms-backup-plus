@@ -3301,3 +3301,19 @@ Recorder: Orchestrator.
 No ruling in this record.
 
 Recorder: Orchestrator.
+
+### Record 68 — 2026-12-24 (story U-082: the plan brought up to date before the build; ruling 172)
+
+**Why.** U-082's plan (a failed SMS query is no longer taken for "no SMS") was written and gated on 2026-12-22, before seven stories were built. Its two production files are untouched since (start blobs met at the commit that closes U-083), so the design, the edits and the planned tests stand. The plan lacked the engagement's newer session rules, and, after the lesson of story U-083 (Record 67), a list of the runtime claims its log will make, each with a probe or a reason that was checked.
+
+**Amendment A2 (the planner).** The start checks, conventions, decision table and the hand-over between the two sessions are brought to U-083's standard. A new section lists six runtime claims with their probes. **One claim had neither a probe nor a true reason:** that another backup cannot write between the seeding's second look for the marker and its write. The 17 planned tests run both backups on one thread, so a version without the lock would have passed all of them. The amendment adds one test in a new file and one injection for it.
+
+**Ruling 172 (orchestrator):** the added test, test file, injection and Gradle run are accepted (the plan's SC-6). The plan now has 18 tests (16 fail first), 13 injections and nine re-runs of story U-070's, 27 Gradle runs in two sessions, and expects 995 tests at the end (977 at the start). SC-7, a sentence of the story that named U-084 for three items U-085 carries since ruling 139, is corrected in the story file.
+
+**One plan review on the amendment (the design is unchanged, so the contract and depth gates were not run again): PASS,** no blocker. It replayed the plan's tools in a scratch clone: every stated blob and all 22 injections were reproduced. Three "should": the new test did not verify that the second writer had arrived at the lock (a thread that had not reached it yet would have passed as "kept out"); the claim was worded wider than its probe (one hold of the lock for the look and the write is read, not observed: the code review reads that method); the ruling and the new counts were missing from texts the developer reads. The planner takes them in an Amendment A3; the gate is not run a third time.
+
+**Not verified before the build:** no test has run on Robolectric. The plan stops the build, without adjusting a test, if one does not behave as planned at its first run.
+
+Ruling in this record: 172.
+
+Recorder: Orchestrator.

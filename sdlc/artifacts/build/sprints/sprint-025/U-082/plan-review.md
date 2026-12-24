@@ -5,156 +5,123 @@ gate_id: "plan-review"
 checkpoint: "plan-gate"
 verdict: "PASS"
 agent: "Solution Architect (separate reviewer instance)"
-iteration: 1
-reviewed_artifact: "sdlc/artifacts/build/sprints/sprint-025/U-082/plan.md"
-base_commit: "9a455b6b"
+iteration: 2
+reviewed_artifact: "sdlc/artifacts/build/sprints/sprint-025/U-082/plan.md (Amendment A2, blob dc40885df5738842c59e59c616ef051189a7c7e2)"
+base_commit: "f1c0c52e"
 blockers: 0
-observations: 9
+observations: 12   # 3 Should, 4 Could, 5 Observation
 ---
 
-# Plan Review: U-082 (plan iteration 1)
+# Plan Review: U-082, Amendment A2 (second pass)
 
 ## Verdict: PASS
 
-A developer who follows the plan literally gets the intended result. I found no step that passes falsely, cannot run as written, or
-damages the repository. No blockers. Nine observations; O-1 (one line for the start of session 2) is worth adding before the build.
+No blocker. The amendment changes no production edit, and every blob it states came out of my replay. The new test works and fails in bounded time without the lock.
+Three findings should be taken before the build. Two concern claim C6, whose wording says more than its probe shows. That is the kind of gap that failed U-083's first code review. The third: the plan and the story do not yet carry ruling 172 and the new counts.
 
-Reviewed: `plan.md`, SHA-256 starting `7558a7e7231b422e`, 1611 lines. Code was read at `9a455b6b` through git only. Scratch work ran outside the
-repository behind the ruling 116 guard, in a repository filled from `git archive HEAD` with `core.autocrlf=true` (both files CRLF).
-"Run" means I executed it there; "read" and "derived" mean I did not. No Gradle task, project test or device was used.
+Ruling 172 (SC-6 accepted) is right on the facts: the 17 earlier tests run both backups on one thread, so they pass without the lock.
+
+"Run" means I executed it in a scratch clone at `f1c0c52e` outside the repository, behind a guard, with a stand-in for `gradlew` where the script needs one. "Derived" and "read" mean I did not. No Gradle, project test, device or network was used.
 
 ## Blockers
 
 None.
 
-## 1. The two tools (SC-5)
+## Findings
 
-Run: extraction with the plan's own command gives blobs `e057adc4…` and `0c01d8ec…`, `syntax-exit=0`. Both were read in full.
+| # | Severity | Place | Finding | Change |
+|---|----------|-------|---------|--------|
+| S-1 | **Should** | 3.2, F-3, lines 1086-1091 and 1096; R10, line 1811; skeleton, line 1941 | **The second writer's arrival is not verified.** `if (otherBackup.isAlive) "waits"` is true for a thread that waits for the lock and also for one that has not got there within two seconds. Such a late writer passes as "kept out by the lock". R10 says so; the log's "Limits" do not | Take the thread's state after the `join`: `write = when (otherBackup.state) { Thread.State.TERMINATED -> "has written"; Thread.State.BLOCKED -> "waits"; else -> "has not arrived" }`. No count and no word in `WHY` changes; the blob of F-3 (3.2 and `NEW` in T-1) and the blob of T-1 (3.3) do. Then correct R10: on a stalled machine the test fails instead of passing falsely. **If declined:** put R10's limit into "Limits" of the sixth claim |
+| S-2 | **Should** | 10a, C6, line 1896; skeleton, lines 1937-1941; "Not claimed", line 1904 | **C6 is worded wider than its probe.** "No other backup can write between the second look and the seeding's write" is false when the look and the write each take the lock by themselves, and the probe still passes then (the plan's own S24). The checklist's fourth question asks whether the probe would fail if the claim were false; here it would not in that case. The limit is stated correctly, but beside the claim, not in it. The row also names I1 and M-F6 as proof that it can fail; both fail because there is no second look, not because of the lock | Word the claim as what is observed: "While the seeding looks for the marker a second time it holds the record's lock: another backup's write that starts then has to wait, and ends after the seeding." Add: "That the seeding's write is under the same hold is read (one `synchronized` block)." Name M-F13 alone as the failure that shows the lock |
+| S-3 | **Should** | Plan: section 9, heading and SC-6 (lines 1813, 1824), Verdict (line 2051). Story file: lines 238, 245, 248 (**orchestrator**) | **Ruling 172 and the new counts are not in the texts the developer reads.** SC-6 still says "to be ruled before I0". The story's gate note is "binding on the developer in addition to the plan's text" and says 17 tests (15 fail first), 12 injections, 26 runs, "both in the work folder session 1 created". The plan says 18 (16), 13, 27, and the folder the brief names. SC-7 covers only the half-sentence on U-084 | Planner: mark SC-6 as ruled (172). Orchestrator: with SC-7's correction, a dated note in the story: ruling 172; 18 tests (16 red), 13 injections, 27 runs; the work folder is the brief's |
+| C-1 | Could | 10.1, line 1871 | "If the work folder is lost before I4, make it and `$L` again" leaves out `$WORK/pristine`. I4's `cp $FE $PR "$WORK/pristine/"` then fails (run: exit 1) and no `pristine.sha256` is written. Visible, but the developer has to guess | "make it, `$L` and `$WORK/pristine` again" |
+| C-2 | Could | D11, line 1791 | The repeat is named for an injection and for `tests`, not for `gate` (I0, I7), although D5 sends a gate failure to D11 | Add `gate <name>-r2`, evidence under the same name |
+| C-3 | Could | 10a, line 1898 | AC-7 describes behaviour and has no entry; the plan argues that it is a count of calls. The argument holds, but a reviewer who audits the inventory against the criteria may read it otherwise. Test and injection exist already | Make it a seventh claim (`forwardRowsNotRead` ×2; I1; M-F10), or have the log repeat the sentence of line 1898 |
+| C-4 | Could | 10a, C1, line 1891; skeleton, line 1914 | AC-1's last sentence (an SMS that becomes visible after the run that seeds is uploaded once) is tested by `failedSeedAtUpgrade`, but "the next run catches up" does not say it | Add half a sentence |
+| O-1 | Observation | 4.0, `REG` | `BackupWorkerForegroundTest` and `BackupWorkerCancelledRunTest` also run whole backups through the fetch and are not in `REG`. Both are older than the plan and not named by AC-11. The gate at I7 runs them | None |
+| O-2 | Observation | F-3; D6, D7, D10 | No fallback for the lock test, unlike U-083's probe. **Not a Should**, see section 7 | None |
+| O-3 | Observation | 10.2 | U-084's `REG` (its plan, line 1949) does not match `UpgradeSeedLockTest` by any pattern. The planner's note is right | Orchestrator: add it in U-084's next amendment |
+| O-4 | Observation | 10a, line 1904 | The undetected variant is a fault that matters: another backup could write the marker between two holds. No test can force it without a hook in the production code, which the story forbids. Reading settles it for this story; a later edit of the method needs the same reading | The code review reads the method |
+| O-5 | Observation | L6, D6 | Whether the platform's cursor throws for a binary date stays open until I1, as in the first pass | None |
 
-**What they can write.** All repository paths are fixed relative paths, resolved against the current directory; neither tool asks git for the root.
-- `u082.py`: `Fetcher`, `Prefs` (`apply`, `inject`) and the two new test files (`files`). The edits come from the plan file, but the
-  destination is looked up in the tool's constants, not taken from the plan.
-- `u082_inject.sh`: the same two production files, `evidence/mutation-log.md`, `evidence/mutations/<id>.txt`, `$WORK/logs/`. It removes
-  `app/build/test-results/testDebugUnitTest`.
+## 1. The new test and M-F13
 
-| Case (run) | Result |
-|------------|--------|
-| Right order: `text start`, `files`, `apply 1`, `text part1`, `apply 2`, `text fixed` | blobs as predicted; `mismatches=0` three times; numstat `14 0`, `96 24`; CRLF kept |
-| `apply 2` before `apply 1` | refused, `NOT WRITTEN`, exit 1, porcelain empty |
-| `apply 1`, `apply 2`, `files` a second time | refused, nothing written |
-| `Fetcher` with one extra line | refused; **neither** file written, although `Prefs` alone would have matched |
-| Started in `app/` | `apply` and the script refuse; `files` ends with a traceback, nothing written |
-| `inject` on the start state | refused for both files |
-| Killed between the two writes of `apply 1` | `Fetcher` at part 1, `Prefs` at the start; `text` reports mismatches in both modes; see O-2 |
-| All 21 injections, stand-in `gradlew` | each blob correct while applied; both files back at the fixed blobs; 21 entries, 21 restored |
-| Script killed while "Gradle" ran | injection left in the tree, entry open; the next id is refused; `restore` gives the fixed blobs; a second `restore` is refused |
-| Damaged pristine copy | `RESTORE FAILED`, exit 1; the recovery note's `git cat-file --filters` gives files that pass `sha256sum -c` |
-| Failing set differs by one test | `STOP … does not match`, files restored |
+**How the second writer arrives.** `WatchedPreferences` wraps the preferences of the backup under test and calls a hook after `contains(marker)` has its answer and before the app gets it. The hook acts once, at the first look after the seed query (`queried`, thread state `NEW`). It starts a thread with its own preferences object over the same store and gives it two seconds. The lock is static, so both objects share it.
 
-**Can an injection stay applied without the log saying so?** Only if the log cannot be written and the script is also killed (O-3); the next call's
-clean check then still refuses. **Can `restore` give another state than the fixed one?** It can write a damaged copy, but never reports
-success: `restored` is printed and logged only after the sha256 and porcelain checks. After a restore the porcelain is not empty: it is the two
-` M` lines, because the fix is uncommitted. That is right here.
+| State of the code | Course (derived) | Result |
+|-------------------|------------------|--------|
+| Fixed | the hook runs inside `synchronized`; the thread is blocked; after the seeding it writes an empty list and ends | passes, about 2 s |
+| Start | one look, before the query; the hook never acts | red: "not started, no second look" |
+| M-F13 | the hook runs without the lock; the thread writes and ends | fails: "has written" |
+| M-F6 | the look is gone, the lock stays | fails: "no second look" |
 
-## 2. The edits
+- **Too early is excluded:** the thread is started inside the look. **Too late is not:** S-1.
+- **Every wait is bounded** (2 s, then 10 s; daemon thread). Without the lock the result is a failed assertion, not a hang. A false pass needs a two-second stall.
+- **No deadlock:** the in-memory store has released its own lock before the hook runs. `queried` and `write` are used by the test's thread only.
+- **The correct code cannot fail by slowness** as the test stands. With S-1 it can on a stalled machine; that is the safer error.
+- **M-F13 is the right fault.** It removes exactly the outer `synchronized`; `seedSmsBackupRecord` keeps its own (diff read). `overlappingUpgradeSeeding_lateSmsUploaded` still passes under it, because the look is there, so the set is the lock test alone. M-F6 takes the look away and fails both.
+- The red run's set agrees: 16 of 18.
 
-Each old text occurs once; the resulting blobs are as in section 3 (run). The fixed file, part 1 and all 21 injected files compile with
-`javac --release 17 -Werror -Xlint:unchecked` against API 36 (run).
+## 2. Section 10a
 
-**Every query, traced in the fixed code.**
+- **C2, derived from the test.** `skipFails` stores three watermarks, a record and no marker, and compares all of them after Skip. MMS and call log hold newer rows, so a Skip that went on would show. The exception's text quotes an address and a message, so the privacy check can fail. The probe observes the claim.
+- **C4, derived.** The fault stands at the second read of a window row, which is the second pass, and at the first read of a forward row. Both cursors are asked `isClosed`. M-F8 and M-F9 separate the two. The probe observes the claim.
+- **C1, C3, C5:** the named tests assert what the rows say, but for C-4. C5's single thread is a true picture of the one order it claims.
+- **Not claimed:** seven lines, as the skeleton says. No criterion requires one of them. The seed cursor's `finally` is unchanged (read).
+- **Criteria read one by one:** AC-1 to AC-6 have entries, AC-7 is C-3, AC-8 to AC-15 and IC-1, IC-2 hold no runtime claim. The `NullPointerException` branch is covered by the existing `BackupItemsFetcherTest`.
+- **Escape-hatch reasons:** none is planned, and I found no untrue reason in the plan.
 
-| Caller | Goes through | On failure |
-|--------|--------------|-----------|
-| Upgrade seed | `queryOrFail` | no marker, `lookBack=false`, empty window, forward query runs. An upload then stores no marker, because the stored watermark is above 0 and no marker exists (`Prefs:125`) |
-| Window | `queryOrFail` | returns an empty cursor before the forward query; `BulkFetcher` goes on with MMS and calls; SMS watermark and record untouched; the run succeeds |
-| Skip, newest date and seed | `queryOrFail` | one WARN, `IllegalStateException` without cause, before `setSmsWatermarkAndSeed`; the worker's broad catch makes it a failure, before MMS and calls are skipped |
-| Forward SMS, MMS, call log, `getMostRecentTimestamp` | `performQuery` | "nothing found", as the story rules. No row means no append, so no watermark moves |
+## 3. The regression set
 
-I found no path on which a null or failed query, as the story defines failure, still advances the SMS watermark, the record or the marker.
-**Confirmed at HEAD:** a failed newest-date query makes Skip store -1 and report success (run: `watermark=-1`); the fix covers it, for null and for an exception.
+`AutoBackupOffRunTest` (whole backups and Skip) and `BackupWorkerRetryCapTest` (whole backups) run through the fetch: true. The other test classes added since `9a455b6b` start no backup of their own; `RestoreWorkerRetryCapTest` runs restores. The 16 classes hold 145 tests (counted), and 145 + 18 = 163. The injection runs use this story's two classes or U-070's five, never `REG`, so the set affects I3 only.
 
-**Cursors.** Seed and newest date: `finally`. Window and forward: one `catch (RuntimeException)` up to the return of `selectRows`; after that the
-caller owns them through `BackupCursors.close()`. The only double close possible is of the window cursor (closed in `selectRows`, then an
-exception from the last move), which is harmless. No use after close: the plain forward cursor is returned only when no window row is
-needed. The fetch does not suspend, so no cancellation arises inside it; a `CancellationException` would be a `RuntimeException` and take the same path.
+## 4. Consistency
 
-## 3. SC-1
+- The counts 18, 16 and 2, 13 and 9, 27 as 4 and 23, and 995 agree in all sections. The older figures stand only in Amendment A1, SC-3 and S1 to S21, which are marked as history. The exception is the story file (S-3).
+- Blobs stated twice are equal. The modes and arguments used in sections 4 and 10 exist in the tools.
+- D12: an accepted download and a refusal are separate cases. D11 and "not conclusive" agree, because D10 excepts D11.
+- The criterion map covers AC-1 to AC-15, IC-1 and IC-2.
 
-The lock test at HEAD (`:184-229`) calls `seedSmsBackupRecord` from a second thread while the first thread's first append writes the marker, and
-expects all 600 entries. A check inside that method would drop entries by design, so the plan's reading is right. With the separate method the
-test still exercises what it was written for: `seedSmsBackupRecord` is byte-equal and is still the production write, called by the new method.
-Two overlapping first runs seed once: check and write are under one hold of the re-entrant lock. My simulation of AC-4 passes on the fixed code
-and fails at the start and under M-F6.
+## 5. Replay (run)
 
-## 4. Tests and failing sets
+| Step | Result |
+|------|--------|
+| Tools from the plan's text | `1165f066…`, `7cde151f…`, `syntax-exit=0` |
+| I0 checks without Gradle | nine `done`; no difference to `b39a3970`; `mismatches=0`; 977 |
+| `files`; `apply 1`; `apply 2` | three test blobs; `d19d7acd…`, `59575cd3…`, `10f5afba…`; `mismatches=0` in `red`, `part1`, `fixed`; numstat `14 0`, `96 24`; CRLF kept |
+| 13 + 9 injections, each restored | all 22 blobs as stated, checked with Git as well; sets of 2, 2, 2, 1, 2, 2, 2, 2, 2, 2, 6, 1, 1 and 23, 33, 3, 2, 3, 25, 1, 3, 1 |
+| End figures | 995 tests; ten lines with `performQuery(` or `queryOrFail(` |
+| Script with M-F13 and a stand-in `gradlew` | right failure: `detected`; none: `survived`; other reason, skipped test, lock-file error, status 429: `not conclusive`, the last with `refusal=YES`; `r2` after the lock-file error: `detected`. A line with `SandboxTestRunner.java:403` is no refusal. Files restored each time |
 
-I wrote my own simulation from the story's criteria, not from the planner's: the real `Fetcher`, `Builder`, `Prefs`, `Window`, `BulkFetcher`,
-`BackupCursors`, `LateVisibleSmsCursor`; Android's own `MatrixCursor`, `MergeCursor` and `AbstractCursor` (an old release, 4.1.2);
-stand-ins for `ContentResolver`, `Log`, preferences, provider and the worker's loop. It has 16 scenarios, one for each planned test except
-`realBinaryNewestDate_skip`.
+**No mismatch.**
 
-| State | Failed of 16 | Plan (of 17) |
-|-------|--------------|--------------|
-| start | 14, each for the reason of 5.1 | 15 |
-| part 1 | 4: the cursor tests | 4 |
-| fixed | 0 | 0 |
-| M-F1 to M-F12 | 2, 2, 2, 1, 2, 1, 1, 2, 2, 2, 5, 1; the scenarios are those the plan names | 2, 2, 2, 1, 2, 1, **2**, 2, 2, 2, **6**, 1 |
+## 6. The newer rules and the hand-over
 
-The differences (start, M-F7, M-F11) are the one test I did not model; reading gives the plan's figure. All 12 sets agree, and every test fails under at least one injection.
+- Present and consistent: no refresh and no verification write, the refusal check after every run, the brief's work folder (D16), the hooks (D15), the three verdicts, no APK hash.
+- **Coverage.** The report in `app/build` shows `preferences` 449 of 547 and `DataTypePreferences` 96 of 109. E-7 adds two executable lines, the `synchronized` and the `return`, and AC-1's and AC-4's tests run both. So 451 of 549, or 446 in the low state. Derivable.
+- **Hand-over.** What is written when, the first command for each stop, and the next id by `u82 next` leave no guess, except C-1. A stop between two safe points shows as a mismatch and is D8.
 
-**The fixture is honest.** Null and exceptions leave the provider as they would reach `ContentResolver`; an `onMove` count matches what `AbstractCursor` does.
-`MatrixCursor` alone does not throw for a binary cell; the class comment and the plan say so. **The real database:** Robolectric 4.15.1's
-SQLite mode default is `NATIVE` (read in the jar), and `p1_realBlobInADatabase…` already uses such a database at HEAD, for `getString` only.
-If `getLong` returned 0 instead of throwing, `assertThrows` fails first, the red run reports another reason, and row D6 stops the build and names L6. The Skip
-fix would then **not** be right for such a cursor: Skip would store 0 and succeed. The plan does not pass over that; it stops.
+## 7. The first Robolectric run
 
-**U-070's mutations.** The recorded sets hold 23, 33, 3, 2, 3, 25, 1, 3 and 1 of 49 cases, and the five classes still have 49 tests at HEAD. Four checked against log and edits:
-- *M-L1*: the recorded text (`window = emptyCursor()` after the seeding) no longer exists; `lookBack = false` has the same effect, seeding included.
-- *M-L15*: the recorded text is rewritten by E-3; the new one also gives Skip an empty seed.
-- *M-L18b*: same text; the new `Prefs` method then always seeds, as the old code did.
-- *M-L26*: same text, four more spaces; the second read is still after both queries.
+1. `realBinaryNewestDate_skip` is the most likely to differ (O-5). If `getLong` does not throw, `assertThrows` fails, the reason does not match, and D6 stops the build and names L6.
+2. The lock test comes second, with low risk: it uses library calls that existing tests use, and one new decorator.
+3. The Truth wording comes third. D6 allows going on only when each failure states the planned reason in other words; that is narrow enough.
 
-The other five anchors stand once in the fixed file. Without a failed query the changed method takes the same decisions as before, so the sets should hold; only the build proves it.
+**A fallback for the lock test is not needed.** Removing the file would change `NEW`, `LOCK`, three expected sets and the counts, so it is an amendment in any case. D6, D7, D10 and D10a stop cleanly, and SC-6 says what the planner would then take out.
 
-## 5. The session split
+## 8. What the contract and depth gates would look at
 
-The state after I4 can be checked by hash: `u82 text fixed` covers both production files and both new tests, the script checks sha256 and
-the exact porcelain lines before each injection, and the two blobs are in the object store. A commit of documents in between does no harm. If the fix were
-staged or committed by mistake, the script refuses (run, staged) and the resume check lists the commit (D13).
-
-## 6. Hand-over to U-084
-
-Nothing U-084 owns is changed: not the restore's raise, `Builder`'s own reading of the watermark, the per-run limit, the log line or the listed comments. "One
-line moves" is right for the lines U-084 changes, but not the whole picture (O-4).
-
-## 7. Standing rows
-
-Present and right: verified download (D12), idle daemon (D3), lock-file rule with one repeat as its own run and entry (D11), with the count check of I7
-allowing for it. Every Gradle command writes its own `exit=` line and `MSYS_NO_PATHCONV` is unset. No step calls `diff`, `cmp`, `unzip` or `zipinfo`. Coverage
-is judged for production classes, with ruling 120's exception. The results folder is removed before each run and a missing result file is a mismatch, so no check reads an earlier run's results.
-
-## 8. Self-test rows
-
-Repeated: S1, S2, S3, S4, S8, S9, S10, S14 (the nine used in I6) as stated; S5 for Java, API 36; S6 by my own simulation; the count 881 of S12.
-**Not repeated:** the Kotlin compile of F-1 and F-2 (no `kotlinc` here; both read, no error seen), API 37, S7, S11, S13, the rest of S12.
-
-## Observations
-
-| # | Where | Observation | Suggestion |
-|---|-------|-------------|------------|
-| O-1 | I5, resume check | Session 2 may have a new work folder. The plan says to rebuild the copies, but not `$WORK/logs` or `pristine.sha256`, which the script needs. Without `logs`, M-F1 writes an entry, applies nothing and stops with "the edit was refused" (run). False stop, and one entry too many for I7 step 1 | Add to I5: `mkdir -p $WORK/logs $WORK/pristine`, and write `pristine.sha256` from the two lines in the log |
-| O-2 | T-1, `apply` | Two files are written one after the other. After a kill between them, `apply 1` refuses, but `apply 2` prints `ok`, because it looks at `Fetcher` only. `text` then still reports `Prefs`, and the code does not compile, so nothing passes | D9 applies: stop and report. No change needed |
-| O-3 | T-2 | The write-ahead entry's own success is not checked. With a read-only log the injection still ran, was restored, and the script said `RESTORE FAILED` although the files were right (run) | `… >> "$LOG" \|\| stop "log not writable"` |
-| O-4 | 2.5 | More than one place moves for U-084: the comment above the second read is re-indented, the filtering now stands in the static `selectRows`, which gets the record as a parameter, and U-084's line numbers shift | U-084 locates by text already; mention `selectRows` in the hand-over |
-| O-5 | 2.1 | A provider process that dies **after** answering is outside the story's definition. Android's remote cursor then ends early without an exception (recalled, not read). It matters only for a result larger than one cursor window, which six hours of SMS practically never are | None here; could go to BUG-031's "outside" list |
-| O-6 | T-2, `cases` | Only the red run checks the reason of a failure. In an injection run, a listed test failing for an unrelated reason counts as detected | Read the printed `FAIL` lines, which are kept in `mutations/<id>.txt` |
-| O-7 | Tests | No test shows that the seed cursor is closed when a read fails. The `finally` is unchanged, so this is no regression | None |
-| O-8 | I7 step 1 | "More only for a repeat by D11" leaves out an entry repeated after an interrupted call (D9) or after O-1. False stop only | Allow repeats the orchestrator has approved |
-| O-9 | I5, resume check | The commit check leaves out `k9mail-vendored`, which I7 includes | Same path list in both places |
+- **Contracts:** none is touched. Production edits, preference keys, stored format and Skip's `Result.failure()` are as in the first pass, and `integration_contracts: []` stays right.
+- **U-084's start blobs** `10f5afba…` and `59575cd3…` are this story's end blobs (run; its plan, lines 511, 513, 1641, 1643). Its edits keep the look and the write under one lock, and its new look comes before the query (read), so the lock test stays true.
+- **Depth:** the decorator that opens the critical moment on purpose is the right technique. S-1 is what a specialist in concurrency tests would ask for.
 
 ## What I did not check
 
-1. Anything on Robolectric or with Gradle: the 17 tests as written, the 49 cases of U-070, coverage figures, run times.
-2. That Robolectric's native cursor throws from `getLong` for a binary value (open until I1, row D6).
-3. The state after U-071, U-072, U-076 to U-078, U-081 and U-083. U-072 and U-083 are only planned; I0 decides.
-4. The approved requirement and design corpus in full; I relied on the story, U-084 and the code.
+1. Anything with Gradle or on Robolectric, and the Kotlin and Java compile (the plan's S23, S33). F-3 was read against the fixtures and signatures it uses.
+2. JaCoCo's line analysis (S25) and Truth's words (S22): taken from the plan.
+3. The requirement and design corpus in full; the design is unchanged since the first pass.
+
+## First pass
+
+Iteration 1 (base `9a455b6b`, report committed at `f1c0c52e`): PASS.
+0 blockers, 9 observations; all were answered in Amendment A1.

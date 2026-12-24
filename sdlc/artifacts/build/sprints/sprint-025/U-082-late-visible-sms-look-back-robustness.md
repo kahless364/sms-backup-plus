@@ -248,6 +248,16 @@ None. No port, scheduler, preference key or stored format changes.
 - **Not in this story, handed to story U-084:** a provider that dies between two pages of rows (BUG-031, item 11); a read error during the seed's rows; looking for the marker again after a failed seeding.
 - **After this story's commit, not before,** the orchestrator applies two document corrections the contract check asked for: a dated note in REQ-MODERNIZATION-020 on "the first backup after the upgrade", and design D14's stop rule excluding runs that log a failed query.
 
+**Orchestrator note, 2026-12-24 (ruling 172; decision appendix, Record 68): the plan is amended (A2, then A3 after a second plan review) and where this note and the notes of 2026-12-22 above differ, this note holds. Binding on the developer in addition to the plan's text:**
+
+- **Start:** the commit that closes story U-083 or a documentation commit on it; both production files are as the plan predicted (start blobs met at `f1c0c52e`); 977 tests at the start.
+- **Planned size now:** nine edits in two production files, **18 tests in three new files (16 fail first, 2 guards), 13 failure injections and nine re-runs of story U-070's, 27 Gradle runs in two sessions (4 and 23)**, 995 tests expected at the end. The added test (`UpgradeSeedLockTest`, with injection M-F13) proves a claim the first plan made without proof: while the seeding looks for the marker a second time it holds the record's lock, and another backup's write that starts then has to wait. Scope concern SC-6 is accepted (ruling 172).
+- **The work folder is the one the orchestrator's brief names** (ruling 133), for both sessions; it is not made by session 1 in a place of its choice.
+- **No Gradle command with `--refresh-dependencies` or `--write-verification-metadata`; a refusal by a repository ends the session** (rulings 136 and 138).
+- **Correction of the note above ("Not in this story, handed to story U-084"):** since ruling 139 the three items named there (a provider that dies between two pages of rows, BUG-031 item 11; a read error during the seed's rows; looking for the marker again after a failed seeding) belong to story **U-085**, not U-084 (the plan's SC-7).
+- **Not verified before the build:** no test has run on Robolectric. Two are most likely to differ at their first run: the real-database test of a binary date (it decides a platform fact; the plan's row stops the build if it does not throw) and the new lock test. A stop there is a result; no test is adjusted.
+- **For the code review:** that the second look for the marker and the seeding's write are under **one** hold of the lock is read, not observed; no test can force two separate holds apart without a hook in the production code (plan review, O-4).
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
 

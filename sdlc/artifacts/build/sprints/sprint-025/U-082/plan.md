@@ -5,12 +5,12 @@ gate_id: "planning"
 checkpoint: "planning"
 verdict: "PASS"
 agent: "Solution Architect"
-timestamp: "2026-12-23T03:03:44Z"
+timestamp: "2026-12-24T01:06:34Z"
 iteration: 1
-amendment: "A1"
-base_commit: "9a455b6b"   # PLAN_HEAD; the start commit is read at I0
+amendment: "A3"
+base_commit: "9a455b6b"   # PLAN_HEAD of iteration 1; Amendment A2 was written at f1c0c52e, where every start blob is met; the start commit is read at I0
 contracts_verified: ["CNTR-MODERNIZATION-004 v5 (approved; no change needed)"]
-risks_identified: 9
+risks_identified: 10
 ---
 
 # Implementation Plan: U-082 — A Failed SMS Query Is Not "No SMS", Skip Fails Cleanly, Every Cursor Is Closed (BUG-031, items 2, 3, 9, row I-6 of 7)
@@ -27,10 +27,57 @@ beside it, which is what IC-1 asks for.
 
 **Planning state.** Code was read with `git show HEAD:<path>` at `9a455b6b`. The working tree under `app/`, the build files
 and `app/build` were not read. Nothing was run with Gradle. Line numbers are those of `9a455b6b`; tools locate places by text.
+**Amended (A2) at `f1c0c52e`,** the commit that closes story U-083: `Fetcher`, `Prefs`, `Builder` and `Window` are unchanged there, so their line numbers still hold; those of `BW` moved (table in section 1). `app/build` was read for class files and the last coverage report only.
 
 Short names: `Fetcher` = `service/BackupItemsFetcher.java`, `Prefs` = `preferences/DataTypePreferences.java`, `BW` =
 `service/BackupWorker.kt`, `Builder` = `service/BackupQueryBuilder.java`, `Window` = `preferences/SmsBackupWindow.java`, all
 under `app/src/main/java/com/zegoggles/smssync/`.
+
+## Amendment A3 (2026-12-24, after the plan review's second pass; ruling 172; before the build)
+
+Plan review of Amendment A2: PASS (iteration 2; no blocker, 3 "should", 4 "could", 5 observations). Ruling 172 accepts SC-6. The changes are worked into the sections; the text there governs.
+**Changed blobs:** F-3 (`f2307dc2…`) and T-1 (`a988b0da…`, in which only F-3's blob differs). **Unchanged:** T-2, E-1 to E-9, F-1, F-2, both production end blobs, all 22 injections with their blobs and expected sets, and every count: 18 tests (16 red), 13 injections, 9 re-runs, 27 Gradle runs, 995 at the end.
+
+| Finding | Taken? | Change, and where |
+|---------|--------|-------------------|
+| S-1: the second writer's arrival is not verified | Taken | **The record's lock is a monitor:** `DataTypePreferences` holds it only through `synchronized (SMS_RECORD_LOCK)`, on a static object, and uses nothing from `java.util.concurrent`. A thread kept out by it is therefore `BLOCKED`. F-3 now reads the thread's state every 10 ms, for 10 s at most: ended gives "has written", `BLOCKED` at 50 looks in a row gives "waits", otherwise "has not arrived", and the test fails. 50 in a row, because a thread can be `BLOCKED` for a moment on another monitor, for example a class loader's; a single look would take that for the record's lock. 3.2; 2.2; R10; D7; S34, S35 |
+| S-2: C6 is worded wider than its probe | Taken | The claim says what is observed; M-F13 alone is named as the failure that shows the lock; that the write is under the same hold is read, and the code review has to read the method (O-4). 10a, table, "Not claimed" and skeleton |
+| S-3: ruling 172 is not in the text | Taken, the plan's part | Section 9 (heading, SC-6, SC-7), Verdict. The story file is the orchestrator's |
+| C-1: a lost work folder before I4 | Taken | 10.1: `$WORK/pristine` is made again too |
+| C-2: no name for the repeat of a gate | Taken | D11: `gate <name>-r2`, evidence under the same name |
+| C-3: AC-7 has no entry | Taken | 10a: claim C7, with its place in the skeleton |
+| C-4: AC-1's last sentence | Taken | 10a, C1 and skeleton |
+| O-1: two older classes that run backups are not in `REG` | **Declined** | AC-11 does not name them, they are unchanged in what they test here, and the gate at I7 runs them. (`REG` is used at I3 only; the injection runs never use it) |
+| O-2, O-3, O-5 | Nothing to do here | O-3 (U-084's `REG`) is the orchestrator's; it stands in 10.2 |
+
+## Amendment A2 (2026-12-24, before the build, after stories U-071 to U-083)
+
+(Where this section differs from Amendment A3 or the sections, those govern: the blob of T-1, the wording of the lock claim, "SC-6 to be ruled".)
+
+Written at `f1c0c52e`. Seven stories were built and closed after iteration 1 (U-071, U-072, U-076, U-077, U-078, U-081, U-083). **None of them made a production edit or a test of this plan wrong:** the two start blobs are met, every anchor stands as often as the tool
+expects, and the nine edits give the same end blobs. Changes are worked into the sections; the text there governs.
+**Unchanged, byte for byte:** E-1 to E-9, F-1, F-2, the end blobs of `Fetcher` and `Prefs`, the 21 injections of iteration 1. **Added:** one test (F-3) and one injection (M-F13), for a claim that had no probe (point 5). **Changed:** T-1 and T-2.
+Counts now: **18 tests (16 red, 2 guards), 13 injections, 9 re-runs, 27 Gradle runs, 995 tests at the end (977 + 18).**
+
+| # | Point | Change | Place |
+|---|-------|--------|-------|
+| 1 | Start state | `START` must descend from `f1c0c52e`; nine stories are read as `done` from the commit, not from the working tree; `C0` 977. L1 holds, `Builder` included. The 14 classes of `REG` all exist under their names and still have 114 tests. Added to `REG`: `AutoBackupOffRunTest` and `BackupWorkerRetryCapTest`, which run whole backups and Skip through the changed fetch. The other new classes do not reach it, or start no backup of their own; the end gate runs them | I0; L1, L2, L11; 4.0; I3; D1 |
+| 2 | Toolchain | Nothing in the tests depends on an older behaviour: F-1 to F-3 compile against the present libraries, and Truth 1.4.4 and 1.4.5 print the same words for every kind of assertion used here. **Neither the old nor the new tool judges a failure by its class name** (ruling 168); the new one prints the type for the reader. JaCoCo's report is read by the two older scripts without a change | L13; 5.1, "Toolchain"; section 11, S22, S23 |
+| 3a | No refresh; a refusal ends the session (rulings 136, 138) | `ref` after every run, also inside the injection script. **Row D12 was incomplete:** it named only the harmless download | 4.0; T-2; D12 |
+| 3b | Work folder (ruling 133) | Named by the orchestrator's brief. "Made by session 1" is gone | 4.0; I0; I5; D16 |
+| 3c | The framework's hooks | Every `git status` of the plan names paths under `app` or the build files, so none trips on them (each checked). The status lines at I0 come from `HEAD` | 4.0; I0; D15 |
+| 3d | Verdicts | The old script knew only "matches" and "STOP". It checked reasons in the red run only and counted a skipped test as a failure. Now: `detected`, `survived`, `not conclusive`; a reason for every expected failure of this story, and for U-070's nine sets the leading words U-070 recorded; a skipped test is a disturbance. The one allowed repeat is an entry of its own (`r2`) | T-1, T-2; I5, I6; D10, D10a, D11 |
+| 3e | Coverage | `preferences` reads 449 or 444 of 547 at the start and is expected at 451 or 446 of 549 at the end. The story's own effect is read from the class `DataTypePreferences`, which does not flicker | L12; I0 step 4; I7 step 2; D5 |
+| 3f | The APK | No step compares APK hashes. No device step: AC-15 says so | 4.0 |
+| 4 | The two sessions | Log begun at I0, "Hand-over" kept up to date, a table of what the second session runs first, `u82 next` for the next injection, `u82 text red` for a stop after I1 | I0 step 5; I4, I5; section 10 |
+| 5 | Runtime claims | Listed with their probes in the new section 10a. **One had neither a probe nor a true reason:** that no other backup can write between the second look for the marker and the seeding's write. Leaving the lock out would have passed all 17 tests, and a probe is possible. Planned: F-3 with M-F13 | 10a; 2.2; F-3; 5.1; SC-6 |
+| 6 | Hand-overs from closed stories | U-079: its two (item 10; a converter test) go to U-084 and U-085, not here. U-081: "Edits no worker. The five `BackupWorker.kt` texts it relies on are still there". U-083: "no file shared". BUG-031: items 10 to 12 are not this story's. BUG-036, BUG-040: none. BUG-035 item 2 (the cursors of the second fetch) "with or after story U-082": stays out, 2.3 | here |
+| 7 | What follows | The end blobs are unchanged, so **U-084's expectation (`10f5afba…`, `59575cd3…`) stands.** H-1 and H-2: every phrase they cite is still there, and neither note is there yet; U-077's edit of DES-MODERNIZATION-014 touched other lines | Section 10 |
+| 8 | Found on re-reading: item 11 of BUG-031, C-1 and C-5 are carried by **story U-085** since ruling 139, not by U-084 | Corrected wherever the plan named U-084 for them; Amendment A1 below keeps its words | 2.1, 2.3, 2.5, R9 |
+| 8 | Found: lines of `BW` moved; the present floors and figures | Table below L13; L12 | Section 1 |
+| 8 | Found: gates used a coverage report that an earlier run could have left | `gate` deletes the old report first | 4.0 |
+
+(Amendment A1 follows as it was written: its counts, its "`resume`" text and its "handed to U-084" are those of its time.)
 
 ## Amendment A1 (after the plan gates)
 
@@ -65,25 +112,38 @@ Gates on iteration 1: plan-review PASS (nine observations), contract-verificatio
 
 - Story `sdlc/artifacts/build/sprints/sprint-025/U-082-late-visible-sms-look-back-robustness.md` (15 criteria, 2 integration criteria).
 - BUG-031 items 2, 3, 7 (I-6), 9 and rulings 89 to 92, 119 (Q-2: Skip fails cleanly on a binary date).
-- Conduct: rulings 18, 73, 81, 96, 100, 104, 116, 118 and 122 (lock-file rule, standing), 120 and 121 (coverage).
+- Conduct: rulings 18, 73, 81, 96, 100, 104, 116, 118 and 122 (lock-file rule, standing), 120 and 121 (coverage); since Amendment A2 also 133 (work folder), 136 and 138 (no refresh, a refusal ends the session), 139 (what story U-085 carries), 168 (Truth's nested failure class).
+- The framework's checklist for runtime claims, version 1.9.0 of the plugin (section 10a).
 - REQ-MODERNIZATION-020 (AC-1, 7, 13, 16 to 18, 20), REQ-MODERNIZATION-015 AC-13 with CR-016.
 
 ## 1. Assumption Ledger
 
 | # | Statement | How it is known |
 |---|-----------|-----------------|
-| L1 | Start blobs: `Fetcher` `6af6f455…`, `Prefs` `38de9961…`; both unchanged since `b39a3970` | `git rev-parse`, `git diff --name-only b39a3970 HEAD -- app` |
-| L2 | **No earlier unbuilt story changes `Fetcher` or `Prefs`.** U-071: its plan edits build files, CI and documents; it names the two files only in a list of what other stories changed. U-072: story only, build files. U-076, U-077, U-078: neither is in their lists of edits (U-076 cites `Prefs` as read). U-081: plan edits `BW`, `RestoreWorker.kt`, a new `WorkerRetry.kt`, one test. U-083: story AC-14 lists `App.java`, two scheduler files and `BW` | read in the plans and stories; I0 is the judge |
-| L3 | This plan edits **no line of `BW`**. It relies on five of its lines (the Skip call, the newest-date call, the two failure mappings, the broad catch). U-081 edits the start check and the two `Result.retry()` places, U-083 adds a check after `inferBackupType()` for `INCOMING` and `REGULAR` only; neither touches those lines | read; counted at I0 |
+| L1 | Start blobs: `Fetcher` `6af6f455…`, `Prefs` `38de9961…`; both unchanged since `b39a3970` | `git rev-parse`; `git diff --name-only b39a3970 HEAD --` on these two and `Builder` prints nothing. Read again at `f1c0c52e` (A2) |
+| L2 | **No earlier story changed `Fetcher`, `Prefs`, `Builder` or `Window`.** U-071, U-072, U-074, U-076 to U-079, U-081 and U-083 are `done` at `f1c0c52e` | `git diff --stat 9a455b6b HEAD -- app`; the front matter in the commit; I0 is the judge |
+| L3 | This plan edits **no line of `BW`**. It relies on five of its lines (the Skip call, the newest-date call, the two failure mappings, the broad catch). U-081 changed the start check and the two `Result.retry()` places, U-083 added a check after `inferBackupType()` for `INCOMING` and `REGULAR` only (`BW:133` now); none of the five lines changed | read at `f1c0c52e`; each counted once by the tool |
 | L4 | The tests run as `MANUAL` or `SKIP`, so U-083's check never applies. `LateSmsHarness.backup` does not set the run attempt; `TestListenableWorkerBuilder` starts at **1**, not 0. No new test depends on it: there is no retry in any of them | read; U-075 Amendment A1 |
 | L5 | `ContentResolver.query` returns null when no provider is found and for every `RemoteException`, `DeadObjectException` included; it calls `getCount()` before returning, so a failing database throws there | SDK 36 source |
 | L6 | `CursorWindow.getLong` is documented to throw `SQLiteException` for a BLOB. That Robolectric's native SQLite does so is **proved by `realBinaryNewestDate_skip`**, not before. `MatrixCursor.getLong` instead parses the value's text (a byte array gives `NumberFormatException`), and U-079's `UnreadableCellCursor` returns the stored number, as its comment says | SDK 36 source; test |
 | L7 | A binary date sorts above every number | U-079 S17 (desktop SQLite); proved again by the same test |
 | L8 | `AbstractCursor.moveToPosition` is final and calls `onMove` once per real move; a move to the current position, before the first or behind the last row does not call it (story P-1) | SDK 36 source |
 | L9 | U-079's `MmsWithAddressAndText` converts a whole MMS and can be used unedited (story P-2) | its tests are green at HEAD |
-| L10 | `MainViewModel.kt:249` maps `WorkInfo.State.FAILED` to an error state, so a failed Skip shows as a failure, without its reason | read; contract, "Known gap" |
-| L11 | Test count at `9a455b6b`: 881. At the start: recorded at I0, never a condition | `git grep` |
-| L12 | Floors: `service` 0.70, `preferences` 0.65. At U-079's end: 1152/1316 and 448/547; both also count test classes in the package | `app/build.gradle`; evidence |
+| L10 | `MainViewModel.kt:249` (unchanged) maps `WorkInfo.State.FAILED` to an error state, so a failed Skip shows as a failure, without its reason | read; contract, "Known gap" |
+| L11 | Test count: **977** at `f1c0c52e`, 2 skipped in the last gate (881 at `9a455b6b`). Recorded at I0 as `C0`, `T0` | `git grep`; U-083, `qa-results.md` |
+| L12 | Floors: `service` 0.70, `preferences` 0.65. At U-083's end: `service` 1216/1384 (it also counts test helpers), `preferences` 449/547. The latter reads 449 or 444: five lines of `CredentialMigrationGate` come and go (BUG-039, item 3; 444 is derived, not seen). In that report `BackupItemsFetcher` has 89 lines, 3 missed, and `DataTypePreferences` 109, 13 missed. **After the change JaCoCo counts 110 and 111,** and 2 for the new exception class: 549 lines in `preferences` | `app/build.gradle`; the report of 2026-12-23; JaCoCo 0.8.16's own analysis of both files compiled in the scratch folder, which gives 89 and 109 for the start texts |
+| L13 | Toolchain at the start: Gradle 9.9.2, Android Gradle Plugin 9.5.2, Kotlin 2.4.21, compileSdk 37, Robolectric 4.18.1 (tests at SDK 29), Mockito 5.24.0, Truth 1.4.5, JaCoCo 0.8.16, WorkManager 2.9.1 | the build files at `f1c0c52e` |
+| L14 | Gradle's result files put the exception's class in front of the message (`com.google.common.truth.Platform$ComparisonFailureWithFacts: …` for a failed comparison under Truth 1.4.5). The tool looks for words inside the message and cuts a class name in front of it, nested or not | U-083's evidence `I1-red.txt`; section 11, S22 |
+
+**Lines of `BW` this plan cites** (`9a455b6b` → `f1c0c52e`; the texts are the same but for the retries, which U-081 replaced by its helper):
+
+| Place | Then | Now |
+|-------|------|-----|
+| A mail failure is retried | `:171`, `:287` | `:167`, `:283` |
+| The broad catch of `doWork` | `:172` | `:168` |
+| `missing_permission`, Skip and backup | `:223`, `:288` | `:219`, `:284` |
+| The fetch; the cursors closed in `finally` | `:263`; `:292` | `:259`; `:288` |
+| The second fetch after a token refresh | `:478` | `:474` |
 
 ## 2. Design
 
@@ -116,7 +176,7 @@ throws can store a wrong fact, because Skip writes last and the watermark is wri
 |------|--------------|-----------------------------|
 | null: no such provider, or any `RemoteException` | **Caught** | A dead provider gives no error at all: "A short read" |
 | `DeadObjectException` | The platform asks once more, then answers null: **caught**. Wrapped in a `RuntimeException` by a provider: let through, the run fails | The same |
-| `SQLiteException` (disk, corrupt or locked database) | **Caught.** The platform counts the rows inside `query`, so most such errors appear here | Newest date: **caught** (item 9). A cell in the look-back: read as `[BLOB]` (U-079). A failing move: let through; nothing is written; both cursors are closed. In Skip without its warning, and the provider's own text reaches the log, as today: for U-084 (C-1) |
+| `SQLiteException` (disk, corrupt or locked database) | **Caught.** The platform counts the rows inside `query`, so most such errors appear here | Newest date: **caught** (item 9). A cell in the look-back: read as `[BLOB]` (U-079). A failing move: let through; nothing is written; both cursors are closed. In Skip without its warning, and the provider's own text reaches the log, as today: for U-085 (C-1) |
 | `NullPointerException` | **Caught**, as before this story | Let through |
 | `SecurityException` (permission revoked) | Let through on purpose: `missing_permission` tells the user what to do; "failed, try again" would hide it | The same |
 | `IllegalArgumentException` (a provider rejects a column or selection) | Let through: an error that repeating does not cure must not look like a passing one. The run fails, MMS and calls included, as today | The same |
@@ -138,7 +198,7 @@ another door. `newestSmsDate` would store -1; that is practically excluded, beca
 - *How likely:* it needs more rows than one cursor window holds, and a death between two pages. Android normally ends the app too when such a provider
   dies (a comment in `ContentResolver.query`; not observed).
 
-It is item 11 of BUG-031, for story U-084, which changes the same loops.
+It is item 11 of BUG-031, carried by story U-085 (ruling 139).
 
 **A partly processed run.** The fetch ends before the first upload (`BW:263`), so no item of the run is uploaded when an SMS
 query fails. What earlier runs recorded stays; so does a successful seeding of the same run, which is true whatever
@@ -168,6 +228,9 @@ method while another thread's first append has already written the marker, and e
 BUG-031 asked to check this ("Not verified", 2). Run on the real `Prefs` with stand-in Android classes: 0 of 600 entries lost
 with the new method beside it; **150 of 600 lost** with the check inside, in three runs out of three.
 
+**The look and the write are one step** (Amendment A2). `overlappingUpgradeSeeding_lateSmsUploaded` runs both backups on one thread, so it shows the look and not the lock: with `synchronized` taken away from the new method all 17 tests of iteration 1 would pass. F-3 closes that gap. A second thread starts its own write at the moment
+of the second look. The lock is a `synchronized` monitor, so a writer that is kept out shows the state `BLOCKED`, and the test asks for that state (Amendment A3). Without the lock the writer ends, and the first backup would then act on an answer that is no longer true (M-F13).
+
 ### 2.3 Every cursor
 
 | Cursor | Opened (HEAD) | Closed today | After the fix |
@@ -182,7 +245,7 @@ with the new method beside it; **150 of 600 lost** with the check inside, in thr
 - The `catch` is for `RuntimeException`; an `Error` ends the process.
 - *Why by hand:* `try`-with-resources (the code level is Java 17) would fit the seed and newest-date cursors, where `finally` is kept as in the existing code; it
   does not fit the window and forward cursors, which must stay open on success because the worker closes them.
-- Not here: cursors of `BulkFetcher` when a later type throws, and the second fetch after a token refresh (BUG-035).
+- Not here: cursors of `BulkFetcher` when a later type throws, and the second fetch after a token refresh (BUG-035, item 2, which that bug places "with or after story U-082"; `BW` is outside this story by AC-12).
 
 **The unneeded read** is `for (int i = 0; forward.moveToPosition(i); i++)` (`:125`). With no entry above the watermark its
 body never reads a row, but on a phone each move can fetch a page of the backlog from the provider. The new condition counts
@@ -219,8 +282,8 @@ the count of entries above the watermark is taken from the set the rows are comp
 Also for U-084:
 - The comment above the second read is indented with it. The filtering and the "late SMS" log line now stand in the static method `selectRows`, which gets the
   record as a parameter. U-084's line numbers shift.
-- New work from this story's gates: item 11 of BUG-031 (the short read) with C-1 (a `SQLiteException` from a move over the seed rows, treated as a failed
-  query); and C-5 (after a failed seeding, use the record of a backup that has seeded meanwhile).
+- **For story U-085, not U-084** (ruling 139, made after Amendment A1): item 11 of BUG-031 (the short read), C-1 (a `SQLiteException` from a move over the seed rows, treated as a failed
+  query) and C-5 (after a failed seeding, use the record of a backup that has seeded meanwhile). U-084's own table and U-085's story say the same.
 
 ## 2a. Patterns, Anti-Patterns and Sources
 
@@ -234,7 +297,7 @@ Books recalled, not opened; SDK sources read.
 - **Double-checked test under a lock** (Goetz, *Java Concurrency in Practice*, "check-then-act"; recalled). The upgrade path
   was check, query, act without a lock; the query must stay outside it, so the check is repeated inside.
 - **Execute-around / resource owner** (recalled). One frame owns both cursors until they are handed over.
-- **Decorator and Saboteur** (Meszaros, *xUnit Test Patterns*; recalled): `SmsProviderFaults`.
+- **Decorator and Saboteur** (Meszaros, *xUnit Test Patterns*; recalled): `SmsProviderFaults`. F-3 is a decorator over the preferences that opens the critical moment on purpose instead of hoping for it with many repetitions.
 - *Anti-patterns avoided:* error hiding (a catch that returns a plausible value); duplicated knowledge (the set of
   "failures" is decided in `queryOrFail` only, and `performQuery` calls it); a message copied from a foreign exception.
 - Sources read: `AbstractCursor`, `MatrixCursor`, `MergeCursor`, `CursorWindow`, `ContentResolver` of SDK 36.
@@ -517,7 +580,8 @@ new:
 
 ### 3.2 New files
 
-Written by the tool (LF). Blobs: F-1 `81bc44588cce30dc3fe4b0ac58f65f65324d132c`, F-2 `26b6707e2655d20225a06d69d5a4e0165f3804ce`.
+Written by the tool (LF). Blobs: F-1 `81bc44588cce30dc3fe4b0ac58f65f65324d132c`, F-2 `26b6707e2655d20225a06d69d5a4e0165f3804ce`, F-3 (Amendments A2, A3) `f2307dc25be64cb8f7b52a55ca1e6d5c4cb671b0`.
+F-3 uses only methods that exist at the start, so it compiles and is red there. It finds the critical look by its place (the first one after the seed query), not by a count, because U-084 adds another look before the query.
 F-1 wraps `ProviderDouble` and is registered over it for `sms`, as U-079's `BinaryCellProvider` is. Its cursor throws from `getLong` as well as
 from `getString`, which the older fixture does not; `realBinaryNewestDate_skip` compares it with the platform's cursor.
 
@@ -980,24 +1044,122 @@ class SmsProviderFaultsTest {
 }
 ```
 
+#### F-3 `app/src/test/java/com/zegoggles/smssync/service/UpgradeSeedLockTest.kt`
+
+```kotlin
+package com.zegoggles.smssync.service
+
+import android.content.SharedPreferences
+import com.google.common.truth.Truth.assertThat
+import com.google.common.truth.Truth.assertWithMessage
+import com.zegoggles.smssync.mail.DataType
+import com.zegoggles.smssync.preferences.Preferences
+import com.zegoggles.smssync.preferences.SmsBackupWindow
+import com.zegoggles.smssync.service.SmsFixture.D
+import com.zegoggles.smssync.service.SmsFixture.HOUR
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+
+/**
+ * U-082 (BUG-031, item 2 d): the upgrade seeding looks for the marker again after its query, and no
+ * other backup can write between that look and the seeding's own write. SmsProviderFaultsTest shows
+ * the look itself, with both backups on one thread; here the second backup is a second thread.
+ */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [29])
+class UpgradeSeedLockTest {
+
+    /** Preferences that call [afterLook] once the marker was looked for, before the app gets the answer. */
+    private class WatchedPreferences(private val stored: SharedPreferences, private val afterLook: () -> Unit) :
+        SharedPreferences by stored {
+        override fun contains(key: String?): Boolean {
+            val there = stored.contains(key)
+            if (key == SmsBackupWindow.MARKER_KEY) afterLook()
+            return there
+        }
+    }
+
+    /**
+     * Looks at [writer] every 10 ms until it has ended, or has waited for a lock at 50 looks in a row,
+     * for 10 s at most. BLOCKED is the state of a thread that waits for a synchronized block, as the
+     * record's lock is one; 50 in a row, because a thread can be BLOCKED for a moment elsewhere, for
+     * example while a class is loaded. A writer that comes too late is not taken for one kept out.
+     */
+    private fun arrival(writer: Thread): String {
+        var blocked = 0
+        repeat(1_000) {
+            when (writer.state) {
+                Thread.State.TERMINATED -> return "has written"
+                Thread.State.BLOCKED -> if (++blocked == 50) return "waits"
+                else -> blocked = 0
+            }
+            Thread.sleep(10)
+        }
+        return "has not arrived"
+    }
+
+    /**
+     * The other backup starts to write at the first look after the seed query. It must arrive at the
+     * record's lock and be kept waiting there, and it must finish after the seeding.
+     */
+    @Test
+    fun markerLookedForAgain_anotherBackupsWriteWaitsForTheSeeding() {
+        @Suppress("DEPRECATION")
+        val context = RuntimeEnvironment.application
+        val stored = InMemorySharedPreferences()
+        val other = Preferences(context, stored).dataTypePreferences
+        other.setMaxSyncedDate(DataType.SMS, D)
+        var queried = false
+        val sms = ProviderDouble(DataType.SMS).apply {
+            add(D - HOUR, "+15550200001", "visible at the upgrade")
+            beforeQuery = { queried = true }
+        }
+        registerProvider(context, "sms", sms)
+
+        val otherBackup = Thread { other.seedSmsBackupRecord(emptyList()) }.apply { isDaemon = true }
+        var write = "not started, no second look"
+        val watched = WatchedPreferences(stored) {
+            if (queried && otherBackup.state == Thread.State.NEW) {
+                otherBackup.start()
+                write = arrival(otherBackup)
+            }
+        }
+        val upgraded = Preferences(context, watched).dataTypePreferences
+        BackupItemsFetcher(context.contentResolver, BackupQueryBuilder(upgraded)).getItemsForDataType(DataType.SMS, null, -1).close()
+
+        assertWithMessage("the other backup's write at the second look for the marker").that(write).isEqualTo("waits")
+        otherBackup.join(10_000)
+        assertWithMessage("the other backup ends after the seeding").that(otherBackup.isAlive).isFalse()
+        assertThat(upgraded.hasSmsBackupRecordMarker()).isTrue()
+        assertWithMessage("entries of the seeding").that(upgraded.getSmsBackupRecord()).hasSize(1)
+    }
+}
+```
+
 ### 3.3 Tools
 
-Blobs: T-1 `e057adc4edb401d51964735332461d0adb955345`, T-2 `0c01d8ecd967793d4209d2dff91d31e20851cd27`. T-1 applies the edits, counts anchors and compares failing
-sets. T-2 runs one injection: clean check, write-ahead entry with the expected set, one edit, one Gradle run, restore by copy, proof
-(sha256 of both files and the exact porcelain lines), `- restored:` line, comparison. It refuses to start while an entry is open.
+Blobs (T-1 of Amendment A3, T-2 of Amendment A2): T-1 `a988b0da39782b685ee424837ee24feaf201933f`, T-2 `7cde151fd5cc51cd311e108b404bd5c0d2c2132e`. T-1 applies the edits, counts anchors, compares failing
+sets with the reason of each failure, and names the next injection. T-2 runs one injection: clean check, write-ahead entry with the expected set, one edit, one Gradle run, restore by copy, proof
+(sha256 of both files and the exact porcelain lines), `- restored:` line, search for a refusal, comparison, `- verdict:` line. It refuses to start while an entry is open or when the run has an entry already.
 
 #### T-1 `sdlc/artifacts/build/sprints/sprint-025/U-082/evidence/tools/u082.py`
 
 ```python
 """U-082 tool. From the repository root, always: python -I -X utf8 u082.py <command> ...
-  files <plan.md>            write F-1 and F-2 (LF); refuses if one exists
+  files <plan.md>            write F-1 to F-3 (LF); refuses if one exists
   apply <plan.md> <part>     apply the edits of part 1 or 2; all or none
-  text start|part1|fixed     count every anchor and compare blobs
+  text start|red|part1|fixed count every anchor and compare blobs (red: the start plus the new files)
   inject <id>                apply one injection and compare the blob; refuses if the file is not the fixed one
   expect <run>               print the expected failing set of a run
-  cases <run> <results>      failing set of SmsProviderFaultsTest against SETS
-  recorded <M-L..> <results> failing set of U-070's five classes against the set U-070 recorded
-Exit 0 only when everything matches. Files keep their line endings (CRLF or LF)."""
+  cases <run> <results>      failing set of this story's two classes against SETS, with the reasons of WHY
+  recorded <M-L..> <results> failing set of U-070's five classes against the set and the reasons U-070 recorded
+  next                       counts of the mutation log, and the next injection without the verdict "detected"
+Exit 0 only when everything matches. Files keep their line endings (CRLF or LF). A failure is judged by the
+test's name and the message, never by the exception's class. SURVIVED: the run is sound, but a test that
+should have failed passed; DOES NOT MATCH: anything else, so the run shows nothing."""
 import hashlib, os, re, sys
 import xml.etree.ElementTree as ET
 
@@ -1007,13 +1169,16 @@ FE, PR = S + 'service/BackupItemsFetcher.java', S + 'preferences/DataTypePrefere
 BW, OG, FX = S + 'service/BackupWorker.kt', T + 'LateVisibleSmsOverlapAndGuardsTest.kt', T + 'LateVisibleSmsFixtures.kt'
 NAMES = {'Fetcher': FE, 'Prefs': PR}
 REC = 'sdlc/artifacts/build/sprints/sprint-024/U-070/evidence/mutations/'
+LOG = 'sdlc/artifacts/build/sprints/sprint-025/U-082/evidence/mutation-log.md'
 BLOBS = {  # state -> (Fetcher, Prefs)
     'start': ('6af6f4551e551b23bc056a08afef53e694a4900d', '38de99619791a23222c6db1b26f6e49a6a8ae2bb'),
+    'red': ('6af6f4551e551b23bc056a08afef53e694a4900d', '38de99619791a23222c6db1b26f6e49a6a8ae2bb'),
     'part1': ('d19d7acdd977dfb364ad376166926cca0d616fbd', '59575cd3494a4d7ad258f5808a8bdb47a1132068'),
     'fixed': ('10f5afbab75dddf79ad682bba122b7d337624ba4', '59575cd3494a4d7ad258f5808a8bdb47a1132068'),
 }
 NEW = {T + 'SmsProviderFaults.kt': '81bc44588cce30dc3fe4b0ac58f65f65324d132c',
-       T + 'SmsProviderFaultsTest.kt': '26b6707e2655d20225a06d69d5a4e0165f3804ce'}
+       T + 'SmsProviderFaultsTest.kt': '26b6707e2655d20225a06d69d5a4e0165f3804ce',
+       T + 'UpgradeSeedLockTest.kt': 'f2307dc25be64cb8f7b52a55ca1e6d5c4cb671b0'}
 EMPTY = '            return emptyCursor();\n'
 LEFT = '            Log.w(TAG, "BackupItemsFetcher: SMS are left to the next backup, " + e.getMessage());\n'
 SEED = 'entriesOf(queryOrFail(queryBuilder.buildSmsSeedQuery(newest), "seed query"))'
@@ -1022,7 +1187,8 @@ LOOP = '            for (int i = 0; entriesAbove > 0 ? forward.moveToPosition(i)
 CLOSE = '            window.close();\n            if (forward != null) forward.close();\n'
 SKIP = '            Log.w(TAG, "BackupItemsFetcher: Skip not done, nothing is changed, " + e.getMessage());\n'
 FORWARD = 'return performQuery(queryBuilder.buildQueryForDataType(DataType.SMS, group, max));\n'
-# id -> (file, old, new). M-F1 to M-F12 are this story's; M-L are U-070's, re-anchored where noted in the plan.
+HELD = '            return !hasSmsBackupRecordMarker() && seedSmsBackupRecord(entries);\n'
+# id -> (file, old, new), in the order of the runs. M-F1 to M-F13 are this story's; M-L are U-070's, re-anchored where noted in the plan.
 INJ = {
     'M-F1': (FE, FLAG, '                preferences.seedSmsBackupRecord(new HashSet<String>());\n'),
     'M-F2': (FE, SEED, 'entriesOf(performQuery(queryBuilder.buildSmsSeedQuery(newest)))'),
@@ -1038,6 +1204,7 @@ INJ = {
     'M-F10': (FE, LOOP, '            for (int i = 0; forward.moveToPosition(i); i++) {\n'),
     'M-F11': (FE, SKIP, ''),
     'M-F12': (FE, FLAG, '                ' + FORWARD),
+    'M-F13': (PR, '        synchronized (SMS_RECORD_LOCK) {\n' + HELD + '        }\n', HELD[4:]),
     'M-L1': (FE, '        boolean lookBack = true;\n', '        boolean lookBack = false;\n'),
     'M-L5': (FE, '            if (isRecorded(record, SmsBackupWindow.entryOf(window))) {\n', '            if (false) {\n'),
     'M-L15': (FE, SEED, 'new HashSet<String>()'),
@@ -1053,6 +1220,7 @@ INJ_BLOBS = {
     'M-F1': '9097a17b6110', 'M-F2': '5ccdd664074e', 'M-F3': 'f855e34fc259', 'M-F4': '9aa3c27be048',
     'M-F5': 'f72ef5fb80f4', 'M-F6': 'c1d61e835850', 'M-F7': 'a55034ed241f', 'M-F8': 'e2e026ac1874',
     'M-F9': '219c6f81492e', 'M-F10': '2f8908a31b77', 'M-F11': 'c55a55485b95', 'M-F12': 'a8e7f4f93bec',
+    'M-F13': '4f237aeff1dc',
     'M-L1': '1485e50fc642', 'M-L5': '6fbfdfdd68f0', 'M-L15': '2a759d136c62', 'M-L17': '1c26c7934c9b',
     'M-L18a': '1dfa4d0ffa52', 'M-L18b': 'e8a1d117ab85', 'M-L19i': '6bcd87fe98fc', 'M-L19ii': '53e4c15d43a6',
     'M-L26': '6613778d3ecb',
@@ -1066,16 +1234,28 @@ WINDOW = {'failedWindow_nothingPassedOver_noCursor', 'failedWindow_nothingPassed
 OVERLAP = {'overlappingUpgradeSeeding_lateSmsUploaded'}
 CLOSED = {'lateException_window', 'lateException_forward'}
 MOVES = {'forwardRowsNotRead_nothingLate', 'forwardRowsNotRead_oneLateSms'}
-RED = UPGRADE | SKIPSEED | SKIPNEW | BINARY | WINDOW | OVERLAP | CLOSED | MOVES
+LOCK = {'markerLookedForAgain_anotherBackupsWriteWaitsForTheSeeding'}
+RED = UPGRADE | SKIPSEED | SKIPNEW | BINARY | WINDOW | OVERLAP | CLOSED | MOVES | LOCK
 ALL = RED | GUARDS
 SETS = {'RED': RED, 'PART1': CLOSED | MOVES, 'GREEN': set(),
-        'M-F1': UPGRADE, 'M-F2': SKIPSEED, 'M-F3': SKIPNEW, 'M-F4': {'emptyPhone_skip'}, 'M-F5': WINDOW, 'M-F6': OVERLAP,
+        'M-F1': UPGRADE, 'M-F2': SKIPSEED, 'M-F3': SKIPNEW, 'M-F4': {'emptyPhone_skip'}, 'M-F5': WINDOW, 'M-F6': OVERLAP | LOCK,
         'M-F7': BINARY, 'M-F8': CLOSED, 'M-F9': CLOSED, 'M-F10': MOVES, 'M-F11': SKIPSEED | SKIPNEW | BINARY,
-        'M-F12': GUARDS - {'emptyPhone_skip'}}
-# RED: what the first line of the failure must contain, so that a test does not fail for another reason
-REASON = {**{n: 'unexpected (' for n in UPGRADE | WINDOW}, **{n: 'instance of' for n in SKIPSEED | SKIPNEW},
-          **{n: 'Skip warnings' for n in BINARY}, **{n: 'missing (1)' for n in OVERLAP},
-          **{n: 'cursor closed' for n in CLOSED}, **{n: 'moves of the forward cursor' for n in MOVES}}
+        'M-F12': GUARDS - {'emptyPhone_skip'}, 'M-F13': LOCK}
+
+
+def why(text, names):
+    return {n: text for n in names}
+
+
+# what the message of each expected failure must contain, so that a test does not fail for another reason
+UNREAD, NOLOOK = {**why('window cursor closed', CLOSED), **why('moves of the forward cursor', MOVES)}, why('no second look', LOCK)
+WHY = {'RED': {**why('unexpected (', UPGRADE | WINDOW), **why('instance of', SKIPSEED | SKIPNEW), **why('Skip warnings', BINARY),
+               **why('missing (1)', OVERLAP), **UNREAD, **NOLOOK},
+       'PART1': UNREAD, 'M-F1': why('unexpected (2)', UPGRADE), 'M-F2': why('instance of', SKIPSEED), 'M-F3': why('instance of', SKIPNEW),
+       'M-F4': why('instance of', {'emptyPhone_skip'}), 'M-F5': why('unexpected (1)', WINDOW), 'M-F6': {**why('missing (1)', OVERLAP), **NOLOOK},
+       'M-F7': why('instance of', BINARY), 'M-F8': why('window cursor closed', CLOSED), 'M-F9': why('forward cursor closed', CLOSED),
+       'M-F10': why('moves of the forward cursor', MOVES), 'M-F11': why('Skip warnings', SKIPSEED | SKIPNEW | BINARY),
+       'M-F12': why('unexpected (1)', GUARDS - {'emptyPhone_skip'}), 'M-F13': why('has written', LOCK)}
 # (name, file, text, count at start, after part 1, after part 2); old and new texts of the edits are checked by apply
 ANCHORS = [
     ('lock-test-seeds', OG, 'restorePreferences.seedSmsBackupRecord(listOf(expected[i]))', 1, 1, 1),
@@ -1095,6 +1275,7 @@ ANCHORS = [
     ('BW-permission', BW, 'Log.w(TAG, "BackupWorker: SecurityException during SKIP for $type", e)', 1, 1, 1),
     ('FX-double', FX, 'internal class ProviderDouble(private val kind: DataType) : ContentProvider() {\n', 1, 1, 1),
     ('FX-hook', FX, '    var beforeQuery: ((String) -> Unit)? = null\n', 1, 1, 1),
+    ('memory-prefs', OG, 'internal class InMemorySharedPreferences : SharedPreferences {\n', 1, 1, 1),
     ('FX-backup', FX, '    fun backup(transport: MailTransport, skip: Boolean = false,', 1, 1, 1),
     ('MMS-fixture', T + 'SmsBinaryColumnFixtures.kt', 'internal class MmsWithAddressAndText(private val rows: ProviderDouble, private val recipient: String)', 1, 1, 1),
     ('log-helper', T + 'WorkerLogs.kt', 'internal fun workerLogs(priority: Int): List<ShadowLog.LogItem> =\n', 1, 1, 1),
@@ -1140,7 +1321,7 @@ def swap(path, pairs):
 def files(plan):
     found = re.findall(r'^#### F-\d+ `([^`]+)`\n+```kotlin\n(.*?)^```$', load(plan)[0], re.S | re.M)
     if [p for p, _ in found] != list(NEW) or any(os.path.exists(p) for p in NEW):
-        sys.exit('BAD the plan does not hold exactly F-1 and F-2, or one of them exists already; nothing written')
+        sys.exit('BAD the plan does not hold exactly F-1 to F-3, or one of them exists already; nothing written')
     return write([(path, text, False, NEW[path]) for path, text in found])
 
 
@@ -1165,7 +1346,7 @@ def text(mode):
         bad += got != want
         print(f"{'ok ' if got == want else 'BAD'} blob={got[:8]} expected={want[:8]} {path}")
     for name, path, needle, *counts in ANCHORS:
-        n, want = load(path)[0].count(needle), counts[('start', 'part1', 'fixed').index(mode)]
+        n, want = load(path)[0].count(needle), counts[{'start': 0, 'red': 0, 'part1': 1, 'fixed': 2}[mode]]
         bad += n != want
         print(f"{'ok ' if n == want else 'BAD'} {name} found={n} expected={want} {path}")
     for path, want in NEW.items():
@@ -1185,9 +1366,17 @@ def inject(name):
     return write([(path, got, crlf, INJ_BLOBS[name])])
 
 
+def kind(message):
+    """The leading words of a failure: 'missing', 'unexpected', 'expected to be empty', 'SMS queries', ..."""
+    first = re.sub(r'^[\w$]+(\.[\w$]+)+: ', '', message).split(' / ')[0]
+    return re.split(r'[(:\[]', first)[0].strip()
+
+
 def recording(name):
+    """-> (every case, {failing case: leading words of its recorded message})"""
     rows = [l.split() for l in load(f'{REC}{name}-cases.txt')[0].split('\n') if l.startswith('com.') and '#' in l]
-    return {r[0] for r in rows}, {r[0] for r in rows if r[1] in ('FAIL', 'ERROR')}
+    said = dict(l.split(' :: ', 1) for l in load(f'{REC}{name}-message.txt')[0].split('\n') if ' :: ' in l)
+    return {r[0] for r in rows}, {r[0]: kind(said[r[0].split('#')[1]]) for r in rows if r[1] in ('FAIL', 'ERROR')}
 
 
 def expect(run):
@@ -1197,45 +1386,64 @@ def expect(run):
 
 
 def failing(results, classes):
-    failed, seen = {}, set()
+    """-> ({failed case: message}, every case, disturbances)"""
+    failed, seen, odd = {}, set(), set()
     for cls in classes:
         path = os.path.join(results, f'TEST-{cls}.xml')
         if not os.path.isfile(path):
-            print(f'BAD no result file for {cls}')
+            odd.add(f'no result file: {cls}')
             continue
         for tc in ET.parse(path).getroot().iter('testcase'):
             key = f"{cls}#{tc.get('name')}"
             seen.add(key)
-            el = next((e for e in (tc.find('failure'), tc.find('error'), tc.find('skipped')) if e is not None), None)
+            if tc.find('skipped') is not None:
+                odd.add(f'skipped: {key}')
+            el = next((e for e in (tc.find('failure'), tc.find('error')) if e is not None), None)
             if el is not None:
                 failed[key] = ' / '.join((el.get('message') or '').split('\n'))
-                print(f'FAIL {key} {failed[key][:200]}')
-    return failed, seen
+                print(f"FAIL {key} [{el.get('type')}] {failed[key][:400]}")
+    return failed, seen, odd
 
 
-def compare(run, seen, every, failed, want, wrong):
-    lists = (('not run', every - seen), ('unknown', seen - every), ('expected to fail, passed', want - failed),
+def compare(run, seen, every, failed, want, wrong, odd):
+    passed = want - failed
+    other = (('disturbed', odd), ('not run', every - seen), ('unknown', seen - every),
              ('failed, not expected', failed - want), ('failed for another reason', wrong))
-    for label, names in lists:
+    for label, names in other + (('expected to fail, passed', passed),):
         for n in sorted(names):
             print(f'BAD {label}: {n}')
-    ok = not any(names for _, names in lists)
-    print(f"RESULT run={run} cases={len(seen)} failed={len(failed)} expected={len(want)} {'matches' if ok else 'DOES NOT MATCH'}")
-    return ok
+    sound = not any(names for _, names in other)
+    end = 'matches' if sound and not passed else 'SURVIVED' if sound and run in INJ else 'DOES NOT MATCH'
+    print(f'RESULT run={run} cases={len(seen)} failed={len(failed)} expected={len(want)} {end}')
+    return end == 'matches'
 
 
 def cases(run, results):
-    cls = 'com.zegoggles.smssync.service.SmsProviderFaultsTest'
-    failed, seen = failing(results, [cls])
+    failed, seen, odd = failing(results, ['com.zegoggles.smssync.service.' + c for c in ('SmsProviderFaultsTest', 'UpgradeSeedLockTest')])
     short = {k.split('#')[1]: v for k, v in failed.items()}
-    wrong = {n for n, m in short.items() if run == 'RED' and REASON.get(n, '') not in m}
-    return compare(run, {k.split('#')[1] for k in seen}, ALL, set(short), SETS[run], wrong)
+    wrong = {n for n, m in short.items() if n in SETS[run] and WHY[run][n] not in m}
+    return compare(run, {k.split('#')[1] for k in seen}, ALL, set(short), SETS[run], wrong, odd)
 
 
 def recorded(name, results):
     every, want = recording(name)
-    failed, seen = failing(results, sorted({k.split('#')[0] for k in every}))
-    return compare(name, seen, every, set(failed), want, set())
+    failed, seen, odd = failing(results, sorted({k.split('#')[0] for k in every}))
+    wrong = {n for n, m in failed.items() if n in want and kind(m) != want[n]}
+    return compare(name, seen, every, set(failed), set(want), wrong, odd)
+
+
+def following():
+    log = load(LOG)[0]
+    verdict = {}
+    for part in re.split(r'^### ', log, flags=re.M)[1:]:
+        found = re.search(r'^- verdict: (detected|survived|not conclusive)', part, re.M)
+        verdict[part.split(' APPLYING ')[0]] = found.group(1) if found else 'none'
+    count = lambda v: sum(x == v for x in verdict.values())
+    print(f"applied={len(verdict)} restored={len(re.findall('^- restored: ', log, re.M))} detected={count('detected')} "
+          f"survived={count('survived')} not-conclusive={count('not conclusive')} no-verdict={count('none')}")
+    due = [i for i in INJ if 'detected' not in (verdict.get(i), verdict.get(i + '-r2'))]
+    print(f"next={due[0] if due else 'none: go to I7'}")
+    return True
 
 
 if __name__ == '__main__':
@@ -1243,6 +1451,7 @@ if __name__ == '__main__':
     here = (len(a) == 2 and a[0] == 'files' and files, len(a) == 3 and a[0] == 'apply' and a[2] in '12' and apply,
             len(a) == 2 and a[0] == 'text' and a[1] in BLOBS and text, len(a) == 2 and a[0] == 'inject' and a[1] in INJ and inject,
             len(a) == 2 and a[0] == 'expect' and (a[1] in SETS or a[1] in INJ) and expect,
+            a == ['next'] and following,
             len(a) == 3 and a[0] == 'cases' and a[1] in SETS and cases,
             len(a) == 3 and a[0] == 'recorded' and a[1] in INJ and a[1].startswith('M-L') and recorded)
     run = next((f for f in here if f), None)
@@ -1256,12 +1465,13 @@ if __name__ == '__main__':
 ```bash
 #!/usr/bin/env bash
 # U-082: one failure injection, start to end. From the repository root, one id per call:
-#   WORK=<work folder> bash sdlc/artifacts/build/sprints/sprint-025/U-082/evidence/tools/u082_inject.sh <id>
-# Order: clean check, write-ahead entry, edit, one Gradle run, restore at once, proof, comparison.
+#   WORK=<work folder> bash sdlc/artifacts/build/sprints/sprint-025/U-082/evidence/tools/u082_inject.sh <id> [r2]
+# Order: clean check, write-ahead entry, edit, one Gradle run, restore at once, proof, comparison, verdict.
+# "r2" after the id: the one repeat the decision table allows, as its own entry <id>-r2.
 # "restore" as the only argument puts the fixed files back (after an interrupted call) and proves it.
 set -u
 unset MSYS_NO_PATHCONV
-id=${1:?id or restore}; : "${WORK:?}"
+id=${1:?id or restore}; run=$id${2:+-$2}; : "${WORK:?}"
 U=sdlc/artifacts/build/sprints/sprint-025/U-082/evidence
 LOG=$U/mutation-log.md; TOOL=$U/tools/u082.py
 SAN=sdlc/artifacts/build/sprints/sprint-020/U-063/evidence/tools/sanitize.py
@@ -1270,12 +1480,13 @@ FE=app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java
 PR=app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
 P=com.zegoggles.smssync
 now() { date -u +%Y-%m-%dT%H:%M:%SZ; }
-stop() { echo "STOP $id: $*"; exit 1; }
+stop() { echo "STOP $run: $*"; exit 1; }
 clean() { sha256sum -c --quiet "$WORK/pristine.sha256" && [ "$(git status --porcelain -- app/src/main)" = " M $PR"$'\n'" M $FE" ]; }
 restore() {
   cp "$WORK/pristine/BackupItemsFetcher.java" "$FE" && cp "$WORK/pristine/DataTypePreferences.java" "$PR" && clean || return 1
   echo "- restored: $(now) sha-exit=0, porcelain as before" >> "$LOG"
 }
+refused() { grep -nE 'HTTP[^ ]* (403|429)|status code (403|429)|Too Many Requests|Could not (GET|HEAD)|[Rr]ate.?limit' "$1"; }
 entries() { echo "$(grep -c '^### .* APPLYING ' "$LOG") $(grep -c '^- restored: ' "$LOG")"; }
 [ -f "$LOG" ] && [ -f "$WORK/pristine.sha256" ] || stop "no log or no pristine copies (step I4)"
 read -r applied restored <<< "$(entries)"
@@ -1284,71 +1495,91 @@ if [ "$id" = restore ]; then
   restore || stop "RESTORE FAILED: recovery note of the log"
   echo "restored"; exit 0
 fi
+case ${2:-} in ''|r2) ;; *) stop "the second argument can only be r2" ;; esac
 case $id in
-  M-F*) mode=cases; T="--tests $P.service.SmsProviderFaultsTest" ;;
+  M-F*) mode=cases; T="--tests $P.service.SmsProviderFaultsTest --tests $P.service.UpgradeSeedLockTest" ;;
   M-L*) mode=recorded; T="--tests $P.service.LateVisibleSmsRegressionTest --tests $P.service.LateVisibleSmsBackupTest --tests $P.service.LateVisibleSmsSkipResetRestoreTest --tests $P.service.BackupQueryBuilderWindowTest --tests $P.preferences.SmsBackupWindowTest" ;;
   *) stop "unknown id" ;;
 esac
 [ "$applied" -eq "$restored" ] || stop "an entry is open ($applied applied, $restored restored)"
+! grep -q "^### $run APPLYING " "$LOG" || stop "$run has an entry already; nothing done"
 clean || stop "not clean before the injection; nothing done"
 expected=$(python -I -X utf8 "$TOOL" expect "$id") || stop "no expected set; nothing done"
-{ echo; echo "### $id APPLYING $(now)"; echo "- $expected"; } >> "$LOG"
-if python -I -X utf8 "$TOOL" inject "$id" > "$WORK/logs/$id-edit.log" 2>&1; then
-  rm -rf "${R:?}"
+{ echo; echo "### $run APPLYING $(now)"; echo "- $expected"; } >> "$LOG"
+if python -I -X utf8 "$TOOL" inject "$id" > "$WORK/logs/$run-edit.log" 2>&1; then
+  rm -rf app/build/test-results/testDebugUnitTest
   # shellcheck disable=SC2086
-  ./gradlew --console=plain :app:testDebugUnitTest $T > "$WORK/logs/$id.log" 2>&1; g=$?
-  echo "exit=$g" >> "$WORK/logs/$id.log"
+  ./gradlew --console=plain :app:testDebugUnitTest $T > "$WORK/logs/$run.log" 2>&1; g=$?
+  echo "exit=$g" >> "$WORK/logs/$run.log"
 else
   g=none
 fi
 restore || stop "RESTORE FAILED: recovery note of the log; nothing else runs"
-cat "$WORK/logs/$id-edit.log"
-echo "- edit: $(tail -n 1 "$WORK/logs/$id-edit.log"); Gradle exit=$g" >> "$LOG"
-[ "$g" != none ] || stop "the edit was refused or gave another blob"
-python -I -X utf8 "$TOOL" "$mode" "$id" "$R" > "$WORK/logs/$id-cases.log" 2>&1; c=$?
-echo "- $(tail -n 1 "$WORK/logs/$id-cases.log" | tr -d '\r')" >> "$LOG"
-tail -n 1 "$WORK/logs/$id-cases.log"
-mkdir -p "$U/mutations"
-python -I -X utf8 "$SAN" "$WORK/logs/$id-cases.log" "$U/mutations/$id.txt" || stop "sanitize refused"
-[ "$c" -eq 0 ] || stop "failing set does not match"
+cat "$WORK/logs/$run-edit.log"
+echo "- edit: $(tail -n 1 "$WORK/logs/$run-edit.log" | tr -d '\r'); Gradle exit=$g" >> "$LOG"
+v="not conclusive"; reason="the failing set or a reason does not match"
+if [ "$g" = none ]; then
+  reason="the edit was refused or gave another blob"
+elif refused "$WORK/logs/$run.log"; then
+  reason="refusal=YES, a repository refused: row D12, the session ends"
+else
+  python -I -X utf8 "$TOOL" "$mode" "$id" "$R" > "$WORK/logs/$run-cases.log" 2>&1
+  last=$(tail -n 1 "$WORK/logs/$run-cases.log" | tr -d '\r')
+  echo "- $last" >> "$LOG"; echo "$last"
+  mkdir -p "$U/mutations"
+  if ! python -I -X utf8 "$SAN" "$WORK/logs/$run-cases.log" "$U/mutations/$run.txt"; then reason="sanitize refused: row D14"
+  else
+    case "$g $last" in
+      "1 RESULT "*" matches") v=detected ;;
+      *" SURVIVED") v=survived; reason="the run is sound and a test that should have failed passed: row D10a" ;;
+    esac
+  fi
+fi
+echo "- verdict: $v" >> "$LOG"; echo "verdict: $v"
+[ "$v" = detected ] || stop "$reason"
 ```
 
 ## 4. Steps
 
-### 4.0 Conventions
+### 4.0 Conventions: this block opens every shell call
 
 ```bash
 unset MSYS_NO_PATHCONV          # from the repository root, in every call; shell state does not persist
-W=sdlc/artifacts/build/sprints/sprint-025/U-082; E=$W/evidence; TL=$E/tools
+W=sdlc/artifacts/build/sprints/sprint-025/U-082; E=$W/evidence; TL=$E/tools; ML=$E/mutation-log.md
 T=sdlc/artifacts/build/sprints/sprint-020/U-063/evidence/tools          # read-only: sanitize.py, junit_totals.py, jacoco_pkgs.py
 U69T=sdlc/artifacts/build/sprints/sprint-024/U-069/evidence/tools       # read-only: jacoco_classes.py
 R=app/build/test-results/testDebugUnitTest; JX=app/build/reports/jacoco/jacocoTestReport/jacocoTestReport.xml
 MS=app/src/main/java/com/zegoggles/smssync; TS=app/src/test/java/com/zegoggles/smssync/service
 FE=$MS/service/BackupItemsFetcher.java; PR=$MS/preferences/DataTypePreferences.java
-P=com.zegoggles.smssync.service; NEW="--tests $P.SmsProviderFaultsTest"
-REG="--tests $P.LateVisibleSmsBackupTest --tests $P.LateVisibleSmsRegressionTest --tests $P.LateVisibleSmsSkipResetRestoreTest --tests $P.LateVisibleSmsOverlapAndGuardsTest --tests $P.BackupQueryBuilderWindowTest --tests $P.SmsBackupRecordSizeTest --tests $P.SmsBinaryColumnTest --tests $P.BackupItemsFetcherTest --tests $P.BackupQueryBuilderTest --tests $P.BulkFetcherTest --tests $P.BackupCursorsTest --tests $P.BackupWorkerWatermarkTest --tests $P.BackupWorkerIntegrationTest --tests com.zegoggles.smssync.preferences.SmsBackupWindowTest"
-WORK=<the work folder session 1 created>  # one folder for BOTH sessions: raw logs, pristine copies; never named in a repository file
-START=<the commit recorded in I0>
+P=com.zegoggles.smssync.service; NEW="--tests $P.SmsProviderFaultsTest --tests $P.UpgradeSeedLockTest"
+REG="--tests $P.LateVisibleSmsBackupTest --tests $P.LateVisibleSmsRegressionTest --tests $P.LateVisibleSmsSkipResetRestoreTest --tests $P.LateVisibleSmsOverlapAndGuardsTest --tests $P.BackupQueryBuilderWindowTest --tests $P.SmsBackupRecordSizeTest --tests $P.SmsBinaryColumnTest --tests $P.BackupItemsFetcherTest --tests $P.BackupQueryBuilderTest --tests $P.BulkFetcherTest --tests $P.BackupCursorsTest --tests $P.BackupWorkerWatermarkTest --tests $P.BackupWorkerIntegrationTest --tests $P.AutoBackupOffRunTest --tests $P.BackupWorkerRetryCapTest --tests com.zegoggles.smssync.preferences.SmsBackupWindowTest"
+WORK="<the work folder the orchestrator's brief names>"   # one folder for both sessions: raw logs, pristine copies, start.txt; never chosen by the developer, never named in a repository file
+L=$WORK/logs; START=$(cat "$WORK/start.txt" 2>/dev/null)   # written at I0 step 3
 u82() { python -I -X utf8 $TL/u082.py "$@"; }
+ref() { if grep -nE 'HTTP[^ ]* (403|429)|status code (403|429)|Too Many Requests|Could not (GET|HEAD)|[Rr]ate.?limit' "$1"; then echo "refusal=YES: row D12, the session ends"; return 1; else echo "refusal=none"; fi; }
+gate() { rm -rf app/build/test-results/testDebugUnitTest app/build/reports/jacoco/jacocoTestReport/jacocoTestReport.xml; ./gradlew --console=plain :app:assembleDebug :app:testDebugUnitTest :app:jacocoTestCoverageVerification :app:assembleRelease :app:jacocoTestReport > "$L/$1.log" 2>&1; echo "exit=$?" >> "$L/$1.log"; tail -n 1 "$L/$1.log"; ref "$L/$1.log"; }
+tests() { local n=$1; shift; rm -rf app/build/test-results/testDebugUnitTest; ./gradlew --console=plain :app:testDebugUnitTest "$@" > "$L/$n.log" 2>&1; echo "exit=$?" >> "$L/$n.log"; tail -n 1 "$L/$n.log"; ref "$L/$n.log"; }
+san() { [ -s "$1" ] || { echo "san: no input $1"; return 1; }; rm -f "$2"; python -I -X utf8 $T/sanitize.py "$@"; echo "san-exit=$?"; }
+judge() { u82 cases "$1" $R > "$L/$2-cases.log"; echo "cases-exit=$?" >> "$L/$2-cases.log"; san "$L/$2-cases.log" "$E/$2.txt"; tail -n 2 "$L/$2-cases.log"; }
+GF='^(BUILD |FAILURE|> Task :app:(assemble|test|jacoco|lintVital|compile)|exit=)|tests completed|FAILED$|^e: |error:'
 ```
 
-- **GATE(name)** (I0, I7 only): `rm -rf app/build/test-results/testDebugUnitTest; ./gradlew --console=plain :app:assembleDebug :app:testDebugUnitTest :app:jacocoTestCoverageVerification :app:assembleRelease :app:jacocoTestReport > $WORK/logs/<name>.log 2>&1; echo "exit=$?" >> $WORK/logs/<name>.log`
-- **TR(name, classes)**: `rm -rf app/build/test-results/testDebugUnitTest; ./gradlew --console=plain :app:testDebugUnitTest $NEW > $WORK/logs/<name>.log 2>&1; echo "exit=$?" >> $WORK/logs/<name>.log`
-  (`$NEW $REG` where stated, unquoted).
-- **The work folder** is made by session 1 in I0, outside the repository, in a place that outlives the session. Session 1 gives its full path in its closing
-  report, and the brief of session 2 repeats it. Session 2 uses that folder, not one of its own.
+- `tests <name> $NEW` and `$NEW $REG` are written without quotes. `gate` runs at I0 and I7 only; its log goes through `san` with `--grep "$GF"`. Both delete the old results first, so a result file is always from that run. The removed paths are written out: a harness may refuse a removal whose target is a variable.
+- **No Gradle command with `--refresh-dependencies` or `--write-verification-metadata`, ever** (rulings 136 and 138). After every run `ref` searches the log for a repository's refusal, and the injection script does the same; anything but `refusal=none` ends the session at once (D12).
+  A bare `403` is no refusal: a stack trace holds lines such as `SandboxTestRunner.java:403`, and `ref` does not match them.
+- **The work folder is the one the orchestrator's brief names** (ruling 133), the same for both sessions. A brief without one: ask, start nothing (D16).
+- **The framework's hooks change files while the session runs:** the front matter of the story file, this story's row in the sprint plan, `sdlc/.skill-context.json`. They are not the developer's, are never edited back or staged, and are no unclean tree. Every `git status` of this plan
+  names `app`, `app/src/main`, `k9mail-vendored`, `gradle` or the build files, so none trips on them (D15).
+- **No step compares APK hashes:** the debug APK is not byte-reproducible since U-076, and this plan never reads one. **There is no device step** (AC-15: "not run: not reachable").
 - One Gradle run at a time, in the foreground, tool timeout 600000 ms. If the harness moves it to the background, wait for the
   notice and start nothing else. A log whose last line is not `exit=<n>` is a cut-off run (D9).
-- The results folder is removed before every run, so a result file is always from that run. The path is written out: a harness may
-  refuse a removal whose target is a shell variable.
-- **SAN(in, out)**: `rm -f <out>; python -I -X utf8 $T/sanitize.py <in> <out>; echo "san-exit=$?"`, expected `0`. For gate logs add
-  `--grep '^(BUILD |FAILURE|> Task :app:(assemble|test|jacoco|lintVital|compile)|exit=)|tests completed|FAILED$|^e: |error:'`.
+- Git's warning "LF will be replaced by CRLF" is expected and harmless.
 
 ### I0 — Start state and baseline (1 Gradle run)
 
 1. `grep -c "ruling 132" sdlc/artifacts/build/sprints/sprint-025/U-082-late-visible-sms-look-back-robustness.md` prints 1 or more: the story carries the ruling
    on SC-1 (D1).
-2. `mkdir -p $WORK/logs $WORK/pristine $E/mutations $TL`, then write the two tools from this plan:
+2. `mkdir -p "$L" "$WORK/pristine" $E/mutations $TL`, then write the two tools from this plan:
 ```bash
 python -I -X utf8 -c "
 import re, sys
@@ -1359,98 +1590,105 @@ for p, b in re.findall(r'^#### T-\d \x60([^\x60]+)\x60\n+\x60{3}\w+\n(.*?)^\x60{
 git hash-object --no-filters $TL/u082.py $TL/u082_inject.sh; bash -n $TL/u082_inject.sh; echo "syntax-exit=$?"
 ```
    Expected: two paths, the two blobs of 3.3, `syntax-exit=0` (D4).
-3. Into `$WORK/logs/I0-start.log`, then SAN to `$E/I0-start.txt`:
+3. Run, then `san "$L/I0-start.log" $E/I0-start.txt; cat $E/I0-start.txt`:
    ```bash
-   date -u +%Y-%m-%dT%H:%M:%SZ; git rev-parse HEAD; git merge-base --is-ancestor 9a455b6b HEAD; echo "plan-head-ancestor-exit=$?"
-   grep -n '^status' sdlc/artifacts/build/sprints/sprint-025/U-07[1246789]-*.md sdlc/artifacts/build/sprints/sprint-025/U-08[13]-*.md
+   git rev-parse HEAD > "$WORK/start.txt"
+   { date -u +%Y-%m-%dT%H:%M:%SZ; git rev-parse HEAD; git merge-base --is-ancestor f1c0c52e HEAD; echo "plan-head-ancestor-exit=$?"
+   for s in 071 072 074 076 077 078 079 081 083; do for g in $(git ls-files "sdlc/artifacts/build/sprints/sprint-025/U-$s-*.md"); do echo "U-$s $(git show "HEAD:$g" | grep -m1 '^status')"; done; done
    git diff --name-only b39a3970 HEAD -- $FE $PR $MS/service/BackupQueryBuilder.java; echo "three-files-end"
    git status --porcelain --untracked-files=all -- app k9mail-vendored build.gradle settings.gradle gradle; echo "porcelain-end"
    u82 text start; echo "text-exit=$?"
    git grep -h "@Test" HEAD -- 'app/src/test/**/*.java' 'app/src/test/**/*.kt' | grep -c "@Test"
-   ./gradlew --status
+   ./gradlew --status; } > "$L/I0-start.log" 2>&1
    ```
-   Expected: `plan-head-ancestor-exit=0`; each of U-071, U-072, U-074, U-076 to U-079, U-081, U-083 `done`; nothing before
-   `three-files-end` and `porcelain-end`; `RESULT mode=start mismatches=0`, `text-exit=0`; the count, recorded as `C0`; no
+   Expected: `plan-head-ancestor-exit=0`; nine times `status: done`; nothing before
+   `three-files-end` and `porcelain-end`; `RESULT mode=start mismatches=0`, `text-exit=0`; the count, recorded as `C0` (**977** at `f1c0c52e`; another number means a commit under `app` this plan does not know: D1); no
    daemon `BUSY` (`IDLE` is normal). `START` is the printed commit. Rows D1 to D3. `--status` is not counted as a run.
-4. GATE(`I0-gate`); SAN to `$E/I0-gate.txt`;
-   `python -I -X utf8 $T/junit_totals.py $R > $E/I0-junit-totals.txt; python -I -X utf8 $T/jacoco_pkgs.py $JX > $E/I0-jacoco-packages.txt`;
-   `python -I -X utf8 $U69T/jacoco_classes.py $JX com/zegoggles/smssync/service | grep 'service.BackupItemsFetcher' > $E/I0-fetcher.txt`.
-   Expected `exit=0`, `failures=0 errors=0`; record `T0`, `S0` (2 or less), the lines of `…preferences` and `…service`, and
-   `Fetcher`'s missed lines `F0` (3 after U-074). Row D5.
-5. Start `$W/implementation-log.md` with these values.
+4. `gate I0-gate`, then
+   ```bash
+   san "$L/I0-gate.log" $E/I0-gate.txt --grep "$GF"
+   python -I -X utf8 $T/junit_totals.py $R > $E/I0-junit-totals.txt; python -I -X utf8 $T/jacoco_pkgs.py $JX > $E/I0-jacoco-packages.txt
+   for k in service preferences; do python -I -X utf8 $U69T/jacoco_classes.py $JX com/zegoggles/smssync/$k; done > "$L/I0-classes.log"
+   grep -E '\.(BackupItemsFetcher|DataTypePreferences|CredentialMigrationGate)[ $]|^PACKAGE' "$L/I0-classes.log" > $E/I0-classes.txt; cat $E/I0-junit-totals.txt $E/I0-classes.txt
+   ```
+   Expected `exit=0`, `refusal=none`, `failures=0 errors=0`; record `T0` and `S0` (977 and 2 in U-083's last gate) and the missed lines `F0` of `BackupItemsFetcher` and `P0` of `DataTypePreferences` (3 and 13 in the report of 2026-12-23). Row D5.
+5. **Begin `$W/implementation-log.md` now, not at the end:** `START`, `C0`, `T0`, `S0`, `F0`, `P0`, and a section "Hand-over" (section 10), which is brought up to date after every finished step.
 
 ### I1 — Tests first (1 run)
 
-`u82 files $W/plan.md` → two `ok` lines. `git status --porcelain --untracked-files=all -- app` lists exactly the two files as
-`??`. TR(`I1-red`), expected `exit=1`. `u82 cases RED $R > $WORK/logs/I1-cases.log; echo "cases-exit=$?" >> $WORK/logs/I1-cases.log`,
-SAN to `$E/I1-red.txt`. Expected `RESULT run=RED cases=17 failed=15 expected=15 matches`, `cases-exit=0`: 15 red, 2 guards
+`u82 files $W/plan.md` → three `ok` lines; `u82 text red | tail -n 1` → `mismatches=0` (D4). `git status --porcelain --untracked-files=all -- app` lists exactly the three files as
+`??`. `tests I1-red $NEW`, expected `exit=1`; `judge RED I1-red`. Expected `RESULT run=RED cases=18 failed=16 expected=16 matches`, `cases-exit=0`: 16 red, 2 guards
 passing, each failure with the reason of 5.1. Row D6. No production file has been edited.
 
 ### I2 — Part 1: failed queries (1 run)
 
-`u82 apply $W/plan.md 1` → two `ok` lines; `u82 text part1` → `mismatches=0` (D4). TR(`I2-part1`), expected `exit=1`:
-`u82 cases PART1 $R` → `failed=4 expected=4 matches`: only the four cursor tests still fail. SAN to `$E/I2-part1.txt`. Row D7.
+`u82 apply $W/plan.md 1` → two `ok` lines; `u82 text part1 | tail -n 1` → `mismatches=0` (D4). `tests I2-part1 $NEW`, expected `exit=1`;
+`judge PART1 I2-part1` → `failed=4 expected=4 matches`: only the four cursor tests still fail. Row D7.
 
 ### I3 — Part 2: cursors, and the regression (1 run)
 
-`u82 apply $W/plan.md 2` → one `ok` line. Into `$WORK/logs/I3-checks.log`, SAN to `$E/I3-checks.txt`:
+`u82 apply $W/plan.md 2` → one `ok` line. Then, and `san "$L/I3-checks.log" $E/I3-checks.txt; cat $E/I3-checks.txt`:
 ```bash
-u82 text fixed; echo "text-exit=$?"
-git diff --numstat HEAD -- app/src/main; git status --porcelain --untracked-files=all -- app
+{ u82 text fixed; echo "text-exit=$?"
+git diff --numstat HEAD -- app/src/main; git status --porcelain --untracked-files=all -- app; } > "$L/I3-checks.log" 2>&1
 ```
-Expected `mismatches=0`; the numstat of section 3; ` M` for `$PR` and `$FE`, `??` for the two new files. TR(`I3-green`, `$NEW $REG`),
-expected `exit=0`; `u82 cases GREEN $R` → `failed=0 … matches`; `python -I -X utf8 $T/junit_totals.py $R` → `files=15`,
-`failures=0 errors=0 skipped=0`; tests = 17 + 114, if no earlier story changed the count of the 14 classes (recorded). All into
-`$E/I3-green.txt`. Row D7.
+Expected `mismatches=0`; the numstat of section 3; ` M` for `$PR` and `$FE`, `??` for the three new files. `tests I3-green $NEW $REG`,
+expected `exit=0`; `judge GREEN I3-green` → `failed=0 … matches`; `python -I -X utf8 $T/junit_totals.py $R >> $E/I3-green.txt; tail -n 1 $E/I3-green.txt` → `files=18 tests=163 failures=0 errors=0 skipped=0`
+(18 + 145 of the 16 classes in `REG`, counted at `f1c0c52e`). Row D7.
 
 ### I4 — Pristine copies and the log's header (0 runs); end of session 1
 
 ```bash
-cp $FE $PR $WORK/pristine/ && sha256sum $FE $PR > $WORK/pristine.sha256; cat $WORK/pristine.sha256
+cp $FE $PR "$WORK/pristine/" && sha256sum $FE $PR > "$WORK/pristine.sha256"; cat "$WORK/pristine.sha256"
 git hash-object -w $FE $PR; git ls-files --eol $FE $PR
 ```
-Write `$E/mutation-log.md` with: the protocol in one sentence (3.3, T-2), `START`, the two blobs, the
+Write `$ML` with: the protocol in one sentence (3.3, T-2), the two blobs, the
 line endings, and the recovery note: "An entry with `APPLYING` and without `- restored:` means nothing else runs until
 `WORK=… bash $TL/u082_inject.sh restore` prints `restored`. If the copies are lost: `git cat-file --filters --path=<file> <blob> >
 <file>` (for a file shown as `w/lf`: `git cat-file blob <blob> > <file>`), then `sha256sum -c`. Never `git checkout` or
-`git restore`: they would remove the fix." Neither `APPLYING ` after `### ` nor a line starting `- restored: ` may occur in the header.
-Then add the two sha256 lines as they are, because the resume check reads them from there:
+`git restore`: they would remove the fix." Neither `### ` nor a line starting `- restored: ` may occur in the header.
+Then add `START` and the two sha256 lines as they are, because the resume check reads them from there:
 ```bash
-cat $WORK/pristine.sha256 >> $E/mutation-log.md; grep -cE '^[0-9a-f]{64} [ *]app/src/main/' $E/mutation-log.md      # 2
+{ echo; echo "START=$START"; cat "$WORK/pristine.sha256"; } >> $ML; grep -cE '^START=[0-9a-f]{40}$|^[0-9a-f]{64} [ *]app/src/main/' $ML      # 3
+u82 next                                                                                       # applied=0 restored=0 …, next=M-F1
 ```
 
-**Hand-over point.** Session 1 ends here with the fix in the working tree, all tests green, no injection applied.
+**Hand-over point.** Session 1 ends here with the fix in the working tree, all tests green, no injection applied, and the section "Hand-over" written (section 10).
 
-### I5 — This story's twelve injections (12 runs)
+### I5 — This story's thirteen injections (13 runs)
 
 **Resume check**, at the start of session 2 and of every later one (4.0 first):
 ```bash
 resume() {
   [ -d "${WORK:?}" ] || echo "work folder lost: made again"
   mkdir -p "$WORK/logs" "$WORK/pristine" || return 1
-  [ -w "$E/mutation-log.md" ] || { echo "STOP: the log is missing or not writable"; return 1; }
-  grep -E '^[0-9a-f]{64} [ *]app/src/main/' "$E/mutation-log.md" > "$WORK/pristine.sha256"
+  [ -w "$ML" ] || { echo "STOP: the log is missing or not writable"; return 1; }
+  grep -E '^[0-9a-f]{64} [ *]app/src/main/' "$ML" > "$WORK/pristine.sha256"
   [ "$(wc -l < "$WORK/pristine.sha256")" -eq 2 ] || { echo "STOP: the log does not hold the two sha256 lines"; return 1; }
+  sed -n 's/^START=//p' "$ML" > "$WORK/start.txt"; START=$(cat "$WORK/start.txt")
+  [ "${#START}" -eq 40 ] || { echo "STOP: the log does not hold START"; return 1; }
   sha256sum -c --quiet "$WORK/pristine.sha256" || { echo "STOP: the tree is not the fixed one"; return 1; }
   cp "$FE" "$PR" "$WORK/pristine/" || return 1
-  echo "resume-ok applied=$(grep -c '^### .* APPLYING ' "$E/mutation-log.md") restored=$(grep -c '^- restored: ' "$E/mutation-log.md")"
+  echo "resume-ok applied=$(grep -c '^### .* APPLYING ' "$ML") restored=$(grep -c '^- restored: ' "$ML")"
 }
-resume; u82 text fixed | tail -n 1
+resume; u82 text fixed | tail -n 1; u82 next
 git log --oneline $START..HEAD -- app k9mail-vendored build.gradle settings.gradle gradle; echo "commits-end"
 ```
-Expected: `resume-ok` with two equal numbers (0 and 0 before the first injection), `mismatches=0`, nothing before `commits-end`. The copies are taken from the tree
+Expected: `resume-ok` with two equal numbers (0 and 0 before the first injection), `mismatches=0`, the next id, nothing before `commits-end`; `$START` is the one of the implementation log. The copies are taken from the tree
 only after the tree has passed the recorded sha256 values. Otherwise:
-- **The work folder is lost:** `resume` makes it again from the log and the proven tree, and the work goes on. The raw logs are gone; the evidence is the
+- **The work folder is lost:** `resume` makes it again, under the same name, from the log and the proven tree, and the work goes on. The raw logs are gone; the evidence is the
   sanitised files in `$E`, and no run is repeated for them. The log of the story says so.
 - **`STOP: the tree is not the fixed one`:** an injection is still in place. If the pristine copies exist: `WORK=$WORK bash $TL/u082_inject.sh restore`. If they are
   lost: the recovery note's `git cat-file` commands with the blobs in the log. Then `resume` again.
-- **`resume-ok` with unequal numbers:** the files are right but an entry is open: `WORK=$WORK bash $TL/u082_inject.sh restore` closes it.
+- **`resume-ok` with unequal numbers:** the files are right but an entry is open: `WORK=$WORK bash $TL/u082_inject.sh restore` closes it. That entry has no verdict, so `u82 next` names the id again: its new run is `… <id> r2`, after the report of D9.
 - Any other `STOP`, or a commit listed: stop and report (D9, D13).
 
-Then, one call per id, in table order: `WORK=$WORK bash $TL/u082_inject.sh M-F1` … `M-F12`. Expected:
-an `ok` line with the blob, `RESULT run=<id> … matches`, `written <n> lines`, exit 0. The script writes the entry before the edit, runs Gradle once, restores directly
-afterwards and proves it, then compares. The set alone does not show **why** a test failed: read the `FAIL` lines in `$E/mutations/<id>.txt`. Each must be
-an assertion that fits the change in the table. Rows D8 to D10.
+Then, one call per id, in table order: `WORK=$WORK bash $TL/u082_inject.sh M-F1` … `M-F13`; **`u82 next` always names the next one.** Expected:
+an `ok` line with the blob, `RESULT run=<id> … matches`, `written <n> lines`, `verdict: detected`, exit 0. The script writes the entry before the edit, runs Gradle once, restores directly
+afterwards and proves it, then searches for a refusal and compares. Verdicts:
+- `detected`: Gradle ended with 1, exactly the tests of the table failed, each for the reason in `WHY` (T-1).
+- `survived`: the run was sound, and a test that should have failed passed. A finding about the tests: recorded, nothing is adjusted (D10a).
+- `not conclusive`: anything else (another test failed, another reason, a class did not run, a skip, a refusal). The run shows nothing (D10 to D12).
 
 | Id | The one change (exact text: `INJ` in T-1) | Blob while applied | Failing set (exact) |
 |----|-------------------------------------------|--------------------|---------------------|
@@ -1459,20 +1697,21 @@ an assertion that fits the change in the table. Rows D8 to D10.
 | M-F3 | Skip's newest-date query through `performQuery` | `f855e34f…` | `failedNewest_skip` ×2 |
 | M-F4 | an empty newest-date result is a failure | `9aa3c27b…` | `emptyPhone_skip` |
 | M-F5 | after a failed window query the forward rows are taken | `f72ef5fb…` | `failedWindow_nothingPassedOver` ×2 |
-| M-F6 | the marker is not looked for again (`Prefs`) | `c1d61e83…` | `overlappingUpgradeSeeding_lateSmsUploaded` |
+| M-F6 | the marker is not looked for again (`Prefs`) | `c1d61e83…` | `overlappingUpgradeSeeding_lateSmsUploaded`, `markerLookedForAgain_anotherBackupsWriteWaitsForTheSeeding` |
 | M-F7 | `SQLiteException` of the newest date gives -1 | `a55034ed…` | `binaryNewestDate_skip`, `realBinaryNewestDate_skip` |
 | M-F8 | the window cursor is not closed on an exception | `e2e026ac…` | `lateException_window`, `lateException_forward` |
 | M-F9 | the forward cursor is not closed on an exception | `219c6f81…` | the same two |
 | M-F10 | the full loop over the forward rows | `2f8908a3…` | `forwardRowsNotRead` ×2 |
 | M-F11 | no Skip warning | `c55a5548…` | `failedSeed_skip` ×2, `failedNewest_skip` ×2, `binaryNewestDate_skip`, `realBinaryNewestDate_skip` |
 | M-F12 (added) | a failed seeding returns the plain forward query | `a8e7f4f9…` | `failedSeed_upgrade_restoredSmsAboveTheWatermark_notUploaded` |
+| M-F13 (added, A2) | the second look and the write without the lock around both (`Prefs`) | `4f237aef…` | `markerLookedForAgain_anotherBackupsWriteWaitsForTheSeeding` |
 
-Each of the 17 tests fails under at least one. M-F1 to M-F11 are the story's rows.
+Each of the 18 tests fails under at least one. M-F1 to M-F11 are the story's rows.
 
 ### I6 — Nine of story U-070's mutations again (9 runs)
 
 Same script: `M-L1`, `M-L5`, `M-L15`, `M-L17`, `M-L18a`, `M-L18b`, `M-L19i`, `M-L19ii`, `M-L26`. The run covers U-070's 49 cases, and the failing set
-must equal the one U-070 recorded in `sprint-024/U-070/evidence/mutations/<id>-cases.txt` (23, 33, 3, 2, 3, 25, 1, 3 and 1 cases).
+must equal the one U-070 recorded in `sprint-024/U-070/evidence/mutations/<id>-cases.txt` (23, 33, 3, 2, 3, 25, 1, 3 and 1 cases). The reason is compared by the leading words of the message recorded in `<id>-message.txt` ("missing", "expected to be empty", …).
 
 | Id | Why again | Anchor |
 |----|-----------|--------|
@@ -1488,35 +1727,42 @@ the same (`key-…` anchors of T-1), and `SmsBinaryColumnTest` passes in I3.
 
 ### I7 — End (1 run)
 
-1. `grep -c '^### .* APPLYING ' $E/mutation-log.md` and `grep -c '^- restored: ' $E/mutation-log.md`: equal, 21 and 21, plus
-   one for each repeat by D11 or approved by the orchestrator, each named in the implementation log.
-2. GATE(`I7-gate`); evidence as in I0 step 4 (`I7-…`). Expected `exit=0`; tests `T0 + 17`, failures 0, skipped not above `S0`;
-   the class `BackupItemsFetcher` with at most `F0 + 1` missed lines and `BackupItemsFetcher$QueryFailedException` with 0. The two packages' figures
-   are reported, with the remark that they count test classes too. One line may be reported as missed although it runs, when a
-   call on it always throws (ruling 120). Row D5.
-3. Into `$WORK/logs/I7-final.log`, SAN to `$E/I7-final-checks.txt`:
+1. `u82 next`: `applied` and `restored` equal, 22 plus one for each `r2` entry (each named in the implementation log); `detected=22`; `next=none: go to I7`. D8.
+2. `gate I7-gate`; evidence as in I0 step 4 (`I7-…`). Expected `exit=0`, `refusal=none`; tests `T0 + 18` (995), failures 0, skipped not above `S0`; and, from `$E/I7-classes.txt`:
+
+   | Coverage | Expected | Judged? |
+   |----------|----------|---------|
+   | class `BackupItemsFetcher` | 110 lines (89 at the start), at most `F0 + 1` missed | yes, D5 |
+   | class `BackupItemsFetcher$QueryFailedException` | 2 lines, 0 missed | yes, D5 |
+   | class `DataTypePreferences` | 111 lines (109 at the start: the new method has two), missed `P0` | yes, D5 |
+   | package `preferences` | total 549 (547); covered 451 **or** 446 | reported. The five lines that come and go are `CredentialMigrationGate.java:157`, `:164`, `:165`, `:172`, `:173`, of a migration that `App` starts on a background thread (BUG-039, item 3). A difference of 5 that shows in that class's row is the flicker and not this story |
+   | package `service` | grows with the 23 lines above and the helper classes of F-1 (it counts test helpers in the package) | reported |
+   | package `activity` | 188, 197 or 198 | reported (BUG-039, item 4) |
+
+   One line may be reported as missed although it runs, when a call on it always throws (ruling 120). Row D5.
+3. Run, then `san "$L/I7-final.log" $E/I7-final-checks.txt; cat $E/I7-final-checks.txt`:
    ```bash
-   u82 text fixed; echo "text-exit=$?"; sha256sum -c --quiet $WORK/pristine.sha256; echo "sha-exit=$?"
+   { u82 text fixed; echo "text-exit=$?"; sha256sum -c --quiet "$WORK/pristine.sha256"; echo "sha-exit=$?"
    git status --porcelain --untracked-files=all -- app; git diff --name-only $START -- app/src/main
    git diff --quiet $START -- app/src/test; echo "tests-unchanged-exit=$?"
    git diff --name-only $START -- build.gradle app/build.gradle k9mail-vendored settings.gradle gradle sdlc/artifacts/design sdlc/artifacts/requirements; echo "build-end"
    git log --oneline $START..HEAD -- app k9mail-vendored build.gradle settings.gradle gradle; echo "commits-end"
    git grep --untracked -h "@Test" -- 'app/src/test/**/*.java' 'app/src/test/**/*.kt' | grep -c "@Test"
-   git grep -nE "performQuery\(|queryOrFail\(" -- app/src/main
+   git grep -nE "performQuery\(|queryOrFail\(" -- app/src/main; } > "$L/I7-final.log" 2>&1
    ```
-   Expected: `mismatches=0`; `sha-exit=0`; ` M` for `$PR` and `$FE` and two `??`; the two files; `tests-unchanged-exit=0`; nothing before
-   `build-end` and `commits-end`; `C0 + 17`; four `performQuery(` lines and six `queryOrFail(` lines. Row D8.
-4. Finish the implementation log: the 17 tests with label and criterion (5.1), the counts, the list of IC-2 (5.2), SC-1's ruling, and for
+   Expected: `mismatches=0`; `sha-exit=0`; ` M` for `$PR` and `$FE` and three `??`; the two files; `tests-unchanged-exit=0`; nothing before
+   `build-end` and `commits-end`; `C0 + 18` (995); four `performQuery(` lines and six `queryOrFail(` lines. Row D8.
+4. Finish the implementation log (begun at I0): the 18 tests with label and criterion (5.1), the counts, the list of IC-2 (5.2), SC-1's ruling, **the section "Runtime Claims" from 10a**, and for
    AC-15: "**not run: not reachable**. A provider failure or a binary date cannot be produced on the emulator with the app's
    own state; it would need another app that writes to, or replaces, the SMS provider."
 5. Hygiene, last: `grep -rnE '[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[A-Za-z]{2,}|Users[/\\]|AppData' $W/implementation-log.md $E --include='*.txt' --include='*.md'; echo "scan-exit=$?"` → `scan-exit=1`.
 
-**Gradle runs: 26.** Session 1: I0, I1, I2, I3 (4). Session 2: 12 + 9 + 1 (22). The story estimated 17; the nine re-runs and M-F12 are the
+**Gradle runs: 27.** Session 1: I0, I1, I2, I3 (4). Session 2: 13 + 9 + 1 (23). Repeats (`r2`) come on top. The story estimated 17; the nine re-runs, M-F12 and M-F13 are the
 difference, minus one (regression and second green run are one).
 
 ## 5. Tests
 
-### 5.1 The 17 tests
+### 5.1 The 18 tests
 
 | Test | Criterion | Start | Reason of the failure at the start |
 |------|-----------|-------|------------------------------------|
@@ -1531,14 +1777,14 @@ difference, minus one (regression and second green run are one).
 | `realBinaryNewestDate_skip` | AC-5, L6, L7 | red | the same, after the assertions on the platform's cursor pass |
 | `lateException_window`, `lateException_forward` | AC-6 | red | "window cursor closed" is false |
 | `forwardRowsNotRead_nothingLate`, `…_oneLateSms` | AC-7 | red | 100 moves against 10; the assertions on rows, order and limit before it pass |
+| `markerLookedForAgain_anotherBackupsWriteWaitsForTheSeeding` (`UpgradeSeedLockTest`) | added (A2): AC-4, the word "lock" of item 2 d | red | "no second look": the start code never looks again after the query |
 
-15 red, 2 guards. The story names ten tests; the null and the exception case are separate tests here, so that one cannot hide the
-other, and three are added (the restored row, the real database, the split of AC-7). In the `…_exception` tests the exception's text
+16 red, 2 guards. The story names ten tests; the null and the exception case are separate tests here, so that one cannot hide the
+other, and four are added (the restored row, the real database, the split of AC-7, the lock). In the `…_exception` tests the exception's text
 quotes an address and a message, so the check that neither reaches the log or the failure reason can fail.
 
-**Toolchain.** The new files compile with Kotlin 2.3.21 and 2.4.21, and against API 36 and 37 (S5). APIs a raise could move:
-`RuntimeEnvironment.application`, `ShadowLog.LogItem`, Robolectric's default SQLite mode, Truth's words "unexpected" and "missing" (only in the
-tool's reason check). The first three are used by existing tests in the same way.
+**Toolchain** (read again for Amendment A2; L13). F-1 to F-3 compile with Kotlin 2.4.21 against API 37, Robolectric 4.18.1, Truth 1.4.5, WorkManager 2.9.1 and the present test classes, without a warning on them. `RuntimeEnvironment.application`, `ShadowLog.LogItem` and `ShadowContentResolver.registerProviderInternal` are
+used by existing tests in the same way. That Robolectric 4.18.1 gives a real SQLite cursor for a binary cell is shown by U-079's database test, green in every gate since the raise; `getLong` on it is open until I1 (L6). No new test uses a Mockito mock. Truth's words in `WHY` are those Truth 1.4.5 prints (S22).
 
 ### 5.2 Who treats a failure how (IC-2)
 
@@ -1550,7 +1796,7 @@ log): "nothing found", as today.
 
 | Criterion | Met by |
 |-----------|--------|
-| AC-1 to AC-7 | the tests of 5.1: I1 red or guard, I2 and I3 green |
+| AC-1 to AC-7 | the tests of 5.1: I1 red or guard, I2 and I3 green; as runtime claims: 10a |
 | AC-8 | F-1; `tests-unchanged-exit` (I7) |
 | AC-9 | I1: `I1-red.txt` with the reason check |
 | AC-10 | I5, `mutation-log.md`; I6 in addition |
@@ -1561,26 +1807,30 @@ log): "nothing found", as today.
 | IC-1 | 2.2; the gate |
 | IC-2 | 5.2; I7 steps 3 and 4 |
 | Start conditions 1 to 3 | I0 step 3 and 4 |
+| The checklist for runtime claims | 10a; I7 step 4 |
 | P-1 to P-4 | L8; L9; L7; 2.4 last row and 2.5 |
 
 ## 7. Decision Table
 
 | Row | Observation | What the developer does |
 |-----|-------------|-------------------------|
-| D1 | The story carries no note of ruling 132; an earlier story not `done`; HEAD not a descendant of `9a455b6b`; an uncommitted change under the checked paths | Stop and report. Never stash or restore someone else's change |
+| D1 | The story carries no note of ruling 132; an earlier story not `done`; HEAD not a descendant of `f1c0c52e`; another `C0` than 977; an uncommitted change under the checked paths | Stop and report. Never stash or restore someone else's change |
 | D2 | `text start` reports any mismatch, a blob included, or the three files differ from `b39a3970` | Stop and report the output: the planner writes a re-anchoring amendment. The developer adapts nothing |
 | D3 | A Gradle daemon is `BUSY` | Start nothing and report. An `IDLE` daemon is not a build in progress |
 | D4 | A blob, or a check after `apply` or `files`, differs | Stop and report. `apply` and `files` write nothing when a text or file is not as expected |
-| D5 | A gate fails; failures above 0; `S0` above 2; another count than `T0 + 17`; more missed lines than stated | Stop and report. No floor is lowered |
-| D6 | The red run does not match | Stop and report. A guard that fails or a red test that passes means the analysis is wrong; `realBinaryNewestDate_skip` failing before "Skip warnings" means L6 or L7 is wrong. If **only** `failed for another reason` lines appear and each printed failure states the reason of 5.1 in other words, record it and go on |
-| D7 | I2 or I3 does not match | Stop and report. Never change an assertion |
+| D5 | A gate fails; failures above 0; `S0` above 2; another count than `T0 + 18`; more missed lines in one of the three classes of I7 step 2 than stated there | Except in row D11: stop and report. No floor is lowered. A package figure is reported and never a stop while the gate is green |
+| D6 | The red run does not match | Except in row D11: stop and report. A guard that fails or a red test that passes means the analysis is wrong; `realBinaryNewestDate_skip` failing before "Skip warnings" means L6 or L7 is wrong. If **only** `failed for another reason` lines appear and each printed failure states the reason of 5.1 in other words, record it and go on |
+| D7 | I2 or I3 does not match | Except in row D11: stop and report. Never change an assertion. The lock test failing with **"has not arrived"** says nothing about the code: the second thread did not reach the lock within 10 s (a stalled machine). It is a stop as well; whether the run is repeated is the orchestrator's decision |
 | D8 | A final check, a hash or the porcelain differs | Stop; `restore` if an entry is open; a gate that ran on that tree is void; report |
 | D9 | A log without `exit=`; a killed process; a missing tool | With an open entry first `restore` (after `./gradlew --status` shows no `BUSY` daemon). Then stop and report. No rerun on a guess. A call that was cut off by the 600000 ms limit is this row, and so is a kill during `apply 1`: the two files are written one after the other, and `u82 text` then reports mismatches in every mode |
-| D10 | An injection's set does not match, a test failed for a reason that has nothing to do with the change, or `STOP` is printed | If `RESTORE FAILED`: first `sha256sum -c $WORK/pristine.sha256`; if both files are right, only the log could not be written; otherwise the recovery note. Nothing else runs. Then stop and report |
-| D11 | The only extra failures are class-level ones with "Couldn't create lock file" (Robolectric; rulings 118, 122) | The entry is not conclusive; run the same step once more as its own run and entry (first rename `$E/mutations/<id>.txt` to `<id>-attempt1.txt`). A second occurrence on the same step: stop. No setting is changed. The final gate must have every class run |
-| D12 | Gradle downloads a dependency | Not a stop if verification accepts it. A verification failure is always a stop |
+| D10 | An injection ends `not conclusive`, or `STOP` is printed | If `RESTORE FAILED`: first `sha256sum -c $WORK/pristine.sha256`; if both files are right, only the log could not be written; otherwise the recovery note. Nothing else runs. Then, except in row D11, stop and report with the `BAD` and `FAIL` lines of `$E/mutations/<id>.txt` |
+| D10a | An injection ends `survived` | It is already restored. A finding about the tests, not a disturbance: no repeat, no change to a test. Stop and report the injection and the tests that passed; the planner amends |
+| D11 | The only extra failures are class-level ones with "Couldn't create lock file" (Robolectric; rulings 118, 122) | The run is not conclusive; run the same step **once** more as its own run and entry: `… u082_inject.sh <id> r2`, or `tests <name>-r2` with `judge <RUN> <name>-r2`, or `gate <name>-r2` with its evidence under that name (`I0-gate-r2.txt`, `I7-gate-r2.txt`; the totals and coverage files are written from the repeat). A second occurrence on the same step: stop. No setting is changed. The final gate must have every class run |
+| D12 | Gradle downloads a dependency | Not a stop if verification accepts it. A verification failure is always a stop (ruling 81). **`refusal=YES`** (HTTP 403 or 429 on a request, "Too Many Requests", "Could not GET" or "HEAD", "rate limit"; rulings 136 and 138): the session ends at once. No second run, no other mirror, order, download or proxy, and never `--refresh-dependencies` or `--write-verification-metadata`. The injection script has already restored the files; report the matched lines. A bare `403` in a stack-trace line is no refusal |
 | D13 | A code or build commit after `START` | Stop and report |
 | D14 | `sanitize.py` refuses, or the scan finds a line | Correct the input file's machine details and repeat; never edit a result by hand |
+| D15 | The front matter of the story file, this story's row in the sprint plan or `sdlc/.skill-context.json` changes during the session | The framework's hooks did it (writing the implementation log is one trigger). Leave it, do not stage it, go on; name it in the log |
+| D16 | The brief names no work folder | Ask the orchestrator; start nothing |
 
 ## 8. Risks
 
@@ -1593,10 +1843,11 @@ log): "nothing found", as today.
 | R5 | U-070's sets change through the changed method | Low / low | Derived by hand only; D10 stops |
 | R6 | Robolectric's database behaves otherwise (L6) | Low / low | U-079's `p1` proves `getString`; D6 |
 | R7 | The build toolchain changes something the tests use | Low / medium | 5.1, "Toolchain"; the red run shows it before any edit |
-| R9 | A provider that dies between two pages of rows ends the seed or window loop early without an error (2.1, "A short read"): duplicates, or a late SMS lost | Very low / one or a few SMS | Not cured here; item 11 of BUG-031, story U-084 |
+| R9 | A provider that dies between two pages of rows ends the seed or window loop early without an error (2.1, "A short read"): duplicates, or a late SMS lost | Very low / one or a few SMS | Not cured here; item 11 of BUG-031, story U-085 |
 | R8 | The injection script fails between edit and restore | Low / medium | Write-ahead entry, `restore`, blobs in the object store; tested with a killed run (S9) |
+| R10 | F-3 depends on the second thread reaching the lock. On a machine that stalls for 10 s it does not | Very low / low: one lost run | The test then fails with "has not arrived" and never passes by timing (D7; under M-F13 the verdict is `not conclusive`). The limit of the state itself: `BLOCKED` does not name the monitor. 50 looks in a row, about half a second, exclude a short wait elsewhere (S35), not one of that length |
 
-## 9. Scope Concerns (all ruled: ruling 132, decision appendix, Record 37)
+## 9. Scope Concerns (SC-1 to SC-5 ruled: ruling 132, decision appendix, Record 37; SC-6 ruled: ruling 172, 2026-12-24)
 
 SC-1 to SC-5 are accepted as recommended; the story carries the dated note. The nine re-runs of I6 stay.
 
@@ -1607,35 +1858,139 @@ SC-1 to SC-5 are accepted as recommended; the story carries the dated note. The 
 | SC-3 | 17 tests, 12 injections and 26 Gradle runs instead of about 10, 11 and 17. A targeted run took about 50 seconds in U-079 | Accept; I6 can be dropped without touching a criterion |
 | SC-4 | M-F1 and M-F5 change the reaction to the failure, not the query call: with a checked exception the direct form does not compile. The effect is the story's | Accept |
 | SC-5 | The edits and new files are written by a tool that reads this plan, and the injections by a script, instead of the Edit tool | Accept; every result is checked against a blob |
+| **SC-6** (A2; ruled: ruling 172, accepted) | One test, one new test file, one injection and one Gradle run more: 18, 13, 27. No production text changes and no existing or planned test changes | Accept. The claim "under the lock" stands in the story, in the code's comment and in the review's checklist, and without F-3 a version without the lock passes everything. |
+| **SC-7** (A2, information) | The story's note of 2026-12-22 says that the short read, the read error in the seed's rows and the marker after a failed seeding go to story U-084. Since ruling 139 they are U-085's | The orchestrator corrects it in the story file, with a dated note on ruling 172, the counts and the work folder; no effect on the build |
 
-## 10. Files, Hand-over, Constraints
+## 10. Files, Sessions, Hand-over, Constraints
 
-**For the orchestrator's commit** (the developer commits nothing): `$FE`, `$PR`, the two new test files; `$W/implementation-log.md`;
-`$E/tools/` (2); `$E/I0-*`, `I1-red`, `I2-part1`, `I3-checks`, `I3-green`, `I7-*`; `$E/mutation-log.md`; `$E/mutations/` (21).
+**For the orchestrator's commit** (the developer commits nothing): `$FE`, `$PR`, the three new test files; `$W/implementation-log.md`;
+`$E/tools/` (2); `$E/I0-{start,gate,junit-totals,jacoco-packages,classes}.txt`, `I1-red`, `I2-part1`, `I3-checks`, `I3-green`, `I7-{gate,junit-totals,jacoco-packages,classes,final-checks}`; `$E/mutation-log.md`; `$E/mutations/` (22, plus one per repeat).
+Not in it: `sdlc/.skill-context.json`, and what the framework's hooks write into the story's front matter and the sprint plan, unless the orchestrator wants it.
 
 **After the commit** (`END` = that commit; orchestrator or QA):
 ```bash
-git diff --name-status $START $END -- app/src/test        # two lines, both A
+git diff --name-status $START $END -- app/src/test        # three lines, all A
 git diff --name-only $START $END -- app/src/main          # Prefs and Fetcher
 git diff --name-only $START $END -- build.gradle app/build.gradle k9mail-vendored settings.gradle gradle sdlc/artifacts/design sdlc/artifacts/requirements   # nothing
-git grep -h "@Test" $END -- 'app/src/test/**/*.java' 'app/src/test/**/*.kt' | grep -c "@Test"     # C0 + 17
+git grep -h "@Test" $END -- 'app/src/test/**/*.java' 'app/src/test/**/*.kt' | grep -c "@Test"     # C0 + 18 = 995
 git grep -nE "performQuery\(|queryOrFail\(" $END -- app/src/main                                  # 4 and 6 lines
 ```
 **Two document corrections wait for this commit** (orchestrator; texts in `contract-verification.md`, section 4): H-1, a dated note in REQ-MODERNIZATION-020 on "the first
 backup…", and H-2, a condition in D14's stop rule of DES-MODERNIZATION-014 that excludes runs which log a failed query. They are applied **only after `$END`** and
 are not in the working tree before it, because AC-12 and I7 step 3 expect no change to designs or requirements between `$START` and `$END`.
+Read again at `f1c0c52e` (Amendment A2; line breaks ignored): in the requirement the heading "Completeness of the SMS backup" and the phrases of AC-1, AC-14 and AC-18 stand once each; in the design condition (iii), behind which the new (iv) goes, stands once; neither note is there yet.
 
-**Safe stopping points** (never while Gradle runs): after I0, I1, I2, I4 (the session split), between two injections, before I7.
+### 10.1 Two developer sessions
 
-**Constraints.** No external `diff` or `cmp`, no `unzip` or `zipinfo`. No adb, no device. No commit, stash, reset, checkout or
+The first runs I0 to I4 (4 Gradle runs), the second I5 to I7 (23). Both use the work folder the brief names. The first **always** ends after I4. A session that has to stop earlier or in between (a stop row, or it knows part of its own work only from a summary because its context was shortened) stops at a safe point:
+after I0, I1, I2, I3 or I4, or after a finished injection (its `- verdict:` line is written). Never while Gradle runs, never between `APPLYING` and `- restored:`.
+
+*What the implementation log holds at any time,* section "Hand-over", brought up to date after every finished step:
+
+| Item | Value |
+|------|-------|
+| Last finished step; next step | `I…` or an injection's id; what comes next |
+| `START`; `C0`, `T0`, `S0`; `F0`, `P0` | from I0 |
+| L6 and L7 (does a binary date throw, does it sort first) | known since I1 |
+| Repeats (`r2`) and rows of section 7 that fired | each with its step, or "none" |
+| Gradle runs so far; `refusal=none` after each | number |
+
+*What the next session runs first,* after block 4.0, by the last finished step; `$START` must be the log's, and `git log --oneline $START..HEAD -- app k9mail-vendored build.gradle settings.gradle gradle` must print nothing (D13):
+
+| Stopped after | Command | Must print | Next step |
+|---------------|---------|------------|-----------|
+| I0 | `u82 text start \| tail -n 1` | `RESULT mode=start mismatches=0` | I1 |
+| I1 | `u82 text red \| tail -n 1` | `RESULT mode=red mismatches=0` | I2 |
+| I2 | `u82 text part1 \| tail -n 1` | `RESULT mode=part1 mismatches=0` | I3 |
+| I3 | `u82 text fixed \| tail -n 1` | `RESULT mode=fixed mismatches=0` | I4 |
+| I4, or an injection | the resume check of I5 | `resume-ok` with equal numbers, `mismatches=0`, `next=<id>` | that id; at `next=none: go to I7` step I7 |
+
+Another result: D8; nothing is repaired by hand. If the work folder is lost before I4, make it, `$L` and `$WORK/pristine` again (`mkdir -p "$L" "$WORK/pristine"`) and write `start.txt` from the log.
+
+### 10.2 For the stories that follow
+
+- **U-084:** its start blobs `10f5afba…` and `59575cd3…` are this story's end blobs, unchanged by Amendment A2. `SmsProviderFaultsTest` still has 17 tests. New for it: `UpgradeSeedLockTest`, which belongs in its regression set beside that class (its end gate runs it in any case); by reading, its edits leave
+  that test true: the look and the write stay under one hold of the lock, and its own added look comes before the query. M-F13's old text is not among its edits.
+- **U-085:** the short read, the read error in the seed's rows, the marker after a failed seeding (2.5).
+- **U-086** makes backups wait for one another. `UpgradeSeedLockTest` writes to the preferences and starts no second backup, so it does not hang there; `overlappingUpgradeSeeding_lateSmsUploaded` is already in that story's table.
+
+**Constraints.** No external `diff` or `cmp`, no `unzip` or `zipinfo`. No adb, no device. Gradle one run at a time, never with `--refresh-dependencies` or `--write-verification-metadata`; a refusal ends the session (D12). No commit, stash, reset, checkout or
 restore by Git. No change to an existing test, a build file, the verification file or a floor. No `@Ignore`. No e-mail address, host
-name, user name or profile path in a repository file. Scratch work outside the repository behind a guard (ruling 116).
+name, user name or profile path in a repository file; raw logs stay in `$WORK`. Scratch work outside the repository behind a guard (ruling 116). Stop and report when a tool disappears or a process is killed.
+
+## 10a. Runtime Claims of the Implementation Log
+
+The framework's checklist (`knowledge/checklists/live-verification-checklist.md` of the plugin) asks for a probe, or a true reason, for every claim that no reading can settle, and it rejects a probe that could not fail. In U-083 a reason was not true, and the review failed on it. **The log makes these seven claims
+and no others.** Each has a probe that is seen failing; **no escape-hatch entry is planned.**
+
+| # | Claim | Class | Probe | Can it fail? |
+|---|-------|-------|-------|--------------|
+| C1 | A seed or window query that returns no cursor or throws `SQLiteException` is not taken for "no SMS": no marker is written after a failed seeding; after a failed window query no SMS is uploaded and the watermark stays; the next run catches up; and an SMS that becomes visible after the run that seeds is uploaded once | other (reaction to a failing provider) | `failedSeed_upgrade` ×2, `failedWindow_nothingPassedOver` ×2, the guard of the restored SMS; the whole worker over a provider that fails | I1; M-F1, M-F5, M-F12 |
+| C2 | Skip that cannot read the newest date or the seed returns a failure and leaves the three watermarks, the record and the marker as they were; no address or text reaches the log or the reason | other | `failedSeed_skip` ×2, `failedNewest_skip` ×2, guard `emptyPhone_skip` | I1; M-F2, M-F3, M-F4, M-F11 |
+| C3 | A date the database holds as binary makes `getLong` throw, sorts as the newest, and ends Skip as in C2 | other (library behaviour) | `realBinaryNewestDate_skip` on Robolectric's own SQLite, `binaryNewestDate_skip` on the fixture | I1; M-F7 |
+| C4 | A read that throws after both queries have returned leaves neither the window nor the forward cursor open | other (resource) | `lateException_window`, `lateException_forward` | I1; M-F8, M-F9 |
+| C5 | Two overlapping first runs after an upgrade: if the second has seeded between the first one's look and its query, an SMS released directly afterwards is uploaded once | concurrency/races | `overlappingUpgradeSeeding_lateSmsUploaded`: the second backup runs complete at that very point. One thread is a true picture here, because the claim is about this one order | I1; M-F6 |
+| C6 | While the seeding looks for the marker a second time it holds the record's lock: another backup's write that starts then has to wait, and ends after the seeding. *(That the seeding's write is under the same hold is read, not observed: one `synchronized` block)* | concurrency/races | `markerLookedForAgain_anotherBackupsWriteWaitsForTheSeeding`: a second thread starts its write at that look; it must be seen `BLOCKED`, which is how a thread waits for a `synchronized` block, and must end afterwards | M-F13, and only M-F13, shows the lock. (I1 and M-F6 fail because there is no second look) |
+| C7 | With no entry above the watermark, the fetch hands over the forward rows without moving through them: the number of moves is the same for 10 and for 100 rows, and the rows, their order and the limit stay (AC-7) | other (calls to the platform's cursor) | `forwardRowsNotRead_nothingLate`, `…_oneLateSms`, on a cursor that counts its moves | I1; M-F10 |
+
+C7 is a count of calls. It is no claim about time, and the log makes none.
+
+**Not claimed, so that nobody has to prove it** (the log repeats these lines):
+- *How a phone's provider fails.* That the platform answers null when the provider is dead is read in the SDK source (L5). The story defines a failed query by what the app receives, and that is what the probes give it.
+- *A provider that dies between two pages of rows:* not cured here (2.1); story U-085.
+- *The seed cursor is closed when a row cannot be read:* settled by reading, an unchanged `finally` around the loop. `realBinaryNewestDate_skip` shows the close of the newest-date cursor.
+- *One hold of the lock, not two:* the probe of C6 passes also if the look and the write each take the lock by themselves (S24, S34). Another backup could then write the marker between the two, and no test can force that moment without a hook in the production code, which the story forbids. That both stand in one `synchronized` block is read. **The code review has to read `seedSmsBackupRecordUnlessMarked` for this, and so does whoever edits it later.**
+- *Process death.* Skip writes once, in one commit, after both queries: read, not probed. The log does not say "survives a crash".
+- *What the screen shows* after a failed Skip or a failed window query (R1, L10): read in the code.
+- *A binary date across a process boundary, or a vendor's provider:* AC-15.
+
+**Skeleton for the log** (`<…>` from the evidence, message lines without the test's name; nothing else is changed). A probe that did not behave as stated is a stop (D6, D7, D10, D10a) and is never rewritten as an escape hatch:
+
+~~~markdown
+## Runtime Claims
+
+- **Claim:** After an upgrade or with a stored watermark, a seed or window query that gives no cursor or throws `SQLiteException` is not taken for "no SMS": no marker after a failed seeding; no SMS uploaded and the watermark unchanged after a failed window query; the next run catches up, and an SMS that becomes visible after the run that seeds is uploaded once.
+  **Class:** other: reaction to a failing provider
+  **Probe design:** The whole worker (`doWork`) over a provider registered for `sms` that answers null or throws for one chosen query, then works again. It can fail: at the start commit all four did, and under M-F1, M-F5 and M-F12.
+  **Probe command + raw output:** `tests I1-red $NEW`: `<one FAIL line of failedSeed_upgrade, one of failedWindow>`; `tests I3-green $NEW $REG`: `<RESULT line>`; `u082_inject.sh M-F1`, `M-F5`, `M-F12`: `<their RESULT lines>`
+  **Limits:** the provider runs in the app's process; how a phone's provider fails is read, not observed.
+- **Claim:** A Skip that cannot read the newest date or the seed returns a failure, changes none of the three watermarks, the record or the marker, and writes one warning without address or text.
+  **Class:** other: reaction to a failing provider
+  **Probe design:** As above, with an SMS, an MMS and a call newer than the stored watermarks, so that a half-done Skip would show, and an exception whose text quotes an address and a message. It can fail: at the start commit, and under M-F2, M-F3, M-F4 and M-F11.
+  **Probe command + raw output:** `tests I1-red $NEW`: `<one FAIL line of failedSeed_skip, one of failedNewest_skip>`; `<RESULT line of I3-green>`; `<RESULT lines of M-F2, M-F3, M-F4, M-F11>`
+- **Claim:** A newest SMS date stored as a binary value makes `getLong` throw `SQLiteException`, sorts above every number, and ends Skip as above.
+  **Class:** other: library behaviour
+  **Probe design:** An in-memory table of the SQLite that Robolectric <version> carries; the test asserts the cell's type, the exception and the order before it runs Skip on that cursor. It can fail: under M-F7 Skip succeeds.
+  **Probe command + raw output:** `tests I1-red $NEW`: `<FAIL line of realBinaryNewestDate_skip: "Skip warnings">`; `<RESULT line of I3-green>`; `<RESULT line of M-F7>`
+  **Limits:** no phone's database and no process boundary.
+- **Claim:** An exception while rows are read, after both queries have returned, leaves neither the window nor the forward cursor open.
+  **Class:** other: resource
+  **Probe design:** The fetcher over cursors that throw at one marked cell, in the second pass over the window rows and in the pass over the forward rows; both cursors are asked whether they are closed. It can fail: at the start commit, and under M-F8 (window) and M-F9 (forward).
+  **Probe command + raw output:** `<two FAIL lines of I2-part1>`; `<RESULT line of I3-green>`; `<RESULT lines of M-F8, M-F9>`
+- **Claim:** If a second backup seeds and writes the marker after the first one looked for it and before the first one's query, an SMS that becomes visible directly afterwards is uploaded once.
+  **Class:** concurrency/races
+  **Probe design:** A complete second backup runs at the start of the first one's seed query and the hidden SMS is released behind it; the order is fixed by the provider's hook and asserted. It can fail: at the start commit and under M-F6 the SMS is never uploaded.
+  **Probe command + raw output:** `<FAIL line of I1-red>`; `<RESULT line of I3-green>`; `<FAIL and RESULT line of M-F6>`
+  **Limits:** this one order, on one thread. The order that needs two threads is the next claim.
+- **Claim:** While the seeding looks for the marker a second time it holds the record's lock: another backup's write that starts then has to wait, and ends after the seeding.
+  **Class:** concurrency/races
+  **Probe design:** `UpgradeSeedLockTest`: at that look a second thread with its own preferences object starts the write every seeding uses. Its arrival is checked: it must be `BLOCKED`, the state of a thread that waits for a `synchronized` block, at 50 looks in a row, and must end after the seeding. A thread that does not arrive within 10 s fails the test. It can fail: with the lock taken away around the look and the write (M-F13) the other thread has written.
+  **Probe command + raw output:** `<RESULT line of I3-green>`; `<FAIL and RESULT line of M-F13: "has written">`. At the start commit it fails for another reason, there is no second look: `<FAIL line of I1-red>`
+  **Limits:** that the seeding's write is under the same hold as the look is read, not observed (one `synchronized` block in `seedSmsBackupRecordUnlessMarked`); two separate holds would pass, so the code review has to read that method. Preferences in memory, not the file.
+- **Claim:** With no record entry above the watermark, the fetch hands over the forward rows without moving through them: as many moves for 100 rows as for 10, with the same rows, order and limit.
+  **Class:** other: calls to the platform's cursor
+  **Probe design:** The fetcher over a cursor that counts its moves (`onMove`), with nothing late and with one late SMS. It can fail: at the start commit and under M-F10 there are 100 moves against 10.
+  **Probe command + raw output:** `<two FAIL lines of I1-red>`; `<RESULT line of I3-green>`; `<RESULT line of M-F10>`
+  **Limits:** moves, not time.
+
+**Not claimed:** <the seven lines of plan 10a>
+~~~
 
 ## 11. Self-Test of the Plan's Commands (ruling 73)
 
 Run in Git Bash on this machine, in the planner's scratch folder outside the repository, behind the guard of ruling 116. The scratch
 repository was filled with `git archive HEAD` and cloned with `core.autocrlf=true`, so the two production files were CRLF. Tools and
-files were taken out of this plan's text by the plan's own command.
+files were taken out of this plan's text by the plan's own command. **S1 to S21 belong to iteration 1 and Amendment A1 (old tools, 17 tests, 21 injections); S22 to S33 to Amendment A2, S34 to S36 to Amendment A3:** a fresh clone of the repository at `f1c0c52e`, every command taken from this text by script.
 
 | # | Command as it stands in the plan | Input | Expected | Observed |
 |---|----------------------------------|-------|----------|----------|
@@ -1660,17 +2015,32 @@ files were taken out of this plan's text by the plan's own command.
 | S20 | (A1) `grep -c "ruling 132"` (I0 step 1) | the story; another story | 1 or more; 0 | 1; 0 |
 | S21 | (A1) the embedded parts: extraction, then S2 and S3 again on this text | the amended file; compared with iteration 1 | the same bytes and blobs | equal: 9 edits, F-1, F-2, T-1, T-2 |
 | S14 | The other U-070 anchors in `Prefs` and `Fetcher` | the fixed files | each once | as expected (9 texts) |
+| S22 | (A2) Truth's words for each kind of assertion in `WHY` and in U-070's records | Truth 1.4.5 and 1.4.4, called from a small program on a plain JVM | the same words | the same; only the class name differs (`Platform$ComparisonFailureWithFacts`) and the way a nested class is written in "instance of" |
+| S23 | (A2) Compile F-1 to F-3 | Kotlin 2.4.21, API 37, Robolectric 4.18.1, Truth 1.4.5, WorkManager 2.9.1, the app's and the tests' own classes as last built, before the change | no error | no error. So F-3 can run red at the start |
+| S24 | (A2) F-3's steps on the real `Prefs` with the tests' own in-memory preferences on a plain JVM; the fetcher and the provider are replaced by their order of calls; three runs each | start; fixed; M-F13; M-F6; the look and the write each under a lock of its own | "no second look"; "waits"; "has written"; "no second look"; - | as expected, three times each. The last variant gives "waits": F-3 does not tell it from the right code (10a) |
+| S25 | (A2) Measured lines of both files | JaCoCo 0.8.16's analysis of the compiled classes, start and fixed | 89 and 109, as the last report says | 89 and 109; then 110 and 111, and 2 for the exception class |
+| S26 | (A2) I0 to I4 as written | a stand-in `gradlew` that recognises the tree by its blobs and writes result files in Gradle's form, class name in front of the message | the figures of section 4 | as expected: nine `done`, `C0` 977; red 16 of 18, part 1: 4, green 0; `files=18 tests=163`. A first version of the plan had a sentence between the heading and the code of F-3, and `u82 files` refused; corrected |
+| S27 | (A2) All 22 injections, each id from `u82 next` | the same stand-in; for M-L U-070's recorded results with their messages | `matches`, `verdict: detected`, 22 entries, then `next=none: go to I7` | as expected. This tests the tools; for the tests' behaviour see S6 and S24 |
+| S28 | (A2) Verdicts and refusals of `u082_inject.sh` | an expected failure missing; another reason (one of this story, one of U-070); a skipped test; the lock-file error, then `r2`; the same id again; another second argument; status code 429 | `survived`; five times `not conclusive` (429: with `refusal=YES`); `r2`: `detected`; refused twice with nothing done | as expected; the files restored each time |
+| S29 | (A2) Killed during the stand-in run; next id; resume; `restore` twice; `r2` | - | `no-verdict=1`; refused; `STOP: the tree is not the fixed one`; `restored`, then refused; `detected` | as expected |
+| S30 | (A2) `ref` | a refusal; the lines `SandboxTestRunner.java:403` and `Http 1403` | `refusal=YES`; `refusal=none` | as expected |
+| S31 | (A2) The resume check | work folder lost; log without `START`, without the sha256 lines, missing | folder made again, `start.txt` too; `STOP` three times | as expected |
+| S32 | (A2) I7 and "After the commit" | end tree; a commit in the scratch clone; the low state of `preferences` | section 4's figures; three `A`; 995; 451 and 446 of 549 | as expected; `scan-exit=1` |
+| S33 | (A2) Compile the 22 injected states (`javac --release 17 -Werror -Xlint:unchecked`, API 37); U-084's old texts in `Prefs` and `Fetcher` on the end blobs | - | no error; those of its part 1 once each | 22 of 22; 19 of 19 old texts, once each |
+| S34 | (A3) F-3's changed steps, its function `arrival` taken from this text, on the real `Prefs` as in S24; three runs each | start; fixed; M-F13; M-F6; two separate holds | "no second look"; "waits"; "has written"; "no second look"; "waits" (the stated limit) | as expected |
+| S35 | (A3) The same with a second writer that is held up, on the fixed text and on M-F13 | it never arrives (sleeps 60 s); it is parked on a `java.util.concurrent` lock; it arrives after 3 s; it is `BLOCKED` on another monitor for 0.2 s first | "has not arrived" on both; the same; "waits" and "has written"; "waits" and "has written" | as expected |
+| S36 | (A3) Compile as S23; S26, S27, S28 (the lock test with "has not arrived" under M-F13), S30 to S32 again on this text; blobs of all 22 injections | a fresh clone at `f1c0c52e` | as in those rows; `not conclusive`; unchanged | as expected |
 
 The restore is tested on CRLF files with uncommitted changes, which is the state at the build. `rs` of U-071 restores files to HEAD and is not
 usable here, because HEAD does not hold the fix.
 
 **Not verified**
 1. Nothing ran on Robolectric or with Gradle, `--status` included. S6 uses stand-ins; its database stand-in throws by construction, so L6 and L7
-   are open until I1.
+   are open until I1. S6 was not repeated for Amendment A2, because the files it ran are byte-equal. F-3 has not run as a test; S24 and S34 replace the fetcher and the provider.
 2. The behaviour under U-070's nine mutations is derived by hand: they change the same decisions, and none of U-070's scenarios contains a failed query.
 3. `jacoco_classes.py` on the new report, and the missed-line figure.
 4. When a phone's SMS provider fails, and how long the unneeded read took.
-5. The state after U-071, U-072, U-076 to U-078, U-081 and U-083: read from plans and stories; U-072 and U-083 have no plan yet.
+5. (Settled by Amendment A2: the seven stories are built; the start state was read at `f1c0c52e`.) Open instead: that the leading words of the messages U-070 recorded still come out of its tests; S22 shows it for the library only. A difference is a stop by D10, not a silent pass.
 6. That a debug build with these changes runs on a phone: AC-15, not run.
 7. That the seed cursor is closed when reading a row fails: no test; the `finally` is unchanged and was read.
 8. The short read of 2.1: seen in the SDK source, never observed; no test shows it, and the fixture does not model it. That Android ends the app when the
@@ -1690,10 +2060,10 @@ query; AC-18: SC-2. No approved requirement has `type: standard`. DES-MODERNIZAT
 | Performance efficiency | One full pass over the forward rows less; no added query. Moves are measured, time is not |
 | Compatibility | Preference keys, record format and query texts unchanged |
 | Usability | A failed Skip shows as a failure and can be repeated; the screen does not give the reason (known gap of the contract). After a failed window query a manual backup shows "Done" and "There were no items to backup." (R1) |
-| Reliability | A failed query is never stored as a fact; the next run recovers without the user. A read that ends early without an error is not noticed (R9). Every cursor has an owner |
+| Reliability | A failed query is never stored as a fact; the next run recovers without the user. The look for the marker and the seeding are one step for other threads (F-3). A read that ends early without an error is not noticed (R9). Every cursor has an owner |
 | Security | No provider text in a log line, exception or result; tested with an exception that quotes a message |
 | Maintainability | One place defines a failed query; the checked exception makes a new caller decide; `selectRows` depends on its arguments only |
-| Portability | Only API available at the minimum level 24; compiled against 36 and 37 |
+| Portability | Only API available at the minimum level 24; compiled against 36 and 37, and against today's libraries (S23, S33) |
 
 ## 13. Artifacts Consulted
 
@@ -1712,13 +2082,19 @@ query; AC-18: SC-2. No approved requirement has `type: standard`. DES-MODERNIZAT
 | Production code at HEAD | `Fetcher`, `Prefs`, `Builder`, `Window`, `LateVisibleSmsCursor.java`, `BulkFetcher.java`, `BackupCursors.java`, `BackupWorker.kt`, `mail/DataType.java` (full); `activity/MainViewModel.kt` (part) | Sections 1 and 2 |
 | Tests at HEAD | `LateVisibleSmsFixtures.kt`, `SmsBinaryColumnFixtures.kt`, `SmsBinaryColumnTest.kt`, `LateVisibleSmsOverlapAndGuardsTest.kt`, `LateVisibleSmsSkipResetRestoreTest.kt`, `BackupItemsFetcherTest.java`, `WorkerLogs.kt` (full); `LateVisibleSmsBackupTest.kt`, `SmsBackupWindowTest.kt` (parts) | Fixtures; SC-1 |
 | Build file at HEAD | `app/build.gradle` (parts) | Floors, compiler flags, versions |
+| **For Amendment A2:** the plan, `review-code.md`, `qa-results.md` and `implementation-log.md` of U-083; for Amendment A3 `plan-review.md` of this story, iteration 2, in full | `sdlc/artifacts/build/sprints/sprint-025/U-083/` | The three reports in full; of the plan its tool and sections 4.0 to I6, 7 and 9; the model for conventions, sessions and claims |
+| Decision appendix, Records 62 to 67; rulings 116, 118, 120 to 122, 133, 136, 138, 139, 168 to 170 | as above | Records in full |
+| BUG-039 (items 3, 4), BUG-031, BUG-035, BUG-036, BUG-040; U-079, U-081, U-083 (notes, findings); U-084 (plan), U-085, U-086 (stories) | `sdlc/artifacts/stories/`, `sdlc/artifacts/build/sprints/sprint-025/` | Searched for this story, its two files and what it hands over |
+| REQ-MODERNIZATION-020, DES-MODERNIZATION-014 at `f1c0c52e` | as above | The phrases of H-1 and H-2; U-077's edit |
+| Checklist for runtime claims | `knowledge/checklists/live-verification-checklist.md` of the plugin, version 1.9.0 | In full (10a) |
+| At `f1c0c52e`: `Fetcher`, `BackupWorker.kt`, `WorkerRetry.kt`, `LateVisibleSmsFixtures.kt`, `LateVisibleSmsOverlapAndGuardsTest.kt`, `WorkerLogs.kt`; `Prefs`, `app/build.gradle` (parts); the four older evidence scripts | `app/`, `sdlc/artifacts/build/sprints/` | Start state, F-3, coverage |
 | SDK sources, API 36 | `AbstractCursor`, `MatrixCursor`, `MergeCursor`, `CursorWindow`, `AbstractWindowedCursor`, `ContentResolver`, `BulkCursorToCursorAdaptor`, `CursorToBulkCursorAdaptor`, `SQLiteCursor` (parts) | L5, L6, L8, 2.1 |
 
 ## Verdict
 
 **PASS.** The story can be built as planned. Each of the four query failures and both cursor defects has a test that fails on today's code for the
-stated reason; the fix is two files, and every injection is detected in the simulation. SC-1 to SC-5 are ruled (ruling 132); no condition
-is open. Amendment A1 answers every finding of the three gates without a change to an embedded file. Open until the build: the tests have not run on Robolectric (D6, D7).
+stated reason; the fix is two files, and every injection is detected in the simulation. SC-1 to SC-5 are ruled (ruling 132). Amendment A1 answers every finding of the three gates without a change to an embedded file.
+Amendment A2 finds the start state as predicted at `f1c0c52e`, changes no production edit and no planned test, and adds one test with one injection for the one runtime claim that had no proof (SC-6, accepted by ruling 172). Amendment A3 takes the findings of the plan review's second pass: the lock test now verifies that the second writer has arrived at the lock. All scope concerns are ruled; no condition is open. Open until the build: the tests have not run on Robolectric (D6, D7).
 
 ## Phase Completion Report
 ---
@@ -1729,5 +2105,5 @@ artifact_path: "sdlc/artifacts/build/sprints/sprint-025/U-082/plan.md"
 story_status: "in-progress"
 current_build_phase: "planning"
 errors: []
-notes: "Two production files (9 edits in two parts), two new test files with 17 tests (15 red, 2 guards), 12 injections, 9 re-runs of U-070's mutations, 26 Gradle runs, two sessions split after I4. SC-1 to SC-5 ruled (ruling 132). Amendment A1 after the plan gates: text and commands only (resume check, one work folder, one post-commit command, failure table, short read handed to U-084 as BUG-031 item 11); all embedded blobs unchanged. Nothing was run with Gradle."
+notes: "Amendment A3 after the plan review of A2 (PASS, iteration 2) and ruling 172 (SC-6 accepted). UpgradeSeedLockTest now verifies by the thread state that the second writer waits for the record's lock, a synchronized monitor; one that does not arrive fails the test. Changed blobs: that test and u082.py. Production edits, end blobs, the injection script and all 22 injections unchanged. 18 tests (16 red, 2 guards), 13 injections and 9 re-runs, 27 Gradle runs (4 and 23) in two sessions, 995 tests at the end. Seven runtime claims in section 10a. Nothing was run with Gradle."
 ---
