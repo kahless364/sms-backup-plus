@@ -159,6 +159,8 @@ The finished state is built from the `WorkInfo`'s state alone; the count the wor
 - **Hand-overs done at this close:** story U-085 (start state and the coverage set), story U-073 (what was read in WorkManager 2.9.1), BUG-032 item 4, BUG-036, BUG-039, BUG-040; for the later story on what the screen shows (PO-P): BUG-050 and Record 83.
 - **Not verified by anyone:** the text on a device; that a second tap cannot bring back the previous run's count through WorkManager (inferred from its byte code); the share of the first test's time that lies inside the wait.
 
+**Orchestrator note, 2026-12-24, after the close (decision appendix, Record 85): AC-6 is observed.** The owner allowed the orchestrator to fix the virtual device's storage; after that the end build was installed and the device step run as the plan's section 7 says. With one unsent SMS, "Backup" gave "Done" and "Successfully backed up 1 item."; the log shows `backup complete, backedUp=1`. Before it, with nothing to back up, the row said "There were no items to backup." (`BUG-045/evidence/device-check.txt`). QA's report was written before this and says "not run"; it stays as written.
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
 

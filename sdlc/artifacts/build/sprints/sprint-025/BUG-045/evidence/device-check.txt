@@ -1,5 +1,41 @@
 BUG-045 device step (AC-6; plan section 7)
 Date: 2026-12-24. Orchestrator. Virtual device Pixel_9_Pro, SDK level 36.
+Build installed: the end gate's debug APK, SHA-256 d4d02fa28ce973c01b6aa188588d02b4ee40cd4423226ea7d25028ad70dcf0fb
+(the work item's end commit 0f6934be).
+
+Outcome: OBSERVED. AC-6 is met.
+
+Storage first. The device had about 5 % free and the step was recorded "not run" earlier the same day (the text below the line).
+The owner then allowed the orchestrator to fix the device's storage. Seven of the device's stock apps were put back to their
+factory versions (`pm uninstall-system-updates`); `df -h /data` then showed 1.3G available (77 % in use), above the plan's
+1 GB. `adb install -r` ended with "Success"; `sync` and a wait of 10 s followed.
+
+Step 2 (nothing left to back up): "Backup" tapped; the app's log: one run, type=MANUAL, "nothing to backup".
+  "Done"                              present once
+  "There were no items to backup."    present once
+
+Step 3 (one SMS, then "Backup"): one test SMS from 5550100, "Backup" tapped four seconds later, read 20 s after the tap.
+Labels in the view hierarchy, by exact text:
+  "Done"                              present once
+  "Successfully backed up 1 item."    present once
+  "There were no items to backup."    absent
+Log since the mark (mark=1, crash=0), fixed lines only:
+  BackupWorker.doWork: starting backup, type=MANUAL
+  BackupWorker: starting backup (1 messages)
+  BackupWorker: sending 1 SMS message(s) to server.
+  BackupWorker: backup complete, backedUp=1
+Counts: backedUp=1 lines 1; "backup complete" lines 1; "nothing to backup" lines 0.
+The automatic backup that the SMS queued ran a minute later and logged "nothing to backup".
+
+Not shown here: the limit text, a restore's finished text, and the plural for more than one item.
+State left behind: the app on the device is this build; its settings are unchanged (auto backup on, "3rd party integration"
+on); one test SMS more on the device and in the mail account. Raw captures deleted. The device was flushed and shut down.
+
+----------------------------------------------------------------------------------------------------------------------------
+Earlier the same day (before the storage was fixed), kept as it was written:
+
+BUG-045 device step (AC-6; plan section 7)
+Date: 2026-12-24. Orchestrator. Virtual device Pixel_9_Pro, SDK level 36.
 Build that would have been installed: the end gate's debug APK, SHA-256 d4d02fa28ce973c01b6aa188588d02b4ee40cd4423226ea7d25028ad70dcf0fb.
 
 Outcome: NOT RUN. Reason: the device has too little free storage to install a build.

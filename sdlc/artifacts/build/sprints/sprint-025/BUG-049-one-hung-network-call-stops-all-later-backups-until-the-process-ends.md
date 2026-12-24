@@ -1,6 +1,7 @@
 ---
 type: bug
-status: ready
+status: planned
+sprint: '025'
 artifact_type: bug
 severity: medium
 priority: medium
@@ -21,7 +22,7 @@ id: BUG-049
 title: One hung network call stops all later backups until the app's process ends
 domain: build
 origin: code-review
-updated_at: '2026-12-24T18:13:43.043Z'
+updated_at: '2026-12-24T20:31:04.790Z'
 ---
 
 # BUG-049: One Hung Network Call Stops All Later Backups Until the App's Process Ends
@@ -133,6 +134,8 @@ A coroutine's cancellation is cooperative; the mail library is blocking code wit
 
 ## Implementation Notes
 <!-- Added by agents during build -->
+
+**The product owner's decision, 2026-12-24 (PO-S; decision appendix, Record 84): "This sprint, before U-073".** This record is fixed as a work item of its own in sprint 025, wave 17 (plan Revision 7), after story U-085 and before story U-073, and not together with BUG-051. Its line references are those of the commit that closes story U-086; BUG-051 (in `ImapFolder.appendMessages`) and U-085 (in `BackupWorker.kt`) run before it, so its planner reads the lines again.
 
 ## Review Findings
 <!-- Summarized from workspace artifacts -->

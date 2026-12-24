@@ -3613,3 +3613,40 @@ Recorder: Orchestrator.
 Rulings in this record: 189 and 190.
 
 Recorder: Orchestrator.
+
+### Record 84 — 2026-12-24 (the owner's decisions PO-R, PO-S and PO-T; sprint 025, plan Revision 7)
+
+Asked by the orchestrator after BUG-045 was closed, the product owner decided:
+
+- **PO-R: BUG-051 is fixed next, before story U-085** ("Next, before U-085"). A message the mail server refuses is counted as backed up and never sent again; it is the only open defect that silently leaves messages out of the backup for good.
+- **PO-S: BUG-049 is fixed in this sprint, before story U-073** ("This sprint, before U-073"), as a work item of its own and not together with BUG-051. A backup stuck in a network call makes every later backup wait until the app's process ends.
+- **PO-T: the owner frees storage on the virtual device themselves** ("I'll free space myself"), and not by the orchestrator raising the device's storage size. Until the owner says the device has room, device criteria are recorded "not run" with that reason. Two checks wait for it: the waiting state of story U-086 and the finished text of BUG-045. **Superseded the same day:** while the sprint plan was being revised the owner wrote "You can fix the emulator" (Record 85).
+
+**Plan Revision 7:** BUG-051 is wave 15, U-085 wave 16, BUG-049 wave 17, U-073 wave 18. Eighteen work items in eighteen waves, strictly serial; fourteen are done. Both bug records are built through the story pipeline against their own criteria, as BUG-045 was.
+
+No ruling in this record.
+
+Recorder: Orchestrator.
+
+### Record 85 — 2026-12-24 (the owner allows the orchestrator to fix the virtual device; its storage freed; both waiting device checks run)
+
+**The owner's word, replacing PO-T of Record 84:** "You can fix the emulator".
+
+**What was done to the virtual device `Pixel_9_Pro`, in this order:**
+1. **App caches cleared** (`pm trim-caches`): about 11 MB freed; not enough.
+2. **The storage size raised in the device's config (6 GB to 12 GB), after a copy of the device's data files had been made and checked by checksum.** The device started and nothing was lost, but its data file system stayed at 5.8 GB: on this system image the size takes effect only when the data partition is created, and growing it afterwards needs root or a wipe. **The config was put back to its original text** (equal to the saved original by checksum) and the copy was deleted after the device had been found sound.
+3. **Seven stock apps put back to their factory versions** (`pm uninstall-system-updates`: YouTube, YouTube Music, Photos, Maps, Docs, text-to-speech, Voice Access). Free storage went from about 340 MB to 1.3 GB (77 % in use). Left alone: this app and its settings, the owner's two other apps, and the stock apps other things rest on (Play services, WebView, Play Store, Messages, keyboard, dialer, Chrome and the rest). The Play Store may install those updates again over time.
+
+Not done: no uninstall of the app, no clearing of its data, no wipe, no system setting changed.
+
+**The two device checks that had been waiting, both observed** (the build of BUG-045's end commit `0f6934be`):
+- **BUG-045, AC-6:** one unsent SMS, "Backup": "Done", "Successfully backed up 1 item."; the log `backup complete, backedUp=1`. With nothing to back up the row said "There were no items to backup.".
+- **Story U-086, plan section 9a:** a manual backup tapped while a broadcast backup uploaded five SMS waited for about six seconds (the log's waiting line, the order of the two runs), and during the wait the screen showed "Working", "Waiting for another backup to finish…", "STOP" and a disabled "RESTORE". Two runs: in the first the status lines were covered by the notification of the incoming SMS.
+
+Eleven test SMS were added to the device and the owner's mail account (allowed: test SMS on the virtual device). Pictures and view dumps were deleted; they showed the mail account's address and none is in the repository.
+
+**What is still not seen on a device:** "Stop" pressed during a wait; a restore's finished text; the limit text.
+
+No ruling in this record.
+
+Recorder: Orchestrator.

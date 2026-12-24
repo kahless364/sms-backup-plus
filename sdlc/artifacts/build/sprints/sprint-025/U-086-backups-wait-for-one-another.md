@@ -391,6 +391,8 @@ Checked and unchanged (contract verification of U-084, re-check of A5, section 3
 - **Hand-over 2 above, read at the close:** DES-MODERNIZATION-005's rows on Rule 4b and Rule 9 name no tests (contract verification, point 8), so no text follows a test name; DES-MODERNIZATION-014 holds nothing on overlapping backups.
 - **Not verified by anyone:** anything on a device, among it what Android and WorkManager do to a waiting run on a stop; the lock's fairness beyond the orders the tests force (read in the library's class files by two gates and the code review).
 
+**Orchestrator note, 2026-12-24, after the close (decision appendix, Record 85): the device check of plan section 9a is done.** The owner allowed the orchestrator to fix the virtual device's storage. With the build of BUG-045's end commit (this story's lock, worker and status row unchanged in it), a manual backup tapped while a broadcast backup uploaded five SMS logged "waiting for another backup to finish (type=MANUAL)", and during the wait the screen showed "Working", "Waiting for another backup to finish…", the button "STOP" and a disabled "RESTORE"; the manual run went after the broadcast run had ended (`U-086/evidence/device-check.txt`, two runs). Not shown on a device: "Stop" pressed during a wait, a long wait, a stop by the system.
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
 

@@ -1,4 +1,58 @@
 U-086 device check (plan section 9a; optional evidence, not a criterion)
+Date: 2026-12-24, after the story was closed. Orchestrator. Virtual device Pixel_9_Pro, SDK level 36.
+Build installed: the debug APK of BUG-045's end commit 0f6934be, SHA-256 d4d02fa28ce973c01b6aa188588d02b4ee40cd4423226ea7d25028ad70dcf0fb.
+It is not this story's own end build: BUG-045 came after it and changed `MainViewModel.kt` only in the two finished branches;
+`BackupTurn.kt`, `BackupWorker.kt`, `StatusPreference.java`, `State.java` and `SmsSyncState.java` are at this story's end blobs.
+
+Outcome: OBSERVED, in two runs.
+
+Storage first: the check was "not run" earlier the same day because the device refused the install (the text below the line).
+The owner then allowed the orchestrator to fix the device's storage; after seven stock apps were put back to their factory
+versions the device had 1.3G available and the install ended with "Success".
+
+Each run: five test SMS from 5550100, three seconds later one shell call that sends the `BACKUP` broadcast to the app's receiver
+and taps "Backup" ("3rd party integration" was on, as left by earlier checks; no app setting was changed).
+
+Run 1. Log since the mark (mark=1, crash=0), fixed lines with the device's time:
+  14:43:28.633  BackupWorker.doWork: starting backup, type=BROADCAST_INTENT, attempt=0
+  14:43:28.643  BackupWorker.doWork: starting backup, type=MANUAL, attempt=0
+  14:43:28.643  BackupWorker: waiting for another backup to finish (type=MANUAL)
+  14:43:28.656  BackupWorker: starting backup (5 messages)
+  14:43:34.687  BackupWorker: backup complete, backedUp=5
+  14:43:34.710  BackupWorker: nothing to backup
+Counts: broadcast=1, waits=1, foreground-service errors=0. The manual run waited about six seconds.
+The row: in the pictures taken during the wait the button read "STOP" and "RESTORE" was grey; the two status lines were covered
+by the heads-up notification of the incoming SMS, so their text was not read in this run. `notification` (a "Backing up"
+notification present at the second picture): 0; noted, no pass or fail.
+After the wait: "Done" and "There were no items to backup." (the manual run found nothing left; the five SMS were uploaded by
+the broadcast run, which the screen does not observe).
+
+Run 2 (five further SMS; the view hierarchy read during the wait in place of pictures). Read by exact text:
+  "Working"                                  present, TextView
+  "Waiting for another backup to finish…"    present, TextView
+  "STOP"                                     present, Button, enabled
+  "RESTORE"                                  present, Button, not enabled
+Log since the mark (mark=1, crash=0):
+  14:44:48.718  BackupWorker.doWork: starting backup, type=BROADCAST_INTENT, attempt=0
+  14:44:48.744  BackupWorker.doWork: starting backup, type=MANUAL, attempt=0
+  14:44:48.744  BackupWorker: waiting for another backup to finish (type=MANUAL)
+  14:44:48.769  BackupWorker: starting backup (5 messages)
+  14:44:54.976  BackupWorker: backup complete, backedUp=5
+  14:44:55.005  BackupWorker: nothing to backup
+Counts: broadcast=1, waits=1, foreground-service errors=0.
+
+What this shows: on a device, a manual backup that starts while a broadcast backup uploads waits for it, says so in the log,
+shows the waiting state the owner decided on (PO-N) with "Stop" and a disabled Restore button, and runs afterwards.
+What it does not show: "Stop" pressed during a wait, a long wait, a stop by the system, three runs in line, the owner's phones.
+
+State left behind: the app on the device is the build named above; its settings are unchanged; ten test SMS more on the device
+and in the mail account ("U-086 test 1" to "10"). Pictures, view dumps and raw logs deleted; none is in the repository.
+The device was flushed and shut down.
+
+----------------------------------------------------------------------------------------------------------------------------
+Earlier the same day (before the storage was fixed), kept as it was written:
+
+U-086 device check (plan section 9a; optional evidence, not a criterion)
 Date: 2026-12-24. Orchestrator. Virtual device Pixel_9_Pro, SDK level 36.
 Build to install: the end gate's debug APK, SHA-256 3c17d145b250e673a64c4a840c8a368cb19104ca6c95009aed194aa186c0e2a2, 7,154,567 bytes.
 

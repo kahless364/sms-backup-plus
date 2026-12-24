@@ -1,6 +1,7 @@
 ---
 type: bug
-status: ready
+status: planned
+sprint: '025'
 artifact_type: bug
 severity: high
 priority: high
@@ -22,7 +23,7 @@ id: BUG-051
 title: A message the mail server refuses is counted as backed up, the watermark moves past it, and it is never sent again
 domain: build
 origin: code-review
-updated_at: '2026-12-24T20:23:20.876Z'
+updated_at: '2026-12-24T20:31:06.509Z'
 ---
 
 # BUG-051: A Message the Mail Server Refuses Is Counted as Backed Up, the Watermark Moves Past It, and It Is Never Sent Again
@@ -130,6 +131,8 @@ After the loop in `appendMessages`, test the tagged reply: anything but `OK` thr
 
 ## Implementation Notes
 <!-- Added by agents during build -->
+
+**The product owner's decision, 2026-12-24 (PO-R; decision appendix, Record 84): "Next, before U-085".** This record is fixed as a work item of its own in sprint 025, wave 15 (plan Revision 7), before story U-085. For its planner, from the Sprint Manager's reading: the approved contract CNTR-MODERNIZATION-007 describes the mail transport's port and gives `appendMessages` a `void` return where the code returns a `long`; this record's IC-2 therefore needs a change record for that contract (this record's front matter lists no contract yet). A device check of the defect is not possible without a server that refuses on purpose.
 
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
