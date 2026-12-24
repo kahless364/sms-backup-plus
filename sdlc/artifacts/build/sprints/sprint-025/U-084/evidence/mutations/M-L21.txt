@@ -1,0 +1,3 @@
+FAIL com.zegoggles.smssync.service.LateVisibleSmsBackupTest#ac15_firstRun_sendsOnlyTodaysQuery_andUploadsEverySmsOnce [com.google.common.truth.AssertionErrorWithFacts] com.google.common.truth.AssertionErrorWithFacts: unexpected (2): date > ? AND date <= ? AND type <> ? [2 copies] / --- / expected      : [date > ? AND type <> ?] / but was       : [date > ? AND date <= ? AND type <> ?, date > ? AND date <= ? AND type <> ?, date > ? AND type <> ?]
+ok  other classes=0 tests=0 failed=0 skipped=0
+RESULT run=M-L21 cases=49 failed=1 expected=1 matches

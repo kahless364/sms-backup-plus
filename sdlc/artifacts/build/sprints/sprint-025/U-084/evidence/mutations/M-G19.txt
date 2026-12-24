@@ -1,0 +1,3 @@
+FAIL com.zegoggles.smssync.service.SmsRecordOverlapTest#forwardQueryThrows_windowCursorClosed [com.google.common.truth.AssertionErrorWithFacts] com.google.common.truth.AssertionErrorWithFacts: window cursor closed / expected to be true
+ok  other classes=0 tests=0 failed=0 skipped=0
+RESULT run=M-G19 cases=22 failed=1 expected=1 matches

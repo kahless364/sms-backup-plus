@@ -66,7 +66,7 @@ class BackupQueryBuilder {
 
     public @Nullable Query buildQueryForDataType(DataType type, @Nullable ContactGroupIds groupIds, int max) {
         switch (type) {
-            case SMS:     return getQueryForSMS(groupIds, max);
+            case SMS:     return getQueryForSMS(groupIds, preferences.getMaxSyncedDate(SMS), max);
             case MMS:     return getQueryForMMS(groupIds, max);
             case CALLLOG: return getQueryForCallLog(max);
             default:      return null;
@@ -101,7 +101,12 @@ class BackupQueryBuilder {
         }
     }
 
-    private Query getQueryForSMS(@Nullable ContactGroupIds groupIds, int max) {
+    /**
+     * The forward query: the SMS above {@code watermark}. U-084: the look-back passes the watermark
+     * it has read at the start of the run, so that both queries of a run use the same one; a first
+     * run comes through buildQueryForDataType, which reads the stored one.
+     */
+    Query getQueryForSMS(@Nullable ContactGroupIds groupIds, long watermark, int max) {
         return new Query(Consts.SMS_PROVIDER,
             null,
             String.format(Locale.ENGLISH,
@@ -110,7 +115,7 @@ class BackupQueryBuilder {
                     Telephony.TextBasedSmsColumns.TYPE,
                     groupSelection(SMS, groupIds)).trim(),
             new String[] {
-                String.valueOf(preferences.getMaxSyncedDate(SMS)),
+                String.valueOf(watermark),
                 String.valueOf(Telephony.TextBasedSmsColumns.MESSAGE_TYPE_DRAFT)
             },
             max);

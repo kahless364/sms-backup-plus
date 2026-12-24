@@ -10,6 +10,7 @@ import com.zegoggles.smssync.mail.DataType;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.EnumSet;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -95,6 +96,81 @@ public class DataTypePreferences implements SharedPreferences.OnSharedPreference
         return sharedPreferences.contains(SmsBackupWindow.MARKER_KEY);
     }
 
+    /** U-084: the backups that are choosing their SMS at this moment. Guarded by SMS_RECORD_LOCK. */
+    private static final List<SmsSelection> SMS_SELECTIONS = new ArrayList<SmsSelection>();
+
+    /**
+     * U-084 (BUG-031, items 4 and 8): what a backup knows while it chooses its SMS. The watermark and
+     * the marker are those of the start. The entries are the record of the start and every entry that
+     * anybody has written since, also one that was pruned again at once: each of them stands for an
+     * SMS that needs no upload by this run. Close it when the rows are chosen.
+     */
+    public static final class SmsSelection implements AutoCloseable {
+        /** In milliseconds; 0 or below when there is none. */
+        public final long watermark;
+        /** {@link #hasSmsBackupRecordMarker()} */
+        public final boolean marked;
+        private final Set<String> entries;
+
+        private SmsSelection(long watermark, boolean marked, @NonNull Set<String> entries) {
+            this.watermark = watermark;
+            this.marked = marked;
+            this.entries = entries;
+        }
+
+        /** @return the entries known by now, as a copy: other threads may add to the original */
+        public @NonNull Set<String> entries() {
+            synchronized (SMS_RECORD_LOCK) {
+                return new HashSet<String>(entries);
+            }
+        }
+
+        @Override public void close() {
+            synchronized (SMS_RECORD_LOCK) {
+                SMS_SELECTIONS.remove(this);
+            }
+        }
+    }
+
+    /**
+     * U-084: begins the selection of a backup. Read under the record's lock, so that no write of a
+     * restore, a Reset, Skip or another backup's upload falls between the three values. Only the
+     * first-run marker of -1 (BackupWorker, nothing to back up) is written without it.
+     */
+    public @NonNull SmsSelection beginSmsSelection() {
+        synchronized (SMS_RECORD_LOCK) {
+            final SmsSelection selection =
+                new SmsSelection(storedSmsWatermark(), hasSmsBackupRecordMarker(), getSmsBackupRecord());
+            SMS_SELECTIONS.add(selection);
+            return selection;
+        }
+    }
+
+    /**
+     * U-084: every write that adds entries comes through here, holding the lock: the running
+     * selections are told before the entries no window can reach any more are pruned.
+     */
+    private static void tellSelectionsAndPrune(@NonNull Set<String> record, long watermark) {
+        for (SmsSelection selection : SMS_SELECTIONS) {
+            selection.entries.addAll(record);
+        }
+        SmsBackupWindow.prune(record, watermark);
+    }
+
+    /**
+     * U-084 (BUG-031, item 4): the restore's raise of the SMS watermark after an insert. It is
+     * compared and written under the record's lock, so a higher watermark that a backup commits at
+     * the same time is never replaced by a lower one.
+     *
+     * @return true when {@code date} was higher than the stored watermark and has been stored
+     */
+    public boolean raiseSmsWatermark(long date) {
+        synchronized (SMS_RECORD_LOCK) {
+            return date > storedSmsWatermark()
+                && sharedPreferences.edit().putLong(DataType.SMS.maxSyncedPreference, date).commit();
+        }
+    }
+
     /**
      * The write after a confirmed append (BUG-010 order: open the folder, append, then this).
      * MMS and call log: exactly {@link #setMaxSyncedDate}. SMS, in one commit: the watermark
@@ -118,7 +194,7 @@ public class DataTypePreferences implements SharedPreferences.OnSharedPreference
                     if (entry != null) record.add(entry);
                 }
             }
-            SmsBackupWindow.prune(record, watermark);
+            tellSelectionsAndPrune(record, watermark);
             final SharedPreferences.Editor editor = sharedPreferences.edit()
                 .putLong(dataType.maxSyncedPreference, watermark);
             putSmsRecord(editor, record);
@@ -139,7 +215,7 @@ public class DataTypePreferences implements SharedPreferences.OnSharedPreference
         synchronized (SMS_RECORD_LOCK) {
             final Set<String> record = getSmsBackupRecord();
             record.add(entry);
-            SmsBackupWindow.prune(record, storedSmsWatermark());
+            tellSelectionsAndPrune(record, storedSmsWatermark());
             final SharedPreferences.Editor editor = sharedPreferences.edit();
             putSmsRecord(editor, record);
             return editor.commit();
@@ -155,7 +231,7 @@ public class DataTypePreferences implements SharedPreferences.OnSharedPreference
         synchronized (SMS_RECORD_LOCK) {
             final Set<String> record = getSmsBackupRecord();
             record.addAll(entries);
-            SmsBackupWindow.prune(record, storedSmsWatermark());
+            tellSelectionsAndPrune(record, storedSmsWatermark());
             final SharedPreferences.Editor editor = sharedPreferences.edit()
                 .putInt(SmsBackupWindow.MARKER_KEY, SmsBackupWindow.RECORD_VERSION);
             putSmsRecord(editor, record);
@@ -186,7 +262,7 @@ public class DataTypePreferences implements SharedPreferences.OnSharedPreference
         synchronized (SMS_RECORD_LOCK) {
             final Set<String> record = getSmsBackupRecord();
             record.addAll(entries);
-            SmsBackupWindow.prune(record, watermark);
+            tellSelectionsAndPrune(record, watermark);
             final SharedPreferences.Editor editor = sharedPreferences.edit()
                 .putLong(DataType.SMS.maxSyncedPreference, watermark)
                 .putInt(SmsBackupWindow.MARKER_KEY, SmsBackupWindow.RECORD_VERSION);
@@ -209,7 +285,7 @@ public class DataTypePreferences implements SharedPreferences.OnSharedPreference
             final long stored = storedSmsWatermark();
             final Set<String> record = getSmsBackupRecord();
             record.add(entry);
-            SmsBackupWindow.prune(record, stored);
+            tellSelectionsAndPrune(record, stored);
             final SharedPreferences.Editor editor = sharedPreferences.edit();
             putSmsRecord(editor, record);
             return editor.commit();

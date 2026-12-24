@@ -67,7 +67,7 @@ import kotlinx.coroutines.currentCoroutineContext
  *   - SKIP type early-return path (AC-10a / BackupTask.java:207-218)
  *   - XOAuth2 token-refresh retry, at most once (AC-10b / BackupTask.java:183-205)
  *   - CalendarSyncer.syncCalendar per CALLLOG batch (AC-10c / BackupTask.java:282-284)
- *   - setMaxSyncedDate per type after append (AC-10d / BackupTask.java:285)
+ *   - setMaxSyncedDateAfterAppend per type after append (AC-10d / BackupTask.java:285)
  *   - Cooperative cancellation via ensureActive() (AC-5, replaces isCancelled() polling)
  *
  * Progress is emitted via setProgress(workDataOf(...)) using keys defined in companion,
@@ -297,12 +297,12 @@ class BackupWorker @AssistedInject constructor(
      * U-026: uses [MailTransport.openFolder] + [MailTransport.appendMessages] instead of
      * [BackupImapStore.getFolder] + folder.appendMessages.
      *
-     * BUG-010 fix (U-042): the watermark ([DataTypePreferences.setMaxSyncedDate]) is advanced
+     * BUG-010 fix (U-042): the watermark ([DataTypePreferences.setMaxSyncedDateAfterAppend]) is advanced
      * ONLY after a confirmed successful IMAP append. The confirmation is the return value of
      * [MailTransport.appendMessages]: it returns the confirmed max-date if and only if the
      * k-9 append returned normally (no exception). If [openFolder] or [appendMessages] throws
      * (folder error, login error, append error, cancellation), the exception propagates out of
-     * the loop before [setMaxSyncedDate] can be called, so the watermark is never updated for
+     * the loop before [setMaxSyncedDateAfterAppend] can be called, so the watermark is never updated for
      * the failed batch. Per-batch watermark writes are preserved (durable checkpoint behavior):
      * if batch N succeeds and batch N+1 fails, batch N's watermark remains committed and only
      * batch N+1 is retried.
@@ -398,7 +398,7 @@ class BackupWorker @AssistedInject constructor(
      * Performs the three-step BUG-010 invariant in one named, testable unit:
      *   1. [MailTransport.openFolder] — can throw; watermark never touched if it does
      *   2. [MailTransport.appendMessages] — can throw; watermark never touched if it does
-     *   3. [DataTypePreferences.setMaxSyncedDate] — reached ONLY after a confirmed append
+     *   3. [DataTypePreferences.setMaxSyncedDateAfterAppend] — reached ONLY after a confirmed append
      *
      * This is the single production implementation of the "watermark advances only on
      * confirmed append" rule. [BackupWorkerWatermarkTest] invokes this method directly
@@ -423,21 +423,29 @@ class BackupWorker @AssistedInject constructor(
     ) {
         // BUG-010 fix (U-042): openFolder + appendMessages via transport port.
         // appendMessages returns the confirmed max-date of the appended messages.
-        // The watermark is advanced to EXACTLY this value — never to a separately-computed
-        // date and never ahead of unconfirmed messages.
+        // The watermark is advanced from this value only — never from a separately-computed
+        // date and never ahead of unconfirmed messages. For MMS and call log it becomes this
+        // value, for SMS the higher of the stored date and this value.
         // If openFolder or appendMessages throws, confirmedMaxDate is never assigned
-        // and setMaxSyncedDate is never called for this batch.
+        // and setMaxSyncedDateAfterAppend is never called for this batch.
         val folder: BackupFolderHandle = transport.openFolder(type, dataTypePreferences)
         val confirmedMaxDate: Long = transport.appendMessages(folder, result)
 
-        // BUG-010 fix: watermark advances ONLY to confirmedMaxDate (the value
+        // BUG-010 fix: the watermark is written ONLY from confirmedMaxDate (the value
         // returned by appendMessages, not wall-clock time and not a pre-computed
         // result field). Per-batch write for durable checkpoint behavior (U-016).
         // U-070 (REQ-MODERNIZATION-020 AC-10, AC-12): for SMS the watermark becomes
         // max(stored, confirmedMaxDate) and the appended row joins the look-back record in the
         // same commit; MMS and call log are written exactly as before.
         dataTypePreferences.setMaxSyncedDateAfterAppend(type, confirmedMaxDate, result.mapList)
-        Log.d(TAG, "BackupWorker: watermark advanced for $type to $confirmedMaxDate")
+        // U-084 (BUG-031, item 6): a late SMS leaves the watermark where it is, and the log says so.
+        // Compared for SMS only: the stored MMS date is in seconds.
+        val stored = if (type == DataType.SMS) dataTypePreferences.getMaxSyncedDate(type) else confirmedMaxDate
+        if (stored == confirmedMaxDate) {
+            Log.d(TAG, "BackupWorker: watermark advanced for $type to $confirmedMaxDate")
+        } else {
+            Log.d(TAG, "BackupWorker: append confirmed for $type dated $confirmedMaxDate, watermark stays at $stored")
+        }
     }
 
     /**

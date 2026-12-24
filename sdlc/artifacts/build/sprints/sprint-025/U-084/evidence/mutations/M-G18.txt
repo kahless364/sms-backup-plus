@@ -1,0 +1,4 @@
+FAIL com.zegoggles.smssync.service.SmsRecordOverlapTest#uploadStops_smsAboveTheRaiseWentFirst [com.google.common.truth.Platform$ComparisonFailureWithFacts] com.google.common.truth.Platform$ComparisonFailureWithFacts: uploads before the stop / value of: iterable.onlyElement() / expected: 3 / but was : 2
+FAIL com.zegoggles.smssync.service.SmsRecordOverlapTest#raiseDuringWindowQuery_smsAboveItFirst_thenTheOldest [com.google.common.truth.AssertionErrorWithFacts] com.google.common.truth.AssertionErrorWithFacts: uploads of three backups / missing (1)   : [4, 2] / unexpected (1): [2, 4] / --- / expected      : [[4, 2], [3], []] / but was       : [[2, 4], [3], []]
+ok  other classes=0 tests=0 failed=0 skipped=0
+RESULT run=M-G18 cases=22 failed=2 expected=2 matches

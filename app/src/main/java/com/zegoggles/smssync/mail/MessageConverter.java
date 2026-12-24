@@ -230,6 +230,9 @@ public class MessageConverter {
             } catch (SQLiteException ignored) {
                 // this can happen in case of BLOBS in the DB
                 // column type checking is API level >= 11
+                // U-084: SmsBackupWindow.entryOf uses the same text for such a value. The two must stay
+                // equal: otherwise the entry stored after the upload does not match the SMS on the
+                // phone, and the next backup uploads it again.
                 value = "[BLOB]";
             }
             msgMap.put(column, value);

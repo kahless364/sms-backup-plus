@@ -1,0 +1,3 @@
+FAIL com.zegoggles.smssync.service.SmsRecordOverlapTest#lookDuringAWrite_waitsForItsEntry [com.google.common.truth.Platform$ComparisonFailureWithFacts] com.google.common.truth.Platform$ComparisonFailureWithFacts: entries seen by a look during the write / value of    : iterable.size() / expected    : 1 / but was     : 0 / iterable was: []
+ok  other classes=0 tests=0 failed=0 skipped=0
+RESULT run=M-G20 cases=22 failed=1 expected=1 matches

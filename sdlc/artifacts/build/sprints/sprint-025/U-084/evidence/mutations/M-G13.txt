@@ -1,0 +1,3 @@
+FAIL com.zegoggles.smssync.service.SmsRecordOverlapTest#selectionEndsWithTheFetch_alsoWhenItFails [com.google.common.truth.AssertionErrorWithFacts] com.google.common.truth.AssertionErrorWithFacts: selections after a first run / expected to be empty / but was: [com.zegoggles.smssync.preferences.DataTypePreferences$SmsSelection@6c3a4248, com.zegoggles.smssync.preferences.DataTypePreferences$SmsSelection@796e4108, com.zegoggles.smssync.preferences.DataTypePreferences$SmsSelection@42ee7a8c, com.zegoggles.smssync.preferences.DataTypePreferences$Sm
+ok  other classes=0 tests=0 failed=0 skipped=0
+RESULT run=M-G13 cases=22 failed=1 expected=1 matches

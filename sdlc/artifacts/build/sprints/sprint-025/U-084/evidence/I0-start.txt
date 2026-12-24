@@ -1,0 +1,70 @@
+2026-12-24T03:10:15Z
+7f1dbd1d59e8227e9bdc50cf7f9bc047099ff35a
+plan-head-ancestor-exit=0
+U-071 status: done
+U-072 status: done
+U-074 status: done
+U-076 status: done
+U-077 status: done
+U-078 status: done
+U-079 status: done
+U-081 status: done
+U-082 status: done
+U-083 status: done
+porcelain-end
+ok  blob=59575cd3494a4d7ad258f5808a8bdb47a1132068 expected=59575cd3494a4d7ad258f5808a8bdb47a1132068 app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
+ok  blob=43a23c4b0f2360451f73958bfd3fea4f015976a7 expected=43a23c4b0f2360451f73958bfd3fea4f015976a7 app/src/main/java/com/zegoggles/smssync/service/BackupQueryBuilder.java
+ok  blob=10f5afbab75dddf79ad682bba122b7d337624ba4 expected=10f5afbab75dddf79ad682bba122b7d337624ba4 app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java
+ok  blob=e85596146031b02dabf471fa76d075821ace3616 expected=e85596146031b02dabf471fa76d075821ace3616 app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt
+ok  blob=ced4ea5341d4608f2ab945f770ec76e10c553c28 expected=ced4ea5341d4608f2ab945f770ec76e10c553c28 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  blob=54400276f0bc49ba7b44833f3c194dcfcb3a9447 expected=54400276f0bc49ba7b44833f3c194dcfcb3a9447 app/src/main/java/com/zegoggles/smssync/mail/transport/K9MailTransport.java
+ok  blob=b5c6a75bf213483036e82e71c2a112f551d0bbb9 expected=b5c6a75bf213483036e82e71c2a112f551d0bbb9 app/src/main/java/com/zegoggles/smssync/mail/MessageConverter.java
+ok  E-1 old text found=1 app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
+ok  E-2 old text found=1 app/src/main/java/com/zegoggles/smssync/service/BackupQueryBuilder.java
+ok  E-3 old text found=1 app/src/main/java/com/zegoggles/smssync/service/BackupQueryBuilder.java
+ok  E-4 old text found=1 app/src/main/java/com/zegoggles/smssync/service/BackupQueryBuilder.java
+ok  E-5 old text found=1 app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java
+ok  E-6 old text found=1 app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java
+ok  E-7 old text found=1 app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java
+ok  E-8 old text found=1 app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
+ok  E-9 old text found=1 app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java
+ok  E-10 old text found=1 app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java
+ok  E-11 old text found=1 app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt
+ok  E-12 old text found=1 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  E-13 old text found=1 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  E-14 old text found=1 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  E-15 old text found=1 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  E-16 old text found=1 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  E-17 old text found=1 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  E-18 old text found=1 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  E-19 old text found=1 app/src/main/java/com/zegoggles/smssync/mail/transport/K9MailTransport.java
+ok  E-20 old text found=1 app/src/main/java/com/zegoggles/smssync/mail/MessageConverter.java
+ok  E-21 old text found=1 app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
+ok  E-22 old text found=1 app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
+ok  E-23 old text found=1 app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
+ok  E-24 old text found=1 app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
+ok  E-25 old text found=1 app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
+ok  E-26 old text found=1 app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java
+ok  E-27 old text found=1 app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java
+ok  E-28 old text found=1 app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java
+ok  E-29 old text found=1 app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java
+ok  E-30 old text found=1 app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java
+ok  E-31 old text found=1 app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java
+ok  E-32 old text found=1 app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java
+ok  blob=e00ce4bb75d20e9b36d0c8c0b8abc03e668b91b0 expected=e00ce4bb75d20e9b36d0c8c0b8abc03e668b91b0 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt
+ok  blob=a9c0c6285883d30a8ae4c8f24753bf7dea496225 expected=a9c0c6285883d30a8ae4c8f24753bf7dea496225 app/src/test/java/com/zegoggles/smssync/service/SmsBinaryColumnFixtures.kt
+ok  blob=cfe7f9334f148ae34557ab8b8ca6b14c562fc836 expected=cfe7f9334f148ae34557ab8b8ca6b14c562fc836 app/src/test/java/com/zegoggles/smssync/service/WorkerLogs.kt
+ok  blob=81bc44588cce30dc3fe4b0ac58f65f65324d132c expected=81bc44588cce30dc3fe4b0ac58f65f65324d132c app/src/test/java/com/zegoggles/smssync/service/SmsProviderFaults.kt
+ok  absent app/src/test/java/com/zegoggles/smssync/service/SmsRecordOverlapTest.kt
+RESULT mode=start mismatches=0
+text-exit=0
+1
+1
+1
+1
+1
+995
+Picked up JAVA_TOOL_OPTIONS:  -Djava.nio.channels.spi.SelectorProvider=sun.nio.ch.WindowsSelectorProvider -Djdk.net.unixdomain.tmpdir=/nonexistent
+No Gradle daemons are running.
+
+Only Daemons for the current Gradle version are displayed. For more on this, please refer to https://docs.gradle.org/9.9.2/userguide/gradle_daemon.html#sec:status in the Gradle documentation.

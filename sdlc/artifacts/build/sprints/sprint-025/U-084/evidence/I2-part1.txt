@@ -1,0 +1,5 @@
+FAIL com.zegoggles.smssync.service.SmsRecordOverlapTest#logLine_lateSms [com.google.common.truth.AssertionErrorWithFacts] com.google.common.truth.AssertionErrorWithFacts: lines about the watermark / missing (1)   : BackupWorker: append confirmed for SMS dated 1699996400000, watermark stays at 1700000000000 / unexpected (1): BackupWorker: watermark advanced for SMS to 1699996400000 / --- / expected      : [BackupWorker: append confirmed for SMS dated 1699996400000, watermark stays at 1700000000000, BackupWorker: water
+ok  other classes=54 tests=578 failed=0 skipped=0
+RESULT run=PART1 cases=22 failed=1 expected=1 matches
+cases-exit=0
+judged: OK (Gradle exit=1)

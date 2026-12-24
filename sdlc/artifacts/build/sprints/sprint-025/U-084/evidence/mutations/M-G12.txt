@@ -1,0 +1,5 @@
+FAIL com.zegoggles.smssync.service.SmsRecordOverlapTest#twoBackupsChooseAtOnce_bothHear [com.google.common.truth.AssertionErrorWithFacts] com.google.common.truth.AssertionErrorWithFacts: uploads of restored SMS / expected to be empty / but was: [3, 3, 4]
+FAIL com.zegoggles.smssync.service.SmsRecordOverlapTest#upgradeSeeding_restorePrunesDuringTheSeedQuery_nothingUploaded [com.google.common.truth.AssertionErrorWithFacts] com.google.common.truth.AssertionErrorWithFacts: uploads after the upgrade / expected to be empty / but was: [1, 2]
+FAIL com.zegoggles.smssync.service.SmsRecordOverlapTest#everyWayIntoTheRecord_isHeard [com.google.common.truth.AssertionErrorWithFacts] com.google.common.truth.AssertionErrorWithFacts: uploads of SMS that were recorded meanwhile / value of: ids(...) / expected to be empty / but was : [2, 3, 4, 5, 6]
+ok  other classes=0 tests=0 failed=0 skipped=0
+RESULT run=M-G12 cases=22 failed=3 expected=3 matches

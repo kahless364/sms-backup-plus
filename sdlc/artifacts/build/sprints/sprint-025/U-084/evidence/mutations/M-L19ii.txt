@@ -1,0 +1,5 @@
+FAIL com.zegoggles.smssync.service.LateVisibleSmsBackupTest#ac15_firstRun_sendsOnlyTodaysQuery_andUploadsEverySmsOnce [com.google.common.truth.AssertionErrorWithFacts] com.google.common.truth.AssertionErrorWithFacts: missing (1): 3 / --- / expected   : [3] / but was    : []
+FAIL com.zegoggles.smssync.service.LateVisibleSmsBackupTest#ac2c_alreadyBackedUpWindowRows_areNotCountedAgainstTheLimit [com.google.common.truth.AssertionErrorWithFacts] com.google.common.truth.AssertionErrorWithFacts: missing (2): 7, 8 / --- / expected   : [6, 7, 8] / but was    : [6]
+FAIL com.zegoggles.smssync.service.LateVisibleSmsSkipResetRestoreTest#ac13_reset_backupThenUploadsEveryVisibleSmsOnce_withTheLimit [com.google.common.truth.AssertionErrorWithFacts] com.google.common.truth.AssertionErrorWithFacts: missing (3): 2, 3, 4 / --- / expected   : [5, 1, 2, 3, 4] / but was    : [5, 1]
+ok  other classes=0 tests=0 failed=0 skipped=0
+RESULT run=M-L19ii cases=49 failed=3 expected=3 matches

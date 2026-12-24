@@ -15,6 +15,7 @@ import com.zegoggles.smssync.preferences.SmsBackupWindow;
 import javax.inject.Inject;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
@@ -48,10 +49,19 @@ public class BackupItemsFetcher {
             // U-070: null when the builder is a test mock (BackupItemsFetcherTest): no look-back.
             final DataTypePreferences preferences = queryBuilder.getDataTypePreferences();
             if (preferences != null) {
-                final long watermark = preferences.getMaxSyncedDate(DataType.SMS);
-                if (watermark > 0) {
-                    return getSmsItemsWithLookBack(preferences, watermark, group, max);
+                // U-084: one consistent reading; a run that looks back works from this watermark
+                // throughout, and until its rows are chosen it hears of every entry written meanwhile.
+                try (DataTypePreferences.SmsSelection run = preferences.beginSmsSelection()) {
+                    if (run.watermark > 0) {
+                        return getSmsItemsWithLookBack(preferences, run, group, max);
+                    }
                 }
+                // Without a watermark the record is not consulted (BUG-031, item 5). A restore on a new
+                // phone that was cut off between its first insert and the raise of the watermark can
+                // therefore cause one duplicate. Kept for two reasons. Rows dropped after the query's
+                // LIMIT could leave a phone with a per-run limit with nothing to upload in every run.
+                // And the record also holds rows the converter rejected: a first run would no longer try
+                // them, and could end without an upload.
             }
         }
         return performQuery(queryBuilder.buildQueryForDataType(dataType, group, max));
@@ -61,17 +71,23 @@ public class BackupItemsFetcher {
      * U-070 (REQ-MODERNIZATION-020, BUG-021): the SMS rows of a run once a watermark exists.
      * Rows within W below the watermark that the record does not hold (late-visible SMS) come
      * first, in date order, and count against the per-run limit; rows already in the record are
-     * not counted. The forward query (unchanged text) takes the remaining budget; its LIMIT is
-     * widened only by the record entries above the watermark (normally none), whose rows are
-     * dropped. The record is read a second time after both queries have returned, and the rows
-     * are filtered against that read: a restore writes a row's entry before it inserts the row,
-     * so a row a concurrent restore inserted is never mistaken for a late one (plan 2.4).
+     * not counted. The forward query (unchanged text) takes the remaining budget. While the record
+     * holds an entry above the watermark (normally none) it has no LIMIT, because several rows can
+     * share that entry and all of them are dropped; the limit is then applied to the rows that are left.
+     *
+     * <p>U-084: a restore, a Reset or another backup may run at the same time. The rows are compared
+     * with the record of the start of the run and with every entry written since ({@link
+     * DataTypePreferences.SmsSelection}). So no row that was backed up before the run looks late when
+     * its entry is pruned or cleared meanwhile, and no row that a restore has inserted meanwhile looks
+     * new, because the restore writes a row's entry before it inserts the row.
      * With nothing late and nothing dropped, the forward cursor is returned as it is.
      */
-    private @NonNull Cursor getSmsItemsWithLookBack(@NonNull DataTypePreferences preferences, long watermark,
+    private @NonNull Cursor getSmsItemsWithLookBack(@NonNull DataTypePreferences preferences,
+                                                    @NonNull DataTypePreferences.SmsSelection run,
                                                     @Nullable ContactGroupIds group, int max) {
+        final long watermark = run.watermark;
         boolean lookBack = true;
-        if (!preferences.hasSmsBackupRecordMarker()) {
+        if (!run.marked) {
             // Upgrade (REQ-MODERNIZATION-020 AC-18): a watermark from the version before U-070 and no
             // record. Every SMS visible now within W below the watermark is treated as backed up
             // (today's outcome for it); an SMS that becomes visible later is backed up.
@@ -89,8 +105,11 @@ public class BackupItemsFetcher {
                 lookBack = false;
             }
         }
-        // First read: only to size the forward query's LIMIT.
-        final Set<String> before = preferences.getSmsBackupRecord();
+        // The record as it is stored now: what a run before U-084 went by. Read before the look, so that the
+        // look knows every entry it has.
+        final Set<String> stored = preferences.getSmsBackupRecord();
+        // First look, to count the late rows (after an upgrade with this run's seed or another backup's).
+        final Set<String> before = run.entries();
 
         final Cursor window;
         try {
@@ -102,23 +121,36 @@ public class BackupItemsFetcher {
             return emptyCursor();
         }
         Cursor forward = null;
+        // U-084: the stored watermark just before the forward query, when somebody has raised it meanwhile.
+        long raised = watermark;
         final int remaining;
         try {
             int lateBefore = 0;
+            int lateStored = 0;
             for (int i = 0; window.moveToPosition(i); i++) {
-                if (!isRecorded(before, SmsBackupWindow.entryOf(window))) lateBefore++;
+                final String entry = SmsBackupWindow.entryOf(window);
+                if (!isRecorded(before, entry)) lateBefore++;
+                if (!isRecorded(stored, entry)) lateStored++;
             }
             // Late rows count against the per-run limit; rows already in the record do not.
             remaining = max > 0 ? max - Math.min(lateBefore, max) : max;
             if (max <= 0 || remaining > 0) {
-                forward = performQuery(queryBuilder.buildQueryForDataType(DataType.SMS, group,
-                        max > 0 ? remaining + SmsBackupWindow.countAbove(before, watermark) : max));
+                // U-084 (BUG-031, item 10): recorded rows above the watermark are returned by the query and
+                // would fill a LIMIT. How many there are is not known, so then there is none. Looked up
+                // again here, because a restore may have written such entries since the run began.
+                raised = Math.max(watermark, preferences.getMaxSyncedDate(DataType.SMS));
+                final boolean recordedAbove = SmsBackupWindow.countAbove(run.entries(), watermark) > 0;
+                forward = performQuery(queryBuilder.getQueryForSMS(group, watermark, recordedAbove ? -1 : remaining));
             }
 
-            // Second read, after both queries have returned (REQ-MODERNIZATION-020 AC-16 with a restore
-            // running at the same time): every restored row these queries returned is in this read.
-            final Set<String> record = preferences.getSmsBackupRecord();
-            return selectRows(record, watermark, max, remaining, window, forward);
+            // Last look, after both queries have returned (REQ-MODERNIZATION-020 AC-16 with a restore
+            // running at the same time): every restored row these queries returned is known by now. A row
+            // is late here only if it was counted as late above, because the known entries only grow: so
+            // forward rows are taken only when all late ones are.
+            final Set<String> record = run.entries();
+            final int first = max > 0 ? max - Math.min(lateStored, max) : Integer.MAX_VALUE;
+            final int asked = max > 0 && first > 0 ? first + SmsBackupWindow.countAbove(stored, watermark) : first;
+            return selectRows(record, watermark, raised, max, remaining, first, asked, window, forward);
         } catch (RuntimeException e) {
             // U-082: until the rows are handed over, nobody else can close these cursors.
             window.close();
@@ -127,8 +159,34 @@ public class BackupItemsFetcher {
         }
     }
 
+    /**
+     * U-084: the forward rows, in the order of upload, of a run during which a restore or another backup
+     * has raised the watermark. If it is raised further, a later run looks only at SMS less than W below
+     * it, so it matters which ones wait, for a place of the per-run limit or because the upload stops.
+     * First come the rows a run before U-084 would have taken: at most {@code first} of the {@code asked}
+     * first rows above the raise. Then the oldest of the others, as long as there are places.
+     *
+     * @return at most {@code places} positions of rows the record does not hold; date order holds within
+     *         each of the two groups only
+     */
+    private static @NonNull List<Integer> chooseBesideARaise(@NonNull Set<String> record, long raised, int places,
+                                                             int first, int asked, @NonNull Cursor forward) {
+        final List<Integer> chosen = new ArrayList<Integer>();
+        final List<Integer> others = new ArrayList<Integer>();
+        int above = 0;
+        for (int i = 0; (above < asked || chosen.size() + others.size() < places) && forward.moveToPosition(i); i++) {
+            final String entry = SmsBackupWindow.entryOf(forward);
+            if (entry == null || SmsBackupWindow.countAbove(Collections.singleton(entry), raised) > 0) above++;
+            if (isRecorded(record, entry)) continue;
+            (above > 0 && above <= asked && chosen.size() < first ? chosen : others).add(i);
+        }
+        for (int i = 0; i < others.size() && chosen.size() < places; i++) chosen.add(others.get(i));
+        return chosen;
+    }
+
     /** The rows of both queries that the record does not hold. If it throws, the caller closes both cursors. */
-    private static @NonNull Cursor selectRows(@NonNull Set<String> record, long watermark, int max, int remaining,
+    private static @NonNull Cursor selectRows(@NonNull Set<String> record, long watermark, long raised, int max,
+                                              int remaining, int first, int asked,
                                               @NonNull Cursor window, @Nullable Cursor forward) {
         final List<Integer> late = new ArrayList<Integer>();
         int alreadyBackedUp = 0;
@@ -146,7 +204,9 @@ public class BackupItemsFetcher {
         }
 
         final List<Integer> accepted = new ArrayList<Integer>();
-        if (forward != null) {
+        if (forward != null && raised > watermark) {
+            accepted.addAll(chooseBesideARaise(record, raised, max > 0 ? remaining : Integer.MAX_VALUE, first, asked, forward));
+        } else if (forward != null) {
             final int entriesAbove = SmsBackupWindow.countAbove(record, watermark);
             // U-082: without an entry above the watermark no forward row can be recorded, so the rows
             // are only counted here; moving through them would read the whole backlog once for nothing.
@@ -157,7 +217,7 @@ public class BackupItemsFetcher {
             }
         }
 
-        if (late.isEmpty() && forward != null && accepted.size() == forward.getCount()) {
+        if (late.isEmpty() && forward != null && raised == watermark && accepted.size() == forward.getCount()) {
             window.close();
             forward.moveToPosition(-1);
             return forward;

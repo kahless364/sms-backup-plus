@@ -1,0 +1,11 @@
+CLASS com.zegoggles.smssync.service.BackupItemsFetcher covered=110 missed=0
+CLASS com.zegoggles.smssync.service.BackupItemsFetcher$QueryFailedException covered=2 missed=0
+CLASS com.zegoggles.smssync.service.BackupQueryBuilder covered=48 missed=2
+CLASS com.zegoggles.smssync.service.BackupQueryBuilder$Query covered=10 missed=0
+CLASS com.zegoggles.smssync.service.BackupWorker covered=169 missed=16
+CLASS com.zegoggles.smssync.service.RestoreWorker covered=217 missed=42
+CLASS com.zegoggles.smssync.service.RestoreWorker$MessageWithFolder covered=1 missed=0
+PACKAGE com.zegoggles.smssync.service covered=1290 total=1459 ratio=0.8842 percent=88.4 floor=0.85 ruled_floor=0.85
+CLASS com.zegoggles.smssync.preferences.CredentialMigrationGate covered=24 missed=6
+CLASS com.zegoggles.smssync.preferences.DataTypePreferences covered=98 missed=13
+PACKAGE com.zegoggles.smssync.preferences covered=451 total=549 ratio=0.8215 percent=82.1 floor=0.80 ruled_floor=0.80

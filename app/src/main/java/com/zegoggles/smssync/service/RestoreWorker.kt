@@ -462,9 +462,9 @@ class RestoreWorker @AssistedInject constructor(
             if (uri != null) {
                 smsIds.add(uri.lastPathSegment ?: uri.toString())
                 val timestamp = values.getAsLong(Telephony.TextBasedSmsColumns.DATE)
-                if (timestamp != null &&
-                    preferences.dataTypePreferences.getMaxSyncedDate(DataType.SMS) < timestamp) {
-                    preferences.dataTypePreferences.setMaxSyncedDate(DataType.SMS, timestamp)
+                if (timestamp != null) {
+                    // U-084 (BUG-031, item 4): only to a higher date, compared under the record's lock.
+                    preferences.dataTypePreferences.raiseSmsWatermark(timestamp)
                 }
                 if (Log.isLoggable(TAG, Log.VERBOSE)) Log.v(TAG, "RestoreWorker: inserted $uri at $currentIndex")
 

@@ -1,0 +1,4 @@
+FAIL com.zegoggles.smssync.service.LateVisibleSmsBackupTest#race_restoreRecordsAndInsertsWhileTheQueriesRun_restoredRowsNotUploaded [com.google.common.truth.AssertionErrorWithFacts] com.google.common.truth.AssertionErrorWithFacts: SMS queries: [content://sms [date > -1 AND type <> 3] sort=date returned=[1], content://sms [date > 1699978400000 AND date <= 1700000000000 AND type <> 3] sort=date returned=[2, 3, 1], content://sms [date > 1700000000000 AND type <> 3] sort=date returned=[4]] / unexpected (1): 4 / --- / expected      : [2] / but was       : [2, 4]
+FAIL com.zegoggles.smssync.service.LateVisibleSmsSkipResetRestoreTest#ac14b_deathAfterTheInsertBeforeTheWatermarkIsRaised_rowNotUploaded [com.google.common.truth.AssertionErrorWithFacts] com.google.common.truth.AssertionErrorWithFacts: unexpected (1): 2 / --- / expected      : [3] / but was       : [2, 3]
+ok  other classes=0 tests=0 failed=0 skipped=0
+RESULT run=M-L17 cases=49 failed=2 expected=2 matches

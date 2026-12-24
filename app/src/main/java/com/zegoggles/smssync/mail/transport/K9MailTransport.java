@@ -200,9 +200,10 @@ public class K9MailTransport implements MailTransport {
             List<Message> messages = result.getMessages();
             folder.folder.appendMessages(messages);
             // Return the confirmed max date. This value comes from the message DATE headers
-            // set during conversion — never from wall-clock time. Callers use this return
-            // value (not a separately-computed date) as the watermark, making
-            // "watermark = confirmed-append date" compiler-enforced.
+            // set during conversion — never from wall-clock time. The caller writes the watermark
+            // from this return value only, not from a separately-computed date. For MMS and call log
+            // the watermark becomes this date; for SMS this date is the lower bound of the new
+            // watermark, which never moves down.
             return result.getMaxDate();
         } catch (XOAuth2AuthenticationFailedException e) {
             throw new XOAuth2FailedException(e.getStatus(), e);
