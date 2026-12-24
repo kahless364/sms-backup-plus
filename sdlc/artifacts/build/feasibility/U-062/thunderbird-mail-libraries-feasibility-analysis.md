@@ -3438,3 +3438,19 @@ Recorder: Orchestrator.
 Rulings in this record: 177 and 178.
 
 Recorder: Orchestrator.
+
+### Record 75 — 2026-12-24 (story U-087 planned and gated; rulings 179, 180 and 181)
+
+**Story U-087** (the component Hilt generates for the app gets its fast-init form back; closes BUG-037) has its plan. The change is one line of `app/build.gradle` with a comment that says why the block has to stay lazy; no source file and no test changes. The plan is diagnosis first (the compiler arguments of five tasks and the generated component are read before anything is changed, with a control against a blind reading), then the edit, then proof that nothing else changed; if the form does not come back, the edit is taken back and the story stops.
+
+**The plan gates (iteration 1): plan review PASS, contract verification PASS, depth check PASS with recommendations;** no blocker, no "must". By reading the plugins' and Gradle's classes they confirmed the diagnosis (the eager block makes Gradle realise Hilt's compile task at its registration, before Hilt's plugin has added its argument provider), that the planned reading works on this Gradle and configures nothing early, and that the proof that the reading does not disturb what it measures is not blind. The contract verification read the app's start-up and its injection set-up: nothing the app needs at its start is created later or never in the lazy form. It also found the full generated component of story U-071's increment I3, from before the form was lost, in that story's scratch folder: the wiring is the same in both forms. Amendment A1 takes every finding, among them a stop rule that reached too far (any failed check after the edit would have been read as "cause refuted"), a tool that did not yet implement one of the rulings below, and a rule for the start times that would have called a difference real in 39 of 100 simulated measurements with no effect at all.
+
+**Ruling 179 (orchestrator):** the plan's scope concerns SC-1 to SC-5 are accepted as the planner recommends. They are details of measurement.
+
+**Rulings 180 and 181 (orchestrator): a short way when the cure fails.** If the reading directly after the edit shows the option missing at either Hilt task, the inference is refuted, whether the two tasks ran in that reading (180; the depth check's C-6) or were found up to date (181; the planner's SC-6): the reading prints the arguments a task is configured with in both cases. The gate from `clean` may then be left out, and the story's AC-2 is recorded so.
+
+**Said plainly before the measurement:** the start times of the device step will probably show nothing; the effect of the form on a component of this size is expected far below the virtual device's noise. They are recorded as evidence and never as a pass condition.
+
+Rulings in this record: 179, 180 and 181.
+
+Recorder: Orchestrator.

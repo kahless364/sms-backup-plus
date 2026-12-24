@@ -1,6 +1,6 @@
 ---
 type: story
-status: planned
+status: in-progress
 sprint: '025'
 artifact_type: user-story
 priority: medium
@@ -29,7 +29,7 @@ title: 'The Hilt component is back in its fast-init form: the cause confirmed or
 pipeline: ''
 domain: modernization
 requirement_source: bug:BUG-037
-updated_at: '2026-12-24T04:51:13.207Z'
+updated_at: '2026-12-24T04:56:48.185Z'
 ---
 
 # U-087: The Hilt Component Is Back in Its Fast-Init Form
@@ -223,6 +223,15 @@ None is created or changed. `CNTR-MODERNIZATION-004` (the scheduler; persisted w
 - **Scope Concern 5 (ruling 164 extended; ruling 178):** in this story's coverage comparisons a difference limited to the five timing-dependent lines of `CredentialMigrationGate.java` (157, 164, 165, 172, 173; BUG-039, item 3), in either direction, is recorded with the tool's output and is not a stop. Since stories U-083 and U-084 the package `preferences` reads 476 or 471 covered lines of 574. The known pattern of package `activity` (188, 197 or 198 of 1008; BUG-039, item 4) is treated the same way. Anything else in a coverage comparison is a stop.
 - **Scope Concern 6 (a guard against the next loss):** option (b): a comment at the block that says why it is lazy, in the same change; the diff is then the one changed line and the comment, and AC-8 is read so. The count of AC-1 (c) is handed to every story that raises Hilt or the Android plugin (story U-073's scope excludes Hilt; the hand-over goes into its file at this story's close).
 - **The engagement's present session rules apply** (they are newer than this story's text where they differ): the work folder is named by the orchestrator's brief; no Gradle run with `--refresh-dependencies` or `--write-verification-metadata`, a repository's refusal ends the session; a session stops no process it did not start; the plan lists every runtime claim the log will make with its probe (this story's claims are about the build's output and a start time: the plan says which are measured, which are read), and its checking tools judge every class that ran.
+
+**Orchestrator note, 2026-12-24 (rulings 179, 180 and 181; decision appendix, Record 75): the plan is written and gated.** Plan review PASS, contract verification PASS, depth check PASS with recommendations (no blocker, no "must"), all at iteration 1; Amendment A1 takes every finding. Binding on the developer in addition to the plan's text:
+
+- **Planned size:** one edit of `app/build.gradle` (the changed line and a six-line comment; numstat `7 1`), no source file, no test; six Gradle runs in one session (two gates from `clean`, three readings, one failing compile in a scratch copy); a reading by an init script kept in the work folder, outside the repository.
+- **What the gates confirmed by reading the plugins' and Gradle's classes:** the diagnosis (the eager block makes Gradle realise Hilt's compile task at its registration, before Hilt's plugin has added its argument provider); that the reading works on Gradle 9.9.2 and configures nothing early; that the proof "the reading does not disturb what it measures" is not blind (the arguments are tracked inputs). Inferred, not confirmed: that nothing else realises the task early; whether Hilt 2.60.1 writes the same form as 2.59.2 did (18 and 722).
+- **Ruling 179:** the plan's scope concerns SC-1 to SC-5 are accepted as the planner recommends (a running number in R8's lambda names is left out of the comparison; package `activity` may read any value from 188 to 198 of 1008 if only the ten named lines differ; one allowed factory of `androidx.hilt` is recognised by name; StrictMode notices are counted and nothing is claimed from them; `run-as … kill -9` if `am kill` does not end the process in the device step).
+- **Rulings 180 and 181 (a short way when the cure fails):** if the reading directly after the edit shows the option missing at either Hilt task, the inference is refuted, whether the two tasks ran in that reading or were found up to date (the reading prints the arguments the task is configured with in both cases; the plan's scope concern SC-6). The developer may then leave out the gate from `clean` and go to the roll-back; AC-2 is recorded as "refuted at the first reading after the edit; the gate from `clean` was not run (rulings 180, 181)". No second cure.
+- **A wiring table** of the component (each provider with its dependencies in order, the assisted factories, the worker map, the view-model map, the app's four injections) is made from this story's own baseline and changed components and compared (contract verification, R-1). The full component of story U-071's increment I3 (the form before it was lost) is an optional extra input named by the orchestrator's brief.
+- **The start times (AC-9) will probably show nothing:** the effect is expected far below the device's noise (depth check). The record words any difference as "no proof of a difference".
 
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
