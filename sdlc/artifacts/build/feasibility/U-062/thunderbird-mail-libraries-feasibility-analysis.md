@@ -3575,3 +3575,19 @@ Not placed: BUG-049 (the owner says when), the later story on the screen (PO-P),
 No ruling in this record.
 
 Recorder: Orchestrator.
+
+### Record 82 — 2026-12-24 (BUG-045 planned and gated; ruling 188)
+
+**BUG-045's plan is written and its three gates passed** (plan review, contract verification, depth check; Amendment A1 takes their findings). The fix is in one file, the screen's view model: the finished state of a backup reads the count the worker returned instead of a literal 0.
+
+**The restore has the same fault and is corrected with it.** After every restore the screen says "Successfully restored 0 items (0 dups).", whatever was restored. The record's criterion AC-7 asks that every such place is corrected or shown right; the restore worker already returns the number, so no worker changes.
+
+**Ruling 188 (orchestrator): the plan's five scope concerns, as the planner recommends.** Three texts stay as they are in this work item and get one low bug record at the close: the number of duplicates after a restore (always 0; the worker does not report it), the text after a cancelled backup or restore (always "0/0 items …"), and the text after a Skip ("There were no items to backup."). They belong to the later story on what the screen shows (PO-P).
+
+**What the gates read:** WorkManager writes a finished work's state and output together, so the screen cannot see "finished" before the count (depth check, in the byte code). No approved contract, design or requirement says what the screen shows after a finished run; two approved texts were already untrue before this change and are noted for a later documentation pass (a requirement and a design expect a finished state on the screen for a scheduled regular backup; a contract names the workers as producers of the screen's state although only the view model emits it).
+
+**A framework point:** the opening bookend refused the bug record at first, because its front matter had no `sprint` field, which the framework's schema for a bug record requires and its scaffold had left out. The field was added with the value the sprint's stories carry (`'025'`); the build then opened.
+
+Rulings in this record: 188.
+
+Recorder: Orchestrator.

@@ -1,6 +1,7 @@
 ---
 type: bug
-status: planned
+status: in-progress
+sprint: '025'
 artifact_type: bug
 severity: medium
 priority: medium
@@ -20,7 +21,7 @@ id: BUG-045
 title: After a finished backup the screen always says "There were no items to backup", also when items were uploaded
 domain: build
 origin: code-review
-updated_at: '2026-12-24T19:01:57.961Z'
+updated_at: '2026-12-24T19:03:35.729Z'
 ---
 
 # BUG-045: After a Finished Backup the Screen Always Says "There were no items to backup", Also When Items Were Uploaded
@@ -133,6 +134,18 @@ The finished state is built from the `WorkInfo`'s state alone; the count the wor
 <!-- Added by agents during build -->
 
 **The product owner's decision, 2026-12-24 (PO-Q; decision appendix, Record 77): "Right after U-086".** This record is fixed as a small change of its own in sprint 025, after story U-086 and before story U-085; it is placed by the next revision of the sprint plan.
+
+**Orchestrator note, 2026-12-24 (ruling 188; decision appendix, Records 81 and 82): this record is built as a work item of its own (sprint 025, wave 14); the plan is written and gated.** Plan review PASS, contract verification PASS, depth check PASS with recommendations; Amendment A1 takes their findings. Binding on the developer in addition to the plan's text:
+
+- **Planned size:** one production file (`activity/MainViewModel.kt`): the succeeded branch of the backup's mapping reads the two counts from the work's output data with the worker's own constants, default 0; **the restore's succeeded branch does the same with `RestoreWorker`'s keys**, because by AC-7 the restore's finished text is wrong in the same way (always "Successfully restored 0 items (0 dups)."); two comments that name deleted classes are corrected. Neither worker changes (IC-1). Nine new tests in one new file, from the view model through WorkManager's test library to the bound status row (five fail first, four guards); eight failure injections; twelve Gradle runs in one session; 1049 tests at the start, 1058 at the end.
+- **Since when:** the literal zeros date from story U-031 (commit `b5333a20`), not from U-049 as the comment suggests.
+- **The line references of this record are from before story U-086:** `StatusPreference.finishedBackup` is now at about `:344`, the worker's result data at about `BackupWorker.kt:419-430`; the mapping itself is where it was.
+- **Ruling 188: the plan's five scope concerns, as the planner recommends.** Not this work item, and raised as one low bug record at the close, for the later story on what the screen shows (PO-P): the number of duplicates after a restore always reads 0 (the worker does not report it); a cancelled backup always says "0/0 items successfully backed up." and a cancelled restore "0/0 items successfully restored." (AC-5 keeps the cancelled mapping unchanged); after a Skip the row says "There were no items to backup.". Settled by reading: an automatic backup that finishes while the screen is open shows nothing, before and after this change (the screen observes only a manual backup, a Skip and a restore). BUG-032, item 4, is not part of this work item.
+- **Stated limits that stay (existing behaviour, not changed here):** the limit hint goes by the number alone, and the limit counts rows before they are converted, so a run cut at the limit can upload fewer items, or none, and then shows no hint; a restore's number is what its last attempt inserted (BUG-036 and BUG-040 are its neighbours); after a second tap the row keeps its last text, count included, until the new run reports its first state, as it kept "no items" before; if the screen is closed before a run ends, the finished state and its count never reach it.
+- **Read in WorkManager 2.9.1 by the depth check:** state and output of a finished work are written in one transaction and read in one query, so the screen cannot see "finished" before the count.
+- **Coverage:** the new tests bind the status row through running states, so some thirty lines of package `activity` are covered or not by timing; the plan names them and gives the range 389 to 419 of 1023 for the end (by reading). The package's floor is 0.10; the gate cannot turn red from this. A difference inside the named set is noise and never a stop.
+- **Not verified before the build:** none of the nine tests has run; an observed success through WorkManager's test library is new to this project's tests. A test that does not behave as planned stops the build; no test is adjusted.
+- **AC-6 (device):** "not run" with the reason, unless the virtual device has room for an install; freeing its storage is the owner's (Record 80).
 
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
