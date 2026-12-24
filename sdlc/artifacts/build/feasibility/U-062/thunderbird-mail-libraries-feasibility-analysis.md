@@ -3406,3 +3406,19 @@ Recorder: Orchestrator.
 Ruling in this record: 176.
 
 Recorder: Orchestrator.
+
+### Record 73 — 2026-12-24 (CR-019 applied; BUG-047 raised; where sprint 025 stands)
+
+**CR-019 is applied and implemented** (commit `833ae546`). Its nineteen edits went in with the record's own script; design DES-MODERNIZATION-014 and requirement REQ-MODERNIZATION-020 ended at the blobs the record states, and the checklist's searches came out as expected. The reviewer's second pass had passed the record with four wording points, all taken. Both documents now describe the code after stories U-082 and U-084.
+
+**BUG-047, raised (medium; read, not reproduced).** Story U-085's scope concern SC-6 is settled as its option (a), a bug of its own: during a long backup, whose result has more rows than one cursor window holds, the phone's message store runs the query again for each further window and takes rows by position; a message deleted before the current position makes the backup skip one message, an inserted one makes it upload one twice. A skipped SMS is found again only within the look-back's six hours; MMS and calls have no look-back. It is older than story U-070. Its first criterion is to show the mechanism in a test before anything is changed. Two leftovers of U-085's SC-8 are parked with it. BUG-031 can now be closed with story U-085.
+
+**Sprint 025 on 2026-12-24.** Closed: U-074, U-079, U-071, U-072, U-076, U-077, U-078, U-081, U-083, U-082, U-084 (the last nine in this continuation; 881 tests at its start, 1017 now, 0 failures and 2 skipped throughout). Bug records raised on the way: BUG-040 to BUG-047. Change records: CR-018's close-out edits all applied but one (X-6, story U-073); CR-019 implemented. Rulings 165 to 176.
+
+**Still to do in this sprint, in order:** a revision of the sprint plan that places stories U-087, U-086 and U-085 (written and `ready`, not yet in the plan); the change record that takes the scheduler contract to version 6, which story U-086 needs before it is planned; U-086 (backups wait for one another), U-085 (the third part of the look-back's robustness; closes BUG-031), U-087 (the Hilt component back in its fast-init form), U-073 (the runtime libraries; last). Each of their plans is written or refreshed with what the last four stories showed to be needed before a build: the start state checked against the code, every existing test that the change could turn red searched for and the whole suite run before any injection, every runtime claim with a probe, a checking tool that judges every class that ran.
+
+**Open for the owner (none blocks the work in hand):** whether a restore should wait for, or refuse to start beside, a running automatic backup that nothing on the screen shows (plan of U-084, SC-14; with U-086); BUG-045 (the status line always says "no items": alone, or with BUG-032's item on what the screen shows); BUG-046's three questions (the tolerance for a date ahead of the clock, what happens to such an SMS, whether the screen says anything); U-085's SC-4 and SC-5; and the earlier ones (PO-E; the app log; BUG-044's browser sign-in; the questions in BUG-040 to BUG-043; U-086's SC-1 and SC-7; U-087's concern 4).
+
+No ruling in this record.
+
+Recorder: Orchestrator.

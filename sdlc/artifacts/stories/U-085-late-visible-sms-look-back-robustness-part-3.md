@@ -358,6 +358,8 @@ None. No port, scheduler, preference key or stored format changes.
 4. **What stays of BUG-031 after U-084:** items 11 and 12 and the three leftovers ruling 139 moved here. The first-run marker (`BackupWorker.kt:267`) is the one caller that can still lower the SMS watermark by accident (code review of U-084); U-084 excluded it by its scope.
 5. **This story's plan gets the refresh U-082's and U-084's got** before its build: the start state, the newer session rules, every runtime claim with a probe, a search for existing tests the change turns red with a whole-suite run before the injections, and a checking tool that judges every class that ran.
 
+**Orchestrator note, 2026-12-24 (decision appendix, Record 73): scope concern SC-6 is settled as its option (a).** The case of P-11 (during an upload of several pages a deleted message makes the next one be skipped, an inserted one makes one be uploaded twice) is raised as a bug of its own, **BUG-047**. It is not an item of this story, and BUG-031 can be closed with this story. Of SC-8's three leftovers, the first two (Skip for MMS and calls stores -1 when the newest-date query fails; an SMS with a binary date is uploaded by every backup) are parked with BUG-047 (its AC-7); the comment at `LateVisibleSmsOverlapAndGuardsTest.kt:138-139` goes to story U-086, which edits that file, or to BUG-047's AC-7 if U-086 does not take it. REQ-MODERNIZATION-020's note of 2026-12-24 (change record CR-019) names SC-6 and SC-4 as open scope concerns of this story: when SC-4 is ruled, that sentence of the requirement is due for a correction.
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
 
