@@ -3339,9 +3339,9 @@ Recorder: Orchestrator.
 - If the first backup after the upgrade could not read the SMS store, an SMS that the phone shows late, before the next backup, can be missed for good (accepted, ruling 132).
 - The status line after a backup is wrong today whatever happened (BUG-045).
 
-**Open after the close.** The two document corrections that waited for this commit (a note in REQ-MODERNIZATION-020, a condition in design D14) are not made by hand: both documents are approved. They go into one change record before story U-084 is built, with U-084's own correction of D14 and three corrections of their texts from the reviews. Hand-overs are in the files of stories U-084, U-085 and U-086 and of BUG-032.
+**Open after the close.** The two document corrections that waited for this commit (a note in REQ-MODERNIZATION-020, a condition in design D14) are not made by hand: both documents are approved. They go into one change record with story U-084's own corrections of D14 and of the requirement, after U-084's commit (U-084's corrections describe the code after that story and may not be in the tree before it), with three corrections of their texts from the reviews. Hand-overs are in the files of stories U-084, U-085 and U-086 and of BUG-032.
 
-**Next in sprint 025:** that change record; then story U-084, whose plan gets the same refresh before its build that U-082's got.
+**Next in sprint 025:** story U-084, whose plan gets the same refresh before its build that U-082's got; the change record follows its commit.
 
 Ruling in this record: 173.
 
