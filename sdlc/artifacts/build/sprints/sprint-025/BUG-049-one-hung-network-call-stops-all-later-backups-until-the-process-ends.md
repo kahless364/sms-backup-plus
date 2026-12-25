@@ -137,6 +137,13 @@ A coroutine's cancellation is cooperative; the mail library is blocking code wit
 
 **The product owner's decision, 2026-12-24 (PO-S; decision appendix, Record 84): "This sprint, before U-073".** This record is fixed as a work item of its own in sprint 025, wave 17 (plan Revision 7), after story U-085 and before story U-073, and not together with BUG-051. Its line references are those of the commit that closes story U-086; BUG-051 (in `ImapFolder.appendMessages`) and U-085 (in `BackupWorker.kt`) run before it, so its planner reads the lines again.
 
+**Added by the orchestrator on 2026-12-24 (BUG-051 closed, commit `2098f2e0`; its security review SR-4, SR-5 and code review O-1 to O-3; depth check C-5): neighbours in the same module for this record's planner.**
+
+- **A failed size calculation announces a message of size 0.** `Message.calculateSize()` logs and returns 0 after a read error (`k9mail-vendored/…/Message.java:198-212`); `appendMessages` then announces a literal of 0 bytes. If the text is sent after all, the server reads it as commands, and an `OK` to the empty message would count as stored. Unverified beyond reading. A failed size calculation should be a failed upload. Decide here or raise a record of its own.
+- **Connections are not closed at the end of a run.** `K9MailTransport` closes folders but not the store's pooled connections (`K9MailTransport.java:447-457`, `ImapStore.java:342-369`): up to two connections per attempt stay logged in until the server drops them; with the retries of a refused or failed run that is up to ten. Calling `closePooledConnections()` after `closeFolders()` is the reviewers' proposal. It belongs with this record's cure "close the connection when the run is cancelled".
+- **A connection lost during the search for a new message's id** leaves the folder with a closed connection; using it again would throw an unchecked exception (`ImapFolder.java:1285-1287`). The app does not reach this today; the follow-up of BUG-051 that goes on with other kinds after a refusal could.
+- **Since BUG-051 a refused upload throws and returns:** it never holds the one-backup lock, and the lock is free between retries (security review of BUG-051). The start state for this record is commit `2098f2e0`: `ImapFolder.appendMessages` has six lines more; 1073 tests.
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
 

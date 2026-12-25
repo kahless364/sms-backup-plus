@@ -928,7 +928,7 @@ The script of the section "Applier's check", taken out of this record after its 
 |--------|------|--------|-------|--------|
 | the commit that adds this record (its message names CR-021) | 2026-12-24 | `sdlc/modernization-plan` | this record, the contract, the design, the work item's front matter, the notes in CR-005 and CR-006, the decision appendix (Record 86) | Orchestrator |
 
-**Open after this commit:** the close-out edits Z-1 and Z-2, applied by the orchestrator when BUG-051 closes, under their three conditions; and the two javadoc points handed to BUG-051's plan gates (the unit of the returned date; "a duplicate, never a loss").
+**The close-out edits Z-1 and Z-2 are applied (2026-12-24, after BUG-051's end commit `2098f2e0`).** Condition 1: `git grep -nF "ImapResponseParser.equalsIgnoreCase(response.get(0), Responses.OK)" 2098f2e0` on `ImapFolder.java` prints one line, `:1197`, between the end of the append loop and the `APPENDUID` comment; BUG-051's AC-1 to AC-4 pass in its end gate and in QA's own gate run. Condition 2: the product owner answered BUG-051's scope concern SC-1 on 2026-12-24 (PO-U: the rule "stop and retry, skip nothing" stays; a follow-up makes a refused message hold back only its own kind and shows the server's reason): nothing is passed over, which is options (i) and (iii) with the plan's option (v) added; the code review and QA read the condition's purpose as met. Condition 3: the contract's LF blob was `be5fc5dc7218de4476edbc26a23cd3d8fdba2ae9` before the close. The script: `closeout` printed `mode closeout texts 15 close-out 2 bad 0`; `close` printed `written: 1 document` and `mode close texts 15 close-out 2 bad 0`; the contract is now `75d92c8898107aa1d53bf1e475b7bef611c68bef` (with `--no-filters` `3838e816…`), as the table states, and holds "Code not yet at v3" no more. The two javadoc points were taken by BUG-051's plan (its Amendment A1). **Nothing of this record is open.** Left for the follow-up's own change record: Rule 6's known gap on a message refused every time ("The product owner has not decided otherwise" is dated since PO-U; a refused kind will no longer hold back the others), and its gap "the same date", which is wider than stated (bug record BUG-052).
 
 ---
 
@@ -936,5 +936,5 @@ The script of the section "Applier's check", taken out of this record after its 
 
 - **Root Cause Category:** An approved contract that fell behind the code (the signature since story U-042) and never stated what the operation's return means; found when a defect showed that the meaning was not kept
 - **Prevention Recommendation:** When a fix changes what an operation returns or promises, the contract that describes the operation is corrected in the same change, and it says what the promise rests on.
-- **Closed By:** Orchestrator (the record is implemented; its close-out edits stay open until BUG-051 closes)
+- **Closed By:** Orchestrator (the record is implemented; its close-out edits were applied on 2026-12-24 when BUG-051 closed)
 - **Date Closed:** 2026-12-24

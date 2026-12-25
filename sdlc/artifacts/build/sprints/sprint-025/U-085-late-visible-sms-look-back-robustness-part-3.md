@@ -377,6 +377,13 @@ None. No port, scheduler, preference key or stored format changes.
 - **Coverage, to be judged by named lines and never by one figure:** package `activity` reads 390 to 420 covered lines of 1023. Thirty lines are covered or not by timing since BUG-045's tests bind the status row through running states (`MainViewModel.kt` 259, 269, 276, 277, 304-310, 312, 317-320; `StatusPreference.java` 201-208, 339-342, 402, 403; the ten lines of BUG-039, item 4, are among the older ones). A start check that finds a figure inside the range, with every missed line of those two files inside the named sets, is right; a difference inside the sets is noise and never a stop. `preferences` 481 or 476 of 574; `service` 1474 of 1645.
 - **A new high bug record beside this story's subject: BUG-051** (a message the mail server refuses is counted as backed up and the watermark moves past it). It concerns the upload's confirmation, not the look-back; if the product owner places it before this story, this story's start blobs and line references are read again after it.
 
+**Orchestrator note, 2026-12-24 (BUG-051 closed, commit `2098f2e0`; decision appendix, Record 89): hand-overs from BUG-051, for this story's plan refresh.**
+
+- **Start state:** 1073 tests, 0 failures, 2 skipped. BUG-051 changed no file of this story: `service/BackupWorker.kt` and the look-back are as BUG-045 left them. It changed the vendored `ImapFolder.appendMessages` (a final reply to `APPEND` that is not `OK` now throws) and added `RefusedAppendTest.kt` and `ScriptedImapServer.kt`.
+- **What that means for this story's cases:** an upload that the server refuses now reaches the worker as a `MailException`, exactly like a lost connection: the watermark, the look-back record and the count do not move for that message. A case of this story that assumed "an upload that returns is stored" is unchanged; a case about "what the record holds after a failed upload" now also covers a refusal.
+- **Coverage:** package `mail.transport` reads 314 of 357, of which 70 lines are the tests' scripted server (BUG-039, item 10: the coverage tasks count test helpers whose names do not contain "Test"; a new fixture of this story is counted the same way unless its name does). `activity` 390 to 420 of 1023 by the named set; `preferences` 481 or 476 of 574; `service` 1474 of 1645; `mail` 600 of 746.
+- **After this story comes BUG-049, then the follow-up of BUG-051** (a refused message holds back only its own kind; the reason on the screen; a notification): both work in `BackupWorker.kt`.
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
 

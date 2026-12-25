@@ -3688,3 +3688,45 @@ The planner and the depth check recommend (i) now, then (iii) together with (v),
 No ruling in this record.
 
 Recorder: Orchestrator.
+
+### Record 88 — 2026-12-24 (the owner's decisions PO-U, PO-V and PO-W on refused messages; BUG-051's build and its stop; ruling 193)
+
+**Asked by the orchestrator while BUG-051 was being built (the options of Record 87), the product owner decided:**
+
+- **PO-U: "Limit the hold-up, show reason".** The rule "stop and retry, skip nothing" stays. As a follow-up, a refused message holds back only its own kind (a refused SMS no longer holds back MMS and call-log entries), and after a manual backup the error shows the server's reason. Nothing is ever left out of the backup; the app does not skip messages on its own.
+- **PO-V: "Yes, after about a day".** One notification when automatic backups have failed for roughly a day. Short outages stay quiet. (This answers the open question Q-2 of BUG-032, item 4.)
+- **PO-W: "This sprint, before U-073".** The follow-up is one more work item of sprint 025, after BUG-049 and before story U-073. A story is written for it when BUG-051 is closed.
+
+For the contract: PO-U keeps Rule 6's known gap on a message refused every time true until the follow-up is built (nothing is passed over), so CR-021's close-out can go ahead at BUG-051's close; the follow-up then needs a change record for that gap's text (a refused kind no longer holds back the others).
+
+**BUG-051's build ran as planned and stopped once, as its decision table says.** Nine of the fifteen new tests failed against the old code for the planned reason (no exception; the app reported success with nothing on the server), six guards passed; after the fix 1073 tests, 0 failures, 2 skipped; nine failure injections, each caught by exactly its planned tests; the loopback sockets of the scripted mail server worked on this machine. The stop: the coverage total of package `mail.transport` was 357 lines where the plan expected 287.
+
+**Ruling 193 (orchestrator): the figure is accepted as explained; the cause is a debt of the build's coverage set-up, recorded in BUG-039 as a new item.** The 70 extra lines are the tests' scripted mail server: the coverage tasks keep test classes out only by the name pattern "*Test*", which that helper does not match. The orchestrator read the report: 18 source files that exist only among the tests, about 840 lines, are counted the same way already. That raises the figures the per-package floors are judged by (here 88.0 % with the helper, 85.0 % without). Nothing was renamed and no filter changed in BUG-051; a fix means changing the coverage tasks and reading every floor again, which is a work item of its own.
+
+**Open for the owner after this record:** whether the coverage set-up is corrected before story U-073 (BUG-039, item 10); and the earlier open points (BUG-046 Q-1 to Q-3; story U-085's SC-4 and SC-5; the questions in BUG-040 to BUG-044).
+
+Rulings in this record: 193.
+
+Recorder: Orchestrator.
+
+### Record 89 — 2026-12-24 (BUG-051 closed: a refused upload is no longer counted as backed up; ruling 194; CR-021's close-out applied; BUG-052 and BUG-053 raised)
+
+**BUG-051 is built and closed** (code commit `2098f2e0`). The vendored mail library now tests the server's final reply to an upload; anything but "OK" throws, the backup run fails and is retried, and the watermark, the look-back record and the count stay where they were. Six lines; the app's own worker did not change. 1073 tests, 0 failures, 2 skipped (1058 before).
+
+**How it was shown.** Fifteen new tests drive the real adapter, folder and connection against a scripted mail server on the loopback address; nine failed against the old code (no error; success reported with nothing on the server). Nine failure injections, each caught by exactly its planned tests. QA: eight of nine criteria, its own gate run green, three injections rebuilt by hand. On the virtual device an ordinary backup still ends in "Successfully backed up 1 item." with the fixed build; the defect itself cannot be shown there.
+
+**The one criterion not met, by decision:** AC-5's second half (a message refused every time must not stall later backups without the owner being told). The owner decided how it is to be met (Record 88: PO-U, PO-V, PO-W); it is built by a follow-up work item of this sprint.
+
+**Ruling 194 (orchestrator):** the code review's one "Should", a test assertion that cannot fail, goes to that follow-up, which works in the same test file; the criterion it stands under is shown without it.
+
+**CR-021's close-out edits are applied:** the mail-transport contract (version 3) no longer says that the code is behind its Rule 6. The three conditions were read on the end commit. Two phrases of the rule's known gap are dated by the owner's decision and are rewritten by the follow-up's change record.
+
+**Two low bug records from the security review, both older than this work and not through a refused reply:** BUG-052 (an MMS or call-log entry with the same date as the last stored one is never backed up: after a failed upload between them, when the limit per backup falls between them, or when it becomes visible later) and BUG-053 (an MMS whose addresses cannot be read is skipped for good; an attachment that cannot be opened is uploaded empty and counted). Notes went to BUG-049 (two neighbours in the mail library), BUG-036 (the restore's fetch does not test its reply either) and BUG-032 (its question on a failed automatic backup is answered).
+
+**What stays possible, said plainly:** the security review read the upload path for every way a message could still miss the backup without a sign. Besides BUG-052 and BUG-053 it names a server that answers "OK" and does not keep the message, a forged "OK" if the owner sets connection security to "None", and a restore or a Skip that raises the SMS watermark past an SMS that is being held back. It covers the paths that were read and does not prove there are no others.
+
+**Next:** a story for the follow-up (written now), a revision of the sprint plan that places it after BUG-049, then story U-085.
+
+Rulings in this record: 194.
+
+Recorder: Orchestrator.

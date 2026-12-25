@@ -1,6 +1,6 @@
 ---
 type: bug
-status: in-progress
+status: done
 sprint: '025'
 artifact_type: bug
 severity: high
@@ -26,7 +26,9 @@ id: BUG-051
 title: A message the mail server refuses is counted as backed up, the watermark moves past it, and it is never sent again
 domain: build
 origin: code-review
-updated_at: '2026-12-24T20:51:20.011Z'
+updated_at: '2026-12-25T00:54:26.775Z'
+resolution: done
+updated_date: 2026-12-25
 ---
 
 # BUG-051: A Message the Mail Server Refuses Is Counted as Backed Up, the Watermark Moves Past It, and It Is Never Sent Again
@@ -146,8 +148,25 @@ After the loop in `appendMessages`, test the tagged reply: anything but `OK` thr
 - **Not verified before the build:** none of the 15 tests has run; they open a real socket on the loopback address, which is new for this plan's tool. A test that does not behave as planned, or a socket that cannot be opened, stops the build; no test is adjusted.
 - **A device check of the defect is not possible** without a server that refuses on purpose; a regression check of an ordinary backup on the virtual device is the orchestrator's (plan, section 9).
 
+**Orchestrator note, 2026-12-24 (work item closed; rulings 193 and 194; the product owner's decisions PO-U, PO-V, PO-W; decision appendix, Records 88 and 89).**
+
+- **Built as planned, in one developer session.** Code commit `2098f2e0`: six lines in the vendored `ImapFolder.appendMessages`, javadoc in `MailTransport.java` and `K9MailTransport.java`, a line in `k9mail-vendored/NOTICE`; `BackupWorker.kt` unchanged; two new test files with 15 tests. 1073 tests, 0 failures, 2 skipped (1058 at the start). Nine of the 15 failed against the old code for the planned reason (no exception; success reported with nothing on the server); nine failure injections, each caught by exactly its planned tests. 13 Gradle runs by the developer, one by QA; no repeat.
+- **AC-5 is met in its first half only, and that is decided.** After a refusal the run fails and is retried (30, 60, 120, 240 s, then failure); nothing is passed over; a manual backup ends in "Error" without the server's reason and an automatic one shows nothing. A message refused every time holds back what is behind it (a refused SMS: the later SMS and all MMS and call-log entries). **The product owner decided (PO-U, PO-V, PO-W):** this rule stays, the app never skips a message on its own; a follow-up work item of this sprint, before story U-073, makes a refused message hold back only its own kind, shows the server's reason after a manual backup, and notifies the owner when automatic backups have failed for about a day. The second half of AC-5 is built there. QA counts the criterion neither as passed nor as failed.
+- **Ruling 193:** the end gate's coverage total of package `mail.transport` (314 of 357) includes the 70 lines of the tests' scripted mail server, because the coverage tasks keep test classes out only by the name pattern "*Test*"; production code alone reads 244 of 287. Accepted as explained; the condition is older and wider (18 test-only source files, 837 lines) and is BUG-039, item 10.
+- **Ruling 194: the code review's one "Should" goes to the follow-up work item.** The check at `RefusedAppendTest.kt:78` (that the message's text is not sent after a refusal that comes instead of the go-ahead) cannot fail, because the scripted server records received text only after a "+" step. AC-2 is shown without it (the asserted throw; `secondOfThreeSmsRefused_…` through the real worker). The follow-up works in the same test file and replaces the check by one on the commands the server received.
+- **The contract:** change record CR-021's close-out edits Z-1 and Z-2 are applied (commit of this close): CNTR-MODERNIZATION-007 version 3 no longer carries the note of open code. Its three conditions were read on the end commit (the `git grep` line at `ImapFolder.java:1197`; AC-1 to AC-4 in the developer's and QA's gate; the contract's blob unchanged since the record was applied; nothing is passed over under the owner's decision). Two phrases of Rule 6's known gap are dated since PO-U ("The product owner has not decided otherwise"; that a refused SMS holds back "all MMS and call-log entries" will end with the follow-up): the follow-up's change record rewrites that gap.
+- **Device:** a regression check only (`BUG-051/evidence/device-check.txt`): with the fixed build one unsent SMS and "Backup" gave "Done" and "Successfully backed up 1 item."; no refusal was seen. The defect itself cannot be shown on a device without a server that refuses on purpose.
+- **Bug records raised from this work item:** BUG-052 (low: an MMS or call-log entry with the same date as the last stored one is never backed up; three ways there) and BUG-053 (low: an MMS whose addresses cannot be read is skipped for good; a missing attachment is uploaded empty and counted). Notes added to BUG-049 (a failed size calculation announces 0; connections left open after a run), BUG-036 (the restore's fetch does not test its reply) and BUG-032, item 4 (answered by PO-V).
+- **What the security review still names as ways to a silent gap in the backup, none through a refused reply:** BUG-052 and BUG-053; a server that answers `OK` without keeping the message, or a forged `OK` when the owner sets connection security to "None"; a restore or a Skip that raises the SMS watermark past a held-back SMS (for the follow-up).
+- **Not verified by anyone:** what a real mail server sends when it refuses; the screen's texts during the retries.
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
+
+- **Plan gates** (`BUG-051/plan-review.md`, `contract-verification.md`, `expert-depth-check.md`): all PASS, on the plan as amended after change record CR-021. The six lines are right in place, test and exception; every reply case re-derived from the code; no stored message is newly refused.
+- **Code review** (`BUG-051/review-code.md`): PASS. S-1 (a test assertion that cannot fail, `RefusedAppendTest.kt:78`): the follow-up work item (ruling 194). C-1 to C-3: taken in the log's addendum, in this record's note and in BUG-039. The code differs from CNTR-MODERNIZATION-007 version 3 only where the contract states a limit or a gap.
+- **Security review** (`BUG-051/review-security.md`): PASS; no Critical or High. The finding this work item came from is closed. SR-1 (Medium: a message refused every time holds everything behind it back, unseen): the follow-up work item, as the product owner decided. SR-2: BUG-052. SR-3: BUG-053. SR-4, SR-5: BUG-049 and the follow-up. Seven points for the follow-up are listed at the report's end.
+- **QA** (`BUG-051/qa-results.md`): PASS; eight of nine criteria; AC-5's second half "not met here", counted neither as passed nor as failed; its own gate run green (1073 tests, 0 failures, 2 skipped); three injections rebuilt by hand; CR-021's three close-out conditions met.
 
 ## Notes
 

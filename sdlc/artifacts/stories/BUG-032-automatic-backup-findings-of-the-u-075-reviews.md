@@ -199,6 +199,8 @@ Not done. Items 1 to 4 are older than story U-075; they were carried over from t
 
 **Added by the orchestrator on 2026-12-24 (BUG-045 closed, commit `0f6934be`; its security review, SR-4), to item 4:** BUG-045 is fixed, so a finished manual backup now shows its real count and this item no longer waits for it. Two things the finished line still does not say belong to this item's decision (Q-2): if the phone's SMS could not be read, the line still reports the MMS or call-log entries that were uploaded and says nothing about the SMS; and the line carries no time, so it can stay on the screen while later automatic backups fail. The screen observes only a manual backup, a Skip and a restore; after an automatic backup the owner sees nothing, before and after BUG-045. The other status texts that are still wrong are in BUG-050.
 
+**Added by the orchestrator on 2026-12-24 (the product owner's decisions PO-U, PO-V, PO-W; decision appendix, Record 88), to item 4:** **Q-2 is answered: one notification when automatic backups have failed for about a day** (PO-V); short outages stay quiet. It is built by the follow-up work item of BUG-051 in sprint 025, before story U-073, together with "a refused message holds back only its own kind" and "a manual backup's error shows the server's reason". Since BUG-051 a refused upload makes an automatic backup fail where it "succeeded" before, so this item now matters more: until the follow-up is built the owner sees nothing unless they open the app and tap Backup, and the "last backup" date keeps moving when only MMS or calls are refused (it is the newest date of all types).
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
 

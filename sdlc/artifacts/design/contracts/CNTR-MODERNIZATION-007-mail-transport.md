@@ -324,8 +324,6 @@ REQ-MODERNIZATION-012 it MUST:
 - **Current version:** v3 (amended in place by CR-021, 2026-12-24). The signature of `appendMessages` changes in this text from `void` to `long`, and its `throws` clause gains `RequiresLoginException`; the policy below calls a changed signature breaking for the engine. No consumer has to change: the code has had this signature since stories U-025 and U-042 (BUG-010), and its one caller, `BackupWorker`, uses the returned date. New is what a return and a throw mean (Rule 6). `status` remains `approved`.
 - **Previous version:** v2 (amended in place by DES-MODERNIZATION-012 / REQ-MODERNIZATION-012; v1 introduced by MU-008 / DES-MODERNIZATION-009), implemented by story U-030. That amendment is below-the-port (adapter construction + converter collaborator) and **non-breaking for consumers** (it narrows `throws` clauses and strengthens the ACL invariant; no port signature changes).
 
-> **Code not yet at v3 (CR-021), until bug record BUG-051 is done.** v3 states the target. The code differs in one point: when the server refuses a message (a tagged `NO` or `BAD`, also instead of the continuation request), `appendMessages` returns normally, with the date, because the vendored `ImapFolder.appendMessages` does not test the final reply. The caller then counts the message as backed up and passes over it. Affected here: Rule 6, its known gap on a message refused every time included, and the places that point to it. The orchestrator deletes this note when BUG-051 closes.
-
 ### Changelog
 
 - **v3 — 2026-12-24 (CR-021; BUG-010, BUG-051; the product owner's decision PO-R, decision appendix Record 84).**
@@ -333,7 +331,7 @@ REQ-MODERNIZATION-012 it MUST:
   2. **Confirmed append (new Rule 6):** what a return and a throw mean, what the caller may do only after a return, and the accepted limits and known gaps. A change of the mail library must preserve it (Backward compatibility).
   3. Consequences in the translation table, in Error Handling (a refused login is not a `MailException`) and in the backup example.
   4. **Frontmatter:** `CR-021` in `change_records`; `REQ-MODERNIZATION-020` in `related_requirements`.
-  5. The code reaches Rule 6 with BUG-051; until then the note above says how it differs.
+  5. BUG-051 brought the code to Rule 6; it is done.
 - **v2 — 2026-06-04 (DES-MODERNIZATION-012 / REQ-MODERNIZATION-012).** Added §"Adapter-construction & converter-boundary clauses (v2)" capturing the relocation of the two surviving `service.*` k-9 exception leaks **below** the ACL boundary:
   1. **Clause C-1** — `K9MailTransport`'s public constructor narrows from `throws MailException, MessagingException` to `throws MailException` only; the `com.fsck.k9.mail.MessagingException` from `new BackupImapStoreDelegate(...)` is translated **inside** the constructor body (`new MailException(e)`, cause preserved). The k-9 import stays in `K9MailTransport.java` (permitted zone); only the *signature* narrows. The `ServiceBase.java:171-175` FQN catch collapses. `BinaryTempFileBody.setTempDirectory(...)` is preserved. The package-private test constructor is unchanged.
   2. **Clause C-2** (related-boundary, converter) — `MessageConverter.convertMessages` narrows from `throws com.fsck.k9.mail.MessagingException` to throwing app-owned `mail.transport.MailException` (cause preserved), so the `BackupTask.java:306-310` FQN catch collapses; `BackupWorker.kt:310` already catches `MailException`. Auth-escalation (AC-5) is unaffected (the converter performs no transport op).

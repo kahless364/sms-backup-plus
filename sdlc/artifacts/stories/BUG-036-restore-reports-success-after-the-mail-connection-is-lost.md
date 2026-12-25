@@ -125,6 +125,8 @@ Not done beyond the Description. Whether the legacy restore service behaved the 
 
 **Added by the orchestrator on 2026-12-24 (BUG-045 closed, commit `0f6934be`; its security review, SR-2, and code review, O-1):** since BUG-045 the screen shows the number a restore really inserted ("Successfully restored k items") instead of a fixed 0. For the case of this record that makes the text more exact and no more honest: after a lost connection it gives the true k, still as a success, with no sign that other messages were not restored. Unverified, from the code review: if the app loses the default-SMS role during a restore, a rejected insert could be counted as one restored item (`RestoreWorker.kt:461-463`); the planner of this record's fix reads it.
 
+**Added by the orchestrator on 2026-12-24 (BUG-051 closed, commit `2098f2e0`; its plan, section 6 and SC-4; ruling 191):** the upload's sibling in the restore. `ImapFolder.fetch` (`:734`) and `fetchPart` (`:821`) read the server's replies by hand and do not test the final one, as `appendMessages` did not before BUG-051. A fetch the server refuses is taken for done: the message is skipped and the restore still reports success. BUG-051 corrected `APPEND` only (its AC-7 lists every such place). The cure there, six lines that throw on a final reply that is not `OK`, is the model; the tests' scripted mail server (`ScriptedImapServer.kt`) can play a refused fetch.
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
 
