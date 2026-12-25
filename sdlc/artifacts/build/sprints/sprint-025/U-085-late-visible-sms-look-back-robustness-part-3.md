@@ -1,21 +1,24 @@
 ---
 type: story
-status: planned
+status: in-progress
 sprint: '025'
 artifact_type: user-story
 priority: medium
 complexity: medium
 parallel_eligible: true
 iteration: 1
-requirements: []
-design_docs: []
+requirements:
+  - REQ-MODERNIZATION-020
+design_docs:
+  - DES-MODERNIZATION-014
 integration_contracts: []
 dependencies:
   - U-081
   - U-082
   - U-084
   - U-086
-change_records: []
+change_records:
+  - CR-022
 related_items:
   - BUG-031
   - BUG-010
@@ -38,7 +41,7 @@ title: A read of the phone's SMS that ends early is no longer taken for a comple
 pipeline: ''
 domain: modernization
 requirement_source: bug:BUG-031
-updated_at: '2026-12-24T04:51:21.887Z'
+updated_at: '2026-12-25T02:38:39.667Z'
 ---
 
 # U-085: A Read of the Phone's SMS That Ends Early Is No Longer Taken for a Complete One, a First Backup With a Per-Run Limit Always Gets Going, and the First-Run Marker No Longer Overwrites a Restore's Watermark
@@ -175,8 +178,23 @@ Source: bug BUG-031 (`sdlc/artifacts/stories/BUG-031-late-visible-sms-robustness
   - **The frozen selection rule (ruling 153).** The reviewer checks three things. (1) `git show <commit>:<Fetcher path> | sed -n '/ chooseBesideARaise(@NonNull/,/^    }$/p' | sha256sum` gives the same hash at `<start>` and `<end>`, over more than ten lines. (2) Each statement that assigns `lateBefore`, `lateStored`, `remaining`, `raised`, `recordedAbove`, `first` or `asked`, and each condition in `selectRows` that takes or passes over a row, is the same text at both commits. (3) What is new in the look-back only ends the choice (no SMS in this run) or switches the look-back on (AC-5).
 - [ ] AC-13 (counts, gate, device):
   - **Counts** (REQ-MODERNIZATION-015 AC-13 as amended by CR-016): `git grep -h "@Test" <commit> -- 'app/src/test/**/*.java' 'app/src/test/**/*.kt' | grep -c "@Test"` is recorded at `<start>` with that commit's id and at the end with the story's last commit. The difference equals this story's new tests, each listed by name; tests from other changes are listed separately. No fixed count is stated here.
-  - **Gate:** `./gradlew --console=plain :app:assembleDebug :app:testDebugUnitTest :app:jacocoTestCoverageVerification :app:assembleRelease :app:jacocoTestReport` exits 0 at `<start>` and at the end, with 0 failed tests and no more skipped tests than at `<start>`. No coverage floor is lowered and no test is `@Ignore`d.
+  - **Gate:** `./gradlew --console=plain :app:assembleDebug :app:testDebugUnitTest :app:jacocoTestCoverageVerification :app:assembleRelease :app:jacocoTestReport` exits 0 at `<start>` and at the end, with 0 failed tests and no more skipped tests than at `<start>`. The end gate runs every test named in AC-1 to AC-8 and AC-14. No coverage floor is lowered and no test is `@Ignore`d.
   - **Device: none.** The QA record says "not run: not reachable": neither a provider that dies between two pages nor the overlap of AC-7 can be produced on purpose. No device step replaces it, and it is not reported as passed.
+
+### E. The first upload and the record (the product owner's decision PO-AB)
+
+- [ ] AC-14 (PO-AB, 2026-12-24, decision appendix, Record 93; REQ-MODERNIZATION-020 AC-17 as changed by CR-022; **red**: a rejected SMS that the first uploading run has not reached is never uploaded): When a backup stores the first SMS watermark above 0, with a limit per backup or without, the look-back record forgets every entry dated at or above it, except that of the uploaded SMS. So an SMS that was rejected before that upload and no longer is, because the contact group was widened before the backup that makes it began, is uploaded once, by that backup or the ones after it, also if that backup stops at its limit or its upload fails after some SMS. An ordinary first backup without a limit uploads the same SMS in the same order as before. By what the record forgets, a restored SMS is uploaded again at most once, and only the one SMS of a restore that was cut off, or is at work, between an insert and its raise of the watermark (rulings 89, 176 and 202).
+  - **Red:** `groupWidened_recordedSmsBehindTheStop_uploaded` (the run stops at its limit) and `groupWidened_uploadStopsAfterTheFirstSms_theOthersUploaded` (no limit; the upload stops; one of the others has the date of the uploaded SMS).
+  - **Guards:** `firstRun_withoutALimit_everySmsOnce_rejectedOnesStayRecorded` (the ordinary first backup), `laterUpload_recordedSmsAboveIt_notLookedAtAgain` (only the first watermark does it), `cutOffRestore_restoredSmsUploadedOnceMoreAtMost`, `restoreBesideTheFirstUpload_onlyTheSmsInFlightUploadedOnceMore`. All six are in `SmsFirstRunTest`.
+  - **Injections,** by the protocol of AC-11, with the complete failing sets in the plan:
+
+  | Id | Injection (one change) | Must fail at least |
+  |----|------------------------|--------------------|
+  | M-H25 | the record forgets nothing | both `groupWidened_…` |
+  | M-H26 | only entries above the first watermark go, not those of its date | `groupWidened_uploadStops…` |
+  | M-H27 | the record forgets at every upload | `laterUpload_…`, `restoreBeside…` |
+  | M-H28 | the whole record goes at the first watermark | `firstRun_withoutALimit_…` |
+  | M-H29 | the record forgets after the uploaded SMS has been added | `cutOffRestore_…`, `restoreBeside…`, `firstRun_withoutALimit_…`, `laterUpload_…`, both `groupWidened_…` |
 
 ### Integration Criteria
 
@@ -190,11 +208,11 @@ Source: bug BUG-031 (`sdlc/artifacts/stories/BUG-031-late-visible-sms-robustness
 | File | Current Behavior | Change |
 |------|-----------------|--------|
 | `app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java` (HEAD `:45-58`, `:71-138`, `:150-173`) | An early end counts as the end; the first-run query keeps its `LIMIT` | AC-1 to AC-6; two comments |
-| `app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java` (new method beside `clearLastSyncData`, HEAD `:225`) | - | Check and write of the first-run marker under the lock |
+| `app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java` (new method beside `clearLastSyncData`, HEAD `:225`) | - | Check and write of the first-run marker under the lock (AC-7); in the write after an upload, what the first watermark makes the record forget (AC-14) |
 | `app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt` (HEAD `:269-273`) | Checks, then writes -1 twice, without the lock | Calls the new method |
 | `app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt` (HEAD `:467`), `service/LateVisibleSmsCursor.java` (HEAD `:13-14`) | Untrue comments | Comment lines only |
 | `app/src/test/java/com/zegoggles/smssync/service/BackupWorkerIntegrationTest.kt` (HEAD `:166`), `RestoreWorkerIntegrationTest.kt` (HEAD `:110`, `:115-116`) | Untrue comments | Comment lines only |
-| New test files under `app/src/test/java/com/zegoggles/smssync/service/` (AC-10) | - | AC-1 to AC-8 |
+| New test files under `app/src/test/java/com/zegoggles/smssync/service/` (AC-10) | - | AC-1 to AC-8, AC-14 |
 
 Read, not changed: `service/BackupQueryBuilder.java`, `service/BulkFetcher.java`, `mail/MessageConverter.java`, `preferences/SmsBackupWindow.java`, and U-082's `SmsProviderFaults.kt`, whose `answer` accepts any cursor (U-082's plan, F-1).
 
@@ -205,7 +223,7 @@ Read, not changed: `service/BackupQueryBuilder.java`, `service/BulkFetcher.java`
 - The per-run limit still means "at most this many SMS uploaded per run"; SC-1 (b) names its one exception.
 - "At most twice": no SMS is uploaded more often than stories U-070 and U-084 state for overlapping operations.
 - Upload first, then save (BUG-010).
-- A first run without a limit, and one with a limit and no rejected row, are as before (REQ-MODERNIZATION-020 AC-17). An empty phone gets the -1 marker for SMS and MMS.
+- A first run without a limit, and one with a limit as long as the record holds no entry, select their SMS as before (REQ-MODERNIZATION-020 AC-17, as changed by CR-022). New for every first run is what the first upload makes the record forget (the product owner's decision PO-AB; the same criterion). An empty phone gets the -1 marker for SMS and MMS.
 - MMS and call log: queries, watermarks, Skip and paths. The one line touched is the MMS half of the first-run marker (AC-7), with the same value.
 - A failed forward, MMS or call-log query counts as "nothing found". The number of queries is unchanged when nothing fails.
 - No address or message text in a log line, an exception message, a failure reason or a preference.
@@ -235,7 +253,7 @@ Run Gradle in a shell without `MSYS_NO_PATHCONV`.
 | Platform | Scope | Agent |
 |----------|-------|-------|
 | Android (Java and Kotlin production code; Kotlin tests with Robolectric) | The fixes, the fixture, the tests, the injections, the gates | Developer |
-| Rulings on SC-1 to SC-9; the new bug (SC-6); the notes on REQ-MODERNIZATION-020 after the commit; closing BUG-031 | Orchestrator, with the owner where stated | Orchestrator |
+| Rulings on SC-1 to SC-9; the new bug (SC-6); CR-022 on REQ-MODERNIZATION-020 (Part 1 before the start, the close-out edits after the commit); closing BUG-031 | Orchestrator, with the owner where stated | Orchestrator |
 | Device | None (AC-13) | - |
 
 ## Technical Context
@@ -335,7 +353,7 @@ All of these are true, each with its evidence in the implementation log (IC-4):
 - `sdlc/artifacts/build/sprints/sprint-024/U-070/plan.md` (section I8, the injection protocol).
 - `app/src/test/java/com/zegoggles/smssync/service/SmsBinaryColumnTest.kt:281` (story U-079's database test, the model for AC-8).
 - Decision appendix `sdlc/artifacts/build/feasibility/U-062/thunderbird-mail-libraries-feasibility-analysis.md`: rulings 81, 89, 91, 92, 103, 116, 119, 124, 135, 139, 149, 153, 157, 162.
-- REQ-MODERNIZATION-020 AC-1, AC-7, AC-12, AC-13, AC-15 to AC-18, AC-20 to AC-22; REQ-MODERNIZATION-015 AC-13 as amended by CR-016. **This story edits no requirement.** If SC-1 is answered (a) or (b), AC-17 ("identical to today") needs a dated note by change record after this story's commit. DES-MODERNIZATION-014, D14, reads the look-back's log lines; this story adds none and changes none of their beginnings.
+- REQ-MODERNIZATION-020 AC-1, AC-7, AC-12, AC-13, AC-15 to AC-18, AC-20 to AC-22; REQ-MODERNIZATION-015 AC-13 as amended by CR-016. **This story edits no requirement.** SC-1 is answered (b) (ruling 197): CR-022 changes AC-17 and the sentences that go with it before this story's start; its close-out edits follow after this story's commit. DES-MODERNIZATION-014, D14, reads the look-back's log lines; this story adds none and changes none of their beginnings.
 
 ## Integration Contract References
 

@@ -3770,3 +3770,69 @@ Recorder: Orchestrator.
 Rulings in this record: 196.
 
 Recorder: Orchestrator.
+
+### Record 92 — 2026-12-24 (story U-085 planned; rulings 197 and 198)
+
+**Story U-085 (the third part of the robustness work on the SMS look-back; bug record BUG-031 closes with it) has its plan.** Its start conditions are met: every item the story takes is still in the code at its place, and the fetcher is unchanged since story U-084.
+
+**Ruling 197 (orchestrator), on the story's scope concerns** (SC-4 and SC-5 by the product owner: PO-Z and PO-AA, Record 90):
+- **SC-1: option (b).** Once the look-back record holds an entry, a first run with a limit per backup sends no `LIMIT`; recorded rows are tried again but do not count against the limit. Nothing is lost by it; item 5 of BUG-031 stays as ruling 89 left it.
+- **SC-2: option (a).** A read error in the first pass over the window rows fails the whole run, as today: a visible failure is better than a silent standstill.
+- **SC-3: the repair of AC-5 is kept.** The story proposed to drop it as moot if story U-086's lock covered Skip. It does not (the owner's decision and CR-020: a Skip stays outside the lock).
+- **SC-7: one story, two developer sessions.**
+- **SC-8:** the two leftovers get a home in a bug record at the close; the dated comments, a test's name and a time limit for older tests, handed over by story U-086's reviews, are taken in this story; so are story U-084's two test gaps.
+- SC-6 and SC-9 were settled earlier (BUG-047; the sprint plan).
+
+**Ruling 198 (orchestrator), on the plan's own scope concerns:**
+- **SC-P1: AC-5 is built with one more condition than the story's.** The plan found the state reachable (an automatic backup waits unseen at its seed query; the owner taps Reset, Backup, Skip; the seed query fails) and found that the story's line alone would then upload older SMS again, because Skip's record starts six hours below the date Skip sets. One comparison prevents it.
+- **SC-P2:** a phone with at least as many rejected SMS as the limit and no normal SMS still never backs up MMS or call-log entries: a stated limit (the owner has no limit set; the smallest the app offers is 100).
+- **SC-P3:** the same flaw as SC-P1 when the seeding succeeds beside a Skip (second copies, no loss): into the bug record written at the close.
+- **SC-P4:** tests that call the worker without the harness still have no time limit: a later clean-up.
+- **SC-P5:** 38 Gradle runs against the story's estimate of 18 to 20: accepted.
+
+**Planned size:** 27 new tests, 23 failure injections and ten re-runs of earlier stories' injections, 1100 tests at the end, two developer sessions.
+
+Rulings in this record: 197 and 198.
+
+Recorder: Orchestrator.
+
+### Record 93 — 2026-12-24 (story U-085: its plan gates; the reason of ruling 197 corrected; the owner's decision PO-AB; ruling 199)
+
+**The three plan gates on story U-085's plan:** the depth check passed with recommendations; the plan review and the contract verification failed. **No reviewer found a fault in the planned code or tests.** Two Blockers:
+- **An approved requirement must change before the build, not after it.** Ruling 197's first-run rule (a first backup with a limit per backup sends no `LIMIT` once the look-back record holds an entry; recorded rows are tried again and do not count against the limit) contradicts six sentences of REQ-MODERNIZATION-020 that say the first run stays identical to today. The plan knew one of them and meant to correct it after the commit. Change record CR-022 is written for it.
+- **One failure injection's expected result was wrong** (three tests fail under it, not two); the plan's own tool would have stopped the build there.
+
+**The depth check, from the Android sources:** counting the rows read against the rows announced is the right test for a read that ends early (a provider that dies makes the read end quietly; it does not throw and does not give empty rows); an SMS that arrives or is deleted during a read never makes the two counts differ, so a healthy phone gets no false alarm. The cure can act rarely (a result that fits one window arrives complete; when the provider dies the system usually ends the app's process too), and it keeps that last moment from writing a marker or raising the watermark.
+
+**The reason of ruling 197 was wrong, and the owner has decided what follows.** The ruling said of the first-run rule: "nothing is lost by it". The independent review of CR-022 showed otherwise: with a limit per backup and a contact group, if the group is widened before the first upload has completed, the first run stops at its limit, and SMS that were rejected earlier and are dated after that place stay marked as examined above the new watermark; no later backup takes them. The same loss exists today, bounded by about one limit's worth of SMS; the rule removes the bound. The rule itself is still the best of the story's three options. The story had kept the other option for the owner because it "can leave an SMS out"; this one can too, so the owner was asked.
+
+- **PO-AB (the product owner, 2026-12-24): "Cure it in U-085 if sound".** The planner works out the small cure the reviewer proposed (when the first SMS watermark is written, forget the "examined" marks dated above it), with a test for each loss sequence; it is built in U-085 if the plan gates find it sound. If it does not hold up, the limit is stated in the requirement and a bug record holds both sequences. The owner's own setting has no limit per backup.
+- The orchestrator's caution to the planner: that place is where every backup writes its watermark, the owner's included; the cure must be shown to change nothing in an ordinary first backup and not to upload restored SMS again beyond what rulings 89 and 176 accept (the requirement's AC-16).
+
+**Ruling 199 (orchestrator):** the owner's PO-Z ("state it, keep the advice") was given for the six hours after a restore on a phone that has never backed up. A neighbouring case is not literally covered by it: a restore that runs while a first backup builds its query, which passes over all of the phone's own SMS up to the raised date. It is accepted with the same advice (back up before you restore; do not start a restore beside a first backup) by this ruling, and the texts say "ruling 199", not "PO-Z".
+
+**Order of what follows:** the plan's amendment with the cure and all gate findings; CR-022 reworked to what the amendment finds, reviewed again and applied; the failed gates and the depth check again; then the build.
+
+Rulings in this record: 199.
+
+Recorder: Orchestrator.
+
+### Record 94 — 2026-12-24 (the cure of PO-AB is sound by the plan; CR-022 written, reviewed twice and applied in its first part; rulings 200, 201 and 202)
+
+**The planner's verdict on the cure the owner asked for (PO-AB): sound, and built into story U-085's plan.** When a backup stores the first SMS watermark above 0, with a limit per backup or without, the look-back record forgets every entry dated at or above it, except that of the uploaded SMS. A first run goes from the oldest SMS on and leaves none out, so what is older than the first uploaded SMS was examined and rejected in that same run; what is dated at or above it was not reached. The reviewer had proposed "above"; "at or above" is needed, because an SMS with the same date as the first uploaded one would still be lost. In the planner's model of 30,000 first-backup histories built to provoke the loss, today's code loses an SMS in 7,519, the plan without the cure in 4,438, the cure with "above" in 128, and the cure in none; no SMS of the phone's own is uploaded twice and no restored SMS more than once. A model, not the app: the story's tests have not run yet.
+
+**The price, for the owner's own case too (no limit):** an ordinary first backup uploads the same SMS in the same order as before. One thing is worse than before: a first backup that stops early, or runs beside a restore, can upload one restored SMS once more (the SMS that restore was inserting at that moment). A second copy in the mailbox, never a loss; inside what rulings 89 and 176 accept.
+
+**CR-022 is applied in its first part** (21 edits): REQ-MODERNIZATION-020 states the first run with a limit per backup and what the first upload does, with its price and five accepted limits; AC-16, AC-17, AC-21, AC-23 and AC-24 are reworded; a note says that the code follows with story U-085; story U-085 gets a criterion for the cure (AC-14) and its front matter. Its independent review failed at the first pass on the loss described in Record 93 and passed at the second. Eleven close-out edits wait for U-085's end commit.
+
+**Ruling 200 (orchestrator):** the cure does not reach one case: if a *restore*, and not an upload, writes the first SMS watermark, an SMS that was rejected before and is dated above it keeps its entry and is passed over by later backups, also after the contact group is widened. A stated limit of the requirement; a bug record at U-085's close.
+
+**Ruling 201 (orchestrator):** a restore that overtakes a first backup which has not uploaded yet: SMS dated at or below the date the restore raised, which that first backup then leaves waiting (at its limit, or because its upload stops), are not taken by later backups, also when they are less than six hours below that date. Older than story U-085 and unchanged by it; read in the code, not run. Accepted with the same advice as the owner's PO-Z and ruling 199: back up before you restore; do not start a restore beside a first backup. It goes into the same bug record.
+
+**Ruling 202 (orchestrator):** ruling 176's acceptance (a restored SMS may be uploaded once when a restore works beside a first backup) also covers a restore that is at work when a first backup stores its first upload. The ruling's words speak of a backup that "chooses its SMS"; this says so openly instead of stretching them. No text of ruling 176 changes.
+
+**For the bug record at U-085's close (rulings 200 and 201), as the reviewer of CR-022 listed it:** both orders of events step by step; that neither was run and both are older than U-085; that "back up before you restore" does not help in ruling 200's case when that backup uploaded nothing; that a Reset while no backup runs, followed by a backup, sends everything once more; why the restore's raise of the watermark was left as it is. **The orchestrator's remark:** every loose end found in this work on the first run involves a restore beside or just before a first backup; they rest on one piece of advice and belong weighed together.
+
+Rulings in this record: 200, 201 and 202.
+
+Recorder: Orchestrator.
