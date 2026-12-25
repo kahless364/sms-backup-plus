@@ -1,0 +1,53 @@
+ok  3424c53b3cf9dfe4beb60ca108103e7b4fb044b0 k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapFolder.java
+ok  c2cf4a7271ebcc6516c562b2417eee3029900b1b k9mail-vendored/NOTICE
+ok  761edcd89de154d5de34f9e77a87ffe05643244c app/src/main/java/com/zegoggles/smssync/mail/transport/K9MailTransport.java
+ok  5f439147e0ccdd7598a088c75baa41a9dd57b26f app/src/main/java/com/zegoggles/smssync/mail/transport/MailTransport.java
+ok  d01ac664b88b0eee86022141b7987d602d714a28 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  3424c53b3cf9dfe4beb60ca108103e7b4fb044b0 fixed-ImapFolder.java
+ok  c2cf4a7271ebcc6516c562b2417eee3029900b1b fixed-NOTICE
+ok  761edcd89de154d5de34f9e77a87ffe05643244c fixed-K9MailTransport.java
+ok  5f439147e0ccdd7598a088c75baa41a9dd57b26f fixed-MailTransport.java
+ok  d01ac664b88b0eee86022141b7987d602d714a28 fixed-BackupWorker.kt
+ok  5e355c0f989f4cb51f739858690f43c2b42885ad k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapFolder.java
+ok  c2cf4a7271ebcc6516c562b2417eee3029900b1b k9mail-vendored/NOTICE
+ok  761edcd89de154d5de34f9e77a87ffe05643244c app/src/main/java/com/zegoggles/smssync/mail/transport/K9MailTransport.java
+ok  5f439147e0ccdd7598a088c75baa41a9dd57b26f app/src/main/java/com/zegoggles/smssync/mail/transport/MailTransport.java
+ok  d01ac664b88b0eee86022141b7987d602d714a28 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+APPLIED M-8
+ok  3424c53b3cf9dfe4beb60ca108103e7b4fb044b0 fixed-ImapFolder.java
+ok  c2cf4a7271ebcc6516c562b2417eee3029900b1b fixed-NOTICE
+ok  761edcd89de154d5de34f9e77a87ffe05643244c fixed-K9MailTransport.java
+ok  5f439147e0ccdd7598a088c75baa41a9dd57b26f fixed-MailTransport.java
+ok  d01ac664b88b0eee86022141b7987d602d714a28 fixed-BackupWorker.kt
+ok  3424c53b3cf9dfe4beb60ca108103e7b4fb044b0 k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapFolder.java
+ok  c2cf4a7271ebcc6516c562b2417eee3029900b1b k9mail-vendored/NOTICE
+ok  761edcd89de154d5de34f9e77a87ffe05643244c app/src/main/java/com/zegoggles/smssync/mail/transport/K9MailTransport.java
+ok  5f439147e0ccdd7598a088c75baa41a9dd57b26f app/src/main/java/com/zegoggles/smssync/mail/transport/MailTransport.java
+ok  d01ac664b88b0eee86022141b7987d602d714a28 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+RESTORED
+restore-exit=0
+BUILD FAILED in 22s
+exit=1
+refusal=none
+files=1 tests=15 failures=1 errors=0 skipped=0
+  com.zegoggles.smssync.mail.transport.RefusedAppendTest tests=15 failures=1 errors=0 skipped=0 4.995 s
+ok  passed 3.167 s refusedSms_leavesNoTrace_andTheNextBackupTakesIt
+ok  passed 0.139 s secondOfThreeSmsRefused_theFirstCounts_theOthersWaitForTheNextBackup
+ok  failed 0.049 s okWithAppendUid_isStored_withoutASearch
+      com.zegoggles.smssync.mail.transport.MailException: com.fsck.k9.mail.store.imap.NegativeImapResponseException: Command: APPEND "SMS" () "24-Dec-2026 16:02:02 -0600" {178}; response: #6# [ok, [APPENDUID, 1, 7], stored]
+      com.zegoggles.smssync.mail.transport.MailException: com.fsck.k9.mail.store.imap.NegativeImapResponseException: Command: APPEND "SMS" () "24-Dec-2026 16:02:02 -0600" {178}; response: #6# [ok, [APPENDUID, 1, 7], stored]
+ok  passed 0.058 s noInsteadOfTheGoAhead_isAFailedUpload_andTheTextIsNotSent
+ok  passed 0.069 s severalMessagesInOneCall_theSecondRefused_theCallFails
+ok  passed 0.423 s malformedReply_failsTheBackupAtOnce_andLeavesNoTrace
+ok  passed 0.035 s afterARefusal_theNextUploadUsesTheSameConnection
+ok  passed 0.066 s connectionClosedBeforeTheReply_isAnIoError
+ok  passed 0.086 s searchRefusedAfterTheOk_theUploadFails_andIsRepeated
+ok  passed 0.035 s untaggedLinesBeforeTheOk_decideNothing
+ok  passed 0.036 s okWithoutAppendUid_isStored_andTheMessageIsLookedUp
+ok  passed 0.037 s refusalThatNamesALogin_isStillAMailException
+ok  passed 0.038 s noAfterTheText_isAFailedUpload
+ok  passed 0.038 s refusalUnderAnotherTag_isAFailedUpload
+ok  passed 0.037 s badAfterTheText_isAFailedUpload
+class time 4.995 s
+RESULT run=M-8 cases=15 expected-failures=1 matches
+judge-exit=0

@@ -1,0 +1,59 @@
+91361f2712492174f4f3da0ad031394408f59ccd553e76d0d89b6c13dc3579fa *-
+ok  e2593edac2d216b06472bd68dd78cc8e06c8df7b app/src/test/java/com/zegoggles/smssync/mail/transport/ScriptedImapServer.kt
+ok  9e5b38d0fd08c300d1580236f1a58b9a14618111 app/src/test/java/com/zegoggles/smssync/mail/transport/RefusedAppendTest.kt
+ok  3424c53b3cf9dfe4beb60ca108103e7b4fb044b0 k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapFolder.java
+ok  c2cf4a7271ebcc6516c562b2417eee3029900b1b k9mail-vendored/NOTICE
+ok  761edcd89de154d5de34f9e77a87ffe05643244c app/src/main/java/com/zegoggles/smssync/mail/transport/K9MailTransport.java
+ok  5f439147e0ccdd7598a088c75baa41a9dd57b26f app/src/main/java/com/zegoggles/smssync/mail/transport/MailTransport.java
+ok  d01ac664b88b0eee86022141b7987d602d714a28 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ M app/src/main/java/com/zegoggles/smssync/mail/transport/K9MailTransport.java
+ M app/src/main/java/com/zegoggles/smssync/mail/transport/MailTransport.java
+ M k9mail-vendored/NOTICE
+ M k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapFolder.java
+?? app/src/test/java/com/zegoggles/smssync/mail/transport/RefusedAppendTest.kt
+?? app/src/test/java/com/zegoggles/smssync/mail/transport/ScriptedImapServer.kt
+3	2	app/src/main/java/com/zegoggles/smssync/mail/transport/K9MailTransport.java
+11	11	app/src/main/java/com/zegoggles/smssync/mail/transport/MailTransport.java
+15	1	k9mail-vendored/NOTICE
+6	0	k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapFolder.java
+1073
+--- CR-021, conditions for Z-1 and Z-2
+k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapFolder.java:1197:                if (response.size() < 1 || !ImapResponseParser.equalsIgnoreCase(response.get(0), Responses.OK)) {
+grep-exit=0
+k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapFolder.java-1192-                        eolOut.flush();
+k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapFolder.java-1193-                    }
+k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapFolder.java-1194-                } while (response.getTag() == null);
+k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapFolder.java-1195-
+k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapFolder.java:1196:                // BUG-051 (see NOTICE): only a final OK says that the message is stored.
+k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapFolder.java-1197-                if (response.size() < 1 || !ImapResponseParser.equalsIgnoreCase(response.get(0), Responses.OK)) {
+k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapFolder.java-1198-                    throw new NegativeImapResponseException("Command: " + command + "; response: " + response,
+k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapFolder.java-1199-                            AlertResponse.getAlertText(response));
+k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapFolder.java-1200-                }
+k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapFolder.java-1201-
+k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapFolder.java-1202-                if (response.size() > 1) {
+k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapFolder.java-1203-                    /*
+k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapFolder.java-1204-                     * If the server supports UIDPLUS, then along with the APPEND response it
+k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapFolder.java-1205-                     * will return an APPENDUID response code, e.g.
+k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapFolder.java-1206-                     *
+k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapFolder.java-1207-                     * 11 OK [APPENDUID 2 238268] APPEND completed
+k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapFolder.java-1208-                     *
+k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapFolder.java-1209-                     * We can use the UID included in this response to update our records.
+k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapFolder.java-1210-                     */
+ok  passed 0.378 s refusedSms_leavesNoTrace_andTheNextBackupTakesIt
+ok  passed 0.224 s secondOfThreeSmsRefused_theFirstCounts_theOthersWaitForTheNextBackup
+ok  passed 0.064 s okWithAppendUid_isStored_withoutASearch
+ok  passed 0.075 s noInsteadOfTheGoAhead_isAFailedUpload_andTheTextIsNotSent
+ok  passed 0.062 s severalMessagesInOneCall_theSecondRefused_theCallFails
+ok  passed 0.167 s malformedReply_failsTheBackupAtOnce_andLeavesNoTrace
+ok  passed 0.086 s afterARefusal_theNextUploadUsesTheSameConnection
+ok  passed 0.089 s connectionClosedBeforeTheReply_isAnIoError
+ok  passed 0.184 s searchRefusedAfterTheOk_theUploadFails_andIsRepeated
+ok  passed 0.074 s untaggedLinesBeforeTheOk_decideNothing
+ok  passed 0.085 s okWithoutAppendUid_isStored_andTheMessageIsLookedUp
+ok  passed 0.087 s refusalThatNamesALogin_isStillAMailException
+ok  passed 0.104 s noAfterTheText_isAFailedUpload
+ok  passed 0.079 s refusalUnderAnotherTag_isAFailedUpload
+ok  passed 0.086 s badAfterTheText_isAFailedUpload
+class time 1.853 s
+RESULT run=FIXED cases=15 expected-failures=0 matches
+judge-exit=0

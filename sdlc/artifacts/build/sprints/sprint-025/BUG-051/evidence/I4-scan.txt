@@ -1,0 +1,4 @@
+The scan of the plan's I4 over implementation-log.md and evidence/ (1 = nothing found):
+scan-exit=1
+lines of the log that the same grep call form reads (control, word 'Rule 6'):
+1

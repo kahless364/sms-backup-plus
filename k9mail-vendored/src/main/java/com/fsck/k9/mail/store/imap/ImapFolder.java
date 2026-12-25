@@ -1193,6 +1193,12 @@ public class ImapFolder extends Folder<ImapMessage> {
                     }
                 } while (response.getTag() == null);
 
+                // BUG-051 (see NOTICE): only a final OK says that the message is stored.
+                if (response.size() < 1 || !ImapResponseParser.equalsIgnoreCase(response.get(0), Responses.OK)) {
+                    throw new NegativeImapResponseException("Command: " + command + "; response: " + response,
+                            AlertResponse.getAlertText(response));
+                }
+
                 if (response.size() > 1) {
                     /*
                      * If the server supports UIDPLUS, then along with the APPEND response it

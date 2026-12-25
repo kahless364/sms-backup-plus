@@ -1,0 +1,6 @@
+Gradle's daemons after the last run (gradlew --status, then --stop):
+No Gradle daemons are running.
+
+Only Daemons for the current Gradle version are displayed. For more on this, please refer to https://docs.gradle.org/9.9.2/userguide/gradle_daemon.html#sec:status in the Gradle documentation.
+No Gradle daemons are running.
+stop-exit=0

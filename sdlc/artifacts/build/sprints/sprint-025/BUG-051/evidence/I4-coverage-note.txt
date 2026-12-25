@@ -1,0 +1,34 @@
+Read from the JaCoCo XML report the end gate (I4) left; LINE counters, covered of all.
+package mail.transport, as reported: 314 of 357 (88.0%)
+  MailTransport.java 0 of 0
+  MailException.java 5 of 5
+  MailTransportConfig.java 7 of 7
+  TemporaryImapException.java 3 of 3
+  ScriptedImapServer.kt 70 of 70
+  XOAuth2FailedException.java 4 of 4
+  BackupFolderHandle.java 3 of 3
+  K9MailTransport.java 202 of 245
+  MailMessageHandle.java 4 of 4
+  MessageImportResult.java 13 of 13
+  FetchSpec.java 3 of 3
+package mail.transport, without ScriptedImapServer.kt: 244 of 287 (85.0%)
+source files of the report that exist only under app/src/test: 18, 837 lines
+  service/LateVisibleSmsFixtures.kt 222 of 243
+  service/BackupTurnFixtures.kt 116 of 120
+  mail/transport/ScriptedImapServer.kt 70 of 70
+  service/SmsBinaryColumnFixtures.kt 50 of 59
+  service/RestoreWorkerCheckpointTest.kt 45 of 54
+  service/SmsProviderFaults.kt 47 of 52
+  service/RetryCapFixtures.kt 29 of 31
+  service/LateVisibleSmsOverlapAndGuardsTest.kt 18 of 29
+  service/AutoBackupOffSwitchTest.kt 26 of 28
+  service/BackupWorkerForegroundTest.kt 25 of 25
+  service/BackupWorkerIntegrationTest.kt 12 of 25
+  preferences/InMemorySecretStore.java 24 of 24
+  service/RestoreWorkerIntegrationTest.kt 13 of 22
+  service/SmsRecordOverlapTest.kt 22 of 22
+  service/BackupWorkerWatermarkTest.kt 14 of 17
+  service/AutoBackupOffOrderTest.kt 11 of 11
+  service/WorkerLogs.kt 3 of 3
+  service/WorkManagerSchedulerRegularBootTest.kt 2 of 2
+exit=0

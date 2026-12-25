@@ -190,8 +190,9 @@ public class K9MailTransport implements MailTransport {
      *
      * <p>BUG-010 fix: returns {@code result.getMaxDate()} after a successful append so callers
      * can gate the watermark advance on the CONFIRMED return value rather than reading
-     * {@code result.getMaxDate()} independently. If the k-9 layer throws (or the append
-     * silently fails and we detect it), this method throws and never returns a date.
+     * {@code result.getMaxDate()} independently. The confirmation is the server's final OK to each
+     * message; on any other final reply the k-9 layer throws (BUG-051), and so does this method.
+     * The rule, the date's unit (MMS: seconds) and the limits: CNTR-MODERNIZATION-007 v3, Rule 6.
      */
     @Override
     public long appendMessages(BackupFolderHandle folder, ConversionResult result)

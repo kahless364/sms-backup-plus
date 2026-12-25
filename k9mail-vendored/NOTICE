@@ -20,7 +20,21 @@ minimal modifications were made to enable compilation under AGP 8 / AndroidX
       equivalents at identical versions (apache-mime4j 0.7.2, commons-io 2.4,
       jutf7 1.0.0, jzlib 1.0.7, support-annotations → androidx.annotation:1.7.1).
 
-No other source modifications were made.
+No other source modifications were made at the capture (U-027).
+
+Changes made since then, by SMS Backup+ (behavior changes unless noted):
+
+  BUG-051  ImapFolder.appendMessages: a final (tagged) reply to APPEND that is not
+           OK throws NegativeImapResponseException, as the commands read through
+           readStatusResponse do. Before, a message the server refused passed for a
+           stored one.
+  BUG-013  ImapStore.closePooledConnections: added, so that the app can force a
+           fresh login after creating a folder.
+  BUG-012, BUG-015, U-065, U-066
+           DefaultTrustedSocketFactory: server name indication, TLS 1.2 floor,
+           allow-list of cipher suites.
+  U-058    mime4j 0.8.x and commons-io adaptation, removal of the
+           org.apache.http.legacy library: listed in build.gradle.
 
 The original JitPack coordinate com.github.jberkel.k-9:k9mail-library:eaf689025e
 was an evictable bare-SHA artifact. The artifact was confirmed evicted (HTTP 404

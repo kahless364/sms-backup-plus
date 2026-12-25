@@ -1,0 +1,37 @@
+BUG-051 device check (plan section 9): a regression check only
+Date: 2026-12-24. Orchestrator. Virtual device Pixel_9_Pro, SDK level 36.
+Build installed: the end gate's debug APK of the uncommitted change, SHA-256
+91361f2712492174f4f3da0ad031394408f59ccd553e76d0d89b6c13dc3579fa (the six lines in the vendored ImapFolder included).
+
+Outcome: OBSERVED. An ordinary upload still counts with the fixed build.
+
+What this check is not: the defect itself (a server that refuses an upload) cannot be shown on a device without a server
+that refuses on purpose, and the owner's mail account is not brought to its limit for a test. That part rests on the unit
+tests with the scripted server (RefusedAppendTest).
+
+Storage: `df -h /data` showed 1.3G available (77 % in use), above the plan's 1 GB. `adb install -r`: "Success"; `sync`, 10 s.
+
+Step 2 (nothing left to back up): "Backup" tapped; the app's log: one run, type=MANUAL, "nothing to backup".
+  "Done"                              present once
+  "There were no items to backup."    present once
+
+Step 3 (one SMS, then "Backup"): one test SMS from 5550100 ("BUG-051 test"), "Backup" tapped four seconds later, read 20 s
+after the tap. Labels in the view hierarchy, by exact text:
+  "Done"                              present once
+  "Successfully backed up 1 item."    present once
+  "There were no items to backup."    absent
+  "Error"                             absent
+Log since the mark (mark=1, crash=0), fixed lines only:
+  BackupWorker.doWork: starting backup, type=MANUAL
+  BackupWorker: starting backup (1 messages)
+  BackupWorker: sending 1 SMS message(s) to server.
+  BackupWorker: backup complete, backedUp=1
+Counts: backedUp=1 lines 1; "backup complete" lines 1; "nothing to backup" lines 0; "BackupWorker: MailException" lines 0;
+"NegativeImapResponseException" lines 0.
+The automatic backup that the SMS queued ran about a minute later and logged "nothing to backup".
+
+So the owner's mail provider answered this upload with a final OK, and the new test let it through. No refusal was seen.
+
+State left behind: the app on the device is this build (made from the change before it was committed);
+its settings are unchanged (auto backup on, "3rd party integration" on); one test SMS more on the device and in the mail
+account. View dumps and raw logs deleted; none is in the repository. The device was flushed and shut down.
