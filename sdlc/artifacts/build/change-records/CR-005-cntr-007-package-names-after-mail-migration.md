@@ -27,7 +27,7 @@ updated_at: '2026-11-17T18:01:48.618Z'
 
 # CR-005: CNTR-MODERNIZATION-007 Rule 1, translation row and REQ-MODERNIZATION-019 AC-B3 must name both package roots after the mail migration (P-1)
 
-> **Note by the orchestrator, 2026-12-24 (ruling 192; decision appendix, Record 86).** CR-021 has taken version 3 of CNTR-MODERNIZATION-007. Read every 'v3' of this record, in inserted text too, as the next free version (4 today). Apply by the quoted text; the line numbers have moved.
+> **Note by the orchestrator, 2026-12-24 (ruling 192; decision appendix, Record 86).** CR-021 has taken version 3 of CNTR-MODERNIZATION-007. Read every 'v3' of this record, in inserted text too, as the next free version (4 on 2026-12-24; CR-023 took version 4 on 2026-12-25: read the contract's own "Current version" line when this record is applied). Apply by the quoted text; the line numbers have moved.
 
 ## Metadata
 

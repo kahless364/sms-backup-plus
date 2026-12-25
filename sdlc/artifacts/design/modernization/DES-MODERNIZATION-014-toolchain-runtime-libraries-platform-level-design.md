@@ -37,6 +37,7 @@ change_records:
   - CR-019
   - CR-020
   - CR-022
+  - CR-023
 type: ''
 id: DES-MODERNIZATION-014
 title: 'Toolchain, Runtime Libraries and Platform Level 37: One Sequenced Upgrade Plan (REQ-MODERNIZATION-015, -016, -017)'
@@ -76,6 +77,12 @@ updated_at: '2026-11-21T08:45:43.427Z'
 > Note added by CR-022 at the close of story U-085 (no decision of this design changes). The explanation of
 > condition (iv) in the stop rule of D14 also names an answer of the phone that ended early or could not be
 > read. The condition itself, the outcomes and the beginnings of the three log lines are the same.
+
+> Note added 2026-12-25 by CR-023 (no decision of this design changes). CNTR-MODERNIZATION-004 is at v7 (a
+> cancelled backup closes its mail transport, Rule 9, with the accepted limits stated there) and
+> CNTR-MODERNIZATION-007 at v4 (the operation `close()` and its Rule 7). Where story S4 relies on
+> CNTR-MODERNIZATION-004, the version that is current when S4 starts is meant: the work items before it in
+> the sprint are expected to change that contract again.
 
 ## Overview
 

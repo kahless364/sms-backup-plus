@@ -14,6 +14,7 @@ integration_contracts:
   - CNTR-MODERNIZATION-001
 change_records:
   - CR-021
+  - CR-023
 type: ''
 id: DES-MODERNIZATION-009
 title: ''
@@ -148,7 +149,8 @@ sites in `BackupTask`/`RestoreTask`/`ServiceBase`, not invented:
 | `appendMessages(BackupFolderHandle, ConversionResult)` | `folder.appendMessages(...)` (backup write path) | app-owned `ConversionResult` (already Preserved-Core); returns the confirmed highest message date (`long`); throws `MailException`, also when the server refuses a message, or `RequiresLoginException` (CNTR-MODERNIZATION-007 v3, Rule 6; CR-021) |
 | `getMessages(BackupFolderHandle, max, flagged, since)` | `BackupFolder.getMessages(...)` (`BackupImapStore.java:148`) | returns an app-owned message-handle list (restore read path), throws `MailException` |
 | `fetch(BackupFolderHandle, handles, profile)` | `fetch(msgs, fp, null)` (`RestoreTask`, `BackupImapStore.java:169`) | app-owned `FetchSpec` enum, throws `MailException` |
-| `closeFolders()` / `close()` | `store.closeFolders()` (`BackupTask.java:99`) | none |
+| `closeFolders()` | `store.closeFolders()` (`BackupTask.java:99`) | none |
+| `close()` | no legacy call: new with bug record BUG-049. Ends the transport's use of the network: every connection it has made is closed, also one that another thread uses, and none is opened afterwards. It can wait: the close of an encrypted connection does not return while another thread's write on it is blocked | none; does not throw; has a default that does nothing, which the k-9 adapter overrides (CNTR-MODERNIZATION-007 v4, Rule 7; CR-023). Not in the code until BUG-049 is done |
 
 **Boundary decision — message handles, not message bodies, cross the port.** The restore
 read path fetches messages whose *bodies* are then handed to the Preserved-Core converters

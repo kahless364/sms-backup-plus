@@ -1,6 +1,6 @@
 ---
 type: bug
-status: planned
+status: in-progress
 sprint: '025'
 artifact_type: bug
 severity: medium
@@ -9,9 +9,12 @@ complexity: medium
 parallel_eligible: true
 iteration: 1
 requirements: []
-design_docs: []
+design_docs:
+  - DES-MODERNIZATION-005
+  - DES-MODERNIZATION-009
 integration_contracts:
   - CNTR-MODERNIZATION-004
+  - CNTR-MODERNIZATION-007
 dependencies: []
 related_items:
   - U-086
@@ -22,7 +25,7 @@ id: BUG-049
 title: One hung network call stops all later backups until the app's process ends
 domain: build
 origin: code-review
-updated_at: '2026-12-24T20:31:04.790Z'
+updated_at: '2026-12-25T18:17:53.146Z'
 ---
 
 # BUG-049: One Hung Network Call Stops All Later Backups Until the App's Process Ends
@@ -75,7 +78,7 @@ At the commit that closes story U-086:
 - **AC-2:** A single server command cannot keep a run for longer than a stated total time, whatever the server sends meanwhile; shown by a test with a server double that trickles untagged responses.
 - **AC-3:** A run ended under AC-1 or AC-2 ends as a cancelled or failed run as today's rules say (story U-074's rule for a cancelled run; story U-081's retry cap): nothing counts as backed up that was not stored, and the watermark and the record stay right (stories U-082 and U-084).
 - **AC-4:** The next backup in line is served after the bound, shown in the same tests.
-- **AC-5:** The wording of limit 1 in story U-086's text and of the contract's accepted limit (CNTR-MODERNIZATION-004, Rule 9) is corrected by a change record to what the fix makes true.
+- **AC-5:** The wording of limit 1 in story U-086's text and of the contract's accepted limit (CNTR-MODERNIZATION-004, Rule 9) is corrected by a change record to what the fix makes true. The record is CR-023. Its first part is applied before the plan gates: it also adds the operation `close()` and a Rule 7 to CNTR-MODERNIZATION-007 (version 4) and corrects DES-MODERNIZATION-005 and DES-MODERNIZATION-009. Its close-out edits are applied when this record closes, under the conditions stated there.
 
 ### Integration Criteria (if fix modifies component boundaries)
 
@@ -143,6 +146,44 @@ A coroutine's cancellation is cooperative; the mail library is blocking code wit
 - **Connections are not closed at the end of a run.** `K9MailTransport` closes folders but not the store's pooled connections (`K9MailTransport.java:447-457`, `ImapStore.java:342-369`): up to two connections per attempt stay logged in until the server drops them; with the retries of a refused or failed run that is up to ten. Calling `closePooledConnections()` after `closeFolders()` is the reviewers' proposal. It belongs with this record's cure "close the connection when the run is cancelled".
 - **A connection lost during the search for a new message's id** leaves the folder with a closed connection; using it again would throw an unchecked exception (`ImapFolder.java:1285-1287`). The app does not reach this today; the follow-up of BUG-051 that goes on with other kinds after a refusal could.
 - **Since BUG-051 a refused upload throws and returns:** it never holds the one-backup lock, and the lock is free between retries (security review of BUG-051). The start state for this record is commit `2098f2e0`: `ImapFolder.appendMessages` has six lines more; 1073 tests.
+
+**Orchestrator note, 2026-12-25: the plan's scope concerns are ruled (ruling 208), before the change record and the plan gates.** The plan (`BUG-049/plan.md`, blob `8ae594d5…`) builds both parts of the Suggested Approach: the worker closes each mail transport it made, at the end of its work and at once when its job is cancelled (a new operation `close()` at the port; `ImapStore.abortConnections()` in the vendored library), and the server's answer to one command has a limit of 300 s counted from the last byte the app sent.
+
+**Ruling 208 (orchestrator), each as the plan recommends:**
+- **SC-1 (a):** both parts are built, with 123 added lines in two files of the vendored library, listed in its `NOTICE` (IC-1). The close cannot be built from outside the library, and the limit has one place in it.
+- **SC-2 (a):** a write that the server does not take keeps no limit of its own. It is a stated limit of this fix (the corrected contract says so) and gets a low bug record at the close. After the fix such a write ends when the run is cancelled; AC-2 is met for what the server sends, and the record of the fix says that it is not met for a write.
+- **SC-3 (a):** 300 s, for a backup and a restore alike (the limit lives in the shared library). The owner is told: a difference shows only if an answer takes more than five minutes; then the run ends, is tried again as a failed run is, and shows "Error" after the retries instead of waiting.
+- **SC-4 (a):** `close()` is a new operation of the port with a default that does nothing (CNTR-MODERNIZATION-007 to version 4, by the change record).
+- **SC-5 (a):** a `MailException` in a backup whose job is cancelled ends the run as a cancellation: story U-074's rule ("the state of the job decides") applied to the one typed exception that a cancel now causes. By the change record (CNTR-MODERNIZATION-004, Error Handling).
+- **SC-6 (a):** a restore gets the answer limit through the library but no close at a cancel or at its end: nobody waits behind a restore. A low bug record at the close.
+- **SC-7:** the neighbours of the notes above: (a) a failed size calculation that announces 0 bytes: a low bug record at the close; (b) pooled connections are closed at the end of a run: **built here; story U-088's start condition 5 is answered yes;** (c) a connection lost during the search for a new message's id: handed to U-088; (d) checked true.
+- **SC-8 (a):** a cancel during a TCP connect waits out the rest of the connect's 30 s; the cheaper cure goes into the record of SC-2.
+- **SC-9:** calls outside the mail library (token refresh, calendar, contacts, the phone's providers) keep the turn while they block; the corrected Rule 9 keeps this as the accepted limit.
+
+None of these is the product owner's to decide: no screen, text or setting changes, and the figure of SC-3 replaces a wait without end. The owner is told of SC-2 and SC-3.
+
+**Orchestrator note, 2026-12-25, later: rulings 209 and 210, after the change record CR-023 was drafted and the plan was amended (Amendment A1, plan blob `34fe27a2…`).** The analyst who wrote CR-023 found three statements of the plan that said more than was shown; the planner then ran them on loopback (the JDK's TLS and Conscrypt's desktop build; nothing on Android, nothing through the app) and confirmed all three, and found a fourth that goes against ruling 208's own words.
+
+**Ruling 209 (orchestrator):**
+1. **The answer limit of 300 s does not bound a read that is under way on an encrypted connection** (the app's default): one read of the stream lasts until a whole TLS record has arrived, and bytes that arrive one at a time keep it (run: a read with a time-out of 1 s stayed blocked for about 20 s). It is a stated known gap of the limit. AC-2 is reported as met for a server that sends whole responses, on a connection of any kind, and not "whatever the server sends". "420 s" holds for an unencrypted connection only.
+2. **A server that repeats its request to go on** makes the library send the message's text again, and each write starts the 300 s anew (run: twenty repeats, twenty sends, a normal return). A stated known gap; only the server can do it; `ImapFolder.java` stays untouched.
+3. **A restore at the limit:** if the limit ends the check of the settings, the opening of the folder or the list of messages, the restore is tried again and then fails. If it ends the body of one message, that message is not restored, **every later message of the same folder fails at once** (the library has closed the folder and nothing reopens it), messages of the other kind go on, and the restore ends as a success with a smaller count (traced; the library's part run). Stated in the contract; a restore is not changed by this item (ruling 208, SC-6, stands). **This corrects the words of ruling 208, SC-3,** which said that such a restore "ends, is tried again … and shows Error".
+4. The bound of 5 s, the two of three catch sites, the host-name lookup and the adapter's pause of up to 8 s: as the change record words them.
+
+**Ruling 210 (orchestrator), on the plan's new scope concern SC-10: (a).** **A cancel does not end a write that is blocked on an encrypted connection** (run on both TLS implementations: the close itself had not returned after 5 s; a blocked read and a handshake in flight ended in 1 to 5 ms). The library holds only the TLS socket, and its close waits for the writer. So AC-1 is met for a thread that waits in a read or a TLS handshake, and **not** for a blocked write on an encrypted connection: there "Stop" and Android's stop of a job still leave the turn taken until the write ends by itself (for a plain network fault when the operating system gives up on the connection; with a peer that keeps the connection alive without reading, not before the process ends), as before this fix. It is a stated limit of Rule 9 and Rule 7. **This corrects ruling 208, SC-2,** which said that such a write "ends when the run is cancelled". The cure (connect a plain socket first, lay TLS over it, and close the plain socket at a cancel) changes how every encrypted connection of the app is made and has no test in the app without an encrypted scripted server; it is not built here and goes into the bug record of the close for a watchdog, which must close the plain socket under the TLS layer (this corrects ruling 209 (1) as first sent to the planner). The owner is told, and can ask for the cure in this item instead; that would be a second amendment of the plan before the build.
+
+**Orchestrator note, 2026-12-25, third: ruling 211, after the first review pass of CR-023 (FAIL on three Blockers, all in words; the mechanics of the record hold).**
+
+**Ruling 211 (orchestrator):**
+1. **Ruling 209 (3) said too much in one point.** After the limit has ended the body of one message in a restore, every later message of the same folder fails as well, but "at once" only while the server still answers: each later message first asks the folder whether it is open, which sends a `NOOP` on a pooled connection or opens a new one. With a server that has stopped answering, each later message waits again for its own time limit before it fails. Read by the reviewer in the library, run by nobody. The contract says exactly this; the bug record for a restore (ruling 208, SC-6) takes it.
+2. **The reviewer's Blockers B-1 and B-3 and its nine Shoulds are taken as written:** the reason why an interrupted append is not a confirmed one (the `OK` may have been read when the search for the new message's id fails; the duty and the outcome stand); story U-086's limit 1 also names the host-name lookup and the adapter's pause; "has used" instead of "has created"; "of that transport"; the typed catches that keep their mapping in a cancelled backup (`XOAuth2FailedException`, a failed token refresh); the close at the end of a run as an accepted limit; the owner's remedy (force-stop) stated wherever a limit ends only with the process; the TLS handshake has no limit of its own, and a compressed connection is outside the 420 s; the evidence named exactly (encrypted from the start, not STARTTLS; one kind of Conscrypt socket; the second-pass test uses doubles; the tests set 0.5 s and 3 s, the default of 300 s is read).
+3. The author's four remarks on rulings 209 and 210 and on the amended plan, with the reviewer's additions, go to the planner as a second text amendment.
+
+**Orchestrator note, 2026-12-25, fourth: ruling 212, after the second review pass of CR-023 (PASS; no Blocker stands; five further Shoulds and five Coulds).**
+
+**Ruling 212 (orchestrator):** (1) The reviewer's Shoulds 22 to 25 and Coulds 27 to 31 are taken by the record's author in a last round of words. (2) **Should 26: the javadoc the plan writes for the port's new operation (its edit E-13) and the comment of the helper (E-17) are corrected before the plan gates, by a second amendment of the plan,** so that they say what Rule 7 of CNTR-MODERNIZATION-007 says: which calls a close ends (a read or a TLS handshake, or a write on an unencrypted connection; not a write blocked on an encrypted one) and which transports are closed (each one the run has used). New code does not go in with a comment that the approved contract contradicts. The plan's blobs for these files, and the injected states made from them, are computed again. (3) The author's four remarks and the reviewer's additions to them are taken into the same amendment.
+
+**Orchestrator note, 2026-12-25, fifth: the plan has Amendment A2 (blob `016bfb58…`; tool `35939554…`).** Fifteen comments of the planned code and of the test class now say what Rule 7 of CNTR-MODERNIZATION-007 and Rule 9 of CNTR-MODERNIZATION-004 say; no statement of code changed; 7 tests, 13 injections and 3 run again, 20 Gradle runs, as before. **The figure in ruling 208 (SC-1) is now 136 added lines in the vendored library, not 123:** thirteen more lines of comment.
 
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
