@@ -107,13 +107,13 @@ class RestoreWorkerIntegrationTest {
     }
 
     // =========================================================================
-    // INV-3 backoff cap — doWork early-exit branch
+    // INV-3 backoff cap in doWork (applied where a run asks for a retry, U-081)
     // =========================================================================
 
     /**
      * INV-3: At attempt 4 (effective delay 480s > 300s cap), [RestoreWorker.doWork]
-     * returns [Result.failure] with reason "backoff_cap_exceeded" before calling any
-     * transport methods.
+     * returns [Result.failure] with reason "backoff_cap_exceeded" instead of the retry the
+     * run asked for.
      */
     @Test
     fun doWork_backoffCapExceeded_returnsFailureWithReason() {

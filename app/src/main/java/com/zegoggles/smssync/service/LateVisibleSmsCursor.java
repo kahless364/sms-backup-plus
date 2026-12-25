@@ -11,7 +11,8 @@ import java.util.List;
 /**
  * U-070 (REQ-MODERNIZATION-020): the SMS rows of one backup run as one cursor: the accepted
  * rows of the look-back (window) query first, then the accepted rows of the forward query,
- * each group in the provider's ascending date order. Only positions are mapped; every value
+ * each group in the order the fetch has chosen: normally the provider's date order; beside a
+ * raise of the watermark the forward group has two parts. Only positions are mapped; every value
  * is read from the provider's own cursor (through a MergeCursor), so a row converts exactly as
  * it does when it comes from the forward query alone. AbstractCursor, not CursorWrapper:
  * Robolectric replaces CursorWrapper with a shadow, so a CursorWrapper subclass would be tested

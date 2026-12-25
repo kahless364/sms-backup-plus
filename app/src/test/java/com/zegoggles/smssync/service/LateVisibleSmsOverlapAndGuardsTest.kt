@@ -25,11 +25,13 @@ import java.util.concurrent.TimeUnit
 
 /**
  * U-070, additions asked for by its code review. M-2: overlapping runs lose no message and upload
- * each at most twice, and the record's lock keeps every entry. L-3: the widened row limit, a
+ * each once, and the record's lock keeps every entry. L-3: the widened row limit, a
  * rejected row above the watermark, and equal dates split by the per-run limit.
  *
- * The two overlap tests run one fixed interleaving each, on one thread, through the hooks of the
- * provider double and the recording transport. They do not explore other interleavings.
+ * The two overlap tests run fixed interleavings, through the hooks of the provider double and the
+ * recording transport, and do not explore others. In the first the busy backup has a thread of its
+ * own, because the second one waits for it (U-086); in the second the restore runs inside the
+ * backup, on the same thread.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [29])
@@ -63,11 +65,6 @@ class LateVisibleSmsOverlapAndGuardsTest {
         }
     }
 
-    private fun assertEachUploadedOnceOrTwice(rows: Collection<Long>, uploads: List<Long>) {
-        val counts = uploads.groupingBy { it }.eachCount()
-        rows.forEach { assertWithMessage("uploads of row $it (all uploads: $uploads)").that(counts[it] ?: 0).isIn(1..2) }
-    }
-
     private fun smsValues(date: Long, address: String, body: String) = ContentValues().apply {
         put("date", date); put("address", address); put("body", body); put("type", INBOX); put("read", 1)
     }
@@ -93,7 +90,7 @@ class LateVisibleSmsOverlapAndGuardsTest {
      * uploads nothing.
      */
     @Test
-    fun overlap_secondBackupInsideTheFirst_noRowLost_atMostTwice_thirdRunUploadsNothing() {
+    fun overlap_secondBackupWaitsForTheFirst_everyRowUploadedOnce_thirdRunUploadsNothing() {
         establishWatermarkAtD()
         TurnBench(h).use { bench ->
             val rowsA = listOf(
@@ -153,12 +150,12 @@ class LateVisibleSmsOverlapAndGuardsTest {
      * A restore runs at the start of the backup's forward query, after its window query returned.
      * The first restored row raises the watermark by three hours; the write-ahead entry of the
      * second prunes the record against it, so the entry of "backed up before" (4 h below the old
-     * watermark) goes. Every phone row is uploaded, also the late one that the raise left more
-     * than W below the watermark; no row is uploaded more than twice over all runs (the one whose
-     * entry was pruned may be: accepted limitation); no restored row is uploaded.
+     * watermark) goes. Every phone row is uploaded once over all runs: also the late one that the
+     * raise left more than W below the watermark, and also the one whose entry was pruned, because
+     * the backup knows the record of its start (U-084). No restored row is uploaded.
      */
     @Test
-    fun overlap_restoreRaisesTheWatermarkAndPrunesInsideABackup_noRowLost_atMostOneDuplicate() {
+    fun overlap_restoreRaisesTheWatermarkAndPrunesInsideABackup_everyRowUploadedOnce() {
         val backedUp = listOf(
             h.sms.add(D - 4 * HOUR, "+15550100001", "backed up before"),
             h.sms.add(D, "+15550100009", "watermark row")
@@ -184,8 +181,7 @@ class LateVisibleSmsOverlapAndGuardsTest {
         assertWithMessage("the restore ran inside the backup").that(h.sms.rows).hasSize(phoneRows.size + 2)
         uploads += ids(h.backupRecording())
 
-        assertEachUploadedOnceOrTwice(phoneRows, uploads)
-        assertWithMessage("uploads of restored rows").that(uploads - phoneRows.toSet()).isEmpty()
+        assertWithMessage("uploads of all runs").that(uploads).containsExactlyElementsIn(phoneRows)
         assertThat(h.watermark()).isEqualTo(D + 3 * HOUR)
         assertThat(h.backupRecording().appended).isEmpty()
     }
@@ -208,6 +204,8 @@ class LateVisibleSmsOverlapAndGuardsTest {
         val backupPreferences = Preferences(h.context, shared).dataTypePreferences
         val restorePreferences = Preferences(h.context, shared).dataTypePreferences
         assertThat(backupPreferences).isNotSameInstanceAs(restorePreferences)
+        // The write of the first watermark makes the record forget rows on purpose (U-085); this is a later one.
+        backupPreferences.setMaxSyncedDate(DataType.SMS, D - 1)
 
         val ready = CountDownLatch(2)
         val go = CountDownLatch(1)

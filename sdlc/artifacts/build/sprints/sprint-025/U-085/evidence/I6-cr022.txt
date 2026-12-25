@@ -1,0 +1,24 @@
+--- return getFirstRunSmsItems(record, group, max);
+app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java:69:                    if (!record.isEmpty()) return getFirstRunSmsItems(record, group, max);
+lines=1
+--- record.removeIf(entry -> SmsBackupWindow.dateOf(entry) >= watermark);
+app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java:197:                record.removeIf(entry -> SmsBackupWindow.dateOf(entry) >= watermark);
+lines=1
+--- failIfEndedEarly(
+app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java:172:            failIfEndedEarly(window, read, "window query");
+app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java:217:    private static void failIfEndedEarly(@NonNull Cursor cursor, int read, @NonNull String query)
+app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java:267:        failIfEndedEarly(window, read, "window query");
+app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java:334:                failIfEndedEarly(cursor, 0, "newest-date query");
+app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java:357:            failIfEndedEarly(cursor, read, "seed query");
+lines=5
+--- preferences.getMaxSyncedDate(DataType.SMS) <= watermark
+app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java:143:                        && preferences.getMaxSyncedDate(DataType.SMS) <= watermark;
+lines=1
+--- markFirstRunDone()
+app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java:330:    public boolean markFirstRunDone() {
+app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt:310:                preferences.dataTypePreferences.markFirstRunDone()
+lines=2
+app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java-196-            if (stored <= 0 && watermark > 0) {
+app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java:197:                record.removeIf(entry -> SmsBackupWindow.dateOf(entry) >= watermark);
+requirement 9ce4c75c49ff1dde586e74cb7a6b5399ba57b5bd
+design 1e6068184aa10823f23c2944c66876104bd8acb0

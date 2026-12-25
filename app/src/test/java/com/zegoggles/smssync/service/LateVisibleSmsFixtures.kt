@@ -32,6 +32,7 @@ import com.zegoggles.smssync.preferences.AuthPreferences
 import com.zegoggles.smssync.preferences.DataTypePreferences
 import com.zegoggles.smssync.preferences.Preferences
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeoutOrNull
 import org.robolectric.shadows.ShadowContentResolver
 import java.util.Date
 import java.util.concurrent.Executors
@@ -426,6 +427,10 @@ internal class LateSmsHarness(val context: Context) {
     /**
      * One backup through doWork (tag MANUAL, or SKIP when [skip]). [sharedPreferences] replaces
      * the worker's preferences object; [engine] may replace its WorkerEngineFactory.
+     *
+     * U-085: the run has the limit of [bounded]. A backup that waits for a turn nobody gives back is
+     * suspended; without a limit it would hold the whole test run and name no test. The limit ends a run
+     * only where it suspends, not inside a call that blocks its thread.
      */
     fun backup(transport: MailTransport, skip: Boolean = false, sharedPreferences: SharedPreferences? = null,
                engine: ((WorkerEngineFactory) -> WorkerEngineFactory)? = null): ListenableWorker.Result {
@@ -444,7 +449,10 @@ internal class LateSmsHarness(val context: Context) {
             .setWorkerFactory(factory)
             .setTags(listOf(if (skip) BackupType.SKIP.name else BackupType.MANUAL.name))
             .build() as BackupWorker
-        return runBlocking { worker.doWork() }
+        return runBlocking {
+            withTimeoutOrNull(6 * TURN_LIMIT_MS) { worker.doWork() }
+                ?: throw AssertionError("the backup has not ended within ${6 * TURN_LIMIT_MS} ms: does an earlier one still have the turn?")
+        }
     }
 
     /** One backup with a fresh recording transport; returns the transport. */

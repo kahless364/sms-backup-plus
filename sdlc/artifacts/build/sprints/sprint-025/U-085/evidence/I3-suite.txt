@@ -1,0 +1,266 @@
+ok  b42f4cd35e194628c1ea9ca8a880f5f401a49d94 app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java
+ok  9be136c0c556821557ad4840eaebd0c50c51271b app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
+ok  d01ac664b88b0eee86022141b7987d602d714a28 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  f5b9c5e5c2a7f12dc30c51dba15560a86c653d09 app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt
+ok  f8e920a6f76251ee70e5b35f19e018646b667ecb app/src/main/java/com/zegoggles/smssync/service/LateVisibleSmsCursor.java
+ok  6b0d64cd7e4ff4b670fad8a9edec6ca8337c4202 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt
+ok  9874c71d98f17acc61870620c0e4c182b20716c8 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsOverlapAndGuardsTest.kt
+ok  2572525b3fc857d792a8cf8c6d1ad3a8042e4fd5 app/src/test/java/com/zegoggles/smssync/service/BackupWorkerIntegrationTest.kt
+ok  6d210473059a66f8909b6a3500c831c5b8507a9b app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerIntegrationTest.kt
+ok  0458602b33f1ff87195db24a2852bd9a969fb110 app/src/main/java/com/zegoggles/smssync/mail/MessageConverter.java
+ok  0e892529f97c43bb685e2ce7cbae4dd2377151d4 app/src/main/java/com/zegoggles/smssync/service/BackupTurn.kt
+ok  4ab8cc23f215816ea5fdf24b57f560fc0eee23ab app/src/main/java/com/zegoggles/smssync/service/BulkFetcher.java
+ok  682c78fa651ff79f48e03acdfc6366d11a08dc58 app/src/main/java/com/zegoggles/smssync/service/BackupQueryBuilder.java
+ok  2f467770ce18e4e91075f8a00135aa7aa6b1859e app/src/main/java/com/zegoggles/smssync/service/BackupCursors.java
+ok  5b2679bfc4ee671d630a796b3e8ee6bbc5e0d6ea app/src/main/java/com/zegoggles/smssync/preferences/SmsBackupWindow.java
+ok  3f71b4b9c48e03c7ce97647f48557268d09bbde1 app/src/main/java/com/zegoggles/smssync/preferences/Preferences.java
+ok  b46ffae48715df1666ee3fa08cd7a73bafe5aa18 app/src/test/java/com/zegoggles/smssync/service/BackupTurnFixtures.kt
+ok  81bc44588cce30dc3fe4b0ac58f65f65324d132c app/src/test/java/com/zegoggles/smssync/service/SmsProviderFaults.kt
+ok  279b0258ca455247bfe0f142a60abb6d34aa7749 app/src/test/java/com/zegoggles/smssync/service/SmsProviderFaultsTest.kt
+ok  0441b8f47735d0323819d5504be2720f80e2e7dc app/src/test/java/com/zegoggles/smssync/service/SmsRecordOverlapTest.kt
+ok  f2307dc25be64cb8f7b52a55ca1e6d5c4cb671b0 app/src/test/java/com/zegoggles/smssync/service/UpgradeSeedLockTest.kt
+ok  a9c0c6285883d30a8ae4c8f24753bf7dea496225 app/src/test/java/com/zegoggles/smssync/service/SmsBinaryColumnFixtures.kt
+ok  cfe7f9334f148ae34557ab8b8ca6b14c562fc836 app/src/test/java/com/zegoggles/smssync/service/WorkerLogs.kt
+ok  51661f0736541122e2079044fbf4e5e083580d75 app/src/test/java/com/zegoggles/smssync/service/ShortReadTestFixtures.kt
+ok  5f9f08d437fa86edf8469f288d330b26ba82d9e6 app/src/test/java/com/zegoggles/smssync/service/SmsShortReadTest.kt
+ok  cff0ae157adc9a595aeeee232fed4aa67166c2f7 app/src/test/java/com/zegoggles/smssync/service/SmsFirstRunTest.kt
+ok  df9e371843db2b82bb60b090c77cd11587628bdb app/src/test/java/com/zegoggles/smssync/service/SmsSelectionGapsTest.kt
+ok  32be322a5859d712073e86a1e61dae57e06b41b0 app/src/test/java/com/zegoggles/smssync/service/SmsBinaryConverterTest.kt
+ok  e8e8585eb355dd40b767cd14ccbc59b6f63173c5 app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java
+ok  4547002f2df19af6a8ab1ee5d69872e46feeb99e app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
+ok  2d479c4dfea36440e6fa84eff57e4faa7d973400 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  b5b89f3789c4f2fb08d4bf072045d66cb4dc213e app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt
+ok  5b4af203828db7b59e7cddb5a92a10298395525d app/src/main/java/com/zegoggles/smssync/service/LateVisibleSmsCursor.java
+ok  6b0d64cd7e4ff4b670fad8a9edec6ca8337c4202 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt
+ok  9874c71d98f17acc61870620c0e4c182b20716c8 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsOverlapAndGuardsTest.kt
+ok  1775252fb3752309533e94a7eb52b8dca22ae602 app/src/test/java/com/zegoggles/smssync/service/BackupWorkerIntegrationTest.kt
+ok  5309c92cd8e615ac9b88f4f383e69ee1abc1aabb app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerIntegrationTest.kt
+ok  0458602b33f1ff87195db24a2852bd9a969fb110 app/src/main/java/com/zegoggles/smssync/mail/MessageConverter.java
+ok  0e892529f97c43bb685e2ce7cbae4dd2377151d4 app/src/main/java/com/zegoggles/smssync/service/BackupTurn.kt
+ok  4ab8cc23f215816ea5fdf24b57f560fc0eee23ab app/src/main/java/com/zegoggles/smssync/service/BulkFetcher.java
+ok  682c78fa651ff79f48e03acdfc6366d11a08dc58 app/src/main/java/com/zegoggles/smssync/service/BackupQueryBuilder.java
+ok  2f467770ce18e4e91075f8a00135aa7aa6b1859e app/src/main/java/com/zegoggles/smssync/service/BackupCursors.java
+ok  5b2679bfc4ee671d630a796b3e8ee6bbc5e0d6ea app/src/main/java/com/zegoggles/smssync/preferences/SmsBackupWindow.java
+ok  3f71b4b9c48e03c7ce97647f48557268d09bbde1 app/src/main/java/com/zegoggles/smssync/preferences/Preferences.java
+ok  b46ffae48715df1666ee3fa08cd7a73bafe5aa18 app/src/test/java/com/zegoggles/smssync/service/BackupTurnFixtures.kt
+ok  81bc44588cce30dc3fe4b0ac58f65f65324d132c app/src/test/java/com/zegoggles/smssync/service/SmsProviderFaults.kt
+ok  279b0258ca455247bfe0f142a60abb6d34aa7749 app/src/test/java/com/zegoggles/smssync/service/SmsProviderFaultsTest.kt
+ok  0441b8f47735d0323819d5504be2720f80e2e7dc app/src/test/java/com/zegoggles/smssync/service/SmsRecordOverlapTest.kt
+ok  f2307dc25be64cb8f7b52a55ca1e6d5c4cb671b0 app/src/test/java/com/zegoggles/smssync/service/UpgradeSeedLockTest.kt
+ok  a9c0c6285883d30a8ae4c8f24753bf7dea496225 app/src/test/java/com/zegoggles/smssync/service/SmsBinaryColumnFixtures.kt
+ok  cfe7f9334f148ae34557ab8b8ca6b14c562fc836 app/src/test/java/com/zegoggles/smssync/service/WorkerLogs.kt
+ok  51661f0736541122e2079044fbf4e5e083580d75 app/src/test/java/com/zegoggles/smssync/service/ShortReadTestFixtures.kt
+ok  5f9f08d437fa86edf8469f288d330b26ba82d9e6 app/src/test/java/com/zegoggles/smssync/service/SmsShortReadTest.kt
+ok  cff0ae157adc9a595aeeee232fed4aa67166c2f7 app/src/test/java/com/zegoggles/smssync/service/SmsFirstRunTest.kt
+ok  df9e371843db2b82bb60b090c77cd11587628bdb app/src/test/java/com/zegoggles/smssync/service/SmsSelectionGapsTest.kt
+ok  32be322a5859d712073e86a1e61dae57e06b41b0 app/src/test/java/com/zegoggles/smssync/service/SmsBinaryConverterTest.kt
+apply-exit=0
+warning: in the working copy of 'app/src/main/java/com/zegoggles/smssync/service/LateVisibleSmsCursor.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsOverlapAndGuardsTest.kt', LF will be replaced by CRLF the next time Git touches it
+31	4	app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
+119	35	app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java
+3	5	app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+2	1	app/src/main/java/com/zegoggles/smssync/service/LateVisibleSmsCursor.java
+1	1	app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt
+1	1	app/src/test/java/com/zegoggles/smssync/service/BackupWorkerIntegrationTest.kt
+9	1	app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt
+13	15	app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsOverlapAndGuardsTest.kt
+3	3	app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerIntegrationTest.kt
+BUILD SUCCESSFUL in 2m 9s
+exit=0
+refusal=none
+files=112 tests=1106 failures=0 errors=0 skipped=2
+  com.zegoggles.smssync.AppSettingsEventTest tests=4 failures=0 errors=0 skipped=0 10.106 s
+  com.zegoggles.smssync.AppTest tests=3 failures=0 errors=0 skipped=1 7.432 s
+  com.zegoggles.smssync.NetworkSecurityConfigTest tests=3 failures=0 errors=0 skipped=0 0.302 s
+  com.zegoggles.smssync.activity.FinishedRunScreenTest tests=9 failures=0 errors=0 skipped=0 16.932 s
+  com.zegoggles.smssync.activity.MainActivityRestoreTest tests=5 failures=0 errors=0 skipped=0 1.216 s
+  com.zegoggles.smssync.activity.MainViewModelTest tests=10 failures=0 errors=0 skipped=0 3.587 s
+  com.zegoggles.smssync.activity.PreferenceTitlesTest tests=2 failures=0 errors=0 skipped=0 7.476 s
+  com.zegoggles.smssync.activity.StatusPreferenceFlowHelperTest tests=4 failures=0 errors=0 skipped=0 0.512 s
+  com.zegoggles.smssync.activity.StatusPreferenceTest tests=12 failures=0 errors=0 skipped=0 1.575 s
+  com.zegoggles.smssync.activity.WaitingBackupScreenTest tests=2 failures=0 errors=0 skipped=0 3.743 s
+  com.zegoggles.smssync.activity.fragments.AdvancedSettingsServerTest tests=24 failures=0 errors=0 skipped=0 3.03 s
+  com.zegoggles.smssync.activity.fragments.EnrollmentDialogThemeTest tests=3 failures=0 errors=0 skipped=0 2.84 s
+  com.zegoggles.smssync.auth.GDataContactsAdapterTest tests=8 failures=0 errors=0 skipped=0 1.323 s
+  com.zegoggles.smssync.auth.OAuth2ClientTest tests=15 failures=0 errors=0 skipped=0 2.273 s
+  com.zegoggles.smssync.auth.OAuth2TokenTest tests=7 failures=0 errors=0 skipped=0 0.567 s
+  com.zegoggles.smssync.auth.PeopleApiContactsAdapterTest tests=12 failures=0 errors=0 skipped=0 1.847 s
+  com.zegoggles.smssync.auth.TokenRefresherTest tests=12 failures=0 errors=0 skipped=0 2.513 s
+  com.zegoggles.smssync.calendar.CalendarAccessorPost40Test tests=4 failures=0 errors=0 skipped=0 0.907 s
+  com.zegoggles.smssync.compat.SmsReceiverTest tests=5 failures=0 errors=0 skipped=0 4.23 s
+  com.zegoggles.smssync.contacts.ContactAccessorTest tests=4 failures=0 errors=0 skipped=0 0.967 s
+  com.zegoggles.smssync.contacts.ContactGroupsTest tests=2 failures=0 errors=0 skipped=0 0.223 s
+  com.zegoggles.smssync.di.EventModuleSingleInstanceTest tests=4 failures=0 errors=0 skipped=0 0.332 s
+  com.zegoggles.smssync.mail.AttachmentTest tests=1 failures=0 errors=0 skipped=0 0.19 s
+  com.zegoggles.smssync.mail.BackupImapStoreTest tests=11 failures=0 errors=0 skipped=0 1.324 s
+  com.zegoggles.smssync.mail.BackupStoreConfigTest tests=14 failures=0 errors=0 skipped=0 1.198 s
+  com.zegoggles.smssync.mail.CallFormatterTest tests=12 failures=0 errors=0 skipped=0 1.344 s
+  com.zegoggles.smssync.mail.ConversionResultTest tests=5 failures=0 errors=0 skipped=0 4.833 s
+  com.zegoggles.smssync.mail.HeaderGeneratorTest tests=5 failures=0 errors=0 skipped=0 0.57 s
+  com.zegoggles.smssync.mail.MessageConverterTest tests=9 failures=0 errors=0 skipped=0 2.505 s
+  com.zegoggles.smssync.mail.MessageGeneratorTest tests=17 failures=0 errors=0 skipped=0 2.532 s
+  com.zegoggles.smssync.mail.PersonLookupTest tests=5 failures=0 errors=0 skipped=0 1.341 s
+  com.zegoggles.smssync.mail.PersonRecordTest tests=22 failures=0 errors=0 skipped=0 2.188 s
+  com.zegoggles.smssync.mail.PinnedCertStoreTest tests=10 failures=0 errors=0 skipped=0 1.997 s
+  com.zegoggles.smssync.mail.PinnedCertificateSocketFactoryCreateSocketTest tests=15 failures=0 errors=0 skipped=0 1.696 s
+  com.zegoggles.smssync.mail.PinnedCertificateSocketFactoryExpiryTest tests=1 failures=0 errors=0 skipped=0 0.308 s
+  com.zegoggles.smssync.mail.PinnedCertificateSocketFactoryTest tests=8 failures=0 errors=0 skipped=0 0.925 s
+  com.zegoggles.smssync.mail.ssl.DefaultTrustedSocketFactoryHandshakeTest tests=19 failures=0 errors=0 skipped=0 2.523 s
+  com.zegoggles.smssync.mail.ssl.DefaultTrustedSocketFactoryHardeningTest tests=14 failures=0 errors=0 skipped=0 1.68 s
+  com.zegoggles.smssync.mail.ssl.DefaultTrustedSocketFactoryJdkProviderTest tests=11 failures=0 errors=0 skipped=0 4.889 s
+  com.zegoggles.smssync.mail.ssl.DefaultTrustedSocketFactorySniTest tests=14 failures=0 errors=0 skipped=0 1.756 s
+  com.zegoggles.smssync.mail.transport.BackupImapStoreDelegateIntegrationTest tests=9 failures=0 errors=0 skipped=0 1.706 s
+  com.zegoggles.smssync.mail.transport.K9MailTransportCreateOpenTest tests=23 failures=0 errors=0 skipped=0 2.609 s
+  com.zegoggles.smssync.mail.transport.K9MailTransportHandleResolutionTest tests=4 failures=0 errors=0 skipped=0 0.731 s
+  com.zegoggles.smssync.mail.transport.K9MailTransportPortMethodsTest tests=13 failures=0 errors=0 skipped=0 1.496 s
+  com.zegoggles.smssync.mail.transport.K9MailTransportTest tests=44 failures=0 errors=0 skipped=0 5.035 s
+  com.zegoggles.smssync.mail.transport.K9MailTransportTranslationTest tests=10 failures=0 errors=0 skipped=0 1.392 s
+  com.zegoggles.smssync.mail.transport.MailExceptionTest tests=12 failures=0 errors=0 skipped=0 1.489 s
+  com.zegoggles.smssync.mail.transport.MessageImportResultTest tests=11 failures=0 errors=0 skipped=0 0.822 s
+  com.zegoggles.smssync.mail.transport.RefusedAppendTest tests=15 failures=0 errors=0 skipped=0 2.198 s
+  com.zegoggles.smssync.preferences.AuthPreferencesTest tests=46 failures=0 errors=0 skipped=1 6.427 s
+  com.zegoggles.smssync.preferences.CredentialMigrationGateTest tests=7 failures=0 errors=0 skipped=0 0.814 s
+  com.zegoggles.smssync.preferences.EncryptedPrefsSchemeRegressionTest tests=5 failures=0 errors=0 skipped=0 0.735 s
+  com.zegoggles.smssync.preferences.EncryptedPrefsSecretStoreDegradedTest tests=4 failures=0 errors=0 skipped=0 1.481 s
+  com.zegoggles.smssync.preferences.EncryptionDegradedGateTest tests=13 failures=0 errors=0 skipped=0 1.235 s
+  com.zegoggles.smssync.preferences.InMemorySecretStoreTest tests=8 failures=0 errors=0 skipped=0 0.002 s
+  com.zegoggles.smssync.preferences.PreferencesTest tests=5 failures=0 errors=0 skipped=0 0.395 s
+  com.zegoggles.smssync.preferences.SmsBackupWindowTest tests=6 failures=0 errors=0 skipped=0 0.487 s
+  com.zegoggles.smssync.receiver.BackupBroadcastReceiverTest tests=2 failures=0 errors=0 skipped=0 0.142 s
+  com.zegoggles.smssync.receiver.BootReceiverTest tests=1 failures=0 errors=0 skipped=0 0.144 s
+  com.zegoggles.smssync.service.AutoBackupOffOrderTest tests=3 failures=0 errors=0 skipped=0 0.642 s
+  com.zegoggles.smssync.service.AutoBackupOffRunTest tests=20 failures=0 errors=0 skipped=0 3.472 s
+  com.zegoggles.smssync.service.AutoBackupOffSwitchTest tests=13 failures=0 errors=0 skipped=0 1.355 s
+  com.zegoggles.smssync.service.BackupConfigTest tests=5 failures=0 errors=0 skipped=0 0.529 s
+  com.zegoggles.smssync.service.BackupCursorsTest tests=9 failures=0 errors=0 skipped=0 0.79 s
+  com.zegoggles.smssync.service.BackupItemsFetcherTest tests=7 failures=0 errors=0 skipped=0 0.732 s
+  com.zegoggles.smssync.service.BackupQueryBuilderTest tests=8 failures=0 errors=0 skipped=0 0.505 s
+  com.zegoggles.smssync.service.BackupQueryBuilderWindowTest tests=3 failures=0 errors=0 skipped=0 0.37 s
+  com.zegoggles.smssync.service.BackupWorkerCancelledRunTest tests=7 failures=0 errors=0 skipped=0 1.188 s
+  com.zegoggles.smssync.service.BackupWorkerForegroundApi24Test tests=1 failures=0 errors=0 skipped=0 2.939 s
+  com.zegoggles.smssync.service.BackupWorkerForegroundTest tests=12 failures=0 errors=0 skipped=0 10.494 s
+  com.zegoggles.smssync.service.BackupWorkerIntegrationTest tests=8 failures=0 errors=0 skipped=0 1.715 s
+  com.zegoggles.smssync.service.BackupWorkerLoopCancellationTest tests=2 failures=0 errors=0 skipped=0 0.369 s
+  com.zegoggles.smssync.service.BackupWorkerRetryCapTest tests=11 failures=0 errors=0 skipped=0 1.612 s
+  com.zegoggles.smssync.service.BackupWorkerTest tests=9 failures=0 errors=0 skipped=0 0.69 s
+  com.zegoggles.smssync.service.BackupWorkerWatermarkTest tests=6 failures=0 errors=0 skipped=0 1.015 s
+  com.zegoggles.smssync.service.BackupsWaitTest tests=30 failures=0 errors=0 skipped=0 5.626 s
+  com.zegoggles.smssync.service.BulkFetcherTest tests=3 failures=0 errors=0 skipped=0 0.26 s
+  com.zegoggles.smssync.service.CalendarSyncerTest tests=3 failures=0 errors=0 skipped=0 0.393 s
+  com.zegoggles.smssync.service.CancelEventTest tests=2 failures=0 errors=0 skipped=0 0.225 s
+  com.zegoggles.smssync.service.LateVisibleSmsBackupTest tests=26 failures=0 errors=0 skipped=0 5.278 s
+  com.zegoggles.smssync.service.LateVisibleSmsOverlapAndGuardsTest tests=6 failures=0 errors=0 skipped=0 2.292 s
+  com.zegoggles.smssync.service.LateVisibleSmsRegressionTest tests=3 failures=0 errors=0 skipped=0 0.634 s
+  com.zegoggles.smssync.service.LateVisibleSmsSkipResetRestoreTest tests=11 failures=0 errors=0 skipped=0 3.069 s
+  com.zegoggles.smssync.service.RegularRegistrationTest tests=9 failures=0 errors=0 skipped=0 1.324 s
+  com.zegoggles.smssync.service.RestoreConfigTest tests=3 failures=0 errors=0 skipped=0 0.374 s
+  com.zegoggles.smssync.service.RestoreWorkerCheckpointTest tests=20 failures=0 errors=0 skipped=0 5.059 s
+  com.zegoggles.smssync.service.RestoreWorkerForegroundTest tests=5 failures=0 errors=0 skipped=0 5.244 s
+  com.zegoggles.smssync.service.RestoreWorkerIntegrationTest tests=19 failures=0 errors=0 skipped=0 2.947 s
+  com.zegoggles.smssync.service.RestoreWorkerRetryCapTest tests=8 failures=0 errors=0 skipped=0 1.31 s
+  com.zegoggles.smssync.service.RestoreWorkerTest tests=13 failures=0 errors=0 skipped=0 1.393 s
+  com.zegoggles.smssync.service.SmsBackupRecordSizeTest tests=1 failures=0 errors=0 skipped=0 3.335 s
+  com.zegoggles.smssync.service.SmsBinaryColumnTest tests=17 failures=0 errors=0 skipped=0 4.111 s
+  com.zegoggles.smssync.service.SmsBinaryConverterTest tests=2 failures=0 errors=0 skipped=0 0.24 s
+  com.zegoggles.smssync.service.SmsFirstRunTest tests=13 failures=0 errors=0 skipped=0 2.84 s
+  com.zegoggles.smssync.service.SmsProviderFaultsTest tests=17 failures=0 errors=0 skipped=0 4.163 s
+  com.zegoggles.smssync.service.SmsRecordOverlapTest tests=22 failures=0 errors=0 skipped=0 6.108 s
+  com.zegoggles.smssync.service.SmsSelectionGapsTest tests=4 failures=0 errors=0 skipped=0 1.969 s
+  com.zegoggles.smssync.service.SmsShortReadTest tests=14 failures=0 errors=0 skipped=0 1.329 s
+  com.zegoggles.smssync.service.UpgradeSeedLockTest tests=1 failures=0 errors=0 skipped=0 0.607 s
+  com.zegoggles.smssync.service.WorkManagerCancelCollectorTest tests=2 failures=0 errors=0 skipped=0 0.121 s
+  com.zegoggles.smssync.service.WorkManagerSchedulerRegularBootTest tests=32 failures=0 errors=0 skipped=0 3.89 s
+  com.zegoggles.smssync.service.WorkManagerSchedulerTest tests=25 failures=0 errors=0 skipped=0 5.306 s
+  com.zegoggles.smssync.service.WorkerEngineFactoryTest tests=4 failures=0 errors=0 skipped=0 0.356 s
+  com.zegoggles.smssync.service.exception.ExceptionCoverageTest tests=3 failures=0 errors=0 skipped=0 0.092 s
+  com.zegoggles.smssync.service.state.BackupStateCoverageTest tests=19 failures=0 errors=0 skipped=0 0.914 s
+  com.zegoggles.smssync.service.state.DefaultSyncStateRepositoryTest tests=8 failures=0 errors=0 skipped=0 0.481 s
+  com.zegoggles.smssync.service.state.RestoreStateTest tests=7 failures=0 errors=0 skipped=0 0.306 s
+  com.zegoggles.smssync.service.state.StateTest tests=8 failures=0 errors=0 skipped=0 0.338 s
+  com.zegoggles.smssync.service.state.SyncEventTest tests=11 failures=0 errors=0 skipped=0 0.485 s
+  com.zegoggles.smssync.service.state.SyncStateRepositoryTest tests=8 failures=0 errors=0 skipped=0 0.308 s
+  com.zegoggles.smssync.utils.WindowInsetsUtilTest tests=3 failures=0 errors=0 skipped=0 1.559 s
+  com.zegoggles.smssync.worker.BackupTriggerWorkerTest tests=15 failures=0 errors=0 skipped=0 0.844 s
+ok  passed 0.264 s LateVisibleSmsOverlapAndGuardsTest equalDatesSplitByTheLimit_bothUploadedAcrossTwoRuns_neitherTwice
+ok  passed 0.231 s LateVisibleSmsOverlapAndGuardsTest rejectedRowAboveTheWatermark_recorded_notTriedAgain_laterRowUploaded
+ok  passed 0.245 s LateVisibleSmsOverlapAndGuardsTest widenedLimit_recordedRowsAboveTheWatermark_doNotStarveALaterRow
+ok  passed 0.674 s LateVisibleSmsOverlapAndGuardsTest recordLock_twoThreadsWithSeparatePreferences_everyEntryIsKept
+ok  passed 0.49 s LateVisibleSmsOverlapAndGuardsTest overlap_secondBackupWaitsForTheFirst_everyRowUploadedOnce_thirdRunUploadsNothing
+ok  passed 0.368 s LateVisibleSmsOverlapAndGuardsTest overlap_restoreRaisesTheWatermarkAndPrunesInsideABackup_everyRowUploadedOnce
+ok  passed 0.104 s SmsBinaryConverterTest converter_realBinaryBody
+ok  passed 0.133 s SmsBinaryConverterTest converter_realBinaryAddress
+ok  passed 0.354 s SmsFirstRunTest firstRun_limitTwo_recordedRowsDoNotCount_theOthersDo
+ok  passed 0.298 s SmsFirstRunTest firstRun_rejectedRowIsTriedAgain
+ok  passed 0.256 s SmsFirstRunTest laterUpload_recordedSmsAboveIt_notLookedAtAgain
+ok  passed 0.221 s SmsFirstRunTest firstRun_limitOne_rejectedRowFirst_laterSmsUploaded
+ok  passed 0.172 s SmsFirstRunTest firstRun_rowNotReadable_cursorClosed
+ok  passed 0.133 s SmsFirstRunTest cutOffRestore_restoredSmsUploadedOnceMoreAtMost
+ok  passed 0.06 s SmsFirstRunTest firstRunMarker_notBesideAnotherWatermark
+ok  passed 0.095 s SmsFirstRunTest firstRun_limitOne_twoRejectedRows_laterSmsUploaded
+ok  passed 0.118 s SmsFirstRunTest firstRun_withoutALimit_everySmsOnce_rejectedOnesStayRecorded
+ok  passed 0.143 s SmsFirstRunTest restoreBesideTheFirstUpload_onlyTheSmsInFlightUploadedOnceMore
+ok  passed 0.649 s SmsFirstRunTest firstRunMarker_overlappingRestore
+ok  passed 0.197 s SmsFirstRunTest groupWidened_recordedSmsBehindTheStop_uploaded
+ok  passed 0.136 s SmsFirstRunTest groupWidened_uploadStopsAfterTheFirstSms_theOthersUploaded
+ok  passed 0.219 s SmsProviderFaultsTest failedNewest_skip_exception
+ok  passed 0.239 s SmsProviderFaultsTest forwardRowsNotRead_nothingLate
+ok  passed 0.269 s SmsProviderFaultsTest failedSeed_skip_noCursor
+ok  passed 0.243 s SmsProviderFaultsTest binaryNewestDate_skip
+ok  passed 0.217 s SmsProviderFaultsTest failedNewest_skip_noCursor
+ok  passed 0.224 s SmsProviderFaultsTest failedSeed_skip_exception
+ok  passed 0.183 s SmsProviderFaultsTest forwardRowsNotRead_oneLateSms
+ok  passed 0.196 s SmsProviderFaultsTest emptyPhone_skip
+ok  passed 0.409 s SmsProviderFaultsTest failedWindow_nothingPassedOver_exception
+ok  passed 0.283 s SmsProviderFaultsTest lateException_forward
+ok  passed 0.275 s SmsProviderFaultsTest realBinaryNewestDate_skip
+ok  passed 0.232 s SmsProviderFaultsTest failedSeed_upgrade_noCursor
+ok  passed 0.271 s SmsProviderFaultsTest failedSeed_upgrade_exception
+ok  passed 0.207 s SmsProviderFaultsTest overlappingUpgradeSeeding_lateSmsUploaded
+ok  passed 0.188 s SmsProviderFaultsTest lateException_window
+ok  passed 0.247 s SmsProviderFaultsTest failedSeed_upgrade_restoredSmsAboveTheWatermark_notUploaded
+ok  passed 0.242 s SmsProviderFaultsTest failedWindow_nothingPassedOver_noCursor
+ok  passed 0.227 s SmsRecordOverlapTest resetDuringTheForwardQuery
+ok  passed 0.081 s SmsRecordOverlapTest forwardQueryThrows_windowCursorClosed
+ok  passed 0.761 s SmsRecordOverlapTest restoreRaise_overlappingBackup
+ok  passed 1.012 s SmsRecordOverlapTest resetBetweenWatermarkAndRecord
+ok  passed 0.363 s SmsRecordOverlapTest resetBetweenTheQueries
+ok  passed 0.34 s SmsRecordOverlapTest uploadStops_smsAboveTheRaiseWentFirst
+ok  passed 0.336 s SmsRecordOverlapTest restorePrunes_duringWindowQuery_lateSmsUploaded
+ok  passed 0.719 s SmsRecordOverlapTest lookDuringAWrite_waitsForItsEntry
+ok  passed 0.149 s SmsRecordOverlapTest otherBackupsUploadAndPrune_newSmsUploaded
+ok  passed 0.099 s SmsRecordOverlapTest twoBackupsChooseAtOnce_bothHear
+ok  passed 0.112 s SmsRecordOverlapTest logLine_lateSms
+ok  passed 0.123 s SmsRecordOverlapTest raiseDuringWindowQuery_smsAboveItFirst_thenTheOldest
+ok  passed 0.097 s SmsRecordOverlapTest upgradeSeeding_restorePrunesDuringTheSeedQuery_nothingUploaded
+ok  passed 0.056 s SmsRecordOverlapTest selectionEndsWithTheFetch_alsoWhenItFails
+ok  passed 0.138 s SmsRecordOverlapTest raiseDuringTheSeedQuery_olderSmsIsNotPassedOver
+ok  passed 0.685 s SmsRecordOverlapTest restorePrunes_betweenWatermarkAndRecord_lateSmsUploaded
+ok  passed 0.144 s SmsRecordOverlapTest restoredRowPrunedAtOnce_newSmsUploaded
+ok  passed 0.116 s SmsRecordOverlapTest limitOne_twoRowsShareARecordedKey_laterSmsUploaded
+ok  passed 0.131 s SmsRecordOverlapTest restorePrunes_duringForwardQuery_lateSmsUploaded
+ok  passed 0.099 s SmsRecordOverlapTest everyWayIntoTheRecord_isHeard
+ok  passed 0.146 s SmsRecordOverlapTest recordedRowAboveARaise_olderSmsIsNotPassedOver
+ok  passed 0.166 s SmsRecordOverlapTest restoredRowsAboveTheWatermark_duringWindowQuery_newSmsUploaded
+ok  passed 0.755 s SmsSelectionGapsTest skipsWrite_waitsForAWriteInProgress
+ok  passed 0.23 s SmsSelectionGapsTest raise_nothingDropped_smsAboveItStillFirst
+ok  passed 0.201 s SmsSelectionGapsTest raise_rowRecordedBefore_keepsItsPlaceInTheCount
+ok  passed 0.773 s SmsSelectionGapsTest endOfAChoice_waitsForAWriteInProgress
+ok  passed 0.094 s SmsShortReadTest shortSeed_upgrade
+ok  passed 0.067 s SmsShortReadTest failedSeed_skipMeanwhileSetsALaterDate_olderSmsNotUploaded
+ok  passed 0.102 s SmsShortReadTest seedReadError_upgrade_cell
+ok  passed 0.079 s SmsShortReadTest seedReadError_upgrade_move
+ok  passed 0.089 s SmsShortReadTest shortNewest_skip
+ok  passed 0.066 s SmsShortReadTest windowReadError_firstPass_failsTheFetch_cursorClosed
+ok  passed 0.074 s SmsShortReadTest seedRowWithoutKey_isNotAShortRead
+ok  passed 0.107 s SmsShortReadTest seedReadError_skip_cell
+ok  passed 0.1 s SmsShortReadTest seedReadError_skip_move
+ok  passed 0.142 s SmsShortReadTest shortWindow_secondPass
+ok  passed 0.154 s SmsShortReadTest shortWindow_firstPass
+ok  passed 0.084 s SmsShortReadTest missingPermission_isNotAFailedRead
+ok  passed 0.096 s SmsShortReadTest shortSeed_skip
+ok  passed 0.07 s SmsShortReadTest failedSeed_markerWrittenMeanwhile_looksBack
+ok  passed 0.603 s UpgradeSeedLockTest markerLookedForAgain_anotherBackupsWriteWaitsForTheSeeding
+RESULT run=SUITE cases=1106 failed=0 expected-failures=0 matches
+judge-exit=0

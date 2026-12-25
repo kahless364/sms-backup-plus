@@ -56,15 +56,44 @@ public class BackupItemsFetcher {
                         return getSmsItemsWithLookBack(preferences, run, group, max);
                     }
                 }
-                // Without a watermark the record is not consulted (BUG-031, item 5). A restore on a new
-                // phone that was cut off between its first insert and the raise of the watermark can
-                // therefore cause one duplicate. Kept for two reasons. Rows dropped after the query's
-                // LIMIT could leave a phone with a per-run limit with nothing to upload in every run.
-                // And the record also holds rows the converter rejected: a first run would no longer try
-                // them, and could end without an upload.
+                // Without a watermark no row is dropped because the record holds it (BUG-031, item 5). A
+                // restore on a new phone that was cut off between its first insert and the raise of the
+                // watermark can therefore cause one duplicate. Kept because the record also holds the rows
+                // the converter has rejected, and a first run tries them again: a backup that begins with a
+                // widened contact group uploads them, as long as no SMS has been uploaded before it. Those it
+                // does not reach go to the next ones (DataTypePreferences.setMaxSyncedDateAfterAppend).
+                // U-085 (item 12): they take no place of the per-run limit, though. Otherwise as many
+                // rejected rows as the limit, dated before all others, would be all that any run looks at.
+                if (max > 0) {
+                    final Set<String> record = preferences.getSmsBackupRecord();
+                    if (!record.isEmpty()) return getFirstRunSmsItems(record, group, max);
+                }
             }
         }
         return performQuery(queryBuilder.buildQueryForDataType(dataType, group, max));
+    }
+
+    /**
+     * U-085 (BUG-031, item 12): the SMS rows of a first run with a per-run limit, once the record holds an
+     * entry. The query of every first run, but without its LIMIT: how many of its rows are recorded is not
+     * known. In date order come at most {@code max} rows that the record does not hold, and every recorded
+     * row before the next one of those. A run can so upload more than the limit, if recorded rows are no
+     * longer rejected. Rows that end early need no answer here: see selectRows.
+     */
+    private @NonNull Cursor getFirstRunSmsItems(@NonNull Set<String> record, @Nullable ContactGroupIds group, int max) {
+        final Cursor rows = performQuery(queryBuilder.buildQueryForDataType(DataType.SMS, group, -1));
+        final List<Integer> chosen = new ArrayList<Integer>();
+        try {
+            int counted = 0;
+            for (int i = 0; rows.moveToPosition(i); i++) {
+                if (!isRecorded(record, SmsBackupWindow.entryOf(rows)) && ++counted > max) break;
+                chosen.add(i);
+            }
+        } catch (RuntimeException e) {
+            rows.close();
+            throw e;
+        }
+        return LateVisibleSmsCursor.of(emptyCursor(), new ArrayList<Integer>(), rows, chosen);
     }
 
     /**
@@ -75,12 +104,15 @@ public class BackupItemsFetcher {
      * holds an entry above the watermark (normally none) it has no LIMIT, because several rows can
      * share that entry and all of them are dropped; the limit is then applied to the rows that are left.
      *
-     * <p>U-084: a restore, a Reset or another backup may run at the same time. The rows are compared
+     * <p>U-084: a restore, a Reset or a Skip may run at the same time. The rows are compared
      * with the record of the start of the run and with every entry written since ({@link
      * DataTypePreferences.SmsSelection}). So no row that was backed up before the run looks late when
      * its entry is pruned or cleared meanwhile, and no row that a restore has inserted meanwhile looks
      * new, because the restore writes a row's entry before it inserts the row.
-     * With nothing late and nothing dropped, the forward cursor is returned as it is.
+     * With nothing late, nothing dropped and no raise, the forward cursor is returned as it is.
+     *
+     * <p>U-085: rows are read as complete only when as many were read as the cursor announced. A message
+     * store that dies between two pages keeps that number and answers "no more rows".
      */
     private @NonNull Cursor getSmsItemsWithLookBack(@NonNull DataTypePreferences preferences,
                                                     @NonNull DataTypePreferences.SmsSelection run,
@@ -89,11 +121,14 @@ public class BackupItemsFetcher {
         boolean lookBack = true;
         if (!run.marked) {
             // Upgrade (REQ-MODERNIZATION-020 AC-18): a watermark from the version before U-070 and no
-            // record. Every SMS visible now within W below the watermark is treated as backed up
-            // (today's outcome for it); an SMS that becomes visible later is backed up.
+            // marker. Every SMS visible now within W below the watermark is treated as backed up
+            // (that version's outcome for it); an SMS that becomes visible later is backed up.
+            // The same state arises when a restore has raised the watermark on a phone that had none.
+            // The phone's own SMS of those six hours then count as backed up although nobody backed
+            // them up, like the older ones below them (the owner's decision PO-Z: back up before a restore).
             try {
                 final Set<String> seed = entriesOf(queryOrFail(queryBuilder.buildSmsSeedQuery(watermark), "seed query"));
-                // U-082: false when an overlapping backup has seeded in the meantime; its record is used.
+                // U-082: false when a Skip has written the marker in the meantime; its record is used.
                 if (preferences.seedSmsBackupRecordUnlessMarked(seed)) {
                     Log.i(TAG, String.format(Locale.ENGLISH,
                             "BackupItemsFetcher: look-back seeded %d SMS already on the phone (upgrade)", seed.size()));
@@ -101,24 +136,25 @@ public class BackupItemsFetcher {
             } catch (QueryFailedException e) {
                 // U-082: a failed query is not "no SMS". No marker is written and this run does not
                 // look back; the next run seeds. Rows a restore recorded are still filtered below.
-                Log.w(TAG, "BackupItemsFetcher: this backup does not look back, " + e.getMessage());
-                lookBack = false;
+                // U-085: unless a Skip has written the marker meanwhile and has set no later date than this
+                // run's watermark. Its record then covers this run's window. With a later date it does not:
+                // it begins W below that date, and the SMS before it would be taken for late ones.
+                lookBack = preferences.hasSmsBackupRecordMarker()
+                        && preferences.getMaxSyncedDate(DataType.SMS) <= watermark;
+                if (!lookBack) Log.w(TAG, "BackupItemsFetcher: this backup does not look back, " + e.getMessage());
             }
         }
         // The record as it is stored now: what a run before U-084 went by. Read before the look, so that the
         // look knows every entry it has.
         final Set<String> stored = preferences.getSmsBackupRecord();
-        // First look, to count the late rows (after an upgrade with this run's seed or another backup's).
+        // First look, to count the late rows (after an upgrade with this run's seed or a Skip's).
         final Set<String> before = run.entries();
 
         final Cursor window;
         try {
             window = lookBack ? queryOrFail(queryBuilder.buildSmsWindowQuery(group, watermark), "window query") : emptyCursor();
         } catch (QueryFailedException e) {
-            // U-082: newer SMS would raise the watermark past a late one nobody has looked for, so
-            // this run takes no SMS at all and the next one catches up.
-            Log.w(TAG, "BackupItemsFetcher: SMS are left to the next backup, " + e.getMessage());
-            return emptyCursor();
+            return leftToTheNextBackup(e);
         }
         Cursor forward = null;
         // U-084: the stored watermark just before the forward query, when somebody has raised it meanwhile.
@@ -127,11 +163,13 @@ public class BackupItemsFetcher {
         try {
             int lateBefore = 0;
             int lateStored = 0;
-            for (int i = 0; window.moveToPosition(i); i++) {
+            int read = 0;
+            for (; window.moveToPosition(read); read++) {
                 final String entry = SmsBackupWindow.entryOf(window);
                 if (!isRecorded(before, entry)) lateBefore++;
                 if (!isRecorded(stored, entry)) lateStored++;
             }
+            failIfEndedEarly(window, read, "window query");
             // Late rows count against the per-run limit; rows already in the record do not.
             remaining = max > 0 ? max - Math.min(lateBefore, max) : max;
             if (max <= 0 || remaining > 0) {
@@ -151,16 +189,38 @@ public class BackupItemsFetcher {
             final int first = max > 0 ? max - Math.min(lateStored, max) : Integer.MAX_VALUE;
             final int asked = max > 0 && first > 0 ? first + SmsBackupWindow.countAbove(stored, watermark) : first;
             return selectRows(record, watermark, raised, max, remaining, first, asked, window, forward);
+        } catch (QueryFailedException e) {
+            closeBoth(window, forward);
+            return leftToTheNextBackup(e);
         } catch (RuntimeException e) {
-            // U-082: until the rows are handed over, nobody else can close these cursors.
-            window.close();
-            if (forward != null) forward.close();
+            closeBoth(window, forward);
             throw e;
         }
     }
 
+    /** U-082: until the rows are handed over, nobody else can close these cursors. */
+    private static void closeBoth(@NonNull Cursor window, @Nullable Cursor forward) {
+        window.close();
+        if (forward != null) forward.close();
+    }
+
     /**
-     * U-084: the forward rows, in the order of upload, of a run during which a restore or another backup
+     * U-082: newer SMS would raise the watermark past a late one nobody has looked for, so this run
+     * takes no SMS at all and the next one catches up. U-085: also when the window rows end early.
+     */
+    private static @NonNull Cursor leftToTheNextBackup(@NonNull QueryFailedException e) {
+        Log.w(TAG, "BackupItemsFetcher: SMS are left to the next backup, " + e.getMessage());
+        return emptyCursor();
+    }
+
+    /** U-085: {@code read} is the number of rows (not of entries) read before the cursor said "no more". */
+    private static void failIfEndedEarly(@NonNull Cursor cursor, int read, @NonNull String query)
+            throws QueryFailedException {
+        if (read < cursor.getCount()) throw new QueryFailedException(query, "ended early", null);
+    }
+
+    /**
+     * U-084: the forward rows, in the order of upload, of a run during which a restore or a Skip
      * has raised the watermark. If it is raised further, a later run looks only at SMS less than W below
      * it, so it matters which ones wait, for a place of the per-run limit or because the upload stops.
      * First come the rows a run before U-084 would have taken: at most {@code first} of the {@code asked}
@@ -184,19 +244,27 @@ public class BackupItemsFetcher {
         return chosen;
     }
 
-    /** The rows of both queries that the record does not hold. If it throws, the caller closes both cursors. */
+    /**
+     * The rows of both queries that the record does not hold. If it throws, the caller closes both cursors.
+     * Only the window rows must be complete (U-085): a forward row that is not read is dated no earlier
+     * than those that are, so it still waits for the next backup (beside a raise of the watermark only if
+     * it is less than W below the raised one and the record has its marker: the price of such a raise).
+     */
     private static @NonNull Cursor selectRows(@NonNull Set<String> record, long watermark, long raised, int max,
                                               int remaining, int first, int asked,
-                                              @NonNull Cursor window, @Nullable Cursor forward) {
+                                              @NonNull Cursor window, @Nullable Cursor forward)
+            throws QueryFailedException {
         final List<Integer> late = new ArrayList<Integer>();
         int alreadyBackedUp = 0;
-        for (int i = 0; window.moveToPosition(i); i++) {
+        int read = 0;
+        for (; window.moveToPosition(read); read++) {
             if (isRecorded(record, SmsBackupWindow.entryOf(window))) {
                 alreadyBackedUp++;
             } else if (max <= 0 || late.size() < max) {
-                late.add(i);
+                late.add(read);
             }
         }
+        failIfEndedEarly(window, read, "window query");
         if (!late.isEmpty()) {
             Log.i(TAG, String.format(Locale.ENGLISH,
                     "BackupItemsFetcher: look-back selected %d late SMS, skipped %d already backed up",
@@ -232,7 +300,8 @@ public class BackupItemsFetcher {
      * not return now (hidden from the app) is not recorded, so it is backed up when it becomes
      * visible within W. Connects to no server.
      *
-     * <p>U-082: when a query fails, or the newest date is not a number, nothing is written.
+     * <p>U-082, U-085: when a query fails, its rows end early or cannot be read, or the newest date is
+     * not a number, nothing is written.
      *
      * @return the number of SMS recorded
      * @throws SecurityException if app does not hold necessary permissions
@@ -261,7 +330,10 @@ public class BackupItemsFetcher {
     private long newestSmsDate() throws QueryFailedException {
         final Cursor cursor = queryOrFail(queryBuilder.buildMostRecentQueryForDataType(DataType.SMS), "newest-date query");
         try {
-            if (!cursor.moveToFirst()) return DataType.Defaults.MAX_SYNCED_DATE;
+            if (!cursor.moveToFirst()) {
+                failIfEndedEarly(cursor, 0, "newest-date query");
+                return DataType.Defaults.MAX_SYNCED_DATE;
+            }
             return cursor.getLong(0);
         } catch (SQLiteException e) { // BUG-031 item 9: a binary date cannot be read as a number
             throw new QueryFailedException("newest-date query", e);
@@ -270,14 +342,21 @@ public class BackupItemsFetcher {
         }
     }
 
-    /** Reads the record entries of the rows and closes the cursor. */
-    private static @NonNull Set<String> entriesOf(@NonNull Cursor cursor) {
+    /**
+     * Reads the record entries of the seed query's rows and closes the cursor. U-085: rows that end early
+     * or cannot be read are a failed query. A row without an entry (its date is not a number) is a row read.
+     */
+    private static @NonNull Set<String> entriesOf(@NonNull Cursor cursor) throws QueryFailedException {
         final Set<String> entries = new HashSet<String>();
         try {
-            while (cursor.moveToNext()) {
+            int read = 0;
+            for (; cursor.moveToNext(); read++) {
                 final String entry = SmsBackupWindow.entryOf(cursor);
                 if (entry != null) entries.add(entry);
             }
+            failIfEndedEarly(cursor, read, "seed query");
+        } catch (SQLiteException | IllegalStateException e) {
+            throw new QueryFailedException("seed query", e);
         } finally {
             cursor.close();
         }
@@ -312,12 +391,17 @@ public class BackupItemsFetcher {
     }
 
     /**
-     * U-082: a query got no answer. The message names the query and the class of the exception,
-     * never the exception's own text. Checked, so that every caller states what a failure means.
+     * U-082: a query got no answer, or (U-085) not all of it. The message names the query and the class
+     * of the exception, never the exception's own text. Checked, so that every caller states what a
+     * failure means.
      */
     private static final class QueryFailedException extends Exception {
         QueryFailedException(@NonNull String query, @Nullable RuntimeException cause) {
-            super("the " + query + " failed (" + (cause == null ? "no cursor" : cause.getClass().getSimpleName()) + ")", cause);
+            this(query, cause == null ? "no cursor" : cause.getClass().getSimpleName(), cause);
+        }
+
+        QueryFailedException(@NonNull String query, @NonNull String reason, @Nullable RuntimeException cause) {
+            super("the " + query + " failed (" + reason + ")", cause);
         }
     }
 

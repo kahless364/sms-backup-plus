@@ -1,0 +1,58 @@
+U-085 device check (plan section 9): a regression check only
+Date: 2026-12-25 (device clock 12-25 00:19 to 00:22). Orchestrator. Virtual device Pixel_9_Pro, SDK level 36.
+Build installed: the end gate's debug APK of the uncommitted change (step I6), SHA-256
+ba7fd7d2c41fbf94c2dd50c459a9898d6819305abecb30299f5bcc89ce392114 (the hash the implementation log names).
+
+Outcome: OBSERVED. An ordinary backup with a limit per backup still works with the changed build, and the
+look-back's window does not upload the two SMS a second time.
+
+What this check is not (plan section 9): a provider that ends a read early or cannot read a row; the overlap of AC-7;
+the Skip of AC-5; a first backup with a limit (it needs a phone without a watermark, which here only Reset gives, and
+Reset is not a setting that can be put back); the cure of AC-14 (its lines act only when the first SMS watermark is
+stored). All of these are "not run" on a device and rest on the unit tests and the injections.
+
+Step 1. Storage: `df -h /data` showed 1.3G available (77 % in use), above the plan's 1 GB.
+Step 2. `adb install -r`: "Success"; `sync`, 10 s.
+Step 3. Backup settings, "Items per backup": the checked value was "All" (NOTED). "100" chosen; the stored
+  preference max_items_per_sync read back as 100.
+Step 4a (nothing left to back up; limit 100): "Backup" tapped, read 20 s later.
+  "Done"                              present once
+  "There were no items to backup."    present once
+  Log since the mark (mark=1, crash=0): "BackupWorker: nothing to backup" lines 1; "backup complete" lines 0.
+Step 4b (two SMS, then "Backup"; limit 100): two test SMS from 5550100 ("U-085 test 1", "U-085 test 2") one second
+  apart, "Backup" tapped four seconds later, read 25 s after the tap. Labels in the view hierarchy, by exact text:
+  "Done"                              present once
+  "Successfully backed up 2 items."   present once
+  "Successfully backed up 1 item."    absent
+  "There were no items to backup."    absent
+  "Error"                             absent
+  Log since the mark (mark=1, crash=0), the app's fixed lines only:
+    BackupWorker.doWork: starting backup, type=MANUAL, attempt=0
+    BackupWorker: starting backup (2 messages)
+    BackupWorker: sending 1 SMS message(s) to server.
+    BackupWorker: watermark advanced for SMS to <a date in milliseconds>
+    BackupWorker: sending 1 SMS message(s) to server.
+    BackupWorker: watermark advanced for SMS to <a later date in milliseconds>
+    BackupWorker: backup complete, backedUp=2
+  Counts: "backup complete, backedUp=2" lines 1; "backup complete" lines 1; "nothing to backup" lines 0.
+  The four warnings of this story: "SMS are left to the next backup" 0; "this backup does not look back" 0;
+  "Skip not done" 0; "error querying DB" 0.
+  Beside these the mail library logged six warnings "failed to connect" with their stack traces (each a connection
+  attempt to an IPv6 address of the mail server that the virtual device's network refused, before the connection that
+  worked) and one line "Local key store has not been initialized". The upload succeeded. Whether earlier builds log
+  the same on this device was not compared; the earlier device records give the app's own lines only.
+Step 5 ("Backup" once more; limit 100), read 20 s after the tap:
+  "Done"                              present once
+  "There were no items to backup."    present once
+  "Successfully backed up 1 item." / "Successfully backed up 2 items." / "Error"   absent
+  Log since the mark (mark=1, crash=0): one run, type=MANUAL, "BackupWorker: nothing to backup" lines 1;
+  "backup complete" lines 0; lines "sending N SMS" 0; the four warnings 0 each.
+  The automatic backup that the two SMS queued is in neither extract; it was not read.
+Step 6. "Items per backup" put back: the list showed "100" checked, "All" chosen, the list opened again showed "All"
+  checked (equal to NOTED). The stored preference max_items_per_sync now reads -1, the value of "All". Whether the key
+  was stored at all before step 3 was not read (the list showed "All" either way).
+
+State left behind: the app on the device is this build (made from the change before it was committed); its settings
+are as before (auto backup on, "3rd party integration" on, items per backup "All"); two test SMS more on the device
+and in the mail account. View dumps and raw logs deleted; none is in the repository. The device was flushed and shut
+down.

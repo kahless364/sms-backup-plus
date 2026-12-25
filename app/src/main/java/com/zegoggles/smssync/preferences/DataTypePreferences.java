@@ -134,8 +134,7 @@ public class DataTypePreferences implements SharedPreferences.OnSharedPreference
 
     /**
      * U-084: begins the selection of a backup. Read under the record's lock, so that no write of a
-     * restore, a Reset, Skip or another backup's upload falls between the three values. Only the
-     * first-run marker of -1 (BackupWorker, nothing to back up) is written without it.
+     * restore, a Reset or a Skip falls between the three values.
      */
     public @NonNull SmsSelection beginSmsSelection() {
         synchronized (SMS_RECORD_LOCK) {
@@ -178,6 +177,12 @@ public class DataTypePreferences implements SharedPreferences.OnSharedPreference
      * appended rows join the record; entries no window can reach any more are pruned; and the
      * marker is written only if the stored watermark was not above 0 or the marker is already
      * there, so this write can never hide the need for the upgrade seeding.
+     *
+     * <p>U-085: the first watermark also makes the record forget the rows dated at or above it. Before
+     * it the record holds only rows that no backup has uploaded: rejected ones, which a first run tries
+     * again, and one that a restore was inserting when it was cut off. Kept, they would be passed over
+     * from now on, also those this first run has not reached. A rejected row that stays rejected is
+     * recorded again when a backup looks at it; the restored one may be uploaded once more.
      */
     public boolean setMaxSyncedDateAfterAppend(DataType dataType, long confirmedMaxDate,
                                                @Nullable List<Map<String, String>> appendedRows) {
@@ -188,6 +193,9 @@ public class DataTypePreferences implements SharedPreferences.OnSharedPreference
             final long stored = sharedPreferences.getLong(dataType.maxSyncedPreference, MAX_SYNCED_DATE);
             final long watermark = Math.max(stored, confirmedMaxDate);
             final Set<String> record = getSmsBackupRecord();
+            if (stored <= 0 && watermark > 0) {
+                record.removeIf(entry -> SmsBackupWindow.dateOf(entry) >= watermark);
+            }
             if (appendedRows != null) {
                 for (Map<String, String> row : appendedRows) {
                     final String entry = SmsBackupWindow.entryOf(row);
@@ -241,8 +249,8 @@ public class DataTypePreferences implements SharedPreferences.OnSharedPreference
 
     /**
      * U-082 (BUG-031, item 2 d): {@link #seedSmsBackupRecord} for a backup that found no marker and
-     * then queried the phone. If an overlapping backup has written the marker since, nothing is
-     * written: an SMS that became visible in between would be recorded although nobody uploaded it.
+     * then queried the phone. If a Skip beside it has written the marker since, nothing is written:
+     * an SMS that became visible in between would be recorded although nobody uploaded it.
      * The check and the write are under one hold of the lock, which this thread may take again.
      *
      * @return true when the entries and the marker were written
@@ -310,6 +318,25 @@ public class DataTypePreferences implements SharedPreferences.OnSharedPreference
             getMaxSyncedDate(DataType.SMS),
             getMaxSyncedDate(DataType.CALLLOG)),
             getMaxSyncedDate(DataType.MMS));
+    }
+
+    /**
+     * U-085: the first-run marker. A backup that has found nothing on a phone without any watermark sets
+     * those of SMS and MMS to -1, so that it is no longer the first one. The check and the write are one
+     * step under the record's lock: a date that a restore stores at the same time is never replaced.
+     *
+     * @return true when the marker has been written; false when some data type already had a watermark
+     */
+    public boolean markFirstRunDone() {
+        synchronized (SMS_RECORD_LOCK) {
+            for (DataType type : DataType.values()) {
+                if (sharedPreferences.contains(type.maxSyncedPreference)) return false;
+            }
+            return sharedPreferences.edit()
+                .putLong(DataType.SMS.maxSyncedPreference, MAX_SYNCED_DATE)
+                .putLong(MMS.maxSyncedPreference, MAX_SYNCED_DATE)
+                .commit();
+        }
     }
 
     public void clearLastSyncData() {

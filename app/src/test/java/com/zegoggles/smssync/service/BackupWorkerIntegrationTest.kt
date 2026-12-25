@@ -163,7 +163,7 @@ class BackupWorkerIntegrationTest {
     }
 
     // =========================================================================
-    // INV-3 backoff cap in doWork (covers the cap-exceeded early-return branch)
+    // INV-3 backoff cap in doWork (applied where a run asks for a retry, U-081)
     // =========================================================================
 
     /**

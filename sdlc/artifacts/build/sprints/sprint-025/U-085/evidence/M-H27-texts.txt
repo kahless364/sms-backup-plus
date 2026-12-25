@@ -1,0 +1,7 @@
+M-H27, the failing lines of SmsFirstRunTest in the run's result file (read after the run, nothing was run again)
+laterUpload_recordedSmsAboveIt_notLookedAtAgain ['SmsFirstRunTest.kt:179', 'SmsFirstRunTest.kt:56'] 'com.google.common.truth.AssertionErrorWithFacts: transport calls of a further backup\nexpected to be empty\nbut was: [checkSettings, closeFolders]'
+restoreBesideTheFirstUpload_onlyTheSmsInFlightUploadedOnceMore ['SmsFirstRunTest.kt:218'] 'com.google.common.truth.AssertionErrorWithFacts: uploads of restored SMS\nexpected to be empty\nbut was: [3]'
+groupWidened_uploadStopsAfterTheFirstSms_theOthersUploaded ['SmsFirstRunTest.kt:150'] 'com.google.common.truth.AssertionErrorWithFacts: value of: getCalls()\nexpected to be empty\nbut was : [checkSettings, openFolder, appendMessages, closeFolders]'
+the texts the tool asks for (evidence/tools/u085.py)
+234:    'M-H27': {STOPPED: 'but was: [checkSettings', ABOVE: 'transport calls of a further backup', BESIDE: 'uploads of restored SMS'},
+236:    'M-H29': {L1: 'transport calls of a further backup', L2: 'transport calls of a further backup', L3: UPLOADS, AGAINTRIED: 'but was: [checkSetti

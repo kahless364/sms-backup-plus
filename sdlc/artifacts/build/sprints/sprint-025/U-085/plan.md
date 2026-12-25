@@ -5,9 +5,9 @@ gate_id: "planning"
 checkpoint: "planning"
 verdict: "PASS"
 agent: "Solution Architect"
-timestamp: "2026-12-25T04:50:58Z"
-iteration: 4
-amendment: "A3"   # text only, after the second pass of the plan gates; ruling 203 (A2: after CR-022, Part 1; A1: after the first pass)
+timestamp: "2026-12-25T05:44:53Z"
+iteration: 5
+amendment: "A4"   # after the stop at M-H27 in session 2; ruling 204: two expected texts of the tool, a third session (A3: text only, ruling 203; A2: after CR-022, Part 1; A1: after the first pass)
 base_commit: "4b0d298e"   # CR-022, Part 1, applied; documents only since 2098f2e0
 contracts_verified:
   - CNTR-MODERNIZATION-004   # v6, Rule 9
@@ -19,10 +19,31 @@ risks_identified: 6
 
 **The change:** `BackupItemsFetcher.java` counts the rows it reads and compares them with the number announced; a first run with a per-run limit no longer spends the limit on rows it has already rejected; `DataTypePreferences.java` gets one method that checks and writes the first-run marker under the record's lock, and `BackupWorker.kt` calls it; and the first upload of a phone makes the record forget the SMS it has not reached, so that none is left out for good (PO-AB). `RestoreWorker.kt` and `LateVisibleSmsCursor.java`: comment lines only.
 **The tests:** 33 new ones in four classes (1073 becomes **1106**), 17 fail first, 16 are guards. Four existing test files change: a time limit in the shared harness, two tests renamed (one of them made stricter), one given a start value, comments.
-**The work:** two developer sessions, **44 Gradle runs** (16 and 28), 39 injections (29 of this story, 10 of earlier ones). The developer commits nothing and decides nothing: what is not expected is a row of section 8.
+**The work:** three developer sessions (the third since A4), **45 Gradle runs** (16, 15 and 14), 39 injections (29 of this story, 10 of earlier ones). The developer commits nothing and decides nothing: what is not expected is a row of section 8.
 **All start conditions are met** (section 1). CR-022, Part 1, is applied and committed (section 10). **For the orchestrator:** three remarks on wording and the facts for the bug record of rulings 200 and 201 (section 10).
 
 Short names: `Fetcher` = `app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java`; `Prefs` = `app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java`; `BW`, `RW` = `BackupWorker.kt`, `RestoreWorker.kt`; `Late` = `LateVisibleSmsCursor.java`; `Harness` = `LateVisibleSmsFixtures.kt`; `Overlap` = `LateVisibleSmsOverlapAndGuardsTest.kt`; `BackupIT`, `RestoreIT` = the two worker integration tests. Line numbers are those at HEAD unless "after" stands beside them. "Model" = section 12.
+
+## Amendment A4 (after the stop at M-H27)
+
+Session 2 stopped at row D4: M-H27 failed exactly the three planned tests, but the tool looked for a text that Truth does not print for one of them. **The fault is the tool's; the code and the tests are right.** Ruling 204: the two expected texts are corrected; no test and no production file changes; M-H27 is run again and not judged again from its saved result. The rest of the build is a short third session.
+
+| Point | What changed | Place |
+|-------|--------------|-------|
+| M-H27, `groupWidened_uploadStops…`; M-H29, `firstRun_rejectedRowIsTriedAgain` | Expected are now two fragments, `expected to be empty` and `[checkSettings`, instead of `but was: [checkSettings`. Truth pads `but was` when it also prints a line `value of:`, so the old text depended on that line; the new ones do not | T-1; 5 |
+| The other expectations of the runs to come | Checked one by one against the form of the assertion and against the texts of the corrected model: all hold | 5 |
+| What the model lacked | The bytecode library ASM: without it Truth silently leaves out the line `value of:` | 12 |
+| Session 3 | Start check, M-H27 again, M-H28, M-H29, the ten re-runs, I6: 14 runs, 45 in all | 6 |
+| The injection log | The new entry of M-H27 is marked `(a4)`; the old one, `NOT AS PLANNED`, stays. At the end 40 `APPLYING`, 40 `restored`, 39 `detected`, 1 `NOT AS PLANNED` | 6 (I6); 7 |
+| The tool | The two texts, and an optional mark for an entry (`inject <WORK> <id> <mark>`). Nothing else | T-1 |
+
+| Item | Before (A3) | Now |
+|------|-------------|-----|
+| `u085.py` | `11b7a63ec052668a24423dce7d731a5283a3a831` | `1289541284fcbc4ba28319c60c1a3f8e38c9c880` |
+| Gradle runs | 44 (16, 28) | **45 (16, 15, 14)** |
+| Sessions | 2 | 3 |
+
+**Every source, test and injected blob is that of Amendment A3, checked:** the 37 edits, the five files and the injected states were taken out of this text in a new scratch folder and compared. Tests, injections and re-runs keep their numbers (33 and 1106; 29 and 10).
 
 ## Amendment A3 (after the second pass of the plan gates; text only)
 
@@ -64,7 +85,7 @@ CR-022, Part 1, is applied and committed (`4b0d298e`, documents only). The requi
 | Item | Before (A1) | Now |
 |------|-------------|-----|
 | `Fetcher` part 1; fixed (comments only) | `ab0972d4…`; `f1a25c32…` | `b42f4cd35e194628c1ea9ca8a880f5f401a49d94`; `e8e8585eb355dd40b767cd14ccbc59b6f63173c5` |
-| `u085.py` | `ed07c01b…` | `11b7a63ec052668a24423dce7d731a5283a3a831` |
+| `u085.py` | `ed07c01b…` | `11b7a63e…` |
 | Injected states on `Fetcher` | | new (in `INJECTED` of T-1); those on `Prefs`, M-H12 and M-H22 unchanged |
 | Every other file, numstat pair and line number | | unchanged |
 | Tests 33 and 1106 (17 fail first, 16 guards); edits 37; injections 29 and 10; Gradle runs 16 and 28 | | unchanged |
@@ -2019,7 +2040,7 @@ class SmsBinaryConverterTest {
 
 #### T-1 `sdlc/artifacts/build/sprints/sprint-025/U-085/evidence/tools/u085.py`
 
-Blob `11b7a63ec052668a24423dce7d731a5283a3a831`.
+Blob `1289541284fcbc4ba28319c60c1a3f8e38c9c880`.
 
 ```python
 """U-085: the edits, the injections and the verdict on a run. From the repository root, always python -B -I -X utf8:
@@ -2027,7 +2048,7 @@ Blob `11b7a63ec052668a24423dce7d731a5283a3a831`.
   u085.py files <plan>                           writes the five new test files (only where none exists)
   u085.py apply <plan> 0|1|2                     the edits of that part, only on files in the state before it
   u085.py copies <WORK>                          pristine copies of the fixed files
-  u085.py inject <WORK> <id>                     writes the APPLYING entry into mutation-log.md, then one fault, only on the fixed files
+  u085.py inject <WORK> <id> [<mark>]            writes the APPLYING entry into mutation-log.md, then one fault, only on the fixed files
   u085.py restore <WORK>                         the pristine copies back, and the entry's "restored" line
   u085.py verdict <id> <evidence file>           the entry's failing tests and its verdict, from the judge's output
   u085.py classes <run>                          the --tests arguments of a run
@@ -2216,6 +2237,7 @@ NODROP, PLACE = 'raise_nothingDropped_smsAboveItStillFirst', 'raise_rowRecordedB
 SKIPLOCK, ENDLOCK = 'skipsWrite_waitsForAWriteInProgress', 'endOfAChoice_waitsForAWriteInProgress'
 U1, U2 = 'failedSeed_upgrade_noCursor', 'failedSeed_upgrade_exception'
 THROWS = 'forwardQueryThrows_windowCursorClosed'
+CALLED = ('expected to be empty', '[checkSettings')   # Truth pads "but was" when it also prints "value of:" (Amendment A4)
 SEEDING, UPLOADS = 'uploads beside the incomplete seeding', 'uploads of the backups'
 OPEN, ASWINDOW, ASFORWARD = 'cursors left open', 'window cursor closed', 'forward cursor closed'
 ENDED, SKIPPED, WARNED = ('end of the backup', 'ListenableWorker.Result.Failure'), ('end of the Skip', 'ListenableWorker.Result.Success'), 'Skip warnings'
@@ -2255,9 +2277,9 @@ WANT = {
     'M-H24': {S1: (SEEDING, 'unexpected (5)'), UM: (SEEDING, 'unexpected (5)'), UC: (SEEDING, 'unexpected (5)'), U1: 'unexpected (2)', U2: 'unexpected (2)'},
     'M-H25': WIDENED,
     'M-H26': {STOPPED: ('uploads after the stop', 'missing (1): 2')},
-    'M-H27': {STOPPED: 'but was: [checkSettings', ABOVE: 'transport calls of a further backup', BESIDE: 'uploads of restored SMS'},
+    'M-H27': {STOPPED: CALLED, ABOVE: 'transport calls of a further backup', BESIDE: 'uploads of restored SMS'},
     'M-H28': {L1: 'transport calls of a further backup', L2: 'transport calls of a further backup', L3: UPLOADS, ORDINARY: 'transport calls of a further backup'},
-    'M-H29': {L1: 'transport calls of a further backup', L2: 'transport calls of a further backup', L3: UPLOADS, AGAINTRIED: 'but was: [checkSettings',
+    'M-H29': {L1: 'transport calls of a further backup', L2: 'transport calls of a further backup', L3: UPLOADS, AGAINTRIED: CALLED,
               BEHIND: 'uploads of four backups after the group was widened', STOPPED: 'uploads after the stop', ABOVE: 'expected to be empty',
               ORDINARY: 'transport calls of a further backup', CUTOFF: "uploads of the phone's own SMS", BESIDE: 'uploads of restored SMS'},
     'M-F1': {S1: (SEEDING, 'unexpected (5)'), UM: (SEEDING, 'unexpected (5)'), UC: (SEEDING, 'unexpected (5)'), LATER: 'rows of this fetch',
@@ -2454,7 +2476,7 @@ def main():
             must(blobs(3))
             must(saved)
             name, old, new = FAULTS[a[1]]
-            note(f'### {a[1]} APPLYING {now()}')
+            note(f'### {a[1]} APPLYING {now()}' + (f' ({a[2]})' if len(a) > 2 else ''))
             note(f'- file: {paths[name]}, blob before {blob(read(paths[name]))}, blob expected {INJECTED[a[1]]}')
             note(f'- expected failing set ({len(WANT[a[1]])}): ' + ', '.join(sorted(WANT[a[1]])))
             swap([(paths[name], old, new)])
@@ -2558,6 +2580,32 @@ The story estimated 17 tests; all of them are here under its names. Sixteen are 
 
 M-H27 and M-H29 run one class only, so their sets say nothing about the other classes; that is enough for AC-11. M-H1 to M-H12 are the story's. M-H13 to M-H29 are added: each belongs to a guard that would otherwise fail under nothing, or to a line this plan adds.
 
+**The expected texts of the runs to come (A4).** How Truth 1.4.5 builds a failure (its bytecode): first the message of `assertWithMessage`, on a line of its own; then, if it can tell from the test's bytecode what was asserted on, `value of: …`; then the facts. The keys of all facts that have a value are padded to the longest, so `but was` changes its spaces with the other lines. **A message, and a key without its colon, always survive; a key with its colon does not.** Which lines get `value of:` was asked of Truth's own inference, with the test classes of the last build:
+
+| Run | Test (line of the assertion that fails) | Form | Expected fragment | Finding |
+|-----|------|------|-------------------|---------|
+| M-H27, again | `groupWidened_uploadStops…` (`SmsFirstRunTest:150`) | no message; `value of: getCalls()` | `expected to be empty`, `[checkSettings` | **corrected**; seen in the real run |
+| | `laterUpload_…` (`:56`), `restoreBeside…` (`:218`) | message | the messages | hold; seen in the real run |
+| M-H28 | the two `firstRun_limitOne_…`, `firstRun_withoutALimit_…` (`:56`); `firstRun_limitTwo_…` (`:55`) | message | the messages | hold |
+| M-H29 | `firstRun_rejectedRowIsTriedAgain` (`:104`) | no message; the inference gives nothing here, so the old text would have held by this check | `expected to be empty`, `[checkSettings` | **corrected**, so that it does not depend on that |
+| | `laterUpload_…` (`:178`) | no message; `value of: getAppended()` | `expected to be empty` (a line without a value, never padded) | holds |
+| | `groupWidened_uploadStops…` (`:149`) | message, then `value of: ids(...)` | the message | holds |
+| | the other seven (`:55`, `:56`, `:135`, `:192`, `:218`) | message | the messages | hold |
+| M-F1 | the two `failedSeed_upgrade_…` (`SmsProviderFaultsTest:83`) | no message, no `value of:` | `unexpected (2)` (a key without its colon) | hold; seen in M-H24 |
+| | `shortSeed_upgrade`, the two `seedReadError_upgrade_…` (`SmsShortReadTest:97`); `failedSeed_skipMeanwhile…` (`:279`) | message | the message; `unexpected (5)` | hold |
+| M-F2 | the two `failedSeed_skip_…` (`SmsProviderFaultsTest:143`) | no message, no `value of:` | `instance of` | hold |
+| M-F4 | `shortNewest_skip` (`SmsShortReadTest:156`) | message, then `value of:` | the message | holds |
+| | `emptyPhone_skip` (`SmsProviderFaultsTest:181`) | no message, no `value of:` | `instance of` | holds |
+| M-F5 | the two `failedWindow_…` (`SmsProviderFaultsTest:230`) | no message, no `value of:` | `unexpected (1)` | hold |
+| M-F8, M-F9, M-G19 | the short windows (`SmsShortReadTest:217`), `windowReadError_…` (`:242`), the two `lateException_…` (`SmsProviderFaultsTest:285`, `:286`), `forwardQueryThrows_…` (`SmsRecordOverlapTest:437`) | message | the messages | hold |
+| M-F12 | `shortSeed_upgrade`, the two `seedReadError_upgrade_…` (`SmsShortReadTest:99`), `failedSeed_marker…` (`:259`) | message | the messages | hold |
+| | `failedSeed_upgrade_restoredSms…` (`SmsProviderFaultsTest:111`) | no message, no `value of:` | `unexpected (1)` | holds |
+| M-G3 | eleven of `SmsRecordOverlapTest` (`:126`, `:176`, `:216`, `:236`, `:258`, `:279`, `:357`, `:375`) | message (`:357` also `value of:`) | the messages | hold |
+| | `overlap_restoreRaises…_everyRowUploadedOnce` (`Overlap:184`) | message | the message; `unexpected (1)` | holds |
+| M-G17 | `raiseDuringTheSeedQuery_…` (`SmsRecordOverlapTest:305`) | message | the message | holds |
+
+This story changed the assertion of one test among these, `overlap_restoreRaises…` (E-31); its text is of this plan. The texts of the others come from U-082 and U-084 and their lines are unedited.
+
 **P-D, earlier injections.** Of the eight the story names, five anchor in lines this story changes: M-F1, M-F2 (its line keeps its text, the method it calls changes), M-F5, M-F8, and M-G17 (inside the loop whose head changes). **M-G11, M-G16 and M-G18 do not:** their lines and the lines around them are the same; they are not run again. Four more, not named by the story, anchor in changed lines and are run too: M-F4, M-F9, M-F12, M-G19. M-G3 is run to see the stricter assertion of `Overlap` fail.
 
 | Id | Form now | Must fail |
@@ -2637,7 +2685,7 @@ git grep -h "@Test" HEAD -- 'app/src/test/**/*.java' 'app/src/test/**/*.kt' | gr
 run I0 $GATE; san "$L/I0-run.txt" "$E/I0-gate.txt"; grep -vE '^  com\.' "$E/I0-gate.txt"; cov I0
 ```
 
-Expected: `written`; HEAD, noted as `START`; nothing before `porcelain-end`; `ancestor-exit=0` and nothing before `changed-since-end` (neither code nor requirement nor design has changed since `4b0d298e`); **`requirement` and `record` both `9ce4c75c49ff1dde586e74cb7a6b5399ba57b5bd`, `design` and `record` both `1e6068184aa10823f23c2944c66876104bd8acb0`**; `status: implemented`; `AC-14 in the story: 1`; `11b7a63ec052668a24423dce7d731a5283a3a831`; only `ok`, the five new files `absent`, `state-exit=0`; five times `status: done`; `1073`; `14` and `7716edd860e7a2f3728b47e786109f67360220c7b92382eddfdc2eb76fbd5d7a`; no daemon `BUSY`. Gate: `exit=0`, `refusal=none`, `files=108 tests=1073 failures=0 errors=0 skipped=2`. Coverage: `activity` 390 to 420 of 1023 with `RESULT cover end OK`; `mail` 600 of 746, `mail.transport` 314 of 357, `preferences` 481 or 476 of 574, `service` 1474 of 1645. **Begin the implementation log now.**
+Expected: `written`; HEAD, noted as `START`; nothing before `porcelain-end`; `ancestor-exit=0` and nothing before `changed-since-end` (neither code nor requirement nor design has changed since `4b0d298e`); **`requirement` and `record` both `9ce4c75c49ff1dde586e74cb7a6b5399ba57b5bd`, `design` and `record` both `1e6068184aa10823f23c2944c66876104bd8acb0`**; `status: implemented`; `AC-14 in the story: 1`; `1289541284fcbc4ba28319c60c1a3f8e38c9c880`; only `ok`, the five new files `absent`, `state-exit=0`; five times `status: done`; `1073`; `14` and `7716edd860e7a2f3728b47e786109f67360220c7b92382eddfdc2eb76fbd5d7a`; no daemon `BUSY`. Gate: `exit=0`, `refusal=none`, `files=108 tests=1073 failures=0 errors=0 skipped=2`. Coverage: `activity` 390 to 420 of 1023 with `RESULT cover end OK`; `mail` 600 of 746, `mail.transport` 314 of 357, `preferences` 481 or 476 of 574, `service` 1474 of 1645. **Begin the implementation log now.**
 
 ### I1 — Red (run 2)
 
@@ -2680,7 +2728,7 @@ Expected each time: only `ok`, `APPLIED …`, `RESTORED`, `restore-exit=0`; `exi
 
 ### Session 2
 
-### I5 — Check, then the other injections (runs 17 to 43)
+### I5 — Check, then the other injections (runs 17 to 31; the rest in session 3)
 
 ```bash
 { git rev-parse HEAD; git status --porcelain --untracked-files=all -- $WATCH; git hash-object --no-filters $TL/u085.py; u85 state fixed; echo "state-exit=$?"; for i in $(seq 1 12); do echo "M-H$i $(grep -h '^RESULT' $E/M-H$i.txt)"; done; grep -cE '^### .* APPLYING|^- restored: |^- verdict: detected' $E/mutation-log.md; ./gradlew --status; } > "$L/I5-check.log" 2>&1; san "$L/I5-check.log" $E/I5-check.txt; cat $E/I5-check.txt
@@ -2690,7 +2738,40 @@ Expected: `START`; nine ` M` and five `??` under `app/`, nothing else; the tool'
 
 Then the call of I4 for `M-H13` to `M-H29` and `M-F1 M-F2 M-F4 M-F5 M-F8 M-F9 M-F12 M-G3 M-G17 M-G19`, one by one. M-H22 takes a minute longer and runs one test: `cases=1`; M-H27 and M-H29 run one class: `cases=13`.
 
-### I6 — End (run 44)
+**Session 2 ended here at M-H27 (row D4):** runs 17 to 31, M-H13 to M-H26 `detected`, M-H27 stopped by the tool's wrong text (Amendment A4).
+
+### Session 3
+
+### I5, continued — Check, M-H27 again, then the rest (runs 32 to 44)
+
+The shell block of 6.0 opens every call, as before.
+
+```bash
+cp $TL/u085.py "$WORK/u085-a3.py"; git hash-object --no-filters $TL/u085.py $PL
+py -c "
+import re, sys
+t = open(sys.argv[1], encoding='utf-8', newline='').read().replace('\r\n', '\n')
+b = re.search(r'^#### T-1 .*?^\x60{3}python\n(.*?)^\x60{3}$', t, re.S | re.M).group(1)
+open(sys.argv[2], 'wb').write(b.encode()); print('written')
+" $PL $TL/u085.py
+{ git rev-parse HEAD; git diff --name-only f03483b2 HEAD -- $WATCH; echo "changed-since-end"; git status --porcelain --untracked-files=all -- $WATCH; git hash-object --no-filters $PL $TL/u085.py; u85 state fixed; echo "state-exit=$?"; u85 copies "$WORK" > "$L/I5a4-copies.txt" 2>&1; echo "copies-exit=$?"
+for w in '^### .* APPLYING' '^- restored: ' '^- verdict: detected' '^- verdict: NOT'; do echo "$w $(grep -cE "$w" $E/mutation-log.md)"; done; ./gradlew --status; } > "$L/I5-check-a4.log" 2>&1; san "$L/I5-check-a4.log" $E/I5-check-a4.txt; cat $E/I5-check-a4.txt
+```
+
+Expected: first `11b7a63ec052668a24423dce7d731a5283a3a831` (the tool of sessions 1 and 2) and the plan's blob, then `written`. HEAD is `f03483b2…` or a later commit; nothing before `changed-since-end`; nine ` M` and five `??` under `app/`, nothing else; the plan's blob **as the brief names it**; the tool `1289541284fcbc4ba28319c60c1a3f8e38c9c880`; only `ok` and `state-exit=0`: no injection is applied; `copies-exit=0`; the injection log `27`, `27`, `26`, `1`; no daemon `BUSY`.
+
+**M-H27 again (run 32),** under a name of its own, so that the first run's files stay:
+
+```bash
+I=M-H27; N=M-H27-a4; u85 inject "$WORK" $I a4 > "$L/$N-blobs.txt" 2>&1; if grep -q "^APPLIED $I " "$L/$N-blobs.txt"; then run $N :app:testDebugUnitTest $(u85 classes $I); fi
+{ u85 restore "$WORK"; echo "restore-exit=$?"; } >> "$L/$N-blobs.txt" 2>&1; save $I $N; u85 verdict $I "$E/$N.txt"; tail -n 8 $E/mutation-log.md
+```
+
+Expected: `RESULT run=M-H27 cases=13 failed=3 expected-failures=3 matches`, `restore-exit=0`, `judge-exit=0`; in the log `### M-H27 APPLYING <time> (a4)` and `verdict: detected`.
+
+Then the call of I4 for `M-H28 M-H29 M-F1 M-F2 M-F4 M-F5 M-F8 M-F9 M-F12 M-G3 M-G17 M-G19` (runs 33 to 44), one by one; M-H29 with `cases=13`. No entry and no evidence file of the 26 good runs is touched. Safe places to stop: between two injections, and before I6.
+
+### I6 — End (run 45)
 
 ```bash
 u85 state fixed > "$L/I6-gate-blobs.txt" 2>&1; run I6-gate $GATE; save SUITE I6-gate; cov I6
@@ -2708,13 +2789,13 @@ echo "--- comment lines only"; git diff -U0 -- app/src/main/java/com/zegoggles/s
 echo "--- IC-3"; grep -n "moveTo" $FP; echo "--- AC-11"; for w in '^### .* APPLYING' '^- restored: ' '^- verdict: detected' '^- verdict: NOT'; do echo "$w $(grep -cE "$w" $E/mutation-log.md)"; done; } > "$L/I6-final.log" 2>&1; san "$L/I6-final.log" $E/I6-final.txt; cat $E/I6-final.txt
 ```
 
-Expected: `exit=0`, `refusal=none`, `files=112 tests=1106 failures=0 errors=0 skipped=2`, `RESULT run=SUITE … matches`; nine ` M`, five `??`, nothing else; the nine numstat pairs; `1106`; the frozen rule `14` and the hash of I0; no assignment changed (`grep-exit=1`); IC-2 prints nothing (`grep-exit=1`), then two lines (`Prefs`, `BW`); comment lines only; the nine lines of 2.8; the injection log with 39, 39, 39 and 0. **`I6-cr022.txt`:** `lines=1`, `1`, `5`, `1`, `2`; the `removeIf` line below `if (stored <= 0 && watermark > 0) {`; the requirement and the design with the blobs of I0. In `I6-gate.txt` every test that AC-1 to AC-8 and AC-14 name stands as passed (AC-13). The checks read the working tree; after the commit the orchestrator repeats AC-12's `git diff` commands with `<start>` and `<end>`.
+Expected: `exit=0`, `refusal=none`, `files=112 tests=1106 failures=0 errors=0 skipped=2`, `RESULT run=SUITE … matches`; nine ` M`, five `??`, nothing else; the nine numstat pairs; `1106`; the frozen rule `14` and the hash of I0; no assignment changed (`grep-exit=1`); IC-2 prints nothing (`grep-exit=1`), then two lines (`Prefs`, `BW`); comment lines only; the nine lines of 2.8; the injection log with 40, 40, 39 and 1 (M-H27 stands there twice). **`I6-cr022.txt`:** `lines=1`, `1`, `5`, `1`, `2`; the `removeIf` line below `if (stored <= 0 && watermark > 0) {`; the requirement and the design with the blobs of I0. In `I6-gate.txt` every test that AC-1 to AC-8 and AC-14 name stands as passed (AC-13). The checks read the working tree; after the commit the orchestrator repeats AC-12's `git diff` commands with `<start>` and `<end>`.
 
 **Coverage.** Totals counted with JaCoCo's own analyser on the compiled classes: `service` **1679** lines (1645 + 34 `Fetcher` - 2 `BW` + 2 `Harness`), `preferences` **583** (574 + 9). `Harness` is the only test-side class that changes a total; every new class has "Test" in its name and is not counted. Covered, derived: `service` about 1511 (every new line; six lines of `BW` that no test reached, the two `SecurityException` branches), not below 1505; `preferences` 490 or 485; `mail` 600 of 746, `mail.transport` 314 of 357; `activity` `cover end OK`. No floor and no build file changes.
 
 ## 7. The Implementation Log, the Scan, the Files
 
-**The log** (`$W/implementation-log.md`) says: `START`, blobs, totals, coverage, the hash of the saved APK, Gradle runs with their times, rows that fired; every test with its label (red, guard) and what became of it; the table of 2.8 (IC-3); then, in three lists:
+**The log** (`$W/implementation-log.md`) says: `START`, blobs, totals, coverage, the hash of the saved APK, Gradle runs with their times, rows that fired (D4 at M-H27); **the table of runs shows M-H27 twice:** the first run with "the planned three failed; the tool's text was wrong, ruling 204", the second marked `a4`; every test with its label (red, guard) and what became of it; the table of 2.8 (IC-3); then, in three lists:
 
 - **Shown by a probe that was seen failing:** AC-1, AC-2, AC-3 (both passes, cursors included), AC-4, AC-5 (first half at I1, second half through M-H16), AC-6 (the tries after a widened group through M-H10), **AC-14: both sequences of the loss at I1, and that later backups, the owner's first backup and a restored SMS are as 2.9 says through M-H25 to M-H29**, AC-7, AC-8 (through M-H12), the six gaps of 2.6, the harness's limit (M-H22), `Overlap`'s "once" (M-G3).
 - **Rests on a guard that no injection makes fail:** one half of `cutOffRestore_…`: that the *restored* SMS goes up at most once more. M-H29 makes that test fail at its other half; the bound itself is read (2.9).
@@ -2739,7 +2820,7 @@ grep -rnE 'scan|START' $W/implementation-log.md $E --exclude-dir=tools | grep -c
 command ls -1 $TL     # u085.py only
 ```
 
-**Files for the orchestrator's commit:** the nine files of section 3; the five new test files; `$W/implementation-log.md`; `$TL/u085.py`; `$E/I0-{start,gate,coverage,lines}.txt`, `I1-red.txt`, `I2-part1.txt`, `I3-{suite,copies,coverage,lines}.txt`, `I5-check.txt`, `mutation-log.md`, the 39 files `M-….txt`, `I6-{gate,coverage,lines,final,cr022}.txt`.
+**Files for the orchestrator's commit:** the nine files of section 3; the five new test files; `$W/implementation-log.md`; `$TL/u085.py`; `$E/I0-{start,gate,coverage,lines}.txt`, `I1-red.txt`, `I2-part1.txt`, `I3-{suite,copies,coverage,lines}.txt`, `I5-{check,stop,check-a4}.txt`, `mutation-log.md`, the 39 files `M-….txt`, `M-H27-{texts,a4}.txt`, `I6-{gate,coverage,lines,final,cr022}.txt`.
 
 ## 8. Decision Table (no row is a repair)
 
@@ -2891,7 +2972,7 @@ Without the restore the next backup would seed up to 11:00 and upload N2 and N3 
 | SC-P3 | **The same gap as SC-P1 where the seeding succeeds:** a Skip that sets a later date while the seed query of a backup runs makes that backup take the SMS below its own watermark for late ones (`Fetcher:95-100`, `lookBack` stays true). Second copies, no loss. Read, not run; older than this story, and since U-086 only Skip can cause it | (a) Into the record of SC-8. (b) Here: the condition of SC-P1 for both ways, one line, against AC-12's third check | (a) |
 | SC-P4 | Tests that call `doWork()` without the harness keep no limit (2.7) | (a) A small later clean-up, or BUG-039. (b) A limit for the test task, a build change. (c) More edits here | (a) |
 | **SC-P6** (A1; **ruling 200: (a)**) | **What the cure of 2.9 leaves:** if a *restore* writes the first watermark, SMS rejected before and dated above it keep their entry and are passed over after the group is widened. Seen in the model with A2 | (a) State it in CR-022 and put it into the bug record of the close. (b) Let `raiseSmsWatermark` forget as well: then the entry of a restored SMS in flight is at stake there too, and a rule of U-084 is touched | (a). It needs a chosen group, a first backup that uploads nothing, a restore, and then a widened group. With the owner's settings (no group is known to me) it is far off |
-| SC-P5 | Size: 38 Gradle runs (44 since A1) against the story's "18 to 20 without the re-runs". Seventeen added injections (M-H13 to M-H29), ten re-runs. Two sessions still suffice | (a) As planned. (b) Without M-H13, M-H14, M-H18 to M-H21: the handed-over gaps would have guards nobody has seen fail | (a) |
+| SC-P5 | Size: 38 Gradle runs (44 since A1, 45 since A4) against the story's "18 to 20 without the re-runs". Seventeen added injections (M-H13 to M-H29), ten re-runs. Two sessions still suffice (a third since the stop, A4) | (a) As planned. (b) Without M-H13, M-H14, M-H18 to M-H21: the handed-over gaps would have guards nobody has seen fail | (a) |
 
 **Hand-overs.**
 
@@ -2910,6 +2991,7 @@ Without the restore the next backup would seed up to 11:00 and upload N2 and N3 
 - `Fetcher`, `Prefs`, `Late` in the states part 1 and fixed compiled with JDK 25; `BW`, `RW` fixed, the five new test files and the four changed ones with Kotlin 2.4.21, all against the class files of the last build; the tests also against the unchanged code. No error, no warning in a new file.
 - **For A1 everything was compiled again** and every state and injection run again.
 - **The model:** a small program on a plain JVM that runs the test classes' own text against the real compiled `Fetcher`, `Prefs`, `BulkFetcher`, `BackupCursors`, `LateVisibleSmsCursor`, `Preferences`, with the framework's cursor classes from an Android 4.4 jar of the local cache. **Stand-ins:** the log, the content resolver and provider base class, the context; the worker (a port of its loop, of Skip and of its `catch` blocks); the restore's insert (a port); the converter ("no address, or outside the group: nothing"). It ran the start, part 1, the fixed state and 37 of the 39 injections, all on the final files; its failure texts were then given to the tool's `judge`, which found every set and text as planned. AC-7's test 20 times on each side.
+- **What the model lacked (A4).** It used the same Truth, 1.4.5, but not the bytecode library ASM, which Truth's own `pom` names. Truth reads the test's class file with it to write the line `value of: …`; if the library is missing it leaves the line out without a word. So the model's texts had no such line and no padding from it. With ASM added the model prints the real text of M-H27 letter by letter. The model was then run again for the start, part 1, the fixed state, M-H27 and 13 more of the finished runs: **the failure texts of all 52 failed cases equal the real ones** in `evidence/` (apart from the exception's class name in front of five and the worker's counts in a success). *What else could be wrong for this reason:* only a text that contains `but was` or another padded key with its colon. The tool had two, both corrected; `but was : -1` of the first-run marker is proven by three real runs. Which tests fail, and in which line, does not depend on it.
 - **For the cure, random histories in the model:** 30,000 phones without a watermark, one to nine SMS (sent and received, inside and outside the group, without an address, with equal dates, within minutes or over 15 hours), a limit of 1 to 4 or none, uploads that stop, one or two cut-off restores; in 20,000 the group is widened before the first upload.
 
 | Code | Histories in which an own SMS was never uploaded | An own SMS uploaded twice | A restored SMS uploaded more than once |
@@ -2924,6 +3006,8 @@ Without the restore the next backup would seed up to 11:00 and upload N2 and N3 
 - **For A2:** `Fetcher` compiled again in both states (comments only, so no run of the 39 injections was repeated; their blobs were computed anew). The two orders of rulings 200 and 201 and the one of remark 3 (section 10) were run in the model on the code at HEAD and on the planned code: the SMS are left out in both, and in the counter-case (the upload stored before the raise) they are uploaded.
 - The totals of section 6 with JaCoCo's analyser 0.8.16 on the old and the new class files.
 - All shell blocks and the tool, taken from this text, run in a new clone of `4b0d298e`, with a stand-in for `gradlew` that recognises the state of the sources and writes result files with the model's failure texts (those of M-H12 and M-H22 written by hand), and the last build's coverage report. Every blob, set and total as stated: 44 runs, all 43 verdicts `matches`, the injection log complete (39, 39, 39, 0), the searches for CR-022 1, 1, 5, 1 and 2; an address put into the log was found by the scan. This tests the commands, not the tests, and not the coverage at the end.
+
+**For A4** the commands of session 3 were replayed in a new clone of `f03483b2` with the working tree's fourteen files and evidence, and the stand-in for Gradle. M-H27 got the real failure texts of `M-H27-texts.txt`: the old tool rejects them, the new one accepts them. The new tool rejects the same run when the test fails at another assertion (line 145), when it passes, and when a fourth test fails. The other runs got the texts of the corrected model: 14 runs, all `matches`; the injection log ends with 40, 40, 39 and 1.
 
 **For A3** nothing was compiled or replayed: only text outside the edits, the files and the tool has changed, which the comparison of the blobs shows.
 
@@ -2972,8 +3056,10 @@ Without the restore the next backup would seed up to 11:00 and upload N2 and N3 
 | U-084: plan (sections 10, 10.6, tool), QA results, code review; U-082: tool, plan (parts); U-086: plan (parts), tool, code and plan review (parts); BUG-051: plan, evidence; BUG-045: plan (parts), tool; U-083: plan, section 9a | `sdlc/artifacts/build/sprints/sprint-025/` | Brief, gaps, injections, conventions, device helpers |
 | U-088, U-089, BUG-049 (parts) | the same folder | Hand-overs |
 | BUG-031 (items, "Where the items go", observations); BUG-047 | `sdlc/artifacts/stories/` | What closes, what is parked |
-| Decision appendix: rulings 89, 91, 92, 119, 139, 149, 153, 157, 162, 175, 176, 184, 197 to 203; PO-AB; Records 89 to 94 (ruling 203: Record 95, from the assignment) | `sdlc/artifacts/build/feasibility/U-062/thunderbird-mail-libraries-feasibility-analysis.md` | What is bound |
+| Decision appendix: rulings 89, 91, 92, 119, 139, 149, 153, 157, 162, 175, 176, 184, 197 to 204; PO-AB; Records 89 to 95 (ruling 204 from the assignment) | `sdlc/artifacts/build/feasibility/U-062/thunderbird-mail-libraries-feasibility-analysis.md` | What is bound |
 | CR-022, its close-out edits and both passes of its review; the three gate reports of this plan, both passes | `sdlc/artifacts/build/change-records/`; `sdlc/artifacts/build/sprints/sprint-025/U-085/` | Amendments A1 to A3 |
+| The build's evidence and log up to the stop | `sdlc/artifacts/build/sprints/sprint-025/U-085/evidence/`, `implementation-log.md` | Amendment A4 |
+| Truth 1.4.5 (`Fact`, `Platform`, `ActualValueInference`), read as bytecode | the Gradle cache | How a failure is printed |
 | REQ-MODERNIZATION-020 (full, approved; as amended by CR-022) | `sdlc/artifacts/requirements/modernization/` | Every criterion cited |
 | DES-MODERNIZATION-014, D14 (parts, approved); the other designs searched for the first run, the look-back and the marker | `sdlc/artifacts/design/modernization/` | Condition (iv) |
 | CNTR-MODERNIZATION-004 (Rules 4b, 8, 9), CNTR-MODERNIZATION-007 (Rule 6), CNTR-MODERNIZATION-006 (status): all approved | `sdlc/artifacts/design/contracts/` | Who waits for whom; what an upload promises |
@@ -2987,7 +3073,7 @@ Without the restore the next backup would seed up to 11:00 and upload N2 and N3 
 
 ## Verdict
 
-**PASS.** Every start condition is met and every item is anchored at HEAD. Each criterion has a test whose failure was derived and then seen in a model with the real classes, or is a named guard with an injection that makes it fail; each state the developer passes through is checked by its blob. The cure the product owner asked for is sound, changes nothing in an ordinary first backup and costs at most one accepted duplicate for each restore that was cut off, or is at work when the first upload is stored, between an insert and its raise (rulings 89, 176 and 202). The approved requirement now says what is built, and the planned code meets it sentence by sentence. All three plan gates have passed (second pass, on Amendment A2); the build can start on this text.
+**PASS.** Every start condition is met and every item is anchored at HEAD. Each criterion has a test whose failure was derived and then seen in a model with the real classes, or is a named guard with an injection that makes it fail; each state the developer passes through is checked by its blob. The cure the product owner asked for is sound, changes nothing in an ordinary first backup and costs at most one accepted duplicate for each restore that was cut off, or is at work when the first upload is stored, between an insert and its raise (rulings 89, 176 and 202). The approved requirement now says what is built, and the planned code meets it sentence by sentence. All three plan gates have passed (second pass, on Amendment A2). Since A4 two expected texts of the tool are right and a third session finishes the build.
 
 ## Phase Completion Report
 ---
@@ -2998,5 +3084,5 @@ artifact_path: "sdlc/artifacts/build/sprints/sprint-025/U-085/plan.md"
 story_status: "in-progress"
 current_build_phase: "planning"
 errors: []
-notes: "Amendment A3, text only, after all three plan gates passed on A2. Every source, test, tool and injected blob is that of A2. Counts unchanged: 33 new tests (17 fail first, 16 guards), 1106 in all; 29 injections and 10 re-runs; 44 Gradle runs (16, 28). Section 10 holds the orchestrator's steps at the close (ruling 203) and the facts for the bug record of rulings 200, 201 and 203."
+notes: "Amendment A4 after the stop at M-H27 (row D4; a wrong expected text of the tool; ruling 204). Two expected texts corrected, the other expectations of the runs to come checked. Every source, test and injected blob is that of A3. Session 3: M-H27 again, M-H28, M-H29, ten re-runs, end gate: 14 runs, 45 in all."
 ---

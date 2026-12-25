@@ -1,0 +1,230 @@
+ok  e8e8585eb355dd40b767cd14ccbc59b6f63173c5 app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java
+ok  4547002f2df19af6a8ab1ee5d69872e46feeb99e app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
+ok  2d479c4dfea36440e6fa84eff57e4faa7d973400 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  b5b89f3789c4f2fb08d4bf072045d66cb4dc213e app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt
+ok  5b4af203828db7b59e7cddb5a92a10298395525d app/src/main/java/com/zegoggles/smssync/service/LateVisibleSmsCursor.java
+ok  6b0d64cd7e4ff4b670fad8a9edec6ca8337c4202 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt
+ok  9874c71d98f17acc61870620c0e4c182b20716c8 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsOverlapAndGuardsTest.kt
+ok  1775252fb3752309533e94a7eb52b8dca22ae602 app/src/test/java/com/zegoggles/smssync/service/BackupWorkerIntegrationTest.kt
+ok  5309c92cd8e615ac9b88f4f383e69ee1abc1aabb app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerIntegrationTest.kt
+ok  0458602b33f1ff87195db24a2852bd9a969fb110 app/src/main/java/com/zegoggles/smssync/mail/MessageConverter.java
+ok  0e892529f97c43bb685e2ce7cbae4dd2377151d4 app/src/main/java/com/zegoggles/smssync/service/BackupTurn.kt
+ok  4ab8cc23f215816ea5fdf24b57f560fc0eee23ab app/src/main/java/com/zegoggles/smssync/service/BulkFetcher.java
+ok  682c78fa651ff79f48e03acdfc6366d11a08dc58 app/src/main/java/com/zegoggles/smssync/service/BackupQueryBuilder.java
+ok  2f467770ce18e4e91075f8a00135aa7aa6b1859e app/src/main/java/com/zegoggles/smssync/service/BackupCursors.java
+ok  5b2679bfc4ee671d630a796b3e8ee6bbc5e0d6ea app/src/main/java/com/zegoggles/smssync/preferences/SmsBackupWindow.java
+ok  3f71b4b9c48e03c7ce97647f48557268d09bbde1 app/src/main/java/com/zegoggles/smssync/preferences/Preferences.java
+ok  b46ffae48715df1666ee3fa08cd7a73bafe5aa18 app/src/test/java/com/zegoggles/smssync/service/BackupTurnFixtures.kt
+ok  81bc44588cce30dc3fe4b0ac58f65f65324d132c app/src/test/java/com/zegoggles/smssync/service/SmsProviderFaults.kt
+ok  279b0258ca455247bfe0f142a60abb6d34aa7749 app/src/test/java/com/zegoggles/smssync/service/SmsProviderFaultsTest.kt
+ok  0441b8f47735d0323819d5504be2720f80e2e7dc app/src/test/java/com/zegoggles/smssync/service/SmsRecordOverlapTest.kt
+ok  f2307dc25be64cb8f7b52a55ca1e6d5c4cb671b0 app/src/test/java/com/zegoggles/smssync/service/UpgradeSeedLockTest.kt
+ok  a9c0c6285883d30a8ae4c8f24753bf7dea496225 app/src/test/java/com/zegoggles/smssync/service/SmsBinaryColumnFixtures.kt
+ok  cfe7f9334f148ae34557ab8b8ca6b14c562fc836 app/src/test/java/com/zegoggles/smssync/service/WorkerLogs.kt
+ok  51661f0736541122e2079044fbf4e5e083580d75 app/src/test/java/com/zegoggles/smssync/service/ShortReadTestFixtures.kt
+ok  5f9f08d437fa86edf8469f288d330b26ba82d9e6 app/src/test/java/com/zegoggles/smssync/service/SmsShortReadTest.kt
+ok  cff0ae157adc9a595aeeee232fed4aa67166c2f7 app/src/test/java/com/zegoggles/smssync/service/SmsFirstRunTest.kt
+ok  df9e371843db2b82bb60b090c77cd11587628bdb app/src/test/java/com/zegoggles/smssync/service/SmsSelectionGapsTest.kt
+ok  32be322a5859d712073e86a1e61dae57e06b41b0 app/src/test/java/com/zegoggles/smssync/service/SmsBinaryConverterTest.kt
+ok  e8e8585eb355dd40b767cd14ccbc59b6f63173c5 fixed-BackupItemsFetcher.java
+ok  4547002f2df19af6a8ab1ee5d69872e46feeb99e fixed-DataTypePreferences.java
+ok  2d479c4dfea36440e6fa84eff57e4faa7d973400 fixed-BackupWorker.kt
+ok  b5b89f3789c4f2fb08d4bf072045d66cb4dc213e fixed-RestoreWorker.kt
+ok  5b4af203828db7b59e7cddb5a92a10298395525d fixed-LateVisibleSmsCursor.java
+ok  0458602b33f1ff87195db24a2852bd9a969fb110 fixed-MessageConverter.java
+ok  0e892529f97c43bb685e2ce7cbae4dd2377151d4 fixed-BackupTurn.kt
+ok  4ab8cc23f215816ea5fdf24b57f560fc0eee23ab fixed-BulkFetcher.java
+ok  682c78fa651ff79f48e03acdfc6366d11a08dc58 fixed-BackupQueryBuilder.java
+ok  2f467770ce18e4e91075f8a00135aa7aa6b1859e fixed-BackupCursors.java
+ok  5b2679bfc4ee671d630a796b3e8ee6bbc5e0d6ea fixed-SmsBackupWindow.java
+ok  3f71b4b9c48e03c7ce97647f48557268d09bbde1 fixed-Preferences.java
+ok  e234088532946cdb55ca8a992d69b35713da47c9 app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java
+ok  4547002f2df19af6a8ab1ee5d69872e46feeb99e app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
+ok  2d479c4dfea36440e6fa84eff57e4faa7d973400 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  b5b89f3789c4f2fb08d4bf072045d66cb4dc213e app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt
+ok  5b4af203828db7b59e7cddb5a92a10298395525d app/src/main/java/com/zegoggles/smssync/service/LateVisibleSmsCursor.java
+ok  6b0d64cd7e4ff4b670fad8a9edec6ca8337c4202 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt
+ok  9874c71d98f17acc61870620c0e4c182b20716c8 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsOverlapAndGuardsTest.kt
+ok  1775252fb3752309533e94a7eb52b8dca22ae602 app/src/test/java/com/zegoggles/smssync/service/BackupWorkerIntegrationTest.kt
+ok  5309c92cd8e615ac9b88f4f383e69ee1abc1aabb app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerIntegrationTest.kt
+ok  0458602b33f1ff87195db24a2852bd9a969fb110 app/src/main/java/com/zegoggles/smssync/mail/MessageConverter.java
+ok  0e892529f97c43bb685e2ce7cbae4dd2377151d4 app/src/main/java/com/zegoggles/smssync/service/BackupTurn.kt
+ok  4ab8cc23f215816ea5fdf24b57f560fc0eee23ab app/src/main/java/com/zegoggles/smssync/service/BulkFetcher.java
+ok  682c78fa651ff79f48e03acdfc6366d11a08dc58 app/src/main/java/com/zegoggles/smssync/service/BackupQueryBuilder.java
+ok  2f467770ce18e4e91075f8a00135aa7aa6b1859e app/src/main/java/com/zegoggles/smssync/service/BackupCursors.java
+ok  5b2679bfc4ee671d630a796b3e8ee6bbc5e0d6ea app/src/main/java/com/zegoggles/smssync/preferences/SmsBackupWindow.java
+ok  3f71b4b9c48e03c7ce97647f48557268d09bbde1 app/src/main/java/com/zegoggles/smssync/preferences/Preferences.java
+ok  b46ffae48715df1666ee3fa08cd7a73bafe5aa18 app/src/test/java/com/zegoggles/smssync/service/BackupTurnFixtures.kt
+ok  81bc44588cce30dc3fe4b0ac58f65f65324d132c app/src/test/java/com/zegoggles/smssync/service/SmsProviderFaults.kt
+ok  279b0258ca455247bfe0f142a60abb6d34aa7749 app/src/test/java/com/zegoggles/smssync/service/SmsProviderFaultsTest.kt
+ok  0441b8f47735d0323819d5504be2720f80e2e7dc app/src/test/java/com/zegoggles/smssync/service/SmsRecordOverlapTest.kt
+ok  f2307dc25be64cb8f7b52a55ca1e6d5c4cb671b0 app/src/test/java/com/zegoggles/smssync/service/UpgradeSeedLockTest.kt
+ok  a9c0c6285883d30a8ae4c8f24753bf7dea496225 app/src/test/java/com/zegoggles/smssync/service/SmsBinaryColumnFixtures.kt
+ok  cfe7f9334f148ae34557ab8b8ca6b14c562fc836 app/src/test/java/com/zegoggles/smssync/service/WorkerLogs.kt
+ok  51661f0736541122e2079044fbf4e5e083580d75 app/src/test/java/com/zegoggles/smssync/service/ShortReadTestFixtures.kt
+ok  5f9f08d437fa86edf8469f288d330b26ba82d9e6 app/src/test/java/com/zegoggles/smssync/service/SmsShortReadTest.kt
+ok  cff0ae157adc9a595aeeee232fed4aa67166c2f7 app/src/test/java/com/zegoggles/smssync/service/SmsFirstRunTest.kt
+ok  df9e371843db2b82bb60b090c77cd11587628bdb app/src/test/java/com/zegoggles/smssync/service/SmsSelectionGapsTest.kt
+ok  32be322a5859d712073e86a1e61dae57e06b41b0 app/src/test/java/com/zegoggles/smssync/service/SmsBinaryConverterTest.kt
+APPLIED M-F1 app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java
+ok  e8e8585eb355dd40b767cd14ccbc59b6f63173c5 fixed-BackupItemsFetcher.java
+ok  4547002f2df19af6a8ab1ee5d69872e46feeb99e fixed-DataTypePreferences.java
+ok  2d479c4dfea36440e6fa84eff57e4faa7d973400 fixed-BackupWorker.kt
+ok  b5b89f3789c4f2fb08d4bf072045d66cb4dc213e fixed-RestoreWorker.kt
+ok  5b4af203828db7b59e7cddb5a92a10298395525d fixed-LateVisibleSmsCursor.java
+ok  0458602b33f1ff87195db24a2852bd9a969fb110 fixed-MessageConverter.java
+ok  0e892529f97c43bb685e2ce7cbae4dd2377151d4 fixed-BackupTurn.kt
+ok  4ab8cc23f215816ea5fdf24b57f560fc0eee23ab fixed-BulkFetcher.java
+ok  682c78fa651ff79f48e03acdfc6366d11a08dc58 fixed-BackupQueryBuilder.java
+ok  2f467770ce18e4e91075f8a00135aa7aa6b1859e fixed-BackupCursors.java
+ok  5b2679bfc4ee671d630a796b3e8ee6bbc5e0d6ea fixed-SmsBackupWindow.java
+ok  3f71b4b9c48e03c7ce97647f48557268d09bbde1 fixed-Preferences.java
+ok  e8e8585eb355dd40b767cd14ccbc59b6f63173c5 app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java
+ok  4547002f2df19af6a8ab1ee5d69872e46feeb99e app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
+ok  2d479c4dfea36440e6fa84eff57e4faa7d973400 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  b5b89f3789c4f2fb08d4bf072045d66cb4dc213e app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt
+ok  5b4af203828db7b59e7cddb5a92a10298395525d app/src/main/java/com/zegoggles/smssync/service/LateVisibleSmsCursor.java
+ok  6b0d64cd7e4ff4b670fad8a9edec6ca8337c4202 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt
+ok  9874c71d98f17acc61870620c0e4c182b20716c8 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsOverlapAndGuardsTest.kt
+ok  1775252fb3752309533e94a7eb52b8dca22ae602 app/src/test/java/com/zegoggles/smssync/service/BackupWorkerIntegrationTest.kt
+ok  5309c92cd8e615ac9b88f4f383e69ee1abc1aabb app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerIntegrationTest.kt
+ok  0458602b33f1ff87195db24a2852bd9a969fb110 app/src/main/java/com/zegoggles/smssync/mail/MessageConverter.java
+ok  0e892529f97c43bb685e2ce7cbae4dd2377151d4 app/src/main/java/com/zegoggles/smssync/service/BackupTurn.kt
+ok  4ab8cc23f215816ea5fdf24b57f560fc0eee23ab app/src/main/java/com/zegoggles/smssync/service/BulkFetcher.java
+ok  682c78fa651ff79f48e03acdfc6366d11a08dc58 app/src/main/java/com/zegoggles/smssync/service/BackupQueryBuilder.java
+ok  2f467770ce18e4e91075f8a00135aa7aa6b1859e app/src/main/java/com/zegoggles/smssync/service/BackupCursors.java
+ok  5b2679bfc4ee671d630a796b3e8ee6bbc5e0d6ea app/src/main/java/com/zegoggles/smssync/preferences/SmsBackupWindow.java
+ok  3f71b4b9c48e03c7ce97647f48557268d09bbde1 app/src/main/java/com/zegoggles/smssync/preferences/Preferences.java
+ok  b46ffae48715df1666ee3fa08cd7a73bafe5aa18 app/src/test/java/com/zegoggles/smssync/service/BackupTurnFixtures.kt
+ok  81bc44588cce30dc3fe4b0ac58f65f65324d132c app/src/test/java/com/zegoggles/smssync/service/SmsProviderFaults.kt
+ok  279b0258ca455247bfe0f142a60abb6d34aa7749 app/src/test/java/com/zegoggles/smssync/service/SmsProviderFaultsTest.kt
+ok  0441b8f47735d0323819d5504be2720f80e2e7dc app/src/test/java/com/zegoggles/smssync/service/SmsRecordOverlapTest.kt
+ok  f2307dc25be64cb8f7b52a55ca1e6d5c4cb671b0 app/src/test/java/com/zegoggles/smssync/service/UpgradeSeedLockTest.kt
+ok  a9c0c6285883d30a8ae4c8f24753bf7dea496225 app/src/test/java/com/zegoggles/smssync/service/SmsBinaryColumnFixtures.kt
+ok  cfe7f9334f148ae34557ab8b8ca6b14c562fc836 app/src/test/java/com/zegoggles/smssync/service/WorkerLogs.kt
+ok  51661f0736541122e2079044fbf4e5e083580d75 app/src/test/java/com/zegoggles/smssync/service/ShortReadTestFixtures.kt
+ok  5f9f08d437fa86edf8469f288d330b26ba82d9e6 app/src/test/java/com/zegoggles/smssync/service/SmsShortReadTest.kt
+ok  cff0ae157adc9a595aeeee232fed4aa67166c2f7 app/src/test/java/com/zegoggles/smssync/service/SmsFirstRunTest.kt
+ok  df9e371843db2b82bb60b090c77cd11587628bdb app/src/test/java/com/zegoggles/smssync/service/SmsSelectionGapsTest.kt
+ok  32be322a5859d712073e86a1e61dae57e06b41b0 app/src/test/java/com/zegoggles/smssync/service/SmsBinaryConverterTest.kt
+RESTORED
+restore-exit=0
+BUILD FAILED in 56s
+exit=1
+refusal=none
+files=8 tests=79 failures=6 errors=0 skipped=0
+  com.zegoggles.smssync.service.LateVisibleSmsOverlapAndGuardsTest tests=6 failures=0 errors=0 skipped=0 13.814 s
+  com.zegoggles.smssync.service.SmsBinaryConverterTest tests=2 failures=0 errors=0 skipped=0 7.793 s
+  com.zegoggles.smssync.service.SmsFirstRunTest tests=13 failures=0 errors=0 skipped=0 14.95 s
+  com.zegoggles.smssync.service.SmsProviderFaultsTest tests=17 failures=2 errors=0 skipped=0 14.727 s
+  com.zegoggles.smssync.service.SmsRecordOverlapTest tests=22 failures=0 errors=0 skipped=0 5.15 s
+  com.zegoggles.smssync.service.SmsSelectionGapsTest tests=4 failures=0 errors=0 skipped=0 6.478 s
+  com.zegoggles.smssync.service.SmsShortReadTest tests=14 failures=4 errors=0 skipped=0 1.781 s
+  com.zegoggles.smssync.service.UpgradeSeedLockTest tests=1 failures=0 errors=0 skipped=0 0.562 s
+ok  passed 9.733 s LateVisibleSmsOverlapAndGuardsTest equalDatesSplitByTheLimit_bothUploadedAcrossTwoRuns_neitherTwice
+ok  passed 0.476 s LateVisibleSmsOverlapAndGuardsTest rejectedRowAboveTheWatermark_recorded_notTriedAgain_laterRowUploaded
+ok  passed 0.347 s LateVisibleSmsOverlapAndGuardsTest widenedLimit_recordedRowsAboveTheWatermark_doNotStarveALaterRow
+ok  passed 0.585 s LateVisibleSmsOverlapAndGuardsTest recordLock_twoThreadsWithSeparatePreferences_everyEntryIsKept
+ok  passed 0.802 s LateVisibleSmsOverlapAndGuardsTest overlap_secondBackupWaitsForTheFirst_everyRowUploadedOnce_thirdRunUploadsNothing
+ok  passed 0.416 s LateVisibleSmsOverlapAndGuardsTest overlap_restoreRaisesTheWatermarkAndPrunesInsideABackup_everyRowUploadedOnce
+ok  passed 6.33 s SmsBinaryConverterTest converter_realBinaryBody
+ok  passed 0.14 s SmsBinaryConverterTest converter_realBinaryAddress
+ok  passed 9.443 s SmsFirstRunTest firstRun_limitTwo_recordedRowsDoNotCount_theOthersDo
+ok  passed 0.678 s SmsFirstRunTest firstRun_rejectedRowIsTriedAgain
+ok  passed 0.285 s SmsFirstRunTest laterUpload_recordedSmsAboveIt_notLookedAtAgain
+ok  passed 0.248 s SmsFirstRunTest firstRun_limitOne_rejectedRowFirst_laterSmsUploaded
+ok  passed 0.183 s SmsFirstRunTest firstRun_rowNotReadable_cursorClosed
+ok  passed 0.279 s SmsFirstRunTest cutOffRestore_restoredSmsUploadedOnceMoreAtMost
+ok  passed 0.257 s SmsFirstRunTest firstRunMarker_notBesideAnotherWatermark
+ok  passed 0.409 s SmsFirstRunTest firstRun_limitOne_twoRejectedRows_laterSmsUploaded
+ok  passed 0.353 s SmsFirstRunTest firstRun_withoutALimit_everySmsOnce_rejectedOnesStayRecorded
+ok  passed 0.258 s SmsFirstRunTest restoreBesideTheFirstUpload_onlyTheSmsInFlightUploadedOnceMore
+ok  passed 0.679 s SmsFirstRunTest firstRunMarker_overlappingRestore
+ok  passed 0.212 s SmsFirstRunTest groupWidened_recordedSmsBehindTheStop_uploaded
+ok  passed 0.159 s SmsFirstRunTest groupWidened_uploadStopsAfterTheFirstSms_theOthersUploaded
+ok  passed 6.182 s SmsProviderFaultsTest failedNewest_skip_exception
+ok  passed 3.545 s SmsProviderFaultsTest forwardRowsNotRead_nothingLate
+ok  passed 0.362 s SmsProviderFaultsTest failedSeed_skip_noCursor
+ok  passed 0.272 s SmsProviderFaultsTest binaryNewestDate_skip
+ok  passed 0.251 s SmsProviderFaultsTest failedNewest_skip_noCursor
+ok  passed 0.242 s SmsProviderFaultsTest failedSeed_skip_exception
+ok  passed 0.163 s SmsProviderFaultsTest forwardRowsNotRead_oneLateSms
+ok  passed 0.172 s SmsProviderFaultsTest emptyPhone_skip
+ok  passed 0.474 s SmsProviderFaultsTest failedWindow_nothingPassedOver_exception
+ok  passed 0.28 s SmsProviderFaultsTest lateException_forward
+ok  passed 0.321 s SmsProviderFaultsTest realBinaryNewestDate_skip
+ok  failed 0.288 s SmsProviderFaultsTest failedSeed_upgrade_noCursor
+      com.google.common.truth.AssertionErrorWithFacts: unexpected (2): SMS 1, SMS 2
+      ---
+      expected      : [SMS 3]
+      but was       : [SMS 1, SMS 2, SMS 3]
+ok  failed 0.164 s SmsProviderFaultsTest failedSeed_upgrade_exception
+      com.google.common.truth.AssertionErrorWithFacts: unexpected (2): SMS 1, SMS 2
+      ---
+      expected      : [SMS 3]
+      but was       : [SMS 1, SMS 2, SMS 3]
+ok  passed 0.178 s SmsProviderFaultsTest overlappingUpgradeSeeding_lateSmsUploaded
+ok  passed 0.106 s SmsProviderFaultsTest lateException_window
+ok  passed 0.11 s SmsProviderFaultsTest failedSeed_upgrade_restoredSmsAboveTheWatermark_notUploaded
+ok  passed 0.148 s SmsProviderFaultsTest failedWindow_nothingPassedOver_noCursor
+ok  passed 0.238 s SmsRecordOverlapTest resetDuringTheForwardQuery
+ok  passed 0.116 s SmsRecordOverlapTest forwardQueryThrows_windowCursorClosed
+ok  passed 0.682 s SmsRecordOverlapTest restoreRaise_overlappingBackup
+ok  passed 0.708 s SmsRecordOverlapTest resetBetweenWatermarkAndRecord
+ok  passed 0.159 s SmsRecordOverlapTest resetBetweenTheQueries
+ok  passed 0.146 s SmsRecordOverlapTest uploadStops_smsAboveTheRaiseWentFirst
+ok  passed 0.149 s SmsRecordOverlapTest restorePrunes_duringWindowQuery_lateSmsUploaded
+ok  passed 0.612 s SmsRecordOverlapTest lookDuringAWrite_waitsForItsEntry
+ok  passed 0.166 s SmsRecordOverlapTest otherBackupsUploadAndPrune_newSmsUploaded
+ok  passed 0.222 s SmsRecordOverlapTest twoBackupsChooseAtOnce_bothHear
+ok  passed 0.132 s SmsRecordOverlapTest logLine_lateSms
+ok  passed 0.124 s SmsRecordOverlapTest raiseDuringWindowQuery_smsAboveItFirst_thenTheOldest
+ok  passed 0.101 s SmsRecordOverlapTest upgradeSeeding_restorePrunesDuringTheSeedQuery_nothingUploaded
+ok  passed 0.07 s SmsRecordOverlapTest selectionEndsWithTheFetch_alsoWhenItFails
+ok  passed 0.131 s SmsRecordOverlapTest raiseDuringTheSeedQuery_olderSmsIsNotPassedOver
+ok  passed 0.665 s SmsRecordOverlapTest restorePrunes_betweenWatermarkAndRecord_lateSmsUploaded
+ok  passed 0.125 s SmsRecordOverlapTest restoredRowPrunedAtOnce_newSmsUploaded
+ok  passed 0.103 s SmsRecordOverlapTest limitOne_twoRowsShareARecordedKey_laterSmsUploaded
+ok  passed 0.119 s SmsRecordOverlapTest restorePrunes_duringForwardQuery_lateSmsUploaded
+ok  passed 0.09 s SmsRecordOverlapTest everyWayIntoTheRecord_isHeard
+ok  passed 0.135 s SmsRecordOverlapTest recordedRowAboveARaise_olderSmsIsNotPassedOver
+ok  passed 0.14 s SmsRecordOverlapTest restoredRowsAboveTheWatermark_duringWindowQuery_newSmsUploaded
+ok  passed 0.753 s SmsSelectionGapsTest skipsWrite_waitsForAWriteInProgress
+ok  passed 4.548 s SmsSelectionGapsTest raise_nothingDropped_smsAboveItStillFirst
+ok  passed 0.456 s SmsSelectionGapsTest raise_rowRecordedBefore_keepsItsPlaceInTheCount
+ok  passed 0.709 s SmsSelectionGapsTest endOfAChoice_waitsForAWriteInProgress
+ok  failed 0.205 s SmsShortReadTest shortSeed_upgrade
+      com.google.common.truth.AssertionErrorWithFacts: uploads beside the incomplete seeding
+      unexpected (5): SMS 5, SMS 4, SMS 3, SMS 2, SMS 1
+      ---
+      expected      : [SMS 6]
+      but was       : [SMS 5, SMS 4, SMS 3, SMS 2, SMS 1, SMS 6]
+ok  failed 0.091 s SmsShortReadTest failedSeed_skipMeanwhileSetsALaterDate_olderSmsNotUploaded
+      com.google.common.truth.AssertionErrorWithFacts: rows of this fetch
+      expected to be empty
+      but was: [1]
+ok  failed 0.314 s SmsShortReadTest seedReadError_upgrade_cell
+      com.google.common.truth.AssertionErrorWithFacts: uploads beside the incomplete seeding
+      unexpected (5): SMS 5, SMS 4, SMS 3, SMS 2, SMS 1
+      ---
+      expected      : [SMS 6]
+      but was       : [SMS 5, SMS 4, SMS 3, SMS 2, SMS 1, SMS 6]
+ok  failed 0.167 s SmsShortReadTest seedReadError_upgrade_move
+      com.google.common.truth.AssertionErrorWithFacts: uploads beside the incomplete seeding
+      unexpected (5): SMS 5, SMS 4, SMS 3, SMS 2, SMS 1
+      ---
+      expected      : [SMS 6]
+      but was       : [SMS 5, SMS 4, SMS 3, SMS 2, SMS 1, SMS 6]
+ok  passed 0.109 s SmsShortReadTest shortNewest_skip
+ok  passed 0.071 s SmsShortReadTest windowReadError_firstPass_failsTheFetch_cursorClosed
+ok  passed 0.081 s SmsShortReadTest seedRowWithoutKey_isNotAShortRead
+ok  passed 0.102 s SmsShortReadTest seedReadError_skip_cell
+ok  passed 0.094 s SmsShortReadTest seedReadError_skip_move
+ok  passed 0.149 s SmsShortReadTest shortWindow_secondPass
+ok  passed 0.139 s SmsShortReadTest shortWindow_firstPass
+ok  passed 0.077 s SmsShortReadTest missingPermission_isNotAFailedRead
+ok  passed 0.097 s SmsShortReadTest shortSeed_skip
+ok  passed 0.077 s SmsShortReadTest failedSeed_markerWrittenMeanwhile_looksBack
+ok  passed 0.558 s UpgradeSeedLockTest markerLookedForAgain_anotherBackupsWriteWaitsForTheSeeding
+RESULT run=M-F1 cases=79 failed=6 expected-failures=6 matches
+judge-exit=0

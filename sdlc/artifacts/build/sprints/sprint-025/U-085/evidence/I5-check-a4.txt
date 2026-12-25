@@ -1,0 +1,56 @@
+f03483b22ffb9e25e8122a0f83fb9992b605995e
+changed-since-end
+ M app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
+ M app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java
+ M app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ M app/src/main/java/com/zegoggles/smssync/service/LateVisibleSmsCursor.java
+ M app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt
+ M app/src/test/java/com/zegoggles/smssync/service/BackupWorkerIntegrationTest.kt
+ M app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt
+ M app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsOverlapAndGuardsTest.kt
+ M app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerIntegrationTest.kt
+?? app/src/test/java/com/zegoggles/smssync/service/ShortReadTestFixtures.kt
+?? app/src/test/java/com/zegoggles/smssync/service/SmsBinaryConverterTest.kt
+?? app/src/test/java/com/zegoggles/smssync/service/SmsFirstRunTest.kt
+?? app/src/test/java/com/zegoggles/smssync/service/SmsSelectionGapsTest.kt
+?? app/src/test/java/com/zegoggles/smssync/service/SmsShortReadTest.kt
+6ffd1a2bcee62d8f41a070e3ae5fa9cae6e6e250
+1289541284fcbc4ba28319c60c1a3f8e38c9c880
+ok  e8e8585eb355dd40b767cd14ccbc59b6f63173c5 app/src/main/java/com/zegoggles/smssync/service/BackupItemsFetcher.java
+ok  4547002f2df19af6a8ab1ee5d69872e46feeb99e app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
+ok  2d479c4dfea36440e6fa84eff57e4faa7d973400 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  b5b89f3789c4f2fb08d4bf072045d66cb4dc213e app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt
+ok  5b4af203828db7b59e7cddb5a92a10298395525d app/src/main/java/com/zegoggles/smssync/service/LateVisibleSmsCursor.java
+ok  6b0d64cd7e4ff4b670fad8a9edec6ca8337c4202 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt
+ok  9874c71d98f17acc61870620c0e4c182b20716c8 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsOverlapAndGuardsTest.kt
+ok  1775252fb3752309533e94a7eb52b8dca22ae602 app/src/test/java/com/zegoggles/smssync/service/BackupWorkerIntegrationTest.kt
+ok  5309c92cd8e615ac9b88f4f383e69ee1abc1aabb app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerIntegrationTest.kt
+ok  0458602b33f1ff87195db24a2852bd9a969fb110 app/src/main/java/com/zegoggles/smssync/mail/MessageConverter.java
+ok  0e892529f97c43bb685e2ce7cbae4dd2377151d4 app/src/main/java/com/zegoggles/smssync/service/BackupTurn.kt
+ok  4ab8cc23f215816ea5fdf24b57f560fc0eee23ab app/src/main/java/com/zegoggles/smssync/service/BulkFetcher.java
+ok  682c78fa651ff79f48e03acdfc6366d11a08dc58 app/src/main/java/com/zegoggles/smssync/service/BackupQueryBuilder.java
+ok  2f467770ce18e4e91075f8a00135aa7aa6b1859e app/src/main/java/com/zegoggles/smssync/service/BackupCursors.java
+ok  5b2679bfc4ee671d630a796b3e8ee6bbc5e0d6ea app/src/main/java/com/zegoggles/smssync/preferences/SmsBackupWindow.java
+ok  3f71b4b9c48e03c7ce97647f48557268d09bbde1 app/src/main/java/com/zegoggles/smssync/preferences/Preferences.java
+ok  b46ffae48715df1666ee3fa08cd7a73bafe5aa18 app/src/test/java/com/zegoggles/smssync/service/BackupTurnFixtures.kt
+ok  81bc44588cce30dc3fe4b0ac58f65f65324d132c app/src/test/java/com/zegoggles/smssync/service/SmsProviderFaults.kt
+ok  279b0258ca455247bfe0f142a60abb6d34aa7749 app/src/test/java/com/zegoggles/smssync/service/SmsProviderFaultsTest.kt
+ok  0441b8f47735d0323819d5504be2720f80e2e7dc app/src/test/java/com/zegoggles/smssync/service/SmsRecordOverlapTest.kt
+ok  f2307dc25be64cb8f7b52a55ca1e6d5c4cb671b0 app/src/test/java/com/zegoggles/smssync/service/UpgradeSeedLockTest.kt
+ok  a9c0c6285883d30a8ae4c8f24753bf7dea496225 app/src/test/java/com/zegoggles/smssync/service/SmsBinaryColumnFixtures.kt
+ok  cfe7f9334f148ae34557ab8b8ca6b14c562fc836 app/src/test/java/com/zegoggles/smssync/service/WorkerLogs.kt
+ok  51661f0736541122e2079044fbf4e5e083580d75 app/src/test/java/com/zegoggles/smssync/service/ShortReadTestFixtures.kt
+ok  5f9f08d437fa86edf8469f288d330b26ba82d9e6 app/src/test/java/com/zegoggles/smssync/service/SmsShortReadTest.kt
+ok  cff0ae157adc9a595aeeee232fed4aa67166c2f7 app/src/test/java/com/zegoggles/smssync/service/SmsFirstRunTest.kt
+ok  df9e371843db2b82bb60b090c77cd11587628bdb app/src/test/java/com/zegoggles/smssync/service/SmsSelectionGapsTest.kt
+ok  32be322a5859d712073e86a1e61dae57e06b41b0 app/src/test/java/com/zegoggles/smssync/service/SmsBinaryConverterTest.kt
+state-exit=0
+copies-exit=0
+^### .* APPLYING 27
+^- restored:  27
+^- verdict: detected 26
+^- verdict: NOT 1
+Picked up JAVA_TOOL_OPTIONS:  -Djava.nio.channels.spi.SelectorProvider=sun.nio.ch.WindowsSelectorProvider -Djdk.net.unixdomain.tmpdir=/nonexistent
+No Gradle daemons are running.
+
+Only Daemons for the current Gradle version are displayed. For more on this, please refer to https://docs.gradle.org/9.9.2/userguide/gradle_daemon.html#sec:status in the Gradle documentation.

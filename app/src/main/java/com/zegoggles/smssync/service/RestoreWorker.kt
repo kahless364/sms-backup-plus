@@ -456,7 +456,7 @@ class RestoreWorker @AssistedInject constructor(
 
             // U-070 (REQ-MODERNIZATION-020 AC-16): write-ahead record of the row before the insert,
             // so no backup uploads a restored SMS again, even when an interruption leaves it above
-            // the watermark. The watermark raise below is unchanged.
+            // the watermark. The watermark is raised below, after the insert.
             preferences.dataTypePreferences.recordRestoredSms(values)
             val uri = ctx.contentResolver.insert(Consts.SMS_PROVIDER, values)
             if (uri != null) {

@@ -305,11 +305,9 @@ class BackupWorker @AssistedInject constructor(
             if (itemsToSync > 0) {
                 backupCursors(cursors, config, preferences, converter, calendarSyncer, itemsToSync)
             } else {
-                // First-backup sentinel: write MAX_SYNCED_DATE so future runs know a backup was done
-                if (preferences.isFirstBackup) {
-                    preferences.dataTypePreferences.setMaxSyncedDate(DataType.SMS, DataType.Defaults.MAX_SYNCED_DATE)
-                    preferences.dataTypePreferences.setMaxSyncedDate(DataType.MMS, DataType.Defaults.MAX_SYNCED_DATE)
-                }
+                // First-backup sentinel, so that future runs know a backup was done. U-085: written only
+                // while there is no watermark, checked under the record's lock (a restore may run beside).
+                preferences.dataTypePreferences.markFirstRunDone()
                 Log.i(TAG, "BackupWorker: nothing to backup")
                 Result.success(workDataOf(PROGRESS_KEY_BACKED_UP to 0, PROGRESS_KEY_ITEMS_TO_SYNC to 0))
             }
