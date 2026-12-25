@@ -36,6 +36,7 @@ change_records:
   - CR-018
   - CR-019
   - CR-020
+  - CR-022
 type: ''
 id: DES-MODERNIZATION-014
 title: 'Toolchain, Runtime Libraries and Platform Level 37: One Sequenced Upgrade Plan (REQ-MODERNIZATION-015, -016, -017)'
@@ -71,6 +72,10 @@ updated_at: '2026-11-21T08:45:43.427Z'
 
 > Note added 2026-12-24 by CR-020 (no decision of this design changes). CNTR-MODERNIZATION-004 is at v6 (one
 > backup at a time, Rule 9). Where story S4 relies on that contract, v6 is meant.
+
+> Note added by CR-022 at the close of story U-085 (no decision of this design changes). The explanation of
+> condition (iv) in the stop rule of D14 also names an answer of the phone that ended early or could not be
+> read. The condition itself, the outcomes and the beginnings of the three log lines are the same.
 
 ## Overview
 
@@ -1471,7 +1476,8 @@ A run counts only if all of these hold:
   shows t = date(B), later than the code message's date at T0;
 - (iv) none of the backups of the run logs `SMS are left to the next backup`, `this backup does not
   look back` or `error querying DB`: such a line means that a query failed (the last one also for MMS
-  or the call log), and that run can also end in `nothing to backup` (story U-082). On a build without
+  or the call log) or, for the first two lines and from story U-085 on, that the rows of its answer ended
+  early or, in the seeding, could not be read; and that run can also end in `nothing to backup` (story U-082). On a build without
   U-082 only the last of the three lines exists.
 
 A run also needs the counting control (M0b) to pass and auto backup to be off.

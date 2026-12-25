@@ -56,7 +56,7 @@ trade-off cannot be avoided, a duplicate is preferred to a lost message. This re
 duplicates only, both bounded: the one that an interruption after a confirmed append can cause
 (AC-10), and the one after Android's own app backup when the platform changed a row (AC-19).
 
-> **Note (2026-12-24): overlapping operations (rulings 89, 119, 139, 146, 149, 150, 153, 155, 162, 175 and 176).** Besides the two duplicates named above, this is accepted, once per SMS and run: a restored SMS when a first restore on a phone without a watermark was cut off before it raised the watermark (ruling 89), or was at work while a first backup chose its SMS or stored its first upload (rulings 176 and 202; a first backup does not leave out an SMS that the record holds, and its first upload makes the record forget what is dated at or above it). AC-15 describes a Reset while no backup is running; a backup that is running may still store a watermark afterwards; the next backup then does not upload every SMS again, and an SMS that only such a full upload would have caught can be missed (ruling 149). In AC-21, rows above the watermark that are already recorded, and further rows the provider returns while such an entry is known to the run, are not counted: with a per-run limit the app reads on after the limit is filled, but only to the next SMS that is not recorded or, beside a raise, until the rows it puts first have been looked for as well. No row dated W or more below the watermark is requested. When a restore or a Skip raises the watermark while a backup is choosing its SMS (another backup cannot: backups wait for one another, story U-086), and before that backup asks for its newer SMS, the late-visible SMS are uploaded first, then those above the raise that a run before story U-084 would have taken (without a per-run limit, all of them), then the others, oldest first. AC-6's date order holds within each of these groups and not between them, nor, with a per-run limit, between that run and the next. An SMS that has to wait, for a place of the per-run limit or because the upload stops, can be left without a backup if a restore, another backup or that run itself puts the watermark six hours or more above it before the next backup; to that extent AC-9 and AC-11 do not hold beside such a raise (ruling 162). No SMS is ever recorded as backed up because of it. In a very narrow order an SMS can also be missed (ruling 175): in the instant of a restore's raise a backup stores a much later date, and an SMS dated between the two becomes visible only afterwards; the watermark stays at the later date, and an SMS six hours or more below it is out of the look-back's reach. Not covered here, and open as scope concerns of story U-085: a result of several pages whose rows change during the upload, so that one SMS is uploaded again or skipped (its SC-6); and a first restore that raises the watermark between a first backup's first reading of it and the building of that backup's query: the query then asks only for SMS dated above the raised watermark, and this and later backups pass over the phone's own SMS dated at or below it (its SC-4).
+> **Note (2026-12-24): overlapping operations (rulings 89, 119, 139, 146, 149, 150, 153, 155, 162, 175, 176, 199 and 201; the product owner's decisions PO-Z and PO-AA).** Besides the two duplicates named above, this is accepted, once per SMS and run: a restored SMS when a first restore on a phone without a watermark was cut off before it raised the watermark (ruling 89), or was at work while a first backup chose its SMS or stored its first upload (rulings 176 and 202; a first backup does not leave out an SMS that the record holds, and its first upload makes the record forget what is dated at or above it). AC-15 describes a Reset while no backup is running; a backup that is running may still store a watermark afterwards; the next backup then does not upload every SMS again, and an SMS that only such a full upload would have caught can be missed (ruling 149; it stays so by the product owner's decision PO-AA). In AC-21, rows above the watermark that are already recorded, and further rows the provider returns while such an entry is known to the run, are not counted: with a per-run limit the app reads on after the limit is filled, but only to the next SMS that is not recorded or, beside a raise, until the rows it puts first have been looked for as well. No row dated W or more below the watermark is requested. When a restore or a Skip raises the watermark while a backup is choosing its SMS (another backup cannot: backups wait for one another, story U-086), and before that backup asks for its newer SMS, the late-visible SMS are uploaded first, then those above the raise that a run before story U-084 would have taken (without a per-run limit, all of them), then the others, oldest first. AC-6's date order holds within each of these groups and not between them, nor, with a per-run limit, between that run and the next. An SMS that has to wait, for a place of the per-run limit or because the upload stops, can be left without a backup if a restore, another backup or that run itself puts the watermark six hours or more above it before the next backup; to that extent AC-9 and AC-11 do not hold beside such a raise (ruling 162). No SMS is ever recorded as backed up because of it. In a very narrow order an SMS can also be missed (ruling 175): in the instant of a restore's raise a backup stores a much later date, and an SMS dated between the two becomes visible only afterwards; the watermark stays at the later date, and an SMS six hours or more below it is out of the look-back's reach. Not covered here: a result of several pages whose rows change during the upload, so that one SMS is uploaded again or skipped (BUG-047). Three outcomes of a restore on a phone that has never backed up are accepted, with the advice to back up before a restore. After such a restore the next backup counts the phone's own SMS of the six hours below the watermark that the restore has set as backed up (the product owner's decision PO-Z); older ones are out of the look-back's reach. And a first restore can raise the watermark between a first backup's first reading of it and the building of that backup's query: the query then asks only for SMS dated above the raised watermark, and this and later backups pass over the phone's own SMS dated at or below it (accepted with the same advice as PO-Z, and not to start a restore beside a first backup: ruling 199). The raise can also come after that query and before the first upload is stored. SMS dated at or below the raised date that this first backup then leaves waiting, at its limit or because its upload stops, are not taken by later backups, also when they are less than six hours below that date: the next backup counts those as backed up (accepted with the same advice: ruling 201).
 
 Terms used below (they are the vocabulary of this requirement; the code calls the first one
 `max_synced_date`):
@@ -155,7 +155,31 @@ is related because it replaces the transport that the backup appends through (se
 
 ### Completeness of the SMS backup
 
-> **Note (2026-12-24): a query that gets no answer (rulings 92 and 132; story U-082).** A backup whose look-back query got no answer from the phone takes no SMS, leaves the SMS watermark, backs up MMS and the call log and ends without an error. In AC-1 ("the first backup that completes without error after it became visible uploads it"), AC-4 and AC-14 "the first backup" is the first one whose SMS queries were answered. In AC-18 "the first backup after the upgrade" is the first one whose seeding query was answered. The backup whose seeding failed may already have raised the watermark. So an SMS that becomes visible before the backup that seeds, and is dated at or below the watermark of that backup, counts as backed up and can be missed, also when its date is above the old watermark; this is accepted. A Skip that cannot read the phone's SMS fails and changes nothing.
+> **Note (2026-12-24): a query that gets no answer (rulings 92 and 132; story U-082).** A backup whose look-back query got no answer from the phone, or one that ended early (next note), takes no SMS, leaves the SMS watermark, backs up MMS and the call log and ends without an error. In AC-1 ("the first backup that completes without error after it became visible uploads it"), AC-4 and AC-14 "the first backup" is the first one whose SMS queries were answered. In AC-18 "the first backup after the upgrade" is the first one whose seeding query was answered. The backup whose seeding failed may already have raised the watermark. So an SMS that becomes visible before the backup that seeds, and is dated at or below the watermark of that backup, counts as backed up and can be missed, also when its date is above the old watermark; this is accepted. A Skip that cannot read the phone's SMS fails and changes nothing.
+
+> **Note (CR-022, at the close of story U-085; rulings 197 and 198): a read of the phone's SMS that ends
+> early.** A read ends early when the phone announced more rows than the app could then read, because the
+> phone's message store stopped answering in between. An answer that fits one page arrives whole, so this
+> is to be expected only with a very long answer. Such a read is not taken for a complete one: in the note
+> above, and where it explains AC-1, AC-4, AC-14 and AC-18, "answered" means answered to the last
+> announced row.
+>
+> - **Look-back:** the backup takes no SMS, as if there had been no answer, and ends without an error. A
+>   row that cannot be read (an error, not an early end) fails the whole backup, as before.
+> - **Seeding after an upgrade:** rows that end early, or cannot be read because of an `SQLiteException` or
+>   an `IllegalStateException`, count as not answered. The record is not marked as complete, this backup
+>   uploads the SMS above the watermark and does not look back, and the next one seeds. If a Skip has
+>   marked the record meanwhile and has set no later date than the watermark this backup works from, the
+>   backup looks back all the same.
+> - **Skip:** it fails and changes nothing.
+> - **SMS above the watermark, and a first run:** not checked. An SMS that was not read is dated no
+>   earlier than those that were, so it waits for the next backup, in a first run too. If a restore raises
+>   the watermark above it meanwhile, the next backup takes it only if it is less than six hours below the
+>   raised date (ruling 162), and in a first run, or in a backup whose seeding failed, only if the record
+>   is marked as complete by then (rulings 201 and 203): in a first run that is so if its first upload
+>   was stored before the raise; a backup whose seeding failed does not mark it.
+>
+> A row that is deleted or added while an answer is being read is not noticed this way (BUG-047).
 
 #### Acceptance Criteria
 
@@ -237,6 +261,11 @@ the mail transport double, by the identity headers of each appended message.
 
 ### Skip, Reset, restore, first run, upgrade and Android's own backup
 
+> **Note (CR-022, at the close of story U-085): the sentinel -1 of AC-17 and a restore.** A first run that
+> finds nothing writes -1 only while no data type has a watermark. Check and write are one step under the
+> record's lock, so -1 no longer replaces an SMS watermark that a restore stores at the same time. Before,
+> it could, and the next backup then uploaded the restored SMS.
+
 > **Note (2026-12-24): a first run with a per-run limit, and the first upload (rulings 89, 176, 197,
 > 198, 200 and 202; the product owner's decision PO-AB; story U-085; CR-022).** "The record" is the bookkeeping: an
 > entry for each SMS that was uploaded, rejected or restored, or that a Skip or an upgrade counted as
@@ -256,7 +285,9 @@ the mail transport double, by the identity headers of each appended message.
 >   no place of the limit among SMS. Any other SMS takes one, also if it is then rejected.
 > - **What the first upload does, with a limit or without.** When a backup stores the first SMS watermark
 >   above 0, the record forgets every entry dated at or above it, except that of the uploaded SMS itself. Entries
->   dated before it stay: the same run has just looked at those SMS and rejected them.
+>   dated before it stay, except those dated six hours or more below it, which are removed in the same write
+>   (AC-23) and which no query reaches again. The same run has just looked at the SMS of the entries that
+>   stay and rejected them.
 > - **What follows.** An SMS that was rejected before the first upload, and no longer is because the contact
 >   group was widened before the backup that makes it began, is uploaded once: by that backup or by the ones
 >   after it, also if that backup stops at its limit or its upload fails after some SMS. No Reset is needed.
@@ -280,16 +311,6 @@ the mail transport double, by the identity headers of each appended message.
 >   by the run that makes the first upload, is not tried again after the group is widened, as since story
 >   U-070. (5) If a *restore* and not an upload writes the first watermark, an SMS that was rejected before
 >   and is dated above it keeps its entry and is passed over, also after the group is widened (ruling 200).
-
-> **Code not yet there, until story U-085 is done (CR-022).** This requirement states the target. Until
-> then the first run with a per-run limit behaves as before: its SMS query carries the `LIMIT`, and an SMS
-> the record holds takes a place like any other. And the first upload, with a limit or without, makes the
-> record forget nothing: an SMS that was rejected before and is dated at or after that upload is passed
-> over by later runs, also if the contact group has been widened, and can stay without a backup until a
-> Reset. Affected here: the note above; AC-17; what AC-16, AC-21, AC-23 and AC-24 say of a first run or of
-> the first watermark; "or stored its first upload" in the note on overlapping operations; the exceptions
-> that name AC-17 in the Description and in the Constraints. The orchestrator deletes this note when U-085
-> closes.
 
 #### Acceptance Criteria
 
@@ -410,7 +431,7 @@ the mail transport double, by the identity headers of each appended message.
   other SMS, which the code before the fix never did. Another, since stories U-070 and U-084: a rejected
   SMS above the watermark that the record holds is not tried again and takes no place of the limit.
   Evidence for the first exception: the unit tests (a) and (b) of AC-17. Evidence for the rest:
-  `BackupWorkerWatermarkTest` and `BackupWorkerIntegrationTest` pass without edits (so the
+  `BackupWorkerWatermarkTest` and `BackupWorkerIntegrationTest` pass without edits to their statements (so the
   signature of `appendBatchAndUpdateWatermark`, `BackupWorker.kt:404`, is frozen), and a unit test
   compares the uploads of an in-order sequence.
 
@@ -608,4 +629,4 @@ Amended 2026-12-24 by CR-019: two dated notes, on overlapping operations (Descri
 
 Amended by CR-020 at the close of story U-086: in the note on overlapping operations, the cases of two backups at the same time are gone, because backups wait for one another. A backup that follows can still pass an SMS that has to wait, and that sentence stays. The text of no acceptance criterion, constraint or priority is changed.
 
-Amended 2026-12-24 by CR-022, before story U-085 was built (rulings 197 to 200 and 202; the product owner's decision PO-AB): the first run with a per-run limit changes once the record holds an entry, and the first upload makes the record forget the entries dated at or above it. Changed are AC-17, AC-21, AC-24, one constraint, one sentence of the Description, one clause of the note on overlapping operations and one sentence of the Verification Method; AC-16 names the exception that this note already accepted, and AC-23 states the record's bound also for the time before the first watermark; a note on the first run is new. No number and no priority is changed. The code follows with U-085; until then a second note says so.
+Amended 2026-12-24 by CR-022, before story U-085 was built (rulings 197 to 200 and 202; the product owner's decision PO-AB): the first run with a per-run limit changes once the record holds an entry, and the first upload makes the record forget the entries dated at or above it. Changed are AC-17, AC-21, AC-24, one constraint, one sentence of the Description, one clause of the note on overlapping operations and one sentence of the Verification Method; AC-16 names the exception that this note already accepted, and AC-23 states the record's bound also for the time before the first watermark; a note on the first run is new. No number and no priority is changed. U-085 brought the code there. At its close the notes on overlapping operations and on a query that gets no answer were corrected, and two notes were added, on a read of the phone's SMS that ends early and on the sentinel -1 beside a restore; these change the text of no acceptance criterion, constraint or priority.

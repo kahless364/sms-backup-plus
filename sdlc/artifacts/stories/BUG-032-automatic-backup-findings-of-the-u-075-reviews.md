@@ -223,3 +223,12 @@ Not done. Items 1 to 4 are older than story U-075; they were carried over from t
 - Items 2 and 3 are readings of the code by one reviewer; no test and no device observation supports them yet.
 - Item 1 was not run on a device.
 - How often Android's job quota lets broadcast-started runs through was not measured.
+
+### Addendum of 2026-12-25 (from the close of story U-085)
+
+Two silent cases for item 4, from U-085's reviews (`sdlc/artifacts/build/sprints/sprint-025/U-085/review-code.md`, W-2; `review-security.md`, S-1). Since U-085 a read of the phone's SMS that ends early is no longer taken for a complete one: the backup takes no SMS, logs "SMS are left to the next backup" and ends in success (ruling 92 accepts this reaction).
+
+- **A store that announces more rows than it gives at every read** would stop SMS backup for good while each run reports success ("Done"; one warning in the system log). No such phone is known; Android's own `SQLiteCursor` does not behave so. **U-085's plan (R1) named story U-089 as the place where the owner would learn of it. That answer is wrong as U-089 stands:** U-089 counts a backup that could not read the SMS as complete (its B-5 and limit 2), so its notification would not fire. Until item 4 or U-089 covers it, nothing shows this state.
+- **A first run with a per-backup limit whose rows end early** can report success without a line in the log (`BackupItemsFetcher.java:88-91`); the forward rows have had no check since U-084. No SMS is lost; the sign is missing.
+
+A cure the security review names: a mark in the worker's result when SMS were left to the next backup, which item 4's notification or status text (and U-089's count) can read.

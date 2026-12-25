@@ -285,3 +285,9 @@ Items 7 to 9 are recorded here so that they are not lost, and are carried by the
 - A hosted run; a build on Gradle 10; any TLS behaviour on a device.
 - The causes of items 3, 4 and 5.
 - The comparison of the 346 added checksums with published values is not part of this record: it is the orchestrator's (plan H-21), and by Record 54 its first part is done.
+
+### Addendum of 2026-12-25 (from the close of story U-085)
+
+- **Tests that call `doWork()` without the harness keep no time limit** (U-085's plan, SC-P4; ruling 198: a small later clean-up or this record). Since story U-086 a backup's work stands behind one lock for the process, so such a test can hang instead of failing; the harness's limit (60 s since U-085, `LateVisibleSmsFixtures.kt`) covers only tests that go through it.
+- **Item 10:** all test helpers that U-085 added have "Test" in their class names (`ShortReadTestFixtures.kt`: `ShortReadTestCursor` and others), so the pattern `**/*Test*.*` leaves them out of the coverage count; the count of test-only source files that are counted is unchanged by U-085.
+- **A gate run after a build reports the test task UP-TO-DATE and executes no test** (seen by U-085's QA). A run that is to confirm a state independently needs `:app:testDebugUnitTest --rerun`; the orchestrator ran the gate so on U-085's end commit (1106 tests, 0 failures, 2 skipped).

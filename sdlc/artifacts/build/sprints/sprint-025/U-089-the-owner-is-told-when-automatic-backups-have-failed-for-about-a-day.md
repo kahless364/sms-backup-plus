@@ -382,3 +382,11 @@ CNTR-MODERNIZATION-004 v6 (`sdlc/artifacts/design/contracts/CNTR-MODERNIZATION-0
 **Where the sources differ, and which one this story follows.**
 - The security review counts the day from the last complete success. PO-Y counts from the first failure after it. Counted from the last success, a phone without network for two days would report its first single failure.
 - BUG-032 suggested a notification "only on failures that need the user". PO-V, the later decision, counts every failure that lasts about a day.
+
+### Addendum of 2026-12-25 (from the close of story U-085)
+
+For the planner, from U-085's plan (section 11) and its security review (S-1):
+
+- `app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt` has the blob `2d479c4dfea36440e6fa84eff57e4faa7d973400` since U-085; the lines below `:309` moved up by two. F-10's line references (`service/BackupItemsFetcher.java:115-122`, `:325-334`) moved: that file changed by 119 added and 35 removed lines (blob `e8e8585eb355dd40b767cd14ccbc59b6f63173c5`); read them again.
+- **A read of the phone's SMS that ends early is a further way into B-5's state** (a backup that could not read the SMS counts as complete): the run takes no SMS and ends in success, so it counts as complete for this story.
+- **A question this raises, for the plan to state and, if it changes B-5, for the product owner:** if a phone's SMS store announced more rows than it gives at every read, SMS backup would stand still while every run reports success, and by B-5 and limit 2 this story's notification would never fire. U-085's plan (R1) named this story as the place where the owner would learn of it; as the story stands, that is not so. No such phone is known. A cure the security review names: a mark in the worker's result when SMS were left to the next backup, which the count of this story can read (BUG-032, item 4, addendum of the same date). Whether such a run counts as a failure after about a day is B-5's question again.

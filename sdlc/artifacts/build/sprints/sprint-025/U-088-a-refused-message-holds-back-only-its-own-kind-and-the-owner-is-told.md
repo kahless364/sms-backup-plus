@@ -444,3 +444,11 @@ CNTR-MODERNIZATION-007 v3 (`sdlc/artifacts/design/contracts/CNTR-MODERNIZATION-0
 - PO-U says "stop and retry"; PO-X, the later decision, ends a manual backup after one attempt if only refusals happened. The refused message is still tried again by the next backup, so nothing is skipped.
 - PO-X says that automatic backups keep their quiet retries; ruling 195 takes the quick ones away for a refusal that is already known (WA-4).
 - The security review asks to "wait longer" between repeats and to try at least daily (its point 8). Ruling 195 takes the simple form: one try for each trigger. Every schedule the app offers tries at least daily (F-10); with the schedule "Never" and no new message nothing tries, as today.
+
+### Addendum of 2026-12-25 (from the close of story U-085)
+
+For the planner, from U-085's plan (section 11) and its security review:
+
+- `app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt` has the blob `2d479c4dfea36440e6fa84eff57e4faa7d973400` since U-085; the lines below `:309` moved up by two, nothing else changed.
+- **A read of the phone's SMS that ends early is a further way into the state this story's SC-8 accepts** (a backup that could not read the SMS counts as complete): such a run takes no SMS and ends in success, so it would remove an SMS refusal mark (AC-4 (d)). Nothing this story has to detect; the plan should say so.
+- **The general failure reason can hold a provider's own text** (`BackupWorker.kt:160-163`: a read error in the window rows, in the first run's rows, or of a class the seed does not catch; security review of U-085, I-1). The screen shows a fixed text today (`activity/MainViewModel.kt:252-254`). What this story shows of a refusal must be its own named and filtered data and never this general reason.

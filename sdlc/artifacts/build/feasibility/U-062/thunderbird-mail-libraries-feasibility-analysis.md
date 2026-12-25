@@ -3852,3 +3852,29 @@ Recorder: Orchestrator.
 Rulings in this record: 203.
 
 Recorder: Orchestrator.
+
+### Record 96 — 2026-12-25 (story U-085 closed; CR-022's close-out; BUG-031 closed; BUG-054 and BUG-055 raised; rulings 204 to 207)
+
+**Story U-085 is built, reviewed, checked and closed** (code `8e441332`). A read of the phone's SMS that ends early is no longer taken for a complete one; a first backup with a per-backup limit always gets going; the first-run marker no longer replaces a restore's watermark; and when a backup stores the first SMS watermark, the look-back record forgets the entries dated at or above it (the product owner's decision PO-AB). 33 new tests (17 failed first), 1106 tests in all, 0 failures, 2 skipped. 40 failure-injection runs, 39 detected. Code review, security review and QA: PASS. On the virtual device a regression check with a limit of 100 was observed; the criteria themselves cannot be shown there.
+
+**Ruling 204 (orchestrator, 2026-12-24):** the build stopped in its second session at injection M-H27: exactly the three planned tests failed, but the plan's tool judged "does not match" because one expected failure text was wrong by a space. The cause was in the planner's model (it ran the assertion library without the library that writes its "value of:" line), not in the code or a test. The two expected texts of that form are corrected in the plan and its tool (Amendment A4: two fragments that hold with or without the padding); no source or test file changes; M-H27 is run again, not judged again from the saved result; the first entry stays in the injection log as it happened. The planner checked the twelve expectations of the runs still to come against the form of each failing assertion; eleven held. QA compared the old and new expectation and found no judgement weakened.
+
+**Ruling 205 (orchestrator):** (1) The QA session ended in an API error (the weekly usage limit of the model the agents ran on) after its report was written. The report is complete, with its verdict PASS, its findings and its Phase Completion Report in the file; it is taken as it stands and was not run a second time. (2) QA's own gate run executed no test, because Gradle found every task up to date; QA said so itself. The orchestrator ran the gate once on the end commit with the test task forced to execute: 1106 tests, 0 failures, 2 skipped (`U-085/evidence/post-commit-gate.txt`). For later items: a confirming gate run names `:app:testDebugUnitTest --rerun` (BUG-039, addendum). (3) Until that limit is renewed (2026-12-27), agents run on the session's own model.
+
+**Ruling 206 (orchestrator):** BUG-031 closes. Its four conditions are met (the note in the record lists them). QA found one leftover without a home (cursors that `BulkFetcher` does not close when a later fetch throws); it is BUG-055, point 7, raised before the close. The record's status is walked to done; it was never built as one item.
+
+**Ruling 207 (orchestrator): where the reviews' warnings go.** No change before the commit; the reviewed blobs stand. BUG-055 (low, not placed) takes: Skip's newest-date row and one exception class; a limited first backup that one unreadable row stops; the unchecked read of the contact group; the quadratic time before a first upload; the two stated limits SC-P2 and SC-P3; the open cursors of `BulkFetcher`. BUG-054 (low, not placed) gathers the orders of events in which a restore beside or just before a first backup leaves SMS without a backup (rulings 199 to 203), to be weighed together and with the PO-P story. **The plan's answer to its risk R1 was wrong in one point and is corrected:** a phone whose SMS store announced more rows than it gives at every read would stop SMS backup while each run reports success, and story U-089 as written would not tell the owner, because it counts such a run as complete (its B-5). No such phone is known. The point stands in BUG-032 (item 4) and in U-089's addendum as a question for its plan, and for the product owner if the plan wants to change B-5.
+
+**CR-022 is closed out.** Before its script ran, a dated addition carried out ruling 203: the sentence of close-out edit Z-4 on a restore's raise also names a backup whose seeding failed; two new close-out edits correct "Entries dated before it stay" (those six hours or more below the first upload are removed) and AC-24's "pass without edits" (to their statements). Thirteen edits applied: REQ-MODERNIZATION-020 is `88dec72ce6f95264d08c3f07d49c12e98b8e3f21`, DES-MODERNIZATION-014 is `8c8e91645854ff1e697f4357319972602b91689f`, both still approved; the note of open code is gone.
+
+**For the owner's list, in the owner's words (PO-Z; the plan's hand-over):** "Before you restore on a phone, make a backup on it first. If you restore on a phone that has never backed up, the app takes the phone's own SMS dated up to the newest restored one for backed up, and does not send them. If that has happened: Reset while no backup runs, then back up; that sends everything on the phone once more." And: "With a contact group: SMS that were left out because of the group are backed up if you widen the group before you start the backup that sends the first SMS. After that they are not, unless you press Reset."
+
+**Stated as only read in U-085:** the half `watermark > 0` of the cure's condition; the lock around the cure; that the seed and newest-date cursors are closed on the new ways out; what a limited first run does when its rows end early.
+
+**Hand-overs written:** BUG-032 (item 4), BUG-039 (SC-P4; item 10; the confirming gate run), BUG-047, BUG-049, U-073, U-088, U-089 (each an addendum of 2026-12-25).
+
+**Order of what is left in sprint 025:** BUG-049, U-088, U-089, U-073.
+
+Rulings in this record: 204, 205, 206, 207.
+
+Recorder: Orchestrator.

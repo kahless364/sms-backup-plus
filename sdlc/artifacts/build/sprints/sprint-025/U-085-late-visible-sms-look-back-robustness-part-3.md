@@ -1,6 +1,6 @@
 ---
 type: story
-status: in-progress
+status: done
 sprint: '025'
 artifact_type: user-story
 priority: medium
@@ -41,7 +41,9 @@ title: A read of the phone's SMS that ends early is no longer taken for a comple
 pipeline: ''
 domain: modernization
 requirement_source: bug:BUG-031
-updated_at: '2026-12-25T02:38:39.667Z'
+updated_at: '2026-12-25T18:16:43.643Z'
+resolution: done
+updated_date: 2026-12-25
 ---
 
 # U-085: A Read of the Phone's SMS That Ends Early Is No Longer Taken for a Complete One, a First Backup With a Per-Run Limit Always Gets Going, and the First-Run Marker No Longer Overwrites a Restore's Watermark
@@ -412,8 +414,16 @@ None. No port, scheduler, preference key or stored format changes.
 - **Not verified before the build:** none of the 33 tests has run on Robolectric; the group tests use the real converter and contact lookup for the first time in the red run; one half of the cure's condition (`watermark > 0`) has no test and no injection, and the log says so. A test that does not behave as planned stops the build; no test is adjusted.
 - **At the close (the orchestrator's steps, plan section 10):** close-out edit Z-4 of CR-022 is corrected before the close-out script runs (ruling 203); two wording points of the requirement are corrected with the close-out; one code comment in `DataTypePreferences.java` names a restore that "was cut off" but not one still at work (noted, left so that the reviewed blobs stand).
 
+**Orchestrator note at the close (2026-12-25).** Built in three developer sessions (45 Gradle runs) on the plan with Amendments A1 to A4; end commit `8e441332`. 33 new tests (17 failed first, 16 guards); 1106 tests, 0 failures, 2 skipped. 40 injection runs: 39 detected; the first run of M-H27 failed exactly its three planned tests but was judged "not as planned" because one expected failure text of the plan's tool was wrong by a space (the assertion library pads "but was :" when it prints a "value of:" line; the planner's model lacked the library that writes that line). **Ruling 204:** the tool's two expected texts were corrected by Amendment A4, no source or test file changed, and M-H27 was run again and detected; the earlier entry stays in the injection log as it happened. Code review, security review and QA: PASS. Device (`U-085/evidence/device-check.txt`): a regression check with "Items per backup" at 100, observed; the criteria themselves cannot be shown on a device. **QA's own gate run executed no test** (every task up to date); the orchestrator ran the gate on the end commit with the test task forced to execute (`U-085/evidence/post-commit-gate.txt`: 1106, 0, 2). **Ruling 205:** QA's session ended in an API error (the model's usage limit) after its report was written; the report is complete, its verdict and its Phase Completion Report are in the file, and it is taken as it stands. **CR-022's close-out** was applied as thirteen edits after a dated addition (ruling 203): the requirement is `88dec72c…`, the design `8c8e9164…`, both `approved`. **AC-13's device line** in the QA table ("not run: not reachable") is the developer's; the orchestrator's check is the record named above. Raised at this close: BUG-054 (a restore beside or just before a first backup: rulings 199 to 203) and BUG-055 (leftovers of the reads). BUG-031 is closed (ruling 206). Record 96.
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
+
+- **Plan gates** (`U-085/plan-review.md`, `contract-verification.md`, `expert-depth-check.md`): round one: contract verification FAIL and plan review FAIL (the requirement had to change before the build: CR-022; one expected set of an injection was wrong); round two, on Amendments A1 to A3: all three PASS. The depth check's own model (about 16,100 first-backup histories in four settings) found no SMS lost or doubled with the cure.
+- **Code review** (`U-085/review-code.md`): PASS, no blocker. W-1 (an `IllegalStateException` from the newest-date row escapes the Skip warning): BUG-055, point 1. W-2 (a limited first run whose rows end early can end in success without a log line): BUG-032, item 4. W-3 (three additions to the log's "only read" list): the log's orchestrator addendum. W-4 (four comment places incomplete, not untrue): BUG-054 and BUG-055, Technical Context. N-1, N-2 (two tests do not assert their own set-up; the order of two assertions): BUG-054, Technical Context. N-3: BUG-055, point 6. N-4: BUG-055, point 7. The half `watermark > 0` of the cure's condition may stay "only read": a missing half costs another look at rejected SMS, never a lost or doubled one.
+- **Security review** (`U-085/review-security.md`): PASS; no Critical or High. S-1 (Medium): a store that always announces more rows than it gives would stop SMS backup while each run reports success, and story U-089 as written would not report it: BUG-032, item 4, and U-089's addendum; the plan's answer to R1 is corrected there. S-2 (Low, introduced): one unreadable row stops a limited first backup before it uploads: BUG-055, point 2. S-3 (Low, older): the contact group's read is not checked: BUG-055, point 3. S-4 (Low): the time before the first upload grows with the square of the number of rejected SMS: BUG-055, point 4. I-1: U-088's addendum.
+- **QA** (`U-085/qa-results.md`): PASS; 18 of 18 criteria (AC-12's letter with the exception of ruling 197); all 40 injection result files compared with the log by its own script; the correction of Amendment A4 weakens no judgement. F-1 (BUG-031 named a leftover without a home, the cursors of `BulkFetcher`): BUG-055, point 7, raised before BUG-031 closed. F-2 (ruling 204 not in the decision appendix): Record 96. F-3 to F-5 (the lock around the cure is only read; Skip's privacy check never was the assertion that failed; the list of runtime claims leaves out criteria that have probes): recorded here and in BUG-055, Technical Context. F-6: BUG-054. F-7: as above. F-8: done in CR-022's addition of 2026-12-25.
+- **Not verified anywhere:** a real phone's or vendor's SMS store; the two models are models, not tests of the app; the cases of BUG-054 were not run on the app.
 
 ## Notes
 

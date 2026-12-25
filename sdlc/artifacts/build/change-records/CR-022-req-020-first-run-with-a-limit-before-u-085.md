@@ -1068,7 +1068,7 @@ At `bbe5f6be`, ignoring case, over `sdlc/artifacts/requirements`, `sdlc/artifact
 5. [ ] Before the commit: the story's file also holds the orchestrator's and the hooks' uncommitted changes. S-1 to S-9 leave them alone, and the commit carries them too. Script, mode `apply`: `written: 2 documents`, `bad 0`; mode `applied`: `bad 0`
 6. [ ] `git hash-object` of the requirement gives the "End, LF" blob; the front matter of both files loads as YAML; "Code not yet there" stands in the requirement once
 7. [ ] "Execution" filled in; this record set to implemented; commit
-8. [ ] **Stays open: Z-1 to Z-8 and D-1 to D-3,** by the orchestrator, when U-085 closes. After `close`, `git hash-object` of the two documents gives the "After close-out" blobs, or the difference is the one `git log` explains. At the same time the bug record with the limits of rulings 200 and 201 is written
+8. [x] **Done on 2026-12-25 (as thirteen edits, Z-1 to Z-10 and D-1 to D-3; see the addition of 2026-12-25 and "Close-out" under Execution). Was: stays open: Z-1 to Z-8 and D-1 to D-3,** by the orchestrator, when U-085 closes. After `close`, `git hash-object` of the two documents gives the "After close-out" blobs, or the difference is the one `git log` explains. At the same time the bug record with the limits of rulings 200 and 201 is written
 
 If a text is changed in the review, the end blobs change too: `check` then reports `BAD` and prints the new ones.
 
@@ -1345,7 +1345,23 @@ The script of the section "Applier's check", taken out of this record after its 
 |--------|------|--------|-------|--------|
 | the commit that adds this record (its message names CR-022) | 2026-12-24 | `sdlc/modernization-plan` | this record, the requirement, story U-085's text, the decision appendix (Records 92 to 94) | Orchestrator |
 
-**Open after this commit:** the close-out edits Z-1 to Z-8 and D-1 to D-3, applied by the orchestrator after story U-085's end commit under their conditions. **If the plan gates reject the cure**, a change record corrects Part 1 and the close-out edits before the build (the record's fallback).
+### Close-out (2026-12-25, at the close of story U-085)
+
+Story U-085 was built as R-4 and Z-4 say (end commit `8e441332`; code review, security review and QA: PASS). The orchestrator then:
+
+1. Checked the conditions of the close-out on `8e441332` (the addition of 2026-12-25 lists the results).
+2. Wrote the addition of 2026-12-25 (ruling 203): Z-4's sentence, the new edits Z-9 and Z-10, the script's count, the requirement's blob after the close-out; committed it (`706b0228`).
+3. Took the script out of this record again and ran it from a folder outside the repository: `closeout`: `mode closeout texts 21 close-out 13 bad 0`; `close`: `written: 2 documents`, `mode close texts 21 close-out 13 bad 0`.
+4. Compared: `git hash-object` of the requirement gives `88dec72ce6f95264d08c3f07d49c12e98b8e3f21` and of the design `8c8e91645854ff1e697f4357319972602b91689f`, the table's "After close-out" values. Both documents are still `approved`. "Code not yet there" is no longer in the requirement.
+
+| File | Change | Layer |
+|------|--------|-------|
+| `sdlc/artifacts/requirements/modernization/REQ-MODERNIZATION-020-backup-completeness-for-late-visible-messages.md` | Z-1 to Z-10: the note of open code is gone; the two concerns that were open, the Reset and the rulings in the note on overlapping operations; a read that ends early (two notes); the marker -1 beside a restore; entries six hours or more below the first upload; AC-24's evidence; the amendment line | Requirement |
+| `sdlc/artifacts/design/modernization/DES-MODERNIZATION-014-toolchain-runtime-libraries-platform-level-design.md` | D-1 to D-3: `change_records`, a note after the CR-020 note, condition (iv) of D14's stop rule | Design |
+
+**What stays outside this record:** the cases a restore beside or just before a first backup leaves (rulings 199 to 203) are stated in the requirement by Z-2 and Z-4 and gathered in BUG-054; the leftovers of the reads in BUG-055.
+
+**Was open after the commit of Part 1, and is done by the close-out above:** the close-out edits Z-1 to Z-8 and D-1 to D-3, applied by the orchestrator after story U-085's end commit under their conditions. **If the plan gates reject the cure**, a change record corrects Part 1 and the close-out edits before the build (the record's fallback).
 
 ---
 
@@ -1353,5 +1369,5 @@ The script of the section "Applier's check", taken out of this record after its 
 
 - **Root Cause Category:** A ruling on a story's scope that changed approved behaviour of the requirement without the requirement being changed first; and a reason given for that ruling ("nothing is lost by it") that the code did not bear out
 - **Prevention Recommendation:** Before a ruling lets a story change behaviour, the requirement's sentences on that behaviour are searched and listed; and where a ruling's reason is a claim about what the code does, the claim is checked by a trace or a model before it is relied on.
-- **Closed By:** Orchestrator (Part 1 is implemented; the close-out edits stay open until story U-085 closes)
-- **Date Closed:** 2026-12-24
+- **Closed By:** Orchestrator (Part 1 implemented on 2026-12-24; the thirteen close-out edits applied on 2026-12-25 when story U-085 closed)
+- **Date Closed:** 2026-12-25

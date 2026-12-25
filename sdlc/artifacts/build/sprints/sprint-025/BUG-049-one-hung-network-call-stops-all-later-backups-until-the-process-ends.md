@@ -150,3 +150,7 @@ A coroutine's cancellation is cooperative; the mail library is blocking code wit
 ## Notes
 
 Raised on 2026-12-24 from the security review of story U-086. The owner has not yet said when it is to be fixed.
+
+### Addendum of 2026-12-25 (from the close of story U-085)
+
+For the planner: `app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt` has the blob `2d479c4dfea36440e6fa84eff57e4faa7d973400` since U-085 (3 lines added, 5 removed: the first-run marker is now written by `DataTypePreferences.markFirstRunDone()`, `:310`); the lines below `:309` moved up by two, nothing else changed. Line references in this record that point below that place are to be read again.

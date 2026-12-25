@@ -1,0 +1,12 @@
+U-085, the gate on the end commit 8e441332, run by the orchestrator on 2026-12-25 with the test task forced to execute
+(QA's own gate run found every task UP-TO-DATE and executed no test; qa-results.md says so).
+Command: ./gradlew --console=plain :app:assembleDebug :app:testDebugUnitTest --rerun :app:jacocoTestCoverageVerification
+Start 2026-12-25T18:07:05Z, end 2026-12-25T18:08:47Z, exit=0. Lines of the output:
+> Task :app:testDebugUnitTest
+> Task :app:jacocoTestCoverageVerification
+BUILD SUCCESSFUL in 1m 40s
+74 actionable tasks: 2 executed, 72 up-to-date
+Lines that name a refusal by a repository (429, Too Many Requests): 0
+Result files under app/build/test-results/testDebugUnitTest, counted with Python: 112 files, 1106 tests, 0 failures, 0 errors, 2 skipped;
+written 18:08:43Z to 18:08:44Z. git status --short before and after: only the untracked sdlc/.skill-context.json.
+@Test in the test sources of the commit (git grep over HEAD): 1106.

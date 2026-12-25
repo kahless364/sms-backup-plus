@@ -125,3 +125,13 @@ The backup treats a cursor over another process's database as a fixed list. It i
 
 - Raised by the orchestrator on 2026-12-24, as story U-085's scope concern SC-6 recommends (option (a): a bug of its own), so that the case has a home outside BUG-031 and that bug can be closed with U-085.
 - Not verified: everything here is read from the platform's source by an earlier planner; nothing was run, and the orchestrator did not re-read the SDK source for this record.
+
+### Addendum of 2026-12-25 (from the close of story U-085)
+
+From U-085's plan (section 11, hand-overs) and reviews:
+
+- **U-085's count check does not see this bug's case.** `failIfEndedEarly` compares the rows read with the rows announced; a row deleted between two pages keeps the first count (Android's `SQLiteCursor` answers true to every move). New places where rows are read in a loop after U-085: `BackupItemsFetcher.java:88`, `:167`, `:260`, `:281`. The test double `ShortReadTestCursor` can end a pass but does not change rows between pages.
+- **A sign that costs nothing:** the seed and window queries ask for `date > ?`, so no row they return can have a NULL date. A NULL date there means that the cursor's window lacks the row.
+- **`BackupQueryBuilder.java:172-173`:** the comment says the forward query is unchanged; since U-084 it takes the watermark as a parameter. To be corrected by whoever next changes that file.
+- The two leftovers of U-085's SC-8 (Skip for MMS and calls stores -1 when the newest-date query fails; an SMS with a binary date is uploaded by every backup) stand in this record's AC-7 already and were not raised a second time.
+- The read of the contact group has the same weakness for a failed or short read; it is BUG-055, point 3.

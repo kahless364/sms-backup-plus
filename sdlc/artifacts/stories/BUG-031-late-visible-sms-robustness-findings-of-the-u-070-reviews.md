@@ -1,6 +1,6 @@
 ---
 type: bug
-status: ready
+status: done
 artifact_type: bug
 severity: medium
 priority: medium
@@ -41,7 +41,8 @@ id: BUG-031
 title: One SMS with a binary value can stop every backup, and other robustness defects the reviews of story U-070 found in the look-back for late-visible SMS
 domain: build
 origin: code-review
-updated_at: '2026-12-22T21:44:58.726Z'
+updated_at: '2026-12-25T18:16:41.893Z'
+resolution: done
 ---
 
 # BUG-031: One SMS with a binary value can stop every backup, and other robustness defects the reviews of story U-070 found in the look-back for late-visible SMS
@@ -485,3 +486,14 @@ No device run is required. None of the conditions can be produced on a phone in 
 3. That Android raises `SQLiteException` for a BLOB read as text rests on the converter's guard and its comment. The platform code was not read, and it is not known whether any phone the app runs on holds such a row.
 4. When the SMS provider returns null or throws in practice.
 5. How long the unneeded read of item 3 takes on a phone with a large backlog.
+
+### Closed on 2026-12-25 (ruling 206, Record 96)
+
+The four conditions of story U-085's section "When BUG-031 can close" are met:
+
+1. Stories U-079, U-082, U-084 and U-085 are done.
+2. Items 1 to 12 each have a story and a criterion, or a ruling that names them a documented limitation (item 5: rulings 89 and 197; items 11 and 12: U-085's AC-1 to AC-3 and AC-6).
+3. The three hand-overs of ruling 139 are met by U-085's AC-4, AC-8 and AC-5.
+4. What this record or U-085's plan named and left out has a home: SC-2 (ruling 197), SC-4 and SC-5 (the product owner's decisions PO-Z and PO-AA), SC-6 and SC-8 (BUG-047), and of "Observations outside this bug": Skip for MMS and call log and the SMS with a binary date (BUG-047, AC-7); the first-run marker of -1 (cured by U-085, AC-7); the cursors of the retry after a token refresh (BUG-035, item 2); **the cursors already fetched when a later type's fetch throws (BUG-055, point 7, raised for this close; U-085's QA found that they had no record, F-1).**
+
+This record was never built as one item: its fixes are the four stories. Its status is walked to `done` for the books. What the stories left is in BUG-047, BUG-054 and BUG-055.
