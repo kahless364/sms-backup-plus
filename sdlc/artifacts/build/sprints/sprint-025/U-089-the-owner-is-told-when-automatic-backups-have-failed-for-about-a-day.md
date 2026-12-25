@@ -1,0 +1,384 @@
+---
+type: story
+status: planned
+sprint: '025'
+artifact_type: user-story
+priority: medium
+complexity: medium
+parallel_eligible: true
+iteration: 1
+requirements: []
+design_docs:
+  - DES-MODERNIZATION-005
+integration_contracts:
+  - CNTR-MODERNIZATION-004
+  - CNTR-MODERNIZATION-005
+dependencies:
+  - U-088
+  - U-083
+  - U-086
+change_records: []
+related_items:
+  - BUG-032
+  - BUG-033
+  - BUG-049
+  - BUG-050
+  - BUG-051
+  - BUG-052
+  - U-073
+  - U-074
+  - U-075
+  - U-081
+  - U-085
+  - BUG-053
+  - CNTR-MODERNIZATION-006
+platforms: []
+tags: []
+gate_additions: []
+id: U-089
+title: The owner is told, by one notification, when automatic backups have failed for about a day
+pipeline: ''
+domain: modernization
+requirement_source: bug:BUG-032
+updated_at: '2026-12-25T02:36:08.780Z'
+---
+
+# U-089: The Owner Is Told When Automatic Backups Have Failed for About a Day
+
+## Story
+As the owner of this private, unpublished SMS Backup+ build (its only user),
+I want one notification when automatic backups have failed for about a day,
+So that a backup that has stopped does not stay unnoticed, and a short outage does not disturb me.
+
+## What the owner will see
+
+- **When automatic backups fail for about a day:** one notification, "Automatic backups are failing", with the date of the last complete backup for each kind of message. A tap opens the app.
+- **When the server or the network is away for a few hours:** nothing, as today.
+- **While the failures go on:** nothing more. The notification does not come back until a backup has been complete and a new day of failures has passed.
+- **As soon as a backup is complete again:** the notification goes away by itself.
+- **When you switch auto backup off:** the notification goes away, and none comes. After a Reset, or when you remove the account, a notification that is already there stays until you tap it, swipe it away or a backup is complete.
+- **If you have not allowed notifications for the app:** nothing is shown until you allow them.
+- **What it does not tell you:** why the backups fail. Tap "Backup" in the app to see the reason, if the mail server gives one.
+- **Backups that never start are not reported,** for example when the phone has had no network, or no Wi-Fi with "Require Wifi" on.
+- **If you restart the phone or swipe the notification away,** it does not come back for the same failures.
+- **With a schedule of 24 hours** it can take up to about two days.
+
+## Source and scope
+
+The product owner's decisions PO-V (decision appendix, Record 88) and PO-Y (Record 90), both of 2026-12-24; ruling 195 (Record 90), which split this story from U-088; and ruling 196 (2026-12-24). It answers question Q-2 of BUG-032, item 4 (`sdlc/artifacts/stories/BUG-032-automatic-backup-findings-of-the-u-075-reviews.md`), and completes the second half of BUG-051's AC-5.
+
+**Today** the app posts no notification at the end of any run, and nothing observes how an automatic backup ended (F-1, F-2). A wrong password, a revoked permission or a full mailbox stops all automatic backups without a sign.
+
+**Out of scope** (none is an acceptance criterion):
+- How a backup fails, is retried or goes on after a refusal: stories U-088, U-081 and U-074.
+- What the main screen shows about automatic backups, and the setting "Notifications" (F-7): the later story on the screen (PO-P).
+- Backups that never start (limit 1).
+- Restores; a new permission, channel, unique work name or schedule.
+- The edit of any contract or design (start condition 3; "For the change record").
+
+## Bound decisions
+
+| # | Decision | Source |
+|---|----------|--------|
+| B-1 | **PO-V: "Yes, after about a day".** "One notification when automatic backups have failed for roughly a day. Short outages stay quiet." | Record 88 |
+| B-2 | **PO-Y: "From the first failure".** The clock starts at the first failed automatic backup since the last complete one. The notification comes once that first failure is at least 24 hours old and an automatic backup gives up again; once per stretch of failures | Decision appendix, Record 90 |
+| B-3 | **PO-K: "No, run quietly".** Automatic backups run without a progress notification. Beyond the notification of B-1 nothing new is shown | Decision appendix, the row "Progress notification for automatic backups after the fix for BUG-029 (PO-K)" |
+| B-4 | A fixed text; the last complete backup for each kind; no server text, folder or account name; a fixed, immutable intent; a partly successful run does not reset the count; the count survives a restart | BUG-051, `review-security.md`, "For the Follow-up Work Item", points 6 and 7. Its "count the day from the last complete success" is replaced by B-2, and its "say so too if notifications are not allowed" is left to the PO-P story (WA-2) |
+| B-5 | A backup that could not read the phone's SMS counts as complete | Ruling 195, SC-8 (Record 90) |
+| B-6 | The device step stays inside the owner's allowance; no debug-only setting; a blocked channel counts as "not allowed" if that is one check; a failed backup that another app started raises none | Ruling 196 (2026-12-24) |
+
+## Acceptance Criteria
+
+**Terms.** `<start>` is the commit this story starts from; `<end>` is its last commit. Line references are at `001f63c5`. U-085, BUG-049 and U-088 change `BackupWorker.kt` before `<start>`, so every place is located by its text. Paths without a prefix are under `app/src/main/java/com/zegoggles/smssync/`.
+
+- **Kind** = a `DataType`: SMS, MMS, call log. **Refusal** = as in story U-088: the server's final reply to a message's `APPEND` is not `OK`.
+- **Attempt** = one execution of `BackupWorker.doWork()`. An attempt **gives up** if it returns `Result.failure()`.
+- **Automatic backup** = tag `INCOMING` or `REGULAR`, as in stories U-083 and U-086.
+- **Complete** = an attempt of `INCOMING`, `REGULAR`, `BROADCAST_INTENT` or `MANUAL` that did its work and returned `Result.success()`; "nothing to back up" is complete. Not complete are: an attempt with a refusal (U-088, AC-4), a Skip, and an automatic run that ends because auto backup is off (`service/BackupWorker.kt:134`, `:188`), although the last two return success.
+- **Gone through** (of a kind, in an attempt) = the attempt queried the kind and went through every row the query returned without a refusal, also if it returned none. A kind is not gone through if it was refused, if it was not queried because the limit per backup was used up before it (`service/BulkFetcher.java:29-33`), or if it was not reached because the attempt ended earlier. The same Term as in story U-088.
+- **Failing since** = the stored time of the first failed attempt of a stretch. **Stretch** = the time from there to the next complete backup.
+- **Red** = the test fails at `<start>` for the reason given. **Guard** = it passes at `<start>` and must pass at `<end>`. The labels are derived, not run; AC-8 proves them. A test that needs a type that does not exist at `<start>` is first run against a version that does nothing; the plan names those.
+- **T** = the time of the first failure. All times come from a clock the test sets (AC-8, IC-4). Auto backup is on unless a row says otherwise.
+
+### A. When
+
+- [ ] AC-1 (the rule; **red**, except the rows marked guard):
+  - **Failing since** is stored when an attempt of an automatic backup returns `Result.retry()` or `Result.failure()`, **auto backup is on at that moment**, and no such time is stored.
+  - **The notification is posted** when an attempt of an automatic backup gives up, auto backup is on, failing since is 24 hours ago or more, and this stretch has not had its notification.
+
+  | Case | Expected |
+  |------|----------|
+  | (a) First failure at T; attempts that give up at T + 2 h, T + 4 h … T + 23 h 59 min | nothing (guard) |
+  | (b) The next attempt that gives up, at exactly T + 24 h, and in a second case at T + 26 h | posted, once |
+  | (c) More attempts that give up on the following days, also after the owner has swiped it away | not posted again |
+  | (d) Failures from T; a complete backup at T + 20 h; an attempt gives up at T + 25 h | nothing; failing since is now T + 25 h (guard for "nothing") |
+  | (e) After (b): a complete backup; then failures for 24 hours again | posted a second time |
+  | (f) Failures from T; at T + 20 h an attempt that stores MMS and calls and is refused for SMS | posted at the first attempt that gives up from T + 24 h on |
+  | (g) The last complete backup is five days old; the phone had no network since; the first attempt gives up | nothing: that is the first failure (guard) |
+  | (h) An attempt returns `Result.retry()` at T + 25 h and the next one is complete | nothing (guard) |
+  | (i) An attempt gives up at T; the process ends; in a new process an attempt gives up at T + 24 h | posted |
+  | (j) Failing since lies in the future (the phone's clock was set back) | it becomes the current time; nothing is posted; a note "posted" stays |
+  | (k) `INCOMING` fails at T, `REGULAR` gives up at T + 24 h | posted: the two types share one stretch |
+  | (l) `REGULAR` runs; auto backup is switched off and the event is handled; the run fails; auto backup is switched on seven days later and an attempt gives up | nothing; failing since is the time of that attempt |
+
+- [ ] AC-2 (what counts as a failure):
+  - (a) (**red**) Every reason counts: a refusal, new or already known, a connection error, a login error (`auth_failed`), a missing permission, an unexpected exception. One test for each, through `BackupWorker.doWork()`.
+  - (b) (**guard**) None of these stores failing since or posts: a cancelled or stopped attempt; an automatic attempt that fails while auto backup is off; an automatic run that ends because auto backup is off; a `MANUAL` or `BROADCAST_INTENT` attempt that fails, a refused manual one included; a Skip, a failed one included; a restore.
+- [ ] AC-3 (what ends a stretch and removes the notification; **red**):
+  - (a) A complete backup of any type, a manual one included, removes failing since and the note "posted", and removes a notification that is shown.
+  - (b) A Skip and an automatic run that ends because auto backup is off do **not** (they return success, but nothing was backed up).
+  - (c) When the settings event is handled while auto backup is off (`App.java:280-291`, `rescheduleJobs()`, `:371-386`), both are forgotten and a shown notification is removed. If auto backup is switched on again later, the count starts at the next failure.
+  - (d) A Reset or an account removal (`DataTypePreferences.clearLastSyncData()`) forgets both, and the times of AC-4 (b). It leaves a notification that is shown (AC-3 (a) or a tap removes it).
+
+### B. What it says and does
+
+- [ ] AC-4 (the text; **red**; WA-1):
+  - (a) Title: `Automatic backups are failing`. Text: `Last complete backup: SMS <date and time>, MMS <…>, Call log <…>. Open the app and tap Backup to try it.` It names the enabled kinds only, with the names the app has (`DataType.resId`), in the phone's date format, and `not known` for a kind without a stored time. If no kind is enabled (every automatic backup then fails, `service/BackupWorker.kt:556-560`), the first sentence is left out. The whole text can be read in the opened notification.
+  - (b) That time is stored per enabled kind at the end of an attempt of any type of backup, if the attempt is complete or gave up **only** because of refusals, and in both cases only for those kinds that it queried and went through to their end without a refusal (gone through). A kind that was not queried, because the limit per backup was used up before it, keeps its older time. An attempt that ended for another reason, and one that will be retried, store none.
+  - (c) It contains no server text, folder, account name, address, message text or reason. The texts are new English strings; other languages fall back to them.
+- [ ] AC-5 (its form; **red**):
+  - (a) On a lock screen that hides private content only the title is shown (private visibility, with a public version that holds the title alone).
+  - (b) A tap opens the app's main screen through a fixed, immutable intent of the app, as the backup's notification does (`service/BackupWorker.kt:586-590`), and removes the notification.
+  - (c) It is not ongoing, can be swiped away, and has an id of its own; 1 and 2 are the backup's and the restore's (`BackupWorker.kt:612`, `RestoreWorker.kt:718`). It uses the existing channel `App.CHANNEL_ID` (F-4).
+- [ ] AC-6 (notifications not allowed; **red**; WA-2): Given that the app may not post (Android 13 and later: the permission is refused; any version: the app's notifications are switched off; Android 8 and later: the channel of AC-5 (c) is blocked), when AC-1 would post, then nothing is posted, no exception leaves the worker, the attempt's result is unchanged, one warning line is logged, and the stretch does **not** count as notified. The first automatic attempt that gives up after the owner has allowed notifications posts it. An error while posting has the same outcome. The channel belongs here if asking for it is one check in the same place (ruling 196); if the plan shows that it is not, this case leaves the criterion with M-33 and becomes limit 7. The app asks for the permission as today, at each start of the main screen while it is missing (F-3); this story adds no other request.
+- [ ] AC-7 (still quiet; **guard**): Automatic backups ask for no foreground service, post nothing else, and give the status row no new state. A manual backup's and a restore's progress notifications are unchanged.
+
+### C. Proof and scope
+
+- [ ] AC-8 (failing first, a clock instead of a day, and each new test detects something): No test waits: every time comes from a clock that is handed in (IC-4), and the attempts run through the real `BackupWorker.doWork()` with the type and attempt number set. The new tests are written and run before the production edit, and each result agrees with its label for the reason given. Each injection below is then applied alone, by the protocol of story U-070's plan, section I8, and recorded in `mutation-log.md`. Met when every injection is detected and every new test fails under at least one; a pure guard that no fault of this story can break (AC-7, the restore in AC-2 (b)) is excepted if the plan names it with the reason. No injection is present at a gate, a review or a commit.
+
+  | Id | Injection (one change) | Must fail at least |
+  |----|------------------------|--------------------|
+  | M-1 | **the notification is posted after the first failure** | AC-1 (a), (g) |
+  | M-2 | the limit is 25 hours | AC-1 (b), the case at exactly 24 h |
+  | M-3 | failing since is overwritten by every failure | AC-1 (b) |
+  | M-4 | **the day is counted anew from a partly successful attempt** | AC-1 (f) |
+  | M-5 | the day is counted from the last complete backup | AC-1 (g) |
+  | M-6 | "posted" is not stored | AC-1 (c) |
+  | M-7 | "posted" is not removed by a complete backup | AC-1 (e) |
+  | M-8 | it is posted at a retry too | AC-1 (h) |
+  | M-9 | failing since is kept in memory only | AC-1 (i) |
+  | M-10 | a time in the future is kept | AC-1 (j) |
+  | M-11 | only refusals count | AC-2 (a) |
+  | M-12 | the end through the broad `catch` is not seen | AC-2 (a), the unexpected exception |
+  | M-13 | a manual failure stores failing since | AC-2 (b) |
+  | M-14 | a cancelled attempt stores failing since | AC-2 (b) |
+  | M-15 | a complete backup does not remove the notification | AC-3 (a) |
+  | M-16 | every `Result.success()` ends the stretch | AC-3 (b) |
+  | M-17 | the switch-off does not forget | AC-3 (c) |
+  | M-18 | a refused kind gets the time of the attempt | AC-4 (b) |
+  | M-19 | the lock-screen version carries the full text | AC-5 (a) |
+  | M-20 | "posted" is stored although posting was not allowed | AC-6 |
+  | M-21 | an error while posting leaves the worker | AC-6 |
+  | M-22 | "automatic" is tested with `BackupType.isBackground()` (also true for `BROADCAST_INTENT`; CNTR-MODERNIZATION-004, Rule 4b warns of it) | AC-2 (b) |
+  | M-23 | each type has a stretch of its own | AC-1 (k) |
+  | M-24 | Reset does not forget | AC-3 (d) |
+  | M-25 | a disabled kind is named | AC-4 (a) |
+  | M-26 | the notification uses id 1 | AC-5 (c) |
+  | M-27 | the notification does not go away when tapped | AC-5 (b) |
+  | M-28 | the setting is not read when a failure is stored | AC-1 (l), AC-2 (b) |
+  | M-29 | a complete backup does not remove failing since | AC-1 (d), AC-3 (a) |
+  | M-30 | a failed Skip counts as an automatic failure | AC-2 (b) |
+  | M-31 | a kind that was not queried gets the time of the attempt | AC-4 (b), with a limit per backup |
+  | M-32 | with no kind enabled the first sentence stays | AC-4 (a) |
+  | M-33 | the channel is not asked | AC-6, the blocked channel |
+
+- [ ] AC-9 (existing tests): No existing test is edited. If one fails, stop and report before editing it.
+- [ ] AC-10 (scope, count, gate):
+  - `git diff --name-only <start> <end> -- app/src/main` lists only files of "Affected Code". For `sdlc/artifacts/design`, `sdlc/artifacts/requirements`, `k9mail-vendored`, `gradle`, `settings.gradle`, `build.gradle`, `app/build.gradle` and `app/src/main/AndroidManifest.xml` the same command prints nothing. New preference keys are listed by name in the log. There is no new permission, unique work name, dependency, setting or debug switch.
+  - `git grep -h "@Test" <commit> -- 'app/src/test/**/*.java' 'app/src/test/**/*.kt' | grep -c "@Test"` is recorded at `<start>` and at the end; the difference equals the added tests, each listed by name.
+  - `./gradlew --console=plain :app:assembleDebug :app:testDebugUnitTest :app:jacocoTestCoverageVerification :app:assembleRelease :app:jacocoTestReport` exits 0 at `<start>` and at the end, with 0 failed tests and no more skipped ones. No coverage floor is lowered and no test is `@Ignore`d. New test helpers either have "Test" in their class name or are named in the log with their lines (BUG-039, item 10).
+- [ ] AC-11 (device; orchestrator, after the reviews): The step stays inside what the owner allowed for the virtual device (decision appendix, Record 20, PO-G; ruling 196): app settings may be changed through the app and are put back; no system setting is changed, no permission is taken away, no file or stored value of the app is written from outside, nothing is uninstalled and no app data are cleared.
+  - The planner finds the least intrusive way inside that allowance to make an automatic backup give up and to let the notification be seen. The reviewer's proposal, read and not tried: a mail server address that does not exist, set in the app's settings and put back; no password is involved (P-6).
+  - **The 24 hours cannot be waited for on a device; they are shown by the tests' clock** (AC-1, AC-8).
+  - If the notification is seen, the record gives its text, what a locked screen that hides private content shows, that a tap opens the app and removes it, and that a complete backup removes it.
+  - If no way inside the allowance exists, for the whole step or for the notification alone, that part is "not run", with the reason, and AC-4 to AC-6 rest on the tests.
+
+### Integration Criteria
+
+- [ ] IC-1 (one place): AC-1 to AC-3 are evaluated in one place of `BackupWorker.doWork()` that every returned result passes: success, retry, failure, the way through the broad `catch` (`service/BackupWorker.kt:156-164`), and the two ends because auto backup is off. An attempt that ends as a cancellation does not pass it.
+- [ ] IC-2 (what it reads): It reads the outcome of the attempt in the app's own form that story U-088 provides (its IC-5), not WorkManager's `Result`, whose output data are restricted to the library's own group, and never an exception's text.
+- [ ] IC-3 (nobody else changes): `RestoreWorker.kt`, `WorkerRetry.kt`, `BackupTurn.kt`, `BackupItemsFetcher.java`, `MainViewModel.kt`, `StatusPreference.java`, `mail/transport/` and everything under `scheduler/` are unchanged. The result an attempt returns is the same with and without this story.
+- [ ] IC-4 (the clock): The rule gets the current time from outside; production passes the system's time. Nothing in the app, a debug build included, can shorten the 24 hours.
+- [ ] IC-5 (the contracts say what the code does): When the story closes, CNTR-MODERNIZATION-004 and -005 hold the sentences of "For the change record" as that record words them, and the code does what they say. Checked by reading.
+
+## Affected Code
+
+| File | Current Behavior | Change |
+|------|-----------------|--------|
+| `service/BackupWorker.kt` (`doWork()`, `:117-165`; `backUpAtItsTurn`, `:186-195`) | Returns its result from several places; nobody looks at it | IC-1 |
+| A new class for the rule and the notification (working name `service/BackupFailureNotice.kt`) | - | AC-1 to AC-6 |
+| `preferences/DataTypePreferences.java` (`clearLastSyncData()`, `:315-327`), or a small store of its own | Reset and account removal forget the watermarks and the record | Failing since, "posted", one time per kind |
+| `App.java` (`rescheduleJobs()`, `:371-386`) | Auto backup off: `cancelWaitingAutomatic()` | AC-3 (c) |
+| The Hilt set-up or `WorkerEngineFactory.kt`, only if the plan injects the class | - | IC-4 |
+| `app/src/main/res/values/strings.xml` | - | The texts of AC-4 |
+| New test classes under `app/src/test/java/com/zegoggles/smssync/service/` | - | AC-1 to AC-7 |
+
+## Existing Behavior to Preserve
+
+- What an attempt returns and when it is retried (stories U-074, U-081, U-088), one backup at a time (U-086), the end of an automatic run while auto backup is off (U-083).
+- Only `MANUAL` and `SKIP` ask for the foreground (U-075); ids, channel and text of the two progress notifications.
+- The request for the notification permission at the start of the main screen.
+- "Reset" and the account removal end in the app's first run (REQ-MODERNIZATION-020, AC-15).
+- No address, message text, server text or credential in a log line, preference or notification.
+
+## Verification Steps
+
+Run Gradle in a shell without `MSYS_NO_PATHCONV`.
+
+1. **Start conditions** (Technical Context). Record `<start>` and the count; run the gate (AC-10).
+2. **Failing first (AC-8).** Write the new tests, run them on the unchanged production code, compare each result with its label.
+3. **Build in two parts, with a run after each:** the rule and its store (AC-1 to AC-3); the notification (AC-4 to AC-7).
+4. **Regression (AC-9).** Run the classes of the backup worker, the refusals (U-088), the retry cap, the cancelled run, the turn, the auto-backup switch, the foreground, the Reset and the status row.
+5. **Injections (AC-8)**, one at a time. Read `mutation-log.md`.
+6. **End.** Gate and commands of AC-10. Read the production diff for IC-1 to IC-4 and the contracts for IC-5.
+7. **Device (AC-11),** by the orchestrator.
+
+## Platform Work Breakdown
+
+| Platform | Scope | Agent |
+|----------|-------|-------|
+| Android (Kotlin and Java, WorkManager, notifications, Robolectric) | AC-1 to AC-10 | Developer |
+| Contract and design text | "For the change record", **before** the plan gates | Orchestrator, Artifact Librarian |
+| Device | AC-11 | Orchestrator |
+
+## Technical Context
+
+### Start conditions (each with a stop rule)
+1. **Story U-088 is done and committed,** and with it U-085 and BUG-049. If not, stop and report.
+2. **U-088 gives what this story needs, in this form:**
+   - an attempt with a refusal never returns success, for every type (its AC-4);
+   - at the end of an attempt the worker knows, in one place and in a form of the app's own: (1) whether the attempt did a backup (a Skip and a run ended because auto backup is off do not); (2) whether it was successful; (3) which kinds were refused; (4) which kinds were gone through; (5) whether anything else failed; for a success, a retry and a failure (its IC-5, with "gone through" as in the Terms);
+   - a refusal that ends an automatic backup returns `Result.failure()` with the reason `message_refused` and the refused kinds (its AC-6).
+
+   The planner reads these three in the code at `<start>`. **If one is missing or has another shape, stop and report;** no agent adapts this story's criteria or derives the refused kinds or the kinds gone through in another way (for example from the stored marks, a log line or an exception's text). Other names alone are no reason to stop; the plan uses the real ones.
+3. **The change record for the contracts is `implemented`** before the plan gates. If not, the build does not start.
+4. **PO-Y stands, and the working assumptions below have not been overruled.** If one has, the criterion it names is changed first.
+5. **WorkManager is still 2.9.1** (`app/build.gradle:155`). If not, F-6 is read again.
+6. **No other work item is being built,** and the gate is green at `<start>`.
+
+### Facts established (read at `001f63c5`)
+
+| # | Fact | Source |
+|---|------|--------|
+| F-1 | The app posts no notification of its own. The only ones are the progress notifications of a manual backup, a Skip and a restore, through WorkManager's foreground request | search for `.notify(` over `app/src/main`: no hit; `service/BackupWorker.kt:124-127`, `:584-606`; `service/RestoreWorker.kt` |
+| F-2 | Nothing observes the end of an automatic backup: the screen follows only backups it started. CNTR-MODERNIZATION-004 states it as a known gap | `activity/MainViewModel.kt:128-153`, `:198-215`; the contract, `:356` |
+| F-3 | `POST_NOTIFICATIONS` is in the manifest. On Android 13 and later the main screen asks for it in `onCreate` whenever it is missing. The answer is only logged | `app/src/main/AndroidManifest.xml:69`; `activity/MainActivity.java:162`, `:514-525`, `:536-538` |
+| F-4 | One channel, id `sms_backup_plus`, shown to the user as "default", normal importance, created at each start of the process from Android 8 on | `App.java:94`, `:245-247`, `:349-355` |
+| F-5 | An automatic backup is `INCOMING` or `REGULAR`; both need a network, an unmetered one if "Require Wifi" is on. Without it they do not start, and so do not fail | `service/BackupWorker.kt:168-173`; `scheduler/WorkManagerScheduler.kt:155-160`, `:297-304` |
+| F-6 | An attempt that fails for good returns a failure: after the fourth retry, at once for a login error, a missing permission and an unexpected exception. For `REGULAR` WorkManager then waits for the next period and records no failure, so the worker itself must notice it | `service/WorkerRetry.kt:24-32`; `service/BackupWorker.kt:319-322`, `:327-329`, `:160-163`; class file of WorkManager 2.9.1, `WorkerWrapper.handleResult` |
+| F-7 | **The setting "Notifications / Background notifications" does nothing.** It is off by default, and its getter has no caller since story U-049 (commit `4b966da2`) removed the old services, which posted background errors only if it was on. Strings such as `notification_general_error` are left over from there | `app/src/main/res/xml/preferences.xml:267-271`; `preferences/Preferences.java:261-263`; `git grep` over `app` |
+| F-8 | The app stores no time of a backup. The three watermarks are dates of messages, and the idle row's "Last item backed up" is the newest of them | `preferences/DataTypePreferences.java:67-78`, `:308-313`; `activity/StatusPreference.java:375-388` |
+| F-9 | The schedules are 30 minutes, 1, 2 (default), 6 and 24 hours, or never; an incoming backup 1 minute (default) to 1 hour after the trigger, or never | `app/src/main/res/values/arrays.xml:74-106`; `preferences/Defaults.java:15`, `:19` |
+| F-10 | A backup whose query for SMS, MMS or calls fails takes nothing of that kind and returns success; the worker cannot tell | `service/BackupItemsFetcher.java:115-122`, `:325-334` |
+| F-11 | Test fixtures set the type and the attempt number of a `BackupWorker`; no production code reads the time through a clock that can be set | `app/src/test/java/com/zegoggles/smssync/service/BackupTurnFixtures.kt:120-123`, `AutoBackupOffRunTest.kt:253-258`; `git grep` for `currentTimeMillis` |
+| F-12 | A removed account switches auto backup off by storing the value, without the settings event (BUG-033), and calls `clearLastSyncData()` | `activity/fragments/MainSettings.java:80-85` |
+
+### When it comes, for each schedule (computed)
+The first failure starts the clock; the notification comes with the first automatic backup that gives up after 24 hours. With a two-hour schedule that is after about 24 to 26 hours. With a schedule of 24 hours and no new messages it is the second failed backup, or, if that one falls just short of 24 hours, the third, a day later. New messages bring it forward, because each triggers a backup.
+
+### Stated limits (accepted; rulings 195 and 196)
+1. **Backups that never start are not reported:** no network, "Require Wifi" without Wi-Fi, a schedule "Never" without new messages, Android holding work back, the app force-stopped, the encryption gate. The rule counts failures.
+2. **A backup that could not read the phone's SMS, MMS or calls counts as complete** (F-10; ruling 195, SC-8). The date shown for that kind can then be too new, and such a stretch is not reported. The same holds for an MMS whose addresses cannot be read (BUG-053): it is passed over, and the backup counts as complete.
+3. **A refused MMS that shares its second with the one stored before it** is lost and the next backup counts as complete (U-088, limit 2; BUG-052).
+4. **With a limit per backup set,** a backup that returned success at the limit ends the stretch although more is waiting. A kind it did not query keeps its older time (AC-4 (b)).
+5. **After a restart of the phone** a notification that was shown is gone and is not posted again in the same stretch (general knowledge). The same if the owner swipes it away.
+6. **After a Reset or an account removal** (F-12) the stretch is forgotten; a shown notification stays until it is tapped, swiped away or a backup is complete (AC-3 (d)).
+7. **A channel the owner has blocked** is a limit only if the plan shows that it cannot be asked with one check (AC-6); the notification then counts as posted although nobody sees it.
+8. **Android's own backup** copies the app's settings file to a new phone (`app/src/main/res/xml/backup_descriptor.xml` leaves out two other files only), with failing since. The first failure there could then be reported at once.
+9. **Until the first complete backup after the update** every kind reads "not known". Failures before the update are not counted; the first failure after it starts the clock.
+10. **The phone's clock.** If it was wrong at the first failure (for example years in the past) or is set forward, the notification can come at once.
+
+### Plan obligations
+- **P-1.** Show that every returned result passes the place of IC-1, that a thrown cancellation does not, and whether the place stands inside the turn of U-086. If outside, show that two attempts cannot both post or lose a write.
+- **P-2.** List the new preference keys with their file, who writes each and in which commit; show that a process that ends between storing "posted" and posting (or the other way round) loses or repeats at most one notification, and say which.
+- **P-3.** Say how a test reads posted notifications, on an API level with and one without the permission, and how it switches them off.
+- **P-4.** Derive AC-1 for a start that the system stopped (attempt number above 0), for a `REPLACE` of `INCOMING` during its retries, and for a run that waited for its turn.
+- **P-5.** Say which kinds count as enabled if the owner changes them during a run, and what AC-4 (b) stores then.
+- **P-6.** For AC-11: make the backup give up by a server address that does not exist, set in the app's settings and put back afterwards (the old value is written down first and compared at the end; then a manual backup must end in "Done"). By reading, `checkSettings` then fails with an ordinary connection error (`ImapStore.java:306-315` in the vendored module), if there is at least one unsent message; after four retries, about seven and a half minutes, the backup gives up. No permission is taken away and no system setting is changed. If that does not work, the step is "not run". **This alone does not make the notification appear,** because the first failure is then minutes old and not a day; the plan says whether anything inside the allowance does, and otherwise records that part as "not run".
+
+### Implementation constraints
+- No agent calls the external programs `diff` or `cmp` (decision appendix, Record 18). Scratch work stays outside the repository. The developer commits nothing and runs no device step.
+- No test starts a backup inside another backup's callback on the same thread (story U-086).
+
+### Placement
+Sprint 025, in the order U-085, BUG-049, U-088, **U-089**, U-073 (ruling 195), by the next revision of the sprint plan.
+
+## Scope concerns (ruled)
+
+By ruling 196 of the orchestrator, 2026-12-24. The findings of the independent review (`sdlc/artifacts/build/sprints/sprint-025/review-stories-U-088-U-089.md`) are taken; none is declined.
+
+| # | Question | Ruling |
+|---|----------|--------|
+| SC-1 | How is the notification seen on a device without waiting a day? | No debug-only setting for a shorter period. The device step stays inside the owner's allowance (AC-11); nothing is written into the app from outside |
+| SC-2 | A channel the owner has blocked | Treated like notifications that are not allowed, if that is one check (AC-6); otherwise limit 7 |
+
+The third question, a failed backup that another app started, is WA-4 below.
+
+## The orchestrator's working assumptions, open to the product owner
+
+Each holds until the owner says otherwise. None blocks planning. **PO-Y is decided and not in this list.**
+
+| # | Assumption | The question in plain words | If overruled |
+|---|------------|-----------------------------|--------------|
+| WA-1 | The text of AC-4 (a): "Automatic backups are failing", the last complete backup for each kind, "Open the app and tap Backup to try it."; only the first line on a locked screen; the app's existing channel, with its normal sound | Is this the text you want? | AC-4, AC-5 |
+| WA-2 | While notifications are not allowed for the app, nothing is shown. The later story on the screen (PO-P) says it on the main screen when the app is opened | If you have not allowed notifications, is it enough that the main screen says it later, with the story on the screen? | AC-6, and a criterion for the screen |
+| WA-3 | The setting "Notifications / Background notifications", which has no effect today (F-7), does **not** control this notification: it is off by default, so the owner might never be told. Removing or reviving it goes to the PO-P story | Should the notification come although that setting is off? | AC-1, and the setting's text |
+| WA-4 | A failed backup that another app started raises no notification and does not count as an automatic failure (ruling 196); a complete one ends a stretch | Should a failed backup that another app started stay without a notification? | AC-2 (b); C-4 of "For the change record" |
+| WA-5 | A complete backup of any type ends the stretch, a manual one too: then everything is backed up. If you back up by hand every day, you are not told that automatic backups fail | A complete manual backup also ends the count of failing automatic backups. If you back up by hand every day, you would not hear that the automatic ones fail. Is that what you want? | AC-3 (a): only `INCOMING` and `REGULAR` end a stretch |
+
+## Not Verified
+
+1. Nothing was run for this story. "Red" and "guard" are derived.
+2. The end texts of U-085, BUG-049 and U-088: none is built at `001f63c5`. Start condition 2 covers the last.
+3. What Android shows on a hidden lock screen, after a restart, or for a blocked channel: general knowledge, partly seen by AC-11.
+4. The device step: the server address of P-6 was read, not tried, nor whether changing it has a side effect. By reading, no way inside the allowance is known that makes the notification itself appear.
+5. The times under "When it comes" are computed; Android can start automatic backups later.
+
+## Estimation Guidance
+
+Production: one new class of about a hundred lines, one place in the worker, a few keys, one call in `App.java`, a few strings. Tests: about 30 new ones in one or two classes, 33 injections, no edit of an existing test. One or two developer sessions, split as in Verification step 3. The hard part is one place that every result passes (IC-1). The plan's figures govern.
+
+## Hand-overs after this story's commit
+
+1. **BUG-032, item 4:** its AC-4 is met (Q-2). Left for the PO-P story: that a running automatic backup is shown, and that "Done" is shown when the SMS could not be read. Items 1, 3, 5 and 6 are untouched.
+2. **BUG-051, AC-5:** its second half is met, together with U-088.
+3. **BUG-050, item 6:** the finished line still stays while later automatic backups fail; the notification eases it and does not solve it.
+4. **The later story on the screen (PO-P):** the text on the main screen while notifications are not allowed (WA-2); the setting without effect and its leftover strings (F-7).
+5. **BUG-052** right after U-088 and this story, if the owner agrees. The question to the owner: "BUG-052 (an MMS with the same second as a stored one can be missing for good) right after these two stories?" Until then limit 3 stands.
+6. **U-073:** after the libraries are raised, that a failed attempt still passes the place of IC-1.
+
+## Supporting Documentation
+
+- Story U-088 (`sdlc/artifacts/build/sprints/sprint-025/U-088-a-refused-message-holds-back-only-its-own-kind-and-the-owner-is-told.md`): AC-4, AC-6, IC-5.
+- BUG-032, item 4 and its questions; BUG-051 and its folder `sdlc/artifacts/build/sprints/sprint-025/BUG-051/`: `review-security.md` (SR-1 and "For the Follow-up Work Item", points 6 and 7), `expert-depth-check.md` (point 3).
+- Decision appendix `sdlc/artifacts/build/feasibility/U-062/thunderbird-mail-libraries-feasibility-analysis.md`: Records 20 (PO-G), 87, 88, 89 and 90. Ruling 196 (2026-12-24).
+- The independent review of this story and U-088: `sdlc/artifacts/build/sprints/sprint-025/review-stories-U-088-U-089.md`.
+- Stories U-074, U-075, U-081, U-083 and U-086. No approved requirement covers a notification about failed backups; REQ-MODERNIZATION-001 asks only for the permission and its request.
+
+## Integration Contract References
+
+CNTR-MODERNIZATION-004 v6 (`sdlc/artifacts/design/contracts/CNTR-MODERNIZATION-004-backup-scheduler.md`; U-088's change record raises it first) and CNTR-MODERNIZATION-005 (`sdlc/artifacts/design/contracts/CNTR-MODERNIZATION-005-backup-broadcast.md`). CNTR-MODERNIZATION-006 does not change: a notification is not a state of the screen, and its sentence "Automatic backups are not shown" (`:186-189`) stays true. **This story edits none of them.** They change by change record before the plan gates.
+
+### For the change record
+
+| # | Clause today | Change |
+|---|--------------|--------|
+| C-1 | CNTR-004, Error Handling: nothing on telling the owner | New bullet: "One notification after a day of failures. The first attempt of an `INCOMING` or `REGULAR` backup that ends in a retry or a failure starts a stretch; a complete backup of any type ends it. When such an attempt returns `Result.failure()` and the stretch is 24 hours old or more, the worker posts one notification, once per stretch. A partly successful attempt does not end a stretch. A failure is counted only while auto backup is on. If the app may not post, nothing is posted and the stretch stays open for it. The attempt's result does not depend on it." |
+| C-2 | CNTR-004, "Known gap" (`:356`): "the end of any other run (`INCOMING`, `REGULAR`, `BROADCAST_INTENT`) is not observed. No story owns this gap." | "… is not observed by the screen; the worker itself counts the failures of `INCOMING` and `REGULAR` (see above)." The rest of the gap stays, as U-088's change record has left it |
+| C-3 | CNTR-004, Rule 4b (`:341`) | Added: "The switch-off also ends the stretch of failures and removes its notification." |
+| C-4 | CNTR-005, Error Handling (`:214-219`): a failed backup "is surfaced through the app's own notification/state channels …"; "Whether such a failure raises a notification is an open decision, BUG-032, item 4." | "It raises none (story U-089, WA-4; ruling 196): the notification counts `INCOMING` and `REGULAR` only. A complete backup that a broadcast started ends a stretch." Nothing a sender can observe changes |
+| C-5 | DES-MODERNIZATION-005, Design Validation (table from `:380`) | A row for C-1: the cases of AC-1 with a clock that is set |
+| C-6 | Version lines and changelogs of CNTR-004 and -005 | CNTR-004: the version after U-088's (8 if that one is 7), additive. CNTR-005: its clause changes in place; nothing a sender can observe changes |
+
+## Implementation Notes
+<!-- Added by agents during build -->
+
+## Review Findings
+<!-- Summarized from workspace artifacts -->
+
+## Notes
+
+**Where the sources differ, and which one this story follows.**
+- The security review counts the day from the last complete success. PO-Y counts from the first failure after it. Counted from the last success, a phone without network for two days would report its first single failure.
+- BUG-032 suggested a notification "only on failures that need the user". PO-V, the later decision, counts every failure that lasts about a day.

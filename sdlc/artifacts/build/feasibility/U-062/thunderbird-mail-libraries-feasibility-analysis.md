@@ -3730,3 +3730,43 @@ Recorder: Orchestrator.
 Rulings in this record: 194.
 
 Recorder: Orchestrator.
+
+### Record 90 — 2026-12-24 (the owner's decisions PO-X, PO-Y, PO-Z and PO-AA; ruling 195: the follow-up of BUG-051 is two stories, U-088 and U-089)
+
+**Asked by the orchestrator when the follow-up's story had been drafted, the product owner decided:**
+
+- **PO-X: "Stop at once, show reason".** When the owner taps Backup and the mail server refuses a message, the backup does not retry on its own; it ends and the screen shows the server's reason. Automatic backups keep their quiet retries.
+- **PO-Y: "From the first failure".** The notification that automatic backups have been failing comes once the first failed automatic backup since the last complete one is at least 24 hours old and backups still fail. A phone that was off or offline for two days does not notify at its first failure afterwards.
+- **PO-Z, on story U-085's scope concern SC-4: "State it, keep the advice".** After a restore on a phone that has never backed up, the next backup counts the phone's own SMS of the six hours before as backed up. It is stated in the code's comment and on the owner's list; the advice stands: back up before you restore. No second rule is added.
+- **PO-AA, on story U-085's scope concern SC-5: "Leave as it is".** A running backup that notices a Reset finishes the upload it is in and stores its progress, as ruling 149 accepted. Not changed.
+
+**Ruling 195 (orchestrator): two stories, not one.** The story's author recommended a split, and the owner's "this sprint, before U-073" (PO-W) is met by both being there. **U-088:** a refused message holds back only its own kind, the screen gives the server's reason (PO-U, PO-X), a refusal already known is not retried quickly (about 12 uploads a day per refused kind at a two-hour schedule instead of about 56), and the test debt of ruling 194. **U-089:** the notification (PO-V, PO-Y). Order in the sprint: U-085, BUG-049, U-088, U-089, U-073. Left out, with what the owner risks until then stated in the stories: BUG-052 and BUG-053 (gaps in the backup of MMS). Pooled connections left open after a run are BUG-049's.
+
+**Taken as working assumptions, open to the owner** (each story lists them in one place): the notification's text; nothing is shown while notifications are not allowed; the "Notifications" setting, which has had no effect since story U-049, does not control it; the kind of the refused message is named; a partly successful backup moves "Last item backed up" as today; a backup started by another app is treated like an automatic one after a refusal.
+
+**Also read by the author:** the mail library's exception does not by itself identify a refused message (the same class is thrown for other refused commands and is not visible outside its package), so U-088 needs a small change in the vendored module besides BUG-051's.
+
+Rulings in this record: 195.
+
+Recorder: Orchestrator.
+
+### Record 91 — 2026-12-24 (stories U-088 and U-089 written, reviewed and ready; ruling 196; sprint 025, plan Revision 8)
+
+**Two stories carry the product owner's decisions on refused messages** (Records 88 and 90). Both were written by the requirements analyst, reviewed independently (both PASS; six and nine "Should", all taken) and finalised.
+
+- **U-088: a message the mail server refuses holds back only its own kind, and the screen gives the server's reason.** After a refusal the run goes on with the other kinds, never with a later message of the refused kind, and never ends as a success; only a refused upload does this (a connection or login error ends the run as today). A manual backup that is refused does not retry: it finishes the other kinds and ends with the server's reason on the screen, filtered. An automatic backup retries a new refusal quietly and does not retry a known one quickly. The test debt of ruling 194 is paid here.
+- **U-089: one notification when automatic backups have failed for about a day,** counted from the first failure (PO-Y); a fixed text, nothing of the server's or the account's on a locked screen; nothing posted while notifications are not allowed.
+
+**Ruling 196 (orchestrator), on the review's points:** U-089's three scope concerns as its reviewer advised (no debug-only shorter period; a blocked channel is treated like notifications that are not allowed if that is one check; a failed backup started by another app raises no notification). **Device steps stay inside the owner's allowance for the virtual device: no permission is taken away and nothing is written into the app's data from outside;** where no way inside the allowance exists, the step is "not run" with the reason. A connection error decides over a refusal in a manual backup, and the story tells the owner so. U-088's change record also corrects the contract's gap "the same date".
+
+**Caught by the review and now in the stories:** a failure stretch must not be started by a backup that is still running when auto backup is switched off (else the first failure after switching on again would notify at once); a kind's "last complete backup" time is stored only when that kind was gone through to its end; with no kind enabled the notification has nothing to name.
+
+**Open to the product owner, none blocking** (each story lists its working assumptions in one place): for a refusal the app already knows, one try per schedule or new message instead of five in about eight minutes; a complete manual backup also ends the count of failing automatic ones ("if you back up by hand every day, you would not hear that the automatic ones fail"); a backup started by another app is treated like an automatic one after a refusal; whether BUG-052 comes right after these two stories.
+
+**Said in advance:** the notification will probably not be seen on the virtual device, because a failure made there is minutes old and the rule asks for a day; that part rests on tests with a clock they can set.
+
+**Plan Revision 8:** U-088 is wave 18, U-089 wave 19, U-073 wave 20. Twenty work items; fifteen done. Order of what is left: U-085, BUG-049, U-088, U-089, U-073.
+
+Rulings in this record: 196.
+
+Recorder: Orchestrator.
