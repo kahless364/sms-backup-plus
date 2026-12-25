@@ -3836,3 +3836,19 @@ Recorder: Orchestrator.
 Rulings in this record: 200, 201 and 202.
 
 Recorder: Orchestrator.
+
+### Record 95 — 2026-12-24 (story U-085: all three plan gates passed at the second round; ruling 203)
+
+**The plan of story U-085, amended three times, passed its plan review, its contract verification and its depth check at the second round.** Each found the cure of PO-AB sound to build as it stands. The plan review derived eight expected results of failure injections itself, and all equal the plan's tool (one had been wrong at the first round). The depth check read the restore's code for the bound on the price (the restore writes the entry, inserts and raises the watermark for each SMS, so the bound of one restored SMS holds), found that every writer of the SMS watermark and of the record takes the same lock and that watermark, record and marker go in one commit, and built a model of its own: about 16,100 first-backup histories in each of four settings, with a change between contact groups and a restore or a Reset beside the first upload; no SMS lost or doubled because of the cure. **Models and readings, not the app:** none of the story's 33 new tests has run yet.
+
+**For the owner's own phones** (no limit per backup): the cure does not act on a phone that has a stored watermark; a Reset clears the record together with the watermarks; an ordinary first backup uploads the same SMS in the same order.
+
+**Ruling 203 (orchestrator):** (1) One more order of events is accepted with the standing advice (back up before you restore; do not start a restore beside a first backup) and goes into the bug record that gathers these cases at the story's close: after a seeding that failed, a backup writes no marker; if a restore then raises the watermark, the next backup counts waiting SMS as backed up, also within six hours below the raised date. Older than this story, unchanged by it; seen in the planner's model on today's code and on the planned code. (2) Close-out edit Z-4 of CR-022 would have said otherwise; it is corrected, as a dated addition in that record, before the close-out script runs. (3) Two further wording points of the requirement as amended ("Entries dated before it stay", beside the pruning of entries six hours or more below; "pass without edits", beside one comment line the story changes in a test) are corrected with the close-out.
+
+**Stated as only read:** one half of the cure's condition (that the first uploaded SMS has a date above 0) has no test and no failure injection.
+
+**The second order of events of ruling 200's limit, found by the depth check's model:** the contact group is widened; a first backup has chosen its SMS; before its first upload is stored a restore raises the watermark; the upload then finds a stored date, the record forgets nothing, and a rejected SMS dated above the watermark that this backup does not reach is passed over by every later backup. For the same bug record.
+
+Rulings in this record: 203.
+
+Recorder: Orchestrator.
