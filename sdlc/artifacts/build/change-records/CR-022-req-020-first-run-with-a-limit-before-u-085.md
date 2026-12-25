@@ -637,8 +637,9 @@ A Skip that cannot read the phone's SMS fails and changes nothing.
 > - **SMS above the watermark, and a first run:** not checked. An SMS that was not read is dated no
 >   earlier than those that were, so it waits for the next backup, in a first run too. If a restore raises
 >   the watermark above it meanwhile, the next backup takes it only if it is less than six hours below the
->   raised date (ruling 162), and in a first run only if the first upload was stored before that raise
->   (ruling 201).
+>   raised date (ruling 162), and in a first run, or in a backup whose seeding failed, only if the record
+>   is marked as complete by then (rulings 201 and 203): in a first run that is so if its first upload
+>   was stored before the raise; a backup whose seeding failed does not mark it.
 >
 > A row that is deleted or added while an answer is being read is not noticed this way (BUG-047).
 
@@ -740,6 +741,44 @@ such a line means that a query failed (the last one also for MMS
 
 ---
 
+## Addition of 2026-12-25, before the close-out (ruling 203)
+
+Written by the orchestrator after story U-085's end commit `8e441332` and before `closeout` and `close` were run. Ruling 203 (Record 95) took three remarks of U-085's plan (section 10, "Three remarks for the orchestrator") that concern words of this record and not the code. The plan's gates passed them at their second round. The script reads its texts from this record, so the corrections are made here and never by hand in the requirement.
+
+| What | Before | Now | Why |
+|------|--------|-----|-----|
+| **Z-4,** the last sentence of its fourth point (changed in place above) | "…, and in a first run only if the first upload was stored before that raise (ruling 201)." | "…, and in a first run, or in a backup whose seeding failed, only if the record is marked as complete by then (rulings 201 and 203): in a first run that is so if its first upload was stored before the raise; a backup whose seeding failed does not mark it." | There is a second kind of run whose upload writes no marker: the first backup after an upgrade whose seeding failed. After a restore's raise the next backup seeds and counts such an SMS as backed up too (ruling 203). Seen in the planner's model on the code before and after U-085; not on a phone |
+| **Z-9,** new | The note on the first run (R-4, applied in Part 1): "Entries dated before it stay" | Those dated six hours or more below the first upload are removed in the same write | The pruning that has been there since story U-070 removes them; AC-23 as reworded by R-11 says so already. Harmless, because no query reaches them again; the two sentences of the requirement differed |
+| **Z-10,** new | AC-24's evidence (R-12, applied in Part 1): the two test classes "pass without edits" | "pass without edits to their statements" | U-085 changed one comment line of `BackupWorkerIntegrationTest.kt`, as the story's AC-9 asks. No statement of a test changed (QA results of U-085, AC-9 and AC-12) |
+| **The script,** its first test | `len(close) == 11` | `len(close) == 13` | Z-9 and Z-10. Wherever this record says "eleven" close-out edits or "Z-1 to Z-8", read thirteen and Z-1 to Z-10 |
+| **"After close-out" blobs of `REQ-020`** in the table of blobs | `8d67ae7c68907dc5f7cacff0063e6e83eb7f95ea` | The value in the table now | Computed again with the three corrections. `DES-014` is unchanged: D-1 to D-3 are as reviewed |
+
+The section "The output" below shows the run of 2026-12-24 with the earlier values and stays as it happened. Z-9 and Z-10 overlap no other edit; the script tries the thirteen in both orders. **The conditions of the close-out were checked on `8e441332`:** the five searches of the code print 1, 1 (in `DataTypePreferences.java`, below `if (stored <= 0 && watermark > 0) {`), 5, 1 and 2 lines; the search of the decision appendix prints three lines (PO-Z, ruling 199, ruling 201); BUG-047 exists; U-085's end gate and an executed run of the gate on the commit show 1106 tests, 0 failures, 2 skipped.
+
+**Z-9. [REQ-020] The note on the first run with a limit: entries dated before the first upload**
+Old:
+~~~text
+Entries
+>   dated before it stay: the same run has just looked at those SMS and rejected them.
+~~~
+New:
+~~~text
+Entries
+>   dated before it stay, except those dated six hours or more below it, which are removed in the same write
+>   (AC-23) and which no query reaches again. The same run has just looked at the SMS of the entries that
+>   stay and rejected them.
+~~~
+
+**Z-10. [REQ-020] AC-24, the evidence for the rest**
+Old:
+~~~text
+`BackupWorkerWatermarkTest` and `BackupWorkerIntegrationTest` pass without edits (so the
+~~~
+New:
+~~~text
+`BackupWorkerWatermarkTest` and `BackupWorkerIntegrationTest` pass without edits to their statements (so the
+~~~
+
 ## Order of application
 
 R and S in any order; the script tries both directions. **Before** U-085's start commit: its AC-12 allows no change under `sdlc/artifacts/design` and `sdlc/artifacts/requirements` between start and end. Z and D, in any order, **after** its end commit.
@@ -818,7 +857,7 @@ def store(text, keys):
         with open(os.path.join(root, paths[k]), 'wb') as f: f.write(text[k].encode('utf8'))
     print('written: %d documents' % len(keys))
 start = {k: raw(os.path.join(root, p)) for k, p in paths.items()}
-test(len(paths) == 3 and len(edits) == 21 and len(close) == 11 and set(want) == {'REQ-020', 'DES-014'}
+test(len(paths) == 3 and len(edits) == 21 and len(close) == 13 and set(want) == {'REQ-020', 'DES-014'}
      and all(len(w) == 6 for w in want.values()), 'paths, edits, close-out edits and blobs read from the record')
 if mode in ('closeout', 'close'):
     for n, k in enumerate(('REQ-020', 'DES-014')):
@@ -848,7 +887,7 @@ sys.exit(1 if bad else 0)
 
 | Document | Start, LF | Start, working copy | End, LF | End, working copy | After close-out, LF | After close-out, working copy |
 |----------|-----------|---------------------|---------|-------------------|---------------------|-------------------------------|
-| `REQ-020` blobs | `6a9845ce49f81bc617ccf07b6db67c431b85d399` | `6a9845ce49f81bc617ccf07b6db67c431b85d399` | `9ce4c75c49ff1dde586e74cb7a6b5399ba57b5bd` | `9ce4c75c49ff1dde586e74cb7a6b5399ba57b5bd` | `8d67ae7c68907dc5f7cacff0063e6e83eb7f95ea` | `8d67ae7c68907dc5f7cacff0063e6e83eb7f95ea` |
+| `REQ-020` blobs | `6a9845ce49f81bc617ccf07b6db67c431b85d399` | `6a9845ce49f81bc617ccf07b6db67c431b85d399` | `9ce4c75c49ff1dde586e74cb7a6b5399ba57b5bd` | `9ce4c75c49ff1dde586e74cb7a6b5399ba57b5bd` | `88dec72ce6f95264d08c3f07d49c12e98b8e3f21` | `88dec72ce6f95264d08c3f07d49c12e98b8e3f21` |
 | `DES-014` blobs | `1e6068184aa10823f23c2944c66876104bd8acb0` | `1e6068184aa10823f23c2944c66876104bd8acb0` | `1e6068184aa10823f23c2944c66876104bd8acb0` | `1e6068184aa10823f23c2944c66876104bd8acb0` | `8c8e91645854ff1e697f4357319972602b91689f` | `8c8e91645854ff1e697f4357319972602b91689f` |
 
 **How they were computed:** the documents were copied from the working copy to a scratch folder outside the repository and the script was run on the copies (`apply`, then `close`). "Working copy" is `git hash-object --no-filters` of the copy, "LF" the same on the text with every CRLF turned into LF. The two are equal, because both documents have LF throughout in this working copy. The start values equal the blobs of `HEAD`. If Git checks a document out with CRLF, the script compares the LF form only. The design does not change in Part 1.
