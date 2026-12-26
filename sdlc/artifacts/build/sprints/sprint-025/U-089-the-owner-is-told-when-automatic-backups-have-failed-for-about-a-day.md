@@ -1,6 +1,6 @@
 ---
 type: story
-status: in-progress
+status: done
 sprint: '025'
 artifact_type: user-story
 priority: medium
@@ -40,8 +40,9 @@ title: The owner is told, by one notification, when automatic backups have faile
 pipeline: ''
 domain: modernization
 requirement_source: bug:BUG-032
-updated_at: '2026-12-26T20:48:04.186Z'
-current_build_phase: validation
+updated_at: '2026-12-26T21:08:23.884Z'
+resolution: done
+updated_date: 2026-12-26
 ---
 
 # U-089: The Owner Is Told When Automatic Backups Have Failed for About a Day
@@ -407,8 +408,21 @@ CNTR-MODERNIZATION-004 v6 (`sdlc/artifacts/design/contracts/CNTR-MODERNIZATION-0
 
 **Ruling 237 (orchestrator):** (1) **The code review's W-1: the texts stay, as ruled before the build (ruling 235 (4)).** Read by the orchestrator (`BackupFailureNotice.kt:115-123`, `BackupFailureCountTest.kt:30`, `BackupFailureTestBench.kt:38-39`; the others as the review gives them): each is inaccurate in an edge case only, no behaviour rests on them, and this story has no criterion on comments. A change now would part the committed files from those that the 46 runs name. They go to BUG-039 as an item, for the next edit of these files. (2) **W-2 goes to the same item:** no test shows that a complete backup removes a notification that has no stretch (after a Reset); five of the six pieces that the privacy test forbids were never seen failing. The closing note names both. (3) **W-3 and the security review's S-3:** the log's entry on two attempts that end at the same moment gives a reason of process; an orchestrator's addendum in the log names the depth check's run (1,750 rounds outside Gradle, one noted post in each) and keeps the claim as not verified by the build. (4) **The security review's S-1** (Android's backup copies the note "posted" too, so that the first failures on a new phone can go unreported) goes into the contract's limit (8) by CR-026's addition; **S-2** (a mail server or somebody on the path can keep the notification from coming; its absence is no proof that backups work) is accepted, belongs to BUG-056 and to the product owner's question on the rule, and is named in the closing note. (5) The covered line of package `service` beyond the plan's figure is one of a test fixture (`LateVisibleSmsFixtures.kt:382`, by the code review). (6) The security reviewer started `./gradlew --version` once against its brief and reported it; nothing in the build folders is newer than before that call by its reading.
 
+**Orchestrator, closing note, 2026-12-26: ruling 238.** The story is built (code commit `e3c39fe0`), reviewed, checked on a device as far as the owner's allowance goes, and validated (QA: PASS; its own executed gate run 1220 tests, 0 failures, 2 skipped; of 16 criteria 8 met as written and 8 by a ruling's reading or as far as due). CR-026's close-out is applied (25 edits in three documents; no note of open code is left).
+
+**Ruling 238 (orchestrator), for the close:** (1) **CR-026's addition had again said more than is known, in the sentence that was to correct limit (3):** "a connection that fails at once is reported" holds for the delays of 1 and 3 minutes only. Cured; the review's second Blocker (a list of what has only passed was not complete) too. (2) **AC-10's commands with the end commit,** run by the orchestrator at `e3c39fe0`: `git diff --name-only b0105ea6 e3c39fe0 -- app/src/main` lists five files, all of "Affected Code"; for the design, requirement, vendored, build files and the manifest it prints nothing; no existing test file is changed; 1220 `@Test` annotations, 1164 at `b0105ea6`. (3) **Not proven by a failing test, kept here so that the PASS is not read for more:** a complete backup removes a notification that has no stretch (after a Reset); an `INCOMING` attempt, a login error, a missing permission or an unexpected exception that posts after a day (that each begins the count is tested; the way to the post is one for all, by reading); five of the six pieces the privacy test forbids; the private visibility; that nothing is noted when the post fails. BUG-039, item 13. (4) **Seen by nobody:** the notification on a screen, a locked screen or a watch; a real day of failures; a refused permission on Android 13 and later; a process that ends between two writes. (5) **No notification is no proof that backups work** (the security review's S-2): attempts that hang or that Android stops count for nothing (BUG-056). (6) **Open for the product owner, none of them blocking:** the working assumptions WA-1 to WA-5 as built; the text at a refusal (SC-8); limit (3) in its corrected form (SC-10); whether a rule that asks "has an automatic backup been complete within about a day although one was due" is wanted (SC-11), which would also cover limit (1); whether a backup that could not read the phone's messages, or that found nothing to send, may end the count (B-5, limits (2) and (13)).
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
+
+- **Plan gates** (`U-089/plan-review.md`, `contract-verification.md`, `expert-depth-check.md`): the plan had been amended before them (A1: a wrong expected value found by the change record's author; the contract's words). Contract verification PASS and plan review PASS at the first round; depth check FAIL on one sentence (limit C), PASS at a second, limited round after Amendment A2 (words only). The depth check ran the planned tests, all injections and the existing suite outside Gradle, a model of the rule over 2.79 million events and two attempts at once (1,750 rounds). The first instances of all three stopped on a usage limit before they wrote anything.
+- **Build** (`U-089/implementation-log.md`): 46 Gradle runs in three sessions, no stop, no repeat, no row of the decision table fired. Red run 45 of 56 as planned; the complete change 1220 tests, 0 failures, 2 skipped; 41 injections, each matching; every one of the 56 new tests seen failing at least once.
+- **Lint** (`U-089/evidence/lint.txt`): one run by the orchestrator; no new issue, none for the new class.
+- **Code review** (`U-089/review-code.md`): PASS, no blocker. W-1 (texts inaccurate in edge cases): stay by rulings 235 (4) and 237 (1), BUG-039 item 13. W-2 (two things no failing test shows): closing note, BUG-039 item 13. W-3 (the log's reason for a claim not probed): the log's addendum.
+- **Security review** (`U-089/review-security.md`): PASS; nothing above Low. S-1 (a copied note "posted" silences a new phone): the contract's limit (8). S-2 (a server or somebody on the path can keep the notification from coming): BUG-056 and the owner's question on the rule. S-3: the log's addendum.
+- **QA** (`U-089/qa-results.md`): PASS; 16 criteria, 8 met as written, 8 by a ruling's reading or as far as due; its own executed gate run green (1220, 0, 2).
+- **Device** (`U-089/evidence/device-check.txt`): the count's beginning and end seen in the log under the real WorkManager; no notification for an outage of ten minutes; settings put back. The notification itself was not seen.
+- **Change record:** CR-026 (three rounds and three review passes before the build; an addition at the close with three replaced and sixteen new close-out edits, reviewed twice).
 
 ## Notes
 

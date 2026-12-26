@@ -456,3 +456,13 @@ From the close of BUG-049 (code `0846512f`): the unit-test count is **1116** (0 
 - **Only the adapter's one call filters the server's text** (the security review's S-4; BUG-061, item 4): an adapter written anew must call the filter, or the type must filter itself. **The filter then meets real Unicode** when a library decodes UTF-8: today's parser gives one character for each byte. The security review's note N-1 lists what the filter keeps (combining marks, private-use and unassigned code points, right-to-left letters); read it again then. The filter has run on desktop Java only (S-6).
 - **The coroutine properties the worker relies on** now also include the check `ensureActive()` right before each upload (BUG-057's part) and the loop's one typed catch, which lets a refusal pass only while the run's job is active.
 - **Tests:** 1164. `HungConnectionTest`, `RefusedKindsTest` and `RefusalTextTest` use real threads and loopback sockets; `RefusedBackupScreenTest` waits up to 30 s for a backup's end. The scripted server is fragile (BUG-039, item 12). The test with the known timing fault failed in none of the five whole-suite runs of story U-088.
+
+### Addendum of 2026-12-26 (from the close of story U-089)
+
+**Story U-089 is built** (code commit `e3c39fe0`; 1220 unit tests; `service/BackupFailureNotice.kt` is new). For this story, after the libraries are raised:
+
+- **A failed attempt still passes the one place** in `BackupWorker.doWork` that counts failures (the tests of `BackupFailureCountTest` show it), and an attempt's result is still compared with `Result.retry()`: two such results must be equal in the new WorkManager.
+- **androidx.core:** `NotificationManagerCompat.from(context)` takes the manager from the context it is given (a test puts a double there); `getNotificationChannelCompat` answers `null` below API 26; `notify` is marked as needing the permission, and lint's `MissingPermission` is content with the post as written (one run of `:app:lintDebug` at androidx.core 1.9.0, `U-089/evidence/lint.txt`). **Run lint once after the raise;** the gate does not.
+- **The start of this story's figures:** 1220 tests, 2 skipped; package `service` 1688 of 1845 lines, `preferences` 533 of 626.
+- **The virtual device `Pixel_9_Pro` had 557 MB free after U-089's check** (it needs 1 GB before a check): stock-app updates are to be rolled back first.
+- The tests that a raise could disturb first: `BackupFailureNotificationTest` (Robolectric's notification manager at API 29 and 35) and the classes with real sockets named above.

@@ -211,7 +211,7 @@ Sprint 025 does not make any code change and does not run Gradle until sprint 02
 | U-085 | A read of the phone's SMS that ends early is no longer taken for a complete one, a first backup with a per-run limit always gets going, and the first-run marker no longer overwrites a restore's watermark | - | developer | sonnet | (unassigned) | U-081, U-082, U-084, U-086, BUG-045, BUG-051 (order) | done | medium |
 | BUG-049 | One hung network call stops all later backups until the app's process ends | - | developer | sonnet | (unassigned) | U-085 (order) | done | medium |
 | U-088 | A message the mail server refuses holds back only its own kind, and the screen gives the server's reason | - | developer | sonnet | (unassigned) | BUG-051, U-086, U-085, BUG-049 (order) | done | medium |
-| U-089 | The owner is told, by one notification, when automatic backups have failed for about a day | - | developer | sonnet | (unassigned) | U-088, U-083, U-086 (order) | in-progress | medium |
+| U-089 | The owner is told, by one notification, when automatic backups have failed for about a day | - | developer | sonnet | (unassigned) | U-088, U-083, U-086 (order) | done | medium |
 | U-073 | Raise the runtime libraries to latest stable one family at a time; confirm security-crypto, JUnit and jutf7 unchanged | - | developer | sonnet | (unassigned) | U-067 to U-072, U-074 to U-084, U-085, BUG-049, U-089 (order) | planned | medium |
 
 ## Execution Waves

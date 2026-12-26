@@ -232,3 +232,7 @@ Two silent cases for item 4, from U-085's reviews (`sdlc/artifacts/build/sprints
 - **A first run with a per-backup limit whose rows end early** can report success without a line in the log (`BackupItemsFetcher.java:88-91`); the forward rows have had no check since U-084. No SMS is lost; the sign is missing.
 
 A cure the security review names: a mark in the worker's result when SMS were left to the next backup, which item 4's notification or status text (and U-089's count) can read.
+
+### Addendum of 2026-12-26 (from the close of story U-089)
+
+**Item 4, its question Q-2 and AC-4: answered and built** (story U-089, code commit `e3c39fe0`): one notification when automatic backups have failed for about a day, counted from the first failure (PO-V, PO-Y). **Not built, and still of this item:** a mark in the worker's result when SMS were left to the next backup, or when the phone's messages could not be read. Such a backup counts as complete (ruling 195, SC-8) and ends the count of failures; so does a backup that finds nothing to send, which asks no server (story U-089, ruling 235 (3)). Both are put to the product owner. That a running automatic backup is shown, and that "Done" is shown when the SMS could not be read, stay with the later story on the screen (PO-P). Items 1, 3, 5 and 6 are untouched.

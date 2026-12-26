@@ -223,9 +223,8 @@ fire-and-forget implicit broadcast with no result mechanism:
   owner): the app's one notification about failed backups counts `INCOMING` and `REGULAR`
   backups only (CNTR-MODERNIZATION-004 v9, Error Handling). A complete backup that a broadcast
   started ends a stretch of failed automatic backups there and removes that notification (the
-  working assumptions WA-4 and WA-5 of story U-089).
-  Not in the code until story U-089 is done: until then the app has neither that count nor that
-  notification.
+  working assumptions WA-4 and WA-5 of story U-089). Built with story U-089; a test for each of
+  the two sentences is described in DES-MODERNIZATION-005 §Design Validation.
   Amended in place by CR-026; nothing a sender can observe changes.)
 - **Sender-side delivery:** if the broadcast is sent without targeting the package on API 26+,
   the OS may drop it under implicit-broadcast restrictions. This is an OS behavior, not an app

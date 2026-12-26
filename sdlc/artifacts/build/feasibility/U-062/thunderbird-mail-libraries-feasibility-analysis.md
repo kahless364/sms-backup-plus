@@ -4078,3 +4078,27 @@ Recorder: Orchestrator.
 Rulings in this record: 234, 235, 236.
 
 Recorder: Orchestrator.
+
+---
+
+### Record 106 — 2026-12-26 (story U-089 closed; CR-026's close-out; rulings 237 and 238)
+
+**Story U-089 is built, reviewed, checked and closed** (code `e3c39fe0`). When automatic backups have failed for about a day, counted from the first failure (PO-Y), the app posts one notification, "Automatic backups are failing", with the last complete backup of each kind of message; a tap opens the app, and a complete backup removes it. 56 new tests, 1220 in all, 0 failures, 2 skipped; 41 injections, each matching; 46 Gradle runs without a stop or a repeat; lint without a new issue; code review, security review and QA: PASS.
+
+**The check on a device** (virtual device, Android 16): with a server address that cannot exist, an automatic backup failed five times in 9 min 34 s; the count began once, at the first failure, and no notification came; with the address put back a manual backup ended the count, and an ordinary automatic backup wrote nothing of it. **The notification itself was seen by nobody:** it needs a day of failures.
+
+**Ruling 237 (orchestrator), on the reviews:** comments and one log text that are inaccurate in edge cases stay as ruled before the build and are an item of BUG-039, with two missing test cases; the log's reason for not probing two attempts at once is supplemented; Android's backup can carry the note "posted" to a new phone, where the first failures then go unreported (the contract's limit (8)); a mail server or somebody on the path can keep the notification from coming, so its absence is no proof that backups work.
+
+**Ruling 238 (orchestrator), for the close:** the scope and count commands hold at the end commit; what is not proven by a failing test and what nobody has seen stand in the story's closing note.
+
+**CR-026 is closed out** (25 edits in three documents). **A wrong sentence went far:** that new messages "every few minutes" keep the notification from coming with the regular schedule "Never" was written by the planner, taken into the approved contract, passed by three review passes and put to the product owner by the orchestrator, before the plan's depth check worked the scheduler's times through; the first correction of it again said too much for the long delays. It is right in the contract now, and the owner was told.
+
+**A usage limit** stopped the three plan gates once before they had written anything; the work went on with new instances on another model. Nothing was lost.
+
+**For the product owner, open and not blocking:** the working assumptions WA-1 to WA-5 of story U-089; the text at a refusal; whether attempts that hang or that Android stops should be reported (a rule that counts what did not run, described with its cost, not built); whether a backup that could not read the phone's messages, or found nothing to send, may end the count; and what Records 101 and 103 name.
+
+**Order of what is left in sprint 025:** U-073.
+
+Rulings in this record: 237, 238.
+
+Recorder: Orchestrator.

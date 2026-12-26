@@ -734,6 +734,410 @@ CNTR-MODERNIZATION-004 v9, Error Handling; CR-026; built with story U-089.)
 
 ---
 
+## Addition of 2026-12-26, at the close of story U-089
+
+Story U-089 is built (commit `e3c39fe0`), reviewed, checked on a device and validated. This record was applied before the build (commit `29db9ff8`), and its nine close-out edits were written before it, from the planned tests. **This addition holds each of them against what ran,** replaces three, adds sixteen that correct or complete sentences of the applied text (rulings 232 to 237), and gives the conditions of the close-out table as they were found on the commit. The orchestrator runs `closeout` and `close` afterwards: 25 edits in the three documents. The fourth review pass and what it changed: "Last round".
+
+`<start>` is `b0105ea6` and `<end>` is `e3c39fe0`. Line numbers of code are those of `e3c39fe0`. "The log", "the QA record", "the code review", "the security review", "the contract verification" and "the depth check" are `implementation-log.md`, `qa-results.md`, `review-code.md`, `review-security.md`, `contract-verification.md` and `expert-depth-check.md` in `sdlc/artifacts/build/sprints/sprint-025/U-089/`; "the evidence" is its folder `evidence/`. C1 to C36, N1 to N18, A1 and A2 are the tests by the ids of the log's table. "Run outside Gradle by the depth check" = run in a scratch clone on a desktop, on the code that the plan's tool writes; the tool's blob is the same, and so are the blobs of the four main files in the commit. It is no result of the build (ruling 235 (5)).
+
+**What this addition changes outside itself:** the script under "Applier's check" (it knows the three replaced edits and holds the new blobs after the close-out), the last two columns of the table of blobs with the sentence behind it, and "The output" (run again). The rounds, the edits of the first part, the nine close-out edits with their table, the reviewer's section and "Execution" are as they were. The replaced edits stay in the record with their ids; the script reads them and does not apply them.
+
+### What was read for it
+
+In full: this record; CR-025's addition at its close and its script; the six reports named above; `device-check.txt`, `lint.txt`, `I6-cr.txt`, `I6-final.txt`, `mutation-log.md` and `M-41.txt`; the three new test classes and the bench; `BackupFailureNotice.kt`; BUG-042. The story from its head to the end. The plan's amendments, its sections 1 to 3 and 11 to 13, of section 6 the parts on what a failing test proves, the existing tests and the injections, and section 10. In the code: the place and the record in `BackupWorker.kt` with the ways to a result, the settings event in `App.java`, the scheduler's three enqueues, `BackupTriggerWorker.kt`, `WorkerRetry.kt`, `MainSettings.java:70-100`, `backup_descriptor.xml`. The new block of `DataTypePreferences.java` was read in the plan's section 3.3, whose blob is the commit's.
+
+**Tabulated by a script of this author:** in the 43 evidence files of runs with planned failures (`I1-red.txt`, `I2-rule.txt`, `M-1.txt` to `M-41.txt`), every failing line of every test with the value expected and the value found.
+
+### The nine close-out edits, one by one
+
+"Stands" = every sentence of the edit's new text is true of what ran, and the edit is applied as written.
+
+| Edit | Result | Against what |
+|------|--------|--------------|
+| Z-1 | Stands | The list of open code goes: the code does what item K-8 said it did not yet do (the searches below), and the tests that gate items 1 and 2 of the changelog exist and passed (`I6-gate.txt`) |
+| Z-2 | **Replaced by Z-10** | Its sentence is true; the changelog entry gets an item 8 on what the close corrected and added |
+| Z-3 | **Replaced by Z-11** | (1) "Set to alert once" is read by N12 and proven by M-41 (ruling 234 (1)). (2) It said nothing of how far the tests are proven and left that to this addition. (3) "Nothing is posted … when the post throws": N16 and N17 compare the end, the stretch and the warning; that nothing was posted follows from their double, which throws (the contract verification's O-4). (4) "Seen by nobody" was too much for what the depth check ran outside Gradle or read in Android 15's class files. (5) Missing from what no test shows: an attempt that posts after a connection error, a refused login, a missing permission or an unexpected exception, or of the type `INCOMING`; a complete backup that removes a notification without a stretch; a cancel after the job was asked. (6) Its list of limits took in three of which a test shows a part. (7) The device check's figures are now known |
+| Z-4 | Stands | C28 and C33 passed at the end gate and were seen failing (M-22; I1, M-7, M-15, M-29, M-35). The design's row describes both |
+| Z-5 | **Replaced by Z-12** | True as far as it goes; the figures of the build are now said, and where the parts that only passed are listed |
+| Z-6 | Stands | Three words. The list behind them is corrected by Z-26 |
+| Z-7 | Stands | `device-check.txt`: the notification was not seen; the count's beginning and its end were seen in the log |
+| Z-8, Z-9 | Stand | The searches; "not touched" prints nothing; the one post is at `BackupFailureNotice.kt:130` |
+
+### The eight places of ruling 234 (1)
+
+The contract verification lists them (its section 6). Five are sentences of this record on its own close-out. They stay as written before the build; **what holds in their place:**
+
+| # | Place | What holds now |
+|---|-------|----------------|
+| 1 | Search 18, its note "no planned test reads the flag" | N12 reads the flag. The search still prints its 1 line |
+| 2 | "The log": "each of the 40 injections" | **Each of the 41 injections.** `mutation-log.md` has 41 lines with `matches`, each with `RESTORED` |
+| 3 | The row of Z-3, "nothing in the list "Shown by no test" has got a test" | Z-11's list is made after the build and has no "alert once" |
+| 4 | The same row: "read in the code"; the stop for a test "changed in what it asserts", which excepts C24 alone | **A test of the plan that was dropped, added, or changed in what it asserts stops the close-out, but for two changes that are ruled: C24's expected text (232 (1)) and N12, which also reads "alert once" (234 (1)).** Z-6 and every row that says "As Z-3" are read with this |
+| 5 | "What each sentence of the close-out rests on", the row with N12 | N12's line compares `ids=[3] channel=sms_backup_plus ongoing=false alertsOnce=true` |
+| 6 | The new text of Z-3 | Z-11 |
+| 7 | The design's row, twice | Z-25 (what N12 reads) and Z-26 (the list) |
+| 8 | The script, its blobs, its counts, "The output" | Done anew |
+
+### The smaller matters, and where each stands
+
+| Matter | Stands in | Why there, or why not |
+|--------|-----------|-----------------------|
+| Limit (3), untrue as worded (ruling 235 (1)); the settings event (236 (1)) | Z-20 | Its case with a long delay is a backup that never starts: Z-19, limit (1) |
+| A backup that finds nothing to send (235 (3); 236 (3)) | Z-24, a new limit (13) | It is not of limit (2)'s kind: there the backup cannot read, here there is nothing to read. Numbered last, so that no other number moves |
+| A cancel after the job was asked (the contract verification's S-1) | Z-14 in the bullet; Z-15, one clause, where the same is said of the cancelled job | Both had the absolute form |
+| The day runs while nothing starts (the depth check's C-1) | Z-19, limit (1) | A reader of "backups that never start are not reported" would expect the day to stand still. C3 shows it: nothing runs between its two failures |
+| After a Reset the next notification can be silent (C-2); a process that ends between `completed`'s write and its removal (the contract verification's O-2) | Z-16 | Both leave a notification without a stretch: one sentence for both |
+| The copied note on a new phone (C-3; ruling 237 (4)); the login data (236 (3)) | Z-22, limit (8) | "Left out" is said of a cloud backup alone. BUG-042, which ran nothing, says that a direct transfer on Android 12 and later copies the file, that the new phone cannot read it, and that the app then refuses every backup; the limit points there |
+| What was read in Android 15's class files (C-5) | Z-11, Z-16, Z-18, Z-22 | Named with the version and the reader |
+| The two additions to limit (11) (ruling 234 (2)) | Z-23 | |
+| "Run by nobody" in limits (4) and (11) | Z-21, Z-23 | **Found for this addition:** the depth check ran both exceptions of (4) and the kept stretch of (11) |
+| The public version's own time (the contract verification's C-1) | Z-17 | "The title and the icon alone" was incomplete |
+| A post that is dropped without an exception (its C-2) | Z-18 | "If the platform refuses the post" was true of a refusal that is thrown only |
+| **Left to the story:** two attempts counted in the other order than they ended (O-1); a wrong year with a wrong clock (O-7); that no notification is no proof that backups work, and how a server can keep it away (the security review's S-2); the app's log lines | The plan's 3.1 and 3.8; BUG-056 and the closing note (ruling 237 (4)); — | The first is off by one attempt and needs a thread that stands still for a whole backup; the second follows from limit (10); the third is limit (1) seen from an attacker; no contract names log lines |
+| A failed write of the note | Nowhere | Ruling 233 |
+
+### What each new or changed sentence rests on
+
+| Sentence | Rests on |
+|----------|----------|
+| The 56 tests passed (Z-11, Z-12) | `I6-gate.txt`: `files=121 tests=1220 failures=0 errors=0 skipped=2`, `RESULT run=FINAL cases=56 expected-failures=0 matches`; `qa-gate.txt`, the validation's own run with the same totals |
+| Each seen failing; 45 on the version that does nothing; every asserting line the first to fail in some run (Z-11, Z-12) | `I1-red.txt` (`RESULT run=RED cases=56 expected-failures=45 matches`); the log's two tables; this author's tabulation: 56 of 56 names, and each of the plan's asserting lines, with a found value that differs |
+| What no test shows of a post (Z-11, Z-26) | Read in the three test classes: every attempt that posts there is a `REGULAR` one that a refusal ended, and in N4 one without a kind switched on. That the depth check's worker posted after a refused login: its S-1 (a refused login at T and at T+25 h, the notification shown). The clock set forward: its section 2 (121 early posts, each after the clock's jump) |
+| The parts that have only passed (Z-11) | The same tabulation: a part is in the list if no run found another value of it. **Two are in neither the log nor the QA record:** the private visibility (N10: `visibility=private` also in `I2-rule.txt` and `M-19.txt`) and that a switched-off kind gets no time (N8). The five pieces: only `[u089-folder]` was ever found (`M-38.txt`). The attempt's result: in every failing line that has one it is the expected one; without a catch N16 (`I2-rule.txt`) and N17 (`I2-rule.txt`, `M-21.txt`) ended with the exception. The note after a corrected time (C13): `told=false` only under M-6, which writes no note at all. "No note" (`told=false`) in C6, C16, C18, C22, C23, C25 to C29, N16 and N17: found so in every run ("Last round", B-3) |
+| Lint (Z-11) | `lint.txt`: `Lint found no new issues`; 0 lines for `BackupFailureNotice` and for `MissingPermission`; one run |
+| The device (Z-11, Z-20) | `device-check.txt`, steps 1 to 3: the trigger at 14:22:34.678, the last attempt's end at 14:32:08.524; the orchestrator's record, whose raw logs are outside the repository |
+| Limit (3) (Z-20) | *Read:* the four delays (`arrays.xml:92-106`) and the default (`Defaults.java`); the trigger's 15 minutes (`WorkManagerScheduler.kt:126`, `:226-240`); its worker calls `scheduleIncoming()` (`BackupTriggerWorker.kt:68`), which enqueues with the delay and `REPLACE` (`WorkManagerScheduler.kt:155-163`); the waits 30, 60, 120 and 240 s and the end at attempt 4 (`WorkerRetry.kt:14-36`); the settings event cancels the trigger and registers it anew (`App.java:373-381`, `WorkManagerScheduler.kt:494-498`); a read waits up to 120 s (`RemoteStore.java:21`). *Computed:* 60 + 450 = 510 s and 180 + 450 = 630 s before the attempts' own time; so 8.5 and 10.5 minutes; 900 − 510 = 390 s and 900 − 630 = 270 s for five attempts. *Run outside Gradle by the depth check* with WorkManager 2.9.1's `calculateNextRunTime`: 77 s gives up and 79 s is replaced; 54 s with 3 minutes; the new trigger may run after 0 s. That Android stretches waits: seen once, 574 s on the device against 510 s and the attempts' time of well under a second each |
+| Limit (1), the long delay (Z-19) | As limit (3); the depth check's row "30 minutes, 1 hour: never starts while messages keep coming" |
+| Limit (1), the day runs on (Z-19) | C3, seen failing in `I1-red.txt` and `M-3.txt`; the depth check's run with the worker |
+| Limit (13) (Z-24) | *Read:* `BackupWorker.kt:343-351` (no rows: `passEnded`, success, no call of the transport's `checkSettings`), `:280-307` (a Skip sets the watermarks), `BackupFailureNotice.kt:88-107`. *Run outside Gradle by the depth check* with the real worker: the deleted SMS (its S-1); after a Skip, and with SMS switched off and MMS on (its second pass, section 2): success, no call to the server, nothing shown, no stretch, the kind dated. No test of the app |
+| Limit (4) (Z-21) | Read: `BackupFailureNotice.kt:123-137`; `DataTypePreferences.setFailureNotified`. Run outside Gradle: the state probe (a second post only after a process end between post and note; the end was a thrown error over a double of the settings); 250 rounds of a failure and Reset at once, 56 of them with a notification without a stretch |
+| Limit (8) (Z-22) | Read: `backup_descriptor.xml` leaves out `credentials.xml` and `pinned_certs.xml` only; `BackupFailureNotice.kt:123`. Run outside Gradle: 100 hours of failures with the note in place posted nothing. The dropped post: read by the depth check in Android 15; the moment before the channel: `App.java:232-248`, reasoned |
+| Limit (10) (Z-27) | The depth check's section 2: a clock set 400 days forward among the events of its state probe; 121 early posts, each after the clock's jump. The rest: reasoned, as before |
+| Limit (11) (Z-23) | Read: `clearFailureStretchLater` (`apply()`); `rescheduleJobs()`. Run outside Gradle: that the old stretch is kept. The plan's 3.3 for the two additions: reasoned |
+| A cancel after the check (Z-14, Z-15) | Read: one question at `BackupWorker.kt:144`, the return at `:147`; reasoned |
+| A notification without a stretch (Z-16) | Read: `clearLastSyncData()` cancels nothing; the removal at `BackupFailureNotice.kt:106` stands outside the condition of `:102`; no test (the code review's W-2); the depth check's state probe found none left by a complete backup. "Alert once" without a sound: read by the depth check in Android 15 |
+| The public version's time (Z-17) | Read by the contract verification and by the plan's author in the class file of androidx.core 1.9.0; not by this author |
+| The permission; a post that is dropped (Z-18) | The first: read by the depth check in Android 15's class files. The second: general knowledge; `BackupFailureNotice.kt:129-137` notes every post that does not throw |
+
+### The further close-out edits, Z-10 to Z-26 (Z-27 and Z-28: "Last round")
+
+Written as the nine are. Z-10, Z-11 and Z-12 have the old text of the edit they replace. Every old text was written by the first part of this record. No two edits that are applied share a word of a document.
+
+| Edit | What must be true | What shows it |
+|------|-------------------|---------------|
+| **Z-10** | As Z-1; the close corrects and adds what item 8 names | "The conditions of the close-out table, at `e3c39fe0`" below: all hold; the edits Z-13 to Z-24, Z-27 and Z-28 are applied by the same run |
+| **Z-11** | The 56 tests exist under their planned names in three classes and passed in the end gate; none was dropped or added, and two were changed as ruled (C24 by 232 (1), N12 by 234 (1)); each of the 41 injections matches; lint has nothing for the post; the notification was seen by nobody | Holds: count A 36, 18, 2; `I6-gate.txt`; `mutation-log.md`, 41 lines; the log's table with the 56 names; `lint.txt`; `device-check.txt` |
+| **Z-12** | As Z-11 | As Z-11 |
+| **Z-13** | The bullet has thirteen limits after the close | Z-24 is applied by the same run |
+| **Z-14** | The job is asked once, before the count | Holds: search 6 (`BackupWorker.kt:144`) |
+| **Z-15** | As Z-14 | As Z-14 |
+| **Z-16** | Reset removes no notification; a complete backup removes it whether a stretch is stored or not | Holds: read (`BackupFailureNotice.kt:101-107`; `MainSettings.java:82`, `:94`) |
+| **Z-17** | The public version is built from the title and the icon | Holds: read (`BackupFailureNotice.kt:162-165`) |
+| **Z-18** | The note follows every post that does not throw | Holds: read (`BackupFailureNotice.kt:129-137`) |
+| **Z-19** | A content trigger replaces an `INCOMING` backup that waits for its delay | Holds: read (`WorkManagerScheduler.kt:155-163`) |
+| **Z-20** | The delays, the waits and the trigger's interval are those of the text; nothing under `scheduler` changed in the story | Holds: read; "not touched" prints nothing |
+| **Z-21** | The post stands before the note | Holds: read (`BackupFailureNotice.kt:130`, `:137`) |
+| **Z-22** | The app's backup rules leave out two files, and not the settings | Holds: read (`backup_descriptor.xml`) |
+| **Z-23** | The switch-off writes with `apply()` | Holds: read (`clearFailureStretchLater`) |
+| **Z-24** | A backup without rows ends in success without a call to the server | Holds: read (`BackupWorker.kt:343-351`) |
+| **Z-25** | N12 reads the flag | Holds: `BackupFailureNotificationTest.kt:165`; `M-41.txt` |
+| **Z-26** | None of the cases it names has a test | Holds: read in the three test classes |
+
+**Z-10. [CNTR-004] Changelog of v9, item 7, and a new item 8: what the close of story U-089 corrected and added (in place of Z-2)**
+Old:
+~~~text
+7. The code reaches items 1 to 4 with story U-089; until then the list of open code above says how it differs.
+~~~
+New:
+~~~text
+7. Story U-089 brought the code to items 1 to 4; its tests are those of the row that item 1 names. 8. **Completed at the close of story U-089 (2026-12-26; CR-026, its addition at the close; the orchestrator's rulings 232 to 237); no version step.** In the bullet, limit (3) is corrected: it had said that a connection error is never reported with the schedule "Never" and new messages every few minutes, and with a delay of 1 or 3 minutes that is so only if the attempts, or the waits between them, take long. Limit (1) has the long delay that new messages put off each time; limit (13), a backup that finds nothing to send, is new, and whether it is wanted is a fourth question to the product owner, unanswered; limits (4), (8), (10) and (11), "What counts" (with it item 4 above, and the sentence on the count in "What the worker does when its job is cancelled"), "Switching off, and Reset", "The notification" and "While the app may not post" are more exact; and the bullet says what was shown and by what. No operation, signature, `BackupType` value, `SchedulerState` variant or invariant changes.
+~~~
+
+**Z-11. [CNTR-004] The bullet "One notification after a day of failed automatic backups": what was shown, as the build showed it (in place of Z-3)**
+Old:
+~~~text
+**What this bullet rests on, until story U-089 is done.** No test of the app has run it. It is read from the planned code of story U-089 (the plan's sections 3 to 5), which the planner compiled outside the app. The planner also ran a model of the rule and of the planned tests; the model is the same reading written a second time and does not run the worker. Read by the planner in class files: that two retries of WorkManager 2.9.1 are equal, and the two questions to the platform as androidx.core 1.9.0 asks them. General knowledge of the platform, read in no class file and seen on no device: what a locked screen shows, what an opened notification shows, that a tap removes a notification that is set to go at a tap, that a second post under the same id takes the place of the first, that a notification outlives the process and not a restart of the phone, that the channel's default importance has a sound, and what the first question answers while the permission is refused. The tests of story U-089 are planned, and what they are to show is derived, not run. Lint was not run on the post (REQ-MODERNIZATION-001, AC-27). The orchestrator replaces this part when story U-089 closes.
+~~~
+New:
+~~~text
+**What was shown (story U-089).** *By 56 tests of the app,* which passed in the end gate of the build (`evidence/I6-gate.txt` beside the story's plan: 1220 tests, 0 failures, 2 skipped) and in the validation's own run of the gate: `BackupFailureCountTest` (36 tests), `BackupFailureNotificationTest` (18) and `FailureNoticeSwitchOffTest` (2), under Robolectric. In the first two classes every attempt is the real `doWork()`, started with its type and its attempt number over provider doubles and a transport double, and every time comes from a clock that the test sets: no test waited, and no backup failed for a day. The row "One notification after a day of failed automatic backups" in DES-MODERNIZATION-005 §Design Validation says what each test does. In short, they assert: nothing under a day, and nothing at a first failure five days after a complete backup; the notification at exactly 24 hours and at 26 hours; "not again" after further failures and after a swipe; a second stretch; that an attempt with a refusal ends no stretch; nothing at a retry after a day; a stored time in the future; the two automatic types in one stretch; that the first failure's time is written by one `commit()` before the attempt returns, and that a second worker posts from it (no process was ended); that each reason of a failure begins a stretch; what does not count, with a failure and a success that an attempt whose job is cancelled still returns; that a complete backup of each of the four types ends the stretch and removes the notification, and that a Skip and a run that ends because auto backup is off do not; that `clearLastSyncData()` forgets the stretch and the kinds' times and leaves the notification (that Reset and the removal of the account call it is read); the text; the kinds' times; that the notification holds none of six pieces (of the server, the folder, the account, the message and the reason's name); what a locked screen is given, the tap's intent, the id, the channel, and that the notification is set to go at a tap and to alert once; that nothing is posted and nothing noted with the app's notifications switched off and with the channel blocked; that a post which throws leaves the attempt's result as it was and nothing noted; and the settings event with auto backup off and on. *How far they are proven:* each of the 56 was seen failing, 45 on the version of the code that does nothing (`evidence/I1-red.txt`) and each under at least one of the 41 faults that the build put into the complete code one at a time (`evidence/M-1.txt` to `evidence/M-41.txt`; the story's implementation log names the runs), and each asserting line was the first to fail in some run. Of what one line compares together, these parts have only passed: the private visibility; the channel and "not ongoing"; that the tap's intent has no action and no extras; that the opened notification has the same text; that a switched-off kind gets no time; that `clearLastSyncData()` leaves the notification; five of the six pieces, all but the folder; that nothing is noted where the post throws, where a new refusal, a connection error or the first failure after a complete backup begins a stretch, and where an attempt counts for nothing while no stretch is stored; and the attempt's own result, except where the post throws. That the note stays when a stored time in the future is corrected was found otherwise only under the fault that writes no note at all. *By lint,* run once on the built code outside the gate: no new issue, and nothing for the post (`evidence/lint.txt`; REQ-MODERNIZATION-001, AC-27). *On a device* (`evidence/device-check.txt`: a virtual device at API level 36, one run): with a server name that does not exist, the five attempts of an `INCOMING` backup failed, the log had the line of the count's beginning once, and no notification came, as the rule has it; a complete manual backup afterwards wrote the line of the count's end, and the stretch was gone from the settings file. *Outside Gradle, by the depth check of the story's plan on the same code, and by no test of the app:* what limits (3), (4), (8), (10), (11) and (13) name as run; a post after a refused login; two attempts that give up at the same moment (one noted post in each of 1,750 rounds; not tried without the lock); an attempt that ends during the switch-off or during Reset; that a complete backup leaves no notification behind, also where no stretch is stored; the notification's text, its version for a locked screen, its intent and its flags at API levels 24, 34, 35 and 37 (one test of the app reads its title and time at 35). *Read by the same check in the class files of Android 15, and of no other version:* that the first question answers "no" while the permission is missing, that a blocked channel stays blocked although the app creates it at each start, that a post for an unknown channel is dropped without an exception, that a second post under an id that is still shown makes no sound if it is set to alert once, and that a tap removes a notification that is set to go at a tap. *Read by the planner in the class files of WorkManager 2.9.1 and androidx.core 1.9.0:* that two retries are equal, how the two questions are asked, and that the public version has a time of its own. **Shown by no test of the app:** a restore, whose file the story does not edit; a refused permission to post (under Robolectric the platform's answer does not follow the permission); a process that really ends between two writes; a cancel that comes after the job was asked; a post by an attempt of the type `INCOMING`, and one after a connection error, a refused login, a missing permission or an unexpected exception (each was only shown to begin a stretch; by reading there is one way to the post for all); that an attempt which another failure ended dates no kind; a failure before the attempt has begun its work; a kind that is switched on or off during a run; and the accepted limits, except for the two failures 26 hours apart in (1), the swipe in (5), the kept older time in (6), "not known" in (9) and that a complete `MANUAL` backup ends a stretch in (12). That automatic backups ask for no foreground service has no new test; the tests of earlier stories for it passed in the end gate. **Seen by nobody:** the notification on any screen, which needs a stretch of a day; so also what a locked screen and an opened notification show, a tap, the channel's sound, a second post under the same id and a restart of the phone. What is not named above as read is general knowledge of the platform. What WorkManager does with the result of a stopped run was read in 2.9.1 for earlier stories, not again.
+~~~
+
+**Z-12. [DES-005] Design Validation, the row's first sentence, with the figures of the build (in place of Z-5)**
+Old:
+~~~text
+Planned with story U-089, which adds the tests and records which of them fail before the change; none of them exists until that story is done, and this row says what they are to show. Each attempt is the real
+~~~
+New:
+~~~text
+Shown by 56 tests in three classes, which story U-089 added and which passed in its end gate (1220 tests, 0 failures, 2 skipped). 45 of them failed on the version of the code that does nothing, and each of the 56 failed under at least one of the 41 faults that the build put into the complete code one at a time; the story's implementation log names the runs. Which parts have only passed, and what was run or read outside the tests, is in CNTR-MODERNIZATION-004 v9, Error Handling, at the end of the bullet of this name. Each attempt is the real
+~~~
+
+**Z-13. [CNTR-004] Changelog of v9, item 1: the number of the limits (with Z-24)**
+Old:
+~~~text
+what is stored, and twelve accepted limits.
+~~~
+New:
+~~~text
+what is stored, and thirteen accepted limits.
+~~~
+
+**Z-14. [CNTR-004] The bullet, "What counts": the job is asked once (the contract verification's S-1; ruling 235 (4))**
+Old:
+~~~text
+count for nothing: WorkManager does not apply such a result (ruling 231 (2)).
+~~~
+New:
+~~~text
+count for nothing: WorkManager does not apply such a result (ruling 231 (2)). The job is asked once, right before the count; a cancel that comes after that and before the return is not seen, and the result is then counted (reasoned from the order of the statements; run by nobody).
+~~~
+
+**Z-15. [CNTR-004] Error Handling, "What the worker does when its job is cancelled": the same, where it is said of the cancelled job (written by G-13)**
+Old:
+~~~text
+does not take it either, a success no more than a failure (v9, CR-026; story U-089; ruling 231 (2)).
+~~~
+New:
+~~~text
+does not take it either if the cancel came before the count asked the job, a success no more than a failure (v9, CR-026; story U-089; ruling 231 (2)).
+~~~
+
+**Z-16. [CNTR-004] The bullet, "Switching off, and Reset": a notification without a stretch (the depth check's C-2; the contract verification's O-2)**
+Old:
+~~~text
+Reset and the removal of the account forget the stretch and the kinds' times, and leave a notification that is shown.
+~~~
+New:
+~~~text
+Reset and the removal of the account forget the stretch and the kinds' times, and leave a notification that is shown. Such a notification, and one that is left because the process ended between the write and the removal of (1), goes with the next complete backup, the switch-off, a tap, a swipe or a restart of the phone; a new stretch that posts before that takes its place without a sound, because the notification is set to alert once (the missing sound: read by the depth check of story U-089 in Android 15's class files).
+~~~
+
+**Z-17. [CNTR-004] The bullet, "The notification": the public version has a time of its own (the contract verification's C-1)**
+Old:
+~~~text
+with a public version that has the title and the icon alone;
+~~~
+New:
+~~~text
+with a public version that has the title, the icon and the time at which it was made, and no text;
+~~~
+
+**Z-18. [CNTR-004] The bullet, "While the app may not post": the permission was read in Android 15; a post that is dropped in silence (the depth check's C-5; the contract verification's C-2)**
+Old:
+~~~text
+From Android 13 on the first is also "no" while the permission to post is refused (the platform's documented behaviour: general knowledge, read in no class file). If the first answer is "no" or the second "yes", the worker logs one warning, posts nothing and notes nothing, so that the next automatic attempt that gives up asks again; the same if the platform refuses the post itself or the post fails otherwise: nothing is noted then either.
+~~~
+New:
+~~~text
+From Android 13 on the first is also "no" while the permission to post is refused (the platform's documented behaviour; read by the depth check of story U-089 in the class files of Android 15 alone; shown by no test). If the first answer is "no" or the second "yes", the worker logs one warning, posts nothing and notes nothing, so that the next automatic attempt that gives up asks again; the same if the post throws, whatever the exception. A post that the system drops without an exception, because the notifications or the channel were switched off between the question and the post, is noted as posted (general knowledge of the platform; run by nobody).
+~~~
+
+**Z-19. [CNTR-004] The bullet, the head of the limits and limit (1): the long delay, and the day that runs on (ruling 235 (1); the depth check's C-1)**
+Old:
+~~~text
+(rulings 195, 196, 230 (3) and 231; story U-089, "Stated limits"; the limits A to C of its plan).** (1) Only an attempt that returns a result is counted. Backups that never start are not reported (no network, "Require Wifi" without Wi-Fi, the schedule "Never" without new messages, Android holding the work back, the app force-stopped, the encryption gate), and neither are attempts that Android stops before they end or that hang in a call that nothing ends (Rule 9, its accepted limits): the count never begins and no notification comes; what the owner can still see is that "Last item backed up" on the main screen does not move.
+~~~
+New:
+~~~text
+(rulings 195, 196, 230 (3), 231 and 234 to 237; story U-089, "Stated limits"; the limits A to E of its plan).** (1) Only an attempt that returns a result is counted. Backups that never start are not reported (no network, "Require Wifi" without Wi-Fi, the schedule "Never" without new messages, Android holding the work back, the app force-stopped, the encryption gate), and neither are attempts that Android stops before they end or that hang in a call that nothing ends (Rule 9, its accepted limits): they begin no count and bring no notification; what the owner can still see is that "Last item backed up" on the main screen does not move. With the schedule "Never" and a delay of 30 minutes or 1 hour for new messages, messages that keep coming have the same effect: each content trigger that comes before the delay has passed replaces the waiting backup, so that none starts (INV-1; it rests on what limit (3) rests on). Once a stretch has begun, its day runs on while nothing starts: two failures 26 hours apart with nothing between them post the notification (a test of the app).
+~~~
+
+**Z-20. [CNTR-004] The bullet, limit (3): when a day of failures brings no give-up (ruling 235 (1) and (2); ruling 236 (1))**
+Old:
+~~~text
+(3) The notification is posted by an attempt that gives up. A day of failures of which no attempt gives up is not reported: with the regular schedule "Never", a connection error and new messages every few minutes, each `INCOMING` backup is replaced (INV-1) before its retries are used up (derived; the plan's limit C and its scope concern SC-10: the product owner's, unanswered). A refusal that is already known gives up at attempt 0 and is not affected; that rests on working assumption WA-4 of story U-088.
+~~~
+New:
+~~~text
+(3) The notification is posted by an attempt that gives up. With the regular schedule "Never", a day of slow connection errors is not reported while messages keep coming: the next content trigger, at the earliest 15 minutes after the last, replaces each `INCOMING` backup (INV-1) before its fifth attempt has ended. That takes attempts of about 78 s or more each with the default delay of 1 minute, about 54 s with 3 minutes, as with a server that takes the connection and then says nothing; less if the waits between the attempts are longer than INV-3's, or if a settings event has registered the trigger anew, which can then run at the next message. With these two delays a connection that fails at once is otherwise reported: such a backup gives up about 8.5 minutes after its trigger with the delay of 1 minute, about 10.5 with 3 minutes. So is a refusal that is already known, which gives up at attempt 0 (working assumption WA-4 of story U-088). With a delay of 30 minutes or 1 hour neither is reported while such messages put the start off: limit (1). With any other regular schedule this limit does not arise, because no trigger replaces a `REGULAR` backup. (The delays, the waits and the trigger are read in the code; the times were run by the depth check of story U-089 with WorkManager 2.9.1's own reckoning, outside the app; on a device one backup with the delay of 1 minute gave up 9 min 34 s after its trigger. The plan's scope concern SC-10: the product owner's, unanswered.)
+~~~
+
+**Z-21. [CNTR-004] The bullet, limit (4): both exceptions were run outside Gradle**
+Old:
+~~~text
+(4) "Once per stretch" has two exceptions, both reasoned from the order of the code's statements and run by nobody.
+~~~
+New:
+~~~text
+(4) "Once per stretch" has two exceptions, read in the order of the code's statements and run by the depth check of story U-089 outside Gradle (the first with a thrown error in place of a process that ends), by no test of the app.
+~~~
+
+**Z-22. [CNTR-004] The bullet, limit (8): the note travels too (ruling 237 (4); the depth check's C-3; ruling 236 (3))**
+Old:
+~~~text
+(8) The stored stretch travels with Android's own backup of the app's settings to a new phone, where the first attempt that gives up could be reported at once. In the app's very first process there, a post that falls before the channel exists would be dropped by the system and noted as posted (reasoned; the plan's section 3.5).
+~~~
+New:
+~~~text
+(8) The stored stretch and its note travel with Android's own backup of the app's settings to a new phone. Without the note, the first attempt that gives up there could be reported at once. With it, no failure there is reported until a complete backup, Reset or the switch-off removes it (run by the depth check of story U-089 outside Gradle: 100 hours of failures posted nothing), and failures are likely there, because a cloud backup leaves the login data out (read in the app's backup rules; for a direct transfer see bug record BUG-042). In the app's very first process there, a post that falls before the channel exists would be dropped by the system and noted as posted (reasoned; the plan's section 3.5; the drop is read in Android 15's class files by the depth check).
+~~~
+
+**Z-23. [CNTR-004] The bullet, limit (11): what ends the kept stretch, and the setting's own write (ruling 234 (2))**
+Old:
+~~~text
+A process that ends in between keeps the old stretch in the file; if auto backup is switched on again, the first attempt that gives up could then be reported at once, or, where the old note was kept too, not at all before a backup has been complete (reasoned by the author of CR-026 from the planned code; run by nobody).
+~~~
+New:
+~~~text
+A process that ends in between keeps the old stretch in the file, until a complete backup, Reset or the next settings event that is handled while auto backup is off removes it; if auto backup is switched on again before that, the first attempt that gives up could be reported at once, or, where the old note was kept too, not at all before a backup has been complete. If the write of the setting itself is lost with it, the file still says "on", and the old stretch goes on while its notification is gone. (That the stretch is kept was run by the depth check of story U-089 outside Gradle, with a thrown error in place of a process that ends; the rest is reasoned.)
+~~~
+
+**Z-24. [CNTR-004] The bullet, a new limit (13): a backup that finds nothing to send (ruling 235 (3); ruling 236 (3))**
+Old:
+~~~text
+(12) A complete `MANUAL` backup every day ends every stretch, so that the owner is not told that the automatic backups fail (WA-5 of story U-089).
+~~~
+New:
+~~~text
+(12) A complete `MANUAL` backup every day ends every stretch, so that the owner is not told that the automatic backups fail (WA-5 of story U-089). (13) A backup that finds nothing to send asks no server and is complete, so it ends the stretch, removes the notification and dates the kinds it looked through, although the server may still refuse every message. That happens when all waiting messages are deleted on the phone, when a Skip passes over them, or when their kind is switched off while another kind stays on that has nothing to send. Messages deleted so were never backed up, and nothing says it (all three run by the depth check of story U-089 with the real worker outside Gradle, by no test of the app; whether it is wanted is the product owner's question, unanswered).
+~~~
+
+**Z-25. [DES-005] Design Validation, the row: what test N12 reads (ruling 234 (1))**
+Old:
+~~~text
+id, channel and "not ongoing".
+~~~
+New:
+~~~text
+id, channel, "not ongoing" and "alert once".
+~~~
+
+**Z-26. [DES-005] Design Validation, the row's list "Not shown by any of them": without "alert once", and with what the reviews found (ruling 234 (1); the code review's W-2; the QA record's "Shown by Nothing")**
+Old:
+~~~text
+that the notification is set to alert once; the accepted limits of the contract's bullet;
+~~~
+New:
+~~~text
+a post by an attempt of the type `INCOMING`, and one after a connection error, a refused login, a missing permission or an unexpected exception; a complete backup that removes a notification without a stretch; a cancel that comes after the worker has asked its job; the accepted limits of the contract's bullet, but for what this row names;
+~~~
+
+### The conditions of the close-out table, at `e3c39fe0`
+
+Run for this addition on the commit, with `git grep -nF '<text>' e3c39fe0 -- <path>` for the searches. Each line gives the search's number, the number of lines it printed, and where they are.
+
+```text
+search 1:  lines=3   App.java:388; BackupFailureNotice.kt:54; BackupWorker.kt:145
+search 2:  lines=1   BackupWorker.kt:145
+search 3:  lines=2   App.java:388; BackupFailureNotice.kt:77
+search 4:  lines=2   BackupWorker.kt:137, :151
+search 5:  lines=1   BackupWorker.kt:145
+search 6:  lines=1   BackupWorker.kt:144
+search 7:  lines=1   BackupFailureNotice.kt:130
+search 8:  lines=1   BackupFailureNotice.kt:206
+search 9:  lines=1   DataTypePreferences.java:373
+search 10: lines=1   DataTypePreferences.java:374
+search 11: lines=1   DataTypePreferences.java:375
+search 12: lines=4   values/strings.xml:53, :54, :55, :56
+search 13: lines=4   BackupFailureNotice.kt:156, :188, :195, :201
+search 14: lines=4   SmsReceiver.java:64; BackupWorker.kt:133, :740; RestoreWorker.kt:705
+search 15: lines=1   BackupFailureNotice.kt:48
+search 16: lines=1   Preferences.java:261
+search 17: lines=1, 1   BackupFailureCountTest.kt:307; :333
+search 18: lines=1   BackupFailureNotice.kt:173
+other languages:  git grep -lF 'notification_auto_backup_failing_' e3c39fe0 -- 'app/src/main/res/values-*'   prints nothing
+not touched:      git diff --numstat b0105ea6 e3c39fe0 -- <the paths of the list>   prints nothing
+existing tests:   git diff --name-status b0105ea6 e3c39fe0 -- app/src/test   four files, each A
+count A:          BackupFailureCountTest.kt 36; BackupFailureNotificationTest.kt 18; FailureNoticeSwitchOffTest.kt 2
+the count of tests (AC-10's command): 1164 at b0105ea6; 1220 at e3c39fe0
+numstat b0105ea6 e3c39fe0:  4 0  App.java;  90 0  DataTypePreferences.java;  213 0  BackupFailureNotice.kt;  31 7  BackupWorker.kt;  4 0  strings.xml;
+                  81 0  FailureNoticeSwitchOffTest.kt;  385 0  BackupFailureCountTest.kt;  238 0  BackupFailureNotificationTest.kt;  280 0  BackupFailureTestBench.kt
+mutation-log.md:  41 lines with `matches`; each of M-1.txt to M-41.txt has its RESULT line with `matches` and RESTORED
+since the build:  git diff --numstat e3c39fe0 HEAD -- app k9mail-vendored   prints nothing
+```
+
+**Every condition holds, with the two that are worded anew** ("The eight places", rows 2 and 4). The end gate is `I6-gate.txt` and the QA record's own run; the implementation log has the plan's three lists and the 56 names; `refusal=none` stands in every file of a Gradle run, and there is no repeat (no file `-r2`). Rulings 230 to 237 are in the story at `e3c39fe0`. No Gradle run was made for this addition.
+
+### How the close-out is run
+
+From a folder outside every repository, with the script as it stands under "Applier's check":
+
+```text
+python -I -X utf8 -B cr026.py <repository root> applied
+python -I -X utf8 -B cr026.py <repository root> closeout
+python -I -X utf8 -B cr026.py <repository root> close
+```
+
+`applied` and `closeout` write nothing. `close` writes the three documents or, if a check is bad, none. No `KEY=blob` argument is needed: the documents have the blobs that the first part left (`git ls-files -s`: `3ebbbe87…`, `dc4d4fa2…`, `dfd37397…`). The script applies 25 close-out edits: Z-1, Z-4, Z-6 to Z-28. "The output" has what the runs on copies printed, and what was run on the repository.
+
+### The blobs after the close-out
+
+| Document | Before the close-out (as applied), LF | working copy | After the close-out, LF | working copy |
+|----------|---------------------------------------|--------------|-------------------------|--------------|
+| CNTR-MODERNIZATION-004 | `3ebbbe87cafa8e77a39791df51ad9e6704ec4a10` | `e4cdc06e7b10f64faee3bb0b1c2f5681be8ab47f` | `aeaed3f62ff5e11065e74adab5f962976176ae10` | `606a593076d5599087f36e438b3b7bf8d1fe43a4` |
+| CNTR-MODERNIZATION-005 | `dc4d4fa2523c845a35796371f35194f6cc1dbbf8` | `8e7621281cd97dc140490a30699bfdc2e6f281eb` | `8aa8b93aa2006dcf1e914d2be4e9ce04c9c8bfde` | `bf51a9f4556a2275bcfee5dcb8465ecc126a4075` |
+| DES-MODERNIZATION-005 | `dfd37397d623a971606eebab1f3b1b4af6a6277b` | `a45a15aeea8c4e8b187a635da49111040cf90119` | `f6af35672b0888f4441b2c8c27b9f6218be0ceb8` | `62bc560a3bc90b535455cffc8fd8a1df05fb795b` |
+
+CNTR-MODERNIZATION-005 gets the blob that the first part named, since Z-4 is its only close-out edit. The marks of open code are 0, 0 and 0 after the close-out, as at the start.
+
+### For the orchestrator
+
+1. **A fourth question to the product owner,** beside SC-8, SC-10, SC-11 and WA-1 to WA-5: limit (13), in the plan's words (its section 3.8, E). SC-10 is asked in its corrected form.
+2. **BUG-039, the item of ruling 237 (2):** three things more that no run found otherwise: that nothing is noted where the post throws (N16, N17; no fault writes the note there), the private visibility (N10; a notification without the call has the same value, `I2-rule.txt`) and that a switched-off kind gets no time (N8).
+3. **BUG-042** is pointed to by limit (8): when it is solved, that limit's words on the login data are read again.
+4. **Story U-073:** limit (3) rests on WorkManager 2.9.1's reckoning and on 15 minutes as the least interval of periodic work.
+
+### Last round (2026-12-26, after the fourth review pass)
+
+The fourth review pass ("Fourth pass: the addition at the close" in the review section) gave FAIL with two Blockers, three Shoulds and six Coulds. Each was held against the code or the evidence first; **none was found wrong, and all eleven are cured or taken,** some in other words than proposed; of C-11 one of its two places is left, with the reason. Five edit texts changed (Z-10, Z-11, Z-16, Z-20, Z-24), and two edits are new (Z-27, Z-28); only the two blobs of CNTR-MODERNIZATION-004 after the close-out changed. In the addition itself the counts, the rows of its tables that name these sentences and item 2 of "For the orchestrator" follow. The review section is as the reviewer wrote it.
+
+| Finding | Held against | What was done | Edit |
+|---------|--------------|---------------|------|
+| B-2 | `arrays.xml:92-106` (60, 180, 1800 and 3600 s), `WorkManagerScheduler.kt:126`, `:155-163` (the delay and `REPLACE`), `WorkerRetry.kt:14-16`: with 1800 or 3600 s each trigger, 900 s after the last at the earliest, replaces a backup that has not started. 180 + 450 = 630 s | Cured in the proposed sense. "Is reported" holds for the delays of 1 and 3 minutes, about 8.5 and 10.5 minutes after the trigger; for the long delays the limit points to (1). **Two words are other than proposed:** "otherwise reported", because long waits or a settings event can have a fast failure replaced too, as the sentence before says; and in item 8 "only if the attempts, or the waits between them, take long" for "for slow attempts only", for the same reason | Z-20, Z-10 |
+| B-3 | A script split every asserting line into its parts and compared each part with every value found in the 43 evidence files. For N16 and N17: `I1-red.txt:323`, `:330`, `M-3.txt:248`, `:255`, `M-40.txt:99` have `told=false`; `I2-rule.txt:141`, `:144` and `M-21.txt:96` have the double's exception and no value. The parts "no note" without another value are those of C6, C16, C18, C22, C23, C25 to C29, N16 and N17, as the review has them | Cured: one clause for all of them. The script found **no further part** that the list lacks. One thing is named here and not in the contract: the screen that the tap's intent names was found otherwise only where there was no intent at all (N11 in `I2-rule.txt`) | Z-11 |
+| S-6 | The limits' own words: (3), (4), (8), (11) and (13) were run by the depth check, by no test | Cured as proposed | Z-11 |
+| S-7 | `BackupFailureNotificationTest.kt:222-233` (N18 at API 35 reads title and time); the depth check's section 5 ("text, lock-screen version, intent and flags") | Cured, in fewer words | Z-11 |
+| S-8 | `BackupWorker.kt:343-351`: a kind with rows leads to the server; the depth check's second pass, section 2: "MMS on with nothing to send" | Cured as proposed | Z-24 |
+| C-10 | `BackupFailureNotice.kt:77-82`: the removal asks for no stretch; the restart is limit (5)'s | Taken | Z-16 |
+| C-11 | Item 4 and the note keep the short form | Taken in item 8, which points to item 4 and to the cancelled job. The note is not edited: it is a summary that ends in "See the Changelog, v9" | Z-10 |
+| C-12 | The depth check's section 2: 400 days forward; 121 early posts | Taken by an edit of its own; Z-11 then names (10) among the limits and needs no clause for it | Z-27, Z-11 |
+| C-13 | `BackupFailureNotificationTest.kt:139`: number, body, the server's words, folder, account, the reason's name | Taken | Z-11 |
+| C-14 | The plan's 3.4; the contract verification's C-1 | Taken | Z-11 |
+| C-15 | Rulings 232 and 233 made sentences of the bullet too (a failure before the work has begun; the two exceptions) | Taken, as "230 to 237" | Z-28 |
+
+**Read once more as wholes, after the cures, in a closed copy:** limits (1), (3) and (13) and "What was shown". No contradiction found: the long delay is stated in (1), and (3) points to it; a known refusal is reported in (3) for the short delays alone; (13) says when the server is not asked. "What was shown" stays long, because each kind of evidence has its own list; nothing in it is said twice but the title and time at API 35.
+
+| Edit | What must be true | What shows it |
+|------|-------------------|---------------|
+| **Z-27** | The depth check ran a clock that is set forward | Holds: its report, section 2 |
+| **Z-28** | Rulings 230 to 237 are in the story | Holds: read at `e3c39fe0` |
+
+**Z-27. [CNTR-004] The bullet, limit (10): the clock set forward was run outside Gradle (the fourth review pass, C-12)**
+Old:
+~~~text
+it comes later (reasoned from the comparison of the two times).
+~~~
+New:
+~~~text
+it comes later (the clock set forward was run by the depth check of story U-089 outside Gradle; the rest is reasoned from the comparison of the two times).
+~~~
+
+**Z-28. [CNTR-004] The head of the bullet: the rulings (the fourth review pass, C-15)**
+Old:
+~~~text
+PO-V, PO-Y and PO-K; rulings 195, 196, 230 and 231).** In this bullet
+~~~
+New:
+~~~text
+PO-V, PO-Y and PO-K; rulings 195, 196 and 230 to 237).** In this bullet
+~~~
+
+**Run for this round,** all by this record's author, since the reviewer had no shell: the script, taken out of the record, on fresh copies of the documents from `839f90fb` (`check`, `apply`, `applied`, `check` again, `closeout`, `close`) and from `HEAD` (`applied`, `closeout`, `close`, `close` again); `git hash-object` on each closed copy, in both forms; the two failures of writing; and on the repository `applied` and `closeout`, with this record in its place. The results stand under "The output". Not run: `close` on the repository; Gradle; a device.
+
+### Not verified in this addition
+
+1. **Nothing was built or run but the script and Git's read commands.** No Gradle, no device. A test's result is from the evidence files, the log and the QA record.
+2. **What the depth check ran or read is cited, not repeated:** its probes of the class and the worker, WorkManager's reckoning, and Android 15's class files. Its scratch files are not in the repository; that it ran the committed code rests on the tool's blob and the blobs of the four main files.
+3. **The class file of androidx.core** (Z-17) and WorkManager's treatment of a stopped run's result were not opened.
+4. **The plan was not read in full:** not its sections 4, 5, 7 to 9, 14 and 15, but for the text of the class and of the store. The plan review was not read.
+5. **BUG-042 ran nothing itself**; what a cloud backup or a transfer does on a phone was seen by nobody.
+6. **The three documents were not read again in full.** Each old text was found once by the script, the changed bullet was read as a whole in a closed copy, and searches for "until", "planned", "twelve" and "run by nobody" were made there.
+7. The device's raw logs are outside the repository; `device-check.txt` is the orchestrator's summary.
+8. `close` was run on copies only.
+
+---
+
 ## Order of application
 
 1. **Now, before the plan gates of story U-089** (its start condition 3): the 23 edits G, E and O, all together, with the script's mode `apply`; the commit; this record to `implemented`. The plan then gets its amendment with the three blobs of "The blobs" (ruling 231 (10)).
@@ -763,8 +1167,11 @@ applied:  reads the documents as they are: old texts gone, new texts once, end b
 closeout: at the close of story U-089: applies the close-out edits in memory, both ways round, and prints
           the condition of each. Writes nothing. Each document must have its end blob (LF form), or the
           one given as KEY=blob.
-close:    the same; writes the documents only if nothing is bad, and prints each one's new blob."""
+close:    the same; writes the documents only if nothing is bad, and prints each one's new blob.
+REPLACED: the close-out edits that the addition at the close of story U-089 replaces by others; they are
+          read from the record and not applied."""
 import hashlib, os, re, sys
+REPLACED = {'Z-2': 'Z-10', 'Z-3': 'Z-11', 'Z-5': 'Z-12'}
 here = os.path.abspath(os.getcwd())
 while True:
     if os.path.exists(os.path.join(here, '.git')): sys.exit('stop: the current directory is inside a repository')
@@ -782,9 +1189,9 @@ START = {
     'DES-005': ('crlf', '6709b18dcbaabf360da96e6ec6c65f6f7404816c', '29e589a427c3e6706263a3e4335c720cbe37a79c')}
 # document -> after the edits: LF form, working copy; after the close-out: LF form, working copy
 WANT = {
-    'CNTR-004': ('3ebbbe87cafa8e77a39791df51ad9e6704ec4a10', 'e4cdc06e7b10f64faee3bb0b1c2f5681be8ab47f', 'de493d63b756b9665017ec316008163c977f8be1', '2adbf9368b58f3008324afed8aa1361cda8b9d76'),
+    'CNTR-004': ('3ebbbe87cafa8e77a39791df51ad9e6704ec4a10', 'e4cdc06e7b10f64faee3bb0b1c2f5681be8ab47f', 'aeaed3f62ff5e11065e74adab5f962976176ae10', '606a593076d5599087f36e438b3b7bf8d1fe43a4'),
     'CNTR-005': ('dc4d4fa2523c845a35796371f35194f6cc1dbbf8', '8e7621281cd97dc140490a30699bfdc2e6f281eb', '8aa8b93aa2006dcf1e914d2be4e9ce04c9c8bfde', 'bf51a9f4556a2275bcfee5dcb8465ecc126a4075'),
-    'DES-005': ('dfd37397d623a971606eebab1f3b1b4af6a6277b', 'a45a15aeea8c4e8b187a635da49111040cf90119', '8e15edb2f474213642b7154abc84bc55bca91f86', 'bb5f22572abbe1608bc5031c4624dd2bcb22fbe1')}
+    'DES-005': ('dfd37397d623a971606eebab1f3b1b4af6a6277b', 'a45a15aeea8c4e8b187a635da49111040cf90119', 'f6af35672b0888f4441b2c8c27b9f6218be0ceb8', '62bc560a3bc90b535455cffc8fd8a1df05fb795b')}
 # marks of open code in each document: at the start (and again after the close-out); after the edits
 OPEN = re.compile(r'(?i)code not yet at v|not\s+in\s+the\s+code\s+until|until\s+story\s+U-089\s+is\s+done|'
                   r'until\s+that\s+story\s+is\s+done|until\s+it\s+is\s+done|(?:note|list)\s+of\s+open\s+code')
@@ -806,7 +1213,8 @@ rows = re.findall(r'^\*\*([A-Z]-\d+)\. \[([A-Z]+-\d+)\][^\n]*\*\*\nOld:\n~~~text
 term_rows = re.findall(r'^\| \*\*(Z-\d+)\*\* \| (.+?) \| (.+?) \|$', rec, re.M)
 terms = dict((i, (must, shows)) for i, must, shows in term_rows)
 def of(letters): return [r for r in rows if r[0][0] in letters]
-edits, close = of('GEO'), of('Z')
+edits, z = of('GEO'), of('Z')
+close = [r for r in z if r[0] not in REPLACED]
 docs, docs2 = sorted({r[1] for r in edits}), sorted({r[1] for r in close})
 bad = 0
 def test(ok, *what):
@@ -884,10 +1292,11 @@ def store(text, keys):
     for k in keys: print('written:', k, 'new blob, LF form', blob(lf(text[k])), '; working copy', blob(text[k]))
     print('written: %d documents' % len(keys))
 test(sorted(paths) == sorted(START) and len(path_rows) == 3
-     and [len(of(c)) for c in 'GEOZ'] == [17, 2, 4, 9] and len(rows) == 32 and len({r[0] for r in rows}) == 32
+     and [len(of(c)) for c in 'GEOZ'] == [17, 2, 4, 28] and len(rows) == 51 and len({r[0] for r in rows}) == 51
      and all(r[1] in paths for r in rows) and all('..' not in p for p in paths.values()) and len(docs) == 3
-     and len(term_rows) == 9 and sorted(terms) == sorted(r[0] for r in close),
-     '3 paths, 17 + 2 + 4 edits, 9 close-out edits and one condition for each, each found once in the record')
+     and len(term_rows) == 28 and sorted(terms) == sorted(r[0] for r in z)
+     and all(a in terms and b in terms for a, b in REPLACED.items()),
+     '3 paths, 17 + 2 + 4 edits, 28 close-out edits (3 of them replaced by others) and one condition for each, each found once in the record')
 start = {k: raw(os.path.join(root, p)) for k, p in paths.items()}
 if mode in ('closeout', 'close'):
     for k in docs2:
@@ -916,7 +1325,7 @@ print('mode', mode, 'edits', len(edits), 'close-out', len(close), 'bad', bad)
 sys.exit(1 if bad else 0)
 ~~~
 
-**To apply:** `python -I -X utf8 -B cr026.py <repository root> apply`, from the folder that holds the script. Afterwards `applied` reads the documents back.
+**To apply:** `python -I -X utf8 -B cr026.py <repository root> apply`, from the folder that holds the script. Afterwards `applied` reads the documents back. **At the close:** `closeout`, then `close` (the addition, "How the close-out is run"). Three of the close-out edits are replaced by others of that addition (the constant `REPLACED`); the script reads them and does not apply them.
 
 ### The blobs
 
@@ -924,20 +1333,22 @@ sys.exit(1 if bad else 0)
 
 | Document | At the start (`839f90fb`), LF form | After `apply`, LF form | After `apply`, working copy | After `close`, LF form | After `close`, working copy |
 |----------|-------------------------------------|------------------------|-----------------------------|------------------------|-----------------------------|
-| `CNTR-MODERNIZATION-004` | `9719b3b262197203c4c151d89cc5ec3122e00283` | `3ebbbe87cafa8e77a39791df51ad9e6704ec4a10` | `e4cdc06e7b10f64faee3bb0b1c2f5681be8ab47f` | `de493d63b756b9665017ec316008163c977f8be1` | `2adbf9368b58f3008324afed8aa1361cda8b9d76` |
+| `CNTR-MODERNIZATION-004` | `9719b3b262197203c4c151d89cc5ec3122e00283` | `3ebbbe87cafa8e77a39791df51ad9e6704ec4a10` | `e4cdc06e7b10f64faee3bb0b1c2f5681be8ab47f` | `aeaed3f62ff5e11065e74adab5f962976176ae10` | `606a593076d5599087f36e438b3b7bf8d1fe43a4` |
 | `CNTR-MODERNIZATION-005` | `024056def3d6d42e6dd4a4f36efd2ef7b89574dd` | `dc4d4fa2523c845a35796371f35194f6cc1dbbf8` | `8e7621281cd97dc140490a30699bfdc2e6f281eb` | `8aa8b93aa2006dcf1e914d2be4e9ce04c9c8bfde` | `bf51a9f4556a2275bcfee5dcb8465ecc126a4075` |
-| `DES-MODERNIZATION-005` | `6709b18dcbaabf360da96e6ec6c65f6f7404816c` | `dfd37397d623a971606eebab1f3b1b4af6a6277b` | `a45a15aeea8c4e8b187a635da49111040cf90119` | `8e15edb2f474213642b7154abc84bc55bca91f86` | `bb5f22572abbe1608bc5031c4624dd2bcb22fbe1` |
+| `DES-MODERNIZATION-005` | `6709b18dcbaabf360da96e6ec6c65f6f7404816c` | `dfd37397d623a971606eebab1f3b1b4af6a6277b` | `a45a15aeea8c4e8b187a635da49111040cf90119` | `f6af35672b0888f4441b2c8c27b9f6218be0ceb8` | `62bc560a3bc90b535455cffc8fd8a1df05fb795b` |
 
-The blobs after `close` are those of the close-out texts as this record has them now. An addition at the close that changes a close-out text changes them, and brings its own.
+The blobs after `close` are those of the 25 close-out edits that are applied since the addition at the close of story U-089; those of the nine edits written before the build were, in LF form, `de493d63…`, `8aa8b93a…` and `8e15edb2…`. The columns before them are as they were.
 
 ### The output
 
-**Run by this record's author:** on fresh copies of the three documents as `839f90fb` has them, with their CRLF line ends, in a folder outside every repository: `check`; `apply`; `applied`; `check` again, which must be `BAD` (the old texts are gone); `closeout`; `close`. And `check` on the repository itself, which writes nothing: its output is the first block below, line for line. The bytes of each written copy, after `apply` and after `close`, were hashed apart from the script and compared with what `git hash-object --no-filters` gives for the same bytes and with the blob that the script printed. **Two failures of writing were made:** with the second document read-only, and with the second replacement made to fail; in both the script ended with exit 1 and its `BAD writing failed` line, without a traceback, the three copies had their blobs of before, and no file `.cr026-new` was left.
+**Run again at the close of story U-089, with the script as it stands** (the runs of the first part had the same edits before the build and nine close-out edits). On fresh copies of the three documents as `839f90fb` has them, with their CRLF line ends, in a folder outside every repository: `check`; `apply`; `applied`; `check` again, which must be `BAD` (the old texts are gone); `closeout`; `close`. On fresh copies as `HEAD` has them, which is the state the first part left: `applied`, `closeout` and `close`; the three printed what they printed on the first copies, line for line. A second `close` there ends with exit 1 and writes nothing. The bytes of each closed copy were hashed with `git hash-object --no-filters`, as they are and in LF form, and give the script's figures. **Two failures of writing were made** in the mode `close`: with the second document read-only, and with the second replacement made to fail; in both the script ended with exit 1 and its `BAD writing failed` line, without a traceback, the three copies had their blobs of before, and no file `.cr026-new` was left.
 
-`check` (on the copies, and the same on the repository):
+**On the repository, with this record in its place, `applied` and `closeout` were run, which write nothing:** both ended in `bad 0`, and their output was that of the copies, line for line. `check` belongs to the state before the first part and was run on the repository then. `close` was not run on the repository; that is the orchestrator's.
+
+`check` (on the copies as `839f90fb` has them):
 
 ~~~text
-ok  3 paths, 17 + 2 + 4 edits, 9 close-out edits and one condition for each, each found once in the record
+ok  3 paths, 17 + 2 + 4 edits, 28 close-out edits (3 of them replaced by others) and one condition for each, each found once in the record
 ok  CNTR-004 start blob, LF form 9719b3b262197203c4c151d89cc5ec3122e00283
 ok  CNTR-004 start blob, working copy (crlf) 989a631f4d161ffbcff7d2d38dd14874afcd61e0
 ok  CNTR-005 start blob, LF form 024056def3d6d42e6dd4a4f36efd2ef7b89574dd
@@ -1006,26 +1417,42 @@ ok  end: current versions v8, v9 of CNTR-004; v1 of CNTR-005: 0 1 1
 ok  end: the first key and the bullet's title in CNTR-004; the open decision in CNTR-005; the first test class in DES-005; CR-026 in the three: 1 8 0 1 16 2 4
 ok  end: marks of open code (CNTR-004, CNTR-005, DES-005): 5 1 4
 ok  Z-1 CNTR-004 old before the close-out 1, old before 1, new before 1; old after 0, new after 1
-ok  Z-2 CNTR-004 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
-ok  Z-3 CNTR-004 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
 ok  Z-4 CNTR-005 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
-ok  Z-5 DES-005 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
 ok  Z-6 DES-005 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
 ok  Z-7 DES-005 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
 ok  Z-8 DES-005 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
 ok  Z-9 DES-005 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-10 CNTR-004 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-11 CNTR-004 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-12 DES-005 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-13 CNTR-004 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-14 CNTR-004 old before the close-out 1, old before 1, new before 0; old after 1, new after 1
+ok  Z-15 CNTR-004 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-16 CNTR-004 old before the close-out 1, old before 1, new before 0; old after 1, new after 1
+ok  Z-17 CNTR-004 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-18 CNTR-004 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-19 CNTR-004 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-20 CNTR-004 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-21 CNTR-004 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-22 CNTR-004 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-23 CNTR-004 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-24 CNTR-004 old before the close-out 1, old before 1, new before 0; old after 1, new after 1
+ok  Z-25 DES-005 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-26 DES-005 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-27 CNTR-004 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-28 CNTR-004 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
 ok  close-out: reverse order gives the same texts
 ok  close: CR-018 X-6 finds its old text once
 ok  close: current versions v8, v9 of CNTR-004; v1 of CNTR-005: 0 1 1
-ok  close: the first key and the bullet's title in CNTR-004; the open decision in CNTR-005; the first test class in DES-005; CR-026 in the three: 1 8 0 1 16 2 4
+ok  close: the first key and the bullet's title in CNTR-004; the open decision in CNTR-005; the first test class in DES-005; CR-026 in the three: 1 8 0 1 15 2 4
 ok  close: marks of open code (CNTR-004, CNTR-005, DES-005): 0 0 0
-ok  CNTR-004 close blob, LF form de493d63b756b9665017ec316008163c977f8be1
-ok  CNTR-004 close blob, working copy (crlf) 2adbf9368b58f3008324afed8aa1361cda8b9d76
+ok  CNTR-004 close blob, LF form aeaed3f62ff5e11065e74adab5f962976176ae10
+ok  CNTR-004 close blob, working copy (crlf) 606a593076d5599087f36e438b3b7bf8d1fe43a4
 ok  CNTR-005 close blob, LF form 8aa8b93aa2006dcf1e914d2be4e9ce04c9c8bfde
 ok  CNTR-005 close blob, working copy (crlf) bf51a9f4556a2275bcfee5dcb8465ecc126a4075
-ok  DES-005 close blob, LF form 8e15edb2f474213642b7154abc84bc55bca91f86
-ok  DES-005 close blob, working copy (crlf) bb5f22572abbe1608bc5031c4624dd2bcb22fbe1
-mode check edits 23 close-out 9 bad 0
+ok  DES-005 close blob, LF form f6af35672b0888f4441b2c8c27b9f6218be0ceb8
+ok  DES-005 close blob, working copy (crlf) 62bc560a3bc90b535455cffc8fd8a1df05fb795b
+mode check edits 23 close-out 25 bad 0
 ~~~
 
 `apply` (the lines after those of `check`):
@@ -1035,13 +1462,13 @@ written: CNTR-004 new blob, LF form 3ebbbe87cafa8e77a39791df51ad9e6704ec4a10 ; w
 written: CNTR-005 new blob, LF form dc4d4fa2523c845a35796371f35194f6cc1dbbf8 ; working copy 8e7621281cd97dc140490a30699bfdc2e6f281eb
 written: DES-005 new blob, LF form dfd37397d623a971606eebab1f3b1b4af6a6277b ; working copy a45a15aeea8c4e8b187a635da49111040cf90119
 written: 3 documents
-mode apply edits 23 close-out 9 bad 0
+mode apply edits 23 close-out 25 bad 0
 ~~~
 
 `applied`:
 
 ~~~text
-ok  3 paths, 17 + 2 + 4 edits, 9 close-out edits and one condition for each, each found once in the record
+ok  3 paths, 17 + 2 + 4 edits, 28 close-out edits (3 of them replaced by others) and one condition for each, each found once in the record
 ok  G-1 CNTR-004 old text gone (G-17, O-3, O-4: stays), new text once
 ok  G-2 CNTR-004 old text gone (G-17, O-3, O-4: stays), new text once
 ok  G-3 CNTR-004 old text gone (G-17, O-3, O-4: stays), new text once
@@ -1075,59 +1502,91 @@ ok  end: CR-018 X-6 finds its old text once
 ok  end: current versions v8, v9 of CNTR-004; v1 of CNTR-005: 0 1 1
 ok  end: the first key and the bullet's title in CNTR-004; the open decision in CNTR-005; the first test class in DES-005; CR-026 in the three: 1 8 0 1 16 2 4
 ok  end: marks of open code (CNTR-004, CNTR-005, DES-005): 5 1 4
-mode applied edits 23 close-out 9 bad 0
+mode applied edits 23 close-out 25 bad 0
 ~~~
 
-`check` a second time, on the applied copies: exit 1, with 89 lines `BAD` (each old text is gone, and the blobs are not those of the start); its last line is `mode check edits 23 close-out 9 bad 89`.
+`check` a second time, on the applied copies: exit 1, with 89 lines `BAD` (each old text is gone, and the blobs are not those of the start); its last line is `mode check edits 23 close-out 25 bad 89`.
 
 `closeout`:
 
 ~~~text
-ok  3 paths, 17 + 2 + 4 edits, 9 close-out edits and one condition for each, each found once in the record
+ok  3 paths, 17 + 2 + 4 edits, 28 close-out edits (3 of them replaced by others) and one condition for each, each found once in the record
 ok  CNTR-004 is as expected before the close-out; blob, LF form 3ebbbe87cafa8e77a39791df51ad9e6704ec4a10
 ok  CNTR-005 is as expected before the close-out; blob, LF form dc4d4fa2523c845a35796371f35194f6cc1dbbf8
 ok  DES-005 is as expected before the close-out; blob, LF form dfd37397d623a971606eebab1f3b1b4af6a6277b
 ok  Z-1 CNTR-004 old before the close-out 1, old before 1, new before 1; old after 0, new after 1
-ok  Z-2 CNTR-004 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
-ok  Z-3 CNTR-004 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
 ok  Z-4 CNTR-005 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
-ok  Z-5 DES-005 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
 ok  Z-6 DES-005 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
 ok  Z-7 DES-005 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
 ok  Z-8 DES-005 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
 ok  Z-9 DES-005 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-10 CNTR-004 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-11 CNTR-004 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-12 DES-005 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-13 CNTR-004 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-14 CNTR-004 old before the close-out 1, old before 1, new before 0; old after 1, new after 1
+ok  Z-15 CNTR-004 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-16 CNTR-004 old before the close-out 1, old before 1, new before 0; old after 1, new after 1
+ok  Z-17 CNTR-004 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-18 CNTR-004 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-19 CNTR-004 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-20 CNTR-004 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-21 CNTR-004 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-22 CNTR-004 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-23 CNTR-004 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-24 CNTR-004 old before the close-out 1, old before 1, new before 0; old after 1, new after 1
+ok  Z-25 DES-005 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-26 DES-005 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-27 CNTR-004 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-28 CNTR-004 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
 ok  close-out: reverse order gives the same texts
 ok  close: CR-018 X-6 finds its old text once
 ok  close: current versions v8, v9 of CNTR-004; v1 of CNTR-005: 0 1 1
-ok  close: the first key and the bullet's title in CNTR-004; the open decision in CNTR-005; the first test class in DES-005; CR-026 in the three: 1 8 0 1 16 2 4
+ok  close: the first key and the bullet's title in CNTR-004; the open decision in CNTR-005; the first test class in DES-005; CR-026 in the three: 1 8 0 1 15 2 4
 ok  close: marks of open code (CNTR-004, CNTR-005, DES-005): 0 0 0
 condition Z-1: The code does what the bullet "One notification after a day of failed automatic backups", the sentences of Rule 4b and Rule 9, the sentence on the count in "What the worker does when its job is cancelled", the changed "Known gap" and the two places of the refusal's bullet say. One place in `doWork` hands every returned result of an active job to the count; one post; five keys; the 24 hours a constant; the restore, the retry rule, the turn, the fetch, the screen, the mail transport and the scheduler unchanged || shown by: Searches 1 to 11, 14 to 16 and 18 print the lines of the table; "not touched" prints nothing; the end gate has 0 failed tests. **A second line for search 2 or search 7, or a line under "not touched", stops the close-out:** the bullet's "once", "one post" and "a restore does not count" are then no longer read
-condition Z-2: As Z-1 || shown by: As Z-1
-condition Z-3: The 56 tests exist under their planned names, in three classes, and passed in the end gate. Each sentence of "In short" is asserted by the test that the table "What each sentence of the close-out rests on" names; nothing in the list "Shown by no test" has got a test or was seen. Lint reports nothing for the post. The notification was not seen on a device || shown by: Count A prints 36, 18 and 2; search 18 prints 1 line, for "set to alert once (read in the code)"; the end gate has 1220 tests and 0 failed; the tool's line for the final run says `matches`; the log's list of added tests has the 56 names of the plan's section 6; "Lint" and "The device record" above. **A test of the plan that was dropped, changed in what it asserts or added stops the close-out** (test C24's expected text is corrected by an amendment of the plan before the build: Scope Concern 1, ruling 232 (1); that correction alone is no stop)
 condition Z-4: A failed backup that a broadcast started is not counted, and a complete one ends the stretch || shown by: Search 17 prints 1 line for each name; the end gate has 0 failed tests
-condition Z-5: As Z-3, for the row's first sentence: the tests exist and passed, and the story's log records which failed before the change and under which fault || shown by: As Z-3; "The log" above
 condition Z-6: As Z-3, for the row's list "Not shown by any of them" || shown by: As Z-3
 condition Z-7: The notification was not seen on a device, and the device record says what was seen of the count || shown by: "The device record" above. If the notification was seen on a device, this edit is replaced by an addition
 condition Z-8: As Z-1 || shown by: As Z-1
 condition Z-9: The post is made directly by the worker's side, not by a foreground request || shown by: Search 7 prints 1 line, in `BackupFailureNotice.kt`; "not touched" prints nothing
-ok  CNTR-004 close blob, LF form de493d63b756b9665017ec316008163c977f8be1
-ok  CNTR-004 close blob, working copy (crlf) 2adbf9368b58f3008324afed8aa1361cda8b9d76
+condition Z-10: As Z-1; the close corrects and adds what item 8 names || shown by: "The conditions of the close-out table, at `e3c39fe0`" below: all hold; the edits Z-13 to Z-24, Z-27 and Z-28 are applied by the same run
+condition Z-11: The 56 tests exist under their planned names in three classes and passed in the end gate; none was dropped or added, and two were changed as ruled (C24 by 232 (1), N12 by 234 (1)); each of the 41 injections matches; lint has nothing for the post; the notification was seen by nobody || shown by: Holds: count A 36, 18, 2; `I6-gate.txt`; `mutation-log.md`, 41 lines; the log's table with the 56 names; `lint.txt`; `device-check.txt`
+condition Z-12: As Z-11 || shown by: As Z-11
+condition Z-13: The bullet has thirteen limits after the close || shown by: Z-24 is applied by the same run
+condition Z-14: The job is asked once, before the count || shown by: Holds: search 6 (`BackupWorker.kt:144`)
+condition Z-15: As Z-14 || shown by: As Z-14
+condition Z-16: Reset removes no notification; a complete backup removes it whether a stretch is stored or not || shown by: Holds: read (`BackupFailureNotice.kt:101-107`; `MainSettings.java:82`, `:94`)
+condition Z-17: The public version is built from the title and the icon || shown by: Holds: read (`BackupFailureNotice.kt:162-165`)
+condition Z-18: The note follows every post that does not throw || shown by: Holds: read (`BackupFailureNotice.kt:129-137`)
+condition Z-19: A content trigger replaces an `INCOMING` backup that waits for its delay || shown by: Holds: read (`WorkManagerScheduler.kt:155-163`)
+condition Z-20: The delays, the waits and the trigger's interval are those of the text; nothing under `scheduler` changed in the story || shown by: Holds: read; "not touched" prints nothing
+condition Z-21: The post stands before the note || shown by: Holds: read (`BackupFailureNotice.kt:130`, `:137`)
+condition Z-22: The app's backup rules leave out two files, and not the settings || shown by: Holds: read (`backup_descriptor.xml`)
+condition Z-23: The switch-off writes with `apply()` || shown by: Holds: read (`clearFailureStretchLater`)
+condition Z-24: A backup without rows ends in success without a call to the server || shown by: Holds: read (`BackupWorker.kt:343-351`)
+condition Z-25: N12 reads the flag || shown by: Holds: `BackupFailureNotificationTest.kt:165`; `M-41.txt`
+condition Z-26: None of the cases it names has a test || shown by: Holds: read in the three test classes
+condition Z-27: The depth check ran a clock that is set forward || shown by: Holds: its report, section 2
+condition Z-28: Rulings 230 to 237 are in the story || shown by: Holds: read at `e3c39fe0`
+ok  CNTR-004 close blob, LF form aeaed3f62ff5e11065e74adab5f962976176ae10
+ok  CNTR-004 close blob, working copy (crlf) 606a593076d5599087f36e438b3b7bf8d1fe43a4
 ok  CNTR-005 close blob, LF form 8aa8b93aa2006dcf1e914d2be4e9ce04c9c8bfde
 ok  CNTR-005 close blob, working copy (crlf) bf51a9f4556a2275bcfee5dcb8465ecc126a4075
-ok  DES-005 close blob, LF form 8e15edb2f474213642b7154abc84bc55bca91f86
-ok  DES-005 close blob, working copy (crlf) bb5f22572abbe1608bc5031c4624dd2bcb22fbe1
-after the close-out, LF form: CNTR-004=de493d63b756b9665017ec316008163c977f8be1 CNTR-005=8aa8b93aa2006dcf1e914d2be4e9ce04c9c8bfde DES-005=8e15edb2f474213642b7154abc84bc55bca91f86
-mode closeout edits 23 close-out 9 bad 0
+ok  DES-005 close blob, LF form f6af35672b0888f4441b2c8c27b9f6218be0ceb8
+ok  DES-005 close blob, working copy (crlf) 62bc560a3bc90b535455cffc8fd8a1df05fb795b
+after the close-out, LF form: CNTR-004=aeaed3f62ff5e11065e74adab5f962976176ae10 CNTR-005=8aa8b93aa2006dcf1e914d2be4e9ce04c9c8bfde DES-005=f6af35672b0888f4441b2c8c27b9f6218be0ceb8
+mode closeout edits 23 close-out 25 bad 0
 ~~~
 
 `close` (the lines after those of `closeout`):
 
 ~~~text
-written: CNTR-004 new blob, LF form de493d63b756b9665017ec316008163c977f8be1 ; working copy 2adbf9368b58f3008324afed8aa1361cda8b9d76
+written: CNTR-004 new blob, LF form aeaed3f62ff5e11065e74adab5f962976176ae10 ; working copy 606a593076d5599087f36e438b3b7bf8d1fe43a4
 written: CNTR-005 new blob, LF form 8aa8b93aa2006dcf1e914d2be4e9ce04c9c8bfde ; working copy bf51a9f4556a2275bcfee5dcb8465ecc126a4075
-written: DES-005 new blob, LF form 8e15edb2f474213642b7154abc84bc55bca91f86 ; working copy bb5f22572abbe1608bc5031c4624dd2bcb22fbe1
+written: DES-005 new blob, LF form f6af35672b0888f4441b2c8c27b9f6218be0ceb8 ; working copy 62bc560a3bc90b535455cffc8fd8a1df05fb795b
 written: 3 documents
-mode close edits 23 close-out 9 bad 0
+mode close edits 23 close-out 25 bad 0
 ~~~
 
 ---
@@ -1479,6 +1938,97 @@ Taken out of the record anew and run by a helper agent in a new folder outside e
 - **The two failures of writing, the doubled condition row, the doubled old text and the start from inside the repository** were not run again: the script differs from the one they were run on in lines of expected blobs only.
 - **The script's runs are the helper agent's.**
 
+### Fourth pass: the addition at the close (2026-12-26)
+
+**Verdict: FAIL.** Two Blockers (B-2, B-3), three Shoulds (S-6 to S-8), six Coulds (C-10 to C-15). All are words of CNTR-MODERNIZATION-004, in Z-10, Z-11, Z-16, Z-20 and Z-24; the other two documents close as written. No code, test or run is touched by them. The rest of the 23 texts was held against the built code, the tests and the evidence and is right. **This reviewer has no shell: the script was read and not run, and no blob was computed.** The cure changes the two blobs of CNTR-MODERNIZATION-004 after `close`.
+
+Another reviewer wrote the first three passes. Line numbers of code are those of `e3c39fe0`.
+
+#### Blockers
+
+| # | Edit | The words | Why | Proposed words |
+|---|------|-----------|-----|----------------|
+| B-2 | Z-20, limit (3); with it Z-10, item 8 | Z-20: "A connection that fails at once is reported: such a backup gives up about 8.5 minutes after its trigger. So is a refusal that is already known, which gives up at attempt 0". Z-10: "and that is so for slow attempts only" | **Untrue for two of the four delays, and against limit (1) of the same bullet.** With 30 minutes or 1 hour and messages that keep coming, no backup starts (Z-19 says so), so neither the connection error nor the known refusal is reported. The depth check says this of the known refusal in so many words (its second pass, section 1, and the correction it marked at B-1). For the delay of 3 minutes the figure is another one: 180 + 450 = 630 s, 10.5 minutes (`arrays.xml:100-106`, `WorkerRetry.kt:14-16`). In Z-10 the "only" leaves out the long delay in the same way. The other figures of limit (3) are right: 390 s and 270 s for five attempts, 78 s and 54 s each | Z-20: "With these two delays a connection that fails at once is reported: such a backup gives up about 8.5 minutes after its trigger with the delay of 1 minute, and about 10.5 minutes after it with 3 minutes. So is a refusal that is already known, which gives up at attempt 0 (working assumption WA-4 of story U-088). With a delay of 30 minutes or 1 hour neither is reported while messages that keep coming put the start off: limit (1)." Z-10: "…, and with a delay of 1 or 3 minutes that is so for slow attempts only." |
+| B-3 | Z-11, "How far they are proven" | "Of what one line compares together, these parts have only passed: …; and the attempt's own result, except where the post throws." | **The list reads as complete, and it leaves out a part that the same paragraph names as asserted: that nothing is noted when the post throws.** In N16 and N17 every value found has `told=false`: `I1-red.txt:323`, `:330`; `M-3.txt:248`, `:255`; `M-40.txt:99`. In `I2-rule.txt` both ended with the double's exception, and in `M-21.txt` N17 did. None of the 41 faults writes the note at a post that throws; M-20 writes it where the app may not post, which proves N13 and N15 only. By the record's own rule ("a part is in the list if no run found another value of it") it belongs in the list. So does "no note" in C6 (its second line), C16, C18, C22, C23 and C25 to C29, which is of less weight | Before "and the attempt's own result": "that nothing is noted when the post throws; that there is no note where a new refusal, a connection error or the first failure after a complete backup begins a stretch, and where an attempt counts for nothing and no stretch is stored;". The row "The parts that have only passed" and item 2 of "For the orchestrator" (BUG-039) follow |
+
+#### Shoulds
+
+| # | Edit | Finding | Proposed words |
+|---|------|---------|----------------|
+| S-6 | Z-11, "Shown by no test of the app" | "and the accepted limits, except for what they name as shown **or run**": what the limits (3), (4), (8), (11) and (13) name as run was run by the depth check and by no test. The clause takes these runs out of the list "Shown by no test of the app", as if a test had made them. The paragraph says the right thing further up, and so does each limit; hence no Blocker | "and the accepted limits, except for the two failures 26 hours apart in (1), the swipe in (5), the kept older time in (6), "not known" in (9) and that a complete `MANUAL` backup ends a stretch in (12)" |
+| S-7 | Z-11, "Outside Gradle, by the depth check …, and by no test of the app" | "the notification at API levels 24, 34, 35 and 37" stands under "by no test of the app". N18 is a test of the app at API 35 and reads the shown notification's title and time there | "the notification's text, its version for a locked screen, its intent and its flags at API levels 24, 34, 35 and 37 (that it is shown at 35, with its title and time, is read by a test of the app too)" |
+| S-8 | Z-24, limit (13) | "or when their kind is switched off while another kind stays on": a condition is missing. If the other kind has something to send, the backup does ask the server. The depth check ran the case "MMS on with nothing to send" | "or when their kind is switched off while another kind stays on that has nothing to send" |
+
+#### Coulds
+
+| # | Edit | Finding | Proposed |
+|---|------|---------|----------|
+| C-10 | Z-16 | "goes with the next complete backup, a tap or a swipe" leaves out two ways: the settings event while auto backup is off (`BackupFailureNotice.kt:80`, under no condition) and a restart of the phone (limit (5)) | "goes with the next complete backup, the switch-off, a tap, a swipe or a restart of the phone" |
+| C-11 | Changelog of v9, item 4; the note "Amended 2026-12-26 by CR-026 (v9)" | Both keep the absolute form that Z-14 and Z-15 make exact ("A result that is returned while the run's job is cancelled is not counted"). Item 4 points to Error Handling, and item 8 says that "What counts" is more exact | In item 8: "…, "What counts" (with it item 4 above and the sentence on the count in "What the worker does when its job is cancelled")". Z-15 is then named there too |
+| C-12 | Limit (10), not edited | It says "reasoned from the comparison of the two times"; Z-11 says that the depth check ran a clock that is set forward | One clause: "…; the clock set forward was run by the depth check outside Gradle" |
+| C-13 | Z-11, "In short" | "six pieces of the server, a folder, the account and a message": the sixth is the name of the refusal's reason, which is the app's (`BackupFailureNotificationTest.kt:139`). The design's row has it | "…, the account, a message and the reason's name" |
+| C-14 | Z-11, "Read by the planner" | The public version's time (Z-17) is said without its ground. The plan (its 3.4) and the contract verification read it in androidx.core 1.9.0 | Add: "and that the public version has a time of its own" |
+| C-15 | The head of the bullet, not edited | It names rulings 195, 196, 230 and 231; Z-19 brings the later ones to the head of the limits only | "rulings 195, 196, 230, 231 and 234 to 237" |
+
+#### Held against the code and the evidence, and found right
+
+| Text | Against |
+|------|---------|
+| Z-1, Z-13 | The five keys, the one post and the one call are in the code; the changelog's "twelve" is the only place outside the bullet that counts the limits |
+| Z-4, Z-6 to Z-9 | C28 and C33; `BackupFailureNotice.kt:90-92`, `:130`; `device-check.txt` |
+| Z-11, the runs | 56 of 56 tests have a fault under which they failed, and 45 failed in the red run (the log's two tables); each asserting line has a run in which it failed first. **Every "but was" line of `I1-red.txt`, `I2-rule.txt` and the 41 files was read for the list of parts that only passed;** but for B-3 the list agrees, C13's exception included |
+| Z-11, the device, lint, the class files | `device-check.txt` (14:22:34.678 to 14:32:08.524 is 9 min 34 s), `lint.txt`; the depth check's section 5 for Android 15 and no other version. With S-6 and S-7, no run of the depth check reads as a test |
+| Z-12, Z-25, Z-26 | The figures as above; `BackupFailureNotificationTest.kt:165` and `M-41.txt`; every attempt that posts in the tests is a `REGULAR` one |
+| Z-14, Z-15 | `BackupWorker.kt:144-147`: one question, then the count, then the return |
+| Z-16 to Z-18 | `BackupFailureNotice.kt:101-107`, `:123-138`, `:162-165`; C-10 |
+| Z-19 | `WorkManagerScheduler.kt:126`, `:155-163`; C3 is a test with 26 hours |
+| Z-21 to Z-23 | The depth check's sections 2 and 7 and its C-3; `App.java:382-388`; `DataTypePreferences.java:425-429`; `backup_descriptor.xml`; BUG-042 for the direct transfer |
+| Z-24 | `BackupWorker.kt:343-351`; the three runs in the depth check's two passes; with S-8 |
+
+#### Completeness and coherence
+
+- **Rulings 234 to 237 and the eight places** are covered: the lists of the addition were held against the rulings' text and the contract verification's section 6.
+- **The old forms, searched in the design folder:** "every few minutes", "twelve accepted limits", "run by nobody" at limits (4) and (11), "set to alert once" in the design's list, and each mark "until story U-089 is done" stand only inside old texts of edits that are applied. After the close "every few minutes" stands once, in item 8, as what limit (3) had said.
+- **The bullet as it will stand** was put together from the document and the edits and read whole, with Rule 4b, "The owner's remedy", the version line, the changelog entry, the bracket of CNTR-MODERNIZATION-005 and the design's row. One contradiction: B-2. No limit is said twice; the long delay stands in (1) and is pointed to from (3).
+- **Assumptions and decisions:** WA-1 to WA-5, story U-088's WA-4, PO-V, PO-Y and PO-K keep their marks. SC-8, SC-10, SC-11 and the backup with nothing to send stand as the product owner's and unanswered.
+
+#### Script
+
+**Read, not run.** `REPLACED` takes Z-2, Z-3 and Z-5 out of the list that is applied; `store` writes all three documents or puts back what it replaced; the printed conditions are taken from the table's rows. A search finds 26 close-out texts and 26 condition rows, as the script's first test wants. The old texts of Z-13 to Z-18, Z-20, Z-21 and Z-24 to Z-26 were found in the documents by a search, in whole or by a part, and the others by reading. For the next round: new blobs for CNTR-MODERNIZATION-004 in `WANT` and in the two tables, and "The output" again.
+
+#### Not read or run in this pass
+
+- **Nothing was run:** not `applied`, `closeout` or `close`, on no copy and not on the repository; no `git hash-object`; no Gradle, no device. That the documents are those of `e3c39fe0` rests on Git's status at the start of this session, which names none of them.
+- **The depth check's runs and its readings of Android 15** are cited from its report; no class file was opened.
+- **Of the plan:** sections 3.4 to 3.8, 11 to 13 and the lines on five injections; not its other sections. The plan review was not read.
+- **Of CNTR-MODERNIZATION-004:** its examples and value objects were not read; of DES-MODERNIZATION-005 the validation rows and the notes only; of CNTR-MODERNIZATION-005 the bracket and its neighbours only.
+- `I6-gate.txt`, `I6-cr.txt` and `qa-gate.txt` were not opened: their totals are the log's and the QA record's. The commit's numstat pairs were not computed again.
+
+### Fifth pass (2026-12-26)
+
+**Verdict: PASS.** No Blocker, no Should, no new Could. A limited pass, as asked: the seven edit texts of "Last round" (Z-10, Z-11, Z-16, Z-20, Z-24, Z-27, Z-28), each read as a whole against the code and the evidence, and the limits (1), (3) and (13) together. B-2 and B-3 are cured, S-6 to S-8 are cured, C-10 to C-15 are taken. The close-out can be applied once `applied` and `closeout` end in `bad 0` on the repository. **This reviewer has no shell and ran nothing.**
+
+#### The findings of the fourth pass
+
+| # | Now | Held against |
+|---|-----|--------------|
+| B-2 | Cured, in Z-20 and Z-10 | The delays 60, 180, 1800 and 3600 s; 510 s and 630 s are 8.5 and 10.5 minutes. **The author's two departures from my words are right:** "otherwise reported", since long waits or a trigger registered anew can have a fast failure replaced too; and in item 8 "only if the attempts, or the waits between them, take long". That item 8 does not name the settings event leaves nothing untrue: such an event touches one backup, and the sentence speaks of errors that are never reported |
+| B-3 | Cured, in Z-11 | The one clause covers N16 and N17 (the post throws), C16 (a new refusal), C18 (a connection error), C6 (the first failure after a complete backup), and C22, C23 and C25 to C29 (what counts for nothing while no stretch is stored). It does not take in the tests in which the note was found otherwise: C17 and C19 to C21 under M-1, C24 under M-6 and M-14, C34 and C35 under M-6 and M-16, N13 and N15 under M-20 |
+| S-6, S-7, S-8 | Cured, in Z-11 and Z-24 | The five things in the limits that tests show are C3, C5, N6, N2 and C30; N18 reads title and time at API 35; a kind with rows leads to the server (`BackupWorker.kt:343-344`) |
+| C-10, C-13, C-14 | Taken; right | `BackupFailureNotice.kt:77-82`, and limit (5) for the restart; `BackupFailureNotificationTest.kt:139`; the plan's 3.4 |
+| C-11 | Taken in item 8; the note is left | The reason given holds: the note is a summary that sends the reader to the changelog, and item 8 there makes item 4 exact |
+| C-12, C-15 | Taken, as Z-27 and Z-28 | The depth check's section 2 (400 days forward; 121 early posts, each after the clock's jump). Z-27 claims that run for the clock set forward only and leaves the rest as reasoned. "230 to 237" is right: rulings 232 and 233 shaped the bullet as well |
+
+#### Limits (1), (3) and (13), read together
+
+No contradiction is left. With the schedule "Never", (3) says what is reported and what is not for the delays of 1 and 3 minutes; for 30 minutes and 1 hour it points to (1), which says that no backup starts while messages keep coming. (13) speaks of a backup that has run and found nothing, and names its condition for a kind that is switched off. What the depth check ran is named as such in (3) and (13); the two failures 26 hours apart in (1) are a test of the app.
+
+#### Script, and what was not read or run
+
+- **Read, not run:** the script's counts are 28 close-out texts, 28 conditions and 51 edits in all, of which 25 close-out edits are applied; the two new blobs of CNTR-MODERNIZATION-004 are the same in the script, in both tables and in "The output"; the old texts of Z-27 and Z-28 stand once each in the design folder (a search). The runs are the author's; the run on the repository is the orchestrator's.
+- **Not read again:** the edits that did not change, the three documents beyond these two old texts, "The output" beyond the lines with the blobs, the counts and the modes, and the plan. The author's script over the 43 evidence files was not seen; its list agrees with the fourth pass's own reading of the values.
+- **Nothing of the app was built or run,** no device was used, and no class file was opened.
+
 ---
 
 ## Execution
@@ -1510,3 +2060,30 @@ The script of this record, taken out after its approval and run from a folder ou
 | the commit that adds this record (its message names CR-026) | 2026-12-26 | `sdlc/modernization-plan` | this record, the three documents, story U-089's notes (rulings 230 to 233), the decision appendix (Record 104) | Orchestrator |
 
 **Open after this commit:** the plan gates of story U-089; the plan's amendment (its test C24, ruling 232 (1); limit (11), ruling 232 (2); the start check's blobs); the close-out edits at the story's close; a correction of this record if the product owner overrules a working assumption.
+
+### Close-out (2026-12-26, at the close of story U-089)
+
+Story U-089 was built as the first part of this record and the plan's Amendments A1 and A2 say (end commit `e3c39fe0`; code review, security review and QA: PASS). The orchestrator then:
+
+1. Had the addition "at the close of story U-089" written: of the nine close-out edits written before the build six stand and three are replaced (Z-10 to Z-12); sixteen are new (Z-13 to Z-28). It was reviewed (FAIL on two sentences, cured in a last round, then PASS; rulings 234 to 238).
+2. Checked the conditions of the close-out table on `e3c39fe0` (the addition has their output): the eighteen searches print the table's counts; nothing under "other languages" and "not touched"; the new classes have 36, 18 and 2 tests; 1164 tests at `b0105ea6` and 1220 at `e3c39fe0`, 0 failures and 2 skipped in the end gate and in QA's own executed run; 41 injections, each matching; lint without a new issue; the device record.
+3. Took the script out of this record again and ran it from a folder outside the repository, without further arguments: `applied`, `closeout` and `close` each end in `bad 0`; `close` wrote 3 documents.
+4. Compared: `git hash-object` gives `aeaed3f62ff5e11065e74adab5f962976176ae10` for CNTR-MODERNIZATION-004, `8aa8b93aa2006dcf1e914d2be4e9ce04c9c8bfde` for CNTR-MODERNIZATION-005 and `f6af35672b0888f4441b2c8c27b9f6218be0ceb8` for DES-MODERNIZATION-005: the table's values after the close-out. The two contracts are still `approved`; no note of open code is left.
+5. Wrote the addenda into BUG-032, BUG-039 (item 13), BUG-051, BUG-056, BUG-061 and story U-073, and Record 106 with rulings 237 and 238.
+
+| File | Change | Layer |
+|------|--------|-------|
+| `sdlc/artifacts/design/contracts/CNTR-MODERNIZATION-004-backup-scheduler.md` | The note of open code is gone; what was shown, by which kind of evidence, what has only passed and what nobody has seen; limits (1), (3), (4), (8), (10) and (11) corrected; a new limit (13); the job is asked once whether it is cancelled | Contract |
+| `sdlc/artifacts/design/contracts/CNTR-MODERNIZATION-005-backup-broadcast.md` | The mark of open code is gone | Contract |
+| `sdlc/artifacts/design/modernization/DES-MODERNIZATION-005-workmanager-scheduler-design.md` | The row with the build's figures; "alert once" is shown by a test; the marks of open code are gone | Design |
+
+**What stays outside this record:** the product owner's open questions (the working assumptions WA-1 to WA-5; the text at a refusal; limits (1), (2), (3) and (13); a rule that counts what did not run). If one is answered otherwise, the code is amended and a correction of this record follows.
+
+---
+
+## Closure
+
+- **Root Cause Category:** A new behaviour that the product owner decided (one notification after a day of failed automatic backups), stated in the approved contracts before the code was built and corrected against the build at its close
+- **Prevention Recommendation:** A limit that names a frequency ("every few minutes") is held against the code that sets the frequency before it is approved or put to the owner. This one was written by the planner, taken by the record, passed by three review passes and put to the owner by the orchestrator before the plan's depth check worked the times through.
+- **Closed By:** Orchestrator (the first part implemented on 2026-12-26 before the plan gates; twenty-five close-out edits applied on 2026-12-26 when story U-089 closed)
+- **Date Closed:** 2026-12-26

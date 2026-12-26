@@ -141,3 +141,7 @@ Not done. Items 1, 2, 4 and 5 are choices of story U-088's design, stated or acc
 - Raised on 2026-12-26 at the close of story U-088. Severity low; not placed in a sprint.
 - The number BUG-060 is not used: a scaffold call that failed on a field's value took it.
 - Not verified by the orchestrator: every item is the security review's; items 1 to 3 run by it outside the app, 4 to 6 read, 7 reasoned.
+
+### Addendum of 2026-12-26 (from the close of story U-089)
+
+**Item 5:** story U-089 does not read the filtered text of a failed quiet backup. The text is still stored with a failed `INCOMING` or `BROADCAST_INTENT` backup, where nothing shows it. The alternative named in this record's approach, that only a `MANUAL` failure stores it, is therefore open to whoever takes the record up.

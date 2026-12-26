@@ -129,3 +129,7 @@ The mail library holds only the TLS socket of an encrypted connection, and closi
 ## Notes
 
 Raised on 2026-12-25 at the close of BUG-049 (rulings 208 (SC-2, SC-8), 209, 210, 213 (3), 216, 219). Not placed.
+
+### Addendum of 2026-12-26 (from the close of story U-089)
+
+**A backup that hangs, or that the system stops at every attempt, tells nobody, also after story U-089:** its notification counts results that say "failed", and such a run returns none, or one that is a cancellation (CNTR-MODERNIZATION-004, Error Handling, the bullet on the notification; Rule 9). A mail server, or somebody on the network path, can bring this about (story U-089, security review, S-2). So the absence of the notification is no proof that backups work. A rule that asks "has an automatic backup been complete within about a day although one was due" would report it; it is described with its cost in the plan of story U-089, section 3.8, was not built, and is put to the product owner.
