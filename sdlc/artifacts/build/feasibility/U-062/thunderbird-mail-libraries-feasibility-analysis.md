@@ -3926,3 +3926,21 @@ Recorder: Orchestrator.
 Rulings in this record: 213, 214, 215.
 
 Recorder: Orchestrator.
+
+### Record 99 — 2026-12-25 (BUG-049: Amendment A4; all three plan gates passed at the second round; rulings 216 and 217)
+
+**The plan of BUG-049, amended four times, passed its plan review, its contract verification and its depth check at the second round.** Ten tests (eight fail first, two guards), 1116 in all; sixteen failure injections and three run again; 23 Gradle runs in two sessions.
+
+**What the gates ran at the second round, outside the app:** the plan review raced the amended library again (9,500 rounds, 427,500 operations begun after an abort: none succeeded, nothing left open) and derived all twenty expected sets itself; the depth check made 23,000 further runs with a close at a random moment (plain, the JDK's TLS, Conscrypt's desktop build): no connection left open, no hang, no unexpected exception class, and every call after a close failed with the library's own exception; and it ran the planned helper around the mail library: a confirmation after 0.3, 1 and 1.9 s is recorded, one after 2.1 s or never is cut at 2.0 s, and no thread or latch is left behind.
+
+**Second copies, in the depth check's model** (cancels at random moments of a whole run; assumed delays; not the worker itself): without a grace about a third of the cancels left the server with a message the run had not recorded; with the grace of 2 s none of 400 on a fast link, 32 of 400 on a mobile-like link and 13 of 200 on a poor one, every one from a cancel in the pass of a run's first message (two logins before its upload); with a check for a cancel right before the upload as well, none.
+
+**Ruling 216 (orchestrator):** the planner ran the state that the contracts give as reasoned (without a cancel, a read that times out behind a full send buffer is followed by the library's own close on the run's thread, which waited; as before the fix); the words "run by nobody" there are corrected at the close by a further close-out edit of CR-023. No start condition: the sentence says less than is known.
+
+**Ruling 217 (orchestrator):** the build starts on the plan as it stands. The check for a cancel right before the upload is not built in this item: it goes into a bug record at the close with the depth check's figures, and the product owner is asked when it is built (story U-088 changes the same loop). Until then a "Stop" during the first message of a backup can leave that one message twice in the mail account. The device check gains a step in which a backup is stopped during its first message, because only that step can show on Android that a close ends a read. A third unchecked exception across the port (in a restore, as before the fix) gets its clause in the contract at the close.
+
+**Two sentences of the depth check's first round were wrong and are named in its second report** (that an arriving SMS cancels a running backup; its figures for one test's margins); the first had reached the owner through ruling 213 and was corrected by ruling 215.
+
+Rulings in this record: 216, 217.
+
+Recorder: Orchestrator.
