@@ -3990,3 +3990,21 @@ Recorder: Orchestrator.
 Rulings in this record: 221, 222, 223.
 
 Recorder: Orchestrator.
+
+---
+
+### Record 102 — 2026-12-26 (story U-088: the plan gates passed at the second round; Amendment A1; rulings 224 and 225)
+
+**The plan of story U-088 has passed its three gates** (plan review and contract verification at their second pass, the depth check at its first). The first round gave two FAILs on words and commands and none on the design: sentences and planned code comments that said more than the code does ("never a success" of a run; "gone through" without "in a pass that ended without another failure"), a start condition that named searches the plan did not have, and a repeat that the decision table ordered and the steps could not run. The contract verification checked 167 sentences of the three contracts against the planned code and found none untrue. The depth check ran a model of the planned loop over 218,664 attempts in every order of events, the planned filter on every code point, and the planned library files against a scripted server, and read the scheduler and WorkManager 2.9.1's class files: no order of events loses or repeats a message, and a success after a refusal arises only by the second pass that the contract names. **No gate and no author ran a test of the app.**
+
+**Ruling 224 (orchestrator):** the plan is amended in place (Amendment A1) in every place the gates name; the repeats become commands; start condition C2 checks CR-025 by five blobs; the screen tests wait three times the turn's limit; the published count of a refused run gets an assertion and an injection; two more injections for two guards. Not built in this story: a test of a second tap on "Backup" after a refused backup (for the later story on the screen), and a general error for a refusal's result without a kind. From the depth check's run of the library, outside this story and not read by the orchestrator in the code: a tagged `OK` in place of the go-ahead counts as stored although the text was never sent, and a second go-ahead sends the text twice; it goes to BUG-051's accepted limit at this story's close.
+
+**Ruling 225 (orchestrator):** where the decision table's rows D6 and D16 (or D5) answer one run differently, the repeat decides: a whole-suite run whose only failure is the test with the known timing fault is repeated once by the step's own command. The Coulds of the second round go to the story's closing note.
+
+**The build:** 47 new tests for the story and 1 for BUG-057's part (1116 becomes 1164), 36 + 1 injections and 7 run again, 50 Gradle runs in three developer sessions.
+
+**For the product owner, open and not blocking:** as in Record 101.
+
+Rulings in this record: 224, 225.
+
+Recorder: Orchestrator.
