@@ -3970,3 +3970,23 @@ Recorder: Orchestrator.
 Rulings in this record: 218, 219, 220.
 
 Recorder: Orchestrator.
+
+---
+
+### Record 101 — 2026-12-26 (story U-088 planned; CR-025 implemented before its plan gates; rulings 221 to 223)
+
+**Story U-088 is planned** (`sprint-025/U-088/plan.md`): a message the mail server refuses holds back only its own kind, the backup goes on with the other kinds, and a manual backup fails at once and shows the kind and the server's own words. The plan's code, tests and injections were compiled outside the app; **no test of the app was run for it.**
+
+**Ruling 221 (orchestrator), 2026-12-25:** the plan includes BUG-057's first criterion, a check for a cancel right before the upload, as a part of its own that can be taken out again; the product owner has been asked and has not answered. The addenda from the closes of U-085 and BUG-049 bind the plan. The story's five working assumptions stay working assumptions.
+
+**Ruling 222 (orchestrator), on the plan's scope concerns:** a sixth existing test place changes on purpose (`HungConnectionTest`, a refused manual backup that expected a retry; read by the orchestrator); `BackupCursors.java` gets an accessor for the kinds that were queried; the vendored library's exception for a refused command becomes public with a nested type for a refused upload; CNTR-MODERNIZATION-004 goes to version 8, CNTR-MODERNIZATION-007 to version 5, CNTR-MODERNIZATION-006 is amended in place; the plan's SC-5, SC-6 and SC-10 are the product owner's; the depth check reads the scheduler's two files against the plan's retry table.
+
+**Ruling 223 (orchestrator), on CR-025's scope concerns:** the change record's author found the plan's proposed sentence "such a run never returns a success" untrue of the plan's own code: after a refusal, a refused login and a renewed token, the run's second pass starts anew and can succeed. The contract says that a pass with a refusal never ends in success and names the one case; the plan is amended in that row. "Gone through" has the code's meaning: in a pass that ended without another failure. Two limits of the filter for the server's text are stated limits: an account name with characters outside ASCII, or written by the server in another form, is not taken out of the text. The record is applied with BUG-057's part.
+
+**CR-025 is implemented** (48 edits in five documents; 23 close-out edits open until the story closes). Its first review pass gave FAIL on three sentences that said more than was known (what the screen shows after a connection error in a manual backup; a gap called new that today's code has; close-out sentences beyond what their planned tests show); the second gave PASS. The author found six further such places in its own close-out texts by reading the planned tests' code.
+
+**For the product owner, open and not blocking:** BUG-057's part (recommended: build it); the working assumptions WA-1 to WA-5 of story U-088, with two consequences of WA-4 (a known refusal still gets quick retries when the system stopped an earlier start; a new trigger that replaces a waiting retry ends the quick retries early) and one of WA-5 (a manual backup that meets a connection error after a refusal tries again and then ends with the refusal's reason).
+
+Rulings in this record: 221, 222, 223.
+
+Recorder: Orchestrator.

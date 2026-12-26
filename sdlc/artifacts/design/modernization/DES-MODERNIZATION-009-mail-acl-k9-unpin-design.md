@@ -16,6 +16,7 @@ change_records:
   - CR-021
   - CR-023
   - CR-024
+  - CR-025
 type: ''
 id: DES-MODERNIZATION-009
 title: ''
@@ -147,7 +148,7 @@ sites in `BackupTask`/`RestoreTask`/`ServiceBase`, not invented:
 |----------------|-------------------------------|------------------------------|
 | `connect()` / construction | `new BackupImapStore(ctx, uri, trustAll)` via `ServiceBase.getBackupImapStore()` (`ServiceBase.java:99` method / `:104` construction) | `MailTransportConfig` (uri + TLS policy handle from DES-002), throws `MailException` |
 | `openFolder(DataType, DataTypePreferences)` | `getFolder(dataType, prefs)` (`BackupTask.java:70,135`; `RestoreTask.java:85`) | returns `BackupFolderHandle` (app-owned), throws `MailException` |
-| `appendMessages(BackupFolderHandle, ConversionResult)` | `folder.appendMessages(...)` (backup write path) | app-owned `ConversionResult` (already Preserved-Core); returns the confirmed highest message date (`long`); throws `MailException`, also when the server refuses a message, or `RequiresLoginException` (CNTR-MODERNIZATION-007 v3, Rule 6; CR-021) |
+| `appendMessages(BackupFolderHandle, ConversionResult)` | `folder.appendMessages(...)` (backup write path) | app-owned `ConversionResult` (already Preserved-Core); returns the confirmed highest message date (`long`); throws `MailException`, also when the server refuses a message (then its subtype `MessageRefusedException`: CNTR-MODERNIZATION-007 v5; CR-025; not in the code until story U-088 is done), or `RequiresLoginException` (CNTR-MODERNIZATION-007 v3, Rule 6; CR-021) |
 | `getMessages(BackupFolderHandle, max, flagged, since)` | `BackupFolder.getMessages(...)` (`BackupImapStore.java:148`) | returns an app-owned message-handle list (restore read path), throws `MailException` |
 | `fetch(BackupFolderHandle, handles, profile)` | `fetch(msgs, fp, null)` (`RestoreTask`, `BackupImapStore.java:169`) | app-owned `FetchSpec` enum, throws `MailException` |
 | `closeFolders()` | `store.closeFolders()` (`BackupTask.java:99`) | none |
@@ -183,6 +184,7 @@ from the exceptions the verified call sites currently catch and the one `State` 
 | `MessagingException` + message `"Unable to get IMAP prefix"` (`State.java:33`) | `State.getErrorMessage` | new `LocalizableException` subtype `TemporaryImapException` (maps to `R.string.status_gmail_temp_error`) | `State` selects on **type**, not text |
 | `AuthenticationFailedException` (`BackupTask.java:8`, `RestoreTask.java:13`, `ServiceBase.java`) | engine catch | `RequiresLoginException` (existing Preserved-Core type) — already in `State.isAuthException()` | `State.isAuthException()` |
 | `XOAuth2AuthenticationFailedException` (`State.java:8`, `BackupTask.java:11`) | engine catch + `State.isAuthException()` | app-owned `XOAuth2FailedException` (LocalizableException) | `State.isAuthException()` |
+| `NegativeImapResponseException.RefusedAppend` (a nested type that story U-088 adds to the vendored library: the server's final reply to a message's `APPEND` was not `OK`) | the adapter's `appendMessages`, at one place | `MessageRefusedException` (a `MailException`; carries the reply's free text, filtered for display, or none) | the backup worker's upload loop, by **type**; `State` needs no new branch (CNTR-MODERNIZATION-007 v5, Rule 6; CR-025). Not in the code until story U-088 is done |
 | generic `MessagingException` (connect/folder/append/fetch failures) | engine catches → `ERROR` | `MailException` (new LocalizableException base) | `State.getErrorMessage` falls through to `LocalizableException` branch |
 
 After translation, **`State.java:32–34` deletes its `instanceof MessagingException` +
@@ -288,7 +290,7 @@ converters in `mail.*` are a documented, bounded residual.**
 |-----------|----------------|----------------|
 | `MailTransport` (port, new) | App-owned IMAP operation contract; the engine's only door to mail | none (app types only) |
 | `K9MailTransport` (adapter; `BackupImapStore` reshaped) | k-9 `ImapStore` work; folder open/append/fetch/search; socket-factory selection; exception translation | sole owner of `com.fsck.k9.mail.store.imap.*`, `MessagingException` |
-| `MailException` + `TemporaryImapException` + `XOAuth2FailedException` (new `LocalizableException` subtypes) | App-owned error vocabulary the ACL maps k-9 throwables onto | none (extend Preserved-Core `LocalizableException`) |
+| `MailException` + `TemporaryImapException` + `XOAuth2FailedException` (new `LocalizableException` subtypes); from CNTR-MODERNIZATION-007 v5 also `MessageRefusedException`, for a message that the server refuses (CR-025; not in the code until story U-088 is done) | App-owned error vocabulary the ACL maps k-9 throwables onto | none (extend Preserved-Core `LocalizableException`) |
 | `BackupFolderHandle`, `MailMessageHandle`, `MailTransportConfig`, `FetchSpec` (new app-owned value types) | Cross the port in place of k-9 `BackupFolder`/`Message`/`FetchProfile` | none |
 | `State.java` (Preserved Core — ONE permitted edit) | Remove k-9 string-match + k-9 imports; branch on app-owned types | k-9 imports removed |
 | `ServiceBase`/`BackupTask`/`RestoreTask`/`SmsBackupService`/`SmsRestoreService` (engine, refactor) | Depend on `MailTransport`, not `BackupImapStore`; catch app-owned exceptions; `SmsRestoreService` `BinaryTempFileBody` body-staging moves behind the adapter | k-9 imports removed (all of `service.*` → 0) |

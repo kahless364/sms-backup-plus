@@ -8,6 +8,7 @@ related_stories: []
 change_records:
   - CR-018
   - CR-020
+  - CR-025
 id: CNTR-MODERNIZATION-006
 title: ''
 domain: modernization
@@ -269,7 +270,7 @@ sealed class SyncEvent {
 
 ## Versioning
 
-- **Current version:** v1 (amended in place by CR-020, 2026-12-24: the additive value `WAITING_BACKUP`)
+- **Current version:** v1 (amended in place by CR-020, 2026-12-24: the additive value `WAITING_BACKUP`; and by CR-025, 2026-12-26: what the error state of a backup that the mail server refused carries, under Error Handling; no type, field, signature or value changes; ruling 222 (4))
 - **Breaking change policy.** The following are breaking and require a new contract version
   and coordinated producer+consumer migration:
   - Changing `state` from `StateFlow<SyncState>` to a non-sticky flow (would silently drop
@@ -331,6 +332,32 @@ Both sides MUST honor these:
   a `State` with `state == ERROR` and a non-null `exception` (see `State.isError()`,
   `State.getErrorMessage()`), emitted via `emitState`. The boundary does NOT throw across
   itself; consumers render the error from the carried `State`.
+- **The error state of a refused backup (CR-025; story U-088; not in the code until that
+  story is done: until then the error state of every failed backup carries a plain
+  `MailException`).** When a backup that was started on the screen fails because the mail
+  server refused a message and nothing else failed (CNTR-MODERNIZATION-004 v8, Error
+  Handling), `MainViewModel` emits a `BackupState` with `state == ERROR` whose `exception` is
+  the app-owned `service.exception.RefusedBackupException`. It carries the refused kinds
+  (`DataType`, in the worker's order) and the server's filtered text for the first of them,
+  or null (CNTR-MODERNIZATION-007 v5, its Rule 6, "The server's reason"); its own message is
+  fixed words. Its `errorResourceId()` is the general error text, so `State.getErrorMessage()`
+  says "Error" and nothing of the server's, and every reader of the state but the status row
+  shows it as any other error. The status row makes its own sentence of the two values: the
+  kinds in brackets, by the names the app has for them (working assumption WA-1 of story
+  U-088, open to the product owner), and the server's text as an argument of that sentence,
+  as plain text; or it says that the server gave no reason. No field, constructor, method
+  signature or `SmsSyncState` value changes, and `State` is not edited. Accepted limits (story
+  U-088, stated limits 6 and 8). The state is emitted only for a backup that the screen
+  started and still observes when it ends; it lives until the next state is emitted, and no
+  longer than the process: after the process has died the screen starts at `INITIAL`, and
+  the reason is not shown again. A connection error in the same attempt decides in place of
+  the refusal (working assumption WA-5 of story U-088, open to the product owner): at
+  attempts 0 to 3 the attempt asks for a retry, no error state is emitted, and the status
+  row keeps its last progress text until the next attempt (the story's reading of
+  WorkManager and of the view model; not run). If a later attempt meets only the refusal,
+  the backup ends with this state; if it ends at the cap of INV-3 or on another failure,
+  the state is the general one. An automatic backup's refusal has no state here ("Automatic
+  backups are not shown" stands; story U-089).
 - **Back-pressure.** `emitEvent` (suspending) never drops — it suspends until buffer
   capacity frees. `tryEmitEvent` (non-suspending) returns `false` on drop; non-coroutine
   callers MUST handle `false` (e.g. log a warning, retry, or escalate) rather than ignore it.
