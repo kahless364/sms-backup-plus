@@ -8,6 +8,7 @@ related_stories: []
 change_records:
   - CR-018
   - CR-020
+  - CR-026
 id: CNTR-MODERNIZATION-005
 title: 'Public com.zegoggles.smssync.BACKUP Broadcast Trigger'
 domain: modernization
@@ -214,10 +215,18 @@ fire-and-forget implicit broadcast with no result mechanism:
 - **Backup enqueue/execution failure:** any failure of the enqueued backup (network down, auth
   expired, IMAP error) is surfaced through the app's own notification/state channels, **never back
   to the broadcast sender**. The broadcast contract guarantees *enqueue*, not *successful backup
-  completion*. (Not met today on the app's own side: nothing observes the end of a run that a
-  broadcast started, so a failure shows only in the log and in WorkManager's record;
-  CNTR-MODERNIZATION-004 v5, Known gap. Whether such a failure raises a notification is an open
-  decision, BUG-032, item 4. Noted by CR-018; nothing a sender can observe changes.)
+  completion*. (Not met on the app's own side: the screen does not observe the end of a run that
+  a broadcast started, and the worker's count takes no failure of it, so a failure shows only in
+  the log and in WorkManager's record;
+  CNTR-MODERNIZATION-004, Known gap; noted by CR-018. Such a failure raises no notification
+  (story U-089; working assumption WA-4 of that story, by ruling 196, open to the product
+  owner): the app's one notification about failed backups counts `INCOMING` and `REGULAR`
+  backups only (CNTR-MODERNIZATION-004 v9, Error Handling). A complete backup that a broadcast
+  started ends a stretch of failed automatic backups there and removes that notification (the
+  working assumptions WA-4 and WA-5 of story U-089).
+  Not in the code until story U-089 is done: until then the app has neither that count nor that
+  notification.
+  Amended in place by CR-026; nothing a sender can observe changes.)
 - **Sender-side delivery:** if the broadcast is sent without targeting the package on API 26+,
   the OS may drop it under implicit-broadcast restrictions. This is an OS behavior, not an app
   error; the documented mitigation is the package-scoped invocation above.

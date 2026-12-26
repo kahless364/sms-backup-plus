@@ -4036,3 +4036,25 @@ Recorder: Orchestrator.
 Rulings in this record: 226, 227, 228, 229.
 
 Recorder: Orchestrator.
+
+---
+
+### Record 104 — 2026-12-26 (story U-089 planned; CR-026 implemented before its plan gates; rulings 230 to 233)
+
+**Story U-089 is planned** (`sprint-025/U-089/plan.md`): one notification, "Automatic backups are failing", when automatic backups have failed for about a day, with the last complete backup for each kind of message. One place sees every result a backup attempt returns; a new class counts the stretch of failures, posts once per stretch and removes the notification when a backup is complete. 56 planned tests, 40 injections. The plan's code was compiled outside the app; **no test of the app was run for it.**
+
+**Ruling 230 (orchestrator), at the story's start:** the story's start conditions hold on what story U-088 built (read by the orchestrator: the attempt's record and the refusal's result); "an attempt with a refusal never returns success" is read as U-088 built it (true of a pass; a run can succeed when its second pass, after a renewed login, offers every kind again); "gone through" means in a pass that ended without another failure. Two questions the earlier closes raised are not decided by the plan and go to the product owner: attempts the system stops or that hang count for nothing, and a backup that cannot read the phone's messages counts as complete. The plan builds the rule as the owner decided it (PO-Y, B-5) and names both as limits.
+
+**Ruling 231 (orchestrator), on the plan's scope concerns:** the place asks WorkManager's result one thing only, whether it is a retry; a result returned while the run's job is cancelled counts for nothing, a success too; 56 tests in place of the story's estimate of about 30, because one case has one test; the orchestrator runs lint once after the build, because an approved requirement asks for a clean report on the notification permission and the gate runs no lint. Three points are the product owner's: the text at a refusal (kinds that went through show the time of the attempt that posts), a day of failures of which no attempt gives up is not reported, and the rule that counts starts instead of failures.
+
+**Ruling 232 (orchestrator), on CR-026's scope concerns:** the change record's author found one planned test wrong as written (it expects the notification of 24 hours where its helper produces that of 25); read and confirmed by the orchestrator; the plan is amended before the build, and its author reads every expected value again. A limit the author reasoned (the switch-off forgets the stretch by a deferred write, so a process that ends at once keeps it) stays in the contract as reasoned until the plan's author confirms or corrects it.
+
+**Ruling 233 (orchestrator):** a clause on a failed write of the note "posted", added in the record's second round, is struck: the reviewer read the platform's settings store and found it untrue for a process that lives on.
+
+**CR-026 is implemented** (23 edits in three documents: CNTR-MODERNIZATION-004 version 9, CNTR-MODERNIZATION-005 and DES-MODERNIZATION-005 in place; 9 close-out edits open until the story closes).
+
+**For the product owner, open and not blocking:** the working assumptions WA-1 to WA-5 of story U-089 (the text; nothing is shown while notifications are not allowed; the setting "Notifications" does not control it; a failed backup that another app started raises none; a complete manual backup ends the count), and the five points above.
+
+Rulings in this record: 230, 231, 232, 233.
+
+Recorder: Orchestrator.
