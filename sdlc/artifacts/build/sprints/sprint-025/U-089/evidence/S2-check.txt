@@ -1,0 +1,38 @@
+b0105ea6dc05be80f658d7e403f6844f26378774
+ M app/src/main/java/com/zegoggles/smssync/App.java
+ M app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
+ M app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ M app/src/main/res/values/strings.xml
+?? app/src/main/java/com/zegoggles/smssync/service/BackupFailureNotice.kt
+?? app/src/test/java/com/zegoggles/smssync/FailureNoticeSwitchOffTest.kt
+?? app/src/test/java/com/zegoggles/smssync/service/BackupFailureCountTest.kt
+?? app/src/test/java/com/zegoggles/smssync/service/BackupFailureNotificationTest.kt
+?? app/src/test/java/com/zegoggles/smssync/service/BackupFailureTestBench.kt
+ef85fc3dedbd639e7f1112ac4ba5ce7e90a4d7d0
+ok  b63726d1a278ece57c3c438da2991af6710f1b25 app/src/main/java/com/zegoggles/smssync/App.java
+ok  7fbc64748e374eef80eb2890d52c4824c7fe030c app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
+ok  47588ad7044ac4837a16a66f07b43149abc208cc app/src/main/java/com/zegoggles/smssync/service/BackupFailureNotice.kt
+ok  1e210b04a27696862efbe773d723b06958df57c2 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  47267121b79bb3bde3b5d9358e25ae0b2e77ae01 app/src/main/res/values/strings.xml
+ok  d894fce764a4b78f09c42f63088031d609adc888 app/src/test/java/com/zegoggles/smssync/FailureNoticeSwitchOffTest.kt
+ok  1e3382c8aa08c1ef656080b822d4fdfcd1434c4f app/src/test/java/com/zegoggles/smssync/service/BackupFailureCountTest.kt
+ok  7b6a3c6d57eb992be1f7b2b78080c5ee4219c2f4 app/src/test/java/com/zegoggles/smssync/service/BackupFailureNotificationTest.kt
+ok  ee1db3dde2885373d3139e5be732c7122dd63132 app/src/test/java/com/zegoggles/smssync/service/BackupFailureTestBench.kt
+state-exit=0
+M-1 RESULT run=M-1 cases=56 expected-failures=10 matches
+M-2 RESULT run=M-2 cases=56 expected-failures=1 matches
+M-3 RESULT run=M-3 cases=56 expected-failures=31 matches
+M-4 RESULT run=M-4 cases=56 expected-failures=2 matches
+M-5 RESULT run=M-5 cases=56 expected-failures=2 matches
+M-6 RESULT run=M-6 cases=56 expected-failures=6 matches
+M-7 RESULT run=M-7 cases=56 expected-failures=5 matches
+M-8 RESULT run=M-8 cases=56 expected-failures=1 matches
+M-9 RESULT run=M-9 cases=56 expected-failures=1 matches
+M-10 RESULT run=M-10 cases=56 expected-failures=2 matches
+M-11 RESULT run=M-11 cases=56 expected-failures=5 matches
+M-12 RESULT run=M-12 cases=56 expected-failures=1 matches
+M-13 RESULT run=M-13 cases=56 expected-failures=2 matches
+Picked up JAVA_TOOL_OPTIONS:  -Djava.nio.channels.spi.SelectorProvider=sun.nio.ch.WindowsSelectorProvider -Djdk.net.unixdomain.tmpdir=/nonexistent
+No Gradle daemons are running.
+
+Only Daemons for the current Gradle version are displayed. For more on this, please refer to https://docs.gradle.org/9.9.2/userguide/gradle_daemon.html#sec:status in the Gradle documentation.

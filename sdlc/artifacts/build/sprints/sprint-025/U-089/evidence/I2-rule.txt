@@ -1,0 +1,186 @@
+ok  fdad0ea2dabab19d5a464815c9ece6dad90110ef app/src/main/java/com/zegoggles/smssync/App.java
+ok  26519c3050526588cd32bc4847646e493d360591 app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
+ok  3f6ee1d21d4791a2cd6acd1a0f3a62221f6bf1a7 app/src/main/java/com/zegoggles/smssync/service/BackupFailureNotice.kt
+ok  7e83e72dcd6bd0ab0d623d1c0ae54852ff200cf8 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  47267121b79bb3bde3b5d9358e25ae0b2e77ae01 app/src/main/res/values/strings.xml
+ok  d894fce764a4b78f09c42f63088031d609adc888 app/src/test/java/com/zegoggles/smssync/FailureNoticeSwitchOffTest.kt
+ok  1e3382c8aa08c1ef656080b822d4fdfcd1434c4f app/src/test/java/com/zegoggles/smssync/service/BackupFailureCountTest.kt
+ok  7b6a3c6d57eb992be1f7b2b78080c5ee4219c2f4 app/src/test/java/com/zegoggles/smssync/service/BackupFailureNotificationTest.kt
+ok  ee1db3dde2885373d3139e5be732c7122dd63132 app/src/test/java/com/zegoggles/smssync/service/BackupFailureTestBench.kt
+ok  b63726d1a278ece57c3c438da2991af6710f1b25 app/src/main/java/com/zegoggles/smssync/App.java
+ok  7fbc64748e374eef80eb2890d52c4824c7fe030c app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
+ok  bb50f2c08d7de8c837f7a17f82c1d6e73135d6af app/src/main/java/com/zegoggles/smssync/service/BackupFailureNotice.kt
+ok  1e210b04a27696862efbe773d723b06958df57c2 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  47267121b79bb3bde3b5d9358e25ae0b2e77ae01 app/src/main/res/values/strings.xml
+ok  d894fce764a4b78f09c42f63088031d609adc888 app/src/test/java/com/zegoggles/smssync/FailureNoticeSwitchOffTest.kt
+ok  1e3382c8aa08c1ef656080b822d4fdfcd1434c4f app/src/test/java/com/zegoggles/smssync/service/BackupFailureCountTest.kt
+ok  7b6a3c6d57eb992be1f7b2b78080c5ee4219c2f4 app/src/test/java/com/zegoggles/smssync/service/BackupFailureNotificationTest.kt
+ok  ee1db3dde2885373d3139e5be732c7122dd63132 app/src/test/java/com/zegoggles/smssync/service/BackupFailureTestBench.kt
+rule-exit=0
+4	0	app/src/main/java/com/zegoggles/smssync/App.java
+90	0	app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
+31	7	app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+4	0	app/src/main/res/values/strings.xml
+BUILD FAILED in 1m 13s
+exit=1
+refusal=none
+lock=none
+files=3 tests=56 failures=17 errors=0 skipped=0
+  com.zegoggles.smssync.FailureNoticeSwitchOffTest tests=2 failures=0 errors=0 skipped=0 7.657 s
+  com.zegoggles.smssync.service.BackupFailureCountTest tests=36 failures=0 errors=0 skipped=0 15.269 s
+  com.zegoggles.smssync.service.BackupFailureNotificationTest tests=18 failures=17 errors=0 skipped=0 18.053 s
+ok  passed 7.535 s failureAfterTheSwitchOff_isNotCounted_andTheCountStartsAtTheNextFailure
+ok  passed 0.461 s atExactlyADay_theNotificationIsShown
+ok  passed 0.333 s connectionError_counts
+ok  passed 0.269 s successReturnedByACancelledAttempt_endsNoStretch
+ok  passed 0.137 s failureReturnedByACancelledAttempt_isNotCounted
+ok  passed 0.204 s incomingAndRegular_shareOneStretch
+ok  passed 0.238 s underADay_nothingIsShown
+ok  passed 0.195 s reset_forgetsTheStretch_andLeavesTheNotification
+ok  passed 0.164 s failureWhileAutoBackupIsOff_isNotCounted
+ok  passed 0.222 s partlySuccessfulAttempt_doesNotStartTheDayAnew
+ok  passed 0.177 s furtherFailures_doNotPostAgain
+ok  passed 0.156 s runThatEndsBecauseAutoBackupIsOff_doesNotEndTheStretch
+ok  passed 0.151 s timeInTheFuture_keepsTheNoteOfThePostedNotification
+ok  passed 0.118 s cancelledAttempt_isNotCounted
+ok  passed 0.139 s refusedLogin_counts
+ok  passed 0.166 s broadcastFailure_isNotCounted
+ok  passed 0.18 s newRefusal_counts
+ok  passed 0.207 s completeIncomingBackup_endsTheStretch_andRemovesTheNotification
+ok  passed 0.133 s unexpectedException_counts
+ok  passed 0.226 s completeRegularBackup_endsTheStretch_andRemovesTheNotification
+ok  passed 0.207 s completeBackupInBetween_startsTheDayAnew
+ok  passed 0.18 s completeBroadcastBackup_endsTheStretch_andRemovesTheNotification
+ok  passed 0.132 s firstFailureDaysAfterTheLastCompleteBackup_showsNothing
+ok  passed 0.16 s skip_doesNotEndTheStretch
+ok  passed 0.113 s missingPermission_counts
+ok  passed 0.177 s timeInTheFuture_becomesTheCurrentTime
+ok  passed 0.218 s retryAfterADay_showsNothing
+ok  passed 0.265 s afterACompleteBackup_aSecondDayOfFailuresIsShownAgain
+ok  passed 0.169 s afterASwipe_itDoesNotComeBack
+ok  passed 0.087 s failedSkip_isNotCounted
+ok  passed 0.223 s completeManualBackup_endsTheStretch_andRemovesTheNotification
+ok  passed 0.186 s afterMoreThanADay_theNotificationIsShown
+ok  passed 0.098 s manualFailure_isNotCounted
+ok  passed 0.112 s refusedManualBackup_isNotCounted
+ok  passed 0.114 s knownRefusal_counts
+ok  passed 0.157 s firstFailureIsWrittenAtOnce_andASecondWorkerPostsFromIt
+class BackupFailureCountTest time 15.269 s
+ok  failed 8.046 s text_namesEachKindThatIsSwitchedOn_withItsTime
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: title and text after a day of failures, with three kinds switched on
+      expected: Automatic backups are failing | Last complete backup: SMS <T-2h>, MMS <T+25h>, Call log <T+25h>. Open the app and tap Backup to try it.
+      but was : Automatic backups are failing | null
+      title and text after a day of failures, with three kinds switched on
+      expected: Automatic backups are failing | Last complete backup: SMS <T-2h>, MMS <T+25h>, Call log <T+25h>. Open the app and tap Backup to try it.
+      but was : Automatic backups are failing | null
+ok  failed 0.339 s notification_hasAnIdOfItsOwn_theAppsChannel_andIsNotOngoing
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: id, channel and kind of the notification
+      expected: ids=[3] channel=sms_backup_plus ongoing=false alertsOnce=true
+      but was : ids=[3] channel=sms_backup_plus ongoing=false alertsOnce=false
+      id, channel and kind of the notification
+      expected: ids=[3] channel=sms_backup_plus ongoing=false alertsOnce=true
+      but was : ids=[3] channel=sms_backup_plus ongoing=false alertsOnce=false
+ok  failed 0.226 s notificationsSwitchedOff_nothingIsPosted_andTheStretchStaysOpen
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: end, notification, stretch and warnings while the app's notifications are switched off
+      expected: failure(message_refused) shown=none since=T+0h told=false warnings=1
+      but was : failure(message_refused) shown=Automatic backups are failing @T+25h since=T+0h told=true warnings=0
+      end, notification, stretch and warnings while the app's notifications are switched off
+      expected: failure(message_refused) shown=none since=T+0h told=false warnings=1
+      but was : failure(message_refused) shown=Automatic backups are failing @T+25h since=T+0h told=true warnings=0
+ok  failed 0.257 s refusedKind_keepsItsOlderTime
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: times of the kinds after a backup at T+2h whose SMS was refused
+      expected: SMS=T+0h MMS=T+2h CALLLOG=T+2h
+      but was : SMS=none MMS=none CALLLOG=none
+      times of the kinds after a backup at T+2h whose SMS was refused
+      expected: SMS=T+0h MMS=T+2h CALLLOG=T+2h
+      but was : SMS=none MMS=none CALLLOG=none
+ok  failed 0.194 s text_saysNotKnown_forAKindWithoutATime
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: title and text after a day of failures on a phone that never had a complete backup
+      expected: Automatic backups are failing | Last complete backup: SMS not known. Open the app and tap Backup to try it.
+      but was : Automatic backups are failing | null
+      title and text after a day of failures on a phone that never had a complete backup
+      expected: Automatic backups are failing | Last complete backup: SMS not known. Open the app and tap Backup to try it.
+      but was : Automatic backups are failing | null
+ok  failed 0.166 s completeBackup_datesEachKindItWentThrough_andResetForgetsTheTimes
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: times of the kinds after a complete backup at T
+      expected: SMS=T+0h MMS=T+0h CALLLOG=none
+      but was : SMS=none MMS=none CALLLOG=none
+      times of the kinds after a complete backup at T
+      expected: SMS=T+0h MMS=T+0h CALLLOG=none
+      but was : SMS=none MMS=none CALLLOG=none
+ok  failed 0.193 s onceNotificationsAreAllowed_theNextAttemptThatGivesUpPosts
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: what is shown at T+27h, after the owner allowed notifications
+      expected: Automatic backups are failing @T+27h
+      but was : Automatic backups are failing @T+25h
+      what is shown at T+27h, after the owner allowed notifications
+      expected: Automatic backups are failing @T+27h
+      but was : Automatic backups are failing @T+25h
+ok  failed 0.189 s attemptThatWillBeRetried_datesNoKind
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: times of the kinds after an attempt at T+2h that will be retried
+      expected: SMS=T+0h MMS=T+0h CALLLOG=T+0h
+      but was : SMS=none MMS=none CALLLOG=none
+      times of the kinds after an attempt at T+2h that will be retried
+      expected: SMS=T+0h MMS=T+0h CALLLOG=T+0h
+      but was : SMS=none MMS=none CALLLOG=none
+ok  failed 0.188 s blockedChannel_countsAsNotAllowed
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: end, notification, stretch and warnings while the app's channel is blocked
+      expected: failure(message_refused) shown=none since=T+0h told=false warnings=1
+      but was : failure(message_refused) shown=Automatic backups are failing @T+25h since=T+0h told=true warnings=0
+      end, notification, stretch and warnings while the app's channel is blocked
+      expected: failure(message_refused) shown=none since=T+0h told=false warnings=1
+      but was : failure(message_refused) shown=Automatic backups are failing @T+25h since=T+0h told=true warnings=0
+ok  passed 0.159 s notification_holdsNothingOfTheServer_theMessages_orTheAccount
+ok  failed 0.178 s text_leavesOutAKindThatIsSwitchedOff
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: title and text after a day of failures, the MMS switched off after their last backup
+      expected: Automatic backups are failing | Last complete backup: SMS <T-2h>. Open the app and tap Backup to try it.
+      but was : Automatic backups are failing | null
+      title and text after a day of failures, the MMS switched off after their last backup
+      expected: Automatic backups are failing | Last complete backup: SMS <T-2h>. Open the app and tap Backup to try it.
+      but was : Automatic backups are failing | null
+ok  failed 0.371 s otherErrorWhilePosting_staysInTheWorker_andTheStretchStaysOpen
+      java.lang.IllegalStateException: posting fails in this test
+      java.lang.IllegalStateException: posting fails in this test
+ok  failed 0.197 s postThatThePlatformRefuses_staysInTheWorker_andTheStretchStaysOpen
+      java.lang.SecurityException: posting is refused in this test
+      java.lang.SecurityException: posting is refused in this test
+ok  failed 0.213 s kindTheLimitLeftOut_keepsItsOlderTime
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: times of the kinds after a complete backup at T+2h that queried the SMS only
+      expected: SMS=T+2h MMS=T+0h CALLLOG=T+0h
+      but was : SMS=none MMS=none CALLLOG=none
+      times of the kinds after a complete backup at T+2h that queried the SMS only
+      expected: SMS=T+2h MMS=T+0h CALLLOG=T+0h
+      but was : SMS=none MMS=none CALLLOG=none
+ok  failed 0.164 s lockedScreen_getsTheTitleAlone
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: what a lock screen that hides private content is given
+      expected: visibility=private in its place=Automatic backups are failing | null
+      but was : visibility=private in its place=none
+      what a lock screen that hides private content is given
+      expected: visibility=private in its place=Automatic backups are failing | null
+      but was : visibility=private in its place=none
+ok  failed 0.165 s text_withNoKindSwitchedOn_saysOnlyWhatToDo
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: title and text after a day of failures with no kind switched on
+      expected: Automatic backups are failing | Open the app and tap Backup to try it.
+      but was : Automatic backups are failing | null
+      title and text after a day of failures with no kind switched on
+      expected: Automatic backups are failing | Open the app and tap Backup to try it.
+      but was : Automatic backups are failing | null
+ok  failed 0.157 s tap_opensTheMainScreen_andRemovesTheNotification
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: what a tap on the notification opens
+      expected: activity=com.zegoggles.smssync.activity.MainActivity immutable=true action=null extras=null
+      but was : nothing
+      what a tap on the notification opens
+      expected: activity=com.zegoggles.smssync.activity.MainActivity immutable=true action=null extras=null
+      but was : nothing
+ok  failed 5.288 s atApi35_onceNotificationsAreAllowed_theNextAttemptThatGivesUpPosts
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: what is shown at T+27h at API 35, after the owner allowed notifications
+      expected: Automatic backups are failing @T+27h
+      but was : Automatic backups are failing @T+25h
+      what is shown at T+27h at API 35, after the owner allowed notifications
+      expected: Automatic backups are failing @T+27h
+      but was : Automatic backups are failing @T+25h
+class BackupFailureNotificationTest time 18.053 s
+ok  passed 6.342 s settingsEvent_autoBackupOn_keepsTheStretch
+ok  passed 0.123 s settingsEvent_autoBackupOff_forgetsTheStretch_andRemovesTheNotification
+class FailureNoticeSwitchOffTest time 7.657 s
+RESULT run=RULE cases=56 expected-failures=17 matches
+judge-exit=0

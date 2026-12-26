@@ -1,0 +1,36 @@
+b0105ea6dc05be80f658d7e403f6844f26378774
+porcelain-end
+ancestor-exit=0
+ancestor-exit=0
+changed-since-code
+record: CR-026-one-notification-after-a-day-of-failed-automatic-backups-before-u-089.md
+status: implemented
+3ebbbe87cafa8e77a39791df51ad9e6704ec4a10 CNTR-MODERNIZATION-004-backup-scheduler.md
+dc4d4fa2523c845a35796371f35194f6cc1dbbf8 CNTR-MODERNIZATION-005-backup-broadcast.md
+dfd37397d623a971606eebab1f3b1b4af6a6277b DES-MODERNIZATION-005-workmanager-scheduler-design.md
+a89a49cf01f87fb73da5d52de94f03f7be423a2c CNTR-MODERNIZATION-006-sync-state-repository.md
+1
+documents-end
+ef85fc3dedbd639e7f1112ac4ba5ce7e90a4d7d0
+ok  fdad0ea2dabab19d5a464815c9ece6dad90110ef app/src/main/java/com/zegoggles/smssync/App.java
+ok  db5f8ed66aee8e486521a228c34d13d9b94930ad app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
+ok  absent app/src/main/java/com/zegoggles/smssync/service/BackupFailureNotice.kt
+ok  7837821def851295e4c10972c40d89da44d0256f app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  958f55f33199976a8fd80dec4aee18af0599c516 app/src/main/res/values/strings.xml
+ok  absent app/src/test/java/com/zegoggles/smssync/FailureNoticeSwitchOffTest.kt
+ok  absent app/src/test/java/com/zegoggles/smssync/service/BackupFailureCountTest.kt
+ok  absent app/src/test/java/com/zegoggles/smssync/service/BackupFailureNotificationTest.kt
+ok  absent app/src/test/java/com/zegoggles/smssync/service/BackupFailureTestBench.kt
+state-exit=0
+U-088 status: done
+U-085 status: done
+BUG-049 status: done
+U-083 status: done
+U-086 status: done
+133:    // WorkManagerScheduler (work-runtime-ktx:2.9.1 below) is now the sole scheduler.
+155:    implementation 'androidx.work:work-runtime-ktx:2.9.1'
+1164
+Picked up JAVA_TOOL_OPTIONS:  -Djava.nio.channels.spi.SelectorProvider=sun.nio.ch.WindowsSelectorProvider -Djdk.net.unixdomain.tmpdir=/nonexistent
+No Gradle daemons are running.
+
+Only Daemons for the current Gradle version are displayed. For more on this, please refer to https://docs.gradle.org/9.9.2/userguide/gradle_daemon.html#sec:status in the Gradle documentation.

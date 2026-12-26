@@ -1,0 +1,293 @@
+ok  b63726d1a278ece57c3c438da2991af6710f1b25 app/src/main/java/com/zegoggles/smssync/App.java
+ok  7fbc64748e374eef80eb2890d52c4824c7fe030c app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
+ok  47588ad7044ac4837a16a66f07b43149abc208cc app/src/main/java/com/zegoggles/smssync/service/BackupFailureNotice.kt
+ok  1e210b04a27696862efbe773d723b06958df57c2 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  47267121b79bb3bde3b5d9358e25ae0b2e77ae01 app/src/main/res/values/strings.xml
+ok  d894fce764a4b78f09c42f63088031d609adc888 app/src/test/java/com/zegoggles/smssync/FailureNoticeSwitchOffTest.kt
+ok  1e3382c8aa08c1ef656080b822d4fdfcd1434c4f app/src/test/java/com/zegoggles/smssync/service/BackupFailureCountTest.kt
+ok  7b6a3c6d57eb992be1f7b2b78080c5ee4219c2f4 app/src/test/java/com/zegoggles/smssync/service/BackupFailureNotificationTest.kt
+ok  ee1db3dde2885373d3139e5be732c7122dd63132 app/src/test/java/com/zegoggles/smssync/service/BackupFailureTestBench.kt
+ok  b63726d1a278ece57c3c438da2991af6710f1b25 end-App.java
+ok  7fbc64748e374eef80eb2890d52c4824c7fe030c end-DataTypePreferences.java
+ok  47588ad7044ac4837a16a66f07b43149abc208cc end-BackupFailureNotice.kt
+ok  1e210b04a27696862efbe773d723b06958df57c2 end-BackupWorker.kt
+ok  b63726d1a278ece57c3c438da2991af6710f1b25 app/src/main/java/com/zegoggles/smssync/App.java
+ok  7fbc64748e374eef80eb2890d52c4824c7fe030c app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
+ok  2eef84b4d9ea498a80776bc38d575740ccbc0424 app/src/main/java/com/zegoggles/smssync/service/BackupFailureNotice.kt
+ok  1e210b04a27696862efbe773d723b06958df57c2 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  47267121b79bb3bde3b5d9358e25ae0b2e77ae01 app/src/main/res/values/strings.xml
+ok  d894fce764a4b78f09c42f63088031d609adc888 app/src/test/java/com/zegoggles/smssync/FailureNoticeSwitchOffTest.kt
+ok  1e3382c8aa08c1ef656080b822d4fdfcd1434c4f app/src/test/java/com/zegoggles/smssync/service/BackupFailureCountTest.kt
+ok  7b6a3c6d57eb992be1f7b2b78080c5ee4219c2f4 app/src/test/java/com/zegoggles/smssync/service/BackupFailureNotificationTest.kt
+ok  ee1db3dde2885373d3139e5be732c7122dd63132 app/src/test/java/com/zegoggles/smssync/service/BackupFailureTestBench.kt
+APPLIED M-3
+ok  b63726d1a278ece57c3c438da2991af6710f1b25 end-App.java
+ok  7fbc64748e374eef80eb2890d52c4824c7fe030c end-DataTypePreferences.java
+ok  47588ad7044ac4837a16a66f07b43149abc208cc end-BackupFailureNotice.kt
+ok  1e210b04a27696862efbe773d723b06958df57c2 end-BackupWorker.kt
+ok  b63726d1a278ece57c3c438da2991af6710f1b25 app/src/main/java/com/zegoggles/smssync/App.java
+ok  7fbc64748e374eef80eb2890d52c4824c7fe030c app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
+ok  47588ad7044ac4837a16a66f07b43149abc208cc app/src/main/java/com/zegoggles/smssync/service/BackupFailureNotice.kt
+ok  1e210b04a27696862efbe773d723b06958df57c2 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  47267121b79bb3bde3b5d9358e25ae0b2e77ae01 app/src/main/res/values/strings.xml
+ok  d894fce764a4b78f09c42f63088031d609adc888 app/src/test/java/com/zegoggles/smssync/FailureNoticeSwitchOffTest.kt
+ok  1e3382c8aa08c1ef656080b822d4fdfcd1434c4f app/src/test/java/com/zegoggles/smssync/service/BackupFailureCountTest.kt
+ok  7b6a3c6d57eb992be1f7b2b78080c5ee4219c2f4 app/src/test/java/com/zegoggles/smssync/service/BackupFailureNotificationTest.kt
+ok  ee1db3dde2885373d3139e5be732c7122dd63132 app/src/test/java/com/zegoggles/smssync/service/BackupFailureTestBench.kt
+RESTORED
+restore-exit=0
+BUILD FAILED in 42s
+exit=1
+refusal=none
+lock=none
+files=3 tests=56 failures=31 errors=0 skipped=0
+  com.zegoggles.smssync.FailureNoticeSwitchOffTest tests=2 failures=0 errors=0 skipped=0 7.047 s
+  com.zegoggles.smssync.service.BackupFailureCountTest tests=36 failures=17 errors=0 skipped=0 14.512 s
+  com.zegoggles.smssync.service.BackupFailureNotificationTest tests=18 failures=14 errors=0 skipped=0 17.015 s
+ok  passed 7.229 s failureAfterTheSwitchOff_isNotCounted_andTheCountStartsAtTheNextFailure
+ok  failed 0.477 s atExactlyADay_theNotificationIsShown
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: what is shown when a backup gives up exactly a day after the first failure
+      expected: Automatic backups are failing @T+24h
+      but was : none
+      what is shown when a backup gives up exactly a day after the first failure
+      expected: Automatic backups are failing @T+24h
+      but was : none
+ok  passed 0.191 s connectionError_counts
+ok  failed 0.228 s successReturnedByACancelledAttempt_endsNoStretch
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: what is shown after a day of failures
+      value of: shown()
+      expected: Automatic backups are failing @T+25h
+      but was : none
+      what is shown after a day of failures
+      value of: shown()
+ok  passed 0.136 s failureReturnedByACancelledAttempt_isNotCounted
+ok  failed 0.162 s incomingAndRegular_shareOneStretch
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: what is shown when REGULAR gives up 25 hours after INCOMING failed
+      expected: Automatic backups are failing @T+25h
+      but was : none
+      what is shown when REGULAR gives up 25 hours after INCOMING failed
+      expected: Automatic backups are failing @T+25h
+      but was : none
+ok  passed 0.436 s underADay_nothingIsShown
+ok  failed 0.197 s reset_forgetsTheStretch_andLeavesTheNotification
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: what is shown after a day of failures
+      value of: shown()
+      expected: Automatic backups are failing @T+25h
+      but was : none
+      what is shown after a day of failures
+      value of: shown()
+ok  passed 0.145 s failureWhileAutoBackupIsOff_isNotCounted
+ok  failed 0.25 s partlySuccessfulAttempt_doesNotStartTheDayAnew
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: what is shown at T+25h, after a partly successful attempt at T+20h
+      expected: Automatic backups are failing @T+25h
+      but was : none
+      what is shown at T+25h, after a partly successful attempt at T+20h
+      expected: Automatic backups are failing @T+25h
+      but was : none
+ok  failed 0.153 s furtherFailures_doNotPostAgain
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: what is shown after a day of failures
+      value of: shown()
+      expected: Automatic backups are failing @T+25h
+      but was : none
+      what is shown after a day of failures
+      value of: shown()
+ok  failed 0.147 s runThatEndsBecauseAutoBackupIsOff_doesNotEndTheStretch
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: what is shown after a day of failures
+      value of: shown()
+      expected: Automatic backups are failing @T+25h
+      but was : none
+      what is shown after a day of failures
+      value of: shown()
+ok  failed 0.175 s timeInTheFuture_keepsTheNoteOfThePostedNotification
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: what is shown after a day of failures
+      value of: shown()
+      expected: Automatic backups are failing @T+25h
+      but was : none
+      what is shown after a day of failures
+      value of: shown()
+ok  passed 0.147 s cancelledAttempt_isNotCounted
+ok  passed 0.138 s refusedLogin_counts
+ok  passed 0.135 s broadcastFailure_isNotCounted
+ok  passed 0.129 s newRefusal_counts
+ok  failed 0.165 s completeIncomingBackup_endsTheStretch_andRemovesTheNotification
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: what is shown after a day of failures
+      value of: shown()
+      expected: Automatic backups are failing @T+25h
+      but was : none
+      what is shown after a day of failures
+      value of: shown()
+ok  passed 0.137 s unexpectedException_counts
+ok  failed 0.175 s completeRegularBackup_endsTheStretch_andRemovesTheNotification
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: what is shown after a day of failures
+      value of: shown()
+      expected: Automatic backups are failing @T+25h
+      but was : none
+      what is shown after a day of failures
+      value of: shown()
+ok  passed 0.227 s completeBackupInBetween_startsTheDayAnew
+ok  failed 0.132 s completeBroadcastBackup_endsTheStretch_andRemovesTheNotification
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: what is shown after a day of failures
+      value of: shown()
+      expected: Automatic backups are failing @T+25h
+      but was : none
+      what is shown after a day of failures
+      value of: shown()
+ok  passed 0.144 s firstFailureDaysAfterTheLastCompleteBackup_showsNothing
+ok  failed 0.167 s skip_doesNotEndTheStretch
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: what is shown after a day of failures
+      value of: shown()
+      expected: Automatic backups are failing @T+25h
+      but was : none
+      what is shown after a day of failures
+      value of: shown()
+ok  passed 0.168 s missingPermission_counts
+ok  passed 0.181 s timeInTheFuture_becomesTheCurrentTime
+ok  passed 0.217 s retryAfterADay_showsNothing
+ok  failed 0.146 s afterACompleteBackup_aSecondDayOfFailuresIsShownAgain
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: what is shown after a day of failures
+      value of: shown()
+      expected: Automatic backups are failing @T+25h
+      but was : none
+      what is shown after a day of failures
+      value of: shown()
+ok  failed 0.135 s afterASwipe_itDoesNotComeBack
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: what is shown after a day of failures
+      value of: shown()
+      expected: Automatic backups are failing @T+25h
+      but was : none
+      what is shown after a day of failures
+      value of: shown()
+ok  passed 0.139 s failedSkip_isNotCounted
+ok  failed 0.146 s completeManualBackup_endsTheStretch_andRemovesTheNotification
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: what is shown after a day of failures
+      value of: shown()
+      expected: Automatic backups are failing @T+25h
+      but was : none
+      what is shown after a day of failures
+      value of: shown()
+ok  failed 0.156 s afterMoreThanADay_theNotificationIsShown
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: what is shown when a backup gives up 26 hours after the first failure
+      expected: Automatic backups are failing @T+26h
+      but was : none
+      what is shown when a backup gives up 26 hours after the first failure
+      expected: Automatic backups are failing @T+26h
+      but was : none
+ok  passed 0.086 s manualFailure_isNotCounted
+ok  passed 0.106 s refusedManualBackup_isNotCounted
+ok  passed 0.113 s knownRefusal_counts
+ok  failed 0.14 s firstFailureIsWrittenAtOnce_andASecondWorkerPostsFromIt
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: what is shown when a second worker gives up 25 hours later
+      expected: Automatic backups are failing @T+25h
+      but was : none
+      what is shown when a second worker gives up 25 hours later
+      expected: Automatic backups are failing @T+25h
+      but was : none
+class BackupFailureCountTest time 14.512 s
+ok  failed 7.515 s text_namesEachKindThatIsSwitchedOn_withItsTime
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: title and text after a day of failures, with three kinds switched on
+      expected: Automatic backups are failing | Last complete backup: SMS <T-2h>, MMS <T+25h>, Call log <T+25h>. Open the app and tap Backup to try it.
+      but was : none
+      title and text after a day of failures, with three kinds switched on
+      expected: Automatic backups are failing | Last complete backup: SMS <T-2h>, MMS <T+25h>, Call log <T+25h>. Open the app and tap Backup to try it.
+      but was : none
+ok  failed 0.275 s notification_hasAnIdOfItsOwn_theAppsChannel_andIsNotOngoing
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: what is shown after a day of failures
+      value of: shown()
+      expected: Automatic backups are failing @T+25h
+      but was : none
+      what is shown after a day of failures
+      value of: shown()
+ok  failed 0.233 s notificationsSwitchedOff_nothingIsPosted_andTheStretchStaysOpen
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: end, notification, stretch and warnings while the app's notifications are switched off
+      expected: failure(message_refused) shown=none since=T+0h told=false warnings=1
+      but was : failure(message_refused) shown=none since=T+25h told=false warnings=0
+      end, notification, stretch and warnings while the app's notifications are switched off
+      expected: failure(message_refused) shown=none since=T+0h told=false warnings=1
+      but was : failure(message_refused) shown=none since=T+25h told=false warnings=0
+ok  passed 0.28 s refusedKind_keepsItsOlderTime
+ok  failed 0.178 s text_saysNotKnown_forAKindWithoutATime
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: title and text after a day of failures on a phone that never had a complete backup
+      expected: Automatic backups are failing | Last complete backup: SMS not known. Open the app and tap Backup to try it.
+      but was : none
+      title and text after a day of failures on a phone that never had a complete backup
+      expected: Automatic backups are failing | Last complete backup: SMS not known. Open the app and tap Backup to try it.
+      but was : none
+ok  passed 0.191 s completeBackup_datesEachKindItWentThrough_andResetForgetsTheTimes
+ok  failed 0.185 s onceNotificationsAreAllowed_theNextAttemptThatGivesUpPosts
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: what is shown at T+27h, after the owner allowed notifications
+      expected: Automatic backups are failing @T+27h
+      but was : none
+      what is shown at T+27h, after the owner allowed notifications
+      expected: Automatic backups are failing @T+27h
+      but was : none
+ok  passed 0.24 s attemptThatWillBeRetried_datesNoKind
+ok  failed 0.175 s blockedChannel_countsAsNotAllowed
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: end, notification, stretch and warnings while the app's channel is blocked
+      expected: failure(message_refused) shown=none since=T+0h told=false warnings=1
+      but was : failure(message_refused) shown=none since=T+25h told=false warnings=0
+      end, notification, stretch and warnings while the app's channel is blocked
+      expected: failure(message_refused) shown=none since=T+0h told=false warnings=1
+      but was : failure(message_refused) shown=none since=T+25h told=false warnings=0
+ok  failed 0.165 s notification_holdsNothingOfTheServer_theMessages_orTheAccount
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: what is shown after a day of failures
+      value of: shown()
+      expected: Automatic backups are failing @T+25h
+      but was : none
+      what is shown after a day of failures
+      value of: shown()
+ok  failed 0.187 s text_leavesOutAKindThatIsSwitchedOff
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: title and text after a day of failures, the MMS switched off after their last backup
+      expected: Automatic backups are failing | Last complete backup: SMS <T-2h>. Open the app and tap Backup to try it.
+      but was : none
+      title and text after a day of failures, the MMS switched off after their last backup
+      expected: Automatic backups are failing | Last complete backup: SMS <T-2h>. Open the app and tap Backup to try it.
+      but was : none
+ok  failed 0.346 s otherErrorWhilePosting_staysInTheWorker_andTheStretchStaysOpen
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: end, stretch and warnings of an attempt whose notification could not be posted
+      expected: failure(message_refused) since=T+0h told=false warnings=1
+      but was : failure(message_refused) since=T+25h told=false warnings=0
+      end, stretch and warnings of an attempt whose notification could not be posted
+      expected: failure(message_refused) since=T+0h told=false warnings=1
+      but was : failure(message_refused) since=T+25h told=false warnings=0
+ok  failed 0.17 s postThatThePlatformRefuses_staysInTheWorker_andTheStretchStaysOpen
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: end, stretch and warnings of an attempt whose notification the platform refused
+      expected: failure(message_refused) since=T+0h told=false warnings=1
+      but was : failure(message_refused) since=T+25h told=false warnings=0
+      end, stretch and warnings of an attempt whose notification the platform refused
+      expected: failure(message_refused) since=T+0h told=false warnings=1
+      but was : failure(message_refused) since=T+25h told=false warnings=0
+ok  passed 0.203 s kindTheLimitLeftOut_keepsItsOlderTime
+ok  failed 0.159 s lockedScreen_getsTheTitleAlone
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: what is shown after a day of failures
+      value of: shown()
+      expected: Automatic backups are failing @T+25h
+      but was : none
+      what is shown after a day of failures
+      value of: shown()
+ok  failed 0.153 s text_withNoKindSwitchedOn_saysOnlyWhatToDo
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: title and text after a day of failures with no kind switched on
+      expected: Automatic backups are failing | Open the app and tap Backup to try it.
+      but was : none
+      title and text after a day of failures with no kind switched on
+      expected: Automatic backups are failing | Open the app and tap Backup to try it.
+      but was : none
+ok  failed 0.173 s tap_opensTheMainScreen_andRemovesTheNotification
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: what is shown after a day of failures
+      value of: shown()
+      expected: Automatic backups are failing @T+25h
+      but was : none
+      what is shown after a day of failures
+      value of: shown()
+ok  failed 4.921 s atApi35_onceNotificationsAreAllowed_theNextAttemptThatGivesUpPosts
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: what is shown at T+27h at API 35, after the owner allowed notifications
+      expected: Automatic backups are failing @T+27h
+      but was : none
+      what is shown at T+27h at API 35, after the owner allowed notifications
+      expected: Automatic backups are failing @T+27h
+      but was : none
+class BackupFailureNotificationTest time 17.015 s
+ok  passed 5.859 s settingsEvent_autoBackupOn_keepsTheStretch
+ok  passed 0.133 s settingsEvent_autoBackupOff_forgetsTheStretch_andRemovesTheNotification
+class FailureNoticeSwitchOffTest time 7.047 s
+RESULT run=M-3 cases=56 expected-failures=31 matches
+judge-exit=0

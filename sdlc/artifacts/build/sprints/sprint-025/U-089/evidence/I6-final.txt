@@ -1,0 +1,24 @@
+33e63189d47e0fbdba5c7ed8bdc8e09d111fb2fe61b523997519f19b4a9163bd *-
+ok  b63726d1a278ece57c3c438da2991af6710f1b25 app/src/main/java/com/zegoggles/smssync/App.java
+ok  7fbc64748e374eef80eb2890d52c4824c7fe030c app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
+ok  47588ad7044ac4837a16a66f07b43149abc208cc app/src/main/java/com/zegoggles/smssync/service/BackupFailureNotice.kt
+ok  1e210b04a27696862efbe773d723b06958df57c2 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  47267121b79bb3bde3b5d9358e25ae0b2e77ae01 app/src/main/res/values/strings.xml
+ok  d894fce764a4b78f09c42f63088031d609adc888 app/src/test/java/com/zegoggles/smssync/FailureNoticeSwitchOffTest.kt
+ok  1e3382c8aa08c1ef656080b822d4fdfcd1434c4f app/src/test/java/com/zegoggles/smssync/service/BackupFailureCountTest.kt
+ok  7b6a3c6d57eb992be1f7b2b78080c5ee4219c2f4 app/src/test/java/com/zegoggles/smssync/service/BackupFailureNotificationTest.kt
+ok  ee1db3dde2885373d3139e5be732c7122dd63132 app/src/test/java/com/zegoggles/smssync/service/BackupFailureTestBench.kt
+ M app/src/main/java/com/zegoggles/smssync/App.java
+ M app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
+ M app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ M app/src/main/res/values/strings.xml
+?? app/src/main/java/com/zegoggles/smssync/service/BackupFailureNotice.kt
+?? app/src/test/java/com/zegoggles/smssync/FailureNoticeSwitchOffTest.kt
+?? app/src/test/java/com/zegoggles/smssync/service/BackupFailureCountTest.kt
+?? app/src/test/java/com/zegoggles/smssync/service/BackupFailureNotificationTest.kt
+?? app/src/test/java/com/zegoggles/smssync/service/BackupFailureTestBench.kt
+4	0	app/src/main/java/com/zegoggles/smssync/App.java
+90	0	app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
+31	7	app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+4	0	app/src/main/res/values/strings.xml
+1220

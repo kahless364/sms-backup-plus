@@ -1,0 +1,113 @@
+ok  b63726d1a278ece57c3c438da2991af6710f1b25 app/src/main/java/com/zegoggles/smssync/App.java
+ok  7fbc64748e374eef80eb2890d52c4824c7fe030c app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
+ok  47588ad7044ac4837a16a66f07b43149abc208cc app/src/main/java/com/zegoggles/smssync/service/BackupFailureNotice.kt
+ok  1e210b04a27696862efbe773d723b06958df57c2 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  47267121b79bb3bde3b5d9358e25ae0b2e77ae01 app/src/main/res/values/strings.xml
+ok  d894fce764a4b78f09c42f63088031d609adc888 app/src/test/java/com/zegoggles/smssync/FailureNoticeSwitchOffTest.kt
+ok  1e3382c8aa08c1ef656080b822d4fdfcd1434c4f app/src/test/java/com/zegoggles/smssync/service/BackupFailureCountTest.kt
+ok  7b6a3c6d57eb992be1f7b2b78080c5ee4219c2f4 app/src/test/java/com/zegoggles/smssync/service/BackupFailureNotificationTest.kt
+ok  ee1db3dde2885373d3139e5be732c7122dd63132 app/src/test/java/com/zegoggles/smssync/service/BackupFailureTestBench.kt
+ok  b63726d1a278ece57c3c438da2991af6710f1b25 end-App.java
+ok  7fbc64748e374eef80eb2890d52c4824c7fe030c end-DataTypePreferences.java
+ok  47588ad7044ac4837a16a66f07b43149abc208cc end-BackupFailureNotice.kt
+ok  1e210b04a27696862efbe773d723b06958df57c2 end-BackupWorker.kt
+ok  b63726d1a278ece57c3c438da2991af6710f1b25 app/src/main/java/com/zegoggles/smssync/App.java
+ok  7fbc64748e374eef80eb2890d52c4824c7fe030c app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
+ok  4948c7a59fde7cb77d000774479b7109d93c8307 app/src/main/java/com/zegoggles/smssync/service/BackupFailureNotice.kt
+ok  1e210b04a27696862efbe773d723b06958df57c2 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  47267121b79bb3bde3b5d9358e25ae0b2e77ae01 app/src/main/res/values/strings.xml
+ok  d894fce764a4b78f09c42f63088031d609adc888 app/src/test/java/com/zegoggles/smssync/FailureNoticeSwitchOffTest.kt
+ok  1e3382c8aa08c1ef656080b822d4fdfcd1434c4f app/src/test/java/com/zegoggles/smssync/service/BackupFailureCountTest.kt
+ok  7b6a3c6d57eb992be1f7b2b78080c5ee4219c2f4 app/src/test/java/com/zegoggles/smssync/service/BackupFailureNotificationTest.kt
+ok  ee1db3dde2885373d3139e5be732c7122dd63132 app/src/test/java/com/zegoggles/smssync/service/BackupFailureTestBench.kt
+APPLIED M-37
+ok  b63726d1a278ece57c3c438da2991af6710f1b25 end-App.java
+ok  7fbc64748e374eef80eb2890d52c4824c7fe030c end-DataTypePreferences.java
+ok  47588ad7044ac4837a16a66f07b43149abc208cc end-BackupFailureNotice.kt
+ok  1e210b04a27696862efbe773d723b06958df57c2 end-BackupWorker.kt
+ok  b63726d1a278ece57c3c438da2991af6710f1b25 app/src/main/java/com/zegoggles/smssync/App.java
+ok  7fbc64748e374eef80eb2890d52c4824c7fe030c app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
+ok  47588ad7044ac4837a16a66f07b43149abc208cc app/src/main/java/com/zegoggles/smssync/service/BackupFailureNotice.kt
+ok  1e210b04a27696862efbe773d723b06958df57c2 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  47267121b79bb3bde3b5d9358e25ae0b2e77ae01 app/src/main/res/values/strings.xml
+ok  d894fce764a4b78f09c42f63088031d609adc888 app/src/test/java/com/zegoggles/smssync/FailureNoticeSwitchOffTest.kt
+ok  1e3382c8aa08c1ef656080b822d4fdfcd1434c4f app/src/test/java/com/zegoggles/smssync/service/BackupFailureCountTest.kt
+ok  7b6a3c6d57eb992be1f7b2b78080c5ee4219c2f4 app/src/test/java/com/zegoggles/smssync/service/BackupFailureNotificationTest.kt
+ok  ee1db3dde2885373d3139e5be732c7122dd63132 app/src/test/java/com/zegoggles/smssync/service/BackupFailureTestBench.kt
+RESTORED
+restore-exit=0
+BUILD FAILED in 52s
+exit=1
+refusal=none
+lock=none
+files=3 tests=56 failures=1 errors=0 skipped=0
+  com.zegoggles.smssync.FailureNoticeSwitchOffTest tests=2 failures=0 errors=0 skipped=0 7.199 s
+  com.zegoggles.smssync.service.BackupFailureCountTest tests=36 failures=0 errors=0 skipped=0 15.976 s
+  com.zegoggles.smssync.service.BackupFailureNotificationTest tests=18 failures=1 errors=0 skipped=0 18.64 s
+ok  passed 7.568 s failureAfterTheSwitchOff_isNotCounted_andTheCountStartsAtTheNextFailure
+ok  passed 0.601 s atExactlyADay_theNotificationIsShown
+ok  passed 0.271 s connectionError_counts
+ok  passed 0.337 s successReturnedByACancelledAttempt_endsNoStretch
+ok  passed 0.158 s failureReturnedByACancelledAttempt_isNotCounted
+ok  passed 0.227 s incomingAndRegular_shareOneStretch
+ok  passed 0.223 s underADay_nothingIsShown
+ok  passed 0.228 s reset_forgetsTheStretch_andLeavesTheNotification
+ok  passed 0.172 s failureWhileAutoBackupIsOff_isNotCounted
+ok  passed 0.256 s partlySuccessfulAttempt_doesNotStartTheDayAnew
+ok  passed 0.195 s furtherFailures_doNotPostAgain
+ok  passed 0.208 s runThatEndsBecauseAutoBackupIsOff_doesNotEndTheStretch
+ok  passed 0.189 s timeInTheFuture_keepsTheNoteOfThePostedNotification
+ok  passed 0.16 s cancelledAttempt_isNotCounted
+ok  passed 0.165 s refusedLogin_counts
+ok  passed 0.163 s broadcastFailure_isNotCounted
+ok  passed 0.174 s newRefusal_counts
+ok  passed 0.229 s completeIncomingBackup_endsTheStretch_andRemovesTheNotification
+ok  passed 0.179 s unexpectedException_counts
+ok  passed 0.258 s completeRegularBackup_endsTheStretch_andRemovesTheNotification
+ok  passed 0.344 s completeBackupInBetween_startsTheDayAnew
+ok  passed 0.273 s completeBroadcastBackup_endsTheStretch_andRemovesTheNotification
+ok  passed 0.168 s firstFailureDaysAfterTheLastCompleteBackup_showsNothing
+ok  passed 0.202 s skip_doesNotEndTheStretch
+ok  passed 0.138 s missingPermission_counts
+ok  passed 0.232 s timeInTheFuture_becomesTheCurrentTime
+ok  passed 0.256 s retryAfterADay_showsNothing
+ok  passed 0.224 s afterACompleteBackup_aSecondDayOfFailuresIsShownAgain
+ok  passed 0.138 s afterASwipe_itDoesNotComeBack
+ok  passed 0.073 s failedSkip_isNotCounted
+ok  passed 0.206 s completeManualBackup_endsTheStretch_andRemovesTheNotification
+ok  passed 0.144 s afterMoreThanADay_theNotificationIsShown
+ok  passed 0.094 s manualFailure_isNotCounted
+ok  passed 0.114 s refusedManualBackup_isNotCounted
+ok  passed 0.148 s knownRefusal_counts
+ok  passed 0.157 s firstFailureIsWrittenAtOnce_andASecondWorkerPostsFromIt
+class BackupFailureCountTest time 15.976 s
+ok  passed 8.244 s text_namesEachKindThatIsSwitchedOn_withItsTime
+ok  passed 0.328 s notification_hasAnIdOfItsOwn_theAppsChannel_andIsNotOngoing
+ok  passed 0.24 s notificationsSwitchedOff_nothingIsPosted_andTheStretchStaysOpen
+ok  passed 0.275 s refusedKind_keepsItsOlderTime
+ok  passed 0.189 s text_saysNotKnown_forAKindWithoutATime
+ok  passed 0.226 s completeBackup_datesEachKindItWentThrough_andResetForgetsTheTimes
+ok  passed 0.192 s onceNotificationsAreAllowed_theNextAttemptThatGivesUpPosts
+ok  failed 0.277 s attemptThatWillBeRetried_datesNoKind
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: times of the kinds after an attempt at T+2h that will be retried
+      expected: SMS=T+0h MMS=T+0h CALLLOG=T+0h
+      but was : SMS=T+0h MMS=T+2h CALLLOG=T+2h
+      times of the kinds after an attempt at T+2h that will be retried
+      expected: SMS=T+0h MMS=T+0h CALLLOG=T+0h
+      but was : SMS=T+0h MMS=T+2h CALLLOG=T+2h
+ok  passed 0.159 s blockedChannel_countsAsNotAllowed
+ok  passed 0.216 s notification_holdsNothingOfTheServer_theMessages_orTheAccount
+ok  passed 0.223 s text_leavesOutAKindThatIsSwitchedOff
+ok  passed 0.392 s otherErrorWhilePosting_staysInTheWorker_andTheStretchStaysOpen
+ok  passed 0.206 s postThatThePlatformRefuses_staysInTheWorker_andTheStretchStaysOpen
+ok  passed 0.231 s kindTheLimitLeftOut_keepsItsOlderTime
+ok  passed 0.211 s lockedScreen_getsTheTitleAlone
+ok  passed 0.172 s text_withNoKindSwitchedOn_saysOnlyWhatToDo
+ok  passed 0.193 s tap_opensTheMainScreen_andRemovesTheNotification
+ok  passed 5.408 s atApi35_onceNotificationsAreAllowed_theNextAttemptThatGivesUpPosts
+class BackupFailureNotificationTest time 18.64 s
+ok  passed 5.999 s settingsEvent_autoBackupOn_keepsTheStretch
+ok  passed 0.155 s settingsEvent_autoBackupOff_forgetsTheStretch_andRemovesTheNotification
+class FailureNoticeSwitchOffTest time 7.199 s
+RESULT run=M-37 cases=56 expected-failures=1 matches
+judge-exit=0

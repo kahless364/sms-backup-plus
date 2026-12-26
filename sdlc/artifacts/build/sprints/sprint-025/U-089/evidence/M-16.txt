@@ -1,0 +1,119 @@
+ok  b63726d1a278ece57c3c438da2991af6710f1b25 app/src/main/java/com/zegoggles/smssync/App.java
+ok  7fbc64748e374eef80eb2890d52c4824c7fe030c app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
+ok  47588ad7044ac4837a16a66f07b43149abc208cc app/src/main/java/com/zegoggles/smssync/service/BackupFailureNotice.kt
+ok  1e210b04a27696862efbe773d723b06958df57c2 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  47267121b79bb3bde3b5d9358e25ae0b2e77ae01 app/src/main/res/values/strings.xml
+ok  d894fce764a4b78f09c42f63088031d609adc888 app/src/test/java/com/zegoggles/smssync/FailureNoticeSwitchOffTest.kt
+ok  1e3382c8aa08c1ef656080b822d4fdfcd1434c4f app/src/test/java/com/zegoggles/smssync/service/BackupFailureCountTest.kt
+ok  7b6a3c6d57eb992be1f7b2b78080c5ee4219c2f4 app/src/test/java/com/zegoggles/smssync/service/BackupFailureNotificationTest.kt
+ok  ee1db3dde2885373d3139e5be732c7122dd63132 app/src/test/java/com/zegoggles/smssync/service/BackupFailureTestBench.kt
+ok  b63726d1a278ece57c3c438da2991af6710f1b25 end-App.java
+ok  7fbc64748e374eef80eb2890d52c4824c7fe030c end-DataTypePreferences.java
+ok  47588ad7044ac4837a16a66f07b43149abc208cc end-BackupFailureNotice.kt
+ok  1e210b04a27696862efbe773d723b06958df57c2 end-BackupWorker.kt
+ok  b63726d1a278ece57c3c438da2991af6710f1b25 app/src/main/java/com/zegoggles/smssync/App.java
+ok  7fbc64748e374eef80eb2890d52c4824c7fe030c app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
+ok  35a753ef98db5b90b34909feda2f96414c427195 app/src/main/java/com/zegoggles/smssync/service/BackupFailureNotice.kt
+ok  1e210b04a27696862efbe773d723b06958df57c2 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  47267121b79bb3bde3b5d9358e25ae0b2e77ae01 app/src/main/res/values/strings.xml
+ok  d894fce764a4b78f09c42f63088031d609adc888 app/src/test/java/com/zegoggles/smssync/FailureNoticeSwitchOffTest.kt
+ok  1e3382c8aa08c1ef656080b822d4fdfcd1434c4f app/src/test/java/com/zegoggles/smssync/service/BackupFailureCountTest.kt
+ok  7b6a3c6d57eb992be1f7b2b78080c5ee4219c2f4 app/src/test/java/com/zegoggles/smssync/service/BackupFailureNotificationTest.kt
+ok  ee1db3dde2885373d3139e5be732c7122dd63132 app/src/test/java/com/zegoggles/smssync/service/BackupFailureTestBench.kt
+APPLIED M-16
+ok  b63726d1a278ece57c3c438da2991af6710f1b25 end-App.java
+ok  7fbc64748e374eef80eb2890d52c4824c7fe030c end-DataTypePreferences.java
+ok  47588ad7044ac4837a16a66f07b43149abc208cc end-BackupFailureNotice.kt
+ok  1e210b04a27696862efbe773d723b06958df57c2 end-BackupWorker.kt
+ok  b63726d1a278ece57c3c438da2991af6710f1b25 app/src/main/java/com/zegoggles/smssync/App.java
+ok  7fbc64748e374eef80eb2890d52c4824c7fe030c app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
+ok  47588ad7044ac4837a16a66f07b43149abc208cc app/src/main/java/com/zegoggles/smssync/service/BackupFailureNotice.kt
+ok  1e210b04a27696862efbe773d723b06958df57c2 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  47267121b79bb3bde3b5d9358e25ae0b2e77ae01 app/src/main/res/values/strings.xml
+ok  d894fce764a4b78f09c42f63088031d609adc888 app/src/test/java/com/zegoggles/smssync/FailureNoticeSwitchOffTest.kt
+ok  1e3382c8aa08c1ef656080b822d4fdfcd1434c4f app/src/test/java/com/zegoggles/smssync/service/BackupFailureCountTest.kt
+ok  7b6a3c6d57eb992be1f7b2b78080c5ee4219c2f4 app/src/test/java/com/zegoggles/smssync/service/BackupFailureNotificationTest.kt
+ok  ee1db3dde2885373d3139e5be732c7122dd63132 app/src/test/java/com/zegoggles/smssync/service/BackupFailureTestBench.kt
+RESTORED
+restore-exit=0
+BUILD FAILED in 1m 4s
+exit=1
+refusal=none
+lock=none
+files=3 tests=56 failures=2 errors=0 skipped=0
+  com.zegoggles.smssync.FailureNoticeSwitchOffTest tests=2 failures=0 errors=0 skipped=0 9.312 s
+  com.zegoggles.smssync.service.BackupFailureCountTest tests=36 failures=2 errors=0 skipped=0 19.096 s
+  com.zegoggles.smssync.service.BackupFailureNotificationTest tests=18 failures=0 errors=0 skipped=0 22.363 s
+ok  passed 9.676 s failureAfterTheSwitchOff_isNotCounted_andTheCountStartsAtTheNextFailure
+ok  passed 0.53 s atExactlyADay_theNotificationIsShown
+ok  passed 0.27 s connectionError_counts
+ok  passed 0.297 s successReturnedByACancelledAttempt_endsNoStretch
+ok  passed 0.172 s failureReturnedByACancelledAttempt_isNotCounted
+ok  passed 0.21 s incomingAndRegular_shareOneStretch
+ok  passed 0.249 s underADay_nothingIsShown
+ok  passed 0.249 s reset_forgetsTheStretch_andLeavesTheNotification
+ok  passed 0.18 s failureWhileAutoBackupIsOff_isNotCounted
+ok  passed 0.278 s partlySuccessfulAttempt_doesNotStartTheDayAnew
+ok  passed 0.206 s furtherFailures_doNotPostAgain
+ok  failed 0.323 s runThatEndsBecauseAutoBackupIsOff_doesNotEndTheStretch
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: what is shown and stored after an automatic run that ended because auto backup is off
+      expected: shown=Automatic backups are failing @T+25h since=T+0h told=true
+      but was : shown=none since=none told=false
+      what is shown and stored after an automatic run that ended because auto backup is off
+      expected: shown=Automatic backups are failing @T+25h since=T+0h told=true
+      but was : shown=none since=none told=false
+ok  passed 0.259 s timeInTheFuture_keepsTheNoteOfThePostedNotification
+ok  passed 0.193 s cancelledAttempt_isNotCounted
+ok  passed 0.176 s refusedLogin_counts
+ok  passed 0.23 s broadcastFailure_isNotCounted
+ok  passed 0.216 s newRefusal_counts
+ok  passed 0.266 s completeIncomingBackup_endsTheStretch_andRemovesTheNotification
+ok  passed 0.16 s unexpectedException_counts
+ok  passed 0.275 s completeRegularBackup_endsTheStretch_andRemovesTheNotification
+ok  passed 0.299 s completeBackupInBetween_startsTheDayAnew
+ok  passed 0.255 s completeBroadcastBackup_endsTheStretch_andRemovesTheNotification
+ok  passed 0.192 s firstFailureDaysAfterTheLastCompleteBackup_showsNothing
+ok  failed 0.259 s skip_doesNotEndTheStretch
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: what is shown and stored after a Skip
+      expected: shown=Automatic backups are failing @T+25h since=T+0h told=true
+      but was : shown=none since=none told=false
+      what is shown and stored after a Skip
+      expected: shown=Automatic backups are failing @T+25h since=T+0h told=true
+      but was : shown=none since=none told=false
+ok  passed 0.19 s missingPermission_counts
+ok  passed 0.192 s timeInTheFuture_becomesTheCurrentTime
+ok  passed 0.216 s retryAfterADay_showsNothing
+ok  passed 0.269 s afterACompleteBackup_aSecondDayOfFailuresIsShownAgain
+ok  passed 0.197 s afterASwipe_itDoesNotComeBack
+ok  passed 0.115 s failedSkip_isNotCounted
+ok  passed 0.268 s completeManualBackup_endsTheStretch_andRemovesTheNotification
+ok  passed 0.187 s afterMoreThanADay_theNotificationIsShown
+ok  passed 0.112 s manualFailure_isNotCounted
+ok  passed 0.137 s refusedManualBackup_isNotCounted
+ok  passed 0.142 s knownRefusal_counts
+ok  passed 0.166 s firstFailureIsWrittenAtOnce_andASecondWorkerPostsFromIt
+class BackupFailureCountTest time 19.096 s
+ok  passed 9.952 s text_namesEachKindThatIsSwitchedOn_withItsTime
+ok  passed 0.397 s notification_hasAnIdOfItsOwn_theAppsChannel_andIsNotOngoing
+ok  passed 0.226 s notificationsSwitchedOff_nothingIsPosted_andTheStretchStaysOpen
+ok  passed 0.274 s refusedKind_keepsItsOlderTime
+ok  passed 0.211 s text_saysNotKnown_forAKindWithoutATime
+ok  passed 0.22 s completeBackup_datesEachKindItWentThrough_andResetForgetsTheTimes
+ok  passed 0.238 s onceNotificationsAreAllowed_theNextAttemptThatGivesUpPosts
+ok  passed 0.25 s attemptThatWillBeRetried_datesNoKind
+ok  passed 0.174 s blockedChannel_countsAsNotAllowed
+ok  passed 0.22 s notification_holdsNothingOfTheServer_theMessages_orTheAccount
+ok  passed 0.259 s text_leavesOutAKindThatIsSwitchedOff
+ok  passed 0.467 s otherErrorWhilePosting_staysInTheWorker_andTheStretchStaysOpen
+ok  passed 0.209 s postThatThePlatformRefuses_staysInTheWorker_andTheStretchStaysOpen
+ok  passed 0.352 s kindTheLimitLeftOut_keepsItsOlderTime
+ok  passed 0.236 s lockedScreen_getsTheTitleAlone
+ok  passed 0.175 s text_withNoKindSwitchedOn_saysOnlyWhatToDo
+ok  passed 0.212 s tap_opensTheMainScreen_andRemovesTheNotification
+ok  passed 6.609 s atApi35_onceNotificationsAreAllowed_theNextAttemptThatGivesUpPosts
+class BackupFailureNotificationTest time 22.363 s
+ok  passed 7.696 s settingsEvent_autoBackupOn_keepsTheStretch
+ok  passed 0.187 s settingsEvent_autoBackupOff_forgetsTheStretch_andRemovesTheNotification
+class FailureNoticeSwitchOffTest time 9.312 s
+RESULT run=M-16 cases=56 expected-failures=2 matches
+judge-exit=0

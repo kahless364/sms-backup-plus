@@ -1,0 +1,41 @@
+Story U-089: check on a device (the plan's section 10; AC-11). Done by the orchestrator on 2026-12-26, after the build, beside the reviews.
+
+Device: the virtual device Pixel_9_Pro (Android 16, API 36), the owner's mail account over IMAP with TLS. Notifications are allowed for the app (read, not changed).
+APK: the debug build of step I6, SHA-256 beginning 33e63189d47e0fbd (that of evidence/I6-final.txt), installed over the build of story U-088.
+Inside the owner's allowance: one setting (the server address) was changed through the app's own dialog and put back; no system setting, no permission, nothing written into the app's data from outside, nothing uninstalled or cleared, no force-stop.
+The app's settings file was read, never written. Times are the device's clock. Raw logs and screen dumps are kept outside the repository.
+
+Step 0. Settings noted: server address imap.gmail.com:993, auto backup on, regular schedule 7200 s, incoming delay 60 s, SMS and MMS on, call log off, third-party integration on.
+  A manual backup: "BackupWorker: nothing to backup"; screen "Done", "There were no items to backup." No line of this story. After it the settings file holds a time for SMS and one for MMS
+  (backup_gone_through_at_SMS, backup_gone_through_at_MMS), and none for the call log, which is off.
+
+Step 1. The server address set to imap.u089-check.invalid:993 (a name that cannot exist). One SMS sent to the device ("U-089 test 1") at 14:22:21 or just after.
+  14:22:34.678  BackupTriggerWorker: content-URI trigger fired; delayed incoming backup with initialDelay=60s
+  14:23:37.026  INCOMING, attempt 0     14:23:37.171  MailException - retrying
+  14:23:37.185  BackupWorker: an automatic backup failed; the day after which the owner is told begins now
+  14:24:07.259  INCOMING, attempt 1     14:24:07.501  MailException - retrying
+  14:25:08.273  INCOMING, attempt 2     14:25:08.325  MailException - retrying
+  14:27:30.151  INCOMING, attempt 3     14:27:30.211  MailException - retrying
+  14:32:08.463  INCOMING, attempt 4     14:32:08.524  MailException - retrying
+  14:32:08.525  BackupWorker: backoff cap exceeded at attempt 4; a retry would wait more than 300s, returning failure
+  The line of this story stands once. No notification of the app was shown after the last attempt (0 records). Crash lines: 0.
+  From the trigger to the end of the last attempt: 9 min 34 s.
+
+Step 2. The server address put back to imap.gmail.com:993 through the app and compared with step 0. A manual backup.
+  14:36:35.697  MANUAL, attempt 0       14:36:39.257  BackupWorker: backup complete, backedUp=1
+  14:36:39.265  BackupWorker: a backup is complete; the count of failed automatic backups ends
+  Screen: "Done", "Successfully backed up 1 item." The settings file then holds neither auto_backup_failing_since nor auto_backup_failure_notified. Crash lines: 0.
+
+Step 3. A second SMS ("U-089 test 2") and its automatic backup with the right address.
+  14:37:46.439  content-URI trigger     14:39:03.649  INCOMING, attempt 0     14:39:07.193  BackupWorker: backup complete, backedUp=1
+  No line of this story. Crash lines: 0.
+
+Step 4. The settings read as in step 0. The main screen shows nothing of this story. No notification of the app is shown.
+
+The count's beginning and its end were seen in the log under the real WorkManager (steps 1 and 2). The notification was not seen on a device: it needs a stretch of a day, and nothing inside the
+allowance makes one. Its text, what the app gives a locked screen, the tap's intent and its auto-cancel flag, and its removal by a complete backup rest on the tests under Robolectric. What a locked
+screen shows, and that a tap removes the notification, were seen by nobody.
+
+Also seen: in step 1 the last attempt ended 9 min 34 s after its trigger, inside the 15 minutes that are the shortest time between two triggers (ruling 235: with the default delay and a connection
+that fails at once, a backup gives up before the next trigger can replace it). One run, on one device.
+The mail account's label was not read. Two test SMS were sent; the app's log has each backed up once.

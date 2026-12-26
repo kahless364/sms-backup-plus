@@ -357,6 +357,92 @@ public class DataTypePreferences implements SharedPreferences.OnSharedPreference
         }
     }
 
+    // -------------------------------------------------------------------------
+    // U-089: what BackupFailureNotice keeps in this preferences file. A stretch of failed automatic
+    // backups has two keys: its time, which BackupFailureNotice stores at a failure, and a note that
+    // its notification has been posted. setFailureNotified writes the note only if the time is
+    // stored, and each of the three functions that remove the time removes the note in the same
+    // write. Each kind has one more key: a time that BackupFailureNotice stores for the kinds an
+    // attempt went through. The times are longs, in milliseconds as the worker's clock gives them.
+    // The functions below store and forget; BackupFailureNotice decides.
+    // -------------------------------------------------------------------------
+
+    /** What a getter of a time answers when none is stored. */
+    public static final long NO_TIME = -1L;
+
+    private static final String FAILING_SINCE_KEY = "auto_backup_failing_since";
+    private static final String FAILURE_NOTIFIED_KEY = "auto_backup_failure_notified";
+    private static final String GONE_THROUGH_AT_KEY_PREFIX = "backup_gone_through_at_";
+
+    private static String goneThroughAtKey(DataType dataType) {
+        return GONE_THROUGH_AT_KEY_PREFIX + dataType.name();
+    }
+
+    /** @return the stored time of the stretch ({@link #setFailingSince}), or {@link #NO_TIME} */
+    public long getFailingSince() {
+        return sharedPreferences.getLong(FAILING_SINCE_KEY, NO_TIME);
+    }
+
+    /** Stores the stretch's time, with a commit(). The note is left as it is. */
+    public boolean setFailingSince(long time) {
+        return sharedPreferences.edit().putLong(FAILING_SINCE_KEY, time).commit();
+    }
+
+    /** @return whether the note is stored ({@link #setFailureNotified}) */
+    public boolean isFailureNotified() {
+        return sharedPreferences.getBoolean(FAILURE_NOTIFIED_KEY, false);
+    }
+
+    /**
+     * Notes, with a commit(), that the stored stretch has had its notification. The look for the stretch
+     * and the write are one step under the record's lock, which {@link #clearLastSyncData} holds too.
+     *
+     * @return true when the note was written; false when no stretch is stored (nothing is written then)
+     *         or when the commit failed
+     */
+    public boolean setFailureNotified() {
+        synchronized (SMS_RECORD_LOCK) {
+            return sharedPreferences.contains(FAILING_SINCE_KEY)
+                && sharedPreferences.edit().putBoolean(FAILURE_NOTIFIED_KEY, true).commit();
+        }
+    }
+
+    private boolean hasFailureStretch() {
+        return sharedPreferences.contains(FAILING_SINCE_KEY) || sharedPreferences.contains(FAILURE_NOTIFIED_KEY);
+    }
+
+    /** Forgets the stretch and its note in one commit(). Writes nothing when neither is stored. */
+    public void clearFailureStretch() {
+        if (hasFailureStretch()) {
+            sharedPreferences.edit().remove(FAILING_SINCE_KEY).remove(FAILURE_NOTIFIED_KEY).commit();
+        }
+    }
+
+    /**
+     * The same with apply(), for the main thread: both are gone for this process at once, and the file is
+     * written later. A process that ends before that write keeps both in the file.
+     */
+    public void clearFailureStretchLater() {
+        if (hasFailureStretch()) {
+            sharedPreferences.edit().remove(FAILING_SINCE_KEY).remove(FAILURE_NOTIFIED_KEY).apply();
+        }
+    }
+
+    /** @return the time that {@link #setGoneThroughAt} stored for {@code dataType}, or {@link #NO_TIME} */
+    public long getGoneThroughAt(@NonNull DataType dataType) {
+        return sharedPreferences.getLong(goneThroughAtKey(dataType), NO_TIME);
+    }
+
+    /** Stores {@code time} for each of these kinds in one commit(). Writes nothing for an empty set. */
+    public void setGoneThroughAt(@NonNull Set<DataType> dataTypes, long time) {
+        if (dataTypes.isEmpty()) return;
+        final SharedPreferences.Editor editor = sharedPreferences.edit();
+        for (DataType type : dataTypes) {
+            editor.putLong(goneThroughAtKey(type), time);
+        }
+        editor.commit();
+    }
+
     public long getMostRecentSyncedDate() {
         return Math.max(Math.max(
             getMaxSyncedDate(DataType.SMS),
@@ -389,7 +475,11 @@ public class DataTypePreferences implements SharedPreferences.OnSharedPreference
             for (DataType type : DataType.values()) {
                 editor.remove(type.maxSyncedPreference);
                 editor.remove(refusedKey(type));   // U-088: Reset and account removal forget the marks too
+                editor.remove(goneThroughAtKey(type));   // U-089: and the time that setGoneThroughAt stored for the kind
             }
+            // U-089: and the stretch of failed automatic backups with its note. No notification is removed here.
+            editor.remove(FAILING_SINCE_KEY);
+            editor.remove(FAILURE_NOTIFIED_KEY);
             // U-070: Reset and account removal also forget the SMS look-back record and its
             // marker (REQ-MODERNIZATION-020 AC-15), so nothing from earlier backups suppresses an SMS.
             editor.remove(SmsBackupWindow.RECORD_KEY);

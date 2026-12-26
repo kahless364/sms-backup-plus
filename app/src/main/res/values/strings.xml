@@ -50,6 +50,10 @@
   <string name="status_unknown_error_details">Error during backup/restore:\n<xliff:g id="error_description">%1$s</xliff:g></string>
   <string name="status_auth_failure">Login error</string>
   <string name="notification_auth_failure">SMSBackup+ login error</string>
+  <string name="notification_auto_backup_failing_title">Automatic backups are failing</string>
+  <string name="notification_auto_backup_failing_last">Last complete backup: <xliff:g id="kinds_with_times">%1$s</xliff:g>.</string>
+  <string name="notification_auto_backup_failing_not_known">not known</string>
+  <string name="notification_auto_backup_failing_action">Open the app and tap Backup to try it.</string>
 
   <string name="status_permission_problem">Permission problem</string>
 

@@ -52,6 +52,7 @@ import androidx.hilt.work.HiltWorker
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.isActive
 import java.util.EnumMap
 import java.util.EnumSet
 import java.util.Locale
@@ -117,20 +118,43 @@ class BackupWorker @AssistedInject constructor(
 ) : CoroutineWorker(context, params) {
 
     /**
-     * U-088 (IC-5): what this attempt did, in the app's own words. Read it when doWork has returned a result
-     * (story U-089 does); WorkManager's Result is not asked.
+     * U-088 (IC-5): what this attempt did, in the app's own words. It is final when the run has its result;
+     * doWork then hands it to BackupFailureNotice (U-089), if the run's job is active. Of WorkManager's Result
+     * doWork asks one thing: whether it is a retry.
      */
     @androidx.annotation.VisibleForTesting(otherwise = androidx.annotation.VisibleForTesting.PRIVATE)
     internal val attempt = BackupAttempt()
 
+    /**
+     * U-089 (IC-4): the clock of the count of failed automatic backups: the system's time of day in milliseconds,
+     * unless a test sets another. doWork reads it once, when it hands the attempt to BackupFailureNotice.
+     */
+    @androidx.annotation.VisibleForTesting(otherwise = androidx.annotation.VisibleForTesting.PRIVATE)
+    internal var now: () -> Long = System::currentTimeMillis
+
     override suspend fun doWork(): Result {
-        // U-075 (BUG-029): the type is inferred first, and only a run the user started from the
+        val backupType = inferBackupType()
+        val result = resultOf(backupType)
+        // U-089 (IC-1): every result that doWork returns comes past here, whichever line of resultOf returned it:
+        // a success, a retry, a failure, the failure of the broad catch, and both ends because auto backup is off.
+        // No turn of BackupTurn is held here. A run that ends by throwing, as a cancelled one does, does not come
+        // here. A result that is returned while the run's job is cancelled is not handed on either, a success no
+        // more than a failure (CNTR-MODERNIZATION-004 v9, Error Handling: WorkManager does not apply the result
+        // of a stopped run).
+        if (currentCoroutineContext().isActive) {
+            BackupFailureNotice(applicationContext, preferences).attemptEnded(backupType, attempt, result == Result.retry(), now())
+        }
+        return result
+    }
+
+    /** The run from its foreground request to its result: what doWork did before U-089, with the type handed in. */
+    private suspend fun resultOf(backupType: BackupType): Result {
+        // U-075 (BUG-029): the type is inferred first (by doWork), and only a run the user started from the
         // screen (MANUAL, SKIP) asks for the foreground, as the legacy SmsBackupService did.
         // Android 12+ refuses a foreground-service start while the app is in the background, so
         // automatic backups (INCOMING, REGULAR, BROADCAST_INTENT) run as ordinary background work
         // without the notification, and a refused user-started run continues without it
         // (WorkerForeground.kt). The notification itself is unchanged (App.CHANNEL_ID, id 1, dataSync).
-        val backupType = inferBackupType()
         if (!backupType.isBackground()) {
             setForegroundOrContinue(createBackupForegroundInfo(), TAG, "BackupWorker")
         }
@@ -359,9 +383,9 @@ class BackupWorker @AssistedInject constructor(
      * ONLY after a confirmed successful IMAP append. The confirmation is the return value of
      * [MailTransport.appendMessages]: it returns the confirmed max-date if and only if the
      * k-9 append returned normally (no exception). If [openFolder] or [appendMessages] throws
-     * (folder error, login error, append error, cancellation), the exception propagates out of
-     * the loop before [setMaxSyncedDateAfterAppend] can be called, so the watermark is never updated for
-     * the failed batch. Per-batch watermark writes are preserved (durable checkpoint behavior):
+     * (folder error, login error, append error, cancellation), [setMaxSyncedDateAfterAppend] is not
+     * called, so the watermark is never updated for the failed batch; whether the exception then leaves
+     * the loop is said below (U-088). Per-batch watermark writes are preserved (durable checkpoint behavior):
      * if batch N succeeds and batch N+1 fails, batch N's watermark remains committed and only
      * batch N+1 is retried.
      *

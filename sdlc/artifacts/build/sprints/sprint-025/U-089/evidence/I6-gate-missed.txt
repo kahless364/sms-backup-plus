@@ -1,0 +1,27 @@
+PACKAGE com.zegoggles.smssync covered=22 of 29
+PACKAGE com.zegoggles.smssync.preferences covered=533 of 626
+PACKAGE com.zegoggles.smssync.service covered=1688 of 1845
+FILE BackupWorker.kt lines=268 missed=5
+MISSED BackupWorker.kt | } catch (refreshEx: TokenRefreshException) {
+MISSED BackupWorker.kt | Result.failure(workDataOf(KEY_FAILURE_REASON to "token_refresh_failed"))
+MISSED BackupWorker.kt | Log.w(TAG, "BackupWorker: no new token obtained, giving up (currentTry=${config.currentTry})")
+MISSED BackupWorker.kt | Log.w(TAG, "BackupWorker: unexpected XOAuth2 status ${e.status}")
+MISSED BackupWorker.kt | return Result.failure(workDataOf(KEY_FAILURE_REASON to "auth_error"))
+FILE BackupFailureNotice.kt lines=78 missed=0
+FILE DataTypePreferences.java lines=188 missed=9
+MISSED DataTypePreferences.java | this.listener = listener;
+MISSED DataTypePreferences.java | if (listener != null) {
+MISSED DataTypePreferences.java | for (DataType type : DataType.values()) {
+MISSED DataTypePreferences.java | listener.onChanged(type, this);
+MISSED DataTypePreferences.java | }
+MISSED DataTypePreferences.java | for (DataType type : DataType.values()) {
+MISSED DataTypePreferences.java | if (type.backupEnabledPreference.equals(key)) {
+MISSED DataTypePreferences.java | listener.onChanged(type, this);
+MISSED DataTypePreferences.java | }
+FILE App.java lines=20 missed=6
+MISSED App.java | super(new Handler());
+MISSED App.java | }
+MISSED App.java | onChange(selfChange, null);
+MISSED App.java | }
+MISSED App.java | Log.v(TAG, "onChange("+selfChange+", " + uri+")");
+MISSED App.java | }

@@ -44,6 +44,7 @@ import com.zegoggles.smssync.preferences.CredentialMigrationGate;
 import com.zegoggles.smssync.preferences.Preferences;
 import com.zegoggles.smssync.receiver.BootReceiver;
 import com.zegoggles.smssync.scheduler.BackupScheduler;
+import com.zegoggles.smssync.service.BackupFailureNotice;
 import com.zegoggles.smssync.service.state.SyncStateRepository;
 import dagger.hilt.android.HiltAndroidApp;
 import java.util.concurrent.ExecutorService;
@@ -382,6 +383,9 @@ public class App extends Application implements Configuration.Provider {
             // U-083 (CNTR-MODERNIZATION-004 v5, Rule 4b): cancel what waits, let a running backup
             // finish. cancelAll() would stop a running regular backup and leave a waiting incoming one.
             scheduler.cancelWaitingAutomatic();
+            // U-089 (CNTR-MODERNIZATION-004 v9, Rule 4b): while auto backup is off, each settings event that is
+            // handled here also forgets the stretch of failed automatic backups and removes its notification.
+            new BackupFailureNotice(this, preferences).autoBackupSwitchedOff();
         }
     }
 

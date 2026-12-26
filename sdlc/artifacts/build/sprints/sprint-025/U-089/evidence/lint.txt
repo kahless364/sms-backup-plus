@@ -1,0 +1,9 @@
+Story U-089: one run of Android lint (ruling 231 (8); REQ-MODERNIZATION-001, AC-27). Done by the orchestrator on 2026-12-26, after the end gate I6 and before the reviews.
+Command: ./gradlew --console=plain --offline :app:lintDebug     on the working tree at the plan's state final (HEAD b0105ea6)
+Result: BUILD SUCCESSFUL in 50s, exit 0; warningsAsErrors is on (app/build.gradle).
+"Lint found no new issues (and 50 errors filtered by baseline lint-baseline.xml)"; "1 errors/warnings were listed in the baseline file ... but not found in the project; perhaps they have been fixed?"
+Issues in the XML report: 2 (LintBaseline, LintBaselineFixed)
+BackupFailureNotice in the report: 0 lines; in the baseline: 0 lines
+MissingPermission in the report: 0; in the baseline: 0
+notification_auto_backup_failing in the report: 0; in the baseline: 0
+The baseline file is unchanged by this story (git status of app/lint-baseline.xml: nothing).

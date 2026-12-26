@@ -40,8 +40,8 @@ title: The owner is told, by one notification, when automatic backups have faile
 pipeline: ''
 domain: modernization
 requirement_source: bug:BUG-032
-updated_at: '2026-12-26T15:48:48.805Z'
-current_build_phase: implementation
+updated_at: '2026-12-26T20:48:04.186Z'
+current_build_phase: validation
 ---
 
 # U-089: The Owner Is Told When Automatic Backups Have Failed for About a Day
@@ -402,6 +402,10 @@ CNTR-MODERNIZATION-004 v6 (`sdlc/artifacts/design/contracts/CNTR-MODERNIZATION-0
 **Orchestrator note, 2026-12-26: the plan gates are passed; ruling 236.** Contract verification and plan review: PASS at the first round. Depth check: PASS at its second, limited round, on Amendment A2 (words only).
 
 **Ruling 236 (orchestrator):** (1) The depth check's P2-1, P2-2 and P2-3 are corrected in the plan by the orchestrator, four sentences of Amendment A2 and of section 3.7: after a settings event the newly registered content trigger can run at the next message, without a wait of 15 minutes; an upload must last about 78 s (54 s) to count as slow; the 30 s for connecting begin once the server's name has been found. The tool taken out of the plan is unchanged (`ef85fc3d`). (2) No gate is run again for it. (3) P2-4 (limit E's two ways without a deletion were run by the depth check) and its observation (login data on a direct transfer to a new phone, BUG-042) go into the addition to CR-026 at the close.
+
+**Orchestrator note, 2026-12-26, after the build, lint, the two reviews and the check on a device: ruling 237.** The build is complete: 46 Gradle runs in three sessions, no repeat, no stop, no row of the decision table fired; at the end gate 1220 tests, 0 failures, 2 skipped; 41 injections, each matching; every one of the 56 new tests seen failing at least once. Lint (`U-089/evidence/lint.txt`): no new issue, none for the new class. Code review: PASS (3 warnings). Security review: PASS (3 Low). The check on a device (`U-089/evidence/device-check.txt`): the count's beginning and its end were seen in the log under the real WorkManager; no notification came for an outage of ten minutes; an ordinary automatic backup wrote no line of this story. The notification itself was seen by nobody.
+
+**Ruling 237 (orchestrator):** (1) **The code review's W-1: the texts stay, as ruled before the build (ruling 235 (4)).** Read by the orchestrator (`BackupFailureNotice.kt:115-123`, `BackupFailureCountTest.kt:30`, `BackupFailureTestBench.kt:38-39`; the others as the review gives them): each is inaccurate in an edge case only, no behaviour rests on them, and this story has no criterion on comments. A change now would part the committed files from those that the 46 runs name. They go to BUG-039 as an item, for the next edit of these files. (2) **W-2 goes to the same item:** no test shows that a complete backup removes a notification that has no stretch (after a Reset); five of the six pieces that the privacy test forbids were never seen failing. The closing note names both. (3) **W-3 and the security review's S-3:** the log's entry on two attempts that end at the same moment gives a reason of process; an orchestrator's addendum in the log names the depth check's run (1,750 rounds outside Gradle, one noted post in each) and keeps the claim as not verified by the build. (4) **The security review's S-1** (Android's backup copies the note "posted" too, so that the first failures on a new phone can go unreported) goes into the contract's limit (8) by CR-026's addition; **S-2** (a mail server or somebody on the path can keep the notification from coming; its absence is no proof that backups work) is accepted, belongs to BUG-056 and to the product owner's question on the rule, and is named in the closing note. (5) The covered line of package `service` beyond the plan's figure is one of a test fixture (`LateVisibleSmsFixtures.kt:382`, by the code review). (6) The security reviewer started `./gradlew --version` once against its brief and reported it; nothing in the build folders is newer than before that call by its reading.
 
 ## Review Findings
 <!-- Summarized from workspace artifacts -->

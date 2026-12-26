@@ -1,0 +1,89 @@
+--- BackupFailureNotice(
+app/src/main/java/com/zegoggles/smssync/App.java:388:            new BackupFailureNotice(this, preferences).autoBackupSwitchedOff();
+app/src/main/java/com/zegoggles/smssync/service/BackupFailureNotice.kt:54:class BackupFailureNotice(private val context: Context, private val preferences: Preferences) {
+app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt:145:            BackupFailureNotice(applicationContext, preferences).attemptEnded(backupType, attempt, result == Result.retry(), now())
+lines=3
+--- .attemptEnded(
+app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt:145:            BackupFailureNotice(applicationContext, preferences).attemptEnded(backupType, attempt, result == Result.retry(), now())
+lines=1
+--- autoBackupSwitchedOff(
+app/src/main/java/com/zegoggles/smssync/App.java:388:            new BackupFailureNotice(this, preferences).autoBackupSwitchedOff();
+app/src/main/java/com/zegoggles/smssync/service/BackupFailureNotice.kt:77:    fun autoBackupSwitchedOff() {
+lines=2
+--- resultOf(
+app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt:137:        val result = resultOf(backupType)
+app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt:151:    private suspend fun resultOf(backupType: BackupType): Result {
+lines=2
+--- result == Result.retry()
+app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt:145:            BackupFailureNotice(applicationContext, preferences).attemptEnded(backupType, attempt, result == Result.retry(), now())
+lines=1
+--- currentCoroutineContext().isActive
+app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt:144:        if (currentCoroutineContext().isActive) {
+lines=1
+--- .notify(
+app/src/main/java/com/zegoggles/smssync/service/BackupFailureNotice.kt:130:            manager.notify(NOTIFICATION_ID, notification(now))
+lines=1
+--- NOTIFICATION_ID = 3
+app/src/main/java/com/zegoggles/smssync/service/BackupFailureNotice.kt:206:        const val NOTIFICATION_ID = 3
+lines=1
+--- "auto_backup_failing_since"
+app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java:373:    private static final String FAILING_SINCE_KEY = "auto_backup_failing_since";
+lines=1
+--- "auto_backup_failure_notified"
+app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java:374:    private static final String FAILURE_NOTIFIED_KEY = "auto_backup_failure_notified";
+lines=1
+--- "backup_gone_through_at_"
+app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java:375:    private static final String GONE_THROUGH_AT_KEY_PREFIX = "backup_gone_through_at_";
+lines=1
+--- notification_auto_backup_failing_
+app/src/main/res/values/strings.xml:53:  <string name="notification_auto_backup_failing_title">Automatic backups are failing</string>
+app/src/main/res/values/strings.xml:54:  <string name="notification_auto_backup_failing_last">Last complete backup: <xliff:g id="kinds_with_times">%1$s</xliff:g>.</string>
+app/src/main/res/values/strings.xml:55:  <string name="notification_auto_backup_failing_not_known">not known</string>
+app/src/main/res/values/strings.xml:56:  <string name="notification_auto_backup_failing_action">Open the app and tap Backup to try it.</string>
+lines=4
+--- R.string.notification_auto_backup_failing_
+app/src/main/java/com/zegoggles/smssync/service/BackupFailureNotice.kt:156:        val title = context.getString(R.string.notification_auto_backup_failing_title)
+app/src/main/java/com/zegoggles/smssync/service/BackupFailureNotice.kt:188:        val whatToDo = context.getString(R.string.notification_auto_backup_failing_action)
+app/src/main/java/com/zegoggles/smssync/service/BackupFailureNotice.kt:195:                context.getString(R.string.notification_auto_backup_failing_not_known)
+app/src/main/java/com/zegoggles/smssync/service/BackupFailureNotice.kt:201:        return context.getString(R.string.notification_auto_backup_failing_last, times) + " " + whatToDo
+lines=4
+--- currentTimeMillis
+app/src/main/java/com/zegoggles/smssync/compat/SmsReceiver.java:64:        values.put(Telephony.TextBasedSmsColumns.DATE, System.currentTimeMillis());
+app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt:133:    internal var now: () -> Long = System::currentTimeMillis
+app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt:740:            .setWhen(System.currentTimeMillis())
+app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt:705:            .setWhen(System.currentTimeMillis())
+lines=4
+--- isBackground()
+app/src/main/java/com/zegoggles/smssync/service/BackupFailureNotice.kt:48: * backup counts for nothing either: BackupType.isBackground() is true for BROADCAST_INTENT and is not asked here.
+lines=1
+--- isNotificationEnabled
+app/src/main/java/com/zegoggles/smssync/preferences/Preferences.java:261:    public boolean isNotificationEnabled() {
+lines=1
+--- fun broadcastFailure_isNotCounted
+app/src/test/java/com/zegoggles/smssync/service/BackupFailureCountTest.kt:307:    fun broadcastFailure_isNotCounted() {
+lines=1
+--- fun completeBroadcastBackup_endsTheStretch_andRemovesTheNotification
+app/src/test/java/com/zegoggles/smssync/service/BackupFailureCountTest.kt:333:    fun completeBroadcastBackup_endsTheStretch_andRemovesTheNotification() = assertACompleteBackupEndsIt(BackupType.BROADCAST_INTENT)
+lines=1
+--- .setOnlyAlertOnce(true)
+app/src/main/java/com/zegoggles/smssync/service/BackupFailureNotice.kt:173:            .setOnlyAlertOnce(true)
+lines=1
+--- other languages
+other-languages-end
+--- not touched
+not-touched-end
+--- count
+36 service/BackupFailureCountTest.kt
+18 service/BackupFailureNotificationTest.kt
+2 FailureNoticeSwitchOffTest.kt
+0 service/BackupFailureTestBench.kt
+--- changed
+ M app/src/main/java/com/zegoggles/smssync/App.java
+ M app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
+ M app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ M app/src/main/res/values/strings.xml
+?? app/src/main/java/com/zegoggles/smssync/service/BackupFailureNotice.kt
+?? app/src/test/java/com/zegoggles/smssync/FailureNoticeSwitchOffTest.kt
+?? app/src/test/java/com/zegoggles/smssync/service/BackupFailureCountTest.kt
+?? app/src/test/java/com/zegoggles/smssync/service/BackupFailureNotificationTest.kt
+?? app/src/test/java/com/zegoggles/smssync/service/BackupFailureTestBench.kt
