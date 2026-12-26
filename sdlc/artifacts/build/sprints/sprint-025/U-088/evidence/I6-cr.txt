@@ -1,0 +1,92 @@
+--- NegativeImapResponseException.RefusedAppend
+app/src/main/java/com/zegoggles/smssync/mail/transport/K9MailTransport.java:216:        } catch (NegativeImapResponseException.RefusedAppend e) {
+k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapFolder.java:1199:                    throw new NegativeImapResponseException.RefusedAppend(
+lines=2
+--- catch (e: MessageRefusedException)
+app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt:438:                    } catch (e: MessageRefusedException) {
+lines=1
+--- new MessageRefusedException(
+app/src/main/java/com/zegoggles/smssync/mail/transport/K9MailTransport.java:218:            throw new MessageRefusedException(
+lines=1
+--- REASON_MESSAGE_REFUSED
+app/src/main/java/com/zegoggles/smssync/activity/MainViewModel.kt:281:        if (output.getString(BackupWorker.KEY_FAILURE_REASON) != BackupWorker.REASON_MESSAGE_REFUSED) {
+app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt:542:            .putString(KEY_FAILURE_REASON, REASON_MESSAGE_REFUSED)
+app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt:742:        const val REASON_MESSAGE_REFUSED = "message_refused"
+lines=3
+--- KEY_REFUSED_KINDS
+app/src/main/java/com/zegoggles/smssync/activity/MainViewModel.kt:284:        val kinds = output.getString(BackupWorker.KEY_REFUSED_KINDS).orEmpty().split(',')
+app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt:543:            .putString(KEY_REFUSED_KINDS, attempt.refused.keys.joinToString(",") { it.name })
+app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt:744:        const val KEY_REFUSED_KINDS = "refused_kinds"
+lines=3
+--- KEY_REFUSED_TEXT
+app/src/main/java/com/zegoggles/smssync/activity/MainViewModel.kt:286:        return RefusedBackupException(kinds, output.getString(BackupWorker.KEY_REFUSED_TEXT))
+app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt:544:        attempt.refused.values.first()?.let { builder.putString(KEY_REFUSED_TEXT, it) }
+app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt:746:        const val KEY_REFUSED_TEXT = "refused_text"
+lines=3
+--- "backup_refused_"
+app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java:325:    private static final String REFUSED_KEY_PREFIX = "backup_refused_";
+lines=1
+--- status_refused_details
+app/src/main/res/values/strings.xml:73:  <string name="status_refused_details">The mail server refused a message (<xliff:g id="kinds">%1$s</xliff:g>). The server says: \u201c<xliff:g id="server_text">%2$s</xliff:g>\u201d. The next backup tries it again.</string>
+app/src/main/res/values/strings.xml:74:  <string name="status_refused_details_no_reason">The mail server refused a message (<xliff:g id="kinds">%1$s</xliff:g>) and gave no reason. The next backup tries it again.</string>
+lines=2
+--- RefusedBackupException(
+app/src/main/java/com/zegoggles/smssync/activity/MainViewModel.kt:286:        return RefusedBackupException(kinds, output.getString(BackupWorker.KEY_REFUSED_TEXT))
+app/src/main/java/com/zegoggles/smssync/service/exception/RefusedBackupException.java:23:    public RefusedBackupException(@NonNull List<DataType> kinds, @Nullable String serverText) {
+lines=2
+--- retryOrGiveUp(
+app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt:168:            retryOrGiveUp(TAG, "BackupWorker")
+app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt:341:            retryOrGiveUp(TAG, "BackupWorker")
+app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt:532:        return retryOrGiveUp(TAG, "BackupWorker", data)
+app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt:189:            retryOrGiveUp(TAG, "RestoreWorker")
+app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt:264:            return retryOrGiveUp(TAG, "RestoreWorker")
+app/src/main/java/com/zegoggles/smssync/service/WorkerRetry.kt:29:internal fun ListenableWorker.retryOrGiveUp(tag: String, site: String, giveUpData: Data? = null): ListenableWorker.Result {
+lines=6
+--- attempt.endPass(
+app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt:505:        attempt.endPass(queried)
+lines=1
+--- attempt.begin
+app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt:205:        attempt.begin(preferences.dataTypePreferences.refused)
+app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt:631:                    attempt.beginPass()   // U-088: the second pass fetches and tries every kind again
+lines=2
+--- U-088
+k9mail-vendored/NOTICE:27:  U-088    NegativeImapResponseException is public and has a nested class RefusedAppend,
+lines=1
+--- BUG-057's part
+--- BUG-057
+app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt:431:                        // BUG-057 (AC-1): the folder is opened here, and the run asks once more whether it is cancelled,
+lines=1
+--- transport.openFolder(
+app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt:435:                        transport.openFolder(cursor.type, preferences.dataTypePreferences)
+app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt:585:        val folder: BackupFolderHandle = transport.openFolder(type, dataTypePreferences)
+lines=2
+--- other languages
+other-languages-end
+--- not touched
+not-touched-end
+--- the four pairs
+19	3	app/src/main/java/com/zegoggles/smssync/mail/transport/K9MailTransport.java
+8	5	app/src/main/java/com/zegoggles/smssync/mail/transport/MailTransport.java
+3	2	k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapFolder.java
+43	1	k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/NegativeImapResponseException.java
+--- count A
+10 mail/transport/RefusalTextTest.kt
+12 mail/transport/RefusedKindsTest.kt
+20 service/RefusedBackupResultTest.kt
+5 activity/RefusedBackupScreenTest.kt
+1 service/CancelBeforeUploadTest.kt
+--- changed
+ M app/src/main/java/com/zegoggles/smssync/activity/MainViewModel.kt
+ M app/src/main/java/com/zegoggles/smssync/activity/StatusPreference.java
+ M app/src/main/java/com/zegoggles/smssync/mail/transport/K9MailTransport.java
+ M app/src/main/java/com/zegoggles/smssync/mail/transport/MailTransport.java
+ M app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
+ M app/src/main/java/com/zegoggles/smssync/service/BackupCursors.java
+ M app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ M app/src/main/java/com/zegoggles/smssync/service/WorkerRetry.kt
+ M app/src/main/res/values/strings.xml
+ M k9mail-vendored/NOTICE
+ M k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapFolder.java
+ M k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/NegativeImapResponseException.java
+?? app/src/main/java/com/zegoggles/smssync/mail/transport/MessageRefusedException.java
+?? app/src/main/java/com/zegoggles/smssync/service/exception/RefusedBackupException.java

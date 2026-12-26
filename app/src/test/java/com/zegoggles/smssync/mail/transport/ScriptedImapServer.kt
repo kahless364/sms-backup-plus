@@ -18,6 +18,7 @@ import kotlin.concurrent.thread
  *
  * A script is a list of steps: a line to send, in which [TAG] stands for the command's tag; a line that
  * begins with "+" also reads the message's text; [CLOSE] closes the connection; [pause] waits (BUG-049).
+ * Every SELECT is answered with [selectReply] (U-088).
  *
  * Messages are named by their X-smssync-date header. Everything recorded is recorded before the answer goes
  * out, so a test may read it when the library's call has returned. A connection that stays silent for
@@ -39,10 +40,18 @@ internal class ScriptedImapServer : AutoCloseable {
     /** BUG-049: the connections accepted so far, and how many of them have ended, from either side. */
     val accepted: Int get() = sockets.size
     val ended = AtomicInteger()
+    /** U-088: the messages whose text has arrived, each as its kind and its date, for example "MMS 1700000120". */
+    val receivedAs = CopyOnWriteArrayList<String>()
+    /** U-088: the messages the server has answered with a final OK, in the same form. */
+    val storedAs = CopyOnWriteArrayList<String>()
 
     /** The final reply to every UID SEARCH, without its tag. */
     @Volatile
     var searchReply = "OK done"
+
+    /** U-088: the final reply to every SELECT, without its tag. */
+    @Volatile
+    var selectReply = "OK done"
 
     init {
         thread(isDaemon = true, name = "bug051-imap-accept") {
@@ -93,7 +102,11 @@ internal class ScriptedImapServer : AutoCloseable {
                 commands.add("$number $command")
                 when (command.substringBefore(' ')) {
                     "LIST" -> send("* LIST (\\Noselect) \"/\" \"\"")
-                    "SELECT" -> send("* 0 EXISTS")
+                    "SELECT" -> {
+                        send("* 0 EXISTS")
+                        send("$tag $selectReply")
+                        continue
+                    }
                     "UID" -> {
                         send("* SEARCH 7")
                         send("$tag $searchReply")
@@ -112,18 +125,24 @@ internal class ScriptedImapServer : AutoCloseable {
         private fun append(tag: String, command: String): Boolean {
             val size = command.substringAfterLast('{').removeSuffix("}").toInt()
             var message: Long? = null
+            var named: String? = null
             for (step in scripts.poll() ?: ACCEPTED) {
                 if (step == CLOSE) return false
                 if (step.startsWith(PAUSE)) {
                     Thread.sleep(step.removePrefix(PAUSE).toLong())
                     continue
                 }
-                if (step.startsWith("$TAG OK")) stored.add(message ?: NO_TEXT)
+                if (step.startsWith("$TAG OK")) {
+                    stored.add(message ?: NO_TEXT)
+                    storedAs.add(named ?: "?")
+                }
                 send(step.replace(TAG, tag))
                 if (step.startsWith("+")) {
                     val text = ByteArray(size + 2).also { input.readFully(it) }.toString(Charsets.ISO_8859_1)
                     message = DATE.find(text)?.groupValues?.get(1)?.toLong() ?: NO_TEXT
                     received.add(message)
+                    named = (KIND.find(text)?.groupValues?.get(1) ?: "?") + " " + message
+                    receivedAs.add(named)
                 }
             }
             return true
@@ -156,5 +175,6 @@ internal class ScriptedImapServer : AutoCloseable {
         /** A message without the date header, or an OK without a text. */
         private const val NO_TEXT = -1L
         private val DATE = Regex("X-smssync-date: ([0-9]+)")
+        private val KIND = Regex("X-smssync-datatype: ([A-Z]+)")
     }
 }

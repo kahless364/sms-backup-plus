@@ -1,0 +1,73 @@
+61527c9a1223d9c807a5b443693c94c811ac11a08678d18b9aed7277b9f4cd8c *-
+ok  053c8d6558a5e94a05907182e13c581749e710b8 app/src/main/java/com/zegoggles/smssync/activity/MainViewModel.kt
+ok  c1bc8491b2940106de7fbdb937f6c1ca9b96236e app/src/main/java/com/zegoggles/smssync/activity/StatusPreference.java
+ok  46e84e0ca5d744513ebd98428620d3032881b746 app/src/main/java/com/zegoggles/smssync/mail/transport/K9MailTransport.java
+ok  b1a585d00dd0a401a4a9129ae267fd00f02c6fce app/src/main/java/com/zegoggles/smssync/mail/transport/MailTransport.java
+ok  cdf287442bea1daeabc1a13c9cf774195fd2d8d9 app/src/main/java/com/zegoggles/smssync/mail/transport/MessageRefusedException.java
+ok  db5f8ed66aee8e486521a228c34d13d9b94930ad app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
+ok  02de8df82f8330997335044c11904bcef855c122 app/src/main/java/com/zegoggles/smssync/service/BackupCursors.java
+ok  7837821def851295e4c10972c40d89da44d0256f app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  6984435a46648163a3248a05f24f31f479fe6246 app/src/main/java/com/zegoggles/smssync/service/WorkerRetry.kt
+ok  8935e5206297ea3f08dff67832a305c3243bb168 app/src/main/java/com/zegoggles/smssync/service/exception/RefusedBackupException.java
+ok  958f55f33199976a8fd80dec4aee18af0599c516 app/src/main/res/values/strings.xml
+ok  47d8932cc3bf07cab1a0093236837d3f978bba4b app/src/test/java/com/zegoggles/smssync/activity/RefusedBackupScreenTest.kt
+ok  1acca0123fea1e40dd921411aef2bfde223e68a2 app/src/test/java/com/zegoggles/smssync/mail/transport/HungConnectionTest.kt
+ok  2b79ad35046f292815c179e4a2c21bbe30a63c9b app/src/test/java/com/zegoggles/smssync/mail/transport/RefusalTextTest.kt
+ok  d7fbbd280a187bf48c1c9051afb6f5599ed2b718 app/src/test/java/com/zegoggles/smssync/mail/transport/RefusedAppendTest.kt
+ok  c52ddfa73d610223ffd213d8df791c5c7c07126f app/src/test/java/com/zegoggles/smssync/mail/transport/RefusedKindsTest.kt
+ok  2750a36bdb34bb22dc52a081a981ba7c9964ae36 app/src/test/java/com/zegoggles/smssync/mail/transport/ScriptedImapServer.kt
+ok  7df474f157b992d24d6fa40351bce18d58c0be67 app/src/test/java/com/zegoggles/smssync/service/CancelBeforeUploadTest.kt
+ok  8378697098ff31174755207de3f2af56561bbab7 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsBackupTest.kt
+ok  67949dbbf04ce324c952ae5bf99aac7a15d6e209 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsRegressionTest.kt
+ok  2ee9f6b058c6f532036416cfd9695eb4341bb766 app/src/test/java/com/zegoggles/smssync/service/RefusedBackupResultTest.kt
+ok  d6d7b9d5d3e8934299106092f2da0054164f13c8 k9mail-vendored/NOTICE
+ok  9f691db61ab521eb0e234b2557b4893131efbb2e k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapFolder.java
+ok  bbc6ee7db6d280427aef24cdba2cdf3ffc7e77e3 k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/NegativeImapResponseException.java
+ M app/src/main/java/com/zegoggles/smssync/activity/MainViewModel.kt
+ M app/src/main/java/com/zegoggles/smssync/activity/StatusPreference.java
+ M app/src/main/java/com/zegoggles/smssync/mail/transport/K9MailTransport.java
+ M app/src/main/java/com/zegoggles/smssync/mail/transport/MailTransport.java
+ M app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
+ M app/src/main/java/com/zegoggles/smssync/service/BackupCursors.java
+ M app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ M app/src/main/java/com/zegoggles/smssync/service/WorkerRetry.kt
+ M app/src/main/res/values/strings.xml
+ M app/src/test/java/com/zegoggles/smssync/mail/transport/HungConnectionTest.kt
+ M app/src/test/java/com/zegoggles/smssync/mail/transport/RefusedAppendTest.kt
+ M app/src/test/java/com/zegoggles/smssync/mail/transport/ScriptedImapServer.kt
+ M app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsBackupTest.kt
+ M app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsRegressionTest.kt
+ M k9mail-vendored/NOTICE
+ M k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapFolder.java
+ M k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/NegativeImapResponseException.java
+?? app/src/main/java/com/zegoggles/smssync/mail/transport/MessageRefusedException.java
+?? app/src/main/java/com/zegoggles/smssync/service/exception/RefusedBackupException.java
+?? app/src/test/java/com/zegoggles/smssync/activity/RefusedBackupScreenTest.kt
+?? app/src/test/java/com/zegoggles/smssync/mail/transport/RefusalTextTest.kt
+?? app/src/test/java/com/zegoggles/smssync/mail/transport/RefusedKindsTest.kt
+?? app/src/test/java/com/zegoggles/smssync/service/CancelBeforeUploadTest.kt
+?? app/src/test/java/com/zegoggles/smssync/service/RefusedBackupResultTest.kt
+warning: in the working copy of 'app/src/main/java/com/zegoggles/smssync/service/WorkerRetry.kt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/src/test/java/com/zegoggles/smssync/mail/transport/HungConnectionTest.kt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/src/test/java/com/zegoggles/smssync/mail/transport/RefusedAppendTest.kt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/src/test/java/com/zegoggles/smssync/mail/transport/ScriptedImapServer.kt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsBackupTest.kt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsRegressionTest.kt', LF will be replaced by CRLF the next time Git touches it
+18	2	app/src/main/java/com/zegoggles/smssync/activity/MainViewModel.kt
+21	0	app/src/main/java/com/zegoggles/smssync/activity/StatusPreference.java
+19	3	app/src/main/java/com/zegoggles/smssync/mail/transport/K9MailTransport.java
+8	5	app/src/main/java/com/zegoggles/smssync/mail/transport/MailTransport.java
+45	0	app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
+9	0	app/src/main/java/com/zegoggles/smssync/service/BackupCursors.java
+180	2	app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+7	2	app/src/main/java/com/zegoggles/smssync/service/WorkerRetry.kt
+2	0	app/src/main/res/values/strings.xml
+1	1	app/src/test/java/com/zegoggles/smssync/mail/transport/HungConnectionTest.kt
+21	12	app/src/test/java/com/zegoggles/smssync/mail/transport/RefusedAppendTest.kt
+22	2	app/src/test/java/com/zegoggles/smssync/mail/transport/ScriptedImapServer.kt
+1	1	app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsBackupTest.kt
+3	3	app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsRegressionTest.kt
+7	0	k9mail-vendored/NOTICE
+3	2	k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapFolder.java
+43	1	k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/NegativeImapResponseException.java
+1164

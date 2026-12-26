@@ -1,0 +1,2 @@
+RESULT newmissed none beyond the expected
+newmissed-exit=0

@@ -24,6 +24,13 @@ No other source modifications were made at the capture (U-027).
 
 Changes made since then, by SMS Backup+ (behavior changes unless noted):
 
+  U-088    NegativeImapResponseException is public and has a nested class RefusedAppend,
+           which ImapFolder.appendMessages throws for a final (tagged) reply to APPEND
+           that is not OK, in place of the plain NegativeImapResponseException of
+           BUG-051. No other command throws it. It carries the reply's free text: what
+           follows the status word NO or BAD and an optional response code in brackets
+           (null when there is none, and for another status word). The exception's
+           message, the alert text and what is sent to the server are as before.
   BUG-049  ImapStore.abortConnections, ImapConnection.abort: added, so that the app
            can close every connection of a store from another thread, pooled or in
            use; none can be opened afterwards, and one whose connect is in flight

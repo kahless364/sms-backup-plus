@@ -5,6 +5,7 @@ import android.util.Log;
 import com.zegoggles.smssync.mail.DataType;
 
 import java.util.ArrayList;
+import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
@@ -64,6 +65,14 @@ public class BackupCursors implements Iterator<BackupCursors.CursorAndType> {
     public int count(DataType type) {
         Cursor cursor = cursorMap.get(type);
         return cursor == null ? 0 : cursor.getCount();
+    }
+
+    /**
+     * U-088: the kinds this fetch has queried, also those whose query returned no row. A kind that the limit
+     * per backup left out (BulkFetcher stops when the limit is used up) is not among them.
+     */
+    public EnumSet<DataType> queried() {
+        return cursorMap.isEmpty() ? EnumSet.noneOf(DataType.class) : EnumSet.copyOf(cursorMap.keySet());
     }
 
     @Override public boolean hasNext() {

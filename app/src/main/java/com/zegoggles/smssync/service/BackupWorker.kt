@@ -40,6 +40,7 @@ import com.zegoggles.smssync.mail.PersonLookup
 import com.zegoggles.smssync.mail.transport.BackupFolderHandle
 import com.zegoggles.smssync.mail.transport.MailException
 import com.zegoggles.smssync.mail.transport.MailTransport
+import com.zegoggles.smssync.mail.transport.MessageRefusedException
 import com.zegoggles.smssync.mail.transport.XOAuth2FailedException
 import com.zegoggles.smssync.preferences.AuthPreferences
 import com.zegoggles.smssync.preferences.DataTypePreferences
@@ -51,6 +52,7 @@ import androidx.hilt.work.HiltWorker
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.ensureActive
+import java.util.EnumMap
 import java.util.EnumSet
 import java.util.Locale
 import kotlinx.coroutines.currentCoroutineContext
@@ -113,6 +115,13 @@ class BackupWorker @AssistedInject constructor(
     /** U-050 AR-004: Injected factory; creates per-run PersonLookup/MessageConverter/TokenRefresher/CalendarSyncer. */
     private val engineFactory: WorkerEngineFactory
 ) : CoroutineWorker(context, params) {
+
+    /**
+     * U-088 (IC-5): what this attempt did, in the app's own words. Read it when doWork has returned a result
+     * (story U-089 does); WorkManager's Result is not asked.
+     */
+    @androidx.annotation.VisibleForTesting(otherwise = androidx.annotation.VisibleForTesting.PRIVATE)
+    internal val attempt = BackupAttempt()
 
     override suspend fun doWork(): Result {
         // U-075 (BUG-029): the type is inferred first, and only a run the user started from the
@@ -191,6 +200,9 @@ class BackupWorker @AssistedInject constructor(
         if (backupType == BackupType.MANUAL && (waited || runAttemptCount > 0)) {
             setProgress(workDataOf(PROGRESS_KEY_STATE to STATE_CALC))
         }
+        // U-088 (IC-5): from here the attempt is a backup. Which kinds are marked as refused is read once, now:
+        // a mark that this attempt writes itself does not make its own refusal a known one.
+        attempt.begin(preferences.dataTypePreferences.refused)
         return backUp(backupType)
     }
 
@@ -311,6 +323,7 @@ class BackupWorker @AssistedInject constructor(
                 // while there is no watermark, checked under the record's lock (a restore may run beside).
                 preferences.dataTypePreferences.markFirstRunDone()
                 Log.i(TAG, "BackupWorker: nothing to backup")
+                passEnded(cursors.queried(), preferences)
                 Result.success(workDataOf(PROGRESS_KEY_BACKED_UP to 0, PROGRESS_KEY_ITEMS_TO_SYNC to 0))
             }
         } catch (e: XOAuth2FailedException) {
@@ -352,6 +365,17 @@ class BackupWorker @AssistedInject constructor(
      * if batch N succeeds and batch N+1 fails, batch N's watermark remains committed and only
      * batch N+1 is retried.
      *
+     * U-088: one failure does not leave the loop. A call of this function is a pass: a run has one, and a
+     * second one when its first meets a refused XOAUTH2 login and the token is renewed. When the mail server
+     * refuses a message ([MessageRefusedException]) while the run's job is active, nothing is recorded for
+     * it, as after any throw; its kind is marked and held back for the rest of the pass (the refused message
+     * and those behind it wait for the run's next attempt or the next backup), and the loop goes on with the
+     * other kinds. A pass in which a kind was refused never ends in success ([endRefused]). A run can, in one
+     * case: a first pass that noted a refusal and then met the refused XOAUTH2 login is followed by a second
+     * pass, which begins anew, offers every kind again and decides alone. Every other exception leaves the
+     * loop and ends the pass as before, also after a refusal: the connection error, the refused login or the
+     * cancellation then decides the result.
+     *
      * U-053 (TE-003): the confirmed-append/watermark gating is now in [appendBatchAndUpdateWatermark],
      * a named `internal` seam exercised directly by [BackupWorkerWatermarkTest].
      */
@@ -385,6 +409,10 @@ class BackupWorker @AssistedInject constructor(
                 currentCoroutineContext().ensureActive()
 
                 val cursor = cursors.next()
+                // U-088: a kind of which the server has refused a message is held back for the rest of the pass. No
+                // further row of it is converted; the cursor is moved through them, each still behind the check above.
+                // Its folder is neither opened nor uploaded to again in this pass.
+                if (cursor.type in attempt.refused) continue
                 Log.v(TAG, "BackupWorker: backing up: $cursor")
 
                 val result = converter.convertMessages(cursor.cursor, cursor.type)
@@ -397,7 +425,21 @@ class BackupWorker @AssistedInject constructor(
 
                     // U-053 (TE-003): delegate confirmed-append + watermark gating to the
                     // named internal seam so tests can exercise this production code directly.
-                    appendBatchAndUpdateWatermark(transport, cursor.type, result, preferences.dataTypePreferences)
+                    // U-088: only a refusal by the server is caught here; any other failure ends the pass as before.
+                    // A refusal that arrives in a cancelled run is part of the cancellation and is not noted.
+                    try {
+                        // BUG-057 (AC-1): the folder is opened here, and the run asks once more whether it is cancelled,
+                        // right before the upload. A cancel that came while the folder was being opened (for a run's
+                        // first message two logins and a SELECT) begins no upload. The seam opens the folder again and
+                        // gets the one the transport has.
+                        transport.openFolder(cursor.type, preferences.dataTypePreferences)
+                        currentCoroutineContext().ensureActive()
+                        appendBatchAndUpdateWatermark(transport, cursor.type, result, preferences.dataTypePreferences)
+                    } catch (e: MessageRefusedException) {
+                        rethrowIfCancelled(e, TAG, "BackupWorker.backupCursors")
+                        currentItemsToSync -= holdBack(cursor, e, preferences)
+                        continue
+                    }
 
                     // Calendar sync per CALLLOG batch (AC-10c / BackupTask.java:282-284)
                     if (cursor.type == DataType.CALLLOG && calendarSyncer != null) {
@@ -425,6 +467,9 @@ class BackupWorker @AssistedInject constructor(
                 ))
             }
 
+            passEnded(cursors.queried(), preferences)
+            if (attempt.refused.isNotEmpty()) return endRefused(config.backupType, backedUpItems)
+
             Log.i(TAG, "BackupWorker: backup complete, backedUp=$backedUpItems")
             return Result.success(workDataOf(
                 PROGRESS_KEY_BACKED_UP to backedUpItems,
@@ -435,6 +480,69 @@ class BackupWorker @AssistedInject constructor(
             // U-026: closeFolders via transport port (does not throw)
             transport.closeFolders()
         }
+    }
+
+    /**
+     * U-088: the mail server has refused a message of [cursor]'s kind. The kind is noted for this pass and
+     * marked for the attempts and backups that follow, with one warning whose cause holds the server's whole
+     * reply, as the device log had it before. Nothing is recorded for the message (CNTR-MODERNIZATION-007, Rule 6).
+     *
+     * @return how many rows of the kind now wait for the next backup, the refused one included
+     */
+    private fun holdBack(cursor: BackupCursors.CursorAndType, e: MessageRefusedException, preferences: Preferences): Int {
+        attempt.refuse(cursor.type, e.serverText)
+        preferences.dataTypePreferences.markRefused(cursor.type)
+        Log.w(TAG, "BackupWorker: the mail server refused a message (${cursor.type}); this kind waits for the next backup", e)
+        return cursor.cursor.count - cursor.cursor.position
+    }
+
+    /**
+     * U-088: a pass has ended and nothing but, at most, refusals failed. Every kind it [queried] and did not find
+     * refused is gone through, and loses its mark if it had one. A kind that the limit per backup left unqueried
+     * keeps its mark.
+     */
+    private fun passEnded(queried: Set<DataType>, preferences: Preferences) {
+        attempt.endPass(queried)
+        preferences.dataTypePreferences.clearRefused(attempt.goneThrough)
+    }
+
+    /**
+     * U-088: the end of a pass in which the server refused one or more kinds and nothing else failed. Such a pass
+     * never ends in success, and a cancelled run ends as a cancellation, not with this result.
+     *  - MANUAL: a failure at once, with the data for the screen, and no retry (the product owner's PO-X).
+     *  - Every other type (BROADCAST_INTENT too: working assumption WA-3): a retry under the cap of INV-3, and at
+     *    the cap a failure with the same data. But if this is the backup's first attempt and every kind refused
+     *    in this pass was already marked when the attempt began its work, a failure at once: the next trigger or
+     *    period tries again (working assumption WA-4).
+     */
+    private suspend fun endRefused(backupType: BackupType, backedUpItems: Int): Result {
+        currentCoroutineContext().ensureActive()
+        val kinds = attempt.refused.keys
+        val data = refusalData()
+        if (backupType == BackupType.MANUAL) {
+            Log.w(TAG, "BackupWorker: backup ended, the mail server refused $kinds, backedUp=$backedUpItems; failure, no retry")
+            return Result.failure(data)
+        }
+        val isNew = runAttemptCount > 0 || !attempt.knownAtStart.containsAll(kinds)
+        if (!isNew) {
+            Log.w(TAG, "BackupWorker: backup ended, the mail server refused $kinds as before, backedUp=$backedUpItems; failure, no retry")
+            return Result.failure(data)
+        }
+        Log.w(TAG, "BackupWorker: backup ended, the mail server refused $kinds, backedUp=$backedUpItems; asking for a retry")
+        return retryOrGiveUp(TAG, "BackupWorker", data)
+    }
+
+    /**
+     * U-088 (AC-6): the data of a refusal's failure: the reason, the refused kinds in the worker's order and the
+     * server's filtered text for the first of them, if it gave one. Nothing else of the server's, no folder and no
+     * account name.
+     */
+    private fun refusalData(): androidx.work.Data {
+        val builder = androidx.work.Data.Builder()
+            .putString(KEY_FAILURE_REASON, REASON_MESSAGE_REFUSED)
+            .putString(KEY_REFUSED_KINDS, attempt.refused.keys.joinToString(",") { it.name })
+        attempt.refused.values.first()?.let { builder.putString(KEY_REFUSED_TEXT, it) }
+        return builder.build()
     }
 
     /**
@@ -456,7 +564,8 @@ class BackupWorker @AssistedInject constructor(
      * @param type       the [DataType] whose IMAP folder receives the messages
      * @param result     the [ConversionResult] containing the messages to append
      * @param dataTypePreferences  the preferences used to persist the watermark
-     * @throws MailException if [openFolder] or [appendMessages] fails
+     * @throws MailException if [openFolder] or [appendMessages] fails; a [MessageRefusedException] when the server
+     *   refuses the message. [backupCursors] catches that one, holds the kind back and goes on with the others (U-088)
      * @throws RequiresLoginException if credentials are rejected
      */
     @androidx.annotation.VisibleForTesting(otherwise = androidx.annotation.VisibleForTesting.PRIVATE)
@@ -519,6 +628,7 @@ class BackupWorker @AssistedInject constructor(
                     // (auth params are immutable; the retry path always needs a new transport
                     // per DES-MODERNIZATION-008 §Behavior-preservation guarantees, point 2).
                     // U-050 AR-004: contactAccessor is now the injected field, not a new ContactAccessor().
+                    attempt.beginPass()   // U-088: the second pass fetches and tries every kind again
                     val newTransport = mailTransportFactory.create()
                     val retryConfig = config.retryWithTransport(newTransport)
                     val retryGroupIds = contactAccessor.getGroupContactIds(
@@ -534,6 +644,7 @@ class BackupWorker @AssistedInject constructor(
                             backupCursors(retryCursors, retryConfig, preferences, converter, calendarSyncer, retryItemsToSync)
                         }
                     } else {
+                        passEnded(retryCursors.queried(), preferences)
                         Result.success(workDataOf(PROGRESS_KEY_BACKED_UP to 0, PROGRESS_KEY_ITEMS_TO_SYNC to 0))
                     }
                 } catch (ignored: MailException) {
@@ -627,6 +738,12 @@ class BackupWorker @AssistedInject constructor(
         const val PROGRESS_KEY_STATE = "state"
         /** WorkData key: failure reason in Result.failure output */
         const val KEY_FAILURE_REASON = "failure_reason"
+        /** U-088: the failure reason of an attempt that ended on nothing but messages the mail server refused. */
+        const val REASON_MESSAGE_REFUSED = "message_refused"
+        /** U-088: WorkData key of that failure: the refused kinds, DataType names in the worker's order, joined by commas. */
+        const val KEY_REFUSED_KINDS = "refused_kinds"
+        /** U-088: WorkData key of that failure: the server's filtered text for the first refused kind; absent when it gave none. */
+        const val KEY_REFUSED_TEXT = "refused_text"
 
         /** U-086: a MANUAL run waits for another backup; the screen's SmsSyncState.WAITING_BACKUP. */
         const val STATE_WAITING = "WAITING_BACKUP"
@@ -705,5 +822,66 @@ class BackupWorker @AssistedInject constructor(
                 )
             } else null
         }
+    }
+}
+
+/**
+ * U-088 (IC-5): what one attempt of a backup did. BackupWorker fills it as it goes; it is complete when doWork
+ * returns a result, whether that is a success, a retry or a failure. An attempt that ends as a cancellation
+ * returns no result and is not described here.
+ *
+ * An attempt has one pass, and a second one when its first meets a refused XOAUTH2 login and the token is
+ * renewed. A kind is "gone through" when a pass that ended without another failure queried it and went through
+ * every row the query returned without a refusal, also if it returned none. A kind that was refused, that is
+ * switched off, that the limit per backup left unqueried, or that was finished before another failure ended the
+ * pass is not gone through. After a second pass the refused kinds and the kinds gone through are those of the
+ * second pass alone: the attempt can then be successful although its first pass noted a refusal.
+ */
+internal class BackupAttempt {
+    private val refusedKinds = EnumMap<DataType, String?>(DataType::class.java)
+    private val through = EnumSet.noneOf(DataType::class.java)
+
+    /** (1) Whether the attempt did a backup. A Skip, and a run that ended because auto backup is off, did not. */
+    var didBackup = false
+        private set
+
+    /** (5) Whether anything but a refusal failed: true from the start of the work, and of a second pass, until that pass has ended without such a failure. */
+    var failedOtherwise = false
+        private set
+
+    /** The kinds that were marked as refused when the attempt began its work. */
+    var knownAtStart: Set<DataType> = emptySet()
+        private set
+
+    /** (3) The kinds refused in the last pass, in the worker's order, each with the server's filtered text, or null where it gave none. */
+    val refused: Map<DataType, String?> get() = refusedKinds
+
+    /** (4) The kinds that were gone through in the last pass; empty unless that pass ended without another failure. */
+    val goneThrough: Set<DataType> get() = through
+
+    /** (2) Whether the attempt was a backup whose last pass ended without a refusal and without any other failure. */
+    val successful: Boolean get() = didBackup && !failedOtherwise && refusedKinds.isEmpty()
+
+    fun begin(marked: Set<DataType>) {
+        didBackup = true
+        failedOtherwise = true
+        knownAtStart = marked.toSet()
+    }
+
+    /** The second pass, after a renewed login, starts anew: it fetches and tries every kind again. */
+    fun beginPass() {
+        refusedKinds.clear()
+        through.clear()
+        failedOtherwise = true
+    }
+
+    fun refuse(type: DataType, serverText: String?) {
+        refusedKinds[type] = serverText
+    }
+
+    /** A pass has ended and nothing but, at most, refusals failed: what it [queried] and did not find refused is gone through. */
+    fun endPass(queried: Set<DataType>) {
+        through.addAll(queried - refusedKinds.keys)
+        failedOtherwise = false
     }
 }

@@ -1,6 +1,7 @@
 package com.zegoggles.smssync.service
 
 import android.util.Log
+import androidx.work.Data
 import androidx.work.ListenableWorker
 import androidx.work.workDataOf
 import com.zegoggles.smssync.scheduler.WorkManagerScheduler
@@ -20,15 +21,19 @@ import com.zegoggles.smssync.scheduler.WorkManagerScheduler
  * real mail failure ends the work without a retry (periodic work waits for its next period).
  *
  * Call this only where a run asks for a retry, never at its start.
+ *
+ * U-088: [giveUpData] takes the place of the reason "backoff_cap_exceeded" in that failure: a backup
+ * that asked for a retry because the mail server refused a message gives the refusal's data instead.
+ * A restore passes none.
  */
-internal fun ListenableWorker.retryOrGiveUp(tag: String, site: String): ListenableWorker.Result {
+internal fun ListenableWorker.retryOrGiveUp(tag: String, site: String, giveUpData: Data? = null): ListenableWorker.Result {
     // Shifting a Long by 64 shifts it by 0: without the limit, attempt 64 would count as 30 s.
     val delaySecs = WorkManagerScheduler.BACKOFF_INITIAL_SECS shl runAttemptCount.coerceAtMost(MAX_SHIFT)
     if (delaySecs <= WorkManagerScheduler.BACKOFF_MAX_SECS) return ListenableWorker.Result.retry()
     Log.w(tag, "$site: backoff cap exceeded at attempt $runAttemptCount; " +
         "a retry would wait more than ${WorkManagerScheduler.BACKOFF_MAX_SECS}s, returning failure")
     // RestoreWorker.KEY_FAILURE_REASON is the same key.
-    return ListenableWorker.Result.failure(workDataOf(BackupWorker.KEY_FAILURE_REASON to "backoff_cap_exceeded"))
+    return ListenableWorker.Result.failure(giveUpData ?: workDataOf(BackupWorker.KEY_FAILURE_REASON to "backoff_cap_exceeded"))
 }
 
 /** 30 s * 2^32 is far above the limit and does not overflow a Long. */

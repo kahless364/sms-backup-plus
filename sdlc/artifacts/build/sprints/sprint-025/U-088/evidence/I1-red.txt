@@ -1,0 +1,424 @@
+ok  b70e0d004e177af6b3167c934e5537b9e0150324 app/src/main/java/com/zegoggles/smssync/activity/MainViewModel.kt
+ok  c3e0693c7f9bd8bc6450eb89ca8763f6efe91850 app/src/main/java/com/zegoggles/smssync/activity/StatusPreference.java
+ok  b13fe7a7b1ef45779f4906d170fd5152ae03a941 app/src/main/java/com/zegoggles/smssync/mail/transport/K9MailTransport.java
+ok  6234feb262155bf7e2da61605609058e5457bcae app/src/main/java/com/zegoggles/smssync/mail/transport/MailTransport.java
+ok  absent app/src/main/java/com/zegoggles/smssync/mail/transport/MessageRefusedException.java
+ok  4547002f2df19af6a8ab1ee5d69872e46feeb99e app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
+ok  2f467770ce18e4e91075f8a00135aa7aa6b1859e app/src/main/java/com/zegoggles/smssync/service/BackupCursors.java
+ok  e0f4b4fafd5f44c11405839e43571ca33f04bad2 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  ae5fc6aa8ce74874a9f942ea973640f10f9d42c2 app/src/main/java/com/zegoggles/smssync/service/WorkerRetry.kt
+ok  absent app/src/main/java/com/zegoggles/smssync/service/exception/RefusedBackupException.java
+ok  a480bb22d8613ac328d5b4e75b36e02ae243d752 app/src/main/res/values/strings.xml
+ok  absent app/src/test/java/com/zegoggles/smssync/activity/RefusedBackupScreenTest.kt
+ok  f91e8969d51fa4d1fa02a4610c33a0e367aff8f9 app/src/test/java/com/zegoggles/smssync/mail/transport/HungConnectionTest.kt
+ok  absent app/src/test/java/com/zegoggles/smssync/mail/transport/RefusalTextTest.kt
+ok  9e5b38d0fd08c300d1580236f1a58b9a14618111 app/src/test/java/com/zegoggles/smssync/mail/transport/RefusedAppendTest.kt
+ok  absent app/src/test/java/com/zegoggles/smssync/mail/transport/RefusedKindsTest.kt
+ok  ba850354f2deb38f308c9c8d7528fef418175005 app/src/test/java/com/zegoggles/smssync/mail/transport/ScriptedImapServer.kt
+ok  absent app/src/test/java/com/zegoggles/smssync/service/CancelBeforeUploadTest.kt
+ok  e7abb9e89b21b68f919819c23a6bd5e83b92b576 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsBackupTest.kt
+ok  997a7c679463f7c6dfd2994a931d0575f570ccc3 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsRegressionTest.kt
+ok  absent app/src/test/java/com/zegoggles/smssync/service/RefusedBackupResultTest.kt
+ok  84940f3873423457dea2b5a03baf210424ceae41 k9mail-vendored/NOTICE
+ok  3424c53b3cf9dfe4beb60ca108103e7b4fb044b0 k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapFolder.java
+ok  d3609013ea16d50b2ce94fd13d4bba622cf55a5b k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/NegativeImapResponseException.java
+ok  b70e0d004e177af6b3167c934e5537b9e0150324 app/src/main/java/com/zegoggles/smssync/activity/MainViewModel.kt
+ok  c3e0693c7f9bd8bc6450eb89ca8763f6efe91850 app/src/main/java/com/zegoggles/smssync/activity/StatusPreference.java
+ok  b13fe7a7b1ef45779f4906d170fd5152ae03a941 app/src/main/java/com/zegoggles/smssync/mail/transport/K9MailTransport.java
+ok  6234feb262155bf7e2da61605609058e5457bcae app/src/main/java/com/zegoggles/smssync/mail/transport/MailTransport.java
+ok  absent app/src/main/java/com/zegoggles/smssync/mail/transport/MessageRefusedException.java
+ok  4547002f2df19af6a8ab1ee5d69872e46feeb99e app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
+ok  2f467770ce18e4e91075f8a00135aa7aa6b1859e app/src/main/java/com/zegoggles/smssync/service/BackupCursors.java
+ok  e0f4b4fafd5f44c11405839e43571ca33f04bad2 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  ae5fc6aa8ce74874a9f942ea973640f10f9d42c2 app/src/main/java/com/zegoggles/smssync/service/WorkerRetry.kt
+ok  absent app/src/main/java/com/zegoggles/smssync/service/exception/RefusedBackupException.java
+ok  a480bb22d8613ac328d5b4e75b36e02ae243d752 app/src/main/res/values/strings.xml
+ok  47d8932cc3bf07cab1a0093236837d3f978bba4b app/src/test/java/com/zegoggles/smssync/activity/RefusedBackupScreenTest.kt
+ok  1acca0123fea1e40dd921411aef2bfde223e68a2 app/src/test/java/com/zegoggles/smssync/mail/transport/HungConnectionTest.kt
+ok  2b79ad35046f292815c179e4a2c21bbe30a63c9b app/src/test/java/com/zegoggles/smssync/mail/transport/RefusalTextTest.kt
+ok  d7fbbd280a187bf48c1c9051afb6f5599ed2b718 app/src/test/java/com/zegoggles/smssync/mail/transport/RefusedAppendTest.kt
+ok  c52ddfa73d610223ffd213d8df791c5c7c07126f app/src/test/java/com/zegoggles/smssync/mail/transport/RefusedKindsTest.kt
+ok  2750a36bdb34bb22dc52a081a981ba7c9964ae36 app/src/test/java/com/zegoggles/smssync/mail/transport/ScriptedImapServer.kt
+ok  absent app/src/test/java/com/zegoggles/smssync/service/CancelBeforeUploadTest.kt
+ok  e7abb9e89b21b68f919819c23a6bd5e83b92b576 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsBackupTest.kt
+ok  997a7c679463f7c6dfd2994a931d0575f570ccc3 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsRegressionTest.kt
+ok  2ee9f6b058c6f532036416cfd9695eb4341bb766 app/src/test/java/com/zegoggles/smssync/service/RefusedBackupResultTest.kt
+ok  84940f3873423457dea2b5a03baf210424ceae41 k9mail-vendored/NOTICE
+ok  3424c53b3cf9dfe4beb60ca108103e7b4fb044b0 k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapFolder.java
+ok  d3609013ea16d50b2ce94fd13d4bba622cf55a5b k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/NegativeImapResponseException.java
+tests-exit=0
+ok  b70e0d004e177af6b3167c934e5537b9e0150324 app/src/main/java/com/zegoggles/smssync/activity/MainViewModel.kt
+ok  c3e0693c7f9bd8bc6450eb89ca8763f6efe91850 app/src/main/java/com/zegoggles/smssync/activity/StatusPreference.java
+ok  b13fe7a7b1ef45779f4906d170fd5152ae03a941 app/src/main/java/com/zegoggles/smssync/mail/transport/K9MailTransport.java
+ok  6234feb262155bf7e2da61605609058e5457bcae app/src/main/java/com/zegoggles/smssync/mail/transport/MailTransport.java
+ok  absent app/src/main/java/com/zegoggles/smssync/mail/transport/MessageRefusedException.java
+ok  4547002f2df19af6a8ab1ee5d69872e46feeb99e app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
+ok  2f467770ce18e4e91075f8a00135aa7aa6b1859e app/src/main/java/com/zegoggles/smssync/service/BackupCursors.java
+ok  e0f4b4fafd5f44c11405839e43571ca33f04bad2 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  ae5fc6aa8ce74874a9f942ea973640f10f9d42c2 app/src/main/java/com/zegoggles/smssync/service/WorkerRetry.kt
+ok  absent app/src/main/java/com/zegoggles/smssync/service/exception/RefusedBackupException.java
+ok  a480bb22d8613ac328d5b4e75b36e02ae243d752 app/src/main/res/values/strings.xml
+ok  47d8932cc3bf07cab1a0093236837d3f978bba4b app/src/test/java/com/zegoggles/smssync/activity/RefusedBackupScreenTest.kt
+ok  1acca0123fea1e40dd921411aef2bfde223e68a2 app/src/test/java/com/zegoggles/smssync/mail/transport/HungConnectionTest.kt
+ok  2b79ad35046f292815c179e4a2c21bbe30a63c9b app/src/test/java/com/zegoggles/smssync/mail/transport/RefusalTextTest.kt
+ok  d7fbbd280a187bf48c1c9051afb6f5599ed2b718 app/src/test/java/com/zegoggles/smssync/mail/transport/RefusedAppendTest.kt
+ok  c52ddfa73d610223ffd213d8df791c5c7c07126f app/src/test/java/com/zegoggles/smssync/mail/transport/RefusedKindsTest.kt
+ok  2750a36bdb34bb22dc52a081a981ba7c9964ae36 app/src/test/java/com/zegoggles/smssync/mail/transport/ScriptedImapServer.kt
+ok  absent app/src/test/java/com/zegoggles/smssync/service/CancelBeforeUploadTest.kt
+ok  e7abb9e89b21b68f919819c23a6bd5e83b92b576 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsBackupTest.kt
+ok  997a7c679463f7c6dfd2994a931d0575f570ccc3 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsRegressionTest.kt
+ok  2ee9f6b058c6f532036416cfd9695eb4341bb766 app/src/test/java/com/zegoggles/smssync/service/RefusedBackupResultTest.kt
+ok  84940f3873423457dea2b5a03baf210424ceae41 k9mail-vendored/NOTICE
+ok  3424c53b3cf9dfe4beb60ca108103e7b4fb044b0 k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapFolder.java
+ok  d3609013ea16d50b2ce94fd13d4bba622cf55a5b k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/NegativeImapResponseException.java
+ok  b70e0d004e177af6b3167c934e5537b9e0150324 app/src/main/java/com/zegoggles/smssync/activity/MainViewModel.kt
+ok  c3e0693c7f9bd8bc6450eb89ca8763f6efe91850 app/src/main/java/com/zegoggles/smssync/activity/StatusPreference.java
+ok  fb5b04d1b0c08b2fbe6ce96d1d847d964c1b0c35 app/src/main/java/com/zegoggles/smssync/mail/transport/K9MailTransport.java
+ok  6234feb262155bf7e2da61605609058e5457bcae app/src/main/java/com/zegoggles/smssync/mail/transport/MailTransport.java
+ok  cdf287442bea1daeabc1a13c9cf774195fd2d8d9 app/src/main/java/com/zegoggles/smssync/mail/transport/MessageRefusedException.java
+ok  9869078cc11f23f79e6d29283a9550bdcc71b4c1 app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
+ok  02de8df82f8330997335044c11904bcef855c122 app/src/main/java/com/zegoggles/smssync/service/BackupCursors.java
+ok  f7137fa98ae9bd1f5739769ea00d9d32998af552 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  6984435a46648163a3248a05f24f31f479fe6246 app/src/main/java/com/zegoggles/smssync/service/WorkerRetry.kt
+ok  8935e5206297ea3f08dff67832a305c3243bb168 app/src/main/java/com/zegoggles/smssync/service/exception/RefusedBackupException.java
+ok  958f55f33199976a8fd80dec4aee18af0599c516 app/src/main/res/values/strings.xml
+ok  47d8932cc3bf07cab1a0093236837d3f978bba4b app/src/test/java/com/zegoggles/smssync/activity/RefusedBackupScreenTest.kt
+ok  1acca0123fea1e40dd921411aef2bfde223e68a2 app/src/test/java/com/zegoggles/smssync/mail/transport/HungConnectionTest.kt
+ok  2b79ad35046f292815c179e4a2c21bbe30a63c9b app/src/test/java/com/zegoggles/smssync/mail/transport/RefusalTextTest.kt
+ok  d7fbbd280a187bf48c1c9051afb6f5599ed2b718 app/src/test/java/com/zegoggles/smssync/mail/transport/RefusedAppendTest.kt
+ok  c52ddfa73d610223ffd213d8df791c5c7c07126f app/src/test/java/com/zegoggles/smssync/mail/transport/RefusedKindsTest.kt
+ok  2750a36bdb34bb22dc52a081a981ba7c9964ae36 app/src/test/java/com/zegoggles/smssync/mail/transport/ScriptedImapServer.kt
+ok  absent app/src/test/java/com/zegoggles/smssync/service/CancelBeforeUploadTest.kt
+ok  e7abb9e89b21b68f919819c23a6bd5e83b92b576 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsBackupTest.kt
+ok  997a7c679463f7c6dfd2994a931d0575f570ccc3 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsRegressionTest.kt
+ok  2ee9f6b058c6f532036416cfd9695eb4341bb766 app/src/test/java/com/zegoggles/smssync/service/RefusedBackupResultTest.kt
+ok  84940f3873423457dea2b5a03baf210424ceae41 k9mail-vendored/NOTICE
+ok  3424c53b3cf9dfe4beb60ca108103e7b4fb044b0 k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapFolder.java
+ok  bbc6ee7db6d280427aef24cdba2cdf3ffc7e77e3 k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/NegativeImapResponseException.java
+stub-exit=0
+warning: in the working copy of 'app/src/main/java/com/zegoggles/smssync/service/WorkerRetry.kt', LF will be replaced by CRLF the next time Git touches it
+8	0	app/src/main/java/com/zegoggles/smssync/mail/transport/K9MailTransport.java
+44	0	app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
+9	0	app/src/main/java/com/zegoggles/smssync/service/BackupCursors.java
+75	0	app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+7	2	app/src/main/java/com/zegoggles/smssync/service/WorkerRetry.kt
+2	0	app/src/main/res/values/strings.xml
+43	1	k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/NegativeImapResponseException.java
+BUILD FAILED in 1m 30s
+exit=1
+refusal=none
+files=6 tests=72 failures=39 errors=0 skipped=0
+  com.zegoggles.smssync.activity.RefusedBackupScreenTest tests=5 failures=4 errors=0 skipped=0 40.373 s
+  com.zegoggles.smssync.mail.transport.HungConnectionTest tests=10 failures=1 errors=0 skipped=0 26.198 s
+  com.zegoggles.smssync.mail.transport.RefusalTextTest tests=10 failures=7 errors=0 skipped=0 7.216 s
+  com.zegoggles.smssync.mail.transport.RefusedAppendTest tests=15 failures=7 errors=0 skipped=0 8.159 s
+  com.zegoggles.smssync.mail.transport.RefusedKindsTest tests=12 failures=7 errors=0 skipped=0 1.518 s
+  com.zegoggles.smssync.service.RefusedBackupResultTest tests=20 failures=13 errors=0 skipped=0 2.007 s
+ok  failed 5.088 s noInsteadOfTheGoAhead_isAFailedUpload
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: type of the failure
+      expected: MessageRefusedException
+      but was : MailException
+      type of the failure
+      expected: MessageRefusedException
+      but was : MailException
+ok  failed 0.734 s refusedSms_leavesNoTrace_andTheNextBackupTakesIt
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: expected: failure; watermark none; 0 recorded; on the server []
+      but was : retry; watermark none; 0 recorded; on the server []
+      expected: failure; watermark none; 0 recorded; on the server []
+      but was : retry; watermark none; 0 recorded; on the server []
+ok  failed 0.238 s secondOfThreeSmsRefused_theFirstCounts_theOthersWaitForTheNextBackup
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: expected: failure; watermark D+0; 1 recorded; on the server [0]
+      but was : retry; watermark D+0; 1 recorded; on the server [0]
+      expected: failure; watermark D+0; 1 recorded; on the server [0]
+      but was : retry; watermark D+0; 1 recorded; on the server [0]
+ok  passed 0.099 s okWithAppendUid_isStored_withoutASearch
+ok  passed 0.148 s severalMessagesInOneCall_theSecondRefused_theCallFails
+ok  passed 0.19 s malformedReply_failsTheBackupAtOnce_andLeavesNoTrace
+ok  passed 0.053 s afterARefusal_theNextUploadUsesTheSameConnection
+ok  passed 0.053 s connectionClosedBeforeTheReply_isAnIoError
+ok  passed 0.131 s searchRefusedAfterTheOk_theUploadFails_andIsRepeated
+ok  passed 0.048 s untaggedLinesBeforeTheOk_decideNothing
+ok  passed 0.056 s okWithoutAppendUid_isStored_andTheMessageIsLookedUp
+ok  failed 0.058 s refusalThatNamesALogin_isStillAMailException
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: type of the failure
+      expected: MessageRefusedException
+      but was : MailException
+      type of the failure
+      expected: MessageRefusedException
+      but was : MailException
+ok  failed 0.069 s noAfterTheText_isAFailedUpload
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: type of the failure
+      expected: MessageRefusedException
+      but was : MailException
+      type of the failure
+      expected: MessageRefusedException
+      but was : MailException
+ok  failed 0.051 s refusalUnderAnotherTag_isAFailedUpload
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: type of the failure
+      expected: MessageRefusedException
+      but was : MailException
+      type of the failure
+      expected: MessageRefusedException
+      but was : MailException
+ok  failed 0.058 s badAfterTheText_isAFailedUpload
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: type of the failure
+      expected: MessageRefusedException
+      but was : MailException
+      type of the failure
+      expected: MessageRefusedException
+      but was : MailException
+class RefusedAppendTest time 8.159 s
+ok  failed 5.272 s formatCharactersAndMarkup_arePassedOnAsTheyAre
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: what the port gives for a text with format characters, markup and a link
+      value of: refusal(...)
+      expected: MessageRefusedException: 100%s %1$d <b>x</b> https://example.org
+      but was : MailException: <none>
+      what the port gives for a text with format characters, markup and a link
+      value of: refusal(...)
+ok  failed 0.16 s refusedAppend_isAMessageRefusedException_withTheServersWords
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: what the port gives for "NO [OVERQUOTA] Mailbox is full"
+      expected: MessageRefusedException: Mailbox is full
+      but was : MailException: <none>
+      what the port gives for "NO [OVERQUOTA] Mailbox is full"
+      expected: MessageRefusedException: Mailbox is full
+      but was : MailException: <none>
+ok  failed 0.12 s longText_isCutTo200_andEndsInAnEllipsis
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: what the port gives for a text of 300 characters
+      value of: refusal(...)
+      expected: MessageRefusedException: abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopq…
+      but was : MailException: <none>
+      what the port gives for a text of 300 characters
+      value of: refusal(...)
+ok  failed 0.102 s otherStatusWord_isARefusalWithoutText
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: what the port gives for the final reply "FOO bar baz"
+      value of: refusal(...)
+      expected: MessageRefusedException: <none>
+      but was : MailException: <none>
+      what the port gives for the final reply "FOO bar baz"
+      value of: refusal(...)
+ok  failed 0.082 s controlCharactersAndLineBreaks_becomeOneSpace
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: what the port gives for a reply with a line feed and a tab
+      value of: refusal(...)
+      expected: MessageRefusedException: Message is too large
+      but was : MailException: <none>
+      what the port gives for a reply with a line feed and a tab
+      value of: refusal(...)
+ok  passed 0.089 s noCharacterIsCutInHalf
+ok  failed 0.079 s replyWithoutWords_hasNoText
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: what the port gives for a reply without words (2 characters)
+      expected: MessageRefusedException: <none>
+      but was : MailException: <none>
+      what the port gives for a reply without words (2 characters)
+      expected: MessageRefusedException: <none>
+      but was : MailException: <none>
+ok  passed 0.102 s searchRefusedAfterTheOk_isNotARefusal_norIsARefusedSelect
+ok  failed 0.084 s userName_isReplacedInAnyCase_beforeTheTextIsCut
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: what the port gives for a text with the user name
+      value of: refusal(...)
+      expected: MessageRefusedException: Quota of … and … exceeded for …
+      but was : MailException: <none>
+      what the port gives for a text with the user name
+      value of: refusal(...)
+ok  passed 0.077 s emptyOrMissingUserName_replacesNothing
+class RefusalTextTest time 7.216 s
+ok  passed 0.424 s firstCallRefused_theSmsIsStored_andTheSecondCallIsNotOffered
+ok  failed 0.111 s refusalWithoutTheGoAhead_doesTheSame
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: on the server after a refusal without the go-ahead
+      expected: [SMS+0, MMS+120, CALLLOG+300]
+      but was : [SMS+0]
+      on the server after a refusal without the go-ahead
+      expected: [SMS+0, MMS+120, CALLLOG+300]
+      but was : [SMS+0]
+ok  passed 0.097 s connectionEndsDuringTheFirstSms_isARetry_andNoOtherKindIsOffered
+ok  failed 0.087 s everyKindRefused_threeAppends_nothingStored
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: offered to the server when the mailbox is full
+      expected: [SMS+0, MMS+120, CALLLOG+300]
+      but was : [SMS+0]
+      offered to the server when the mailbox is full
+      expected: [SMS+0, MMS+120, CALLLOG+300]
+      but was : [SMS+0]
+ok  failed 0.168 s nextBackup_takesTheHeldBackSms_andNothingTwice
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: offered to the server by the next backup
+      expected: [SMS+1, SMS+2]
+      but was : [SMS+1, SMS+2, MMS+120, CALLLOG+300]
+      offered to the server by the next backup
+      expected: [SMS+1, SMS+2]
+      but was : [SMS+1, SMS+2, MMS+120, CALLLOG+300]
+ok  passed 0.093 s replyThatCannotBeRead_failsAtOnce_andNoOtherKindIsOffered
+ok  passed 0.081 s searchRefusedAfterTheOk_isARetry_andNoOtherKindIsOffered
+ok  failed 0.096 s secondSmsRefused_theOtherKindsAreBackedUp_regular
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: on the server after the REGULAR backup
+      expected: [SMS+0, MMS+120, CALLLOG+300]
+      but was : [SMS+0]
+      on the server after the REGULAR backup
+      expected: [SMS+0, MMS+120, CALLLOG+300]
+      but was : [SMS+0]
+ok  passed 0.084 s folderThatCannotBeOpened_isARetry_andNothingIsOffered
+ok  failed 0.084 s smsRefused_thenTheConnectionEndsDuringTheFirstMms_isARetry_andNoCallIsOffered
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: a backup with a refused SMS whose connection then ended during its first MMS
+      expected: retry [SMS+0, MMS+120] SMS none; MMS none; CALLLOG none; 0 recorded; marked [SMS]
+      but was : retry [SMS+0] SMS none; MMS none; CALLLOG none; 0 recorded; marked []
+      a backup with a refused SMS whose connection then ended during its first MMS
+      expected: retry [SMS+0, MMS+120] SMS none; MMS none; CALLLOG none; 0 recorded; marked [SMS]
+      but was : retry [SMS+0] SMS none; MMS none; CALLLOG none; 0 recorded; marked []
+ok  failed 0.084 s firstMmsRefused_theCallIsBackedUp_andTheSecondMmsIsNotOffered
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: on the server after a backup whose first MMS was refused
+      expected: [CALLLOG+300]
+      but was : []
+      on the server after a backup whose first MMS was refused
+      expected: [CALLLOG+300]
+      but was : []
+ok  failed 0.092 s secondSmsRefused_theOtherKindsAreBackedUp_manual
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: on the server after the MANUAL backup
+      expected: [SMS+0, MMS+120, CALLLOG+300]
+      but was : [SMS+0]
+      on the server after the MANUAL backup
+      expected: [SMS+0, MMS+120, CALLLOG+300]
+      but was : [SMS+0]
+class RefusedKindsTest time 1.518 s
+ok  passed 0.092 s manualConnectionError_retriesAsBefore
+ok  passed 0.131 s refusedCall_hasNoCalendarEntry_andAStoredOneHas
+ok  passed 0.115 s quietNewRefusal_retriesAtAttempts0To3
+ok  failed 0.089 s refusal_writesAMark_alsoInAManualBackup_andAKindGoneThroughLosesIt
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: marks after a refused MANUAL backup
+      expected: [SMS]
+      but was : []
+      marks after a refused MANUAL backup
+      expected: [SMS]
+      but was : []
+ok  passed 0.09 s knownRefusalOfOneKind_doesNotStopTheRetriesOfANewOne
+ok  failed 0.083 s manualConnectionErrorAfterARefusal_retriesAsBefore
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: a MANUAL backup with a refused SMS and then a connection error, at attempt 0
+      expected: retry [SMS, MMS]
+      but was : retry [SMS]
+      a MANUAL backup with a refused SMS and then a connection error, at attempt 0
+      expected: retry [SMS, MMS]
+      but was : retry [SMS]
+ok  failed 0.103 s resetAndAccountRemoval_forgetTheMarks
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: marks after clearLastSyncData()
+      expected: []
+      but was : [SMS, MMS, CALLLOG]
+      marks after clearLastSyncData()
+      expected: []
+      but was : [SMS, MMS, CALLLOG]
+ok  failed 0.097 s secondPassThatFindsNothing_goesThroughItsKinds_andRemovesTheirMarks
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: marks after a second pass that found nothing to upload
+      expected: []
+      but was : [SMS]
+      marks after a second pass that found nothing to upload
+      expected: []
+      but was : [SMS]
+ok  failed 0.099 s manualRefusal_failsAtOnce_whateverTheAttempt_newOrKnown
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: end of a refused MANUAL backup at attempt 0, the refusal new
+      expected: failure(message_refused)
+      but was : retry
+      end of a refused MANUAL backup at attempt 0, the refusal new
+      expected: failure(message_refused)
+      but was : retry
+ok  failed 0.074 s refusalThenACancelDuringTheNextKind_endsAsACancellation
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: end of a backup that was cancelled during its MMS, after a refused SMS
+      expected: cancelled
+      but was : retry
+      end of a backup that was cancelled during its MMS, after a refused SMS
+      expected: cancelled
+      but was : retry
+ok  passed 0.126 s noMarkKeepsAKindOutOfARun
+ok  failed 0.08 s refusalInTheSecondPass_endsAsInTheFirst
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: end of a REGULAR backup refused in its second pass
+      expected: retry
+      but was : failure(auth_error_after_refresh)
+      end of a REGULAR backup refused in its second pass
+      expected: retry
+      but was : failure(auth_error_after_refresh)
+ok  failed 0.077 s failureData_holdsTheReason_theKindsInOrder_andTheFirstText
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: data of a failure with a refused SMS and a refused call
+      expected: failure_reason=message_refused; refused_kinds=SMS,CALLLOG; refused_text=Mailbox is full
+      but was : no failure: retry
+      data of a failure with a refused SMS and a refused call
+      expected: failure_reason=message_refused; refused_kinds=SMS,CALLLOG; refused_text=Mailbox is full
+      but was : no failure: retry
+ok  passed 0.118 s kindTheLimitLeftOut_keepsItsMark
+ok  failed 0.075 s quietNewRefusal_givesUpAtTheCap_withTheRefusalsData
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: end of a refused REGULAR backup at attempt 4
+      expected: failure(message_refused)
+      but was : failure(backoff_cap_exceeded)
+      end of a refused REGULAR backup at attempt 4
+      expected: failure(message_refused)
+      but was : failure(backoff_cap_exceeded)
+ok  passed 0.074 s refusalThatArrivesInACancelledRun_isNotNoted
+ok  failed 0.085 s quietKnownRefusal_firstAttempt_failsWithoutRetries
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: end of the first attempt of a REGULAR backup whose refusal was known
+      expected: failure(message_refused)
+      but was : retry
+      end of the first attempt of a REGULAR backup whose refusal was known
+      expected: failure(message_refused)
+      but was : retry
+ok  failed 0.114 s kindWithoutRows_isGoneThrough_andLosesItsMark_alsoWhenNothingIsBackedUp
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: marks after a backup with nothing to back up
+      expected: []
+      but was : [SMS, MMS, CALLLOG]
+      marks after a backup with nothing to back up
+      expected: []
+      but was : [SMS, MMS, CALLLOG]
+ok  failed 0.11 s refusalThenALoginError_isAuthFailed
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: kinds offered when a login is refused after a refusal
+      expected: failure(auth_failed) [SMS, MMS]
+      but was : retry [SMS]
+      kinds offered when a login is refused after a refusal
+      expected: failure(auth_failed) [SMS, MMS]
+      but was : retry [SMS]
+ok  failed 0.165 s attemptOutcome_isKnownAfterASuccess_ARetry_AndAFailure
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: outcome of a REGULAR attempt that asked for a retry after a refusal
+      expected: backup=true successful=false refused=[SMS] through=[MMS, CALLLOG] otherFailure=false
+      but was : backup=false successful=false refused=[] through=[] otherFailure=false
+      outcome of a REGULAR attempt that asked for a retry after a refusal
+      expected: backup=true successful=false refused=[SMS] through=[MMS, CALLLOG] otherFailure=false
+      but was : backup=false successful=false refused=[] through=[] otherFailure=false
+class RefusedBackupResultTest time 2.007 s
+ok  failed 8.413 s refusedBackupWithoutWords_saysThatTheServerGaveNoReason
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: the row after a backup whose SMS was refused without a reason
+      value of:
+          afterBackup(...)
+      expected:
+          ERROR: Error, The mail server refused a message (SMS) and gave no reason. The next backup tries it again.
+      but was:
+ok  passed 0.223 s otherFailures_areShownAsBefore
+ok  failed 30.206 s realRefusedManualBackup_endsAfterOneAttempt_withTheReason
+      com.google.common.truth.AssertionErrorWithFacts: the refused backup has ended within 30000 ms; state CALC
+      expected to be true
+      the refused backup has ended within 30000 ms; state CALC
+      expected to be true
+ok  failed 0.192 s serversWords_areShownCharacterForCharacter
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: the row after a refusal whose words hold format characters, markup and a link
+      expected:
+          ERROR: Error, The mail server refused a message (SMS). The server says: “100%s %1$d <b>x</b> https://example.org”. The next backup tries it again.
+      but was:
+          ERROR: Error, Error during backup/restore:
+          Error
+ok  failed 0.158 s refusedBackup_showsTheKindAndTheServersWords
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: the row after a backup whose SMS was refused
+      expected:
+          ERROR: Error, The mail server refused a message (SMS). The server says: “Mailbox is full”. The next backup tries it again.
+      but was:
+          ERROR: Error, Error during backup/restore:
+          Error
+class RefusedBackupScreenTest time 40.373 s
+ok  passed 10.131 s cancelledInTheSecondAttemptAfterARefusedLogin_theSecondTransportIsClosedToo
+ok  passed 0.343 s afterABackup_noConnectionOfTheRunIsLeftOpen
+ok  passed 2.185 s cancelledWhileItWaitsForTheServer_endsCancelled_andTheNextBackupIsServed
+ok  passed 0.083 s afterClose_everyLaterOperationFailsWithAMailException_alsoOnAFolderThatWasOpen
+ok  passed 0.633 s cancelledDuringAnUploadTheServerConfirmsInTime_theMessageCounts_andIsNotUploadedAgain
+ok  passed 9.114 s answerThatComesInTime_isNotCutOff_thoughTheUploadTakesLongerThanTheLimit
+ok  passed 0.262 s secondAttemptFailsWhileTheRunIsNotCancelled_keepsItsMapping_andItsTransportIsClosedOnTheRunsThread
+ok  failed 0.138 s afterARefusedBackup_noConnectionOfTheRunIsLeftOpen
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: the refused backup
+      expected: failure; watermark none; 0 recorded; on the server []
+      but was : retry; watermark none; 0 recorded; on the server []
+      the refused backup
+      expected: failure; watermark none; 0 recorded; on the server []
+      but was : retry; watermark none; 0 recorded; on the server []
+ok  passed 1.634 s serverThatNeverEndsItsAnswer_theUploadFailsAtTheLimit_andTheNextBackupTakesTheSms
+ok  passed 0.564 s closedTransport_makesNoNewConnection_andItsCallsFailAtOnce
+class HungConnectionTest time 26.198 s
+RESULT run=RED cases=72 expected-failures=39 matches
+judge-exit=0

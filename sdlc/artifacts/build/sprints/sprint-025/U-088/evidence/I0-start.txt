@@ -1,0 +1,48 @@
+9129eeda162331602aa3228dc0017c2601623ccd
+porcelain-end
+ancestor-exit=0
+changed-since-code
+status: implemented
+1a33cb263074de07dfcbd5f75f8cfc6dac4d30e4 CNTR-MODERNIZATION-004-backup-scheduler.md
+df4d7352f9240dcee1234b6c1291a7b7a514349c CNTR-MODERNIZATION-006-sync-state-repository.md
+8ed4298bb6d1d2010e1af2da35e5b07dd3ba0507 CNTR-MODERNIZATION-007-mail-transport.md
+75da3b2b23ca7e00271a3b4b7dec484bad055b1f DES-MODERNIZATION-005-workmanager-scheduler-design.md
+53eb0c223b424792e05b6d4c9af16f56abb1738a DES-MODERNIZATION-009-mail-acl-k9-unpin-design.md
+documents-end
+36f0258c0b27e45da08403633f5e752358f13ea2
+ok  b70e0d004e177af6b3167c934e5537b9e0150324 app/src/main/java/com/zegoggles/smssync/activity/MainViewModel.kt
+ok  c3e0693c7f9bd8bc6450eb89ca8763f6efe91850 app/src/main/java/com/zegoggles/smssync/activity/StatusPreference.java
+ok  b13fe7a7b1ef45779f4906d170fd5152ae03a941 app/src/main/java/com/zegoggles/smssync/mail/transport/K9MailTransport.java
+ok  6234feb262155bf7e2da61605609058e5457bcae app/src/main/java/com/zegoggles/smssync/mail/transport/MailTransport.java
+ok  absent app/src/main/java/com/zegoggles/smssync/mail/transport/MessageRefusedException.java
+ok  4547002f2df19af6a8ab1ee5d69872e46feeb99e app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
+ok  2f467770ce18e4e91075f8a00135aa7aa6b1859e app/src/main/java/com/zegoggles/smssync/service/BackupCursors.java
+ok  e0f4b4fafd5f44c11405839e43571ca33f04bad2 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  ae5fc6aa8ce74874a9f942ea973640f10f9d42c2 app/src/main/java/com/zegoggles/smssync/service/WorkerRetry.kt
+ok  absent app/src/main/java/com/zegoggles/smssync/service/exception/RefusedBackupException.java
+ok  a480bb22d8613ac328d5b4e75b36e02ae243d752 app/src/main/res/values/strings.xml
+ok  absent app/src/test/java/com/zegoggles/smssync/activity/RefusedBackupScreenTest.kt
+ok  f91e8969d51fa4d1fa02a4610c33a0e367aff8f9 app/src/test/java/com/zegoggles/smssync/mail/transport/HungConnectionTest.kt
+ok  absent app/src/test/java/com/zegoggles/smssync/mail/transport/RefusalTextTest.kt
+ok  9e5b38d0fd08c300d1580236f1a58b9a14618111 app/src/test/java/com/zegoggles/smssync/mail/transport/RefusedAppendTest.kt
+ok  absent app/src/test/java/com/zegoggles/smssync/mail/transport/RefusedKindsTest.kt
+ok  ba850354f2deb38f308c9c8d7528fef418175005 app/src/test/java/com/zegoggles/smssync/mail/transport/ScriptedImapServer.kt
+ok  absent app/src/test/java/com/zegoggles/smssync/service/CancelBeforeUploadTest.kt
+ok  e7abb9e89b21b68f919819c23a6bd5e83b92b576 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsBackupTest.kt
+ok  997a7c679463f7c6dfd2994a931d0575f570ccc3 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsRegressionTest.kt
+ok  absent app/src/test/java/com/zegoggles/smssync/service/RefusedBackupResultTest.kt
+ok  84940f3873423457dea2b5a03baf210424ceae41 k9mail-vendored/NOTICE
+ok  3424c53b3cf9dfe4beb60ca108103e7b4fb044b0 k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapFolder.java
+ok  d3609013ea16d50b2ce94fd13d4bba622cf55a5b k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/NegativeImapResponseException.java
+state-exit=0
+U-085 status: done
+U-086 status: done
+BUG-051 status: done
+BUG-049 status: done
+133:    // WorkManagerScheduler (work-runtime-ktx:2.9.1 below) is now the sole scheduler.
+155:    implementation 'androidx.work:work-runtime-ktx:2.9.1'
+1116
+Picked up JAVA_TOOL_OPTIONS:  -Djava.nio.channels.spi.SelectorProvider=sun.nio.ch.WindowsSelectorProvider -Djdk.net.unixdomain.tmpdir=/nonexistent
+No Gradle daemons are running.
+
+Only Daemons for the current Gradle version are displayed. For more on this, please refer to https://docs.gradle.org/9.9.2/userguide/gradle_daemon.html#sec:status in the Gradle documentation.

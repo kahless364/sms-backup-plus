@@ -1,0 +1,49 @@
+Story U-088: check on a device (the plan's section 10; AC-12). Done by the orchestrator on 2026-12-26, after the build, beside the reviews.
+A regression check and three tries for BUG-057's part. Nothing here shows a refusal: the owner's server took every message.
+
+Device: the virtual device Pixel_9_Pro (Android 16, API 36), the owner's mail account over IMAP with TLS.
+APK: the debug build of step I6, SHA-256 61527c9a1223d9c807a5b443693c94c811ac11a08678d18b9aed7277b9f4cd8c (the hash of evidence/I6-final.txt), installed over the build of BUG-049.
+Free space on /data before: 1.2 GB; after: 1.1 GB. App settings as before and after: auto backup on, third-party integration on; no setting was changed.
+Install: no crash line of the app in the device log (38 lines of the app in 15 s).
+Times are the device's clock. Raw logs and screen dumps are kept outside the repository; a screen dump was read only for the status row's texts and deleted.
+
+Step 1. Two SMS sent to the device ("U-088 test 1", "U-088 test 2"), then "Backup".
+  Log: "sending" lines 2; lines for a stored message 2; "BackupWorker: backup complete, backedUp=2" at 06:21:57.023; "the mail server refused a message": 0; crash lines: 0.
+  Screen: "Done", "Successfully backed up 2 items."
+  The first message's pass took 2672 ms, the second 640 ms.
+
+Step 2. "Backup" again at once, nothing new.
+  Log: "BackupWorker.doWork: starting backup, type=MANUAL, attempt=0"; "BackupWorker: nothing to backup"; "sending" lines 0; "the mail server refused a message": 0; crash lines: 0.
+  Screen: "Done", "There were no items to backup."
+  So the first backup left no kind held back, as far as a result can show it (the marks were not read from outside).
+
+Step 4. The app left with the home key and opened again.
+  Screen: "Last item backed up: Dec 26, 2026 6:21:47 AM" (the SMS of step 1 were sent at 06:21:46 to 06:21:47).
+  By the orchestrator's mistake the app was force-stopped once between step 2 and step 4 ("am force-stop", which the plan does not have). It was opened again right after:
+  the scheduled jobs of the app counted 0 before the start and 2 after it; the two settings read as before. No data were cleared and nothing was uninstalled.
+
+Step 3 (BUG-057's part). Three tries. For each: two SMS sent to the device, "Backup", and a tap on "Stop" as soon as the log showed the first "sending ... message(s) to server" line
+(a watcher on the log made the tap). Then one more "Backup".
+
+  try  start         "sending"     tap on "Stop" (Cancel received)   "run cancelled"   after the tap   stored before/after the tap   warning "exception while the run was being cancelled"
+  1    06:23:38.535  06:23:39.782  06:23:39.992                      06:23:41.415      1.423 s         0 / 0                         0
+  2    06:25:15.028  06:25:16.084  06:25:16.306                      06:25:17.866      1.560 s         0 / 0                         0
+  3    06:26:45.248  06:26:46.294  06:26:46.508                      06:26:48.396      1.888 s         0 / 0                         0
+
+  Where the tap fell, by the plan's rule: in all three tries a "sending" line stands before the cancel and neither a line for a stored message nor the warning after it: before the check.
+  The tap came 0.21 to 0.22 s after the "sending" line of the first message; the run ended 1.4 to 1.9 s after the tap, inside the grace of 2 s, with no line of level W or E from the app and no "MailException".
+  Screen after each try: "Canceled", "0/0 items successfully backed up."
+  The backup after each try: "backup complete, backedUp=2" three times, "sending" 2 and stored 2 each; screen "Done", "Successfully backed up 2 items."
+  In those three backups the first message's pass took 2033, 2295 and 2049 ms, the second 612, 650 and 621 ms.
+
+What this shows: under the real WorkManager and against the owner's server, a cancel that came while the first message's folder was being opened ended the run with no upload recorded,
+and the next backup took both messages. The run went on for 1.4 to 1.9 s after the tap and then ended as a cancellation without a warning: the opening ended by itself and the run ended before an upload.
+In try 3 the run ended 1.888 s after the tap; the pass of a first message took 2.0 to 2.7 s in the four complete backups of this check.
+
+What this does not show:
+- A refusal: none arose, and none can be made without disturbing the owner's account (the plan's section 10). Nothing of the story's own behaviour was seen on the device beyond "no refusal, no mark's effect".
+- That no second copy arose in the mail account: the account's label was not read. Eight SMS were sent in this check (2 in step 1, 6 in the tries: "U-088 test 1" and "2", "U-088 stop 1-1" to "3-2"); the app's log has a line for a stored message once for each (2 + 2 + 2 + 2).
+- The check itself: the code writes no line at the check. That the run ended at the check, and not at the loop's head or by the close, is concluded from the lines around it
+  (a "sending" line before the cancel; the end before the 2 s of the grace; no warning).
+- A tap that falls after the check (an upload in flight): no try fell there.
+- An opening that outlasts the 2 s of the grace: none did.

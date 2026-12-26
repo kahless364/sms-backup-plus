@@ -405,7 +405,7 @@ class LateVisibleSmsBackupTest {
         assertThat(ids(run)).containsExactly(late)
         assertThat(h.sms.queries).hasSize(2)
         assertThat(h.sms.queries.flatMap { it.returnedDates }.all { it > D - W_MS }).isTrue()
-        assertThat(run.calls).containsExactly("checkSettings", "openFolder", "appendMessages", "closeFolders").inOrder()
+        assertThat(run.calls).containsExactly("checkSettings", "openFolder", "openFolder", "appendMessages", "closeFolders").inOrder()
 
         h.sms.clearQueries()
         val idle = h.backupRecording()

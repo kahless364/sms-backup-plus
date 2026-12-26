@@ -1,0 +1,215 @@
+ok  053c8d6558a5e94a05907182e13c581749e710b8 app/src/main/java/com/zegoggles/smssync/activity/MainViewModel.kt
+ok  c1bc8491b2940106de7fbdb937f6c1ca9b96236e app/src/main/java/com/zegoggles/smssync/activity/StatusPreference.java
+ok  46e84e0ca5d744513ebd98428620d3032881b746 app/src/main/java/com/zegoggles/smssync/mail/transport/K9MailTransport.java
+ok  b1a585d00dd0a401a4a9129ae267fd00f02c6fce app/src/main/java/com/zegoggles/smssync/mail/transport/MailTransport.java
+ok  cdf287442bea1daeabc1a13c9cf774195fd2d8d9 app/src/main/java/com/zegoggles/smssync/mail/transport/MessageRefusedException.java
+ok  db5f8ed66aee8e486521a228c34d13d9b94930ad app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
+ok  02de8df82f8330997335044c11904bcef855c122 app/src/main/java/com/zegoggles/smssync/service/BackupCursors.java
+ok  7837821def851295e4c10972c40d89da44d0256f app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  6984435a46648163a3248a05f24f31f479fe6246 app/src/main/java/com/zegoggles/smssync/service/WorkerRetry.kt
+ok  8935e5206297ea3f08dff67832a305c3243bb168 app/src/main/java/com/zegoggles/smssync/service/exception/RefusedBackupException.java
+ok  958f55f33199976a8fd80dec4aee18af0599c516 app/src/main/res/values/strings.xml
+ok  47d8932cc3bf07cab1a0093236837d3f978bba4b app/src/test/java/com/zegoggles/smssync/activity/RefusedBackupScreenTest.kt
+ok  1acca0123fea1e40dd921411aef2bfde223e68a2 app/src/test/java/com/zegoggles/smssync/mail/transport/HungConnectionTest.kt
+ok  2b79ad35046f292815c179e4a2c21bbe30a63c9b app/src/test/java/com/zegoggles/smssync/mail/transport/RefusalTextTest.kt
+ok  d7fbbd280a187bf48c1c9051afb6f5599ed2b718 app/src/test/java/com/zegoggles/smssync/mail/transport/RefusedAppendTest.kt
+ok  c52ddfa73d610223ffd213d8df791c5c7c07126f app/src/test/java/com/zegoggles/smssync/mail/transport/RefusedKindsTest.kt
+ok  2750a36bdb34bb22dc52a081a981ba7c9964ae36 app/src/test/java/com/zegoggles/smssync/mail/transport/ScriptedImapServer.kt
+ok  7df474f157b992d24d6fa40351bce18d58c0be67 app/src/test/java/com/zegoggles/smssync/service/CancelBeforeUploadTest.kt
+ok  8378697098ff31174755207de3f2af56561bbab7 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsBackupTest.kt
+ok  67949dbbf04ce324c952ae5bf99aac7a15d6e209 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsRegressionTest.kt
+ok  2ee9f6b058c6f532036416cfd9695eb4341bb766 app/src/test/java/com/zegoggles/smssync/service/RefusedBackupResultTest.kt
+ok  d6d7b9d5d3e8934299106092f2da0054164f13c8 k9mail-vendored/NOTICE
+ok  9f691db61ab521eb0e234b2557b4893131efbb2e k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapFolder.java
+ok  bbc6ee7db6d280427aef24cdba2cdf3ffc7e77e3 k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/NegativeImapResponseException.java
+ok  a6293ab5039da45b762040963733527a9dac5724 k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapResponseParser.java
+ok  0c10fc2105e1b3b431ba0b158c16c1d7ac9bf727 app/src/main/java/com/zegoggles/smssync/service/WorkerCancellation.kt
+ok  053c8d6558a5e94a05907182e13c581749e710b8 end-MainViewModel.kt
+ok  c1bc8491b2940106de7fbdb937f6c1ca9b96236e end-StatusPreference.java
+ok  46e84e0ca5d744513ebd98428620d3032881b746 end-K9MailTransport.java
+ok  b1a585d00dd0a401a4a9129ae267fd00f02c6fce end-MailTransport.java
+ok  cdf287442bea1daeabc1a13c9cf774195fd2d8d9 end-MessageRefusedException.java
+ok  db5f8ed66aee8e486521a228c34d13d9b94930ad end-DataTypePreferences.java
+ok  02de8df82f8330997335044c11904bcef855c122 end-BackupCursors.java
+ok  7837821def851295e4c10972c40d89da44d0256f end-BackupWorker.kt
+ok  6984435a46648163a3248a05f24f31f479fe6246 end-WorkerRetry.kt
+ok  8935e5206297ea3f08dff67832a305c3243bb168 end-RefusedBackupException.java
+ok  958f55f33199976a8fd80dec4aee18af0599c516 end-strings.xml
+ok  d6d7b9d5d3e8934299106092f2da0054164f13c8 end-NOTICE
+ok  9f691db61ab521eb0e234b2557b4893131efbb2e end-ImapFolder.java
+ok  bbc6ee7db6d280427aef24cdba2cdf3ffc7e77e3 end-NegativeImapResponseException.java
+ok  a6293ab5039da45b762040963733527a9dac5724 end-ImapResponseParser.java
+ok  0c10fc2105e1b3b431ba0b158c16c1d7ac9bf727 end-WorkerCancellation.kt
+ok  c4906927f7f71f36d9c9520e80ad7294d0cc1e9c app/src/main/java/com/zegoggles/smssync/activity/MainViewModel.kt
+ok  c1bc8491b2940106de7fbdb937f6c1ca9b96236e app/src/main/java/com/zegoggles/smssync/activity/StatusPreference.java
+ok  46e84e0ca5d744513ebd98428620d3032881b746 app/src/main/java/com/zegoggles/smssync/mail/transport/K9MailTransport.java
+ok  b1a585d00dd0a401a4a9129ae267fd00f02c6fce app/src/main/java/com/zegoggles/smssync/mail/transport/MailTransport.java
+ok  cdf287442bea1daeabc1a13c9cf774195fd2d8d9 app/src/main/java/com/zegoggles/smssync/mail/transport/MessageRefusedException.java
+ok  db5f8ed66aee8e486521a228c34d13d9b94930ad app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
+ok  02de8df82f8330997335044c11904bcef855c122 app/src/main/java/com/zegoggles/smssync/service/BackupCursors.java
+ok  7837821def851295e4c10972c40d89da44d0256f app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  6984435a46648163a3248a05f24f31f479fe6246 app/src/main/java/com/zegoggles/smssync/service/WorkerRetry.kt
+ok  8935e5206297ea3f08dff67832a305c3243bb168 app/src/main/java/com/zegoggles/smssync/service/exception/RefusedBackupException.java
+ok  958f55f33199976a8fd80dec4aee18af0599c516 app/src/main/res/values/strings.xml
+ok  47d8932cc3bf07cab1a0093236837d3f978bba4b app/src/test/java/com/zegoggles/smssync/activity/RefusedBackupScreenTest.kt
+ok  1acca0123fea1e40dd921411aef2bfde223e68a2 app/src/test/java/com/zegoggles/smssync/mail/transport/HungConnectionTest.kt
+ok  2b79ad35046f292815c179e4a2c21bbe30a63c9b app/src/test/java/com/zegoggles/smssync/mail/transport/RefusalTextTest.kt
+ok  d7fbbd280a187bf48c1c9051afb6f5599ed2b718 app/src/test/java/com/zegoggles/smssync/mail/transport/RefusedAppendTest.kt
+ok  c52ddfa73d610223ffd213d8df791c5c7c07126f app/src/test/java/com/zegoggles/smssync/mail/transport/RefusedKindsTest.kt
+ok  2750a36bdb34bb22dc52a081a981ba7c9964ae36 app/src/test/java/com/zegoggles/smssync/mail/transport/ScriptedImapServer.kt
+ok  7df474f157b992d24d6fa40351bce18d58c0be67 app/src/test/java/com/zegoggles/smssync/service/CancelBeforeUploadTest.kt
+ok  8378697098ff31174755207de3f2af56561bbab7 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsBackupTest.kt
+ok  67949dbbf04ce324c952ae5bf99aac7a15d6e209 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsRegressionTest.kt
+ok  2ee9f6b058c6f532036416cfd9695eb4341bb766 app/src/test/java/com/zegoggles/smssync/service/RefusedBackupResultTest.kt
+ok  d6d7b9d5d3e8934299106092f2da0054164f13c8 k9mail-vendored/NOTICE
+ok  9f691db61ab521eb0e234b2557b4893131efbb2e k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapFolder.java
+ok  bbc6ee7db6d280427aef24cdba2cdf3ffc7e77e3 k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/NegativeImapResponseException.java
+ok  a6293ab5039da45b762040963733527a9dac5724 k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapResponseParser.java
+ok  0c10fc2105e1b3b431ba0b158c16c1d7ac9bf727 app/src/main/java/com/zegoggles/smssync/service/WorkerCancellation.kt
+APPLIED M-13
+ok  053c8d6558a5e94a05907182e13c581749e710b8 end-MainViewModel.kt
+ok  c1bc8491b2940106de7fbdb937f6c1ca9b96236e end-StatusPreference.java
+ok  46e84e0ca5d744513ebd98428620d3032881b746 end-K9MailTransport.java
+ok  b1a585d00dd0a401a4a9129ae267fd00f02c6fce end-MailTransport.java
+ok  cdf287442bea1daeabc1a13c9cf774195fd2d8d9 end-MessageRefusedException.java
+ok  db5f8ed66aee8e486521a228c34d13d9b94930ad end-DataTypePreferences.java
+ok  02de8df82f8330997335044c11904bcef855c122 end-BackupCursors.java
+ok  7837821def851295e4c10972c40d89da44d0256f end-BackupWorker.kt
+ok  6984435a46648163a3248a05f24f31f479fe6246 end-WorkerRetry.kt
+ok  8935e5206297ea3f08dff67832a305c3243bb168 end-RefusedBackupException.java
+ok  958f55f33199976a8fd80dec4aee18af0599c516 end-strings.xml
+ok  d6d7b9d5d3e8934299106092f2da0054164f13c8 end-NOTICE
+ok  9f691db61ab521eb0e234b2557b4893131efbb2e end-ImapFolder.java
+ok  bbc6ee7db6d280427aef24cdba2cdf3ffc7e77e3 end-NegativeImapResponseException.java
+ok  a6293ab5039da45b762040963733527a9dac5724 end-ImapResponseParser.java
+ok  0c10fc2105e1b3b431ba0b158c16c1d7ac9bf727 end-WorkerCancellation.kt
+ok  053c8d6558a5e94a05907182e13c581749e710b8 app/src/main/java/com/zegoggles/smssync/activity/MainViewModel.kt
+ok  c1bc8491b2940106de7fbdb937f6c1ca9b96236e app/src/main/java/com/zegoggles/smssync/activity/StatusPreference.java
+ok  46e84e0ca5d744513ebd98428620d3032881b746 app/src/main/java/com/zegoggles/smssync/mail/transport/K9MailTransport.java
+ok  b1a585d00dd0a401a4a9129ae267fd00f02c6fce app/src/main/java/com/zegoggles/smssync/mail/transport/MailTransport.java
+ok  cdf287442bea1daeabc1a13c9cf774195fd2d8d9 app/src/main/java/com/zegoggles/smssync/mail/transport/MessageRefusedException.java
+ok  db5f8ed66aee8e486521a228c34d13d9b94930ad app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
+ok  02de8df82f8330997335044c11904bcef855c122 app/src/main/java/com/zegoggles/smssync/service/BackupCursors.java
+ok  7837821def851295e4c10972c40d89da44d0256f app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  6984435a46648163a3248a05f24f31f479fe6246 app/src/main/java/com/zegoggles/smssync/service/WorkerRetry.kt
+ok  8935e5206297ea3f08dff67832a305c3243bb168 app/src/main/java/com/zegoggles/smssync/service/exception/RefusedBackupException.java
+ok  958f55f33199976a8fd80dec4aee18af0599c516 app/src/main/res/values/strings.xml
+ok  47d8932cc3bf07cab1a0093236837d3f978bba4b app/src/test/java/com/zegoggles/smssync/activity/RefusedBackupScreenTest.kt
+ok  1acca0123fea1e40dd921411aef2bfde223e68a2 app/src/test/java/com/zegoggles/smssync/mail/transport/HungConnectionTest.kt
+ok  2b79ad35046f292815c179e4a2c21bbe30a63c9b app/src/test/java/com/zegoggles/smssync/mail/transport/RefusalTextTest.kt
+ok  d7fbbd280a187bf48c1c9051afb6f5599ed2b718 app/src/test/java/com/zegoggles/smssync/mail/transport/RefusedAppendTest.kt
+ok  c52ddfa73d610223ffd213d8df791c5c7c07126f app/src/test/java/com/zegoggles/smssync/mail/transport/RefusedKindsTest.kt
+ok  2750a36bdb34bb22dc52a081a981ba7c9964ae36 app/src/test/java/com/zegoggles/smssync/mail/transport/ScriptedImapServer.kt
+ok  7df474f157b992d24d6fa40351bce18d58c0be67 app/src/test/java/com/zegoggles/smssync/service/CancelBeforeUploadTest.kt
+ok  8378697098ff31174755207de3f2af56561bbab7 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsBackupTest.kt
+ok  67949dbbf04ce324c952ae5bf99aac7a15d6e209 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsRegressionTest.kt
+ok  2ee9f6b058c6f532036416cfd9695eb4341bb766 app/src/test/java/com/zegoggles/smssync/service/RefusedBackupResultTest.kt
+ok  d6d7b9d5d3e8934299106092f2da0054164f13c8 k9mail-vendored/NOTICE
+ok  9f691db61ab521eb0e234b2557b4893131efbb2e k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapFolder.java
+ok  bbc6ee7db6d280427aef24cdba2cdf3ffc7e77e3 k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/NegativeImapResponseException.java
+ok  a6293ab5039da45b762040963733527a9dac5724 k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapResponseParser.java
+ok  0c10fc2105e1b3b431ba0b158c16c1d7ac9bf727 app/src/main/java/com/zegoggles/smssync/service/WorkerCancellation.kt
+RESTORED
+restore-exit=0
+BUILD FAILED in 42s
+exit=1
+refusal=none
+files=5 tests=62 failures=4 errors=0 skipped=0
+  com.zegoggles.smssync.activity.RefusedBackupScreenTest tests=5 failures=4 errors=0 skipped=0 10.088 s
+  com.zegoggles.smssync.mail.transport.RefusalTextTest tests=10 failures=0 errors=0 skipped=0 6.843 s
+  com.zegoggles.smssync.mail.transport.RefusedAppendTest tests=15 failures=0 errors=0 skipped=0 7.749 s
+  com.zegoggles.smssync.mail.transport.RefusedKindsTest tests=12 failures=0 errors=0 skipped=0 8.991 s
+  com.zegoggles.smssync.service.RefusedBackupResultTest tests=20 failures=0 errors=0 skipped=0 3.366 s
+ok  passed 4.74 s noInsteadOfTheGoAhead_isAFailedUpload
+ok  passed 0.707 s refusedSms_leavesNoTrace_andTheNextBackupTakesIt
+ok  passed 0.339 s secondOfThreeSmsRefused_theFirstCounts_theOthersWaitForTheNextBackup
+ok  passed 0.088 s okWithAppendUid_isStored_withoutASearch
+ok  passed 0.058 s severalMessagesInOneCall_theSecondRefused_theCallFails
+ok  passed 0.126 s malformedReply_failsTheBackupAtOnce_andLeavesNoTrace
+ok  passed 0.05 s afterARefusal_theNextUploadUsesTheSameConnection
+ok  passed 0.06 s connectionClosedBeforeTheReply_isAnIoError
+ok  passed 0.124 s searchRefusedAfterTheOk_theUploadFails_andIsRepeated
+ok  passed 0.046 s untaggedLinesBeforeTheOk_decideNothing
+ok  passed 0.05 s okWithoutAppendUid_isStored_andTheMessageIsLookedUp
+ok  passed 0.048 s refusalThatNamesALogin_isStillAMailException
+ok  passed 0.044 s noAfterTheText_isAFailedUpload
+ok  passed 0.059 s refusalUnderAnotherTag_isAFailedUpload
+ok  passed 0.05 s badAfterTheText_isAFailedUpload
+class RefusedAppendTest time 7.749 s
+ok  passed 4.932 s formatCharactersAndMarkup_arePassedOnAsTheyAre
+ok  passed 0.127 s refusedAppend_isAMessageRefusedException_withTheServersWords
+ok  passed 0.085 s longText_isCutTo200_andEndsInAnEllipsis
+ok  passed 0.064 s otherStatusWord_isARefusalWithoutText
+ok  passed 0.078 s controlCharactersAndLineBreaks_becomeOneSpace
+ok  passed 0.077 s noCharacterIsCutInHalf
+ok  passed 0.077 s replyWithoutWords_hasNoText
+ok  passed 0.088 s searchRefusedAfterTheOk_isNotARefusal_norIsARefusedSelect
+ok  passed 0.09 s userName_isReplacedInAnyCase_beforeTheTextIsCut
+ok  passed 0.057 s emptyOrMissingUserName_replacesNothing
+class RefusalTextTest time 6.843 s
+ok  passed 5.795 s firstCallRefused_theSmsIsStored_andTheSecondCallIsNotOffered
+ok  passed 0.264 s refusalWithoutTheGoAhead_doesTheSame
+ok  passed 0.141 s connectionEndsDuringTheFirstSms_isARetry_andNoOtherKindIsOffered
+ok  passed 0.182 s everyKindRefused_threeAppends_nothingStored
+ok  passed 0.313 s nextBackup_takesTheHeldBackSms_andNothingTwice
+ok  passed 0.121 s replyThatCannotBeRead_failsAtOnce_andNoOtherKindIsOffered
+ok  passed 0.106 s searchRefusedAfterTheOk_isARetry_andNoOtherKindIsOffered
+ok  passed 0.188 s secondSmsRefused_theOtherKindsAreBackedUp_regular
+ok  passed 0.111 s folderThatCannotBeOpened_isARetry_andNothingIsOffered
+ok  passed 0.139 s smsRefused_thenTheConnectionEndsDuringTheFirstMms_isARetry_andNoCallIsOffered
+ok  passed 0.156 s firstMmsRefused_theCallIsBackedUp_andTheSecondMmsIsNotOffered
+ok  passed 0.257 s secondSmsRefused_theOtherKindsAreBackedUp_manual
+class RefusedKindsTest time 8.991 s
+ok  passed 0.215 s manualConnectionError_retriesAsBefore
+ok  passed 0.285 s refusedCall_hasNoCalendarEntry_andAStoredOneHas
+ok  passed 0.461 s quietNewRefusal_retriesAtAttempts0To3
+ok  passed 0.142 s refusal_writesAMark_alsoInAManualBackup_andAKindGoneThroughLosesIt
+ok  passed 0.13 s knownRefusalOfOneKind_doesNotStopTheRetriesOfANewOne
+ok  passed 0.109 s manualConnectionErrorAfterARefusal_retriesAsBefore
+ok  passed 0.109 s resetAndAccountRemoval_forgetTheMarks
+ok  passed 0.134 s secondPassThatFindsNothing_goesThroughItsKinds_andRemovesTheirMarks
+ok  passed 0.147 s manualRefusal_failsAtOnce_whateverTheAttempt_newOrKnown
+ok  passed 0.112 s refusalThenACancelDuringTheNextKind_endsAsACancellation
+ok  passed 0.142 s noMarkKeepsAKindOutOfARun
+ok  passed 0.123 s refusalInTheSecondPass_endsAsInTheFirst
+ok  passed 0.25 s failureData_holdsTheReason_theKindsInOrder_andTheFirstText
+ok  passed 0.121 s kindTheLimitLeftOut_keepsItsMark
+ok  passed 0.124 s quietNewRefusal_givesUpAtTheCap_withTheRefusalsData
+ok  passed 0.078 s refusalThatArrivesInACancelledRun_isNotNoted
+ok  passed 0.144 s quietKnownRefusal_firstAttempt_failsWithoutRetries
+ok  passed 0.158 s kindWithoutRows_isGoneThrough_andLosesItsMark_alsoWhenNothingIsBackedUp
+ok  passed 0.122 s refusalThenALoginError_isAuthFailed
+ok  passed 0.233 s attemptOutcome_isKnownAfterASuccess_ARetry_AndAFailure
+class RefusedBackupResultTest time 3.366 s
+ok  failed 7.536 s refusedBackupWithoutWords_saysThatTheServerGaveNoReason
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: the row after a backup whose SMS was refused without a reason
+      value of:
+          afterBackup(...)
+      expected:
+          ERROR: Error, The mail server refused a message (SMS) and gave no reason. The next backup tries it again.
+      but was:
+ok  passed 0.364 s otherFailures_areShownAsBefore
+ok  failed 0.555 s realRefusedManualBackup_endsAfterOneAttempt_withTheReason
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: the row after the real worker's refused backup
+      expected:
+          ERROR: Error, The mail server refused a message (SMS, MMS). The server says: “Mailbox is full”. The next backup tries it again.
+      but was:
+          ERROR: Error, Error during backup/restore:
+          Error
+ok  failed 0.242 s serversWords_areShownCharacterForCharacter
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: the row after a refusal whose words hold format characters, markup and a link
+      expected:
+          ERROR: Error, The mail server refused a message (SMS). The server says: “100%s %1$d <b>x</b> https://example.org”. The next backup tries it again.
+      but was:
+          ERROR: Error, Error during backup/restore:
+          Error
+ok  failed 0.169 s refusedBackup_showsTheKindAndTheServersWords
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: the row after a backup whose SMS was refused
+      expected:
+          ERROR: Error, The mail server refused a message (SMS). The server says: “Mailbox is full”. The next backup tries it again.
+      but was:
+          ERROR: Error, Error during backup/restore:
+          Error
+class RefusedBackupScreenTest time 10.088 s
+RESULT run=M-13 cases=62 expected-failures=4 matches
+judge-exit=0

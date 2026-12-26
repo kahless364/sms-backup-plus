@@ -68,9 +68,12 @@ public interface MailTransport {
      * The adapter unwraps the k-9 {@code Message} list from {@link ConversionResult} inside
      * {@code mail.*}; the k-9 list never crosses this port.
      *
-     * <p><b>Confirmed append (CNTR-MODERNIZATION-007 v3, Rule 6; BUG-010, BUG-051):</b> returns only
-     * after the server has stored every message in {@code result}, and throws otherwise, also when the
-     * server refuses a message. Callers MUST advance the watermark for this batch only after a normal
+     * <p><b>Confirmed append (CNTR-MODERNIZATION-007, Rule 6; BUG-010, BUG-051, U-088):</b> returns only
+     * after the server has stored every message in {@code result}, and throws otherwise. When the
+     * server refuses a message (its final reply to the message's APPEND is not OK), it throws a
+     * {@link MessageRefusedException}, which carries the server's free text for display; nothing else
+     * has that type. The backup then holds back the refused message's kind for the rest of the pass
+     * and goes on with the other kinds; any other failure ends the pass (CNTR-MODERNIZATION-004). Callers MUST advance the watermark for this batch only after a normal
      * return and only from the returned date; the SMS watermark never moves down (U-070). A call can
      * throw although the server has stored a message, and a later backup can then upload it again.
      * Rule 6 has the details, the accepted limits and the known gaps.
@@ -80,8 +83,8 @@ public interface MailTransport {
      * @return the highest message date of the call, {@link ConversionResult#getMaxDate()}, in the unit of
      *         the phone's own record (SMS and call log: milliseconds; MMS: seconds). Never a wall-clock
      *         "now" value.
-     * @throws MailException on any IMAP failure, a refusal by the server included; the caller must not
-     *         advance the watermark
+     * @throws MailException on any IMAP failure; a refusal by the server is its subtype
+     *         {@link MessageRefusedException}. The caller must not advance the watermark
      * @throws RequiresLoginException when credentials are rejected
      */
     long appendMessages(BackupFolderHandle folder, ConversionResult result)

@@ -4,6 +4,7 @@ import android.content.Context
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import androidx.work.Data
 import androidx.work.WorkInfo
 import androidx.work.WorkManager
 import com.zegoggles.smssync.mail.DataType
@@ -16,6 +17,7 @@ import com.zegoggles.smssync.service.BackupWorker
 import com.zegoggles.smssync.service.RestoreWorker
 import com.zegoggles.smssync.service.WorkManagerCancelCollector
 import com.zegoggles.smssync.service.exception.EncryptionDegradedException
+import com.zegoggles.smssync.service.exception.RefusedBackupException
 import com.zegoggles.smssync.service.state.BackupState
 import com.zegoggles.smssync.service.state.RestoreState
 import com.zegoggles.smssync.service.state.SmsSyncState
@@ -250,8 +252,7 @@ class MainViewModel @Inject constructor(
                     workInfo.outputData.getInt(BackupWorker.PROGRESS_KEY_ITEMS_TO_SYNC, 0),
                     backupType, null, null)
             WorkInfo.State.FAILED ->
-                BackupState(SmsSyncState.ERROR, 0, 0, backupType, null,
-                    MailException("BackupWorker failed"))
+                BackupState(SmsSyncState.ERROR, 0, 0, backupType, null, failureOf(workInfo.outputData))
             WorkInfo.State.CANCELLED ->
                 BackupState(SmsSyncState.CANCELED_BACKUP, 0, 0, backupType, null, null)
             WorkInfo.State.RUNNING -> {
@@ -268,6 +269,21 @@ class MainViewModel @Inject constructor(
             }
             else -> null
         }
+    }
+
+    /**
+     * U-088: what a failed backup tells the screen. Only a refusal by the mail server has words of its own: the
+     * refused kinds and the server's filtered text, read from the worker's named keys. Every other failure is
+     * shown as before. The worker's general failure reason can hold a provider's or a library's own text and is
+     * never shown.
+     */
+    private fun failureOf(output: Data): Exception {
+        if (output.getString(BackupWorker.KEY_FAILURE_REASON) != BackupWorker.REASON_MESSAGE_REFUSED) {
+            return MailException("BackupWorker failed")
+        }
+        val kinds = output.getString(BackupWorker.KEY_REFUSED_KINDS).orEmpty().split(',')
+            .mapNotNull { name -> DataType.values().firstOrNull { it.name == name } }
+        return RefusedBackupException(kinds, output.getString(BackupWorker.KEY_REFUSED_TEXT))
     }
 
     private fun mapBackupProgressState(progressState: String): SmsSyncState? {

@@ -1,0 +1,109 @@
+ok  053c8d6558a5e94a05907182e13c581749e710b8 app/src/main/java/com/zegoggles/smssync/activity/MainViewModel.kt
+ok  c1bc8491b2940106de7fbdb937f6c1ca9b96236e app/src/main/java/com/zegoggles/smssync/activity/StatusPreference.java
+ok  46e84e0ca5d744513ebd98428620d3032881b746 app/src/main/java/com/zegoggles/smssync/mail/transport/K9MailTransport.java
+ok  b1a585d00dd0a401a4a9129ae267fd00f02c6fce app/src/main/java/com/zegoggles/smssync/mail/transport/MailTransport.java
+ok  cdf287442bea1daeabc1a13c9cf774195fd2d8d9 app/src/main/java/com/zegoggles/smssync/mail/transport/MessageRefusedException.java
+ok  db5f8ed66aee8e486521a228c34d13d9b94930ad app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
+ok  02de8df82f8330997335044c11904bcef855c122 app/src/main/java/com/zegoggles/smssync/service/BackupCursors.java
+ok  2eb65ab59842b0bb296f9f491a7f3e812a9e573d app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  6984435a46648163a3248a05f24f31f479fe6246 app/src/main/java/com/zegoggles/smssync/service/WorkerRetry.kt
+ok  8935e5206297ea3f08dff67832a305c3243bb168 app/src/main/java/com/zegoggles/smssync/service/exception/RefusedBackupException.java
+ok  958f55f33199976a8fd80dec4aee18af0599c516 app/src/main/res/values/strings.xml
+ok  47d8932cc3bf07cab1a0093236837d3f978bba4b app/src/test/java/com/zegoggles/smssync/activity/RefusedBackupScreenTest.kt
+ok  1acca0123fea1e40dd921411aef2bfde223e68a2 app/src/test/java/com/zegoggles/smssync/mail/transport/HungConnectionTest.kt
+ok  2b79ad35046f292815c179e4a2c21bbe30a63c9b app/src/test/java/com/zegoggles/smssync/mail/transport/RefusalTextTest.kt
+ok  d7fbbd280a187bf48c1c9051afb6f5599ed2b718 app/src/test/java/com/zegoggles/smssync/mail/transport/RefusedAppendTest.kt
+ok  c52ddfa73d610223ffd213d8df791c5c7c07126f app/src/test/java/com/zegoggles/smssync/mail/transport/RefusedKindsTest.kt
+ok  2750a36bdb34bb22dc52a081a981ba7c9964ae36 app/src/test/java/com/zegoggles/smssync/mail/transport/ScriptedImapServer.kt
+ok  absent app/src/test/java/com/zegoggles/smssync/service/CancelBeforeUploadTest.kt
+ok  e7abb9e89b21b68f919819c23a6bd5e83b92b576 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsBackupTest.kt
+ok  997a7c679463f7c6dfd2994a931d0575f570ccc3 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsRegressionTest.kt
+ok  2ee9f6b058c6f532036416cfd9695eb4341bb766 app/src/test/java/com/zegoggles/smssync/service/RefusedBackupResultTest.kt
+ok  d6d7b9d5d3e8934299106092f2da0054164f13c8 k9mail-vendored/NOTICE
+ok  9f691db61ab521eb0e234b2557b4893131efbb2e k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapFolder.java
+ok  bbc6ee7db6d280427aef24cdba2cdf3ffc7e77e3 k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/NegativeImapResponseException.java
+ok  053c8d6558a5e94a05907182e13c581749e710b8 app/src/main/java/com/zegoggles/smssync/activity/MainViewModel.kt
+ok  c1bc8491b2940106de7fbdb937f6c1ca9b96236e app/src/main/java/com/zegoggles/smssync/activity/StatusPreference.java
+ok  46e84e0ca5d744513ebd98428620d3032881b746 app/src/main/java/com/zegoggles/smssync/mail/transport/K9MailTransport.java
+ok  b1a585d00dd0a401a4a9129ae267fd00f02c6fce app/src/main/java/com/zegoggles/smssync/mail/transport/MailTransport.java
+ok  cdf287442bea1daeabc1a13c9cf774195fd2d8d9 app/src/main/java/com/zegoggles/smssync/mail/transport/MessageRefusedException.java
+ok  db5f8ed66aee8e486521a228c34d13d9b94930ad app/src/main/java/com/zegoggles/smssync/preferences/DataTypePreferences.java
+ok  02de8df82f8330997335044c11904bcef855c122 app/src/main/java/com/zegoggles/smssync/service/BackupCursors.java
+ok  2eb65ab59842b0bb296f9f491a7f3e812a9e573d app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  6984435a46648163a3248a05f24f31f479fe6246 app/src/main/java/com/zegoggles/smssync/service/WorkerRetry.kt
+ok  8935e5206297ea3f08dff67832a305c3243bb168 app/src/main/java/com/zegoggles/smssync/service/exception/RefusedBackupException.java
+ok  958f55f33199976a8fd80dec4aee18af0599c516 app/src/main/res/values/strings.xml
+ok  47d8932cc3bf07cab1a0093236837d3f978bba4b app/src/test/java/com/zegoggles/smssync/activity/RefusedBackupScreenTest.kt
+ok  1acca0123fea1e40dd921411aef2bfde223e68a2 app/src/test/java/com/zegoggles/smssync/mail/transport/HungConnectionTest.kt
+ok  2b79ad35046f292815c179e4a2c21bbe30a63c9b app/src/test/java/com/zegoggles/smssync/mail/transport/RefusalTextTest.kt
+ok  d7fbbd280a187bf48c1c9051afb6f5599ed2b718 app/src/test/java/com/zegoggles/smssync/mail/transport/RefusedAppendTest.kt
+ok  c52ddfa73d610223ffd213d8df791c5c7c07126f app/src/test/java/com/zegoggles/smssync/mail/transport/RefusedKindsTest.kt
+ok  2750a36bdb34bb22dc52a081a981ba7c9964ae36 app/src/test/java/com/zegoggles/smssync/mail/transport/ScriptedImapServer.kt
+ok  7df474f157b992d24d6fa40351bce18d58c0be67 app/src/test/java/com/zegoggles/smssync/service/CancelBeforeUploadTest.kt
+ok  8378697098ff31174755207de3f2af56561bbab7 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsBackupTest.kt
+ok  67949dbbf04ce324c952ae5bf99aac7a15d6e209 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsRegressionTest.kt
+ok  2ee9f6b058c6f532036416cfd9695eb4341bb766 app/src/test/java/com/zegoggles/smssync/service/RefusedBackupResultTest.kt
+ok  d6d7b9d5d3e8934299106092f2da0054164f13c8 k9mail-vendored/NOTICE
+ok  9f691db61ab521eb0e234b2557b4893131efbb2e k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapFolder.java
+ok  bbc6ee7db6d280427aef24cdba2cdf3ffc7e77e3 k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/NegativeImapResponseException.java
+b57tests-exit=0
+BUILD FAILED in 37s
+exit=1
+refusal=none
+files=3 tests=30 failures=3 errors=0 skipped=0
+  com.zegoggles.smssync.service.CancelBeforeUploadTest tests=1 failures=1 errors=0 skipped=0 7.877 s
+  com.zegoggles.smssync.service.LateVisibleSmsBackupTest tests=26 failures=1 errors=0 skipped=0 11.763 s
+  com.zegoggles.smssync.service.LateVisibleSmsRegressionTest tests=3 failures=1 errors=0 skipped=0 8.704 s
+ok  failed 6.976 s cancelledWhileTheFolderIsBeingOpened_neverUploads_andTheNextBackupTakesTheSms
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: uploads of a backup that was cancelled while its folder was being opened
+      expected: 0
+      but was : 1
+      uploads of a backup that was cancelled while its folder was being opened
+      expected: 0
+      but was : 1
+class CancelBeforeUploadTest time 7.877 s
+ok  passed 6.933 s ac18_mmsWatermark_isWrittenAsToday_inSecondsAndOutright
+ok  passed 0.68 s ac11_backupOfOnlyAnOlderLateRow_neverLowersTheWatermark
+ok  passed 0.148 s ac15_recordOnlyWritesKeepTheFirstRun_emptyFirstRunWritesTheSentinel
+ok  passed 0.2 s ac21_rowsTheConverterRejects_recordedAsExamined_lateSmsNotStarved_noLogin
+ok  passed 0.148 s ac16_upgrade_firstBackupUploadsExactlyTheForwardRows_laterLateRowUploaded
+ok  passed 0.131 s ac15_firstRun_sendsOnlyTodaysQuery_andUploadsEverySmsOnce
+ok  passed 0.103 s ac5_lateRowAtWMinus1msBelowTheWatermark_isUploaded
+ok  passed 0.121 s ac9_openFolderFails_nothingSaved_rowsUploadedByTheNextBackup
+ok  passed 0.079 s ac5_rowExactlyWBelowTheWatermark_isNotReturnedByTheProvider
+ok  passed 0.16 s ic2_xoauthRetryPath_alsoRunsTheLookBack
+ok  passed 0.11 s ac9_loginFails_nothingSaved_rowsUploadedByTheNextBackup
+ok  passed 0.128 s ac3_lateDraftAndOutOfGroupNotUploaded_inGroupUploaded_windowCarriesTheSameClauses
+ok  passed 0.127 s ac2b_lateRowsCountAgainstTheLimit_mmsBudgetReducedByExactlyThatNumber
+ok  passed 0.178 s ac2c_alreadyBackedUpWindowRows_areNotCountedAgainstTheLimit
+ok  passed 0.123 s ac10_deathAfterTheServerConfirmed_onlyThatMessageTwice_oneCommitPerRowCarriesBoth
+ok  passed 0.097 s ac22_logLinesCarryCountsOnly_noAddressOrBodyAnywhere
+ok  passed 0.082 s ac8_rowWhoseTypeChangesFromOutboxToSent_isNotAppendedAgain
+ok  passed 0.136 s ac7_runsWithALateRow_noRowIdentityOrTripleTwice
+ok  passed 0.104 s ac20_pruning_entryWMinus1msBelowKeptAndSuppresses_entryExactlyWBelowRemoved
+ok  passed 0.099 s ac9_cancelledDuringTheAppend_nothingSaved_rowsUploadedByTheNextBackup
+ok  passed 0.095 s ac9_appendFails_nothingSaved_rowsUploadedByTheNextBackup
+ok  passed 0.054 s ac11_confirmedDateMinusOne_leavesTheWatermarkUnchanged
+ok  passed 0.153 s race_restoreRecordsAndInsertsWhileTheQueriesRun_restoredRowsNotUploaded
+ok  passed 0.406 s ac18_mmsAndCallLog_keepTodaysQueries_noWindowQuery_lateRowsNotSelected
+ok  failed 0.144 s ac19_onlyRowsWithinWAreReturned_oneExtraQuery_noExtraServerCall
+      com.google.common.truth.AssertionErrorWithFacts: missing (1): openFolder
+      ---
+      expected   : [checkSettings, openFolder, openFolder, appendMessages, closeFolders]
+      but was    : [checkSettings, openFolder, appendMessages, closeFolders]
+      missing (1): openFolder
+      ---
+ok  passed 0.125 s ac2a_limitN_nPlusOneLate_firstRunUploadsN_nextRunUploadsTheLast
+class LateVisibleSmsBackupTest time 11.763 s
+ok  failed 7.393 s ac6_inOrderSequence_isTheStartCommitSequence
+      com.google.common.truth.AssertionErrorWithFacts: captured in-order sequence:
+                  "run=1|folder=SMS|Content-Transfer-Encoding=quoted-printable;Content-Type=text/plain;\r\n charset=utf-8;Date=Tue, 14 Nov 2023 22:13:21 +0000;From=+15550100001 <+15550100001(at)unknown.email>;MIME-Version=1.0;Message-ID=<a47de1477df7a1f56e069f77b15f2cf9(at)sms-backup-plus.local>;References=<u070reference000000000000.1(at)sms-backup-plus.local>;Subject=SMS with +15550100001;To=backup-owner;X-smssync-address=+15550100001;X-smssync-datatype=SMS;X-smssync-date=1700000001000;X-smssync-id=1;X-smssync-read=1;X-smssync-status=-1;X-smssync-thread=1;X-smssync-type=1|seen=true|body=in-order one",
+                  "run=1|folder=SMS|Content-Transfer-Encoding=quoted-printable;Content-Type=text/plain;\r\n charset=utf-8;Date=Tue, 14 Nov 2023 22:13:22 +0000;From=backup-owner;MIME-Version=1.0;Message-ID=<679273385a77bd897b6bcb3e625fb929(at)sms-backup-plus.local>;References=<u070reference000000000000.1(at)sms-backup-plus.local>;Subject=SMS with +15550100002;To=+15550100002 <+15550100002(at)unknown.email>;X-smssync-address=+15550100002;X-smssync-datatype=SMS;X-smssync-date=1700000002000;X-smssync-id=2;X-smssync-read=1;X-smssync-status=-1;X-smssync-thread=1;X-smssync-type=2|seen=true|body=in-order two",
+                  "run=1|watermark=1700000002000|calls=[checkSettings, openFolder, appendMessages, openFolder, appendMessages, closeFolders]",
+                  "run=2|folder=SMS|Content-Transfer-Encoding=quoted-printable;Content-Type=text/plain;\r\n charset=utf-8;Date=Tue, 14 Nov 2023 22:13:23 +0000;From=+15550100001 <+15550100001(at)unknown.email>;MIME-Version=1.0;Message-ID=<c8d7686d3b767f1559fb59169aa79b09(at)sms-backup-plus.local>;References=<u070reference000000000000.1(at)sms-backup-plus.local>;Subject=SMS with +15550100001;To=backup-owner;X-smssync-address=+15550100001;X-smssync-datatype=SMS;X-smssync-date=1700000003000;X-smssync-id=3;X-smssync-read=1;X-smssync-status=-1;X-smssync-thread=1;X-smssync-type=1|seen=true|body=in-order three",
+                  "run=2|watermark=1700000003000|calls=[checkSettings, openFolder, appendMessages, closeFolders]",
+ok  passed 0.199 s ac1_lateVisibleSms_isUploadedOnceByTheNextBackup
+ok  passed 0.202 s ac1_lateVisibleSms_afterBackupsInBetween_isUploadedOnce
+class LateVisibleSmsRegressionTest time 8.704 s
+RESULT run=B57-RED cases=30 expected-failures=3 matches
+judge-exit=0

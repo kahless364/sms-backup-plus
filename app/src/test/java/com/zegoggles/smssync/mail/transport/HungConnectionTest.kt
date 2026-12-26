@@ -218,7 +218,7 @@ class HungConnectionTest {
         harness.sms.add(D, PHONE, "sms 0")
         server.onAppend(GO_AHEAD, "$TAG NO [OVERQUOTA] Mailbox is full")
         assertWithMessage("the refused backup").that(backup(newTransport()))
-            .isEqualTo("retry; watermark none; 0 recorded; on the server []")
+            .isEqualTo("failure; watermark none; 0 recorded; on the server []")
         assertWithMessage("connections of the run after its end").that(stillOpen()).isEqualTo("0 of 3 still open")
     }
 

@@ -70,6 +70,8 @@
   Make sure login and password are set correctly.</string>
   <string name="status_calc_details">Calculating\u2026</string>
   <string name="status_waiting_backup_details">Waiting for another backup to finish\u2026</string>
+  <string name="status_refused_details">The mail server refused a message (<xliff:g id="kinds">%1$s</xliff:g>). The server says: \u201c<xliff:g id="server_text">%2$s</xliff:g>\u201d. The next backup tries it again.</string>
+  <string name="status_refused_details_no_reason">The mail server refused a message (<xliff:g id="kinds">%1$s</xliff:g>) and gave no reason. The next backup tries it again.</string>
   <string name="status_canceled">Canceled</string>
   <string name="status_canceled_details">%1$d/%2$d items successfully backed up.</string>
   <string name="status_gmail_temp_error">Temporary IMAP error, try again later.</string>

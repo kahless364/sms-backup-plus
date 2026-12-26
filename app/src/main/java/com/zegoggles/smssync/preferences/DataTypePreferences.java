@@ -313,6 +313,50 @@ public class DataTypePreferences implements SharedPreferences.OnSharedPreference
         }
     }
 
+    // -------------------------------------------------------------------------
+    // U-088: the marks. A kind of message is marked from the moment the mail server refuses one of its
+    // messages until a pass of a backup that ended without another failure has gone through the kind
+    // (it queried the kind and met no refusal in it), or until Reset or the removal of the account
+    // forgets it. One key for each kind, in this preferences file; each write is one commit(). A mark
+    // says that the kind was refused and nothing else: not which message, and nothing the server said.
+    // No mark keeps a kind out of a backup.
+    // -------------------------------------------------------------------------
+
+    private static final String REFUSED_KEY_PREFIX = "backup_refused_";
+
+    private static String refusedKey(DataType dataType) {
+        return REFUSED_KEY_PREFIX + dataType.name();
+    }
+
+    /** @return the kinds that are marked as refused, as a new set */
+    public @NonNull Set<DataType> getRefused() {
+        final EnumSet<DataType> refused = EnumSet.noneOf(DataType.class);
+        for (DataType type : DataType.values()) {
+            if (sharedPreferences.getBoolean(refusedKey(type), false)) refused.add(type);
+        }
+        return refused;
+    }
+
+    /** Marks a kind: the mail server has refused a message of it. */
+    public boolean markRefused(@NonNull DataType dataType) {
+        synchronized (SMS_RECORD_LOCK) {
+            return sharedPreferences.edit().putBoolean(refusedKey(dataType), true).commit();
+        }
+    }
+
+    /** Removes the marks of these kinds: a pass that ended without another failure has gone through them. Writes nothing when none of them is marked. */
+    public void clearRefused(@NonNull Set<DataType> dataTypes) {
+        synchronized (SMS_RECORD_LOCK) {
+            SharedPreferences.Editor editor = null;
+            for (DataType type : dataTypes) {
+                if (!sharedPreferences.contains(refusedKey(type))) continue;
+                if (editor == null) editor = sharedPreferences.edit();
+                editor.remove(refusedKey(type));
+            }
+            if (editor != null) editor.commit();
+        }
+    }
+
     public long getMostRecentSyncedDate() {
         return Math.max(Math.max(
             getMaxSyncedDate(DataType.SMS),
@@ -344,6 +388,7 @@ public class DataTypePreferences implements SharedPreferences.OnSharedPreference
             SharedPreferences.Editor editor = sharedPreferences.edit();
             for (DataType type : DataType.values()) {
                 editor.remove(type.maxSyncedPreference);
+                editor.remove(refusedKey(type));   // U-088: Reset and account removal forget the marks too
             }
             // U-070: Reset and account removal also forget the SMS look-back record and its
             // marker (REQ-MODERNIZATION-020 AC-15), so nothing from earlier backups suppresses an SMS.

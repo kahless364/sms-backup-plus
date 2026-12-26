@@ -1,0 +1,165 @@
+PACKAGE com.zegoggles.smssync.activity covered=419 of 1023
+PACKAGE com.zegoggles.smssync.mail.transport covered=325 of 367
+PACKAGE com.zegoggles.smssync.preferences covered=485 of 583
+PACKAGE com.zegoggles.smssync.service covered=1535 of 1697
+PACKAGE com.zegoggles.smssync.service.exception covered=15 of 19
+FILE BackupWorker.kt lines=200 missed=7
+MISSED BackupWorker.kt | calendarSyncer.syncCalendar(result)
+MISSED BackupWorker.kt | Result.success(workDataOf(PROGRESS_KEY_BACKED_UP to 0, PROGRESS_KEY_ITEMS_TO_SYNC to 0))
+MISSED BackupWorker.kt | } catch (refreshEx: TokenRefreshException) {
+MISSED BackupWorker.kt | Result.failure(workDataOf(KEY_FAILURE_REASON to "token_refresh_failed"))
+MISSED BackupWorker.kt | Log.w(TAG, "BackupWorker: no new token obtained, giving up (currentTry=${config.currentTry})")
+MISSED BackupWorker.kt | Log.w(TAG, "BackupWorker: unexpected XOAuth2 status ${e.status}")
+MISSED BackupWorker.kt | return Result.failure(workDataOf(KEY_FAILURE_REASON to "auth_error"))
+FILE WorkerRetry.kt lines=4 missed=0
+FILE BackupCursors.java lines=44 missed=2
+MISSED BackupCursors.java | } catch (Exception e) {
+MISSED BackupCursors.java | Log.w(TAG, e);
+FILE K9MailTransport.java lines=247 missed=42
+MISSED K9MailTransport.java | } catch (XOAuth2AuthenticationFailedException e) {
+MISSED K9MailTransport.java | throw new XOAuth2FailedException(e.getStatus(), e);
+MISSED K9MailTransport.java | List<ImapMessage> imapMessages = backupFolder.getMessagesInternal(max, flagged, since);
+MISSED K9MailTransport.java | List<MailMessageHandle> handles = new ArrayList<MailMessageHandle>(imapMessages.size());
+MISSED K9MailTransport.java | for (ImapMessage msg : imapMessages) {
+MISSED K9MailTransport.java | handles.add(new MailMessageHandle(msg.getUid(), msg));
+MISSED K9MailTransport.java | }
+MISSED K9MailTransport.java | return handles;
+MISSED K9MailTransport.java | fp.add(FetchProfile.Item.DATE);
+MISSED K9MailTransport.java | folder.folder.fetch(messages, fp, null);
+MISSED K9MailTransport.java | } catch (AuthenticationFailedException e) {
+MISSED K9MailTransport.java | throw new RequiresLoginException();
+MISSED K9MailTransport.java | }
+MISSED K9MailTransport.java | }
+MISSED K9MailTransport.java | } catch (Exception e) {
+MISSED K9MailTransport.java | Log.w(TAG, e);
+MISSED K9MailTransport.java | return uri.toString();
+MISSED K9MailTransport.java | return mTrustedSocketFactory;
+MISSED K9MailTransport.java | folder.close();        // releases the stale connection back to the pool
+MISSED K9MailTransport.java | closePooledConnections(); // drains the pool so getConnection() creates a fresh one
+MISSED K9MailTransport.java | }
+MISSED K9MailTransport.java | } catch (IllegalArgumentException e) {
+MISSED K9MailTransport.java | Log.e(TAG, "K9 error", e);
+MISSED K9MailTransport.java | throw new MessagingException(e.getMessage());
+MISSED K9MailTransport.java | return executeSimpleCommand(buildSearchQuery(type, since, flagged));
+MISSED K9MailTransport.java | final List<ImapMessage> msgs = search(searcher, null);
+MISSED K9MailTransport.java | Log.i(TAG, "Found " + msgs.size() + " msgs" +
+MISSED K9MailTransport.java | (since == null ? "" : " (since " + since + ")"));
+MISSED K9MailTransport.java | if (max > 0 && msgs.size() > max) {
+MISSED K9MailTransport.java | if (LOCAL_LOGV) Log.v(TAG, "Fetching envelopes");
+MISSED K9MailTransport.java | FetchProfile fp = new FetchProfile();
+MISSED K9MailTransport.java | fp.add(FetchProfile.Item.DATE);
+MISSED K9MailTransport.java | fetch(msgs, fp, null);
+MISSED K9MailTransport.java | if (LOCAL_LOGV) Log.v(TAG, "Sorting");
+MISSED K9MailTransport.java | sort(msgs, MessageComparator.INSTANCE);
+MISSED K9MailTransport.java | if (LOCAL_LOGV) Log.v(TAG, "Sorting done");
+MISSED K9MailTransport.java | messages = new ArrayList<ImapMessage>(max);
+MISSED K9MailTransport.java | messages.addAll(msgs.subList(0, max));
+MISSED K9MailTransport.java | } else {
+MISSED K9MailTransport.java | messages = msgs;
+MISSED K9MailTransport.java | Collections.reverse(messages);
+MISSED K9MailTransport.java | return messages;
+FILE MessageRefusedException.java not in the report
+FILE ScriptedImapServer.kt lines=77 missed=0
+FILE RefusedBackupException.java not in the report
+FILE DataTypePreferences.java lines=145 missed=9
+MISSED DataTypePreferences.java | this.listener = listener;
+MISSED DataTypePreferences.java | if (listener != null) {
+MISSED DataTypePreferences.java | for (DataType type : DataType.values()) {
+MISSED DataTypePreferences.java | listener.onChanged(type, this);
+MISSED DataTypePreferences.java | }
+MISSED DataTypePreferences.java | for (DataType type : DataType.values()) {
+MISSED DataTypePreferences.java | if (type.backupEnabledPreference.equals(key)) {
+MISSED DataTypePreferences.java | listener.onChanged(type, this);
+MISSED DataTypePreferences.java | }
+FILE MainViewModel.kt lines=144 missed=18
+MISSED MainViewModel.kt | Log.w(TAG, "MainViewModel.startBackup: scheduleManual returned null for $backupType")
+MISSED MainViewModel.kt | repository.emitState(BackupState(SmsSyncState.ERROR, 0, 0, backupType, null,
+MISSED MainViewModel.kt | MailException("scheduleManual returned null")))
+MISSED MainViewModel.kt | Log.w(TAG, "MainViewModel.startRestore: scheduleRestore returned null")
+MISSED MainViewModel.kt | repository.emitState(RestoreState(SmsSyncState.ERROR, 0, 0, 0, 0, null,
+MISSED MainViewModel.kt | MailException("scheduleRestore returned null")))
+MISSED MainViewModel.kt | }
+MISSED MainViewModel.kt | }
+MISSED MainViewModel.kt | BackupWorker.STATE_FINISHED -> SmsSyncState.FINISHED_BACKUP
+MISSED MainViewModel.kt | BackupWorker.STATE_CANCELED -> SmsSyncState.CANCELED_BACKUP
+MISSED MainViewModel.kt | else -> null
+MISSED MainViewModel.kt | RestoreState(SmsSyncState.ERROR, 0, 0, 0, 0, null,
+MISSED MainViewModel.kt | MailException("RestoreWorker failed"))
+MISSED MainViewModel.kt | RestoreState(SmsSyncState.CANCELED_RESTORE, 0, 0, 0, 0, null, null)
+MISSED MainViewModel.kt | else -> null
+MISSED MainViewModel.kt | RestoreWorker.STATE_FINISHED -> SmsSyncState.FINISHED_RESTORE
+MISSED MainViewModel.kt | RestoreWorker.STATE_CANCELED -> SmsSyncState.CANCELED_RESTORE
+MISSED MainViewModel.kt | else -> null
+FILE StatusPreference.java lines=297 missed=72
+MISSED StatusPreference.java | } else if (which == restoreButton) {
+MISSED StatusPreference.java | onRestore();
+MISSED StatusPreference.java | applyRestoredState(restoredState);
+MISSED StatusPreference.java | restoredState = null;
+MISSED StatusPreference.java | StatusPreferenceFlowHelper.cancelScope(collectionScope);
+MISSED StatusPreference.java | statusLabel.setText(R.string.status_canceled);
+MISSED StatusPreference.java | syncDetailsLabel.setText(getString(R.string.status_restore_canceled_details,
+MISSED StatusPreference.java | newState.currentRestoredCount,
+MISSED StatusPreference.java | newState.itemsToRestore));
+MISSED StatusPreference.java | break;
+MISSED StatusPreference.java | progressBar.setIndeterminate(true);
+MISSED StatusPreference.java | syncDetailsLabel.setText(R.string.status_updating_threads);
+MISSED StatusPreference.java | displayMissingPermissions(event.getPermissions());
+MISSED StatusPreference.java | }
+MISSED StatusPreference.java | if (LOCAL_LOGV) Log.v(TAG, "user requested sync");
+MISSED StatusPreference.java | if (App.syncStateRepository() != null) {
+MISSED StatusPreference.java | boolean emitted = App.syncStateRepository().tryEmitEvent(
+MISSED StatusPreference.java | new SyncEvent.PerformActionRequested(Backup, preferences.confirmAction()));
+MISSED StatusPreference.java | if (!emitted) Log.w(TAG, "onBackup: tryEmitEvent(PerformAction) returned false");
+MISSED StatusPreference.java | }
+MISSED StatusPreference.java | if (LOCAL_LOGV) Log.v(TAG, "restore");
+MISSED StatusPreference.java | boolean restoreRunning = App.syncStateRepository() != null
+MISSED StatusPreference.java | && App.syncStateRepository().getState().getValue().isRunning()
+MISSED StatusPreference.java | && App.syncStateRepository().getState().getValue() instanceof RestoreState;
+MISSED StatusPreference.java | if (!restoreRunning) {
+MISSED StatusPreference.java | if (App.syncStateRepository() != null) {
+MISSED StatusPreference.java | boolean emitted = App.syncStateRepository().tryEmitEvent(
+MISSED StatusPreference.java | new SyncEvent.PerformActionRequested(Restore, preferences.confirmAction()));
+MISSED StatusPreference.java | if (!emitted) Log.w(TAG, "onRestore: tryEmitEvent(PerformAction) returned false");
+MISSED StatusPreference.java | }
+MISSED StatusPreference.java | restoreButton.setText(R.string.ui_sync_button_label_canceling);
+MISSED StatusPreference.java | restoreButton.setEnabled(false);
+MISSED StatusPreference.java | if (App.syncStateRepository() != null) {
+MISSED StatusPreference.java | boolean emitted = App.syncStateRepository().tryEmitEvent(
+MISSED StatusPreference.java | if (!emitted) Log.w(TAG, "onRestore cancel: tryEmitEvent(Cancel) returned false");
+MISSED StatusPreference.java | }
+MISSED StatusPreference.java | statusLabel.setText(R.string.status_auth_failure);
+MISSED StatusPreference.java | if (new AuthPreferences(getContext()).useXOAuth()) {
+MISSED StatusPreference.java | syncDetailsLabel.setText(R.string.status_auth_failure_details_xoauth);
+MISSED StatusPreference.java | syncDetailsLabel.setText(R.string.status_auth_failure_details_plain);
+MISSED StatusPreference.java | }
+MISSED StatusPreference.java | statusLabel.setText(R.string.status_permission_problem);
+MISSED StatusPreference.java | syncDetailsLabel.setText(AppPermission.formatMissingPermissionDetails(getContext().getResources(), appPermissions));
+MISSED StatusPreference.java | }
+MISSED StatusPreference.java | idle();
+MISSED StatusPreference.java | break;
+MISSED StatusPreference.java | onAuthFailed();
+MISSED StatusPreference.java | displayMissingPermissions(AppPermission.from(state.getMissingPermissions()));
+MISSED StatusPreference.java | final String detailMessage = state.getErrorMessage(getContext().getResources());
+MISSED StatusPreference.java | statusLabel.setText(R.string.status_encryption_degraded);
+MISSED StatusPreference.java | syncDetailsLabel.setText(detailMessage == null
+MISSED StatusPreference.java | ? getString(R.string.status_encryption_degraded_details)
+MISSED StatusPreference.java | : detailMessage);
+MISSED StatusPreference.java | } else {
+MISSED StatusPreference.java | if (s.statusText != null) {
+MISSED StatusPreference.java | statusLabel.setText(s.statusText);
+MISSED StatusPreference.java | currentStatusColor = s.statusColor;
+MISSED StatusPreference.java | statusLabel.setTextColor(s.statusColor);
+MISSED StatusPreference.java | if (s.detailsText != null) {
+MISSED StatusPreference.java | syncDetailsLabel.setText(s.detailsText);
+MISSED StatusPreference.java | progressBar.setIndeterminate(s.indeterminate);
+MISSED StatusPreference.java | progressBar.setMax(s.max);
+MISSED StatusPreference.java | progressBar.setProgress(s.progress);
+MISSED StatusPreference.java | final IconKind kind = IconKind.values()[s.iconKind];
+MISSED StatusPreference.java | currentIconKind = kind;
+MISSED StatusPreference.java | switch (kind) {
+MISSED StatusPreference.java | case DONE:    statusIcon.setImageDrawable(done);    break;
+MISSED StatusPreference.java | case ERROR:   statusIcon.setImageDrawable(error);   break;
+MISSED StatusPreference.java | case SYNCING: statusIcon.setImageDrawable(syncing); break;
+MISSED StatusPreference.java | default:      statusIcon.setImageDrawable(idle);    break;
+MISSED StatusPreference.java | }
+MISSED StatusPreference.java | return new SavedState[size];

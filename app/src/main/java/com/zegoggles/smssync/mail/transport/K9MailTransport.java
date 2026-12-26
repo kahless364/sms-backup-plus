@@ -35,6 +35,7 @@ import com.fsck.k9.mail.store.imap.ImapMessage;
 import com.fsck.k9.mail.store.imap.ImapResponse;
 import com.fsck.k9.mail.store.imap.ImapSearcher;
 import com.fsck.k9.mail.store.imap.ImapStore;
+import com.fsck.k9.mail.store.imap.NegativeImapResponseException;
 import com.fsck.k9.mail.store.imap.XOAuth2AuthenticationFailedException;
 import com.zegoggles.smssync.mail.BackupStoreConfig;
 import com.zegoggles.smssync.mail.ConversionResult;
@@ -191,8 +192,10 @@ public class K9MailTransport implements MailTransport {
      * <p>BUG-010 fix: returns {@code result.getMaxDate()} after a successful append so callers
      * can gate the watermark advance on the CONFIRMED return value rather than reading
      * {@code result.getMaxDate()} independently. The confirmation is the server's final OK to each
-     * message; on any other final reply the k-9 layer throws (BUG-051), and so does this method.
-     * The rule, the date's unit (MMS: seconds) and the limits: CNTR-MODERNIZATION-007 v3, Rule 6.
+     * message; on any other final reply the k-9 layer throws (BUG-051), and so does this method:
+     * a {@link MessageRefusedException} with the server's free text, filtered (U-088). No other
+     * failure has that type, a refused search for the new message's id included.
+     * The rule, the date's unit (MMS: seconds) and the limits: CNTR-MODERNIZATION-007, Rule 6.
      */
     @Override
     public long appendMessages(BackupFolderHandle folder, ConversionResult result)
@@ -210,6 +213,10 @@ public class K9MailTransport implements MailTransport {
             throw new XOAuth2FailedException(e.getStatus(), e);
         } catch (AuthenticationFailedException e) {
             throw new RequiresLoginException();
+        } catch (NegativeImapResponseException.RefusedAppend e) {
+            // U-088: the one place of the adapter that says "the server has refused this message".
+            throw new MessageRefusedException(
+                    MessageRefusedException.textToShow(e.getResponseText(), store.userName()), e);
         } catch (MessagingException e) {
             if ("Unable to get IMAP prefix".equals(e.getMessage())) {
                 throw new TemporaryImapException(e);
@@ -390,7 +397,8 @@ public class K9MailTransport implements MailTransport {
      * of the exception-translation table independently, without requiring a live IMAP
      * connection. The catch ordering mirrors the adapter methods exactly:
      * XOAuth2 first (subtype of AuthenticationFailed), then AuthenticationFailed,
-     * then magic-string check, then generic backstop.
+     * then magic-string check, then generic backstop. A refused APPEND is not translated here
+     * but in {@link #appendMessages}, the only operation that can meet one (U-088).
      *
      * @param e the k-9 MessagingException to translate
      * @return the translated app-owned exception
@@ -484,6 +492,14 @@ public class K9MailTransport implements MailTransport {
             } else {
                 return uri.toString();
             }
+        }
+
+        /**
+         * U-088: the account's user name, for the filter of a refusal's text. Decoded from the store's URI as the
+         * constructor has decoded it, which is why it cannot fail here.
+         */
+        String userName() {
+            return decodeUri(mStoreConfig.getStoreUri()).username;
         }
 
         /** Package-private test seam: returns the resolved TrustedSocketFactory. */

@@ -20,10 +20,12 @@ import androidx.preference.PreferenceViewHolder;
 import com.zegoggles.smssync.App;
 import com.zegoggles.smssync.R;
 import com.zegoggles.smssync.activity.events.PerformAction;
+import com.zegoggles.smssync.mail.DataType;
 import com.zegoggles.smssync.preferences.AuthPreferences;
 import com.zegoggles.smssync.preferences.Preferences;
 // U-020: CancelEvent, SmsBackupService.isServiceWorking(), SmsRestoreService.isServiceIdle() removed
 import com.zegoggles.smssync.service.exception.EncryptionDegradedException;
+import com.zegoggles.smssync.service.exception.RefusedBackupException;
 import com.zegoggles.smssync.service.state.BackupState;
 import com.zegoggles.smssync.service.state.RestoreState;
 import com.zegoggles.smssync.service.state.SmsSyncState;
@@ -420,6 +422,10 @@ public class StatusPreference extends Preference implements View.OnClickListener
                     syncDetailsLabel.setText(detailMessage == null
                             ? getString(R.string.status_encryption_degraded_details)
                             : detailMessage);
+                } else if (state.exception instanceof RefusedBackupException) {
+                    // U-088: a backup the mail server refused. The headline is the one of every error.
+                    statusLabel.setText(R.string.status_unknown_error);
+                    syncDetailsLabel.setText(refusedDetails((RefusedBackupException) state.exception));
                 } else {
                     final String errorMessage = state.getErrorMessage(getContext().getResources());
                     statusLabel.setText(R.string.status_unknown_error);
@@ -428,6 +434,21 @@ public class StatusPreference extends Preference implements View.OnClickListener
                 }
                 break;
         }
+    }
+
+    /**
+     * U-088: the details of a refused backup. The kinds in brackets are the names the app has for them. The
+     * server's text is a format argument, never a format string, and is set as plain text.
+     */
+    private String refusedDetails(RefusedBackupException refused) {
+        final StringBuilder kinds = new StringBuilder();
+        for (DataType kind : refused.kinds) {
+            if (kinds.length() > 0) kinds.append(", ");
+            kinds.append(getString(kind.resId));
+        }
+        return refused.serverText == null
+                ? getString(R.string.status_refused_details_no_reason, kinds)
+                : getString(R.string.status_refused_details, kinds, refused.serverText);
     }
 
     private void setViewAttributes(final SmsSyncState state) {

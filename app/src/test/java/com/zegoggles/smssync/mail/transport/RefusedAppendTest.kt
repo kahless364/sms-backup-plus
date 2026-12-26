@@ -29,7 +29,8 @@ import org.robolectric.annotation.Config
 /**
  * BUG-051: a message the mail server refuses is a failed upload. The adapter, the vendored ImapFolder and
  * its connection are the real ones; only the server is scripted. The last four tests put the real
- * BackupWorker on top. What an upload promises: CNTR-MODERNIZATION-007 v3, Rule 6.
+ * BackupWorker on top. What an upload promises: CNTR-MODERNIZATION-007, Rule 6. Since story U-088 a refusal has
+ * a type of its own, and a refused manual backup ends as a failure at once (RefusedKindsTest has the rest).
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [29])
@@ -70,12 +71,11 @@ class RefusedAppendTest {
         assertRefusal(failureOf(D), "BAD, Message is too large")
     }
 
-    /** AC-2: the server refuses at once, so the text is never sent. */
+    /** AC-2: the server refuses at once, instead of the go-ahead. That the text is then not sent: the test of the same connection, below. */
     @Test
-    fun noInsteadOfTheGoAhead_isAFailedUpload_andTheTextIsNotSent() {
+    fun noInsteadOfTheGoAhead_isAFailedUpload() {
         server.onAppend("$TAG NO [OVERQUOTA] Mailbox is full")
         assertRefusal(failureOf(D), "NO, [OVERQUOTA], Mailbox is full")
-        assertThat(server.received).isEmpty()
     }
 
     /** What the refusal says does not make it a rejected login: that is decided when the connection is opened. */
@@ -94,7 +94,9 @@ class RefusedAppendTest {
 
     /**
      * After a refusal, early or late, the connection is in step: the next message goes out on it and is stored.
-     * The first refusal has no text, so its reply is the bare status word.
+     * The first refusal has no text, so its reply is the bare status word. U-088 (ruling 194): nothing but
+     * commands has reached the server, so the text of a message that was refused instead of the go-ahead was
+     * not sent; the server would have read its lines as commands.
      */
     @Test
     fun afterARefusal_theNextUploadUsesTheSameConnection() {
@@ -104,6 +106,8 @@ class RefusedAppendTest {
         failureOf(D, folder = folder)
         failureOf(D + 1000, folder = folder)
         assertThat(upload(D + 2000, folder = folder)).isEqualTo(D + 2000)
+        assertWithMessage("words the server has read as commands and that are none of IMAP's")
+            .that((server.commands.map { it.substringAfter(' ').substringBefore(' ') }.toSet() - IMAP_WORDS).toString()).isEqualTo("[]")
         assertThat(server.stored).containsExactly(D + 2000)
         assertThat(server.commandsNamed("APPEND").map { it.substringBefore(' ') }).containsExactly("1", "1", "1")
     }
@@ -158,14 +162,15 @@ class RefusedAppendTest {
 
     // ---- The real worker on top ----------------------------------------------------------------------
 
-    /** AC-1: a retry is asked for, watermark, record and count do not move, the log names the reason, and the next backup takes the SMS. */
+    /** AC-1: watermark, record and count do not move, the log names the reason, and the next backup takes the SMS. U-088: the manual backup fails at once. */
     @Test
     fun refusedSms_leavesNoTrace_andTheNextBackupTakesIt() {
         val harness = LateSmsHarness(context)
         harness.sms.add(D, PHONE, "sms 0")
         server.onAppend(GO_AHEAD, "$TAG NO [OVERQUOTA] Mailbox is full")
-        assertThat(backup(harness)).isEqualTo("retry; watermark none; 0 recorded; on the server []")
-        val reasons = appLines("BackupWorker: MailException — retrying").map { it.throwable?.cause?.message.orEmpty() }
+        assertThat(backup(harness)).isEqualTo("failure; watermark none; 0 recorded; on the server []")
+        val reasons = appLines("BackupWorker: the mail server refused a message (SMS); this kind waits for the next backup")
+            .map { it.throwable?.cause?.message.orEmpty() }
         assertThat(reasons).hasSize(1)
         assertThat(reasons.single()).contains("NO, [OVERQUOTA], Mailbox is full")
         assertThat(backup(harness)).isEqualTo("success, 1 backed up; watermark D+0; 1 recorded; on the server [0]")
@@ -181,7 +186,7 @@ class RefusedAppendTest {
         for (n in 0L..2L) harness.sms.add(D + n * 1000, PHONE, "sms $n")
         server.onAppend(*ScriptedImapServer.ACCEPTED.toTypedArray())
         server.onAppend("$TAG NO [OVERQUOTA] Mailbox is full")
-        assertThat(backup(harness)).isEqualTo("retry; watermark D+0; 1 recorded; on the server [0]")
+        assertThat(backup(harness)).isEqualTo("failure; watermark D+0; 1 recorded; on the server [0]")
         assertThat(server.commandsNamed("APPEND")).hasSize(2)
         assertThat(backup(harness)).isEqualTo("success, 2 backed up; watermark D+2; 3 recorded; on the server [0, 1, 2]")
     }
@@ -242,10 +247,10 @@ class RefusedAppendTest {
         throw AssertionError("no exception was thrown; appendMessages returned D+" + (returned - D) / 1000)
     }
 
-    /** The exception of the library's ordinary commands, with the server's words, as the plain MailException. */
+    /** U-088: the port's type for a refusal, which is a MailException; its cause is the library's type for a refused APPEND, with the server's words. */
     private fun assertRefusal(e: MailException, reply: String) {
-        assertThat(e.javaClass).isEqualTo(MailException::class.java)
-        assertWithMessage("cause").that(e.cause?.javaClass?.simpleName).isEqualTo("NegativeImapResponseException")
+        assertWithMessage("type of the failure").that(e.javaClass.simpleName).isEqualTo("MessageRefusedException")
+        assertWithMessage("cause").that(e.cause?.javaClass?.simpleName).isEqualTo("RefusedAppend")
         assertThat(e.cause).hasMessageThat().contains(reply)
     }
 
@@ -266,5 +271,9 @@ class RefusedAppendTest {
     private companion object {
         const val D = SmsFixture.D
         const val PHONE = "+15550510001"
+        /** The commands of IMAP and of the extensions the vendored library can use. */
+        val IMAP_WORDS = setOf("CAPABILITY", "NOOP", "LOGOUT", "STARTTLS", "AUTHENTICATE", "LOGIN", "SELECT", "EXAMINE", "CREATE",
+            "DELETE", "RENAME", "SUBSCRIBE", "UNSUBSCRIBE", "LIST", "LSUB", "STATUS", "APPEND", "CHECK", "CLOSE", "EXPUNGE", "SEARCH",
+            "FETCH", "STORE", "COPY", "UID", "NAMESPACE", "ID", "ENABLE", "COMPRESS", "IDLE", "DONE")
     }
 }
