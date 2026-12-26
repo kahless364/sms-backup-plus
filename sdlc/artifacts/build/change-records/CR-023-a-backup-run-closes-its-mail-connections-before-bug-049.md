@@ -1092,9 +1092,10 @@ Applied by the orchestrator after BUG-049's last code commit (`<end>`), all toge
 | Z-3, Z-4 | No read begins after the limit for the answer, also where the library skips on a connection's stream (Rule 7, "The time limits of a call") | Search 12: `git grep -nF 'public long skip(long count)' <end> -- k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapConnection.java` prints 1 line |
 | Z-3, Z-4 | A close closes every connection, also if the close of one throws (Rule 7, "`close()`") | Search 13: `git grep -nF 'catch (RuntimeException e)' <end> -- k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapStore.java` prints 1 line, in `abortConnections()` |
 | Z-1 to Z-6 | The ten tests of `HungConnectionTest` passed in the end gate, with 0 failed tests | The end gate; QA's own run |
-| Z-1 to Z-6 | Rulings 208 to 215 stand in the decision appendix, each named once in the singular ("Ruling 208 (orchestrator)", and so on; "Rulings 208 to 215" alone is not found by the search). QA reports AC-1, AC-2 and AC-3 in the words of the plan's section 8 as the amendment that is current at the build has them (when this was written: Amendment A3, blob `a2173d5f5599a3b625f3828f2295706727507bc6`), and neither AC-1 nor AC-2 as fully met: AC-1 not for a write on an encrypted connection, and not within the 5 s for a read behind a full send buffer; AC-2 not "whatever the server sends". Two of Amendment A3's sentences do not agree with the contracts as CR-024 leaves them, and QA does not copy them: the tests set the limit to 1.5 s and 4.5 s, not "0.5 s and 3 s"; and a second copy after a cancel needs no slow server, but a pass of the run's loop whose rest lasts longer than the grace (ruling 215 (2); Rule 9), not "only if the server took longer than the grace of 2 s to confirm" | `git grep -n -e "Ruling 208" -e "Ruling 209" -e "Ruling 210" -e "Ruling 211" -e "Ruling 212" -e "Ruling 213" -e "Ruling 214" -e "Ruling 215" <end> -- sdlc/artifacts/build/feasibility/U-062/thunderbird-mail-libraries-feasibility-analysis.md` prints a line for each; the QA record |
+| Z-1 to Z-33 | Rulings 208 to 220 stand in the decision appendix, each named in the singular ("Ruling 208 (orchestrator)", and so on; "Rulings 208 to 215" alone is not found by the search; 216 to 220 are asked for since the addition at the close of BUG-049, whose edits cite 216, 217, 219 and 220). QA reports AC-1, AC-2 and AC-3 in the words of the plan's section 8 as the amendment that is current at the build has them (when this was written: Amendment A3, blob `a2173d5f5599a3b625f3828f2295706727507bc6`; at the build: Amendment A4, blob `eb67d59ea38de0f9252edc54ab9aad3fc591e7ca`, which has both corrections named below), and neither AC-1 nor AC-2 as fully met: AC-1 not for a write on an encrypted connection, and not within the 5 s for a read behind a full send buffer; AC-2 not "whatever the server sends". Two of Amendment A3's sentences do not agree with the contracts as CR-024 leaves them, and QA does not copy them: the tests set the limit to 1.5 s and 4.5 s, not "0.5 s and 3 s"; and a second copy after a cancel needs no slow server, but a pass of the run's loop whose rest lasts longer than the grace (ruling 215 (2); Rule 9), not "only if the server took longer than the grace of 2 s to confirm" | `git grep -n -e "Ruling 208" -e "Ruling 209" -e "Ruling 210" -e "Ruling 211" -e "Ruling 212" -e "Ruling 213" -e "Ruling 214" -e "Ruling 215" -e "Ruling 216" -e "Ruling 217" -e "Ruling 218" -e "Ruling 219" -e "Ruling 220" -- sdlc/artifacts/build/feasibility/U-062/thunderbird-mail-libraries-feasibility-analysis.md`, run on the commit that the close-out is applied to, prints at least a line for each; the QA record |
+| Z-7 to Z-33 | What they say of the code holds at `<end>`, and nothing of the app has changed since; the bug records they cite exist and hold what the edits say they hold (BUG-056, BUG-057, BUG-058, BUG-059; BUG-052); the device check they cite is in the item's evidence | `git diff --numstat <end> HEAD -- app k9mail-vendored` prints nothing. The four records of ruling 219 (1) have their bodies and are committed with the close; **the body of BUG-056 names each of the limits (1) to (8) of Rule 9 and says for each what would end it** (ruling 220), and that of BUG-059 the upload announced with 0 bytes. `sdlc/artifacts/build/sprints/sprint-025/BUG-049/evidence/device-check.txt` is in `<end>`. What each edit rests on: the addition at the close of BUG-049, "What each edit rests on" |
 | Z-5 | Z-1 to Z-4 are applied | The script applies them together |
-| All | The four documents are as this record and CR-024 left them | The script compares their LF blobs with "End, LF" and writes nothing if one differs. **Since CR-024 all four differ, on purpose:** the orchestrator gives the record's path and then the four arguments `KEY=<blob>` that CR-024 lists ("The blobs CR-023's close-out is to be given"; they are the "End, LF" blobs of CR-024's table). If `git log` explains a further difference, the argument for that document is its present blob |
+| All | The five documents of the close-out (the four, and story U-086, which Z-31 edits) are as this record and CR-024 left them | The script compares their LF blobs with "End, LF" and writes nothing if one differs. **Since CR-024 all five differ, on purpose:** the orchestrator gives the record's path and then five arguments `KEY=<blob>`: the four that CR-024 lists ("The blobs CR-023's close-out is to be given") and `U-086=<blob>`, all five the "End, LF" blobs of CR-024's table. The addition at the close of BUG-049 has the command line. If `git log` explains a further difference, the argument for that document is its present blob |
 
 If a line is written in another form, the search is adapted; the criteria decide. **If BUG-049 is built otherwise than Rule 9 and Error Handling of CNTR-MODERNIZATION-004 or Rule 7 of CNTR-MODERNIZATION-007 say, none of the six is applied by this script:** it writes all four documents or nothing. The difference goes to a new change record, which corrects the texts of Part 1 as well. BUG-049 is not set to done before that record is applied: the notes of open code say "until bug record BUG-049 is done", and they keep the two contracts true only as long as that holds. If the plan gates should reject the plan after Part 1 is applied, Part 1 **and the close-out edits** are corrected by a change record before the build.
 
@@ -1207,6 +1208,859 @@ Written by this record's author on the orchestrator's instruction, after Part 1 
 
 ---
 
+## Addition of 2026-12-25, at the close of BUG-049 (rulings 216, 217 and 219)
+
+Written by this record's author on the orchestrator's instruction, after BUG-049's end commit `0846512f` and before `closeout` and `close` were run. The build, its three reviews, the second round of the plan gates and the check on a device have corrected or completed sentences that the two contracts would otherwise keep after the close. Ruling 216 asked for one further close-out edit, ruling 217 (4) for a second, ruling 219 (3) for the rest. **This addition holds twenty-seven further close-out edits, Z-7 to Z-33** (twenty-five in its first round; Z-32 and Z-33 came with the last round, below). They are applied by the same script, in the same run as Z-1 to Z-6. They take no version step: each changelog gets an item 8.
+
+**What is prominent.**
+
+- **The old texts of Z-1 to Z-6 are untouched,** and so are their new texts. None of the twenty-seven overlaps one of the six; the script applies all thirty-three in both orders.
+- **The script changed in four places,** all in the block "The script" below: its description of `closeout` and `close` (thirty-three edits, five documents); the numbers of its first test (`len(close) == 33`, 75 ids, `len(part2) == 5`); and one new line that prints the blobs after the close-out. No test of it was weakened or removed.
+- **The close-out now writes five documents, not four.** Z-31 edits story U-086, which Z-1 to Z-6 do not touch. **So `closeout` and `close` need five arguments:** the four that CR-024 lists, and `U-086=<blob>`.
+- **The close-out table has one new row** (for Z-7 to Z-33) **and two changed rows** (the rulings, now 208 to 220; the last row, now five documents and five arguments).
+- **The columns "After close-out" of the table of blobs** are computed again for the five documents.
+- **Three rulings are missing in the decision appendix** for the close: 218, 219 and 220 (below, "The conditions").
+
+Short names as in this record. "The device check" = `sdlc/artifacts/build/sprints/sprint-025/BUG-049/evidence/device-check.txt`. "The reports" are in the same folder as the plan: `review-code.md`, `review-security.md`, `qa-results.md`, and the second rounds of `expert-depth-check.md` and `contract-verification.md`. The plan is at Amendment A4 (blob `eb67d59ea38de0f9252edc54ab9aad3fc591e7ca`). Line numbers of code are at `0846512f`.
+
+### What each edit rests on
+
+Each new text says what kind of evidence it has. The kinds: **test** (a test of the app, in the item's evidence); **probe** (a run outside the app, on a desktop Java runtime); **device** (the device check); **read** (in the code at `0846512f`, by the report named and again for this addition where marked); **reasoned** (an inference that nobody ran); **general** (general knowledge of the platform, not checked).
+
+| # | What the close adds | Edits | Evidence, and where it was read |
+|---|---------------------|-------|---------------------------------|
+| 1 | **The state without a cancel is run** (ruling 216). A read that times out behind a full send buffer is followed by the library's own close on the same thread; that close waited; a later close by the app ended nothing and, with the desktop Java runtime's TLS, did not return either; the thread returned when the server dropped the connection; the same on the code before the fix. Not on Android | Z-15, Z-24, Z-27 (b) | probe, twice: the plan, Amendment A4, section 3.6 and "the sixth probe" (read time-out 4 s); `expert-depth-check.md`, second round, 3.4 (5 s). This addition repeated neither |
+| 2 | **A third known unchecked exception across the port,** in a restore (ruling 217 (4)): a failure inside the reading of a body that is no I/O error is thrown on by the parser as a `RuntimeException`. Two inputs: a body the MIME parser refuses; a `FETCH` reply that names the body before the `UID`. As before the fix | Z-28, Z-27 (c) | read: `contract-verification.md`, second round, S-5. **Read again for this addition:** `ImapResponseParser.java:47-49` and `:358-366`; `FetchBodyCallback.java:24-28` (a message that is not found is used without a check); `MimeMessage.java:108-112`. Run by nobody |
+| 3 | **The same date** (ruling 219 (2)). "A later backup uploads it again" is too favourable for an MMS or a call-log entry that has the date of the one stored before it: the queries ask for a later date. A close after the grace, and the limit, are new ways into that older gap | Z-9, Z-12, Z-18, Z-25, Z-27 (c), Z-30 | read: `review-security.md`, S-3; `qa-results.md`, Q-1. **Read again for this addition:** `BackupQueryBuilder.java:124-152` (`date > ?` for both kinds; the MMS date in seconds) and Rule 6's own known gap "the same date" |
+| 4 | **A search that the server works on for more than 300 s** while it sends lines of progress is cut. In a restore: the list. After an upload on a server that names no id: the message is stored, nothing is recorded, one more copy at each run | Z-20, Z-27 (c) | read: `review-code.md`, W-5. **Read again for this addition:** `ImapFolder.java:1196-1231` (with `APPENDUID` in the confirmation the id is taken from it and the search is not run) and `:1274-1287`. Run by nobody; whether the owner's server names the id is not known |
+| 5 | **What the device check saw, and what it did not.** In place of "nothing had been run on Android when this was written" | Z-11, Z-27 (d), Z-29, Z-33 | device: the device check, with QA's reading of it (`qa-results.md`, "The Device Check"). The three places where QA finds the record saying slightly more than was seen are worded as QA has them: the close "did no harm", and that connections were closed "was not looked at"; the grace was seen "for a run that ends in time", and the close under a call in flight "not run"; the counts are "the app's own, which cannot show a second copy" |
+| 6 | **The pass of a first message, measured:** 2.1 to 3.0 s in ten backups, longer than the grace; later messages 0.4 to 1.0 s. Measured for the length of a pass; a cut or a second copy is still seen by no run | Z-10, Z-25, Z-27 (d), Z-31 | device |
+| 7 | **Who on the network path can do what,** in limits (1) and (6): one who can only delay or drop genuine segments is a network fault; one who can forge acknowledgements is a peer that keeps the connection alive | Z-13, Z-16 | reasoned: `review-security.md`, "Who Can Still Keep the Turn". One sentence and one bracket; the list of limits is not rewritten, as the review found every limit's words accurate otherwise |
+| 8 | **The bug records, by id,** where a text points to what stays open | Z-10, Z-12, Z-18 to Z-22, Z-25, Z-28, Z-30, Z-31, Z-32 | ruling 219 (1): BUG-056 (no watchdog), BUG-057 (the second copy), BUG-058 (a restore); BUG-052 (the same date). BUG-059 is named by the new known gap of row 10 |
+| 9 | **Found by this addition's own search of the reports,** each a sentence that was too favourable or said less than is known at `0846512f`: | | |
+| 9a | "Within 5 s of the cancel" and the 2 s are of running time; the 300 s too, and a frozen process can be cut although its answer has arrived | Z-8, Z-20 | general and read: `review-code.md`, O-1; `expert-depth-check.md`, second round, C-2; `review-security.md`, N-3. Run by nobody |
+| 9b | "Case (b) is narrow" holds for chance only: a server can aim for it; nothing counts the threads that stay | Z-14, Z-23 | reasoned: `review-security.md`, S-6 |
+| 9c | "So it is in the code that has not reached v7" (limit (1), case (b)) is put into the past tense: after Z-1 no note of open code stands beside it | Z-14 | - |
+| 9d | An upload longer than the time the system gives an automatic run is cut at each stop and begun again | Z-10 | reasoned: `review-security.md`, S-5 |
+| 9e | The grace of a transport that is first used after the cancel counts from that first use | Z-9, Z-25 | read: `contract-verification.md`, second round, C-6 (`WorkerCancellation.kt:94-97`) |
+| 9f | "An implementation that makes no connection may keep the default `close()`" is untrue of one that wraps another transport | Z-26, Z-27 (c) | `review-code.md`, W-1: the reviewer's knowledge of Kotlin, **not confirmed by a compile**; no class of the app delegates the port today |
+| 9g | "What was shown", (a): the 5 s are asserted, and no injected fault makes that assertion the failing one; "an answer that comes in time" is an answer whose reads each begin in time; every test uploads SMS | Z-27 (a) | `qa-results.md`, Q-5 and AC-3; `review-code.md`, O-2 |
+| 9h | "What was shown", (b): the plan gates' second round ran the races again on the library code as it was built, ran the helper around the library near the 2 s, and ran a model of second copies | Z-27 (b) | probe: the bug record's tenth note of 2026-12-25; `expert-depth-check.md`, second round, sections 3.1 to 3.3. The sentence of the first round ("as it stood before ruling 213 changed it") stays, and is true of the first round |
+| 9i | "What was shown", (c): after a close, the calls that no test makes | Z-27 (c) | `contract-verification.md`, second round, C-5 |
+| 10 | **A message whose size cannot be computed** (the last round; ruling 220): Rule 6 says that only an `OK` counts and that a return means every message is stored; after a failure of the size calculation the library announces an upload of 0 bytes, and an `OK` to it would count. Older than BUG-049 | Z-32 | read: the third review pass, Should 34. **Read again for this addition:** `Message.java:198-212` (both failures of the calculation are logged and 0 is returned) and `ImapFolder.java:1166-1193` (the `APPEND` carries that size; the text is written at the continuation request). Run by nobody; what a server answers to it is not known |
+
+**Found and not edited, each with its reason.**
+
+- **The sentence of limit (10)** ("such a run is cancelled only by "Stop" on the screen or by a `REPLACE`"): the depth check and the security review name, from general knowledge, that Android 15 and later end a foreground service of this kind after about six hours. Nobody read or ran it; it is handed to story U-073. A sentence in the contract would be no better founded than the gap.
+- **Known gap 7's "a byte at a time"** says more than somebody can do who only delays whole segments (`review-security.md`, N-4). The words are less favourable than the code; the review asks for no correction.
+- **DES-MODERNIZATION-005's validation row,** "An answer that comes in time is not cut off, although the upload as a whole takes longer than the limit": true as it stands (`review-code.md`, O-2); the contract has the exact words since Z-27.
+- **A stop by the system at every attempt** now ends as a cancellation each time and is counted by nothing (`review-security.md`, S-2). No sentence of the six documents says otherwise; it is the hand-over to story U-089 (ruling 219 (4)).
+- **A loop of replacing starts by another app** (`review-security.md`, S-4): Rule 9 names "a new start of the same kind" among the cancels, and BUG-057 holds the loop. No sentence is untrue.
+- **The two unguarded places of the helper** (`review-code.md`, W-4): code, held by BUG-056; no contract sentence speaks of them.
+- **DES-MODERNIZATION-009 and DES-MODERNIZATION-014:** searched for every phrase above; no sentence is touched. DES-MODERNIZATION-009 is changed by Z-6 only.
+- **The words "from the planned code"** stay nowhere: Z-10 and Z-25 say "from the code". "By the reckoning of BUG-049's plan" (the largest answer) is a reference to the plan and stays.
+
+**What could not be worded without a reserve,** and carries the reserve in its text: everything of row 9a ("general knowledge … run by nobody"); row 9f ("not confirmed by a compile"); row 7 ("reasoned … run by nobody"); in row 5, the times of the four stops, which the device check counts from a mark set just before the tap (0.67, 1.73, 1.87 and 1.06 s after the mark), so the texts say "within two seconds of the tap" and give no smaller figure.
+
+### The further close-out edits, Z-7 to Z-33
+
+Layout and rules as for Z-1 to Z-6. Each old text stands exactly once in its document as it is at `HEAD`; no edit leaves its old text standing; the wrapped bullets of CNTR-MODERNIZATION-007's Rule 7 stay within 96 columns, and the phrases that the plan's start condition and this record's script search stand unbroken on a line.
+
+**Z-7. [CNTR-004] Changelog of v7: a new item 8, what the close of BUG-049 added**
+Old:
+~~~text
+`CR-024` in `change_records`.
+- **v6
+~~~
+New:
+~~~text
+`CR-024` in `change_records`. 8. **Completed at the close of bug record BUG-049 (2026-12-25; CR-023, its addition at the close; the orchestrator's rulings 216, 217, 219 and 220); no version step.** Rule 9 says what the build, its reviews and its check on a device added: the state of limit (6) without a cancel was run in two probes outside the app and is no longer only reasoned; what the check on a device saw, and what it did not, stands where the rule said that nothing had been run on Android; the pass of a backup's first message was measured there and is longer than the grace; an MMS or a call-log entry with the date of the one stored before it is not uploaded again after a cut; the 2 s and the 5 s are of running time; who on the network path can do what in limits (1) and (6); and the bug records that hold what stays open (BUG-056, BUG-057, and BUG-052 for the same date). No operation, signature, `BackupType` value, `SchedulerState` variant, invariant or figure changes.
+- **v6
+~~~
+
+**Z-8. [CNTR-004] Rule 9: the 2 s and the 5 s are of running time (general knowledge and reading; run by nobody)**
+Old:
+~~~text
+and room for a loaded phone. A connect, a lookup or a pause
+~~~
+New:
+~~~text
+and room for a loaded phone. The 2 s and the 5 s are counted on a clock that does not advance while the phone sleeps, and a process that the system has frozen does nothing until it runs again: after a stop by the system, which leaves no wake lock, the close can come later than 2 s and the turn be free later than 5 s by the clock on the wall (general knowledge of the platform and a reading of the clocks used; run by nobody). A connect, a lookup or a pause
+~~~
+
+**Z-9. [CNTR-004] Rule 9: the entry that is not uploaded again (the same date; by reading); from when the 2 s count for a second pass**
+Old:
+~~~text
+while nothing is recorded for it and a later backup uploads it again (CNTR-MODERNIZATION-007, its Rule 6). When a cancel still leaves a second copy: the 2 s count from the cancel, and what must end in them
+~~~
+New:
+~~~text
+while nothing is recorded for it and a later backup uploads it again (CNTR-MODERNIZATION-007, its Rule 6). One kind of entry is not uploaded again: an MMS or a call-log entry whose upload is cut and which has the date of the entry of its kind that was stored just before it, because the queries for these two kinds ask for a later date than the stored one. If the cut fell before the server had the whole entry, it is in neither place and stays so. In practice these are two MMS of the same second; the date of a call-log entry is in milliseconds. This is the known gap "the same date" of that Rule 6 (read in the query builder; BUG-052); a close after the grace is a new way into it, since before v7 a cancel never made an upload in flight fail. An SMS is taken again by the look-back record, with the exception that Rule 6 names (two that are the same in date, address and text). When a cancel still leaves a second copy: the 2 s count from the cancel (for the transport of a second pass that begins after the cancel: from the beginning of that pass), and what must end in them
+~~~
+
+**Z-10. [CNTR-004] Rule 9: the pass of a first message as measured in the check on a device; an upload longer than a job's time; BUG-057**
+Old:
+~~~text
+a server that is slow to confirm does it too. Reasoned from the planned code; run by nobody. How long a pass lasts on a phone was not measured for this rule.
+~~~
+New:
+~~~text
+a server that is slow to confirm does it too. Reasoned from the code, and seen in a probe outside the app: the worker's helper, run around the mail library, cut at 2.0 s an upload that the server confirmed 2.1 s after the cancel, and the server had the text (CNTR-MODERNIZATION-007, its Rule 7, "What was shown", (b)). No test of the app and no run on a device has produced such a cut, and nobody has seen a second copy in a mail account. Measured in the check on a device of bug record BUG-049 (a virtual device at API level 36 on the desktop's network, the owner's mail server): the pass of a backup's first message lasted 2.1 to 3.0 s in ten backups, longer than the grace, so that a cancel early in that pass outlasts the grace there; the passes of later messages lasted 0.4 to 1.0 s. A phone on a mobile network was not measured. The same close cuts an upload that is still under way when the grace runs out: an automatic run whose upload needs longer than the time the system gives it is cut at each stop and begins the same message again at each start (reasoned; run by nobody). A check for a cancellation right before the upload would spare the first message; it is not built (BUG-057).
+~~~
+
+**Z-11. [CNTR-004] Rule 9, "What this rests on": what the check on a device saw, and what it did not**
+Old:
+~~~text
+Nothing had been run on Android when this was written (2026-12-25); what bug record BUG-049's check on a device saw afterwards is recorded there.
+~~~
+New:
+~~~text
+On Android one check was run, at the close of bug record BUG-049, on a virtual device at API level 36 over the owner's encrypted connection (in full: CNTR-MODERNIZATION-007, its Rule 7, "What was shown", (d)). Backups with the fixed build ended in "Done". A manual backup that was stopped once after its third message had been recorded, and three times in or before its first message, ended as a cancellation within two seconds of the tap, and the next backup was served; no call was cut in any of them, because what was in flight ended inside the grace. So the grace was seen there for a run that ends in time. That a close ends a read on Android's TLS has still not been run on Android, and nothing of the accepted limits has.
+~~~
+
+**Z-12. [CNTR-004] Rule 9, the accepted limits: what a cut upload can lose; the bug record that holds the limits**
+Old:
+~~~text
+they are delayed, not lost. At a cancel: (1) An encrypted connection
+~~~
+New:
+~~~text
+they are delayed, not lost (what a cut upload can lose is said above: an MMS or a call-log entry of the same date). Bug record BUG-056 gathers the limits (1) to (8) and says for each what would end it. At a cancel: (1) An encrypted connection
+~~~
+
+**Z-13. [CNTR-004] Rule 9, limit (1), case (a): who on the network path can do what (reasoned)**
+Old:
+~~~text
+with a peer that keeps the connection alive without reading, not before the process ends. For this case a cancel frees nothing, as before v7.
+~~~
+New:
+~~~text
+with a peer that keeps the connection alive without reading, not before the process ends. Somebody on the network path who can only delay or drop genuine segments is a network fault in this sense; one who can also forge acknowledgements is such a peer, as the mail server is (reasoned in the security review of bug record BUG-049 from general knowledge of TCP; run by nobody). For this case a cancel frees nothing, as before v7.
+~~~
+
+**Z-14. [CNTR-004] Rule 9, limit (1), case (b): narrow by chance, not for a server that aims for it (reasoned); the state before v7 in the past tense**
+Old:
+~~~text
+Case (b) is narrow: it needs a message whose end fills the send buffer just when the network stops taking data. Without a cancel the same state is that of limit (6); so it is in the code that has not reached v7, where nothing closes at a cancel.
+~~~
+New:
+~~~text
+Case (b) is narrow by chance: it needs a message whose end fills the send buffer just when the network stops taking data. A mail server can aim for it, because it decides how many bytes it takes; and nothing counts or logs the threads that stay (reasoned in the security review of bug record BUG-049; run by nobody). Without a cancel the same state is that of limit (6), as it was before v7, when nothing closed at a cancel.
+~~~
+
+**Z-15. [CNTR-004] Rule 9, limit (6): the state without a cancel as two probes outside the app ran it (ruling 216)**
+Old:
+~~~text
+(6) a write that the server does not take, which has no time limit (the library's own close of an encrypted connection after an I/O error is such a write too, because it writes the closing alert first: when a read has ended by its 120 s behind a full send buffer and no close by the worker came first, that close waits on the run's own thread, and the run keeps its turn until the operating system gives the connection up, whatever is cancelled later; reasoned from the probes of limit (1), run by nobody; as before v7);
+~~~
+New:
+~~~text
+(6) a write that the server does not take, which has no time limit (the library's own close of an encrypted connection after an I/O error is such a write too, because it writes the closing alert first: when a read has ended by its time limit behind a full send buffer and no close by the worker came first, that close waits on the run's own thread, and the run keeps its turn until the peer drops the connection or the operating system gives it up, whatever is cancelled later. Seen in two probes outside the app, the planner's and the plan gates', through the mail library on the loopback address, with both desktop TLS implementations and a read time-out of 4 s or 5 s in place of the 120 s: after the time-out the run's thread stood in the library's own close of the connection; a later close by the app ended nothing, and with the desktop Java runtime's TLS it did not return either; the thread returned when the server dropped the connection. The same on the code as it was before v7. Not run on Android);
+~~~
+
+**Z-16. [CNTR-004] Rule 9, after limit (8): which of the two ends holds**
+Old:
+~~~text
+and (6) on an unencrypted connection only; otherwise such a run keeps the turn until the operating system gives the connection up or the process ends.
+~~~
+New:
+~~~text
+and (6) on an unencrypted connection only; otherwise such a run keeps the turn until the operating system gives the connection up or the process ends (which of the two: as in limit (1), case (a)).
+~~~
+
+**Z-17. [CNTR-007] Changelog of v4: a new item 8, what the close of BUG-049 added**
+Old:
+~~~text
+`CR-024` in `change_records`.
+- **v3
+~~~
+New:
+~~~text
+`CR-024` in `change_records`.
+  8. **Completed at the close of bug record BUG-049 (2026-12-25; CR-023, its addition at the close; the orchestrator's rulings 216, 217, 219 and 220); no version step.** Rule 6 has a new known gap, a message whose size cannot be computed (BUG-059). Rule 6 and "Rule 6 stands": an MMS or a call-log entry with the date of the one stored before it is not uploaded again after a cut, and a close and the limit are new ways into that gap. Rule 7: a server that works on a search for more than 300 s is cut off, with what follows after an upload on a server that names no id; the limits are of running time; known gap 1 is narrow by chance only; known gap 6 without a close by the engine was run in two probes outside the app; an implementation that wraps another transport must pass `close()` on; "What was shown" has a fourth kind, the check on a device, and says what that check did not run. Error Handling names a third known unchecked exception, in a restore. The bug records that hold what stays open are named (BUG-056, BUG-057, BUG-058, BUG-059, and BUG-052 for the same date). No operation, signature or exception mapping changes.
+- **v3
+~~~
+
+**Z-18. [CNTR-007] Rule 6, known gap "the same date": two more ways in; the record that holds it**
+Old:
+~~~text
+     asks only for later dates. SMS are safe through the look-back record, unless two are the
+     same in date, address and text (BUG-051, plan, SC-2).
+~~~
+New:
+~~~text
+     asks only for later dates. SMS are safe through the look-back record, unless two are the
+     same in date, address and text (BUG-051, plan, SC-2; held by BUG-052). A close by the
+     engine after the grace of Rule 7, and the limit for the server's answer, are two more ways
+     in which such a call throws. In practice the entries that share a date are two MMS of
+     the same second; the date of a call-log entry is in milliseconds (added at the close of
+     bug record BUG-049).
+~~~
+
+**Z-19. [CNTR-007] Rule 7, "Who closes", a restore: the record that holds it**
+Old:
+~~~text
+     nor at its end (ruling 208): the thread of a cancelled restore goes on until its call
+     returns, and a restore leaves its pooled connections open until the server drops them. No
+     backup waits for a restore.
+~~~
+New:
+~~~text
+     nor at its end (ruling 208; BUG-058): the thread of a cancelled restore goes on until its
+     call returns, and a restore leaves its pooled connections open until the server drops
+     them. No backup waits for a restore.
+~~~
+
+**Z-20. [CNTR-007] Rule 7, "The time limits of a call": a server that works on a search for more than 300 s (by reading; run by nobody); the limits are of running time**
+Old:
+~~~text
+     steadily it comes. By the reckoning of BUG-049's plan the largest answer is the list of a
+     very large folder in a restore; over a link slow enough for it to take more than 300 s,
+     that restore fails at each attempt.
+~~~
+New:
+~~~text
+     steadily it comes. By the reckoning of BUG-049's plan the largest answer is the list of a
+     very large folder in a restore; over a link slow enough for it to take more than 300 s,
+     that restore fails at each attempt (BUG-058). That reckoning is by size alone. A server
+     that works on a command for more than 300 s and sends lines of progress meanwhile is cut
+     off too; before v4 such a server could take as long as it liked. Two commands of the
+     transport are searches: the restore's list of a folder's messages, and, in an upload, the
+     search for the new message's id on a server that does not name it in its confirmation
+     (where the server names it, with `APPENDUID`, the library takes it from the confirmation
+     and does not search). If that second search is cut, the message is stored, the call throws
+     and nothing is recorded. The backup is then tried again, and later backups begin with the
+     same message: one more copy at each attempt, each meeting the same search, and what comes
+     after that message is held back as behind a message that the server refuses every time
+     (Rule 6). By reading; run by nobody; whether a given server names the id is that server's
+     to say (BUG-057). The 300 s, like the 120 s, are counted on a clock that does not advance
+     while the phone sleeps; it does advance while the system has frozen the process, so a
+     process that is frozen between its last byte and its next read for more than 300 s is cut
+     when it runs again, although the answer may have arrived (general knowledge of the platform
+     and a reading of the clock used; run by nobody).
+~~~
+
+**Z-21. [CNTR-007] Rule 7, "A call that a limit ends", a restore: the record that holds it**
+Old:
+~~~text
+     the restore ends as a success with a smaller count (rulings 209 and 211). What a later
+     call on the same folder does after a call that a limit has ended, as after any other I/O
+     error, is not promised: if the connection that should replace the cut one cannot be made,
+     the next upload to that folder fails with a `MailException`, and a further one can throw
+     an unchecked exception across the port (seen in a probe, with the server gone after the
+     cut; as before v4; the engine makes no such call).
+~~~
+New:
+~~~text
+     the restore ends as a success with a smaller count (rulings 209 and 211; BUG-058). What a
+     later call on the same folder does after a call that a limit has ended, as after any other
+     I/O error, is not promised: if the connection that should replace the cut one cannot be
+     made, the next upload to that folder fails with a `MailException`, and a further one can
+     throw an unchecked exception across the port (seen in a probe, with the server gone after
+     the cut; as before v4; the engine makes no such call).
+~~~
+
+**Z-22. [CNTR-007] Rule 7, "Known gaps": the ruling of the close; the record that holds them**
+Old:
+~~~text
+   - **Known gaps (rulings 208 to 211, 213, 215).** They are the accepted limits (1) to (8) of
+     CNTR-MODERNIZATION-004's Rule 9, with the same numbers. That rule's limits (9) and (10) (a
+     call outside the mail transport; who can cancel a run) are not this contract's. A close
+     does not end, or not at once, the calls of 1 to 4, and 5 is the close itself; no time
+     limit ends those of 6 to 8.
+~~~
+New:
+~~~text
+   - **Known gaps (rulings 208 to 211, 213, 215, 216).** They are the accepted limits (1) to (8)
+     of CNTR-MODERNIZATION-004's Rule 9, with the same numbers. That rule's limits (9) and (10)
+     (a call outside the mail transport; who can cancel a run) are not this contract's. A close
+     does not end, or not at once, the calls of 1 to 4, and 5 is the close itself; no time limit
+     ends those of 6 to 8. Bug record BUG-056 gathers the eight and says for each what would end
+     it.
+~~~
+
+**Z-23. [CNTR-007] Rule 7, known gap 1, case (b): narrow by chance, not for a server that aims for it (reasoned)**
+Old:
+~~~text
+   - **Known gap 1: an encrypted connection whose close cannot write its closing alert** (TLS
+     from the start, or after STARTTLS; the app's default). The transport holds only the TLS
+     socket, and the close of a TLS socket writes a closing alert before it closes the socket.
+     While that alert cannot be written, the close waits and ends nothing on that connection.
+     Case (a): a thread is blocked in a write on the connection. A close does not end such a
+     write, and `close()` itself does not return, until the write ends by itself: when the
+     operating system gives the connection up; while the peer acknowledges without reading, not
+     at all. Case (b): no thread writes, but the connection's send buffer is full, for instance
+     with the end of an upload that the network has not taken, while the caller's thread already
+     waits in a read for the server's reply. A close does not end that read either. The read
+     ends by its own limit of 120 s. What follows depends on the kind of socket. With the engine
+     kind, as far as it was run, the reading thread's own close of the connection returns and
+     its call throws then; `close()` does not return, and the thread that called it stays in the
+     close, with the socket, until the operating system gives the connection up. With a TLS
+     whose second close waits behind the first, the reading thread stays in its own close of the
+     connection, and its call does not return either, as in case (a). Which of the two the other
+     kind of Android's sockets does, the one over the file descriptor, is not known. Case (b) is
+     narrow: it needs a message whose end fills the send buffer just when the network stops
+     taking data. Without a `close()` the same state is that of known gap 6. Both cases were
+     seen in probes outside the app, on desktop TLS ("What was shown", (b)). In case (b) the
+     read ended by its time-out with both implementations; with Conscrypt's engine socket the
+     reading thread ended 117.5 s after the close began, and its own close of the connection
+     returned within a millisecond; with the desktop Java runtime's TLS the thread then waited
+     in its own close of the connection, behind the first close, and had not ended 131 s after
+     the close began; with 8 KiB less in the send buffer the close took about 2 ms and released
+     the reader. The file-descriptor kind was run nowhere.
+~~~
+New:
+~~~text
+   - **Known gap 1: an encrypted connection whose close cannot write its closing alert** (TLS
+     from the start, or after STARTTLS; the app's default). The transport holds only the TLS
+     socket, and the close of a TLS socket writes a closing alert before it closes the socket.
+     While that alert cannot be written, the close waits and ends nothing on that connection.
+     Case (a): a thread is blocked in a write on the connection. A close does not end such a
+     write, and `close()` itself does not return, until the write ends by itself: when the
+     operating system gives the connection up; while the peer acknowledges without reading, not
+     at all. Case (b): no thread writes, but the connection's send buffer is full, for instance
+     with the end of an upload that the network has not taken, while the caller's thread already
+     waits in a read for the server's reply. A close does not end that read either. The read
+     ends by its own limit of 120 s. What follows depends on the kind of socket. With the engine
+     kind, as far as it was run, the reading thread's own close of the connection returns and
+     its call throws then; `close()` does not return, and the thread that called it stays in the
+     close, with the socket, until the operating system gives the connection up. With a TLS
+     whose second close waits behind the first, the reading thread stays in its own close of the
+     connection, and its call does not return either, as in case (a). Which of the two the other
+     kind of Android's sockets does, the one over the file descriptor, is not known. Case (b) is
+     narrow by chance: it needs a message whose end fills the send buffer just when the network
+     stops taking data. A mail server can aim for it, because it decides how many bytes it takes
+     (reasoned in the security review of bug record BUG-049; run by nobody). Without a `close()`
+     the same state is that of known gap 6. Both cases were seen in probes outside the app, on
+     desktop TLS ("What was shown", (b)). In case (b) the read ended by its time-out with both
+     implementations; with Conscrypt's engine socket the reading thread ended 117.5 s after the
+     close began, and its own close of the connection returned within a millisecond; with the
+     desktop Java runtime's TLS the thread then waited in its own close of the connection,
+     behind the first close, and had not ended 131 s after the close began; with 8 KiB less in
+     the send buffer the close took about 2 ms and released the reader. The file-descriptor kind
+     was run nowhere.
+~~~
+
+**Z-24. [CNTR-007] Rule 7, known gap 6: the state without a close by the engine as two probes outside the app ran it (ruling 216)**
+Old:
+~~~text
+   - **Known gap 6: a write that the server does not take** has no time limit, and a close ends
+     it on an unencrypted connection only (known gap 1). On an encrypted connection the
+     library's own close of the connection after an I/O error is such a write too: it runs on
+     the caller's thread before the call throws, and it writes the closing alert first. When a
+     read has ended by its 120 s behind a full send buffer and no close by the engine came
+     first, that close waits, the call does not return, and a later `close()` by the engine does
+     not end it (reasoned from the probes of known gap 1; run by nobody; as before v4).
+~~~
+New:
+~~~text
+   - **Known gap 6: a write that the server does not take** has no time limit, and a close ends
+     it on an unencrypted connection only (known gap 1). On an encrypted connection the
+     library's own close of the connection after an I/O error is such a write too: it runs on
+     the caller's thread before the call throws, and it writes the closing alert first. When a
+     read has ended by its time limit behind a full send buffer and no close by the engine came
+     first, that close waits, the call does not return, and a later `close()` by the engine does
+     not end it. Seen in two probes outside the app, the planner's and the plan gates', through
+     the vendored library on the loopback address, with both desktop TLS implementations and a
+     read time-out of 4 s or 5 s in place of the 120 s: after the time-out the calling thread
+     stood in the library's own close of the connection; a later close by the app ended nothing,
+     and with the desktop Java runtime's TLS it did not return either; the thread returned when
+     the server dropped the connection. The same on the code as it was before v4. Not run on
+     Android.
+~~~
+
+**Z-25. [CNTR-007] Rule 7, "Rule 6 stands": the entry that is not uploaded again (the same date); from when the grace counts; what was measured**
+Old:
+~~~text
+   - **Rule 6 stands.** An `appendMessages` call that a close or a time limit ends throws and
+     returns no date, and the caller records nothing for that call. The cut can fall before the
+     final `OK` of a message is read, or after it: in the search for the new message's id, or at
+     a later message of the same call. In the first case the server may have stored the message,
+     in the others it has. A later backup then uploads it again (Rule 6, "a message can be
+     uploaded twice"). At a cancel this needs that what the caller has in flight ("Who closes")
+     does not end within the grace, counted from the cancel, and that the close then falls
+     between the last byte of an upload and the return of the call: before the confirmation is
+     read or, where the server names no id for the new message, in the search that follows it.
+     That needs no slow server: an upload that is itself slow does it, and so does one that
+     begins late in the grace because the calls before it, the opening of a folder with its
+     logins, took their time; a server that is slow to confirm does it too. If the call returns
+     within the grace, the message is stored and recorded once. A cancel during an upload is an
+     ordinary event, though not a frequent one (CNTR-MODERNIZATION-004, Rule 9, which names
+     where such cancels come from). Reasoned from the planned code; run by nobody.
+~~~
+New:
+~~~text
+   - **Rule 6 stands.** An `appendMessages` call that a close or a time limit ends throws and
+     returns no date, and the caller records nothing for that call. The cut can fall before the
+     final `OK` of a message is read, or after it: in the search for the new message's id, or at
+     a later message of the same call. In the first case the server may have stored the message,
+     in the others it has. A later backup then uploads it again (Rule 6, "a message can be
+     uploaded twice"). The exception is Rule 6's known gap of the same date: an MMS or a
+     call-log entry that has the date of the entry of its kind stored just before it is not
+     taken again after such a throw, so that a cut can leave it out of the backup for good; an
+     SMS is taken again by the look-back record, with the exception named there (BUG-052). At a
+     cancel a second copy needs that what the caller has in flight ("Who closes") does not end
+     within the grace, counted from the cancel (for a transport that the engine first uses after
+     the cancel: from that first use), and that the close then falls between the last byte of an
+     upload and the return of the call: before the confirmation is read or, where the server
+     names no id for the new message, in the search that follows it. That needs no slow server:
+     an upload that is itself slow does it, and so does one that begins late in the grace
+     because the calls before it, the opening of a folder with its logins, took their time; a
+     server that is slow to confirm does it too. If the call returns within the grace, the
+     message is stored and recorded once. A cancel during an upload is an ordinary event, though
+     not a frequent one (CNTR-MODERNIZATION-004, Rule 9, which names where such cancels come
+     from). Reasoned from the code and seen in a probe outside the app ("What was shown", (b));
+     no test of the app and no run on a device has produced such a cut, and nobody has seen a
+     second copy in a mail account. What the check on a device measured, and what is not built:
+     CNTR-MODERNIZATION-004, Rule 9; BUG-057.
+~~~
+
+**Z-26. [CNTR-007] Rule 7, "Implementations": one that wraps another transport passes `close()` on (the code review's reading; not confirmed by a compile)**
+Old:
+~~~text
+   - **Implementations.** An implementation that makes no connection may keep the default
+     `close()`, which does nothing. One that makes connections MUST override it: the default
+     does not meet this rule for it. A change of the mail library must preserve this rule
+     (Backward compatibility): its adapter must close every connection from another thread,
+     refuse new ones, and bound the server's answer.
+~~~
+New:
+~~~text
+   - **Implementations.** An implementation that makes no connection and wraps no other
+     transport may keep the default `close()`, which does nothing. One that makes connections
+     MUST override it: the default does not meet this rule for it. One that wraps another
+     transport MUST override it too and pass the call on. A Kotlin class that delegates the port
+     with `by` does not pass it on by itself, because the default is a method of a Java
+     interface (the code review's reading at bug record BUG-049, not confirmed by a compile; no
+     class of the app delegates the port today). A change of the mail library must preserve this
+     rule (Backward compatibility): its adapter must close every connection from another thread,
+     refuse new ones, and bound the server's answer.
+~~~
+
+**Z-27. [CNTR-007] Rule 7, "What was shown": a fourth kind, the check on a device, with what it did not run; the probes of the plan gates' second round; what stays read only**
+Old:
+~~~text
+   - **What was shown,** in three kinds that are not to be mixed. (a) By tests of the app (bug
+     record BUG-049; ten tests), through the port, with the real adapter and library and real
+     sockets on the loopback address, all unencrypted. A close ends a blocked read: a backup
+     that is cancelled while it waits for a reply that never comes ends as a cancellation and
+     gives its turn back within 5 s, the grace included. A cancel during an upload that the
+     server confirms half a second later cuts nothing: the message is recorded once, the next
+     backup does not upload it again, and the thread of the close at a cancel closes nothing. No
+     connection is left open after a backup, also after one whose upload the server refused. No
+     connection is opened after a close, and every later operation fails with a `MailException`:
+     the check of the settings, and a first and a second upload to a folder that was open. The
+     limit for the answer cuts off a server that goes on sending whole lines and never ends its
+     answer (with the limit set to 1.5 s), and does not cut off an answer that comes in time
+     (with the limit set to 4.5 s). Shown with transport doubles, not with the library: a backup
+     cancelled in its second pass closes its second transport; a second pass that fails while
+     the run is not cancelled keeps its mapping, and its transport is closed once, at the end.
+     That this close runs on the run's own thread and inside the turn is asserted by that test,
+     but none of the faults that were put into the code to prove the tests moves the close to
+     another thread or behind the turn, so those words of the assertion are not proven. Nothing
+     is tried near the 2 s of the grace: the server of the tests answers after half a second or
+     never. (b) By probes outside the app, on a desktop Java runtime and the loopback address;
+     none of them is a test of the app. The planner's (the plan of BUG-049; the library's
+     classes, the desktop Java runtime's TLS and the engine kind of socket of Conscrypt's
+     desktop build): on a connection that was encrypted from the start (not on one encrypted
+     after STARTTLS) a close ended a read, a read in the middle of a record and a handshake
+     within milliseconds; it did not end a blocked write, nor did the close return; and an idle
+     one closed within a millisecond although its peer never answered the closing alert. On an
+     unencrypted connection a close ended a blocked write. One read of an encrypted stream
+     stayed blocked for about 20 s under a read time-out of 1 s while a record arrived a byte at
+     a time. Twenty go-aheads made the library send a text twenty times. After a limit in one
+     message body the later bodies of that folder failed at once, the server answering. After a
+     close, three uploads to a folder that was open each failed with the library's checked
+     exception; after a cut by the limit for the answer the same folder went on with the
+     transport's other connection; with the server gone after that cut, the second upload failed
+     with the checked exception and the third threw an unchecked one across the port ("A call
+     that a limit ends"). A skip on the watched stream was refused after the limit. A close in
+     which the close of one connection throws left none of the other connections open. In a
+     model of the worker's helper a reply that came half a second after the cancel was recorded
+     and nothing was closed under the work, and a reply that would have come after two and a
+     half seconds was cut at 2 s. The plan gates' (the reports `expert-depth-check.md` and
+     `plan-review.md` beside the plan; they ran the planned library code as it stood before
+     ruling 213 changed it in three places: the check at the head of the opening of a
+     connection, the skip, and the close of every connection although one throws): 30,000 runs
+     of a backup's sequence of calls with a close at a random moment (12,500 unencrypted, 6,000
+     with the desktop Java runtime's TLS, 11,500 with Conscrypt's engine socket) left no
+     connection open and never hung, and every run that the close cut ended with the library's
+     checked exception and no other; a second race run of 6,400 rounds found no operation that
+     succeeded after the close had returned. Through the library, with both TLS implementations,
+     a close released a thread that waited for a reply within 0.3 to 3.5 ms and one that was
+     opening a connection within 36.2 ms (unencrypted: 73.5 ms at worst). A blocked write on an
+     encrypted connection was not ended, and neither was a read behind a full send buffer: known
+     gap 1, with its figures. (c) By reading or general knowledge only: a connect and a lookup
+     in flight; the adapter's pause; the figure of 300 s, which is the default in the code; the
+     grace near its 2 s through the worker (the model in (b) is of the helper alone); when a
+     cancel still leaves a second copy ("Rule 6 stands": nobody ran a cancel early in a pass of
+     the loop, or a large message on a slow link); that the close at a cancel has a thread of
+     its own; that `close()` does not throw; the retry after a limit; the login by XOAUTH2 in
+     known gap 8; the one place where the library skips on a connection's stream, which no input
+     was found to reach; a connection that the library drops without closing it (two paths were
+     read); what the library's own close of a connection does after a read's time-out behind a
+     full send buffer when no close by the engine came first (known gap 6: reasoned, run by
+     nobody); a connection encrypted after STARTTLS; a compressed connection; a restore beyond
+     the library's part, and one whose server has stopped answering. Which kind of TLS socket
+     Android makes was read in the platform's class files and sources (API 24, 26, 28, 29 and 33
+     to 37; not API 25, 27 and 30 to 32): the engine kind, which is the one that ran in (b), by
+     default from API 33 (Android 13) on; at API 24 (Android 7) only the other kind, over the
+     file descriptor, which is also the default at API 26, 28 and 29 (Android 8, 9 and 10). That
+     other kind closes in another order (it interrupts the pending read and write first) and was
+     run nowhere; and a phone's copy of the TLS library can be newer than the files that were
+     read. And everything on Android: nothing had been run there when this was written
+     (2026-12-25), and each of the cases of (b) could differ; what bug record BUG-049's check on
+     a device saw afterwards is recorded there.
+~~~
+New:
+~~~text
+   - **What was shown,** in four kinds that are not to be mixed. (a) By tests of the app (bug
+     record BUG-049; ten tests), through the port, with the real adapter and library and real
+     sockets on the loopback address, all unencrypted. A close ends a blocked read: a backup
+     that is cancelled while it waits for a reply that never comes ends as a cancellation and
+     gives its turn back within 5 s, the grace included. The 5 s are asserted and were kept (the
+     whole test took 2.3 to 2.5 s in four runs); no fault that was put into the code makes that
+     assertion the one that fails. A cancel during an upload that the server confirms half a
+     second later cuts nothing: the message is recorded once, the next backup does not upload it
+     again, and the thread of the close at a cancel closes nothing. No connection is left open
+     after a backup, also after one whose upload the server refused. No connection is opened
+     after a close, and every later operation fails with a `MailException`: the check of the
+     settings, and a first and a second upload to a folder that was open. The limit for the
+     answer cuts off a server that goes on sending whole lines and never ends its answer (with
+     the limit set to 1.5 s), and does not cut off an answer whose reads each begin in time
+     (with the limit set to 4.5 s: the final reply came 6 s after the transport's last byte and
+     was not cut, because its read had begun before the limit ran out). Shown with transport
+     doubles, not with the library: a backup cancelled in its second pass closes its second
+     transport; a second pass that fails while the run is not cancelled keeps its mapping, and
+     its transport is closed once, at the end. That this close runs on the run's own thread and
+     inside the turn is asserted by that test, but none of the faults that were put into the
+     code to prove the tests moves the close to another thread or behind the turn, so those
+     words of the assertion are not proven. Nothing is tried near the 2 s of the grace: the
+     server of the tests answers after half a second or never. Every test uploads SMS; that an
+     MMS or a call-log entry is recorded only after its upload has returned rests on a reading
+     of the same lines. (b) By probes outside the app, on a desktop Java runtime and the
+     loopback address; none of them is a test of the app. The planner's (the plan of BUG-049;
+     the library's classes, the desktop Java runtime's TLS and the engine kind of socket of
+     Conscrypt's desktop build): on a connection that was encrypted from the start (not on one
+     encrypted after STARTTLS) a close ended a read, a read in the middle of a record and a
+     handshake within milliseconds; it did not end a blocked write, nor did the close return;
+     and an idle one closed within a millisecond although its peer never answered the closing
+     alert. On an unencrypted connection a close ended a blocked write. One read of an encrypted
+     stream stayed blocked for about 20 s under a read time-out of 1 s while a record arrived a
+     byte at a time. Twenty go-aheads made the library send a text twenty times. After a limit
+     in one message body the later bodies of that folder failed at once, the server answering.
+     After a close, three uploads to a folder that was open each failed with the library's
+     checked exception; after a cut by the limit for the answer the same folder went on with the
+     transport's other connection; with the server gone after that cut, the second upload failed
+     with the checked exception and the third threw an unchecked one across the port ("A call
+     that a limit ends"). A skip on the watched stream was refused after the limit. A close in
+     which the close of one connection throws left none of the other connections open. In a
+     model of the worker's helper a reply that came half a second after the cancel was recorded
+     and nothing was closed under the work, and a reply that would have come after two and a
+     half seconds was cut at 2 s. Without any close by the engine, a read that timed out behind
+     a full send buffer was followed by the library's own close on the same thread, which waited
+     (known gap 6). The plan gates' (the reports `expert-depth-check.md` and `plan-review.md`
+     beside the plan; they ran the planned library code as it stood before ruling 213 changed it
+     in three places: the check at the head of the opening of a connection, the skip, and the
+     close of every connection although one throws): 30,000 runs of a backup's sequence of calls
+     with a close at a random moment (12,500 unencrypted, 6,000 with the desktop Java runtime's
+     TLS, 11,500 with Conscrypt's engine socket) left no connection open and never hung, and
+     every run that the close cut ended with the library's checked exception and no other; a
+     second race run of 6,400 rounds found no operation that succeeded after the close had
+     returned. Through the library, with both TLS implementations, a close released a thread
+     that waited for a reply within 0.3 to 3.5 ms and one that was opening a connection within
+     36.2 ms (unencrypted: 73.5 ms at worst). A blocked write on an encrypted connection was not
+     ended, and neither was a read behind a full send buffer: known gap 1, with its figures. At
+     the plan gates' second round, on the library code as it was then planned, which is the code
+     that was built: the races were forced again (9,500 rounds in the plan review, 23,000 runs
+     in the depth check) without a connection left open, a hang or another class of exception;
+     the worker's helper, run around the library, recorded an upload that was confirmed 0.3, 1
+     and 1.9 s after the cancel and cut, at 2.0 s, one that was confirmed after 2.1 s or never;
+     the state of known gap 6 was seen as the planner had seen it, and the same on the code
+     before the fix; and in a model of a whole run with assumed delays, cancels at random
+     moments left a message on the server unrecorded in none of 400 runs on a fast link and in
+     32 of 400 on a mobile-like one, each of them after a cancel in the pass of a run's first
+     message. (c) By reading or general knowledge only: a connect and a lookup in flight; the
+     adapter's pause; the figure of 300 s, which is the default in the code; the grace near its
+     2 s through the worker (the model in (b) is of the helper alone); when a cancel still
+     leaves a second copy ("Rule 6 stands": nobody ran a cancel early in a pass of the loop, or
+     a large message on a slow link); that the close at a cancel has a thread of its own; that
+     `close()` does not throw; the retry after a limit; the login by XOAUTH2 in known gap 8; the
+     one place where the library skips on a connection's stream, which no input was found to
+     reach; a connection that the library drops without closing it (two paths were read); after
+     a close, the calls other than the three of (a): on a folder that was never opened, the list
+     and the fetch of messages, and the import's report; a server that works on a search for
+     more than 300 s; the third unchecked exception of Error Handling; the same date of an MMS
+     or a call-log entry after a cut; a wrapper that does not pass `close()` on; what the limits
+     and the grace do on a sleeping phone or in a frozen process; a connection encrypted after
+     STARTTLS; a compressed connection; a restore beyond the library's part, and one whose
+     server has stopped answering. Which kind of TLS socket Android makes was read in the
+     platform's class files and sources (API 24, 26, 28, 29 and 33 to 37; not API 25, 27 and 30
+     to 32): the engine kind, which is the one that ran in (b), by default from API 33 (Android
+     13) on; at API 24 (Android 7) only the other kind, over the file descriptor, which is also
+     the default at API 26, 28 and 29 (Android 8, 9 and 10). That other kind closes in another
+     order (it interrupts the pending read and write first) and was run nowhere; and a phone's
+     copy of the TLS library can be newer than the files that were read. And everything on
+     Android but what (d) names: each of the cases of (b) could differ there. (d) On a device
+     (the check of bug record BUG-049, `evidence/device-check.txt` beside its plan: a virtual
+     device at API level 36, whose TLS socket is the engine kind by the reading named under (c);
+     the owner's mail server over an encrypted connection; the build of the end gate). Ordinary
+     backups ended in "Done", no line of a failed close was written, and the login of the next
+     backup worked: the two streams and the close at a run's end did no harm there. That the
+     connections were closed was not looked at. A manual backup was stopped once after its third
+     message had been recorded, and three times in or before its first message. Each time the
+     run ended as a cancellation within two seconds of the tap, the next backup was served, and
+     no call was cut, because what was in flight ended inside the grace. So the grace was seen
+     under the real WorkManager for a run that ends in time, and "Stop" was seen to reach the
+     run's job. Not run there: a close under a call in flight, so that a close ends a read on
+     Android's TLS is still shown by no run on Android; a replacing start and a stop by the
+     system; anything of the known gaps. Measured there: the pass of a backup's first message
+     lasted 2.1 to 3.0 s (ten backups), longer than the grace; the passes of later messages
+     lasted 0.4 to 1.0 s (142 passes). Whether a message arrived twice in the mail account was
+     not looked at: the counts are the app's own, which cannot show a second copy; with no call
+     cut, none is expected.
+~~~
+
+**Z-28. [CNTR-007] Error Handling: a third known unchecked exception, in a restore (ruling 217 (4); by reading; run by nobody)**
+Old:
+~~~text
+the known
+exceptions are two: a malformed reply (Rule 6) and a further call on a folder whose cut connection
+could not be replaced (Rule 7, "A call that a limit ends"; v4, CR-024). The adapter translates only the
+~~~
+New:
+~~~text
+the known
+exceptions are three: a malformed reply (Rule 6); a further call on a folder whose cut
+connection could not be replaced (Rule 7, "A call that a limit ends"; v4, CR-024); and, in a
+restore, a failure inside the reading of a message's body that is no I/O error, which the
+library's parser throws on as an unchecked exception: a body that the MIME parser refuses, and a
+`FETCH` reply that names the body before the message's `UID`, which is valid IMAP (by reading,
+run by nobody; as before v4; BUG-058).
+The adapter translates only the
+~~~
+
+**Z-29. [DES-005] Design Validation, the row of BUG-049: what the check on a device saw, and what it did not**
+Old:
+~~~text
+and ends neither a blocked write there nor a read behind a full send buffer (CNTR-MODERNIZATION-007, its Rule 7, "What was shown" and known gap 1). |
+~~~
+New:
+~~~text
+and ends neither a blocked write there nor a read behind a full send buffer (CNTR-MODERNIZATION-007, its Rule 7, "What was shown" and known gap 1). On a device, in the check of bug record BUG-049 (a virtual device at API level 36, the owner's encrypted connection): backups with the fixed build ended in "Done", and a manual backup that was stopped four times ended as a cancellation within two seconds of the tap, each time without a cut call; that a close ends a read on Android's TLS was not run there (the same place, (d)). |
+~~~
+
+**Z-30. [DES-005] Risks table, the row on a blocked call: the bug records that hold what stays**
+Old:
+~~~text
+are not bounded. The later backups are delayed, not lost |
+~~~
+New:
+~~~text
+are not bounded. The later backups are delayed, not lost. What stays open is held by bug records: BUG-056 (no watchdog for the calls that a close or a time limit does not end), BUG-057 (a cancel during the first message of a backup can leave a second copy) and BUG-052 (an MMS or a call-log entry of the same date that a cut upload leaves out) |
+~~~
+
+**Z-31. [U-086] Stated limits, 1, the additions of CR-023 and CR-024: the bug records that hold what stays; the measured pass**
+Old:
+~~~text
+when what the run has in flight lasts longer than the 2 s (Rule 9).)
+~~~
+New:
+~~~text
+when what the run has in flight lasts longer than the 2 s (Rule 9). Added at the close of bug record BUG-049: what stays open is held by bug records BUG-056 (no watchdog for a blocked write, a full send buffer and the other calls that a close or a time limit does not end) and BUG-057 (a cancel during the first message of a backup can leave a second copy); in the check on a device of BUG-049 the pass of a backup's first message lasted 2.1 to 3.0 s, longer than the 2 s.)
+~~~
+
+**Z-32. [CNTR-007] Rule 6: a new known gap, a message whose size cannot be computed (by reading; run by nobody; older than BUG-049; BUG-059)**
+Old:
+~~~text
+     instead of asking for a retry.
+   - **Known gap: a message the server refuses every time.** Each backup tries it again
+~~~
+New:
+~~~text
+     instead of asking for a retry.
+   - **Known gap: a size that cannot be computed.** When the calculation of a message's size
+     fails (a read error, or a checked error of the library), the vendored library logs it,
+     takes the size for 0 and announces an upload of 0 bytes. What the server then gets and
+     answers was not run: if the text cannot be written either, the call throws; an `OK` to the
+     empty upload would count as stored, although the message's text is not there. By reading
+     (the library's size calculation and its `APPEND`); run by nobody; as before v3 and not
+     changed by bug record BUG-049; held by BUG-059.
+   - **Known gap: a message the server refuses every time.** Each backup tries it again
+~~~
+
+**Z-33. [CNTR-004] Rule 9, "What this rests on": four kinds, with the check on a device**
+Old:
+~~~text
+What this rests on, in three kinds (in full:
+~~~
+New:
+~~~text
+What this rests on, in four kinds (in full:
+~~~
+
+### Last round (2026-12-25, after the third review pass; ruling 220)
+
+The review of this addition (below, "Third pass: the addition at the close") ended FAIL on one Blocker in words, written twice; the mechanics and the other edits held. Ruling 220 took every point. **Two edits are new, Z-32 and Z-33; no id changed; no old text of Z-1 to Z-31 changed.** Ten new texts differ from the first round's: Z-7, Z-9, Z-10, Z-12, Z-17, Z-18, Z-20, Z-22, Z-25 and Z-28, and with them the blobs after the close-out of the two contracts. The five arguments are the same. The script's first test asks for 33 close-out edits and 75 ids. The reviewer's sections are not edited.
+
+| Point | What changed | Edit |
+|-------|--------------|------|
+| B-4 ("no run has produced such a cut" is untrue: the depth check's probe of the helper around the library cut such an upload) | The reviewer's words: seen in a probe outside the app, with the server holding the text; no test of the app and no run on a device has produced such a cut; nobody has seen a second copy in a mail account | Z-10, Z-25 |
+| Should 32 (the look-back record's exception) | "with the exception that Rule 6 names (two that are the same in date, address and text)"; "with the exception named there" | Z-9, Z-25 |
+| Should 33 (what BUG-056 holds) | "gathers the limits (1) to (8) and says for each what would end it"; the table's row asks that the record exists with that content before `close` (ruling 220: the orchestrator writes it so) | Z-12, Z-22; the table |
+| Should 34 (a sentence that should point to BUG-059) | A new known gap in Rule 6, "a size that cannot be computed", with its reserve; read again in the code (row 10 above). Put between the gaps "a malformed reply" and "a message the server refuses every time", so that the second one's words "the next gap" still point to "the same date" | Z-32; Z-17 |
+| Could 35 ("in three kinds" in Rule 9) | Taken, as an edit of its own: "in four kinds" | Z-33 |
+| Could 36 (what shares a date in practice) | Taken, in both contracts: two MMS of the same second; the date of a call-log entry is in milliseconds | Z-9, Z-18 |
+| Could 37 ("one more copy at each run") | Taken: one more copy at each attempt, and what comes after that message is held back | Z-20 |
+| Could 38 (long lines in Error Handling) | Taken: the new lines are 96 characters at most | Z-28 |
+| Observations | Rulings 218 and 219 and the bodies of the bug records: the two open conditions, now with ruling 220. "Before any code had reached it": no edit, as the reviewer says. The two lines of the second output block: run again for this round, with the same results but the counts of the edits |
+| Both items 8 | They name ruling 220; that of CNTR-MODERNIZATION-007 names the new known gap and BUG-059 | Z-7, Z-17 |
+
+### The conditions of the close-out table, at `0846512f`
+
+`<end>` is `0846512f`. `<start>` is `4d612040`, the commit the build started from; its code is that of `8e441332`. Run for this addition on 2026-12-25, read-only, in the repository.
+
+| Condition of the table | At `0846512f` |
+|------------------------|---------------|
+| Searches 1 to 9: 3, 3, 1, 1, 1, 2, 2, 1 and 1 lines | **Met.** 3 (`BW:217`, `:533`, `WC:92`); 3 (`BW:161`, `:326`, `:541`); 1 (`Adapter:286`); 1 (`Port:151`); 1 (`Store:64`); 2 (`Conn:109`, `:125`); 2 (`Store:393`, `:414`); 1 (`NOTICE:27`); 1 (`WC:96`) |
+| Searches 10 to 13: 1 line each | **Met.** `WC:62`; `WC:109`; `Conn:829`; `Store:415` |
+| "Not touched": `RestoreWorker.kt`, `ImapFolder.java`, `BackupTurn.kt`, `RemoteStore.java` | **Met.** `git diff --numstat 4d612040 0846512f` for the four prints nothing |
+| The adapter's pair | **Met.** `9 0` |
+| The three stop cases | **None arose** |
+| The tests that the rows name, and the ten tests of `HungConnectionTest`, passed in the end gate with 0 failed tests; QA's own run | **Met.** `evidence/I4-gate.txt`: `HungConnectionTest tests=10 failures=0`; `tests=1116 failures=0 errors=0 skipped=2`. `qa-results.md` reports its own run with the same figures. This addition ran no test |
+| QA reports AC-1, AC-2 and AC-3 in the words of the plan's section 8 as the amendment current at the build has them, neither AC-1 nor AC-2 as fully met | **Met.** `qa-results.md` has the three sentences of Amendment A4, with "1.5 s and 4.5 s" and "needs no slow server", and reports AC-1 and AC-2 as met in part |
+| Rulings 208 to 215 stand in the decision appendix, each in the singular | **Met.** One line each at `0846512f`; ruling 213 is named on two lines of Record 98 |
+| **Rulings 216 to 220** (asked for by the table since this addition: Z-15, Z-22, Z-24, Z-28 and both items 8 cite 216, 217, 219 or 220) | **216 and 217: met** (Record 99). **218, 219 and 220: missing.** The orchestrator writes them into the appendix (Record 100), each named once in the singular, before `close` |
+| The documents of the close-out are as this record and CR-024 left them | **Met.** At `HEAD` the five have the blobs of CR-024's table, "End, LF" |
+| **New:** nothing of the app changed since `<end>`; BUG-056 to BUG-059 exist and hold what the edits say they hold; the device check is in the evidence | **The first and the third: met** (`HEAD` is `0846512f`; the device check has the blob `cbfc96ed…`). **The second: open.** The four records are scaffolds that are not committed yet. Before `close` their bodies are written, and that of BUG-056 names each of the limits (1) to (8) and says for each what would end it (ruling 220; Z-12 and Z-22 say that it does) |
+
+### The script: what changed
+
+| Place | Before | Now |
+|-------|--------|-----|
+| The description at its head, `closeout` | "applies Z-1 to Z-6 … Each of the four documents" | "applies the close-out edits, Z-1 to Z-33 … Each of the five documents" |
+| The description, `close` | "writes the four documents" | "writes the five documents" |
+| The first test | `len(close) == 6`, `== 48`, `len(part2) == 4` | `len(close) == 33`, `== 75`, `len(part2) == 5` |
+| After the simulation, in `closeout` and `close` | - | one line is printed: "after the close-out, LF form:" and the five blobs |
+
+Nothing else of the script changed. **The modes `check`, `apply` and `applied` can no longer end in `bad 0`:** they start from the documents as they were before Part 1, and Part 1 is applied and was corrected by CR-024. They are left as they are. `closeout` and `close` are the two modes that are run.
+
+### How the close-out is run
+
+From a folder outside every repository, with the script taken from this record as it now stands:
+
+```text
+python -I -X utf8 cr023.py <repository> closeout <record> CNTR-004=0e6853457dc92878ee8f56f133aa76cd6b17c6e8 CNTR-007=838ed82118dda0fd40951e3977f06d67b6d3c080 DES-005=75b4b925dda1a6c4c45af15a0f797bcdd3ad449d DES-009=6f81ab6b5c63dd640edb701dde2927ca4946f314 U-086=45a0d5761a3f8e9248f0325677cade52e16ca2d2
+python -I -X utf8 cr023.py <repository> close <record> CNTR-004=0e6853457dc92878ee8f56f133aa76cd6b17c6e8 CNTR-007=838ed82118dda0fd40951e3977f06d67b6d3c080 DES-005=75b4b925dda1a6c4c45af15a0f797bcdd3ad449d DES-009=6f81ab6b5c63dd640edb701dde2927ca4946f314 U-086=45a0d5761a3f8e9248f0325677cade52e16ca2d2
+```
+
+`<record>` is the path of this record. The five arguments are the blobs of the documents at `HEAD` (LF form): the four that CR-024 lists, and that of story U-086 as CR-024 left it, which the close-out touches for the first time. **This takes the place of the command line of the earlier addition, which has four arguments.** `closeout` writes nothing; `close` writes the five documents only if nothing is `BAD`. After `close`, `git hash-object` of the five gives the blobs "After close-out" below.
+
+**Before `close`:** rulings 218, 219 and 220 in the decision appendix, and the bodies of the four bug records (the two open conditions above). The review that ruling 219 (3) asks for is done (below, "Third pass"); this text is the one after its last round.
+
+### The output on copies
+
+Run on 2026-12-25 on copies of the documents as they stand at `HEAD`, in a scratch folder outside the repository, with the script taken from this record. `closeout` with the five arguments, in full; the last line, in brackets, is the author's note:
+
+```text
+ok  paths, edits, close-out edits and blobs read from the record
+ok  CNTR-004 is as expected before the close-out; blob, LF form 0e6853457dc92878ee8f56f133aa76cd6b17c6e8
+ok  CNTR-007 is as expected before the close-out; blob, LF form 838ed82118dda0fd40951e3977f06d67b6d3c080
+ok  DES-005 is as expected before the close-out; blob, LF form 75b4b925dda1a6c4c45af15a0f797bcdd3ad449d
+ok  DES-009 is as expected before the close-out; blob, LF form 6f81ab6b5c63dd640edb701dde2927ca4946f314
+ok  U-086 is as expected before the close-out; blob, LF form 45a0d5761a3f8e9248f0325677cade52e16ca2d2
+ok  Z-1 CNTR-004 old at start 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-2 CNTR-004 old at start 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-3 CNTR-007 old at start 1, old before 1, new before 1; old after 0, new after 1
+ok  Z-4 CNTR-007 old at start 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-5 DES-005 old at start 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-6 DES-009 old at start 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-7 CNTR-004 old at start 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-8 CNTR-004 old at start 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-9 CNTR-004 old at start 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-10 CNTR-004 old at start 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-11 CNTR-004 old at start 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-12 CNTR-004 old at start 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-13 CNTR-004 old at start 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-14 CNTR-004 old at start 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-15 CNTR-004 old at start 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-16 CNTR-004 old at start 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-17 CNTR-007 old at start 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-18 CNTR-007 old at start 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-19 CNTR-007 old at start 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-20 CNTR-007 old at start 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-21 CNTR-007 old at start 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-22 CNTR-007 old at start 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-23 CNTR-007 old at start 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-24 CNTR-007 old at start 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-25 CNTR-007 old at start 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-26 CNTR-007 old at start 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-27 CNTR-007 old at start 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-28 CNTR-007 old at start 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-29 DES-005 old at start 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-30 DES-005 old at start 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-31 U-086 old at start 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-32 CNTR-007 old at start 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-33 CNTR-004 old at start 1, old before 1, new before 0; old after 0, new after 1
+ok  close-out: reverse order gives the same texts
+ok  close: CR-018 X-6 finds its old text once
+ok  close: the current versions are v7 and v4
+ok  close: close() in the port, Rule 7, the old limit, the bug record's front matter: 1 1 0 1
+ok  close: the six further searches of the plan's start condition C2: yes yes yes yes yes yes
+ok  close: notes of open code: 0 0 0 0 0
+after the close-out, LF form: CNTR-004=4aaa74f29ed88d9394dbfc4221150287a9af5e25 CNTR-007=b5bedcb93ca1e4968dcbbb3e8a595b3578c72cc2 DES-005=b55e1f086820b858b72301ee73d861a7d4a01087 DES-009=a149b3e01aac7a764ec9acabaa1969d10db484d3 U-086=07bdefd20be628dd97a3d5022e45bc6fe6765f2a
+mode closeout texts 42 close-out 33 bad 0
+(exit code 0)
+```
+
+Then, on the same copies (the last lines of each; the lines that begin with `$` and the lines in brackets are the author's notes):
+
+```text
+$ cr023.py <copies> closeout <record>          (without the arguments)
+mode closeout texts 42 close-out 33 bad 5
+(exit code 1)
+$ cr023.py <copies> closeout <record> <the four arguments of CR-024>          (without the fifth)
+mode closeout texts 42 close-out 33 bad 1
+(exit code 1)
+$ cr023.py <copies> close <record> <the five arguments>
+after the close-out, LF form: CNTR-004=4aaa74f29ed88d9394dbfc4221150287a9af5e25 CNTR-007=b5bedcb93ca1e4968dcbbb3e8a595b3578c72cc2 DES-005=b55e1f086820b858b72301ee73d861a7d4a01087 DES-009=a149b3e01aac7a764ec9acabaa1969d10db484d3 U-086=07bdefd20be628dd97a3d5022e45bc6fe6765f2a
+written: 5 documents
+mode close texts 42 close-out 33 bad 0
+(exit code 0)
+$ cr023.py <copies> close <record> <the five arguments>          (a second time)
+mode close texts 42 close-out 33 bad 71
+(exit code 1)
+$ cr023.py <copies> check          (Part 1 is applied: this mode can no longer pass)
+mode check texts 42 close-out 33 bad 177
+(exit code 1)
+```
+
+Nothing was written to the repository; only `closeout` was run there, read-only, and gave the same lines.
+
+### The blobs after the close-out
+
+| Document | LF form | Working copy |
+|----------|---------|--------------|
+| CNTR-MODERNIZATION-004 | `4aaa74f29ed88d9394dbfc4221150287a9af5e25` | `ffbb4f1d27c786c7938aba05748ae7e01e214201` |
+| CNTR-MODERNIZATION-007 | `b5bedcb93ca1e4968dcbbb3e8a595b3578c72cc2` | `0d7203dac763abeae15eeb9d15e3bcb1f350675e` |
+| DES-MODERNIZATION-005 | `b55e1f086820b858b72301ee73d861a7d4a01087` | `70a9fcdc909ffbf3f68eb6a0cd5946fece72b497` |
+| DES-MODERNIZATION-009 | `a149b3e01aac7a764ec9acabaa1969d10db484d3` | `e2edf6cb1cc82108ebae28e0618e147a3fd7d3ab` |
+| Story U-086 | `07bdefd20be628dd97a3d5022e45bc6fe6765f2a` | `e3830cf0612adada4ce66da5fc3f358fd1f32077` |
+
+They are the columns "After close-out" of the table of blobs below, which were computed again. The other columns of that table are as the fourth round and the earlier addition left them. Line endings are kept: the three CRLF documents stay CRLF, DES-MODERNIZATION-009 keeps LF in three lines and story U-086 in forty-nine.
+
+### Not verified
+
+- **Nothing of the app was built or run** for this addition: no Gradle, test, device or network. The thirteen searches and the two numstat calls were run in the repository, read-only.
+- **No probe was repeated.** The state without a cancel, the races, the helper near the 2 s and the model of second copies are the planner's and the plan gates' runs; their figures are taken from the plan, from the depth check's second round and from the bug record's tenth note.
+- **The device check is the orchestrator's record,** read with QA's reading of it. Nothing on the device was seen by this addition. The mail account's label was read by nobody.
+- **Read again for this addition** are the code lines that rows 2, 3 and 4 name, and `WorkerCancellation.kt:56-116`. Everything else of rows 7 and 9 is the reports' reading or reasoning, taken with its reserve.
+- **That a Kotlin class which delegates with `by` does not pass a Java default method on** is the code review's statement; nobody compiled it.
+- **Rulings 218, 219 and 220 are not in the decision appendix.** 218 and 219 were read in the bug record's eleventh and twelfth note; ruling 220 was given to this addition's author by the orchestrator and is not written anywhere in the repository yet.
+- **BUG-056 to BUG-059 are cited by id.** Their bodies were not read (they are not written yet); what each holds is taken from ruling 219 (1).
+
+---
+
 ## Order of application
 
 A, C, D, E, F, T, W, V in any order; the script tries both directions. **Before** BUG-049's plan gates and before its start commit: the plan's start condition C1 wants a start commit that holds the implemented change record and no later change of the documents it reads. Z-1 to Z-6, in any order, **after** its `<end>`.
@@ -1232,9 +2086,10 @@ Save it as `cr023.py` in a folder outside every repository and run it from there
 check:    applies Part 1 in memory, both ways round, compares the blobs, simulates the close-out.
 apply:    the same check; writes the nine documents only if nothing is bad.
 applied:  reads the documents as they are: old texts gone, new texts once, end blobs.
-closeout: at BUG-049's close, applies Z-1 to Z-6 in memory, both ways round. Writes nothing. Each of
-          the four documents must have its recorded end blob (LF form), or the one given as KEY=blob.
-close:    the same; writes the four documents only if nothing is bad."""
+closeout: at BUG-049's close, applies the close-out edits, Z-1 to Z-33, in memory, both ways round. Writes
+          nothing. Each of the five documents must have its recorded end blob (LF form), or the one given
+          as KEY=blob.
+close:    the same; writes the five documents only if nothing is bad."""
 import hashlib, os, re, sys
 here = os.path.abspath(os.getcwd())
 while True:
@@ -1315,9 +2170,9 @@ def store(text, keys):
     for k in keys:
         with open(os.path.join(root, paths[k]), 'wb') as f: f.write(text[k].encode('utf8'))
     print('written: %d documents' % len(keys))
-test(len(paths) == 9 and len(edits) == 42 and len(close) == 6 and len({r[0] for r in rows}) == 48
+test(len(paths) == 9 and len(edits) == 42 and len(close) == 33 and len({r[0] for r in rows}) == 75
      and all(r[1] in paths for r in rows) and all('..' not in p for p in paths.values())
-     and len(want) == 8 and all(len(w) == 6 for kind, w in want.values()) and len(part1) == 9 and len(part2) == 4,
+     and len(want) == 8 and all(len(w) == 6 for kind, w in want.values()) and len(part1) == 9 and len(part2) == 5,
      'paths, edits, close-out edits and blobs read from the record')
 start = {k: raw(os.path.join(root, p)) for k, p in paths.items()}
 if mode in ('closeout', 'close'):
@@ -1325,6 +2180,7 @@ if mode in ('closeout', 'close'):
         now, base = blob(lf(start[k])), given.get(k, want[k][1][2])
         test(now == base, k, 'is as expected before the close-out; blob, LF form', now)
     out = closing(start)
+    print('after the close-out, LF form:', ' '.join('%s=%s' % (k, blob(lf(out[k]))) for k in part2))
     if mode == 'close' and not bad: store(out, part2)
 elif mode == 'applied':
     for i, k, o, n in edits: test((lf(start[k]).count(o), lf(start[k]).count(n)) == (n.count(o), 1), i, k, 'old text gone (A-12, D-5: stays), new text once')
@@ -1345,7 +2201,7 @@ sys.exit(1 if bad else 0)
 
 - **Before applying:** `python -I -X utf8 cr023.py <repository> check` ends in `bad 0`, exit code 0.
 - **Applying:** `… apply` ends in `written: 9 documents` and `bad 0`; then `… applied` ends in `bad 0`. A further `check` reports `BAD`, as it must.
-- **At BUG-049's close:** `… closeout`, then `… close` (`written: 4 documents`). Both refuse a document that has changed since `apply`, unless its present blob is given as `KEY=<blob>` after the record's path.
+- **At BUG-049's close:** `… closeout`, then `… close` (`written: 4 documents`; since the addition at the close of BUG-049: `written: 5 documents`, with five arguments). Both refuse a document that has changed since `apply`, unless its present blob is given as `KEY=<blob>` after the record's path.
 
 **What the script also tests, at the end of Part 1,** because the plan's start condition C2 reads it with four searches: `- close(): void` stands once in CNTR-MODERNIZATION-007; one line there begins `7. **`; the old limit of Rule 9 ("Accepted limit: while a call of such a run is blocked, later backups wait") is gone from CNTR-MODERNIZATION-004; the bug record's front matter names CNTR-MODERNIZATION-007 once. The output line gives the four counts: `1 1 0 1`. Since the plan's Amendment A2 that start condition reads six more things, each a text that must stand on one line: "Current version:** v7", "(10) A stop by the system does not reach" and "on which the run has called an operation" in CNTR-MODERNIZATION-004; "Current version:** v4", "Known gap 8: a go-ahead that is repeated" and "MUST close each transport it has used for a backup" in CNTR-MODERNIZATION-007. The script tests them too, and its line says `yes` six times.
 
@@ -1353,12 +2209,12 @@ sys.exit(1 if bad else 0)
 
 | Document | Line endings | Start, LF | Start, working copy | End, LF | End, working copy | After close-out, LF | After close-out, working copy |
 |----------|--------------|-----------|---------------------|---------|-------------------|---------------------|-------------------------------|
-| `CNTR-004` blobs | crlf | `dfdcd6cebd814ff8ab3f72c9902b364f2126e2af` | `64e13bf953b9834c02abd16cfb44627136b1cacf` | `62ba00722c11cca5d40cd2d467d634d7720db2a0` | `321404d5f5b7b0ef080eb1ba53c1e19d534a191c` | `07ec95bbda0d0c9352b03f981492e039365a758f` | `a55df996bcff7923f5d5e4ff215fb57d8abec66b` |
-| `CNTR-007` blobs | crlf | `75d92c8898107aa1d53bf1e475b7bef611c68bef` | `3838e8169f62198258930fbc3b55b1fc88c8b7cf` | `4711147bb520be4223ae17f8f3e302dbe102c3cf` | `b96eec476c4805098f8499e7f8d21ed749bd7ae7` | `ba22996b7421ffee7a424d3ec41a6180cd9df11b` | `468deb73ebcec1d768b6d3959ca4f75ecdadd955` |
-| `DES-005` blobs | crlf | `042a1408bf15d734b8c658a70d4cfcf31ea47e10` | `60e53f77769e3650cb17d096f1f0056729c25205` | `943692ca8ce71423a2ae1db60a51a6e77e7e68c1` | `05122699fcac302590d7f8fefc8c852acf193415` | `3bfbc39ce62933cec827168e0bf7a730ea055008` | `55f6375ff5259f5e2d13a5c62a80e8fb6020fdbb` |
-| `DES-009` blobs | mixed | `1c55b84bcbd195c175027080f35618adba4966bc` | `1e4437fa968a4aa3eb73b46cd25d708edfaeeb0f` | `fc94aec9e82125e7f558553dd4153560d0b213f9` | `74dda7bbc1636ea730edea6c3345170efe63c03d` | `b28d7a80c8e15264ba1cad9182648d06a59402b0` | `9f7f766380af512ece63c704e658f8d48a983ce7` |
+| `CNTR-004` blobs | crlf | `dfdcd6cebd814ff8ab3f72c9902b364f2126e2af` | `64e13bf953b9834c02abd16cfb44627136b1cacf` | `62ba00722c11cca5d40cd2d467d634d7720db2a0` | `321404d5f5b7b0ef080eb1ba53c1e19d534a191c` | `4aaa74f29ed88d9394dbfc4221150287a9af5e25` | `ffbb4f1d27c786c7938aba05748ae7e01e214201` |
+| `CNTR-007` blobs | crlf | `75d92c8898107aa1d53bf1e475b7bef611c68bef` | `3838e8169f62198258930fbc3b55b1fc88c8b7cf` | `4711147bb520be4223ae17f8f3e302dbe102c3cf` | `b96eec476c4805098f8499e7f8d21ed749bd7ae7` | `b5bedcb93ca1e4968dcbbb3e8a595b3578c72cc2` | `0d7203dac763abeae15eeb9d15e3bcb1f350675e` |
+| `DES-005` blobs | crlf | `042a1408bf15d734b8c658a70d4cfcf31ea47e10` | `60e53f77769e3650cb17d096f1f0056729c25205` | `943692ca8ce71423a2ae1db60a51a6e77e7e68c1` | `05122699fcac302590d7f8fefc8c852acf193415` | `b55e1f086820b858b72301ee73d861a7d4a01087` | `70a9fcdc909ffbf3f68eb6a0cd5946fece72b497` |
+| `DES-009` blobs | mixed | `1c55b84bcbd195c175027080f35618adba4966bc` | `1e4437fa968a4aa3eb73b46cd25d708edfaeeb0f` | `fc94aec9e82125e7f558553dd4153560d0b213f9` | `74dda7bbc1636ea730edea6c3345170efe63c03d` | `a149b3e01aac7a764ec9acabaa1969d10db484d3` | `e2edf6cb1cc82108ebae28e0618e147a3fd7d3ab` |
 | `DES-014` blobs | lf | `8c8e91645854ff1e697f4357319972602b91689f` | `8c8e91645854ff1e697f4357319972602b91689f` | `fed55ddae217f9977a76087c46c80fb65584169d` | `fed55ddae217f9977a76087c46c80fb65584169d` | `fed55ddae217f9977a76087c46c80fb65584169d` | `fed55ddae217f9977a76087c46c80fb65584169d` |
-| `U-086` blobs | mixed | `83e7feb7a882febd9cc3ea6211f74c68db7ce389` | `aa9b6eaf4c8ed748db5f124bedaab03ef6c08f2b` | `e48497bc7db70f237b4d4a6368df2ca8f38cd0f3` | `c39b03227e8a6a5a700ac6137a706783b85b706a` | `e48497bc7db70f237b4d4a6368df2ca8f38cd0f3` | `c39b03227e8a6a5a700ac6137a706783b85b706a` |
+| `U-086` blobs | mixed | `83e7feb7a882febd9cc3ea6211f74c68db7ce389` | `aa9b6eaf4c8ed748db5f124bedaab03ef6c08f2b` | `e48497bc7db70f237b4d4a6368df2ca8f38cd0f3` | `c39b03227e8a6a5a700ac6137a706783b85b706a` | `07bdefd20be628dd97a3d5022e45bc6fe6765f2a` | `e3830cf0612adada4ce66da5fc3f358fd1f32077` |
 | `CR-005` blobs | lf | `6852580d9dd677d43f78f0f84cc4f3c3e3b2cc29` | `6852580d9dd677d43f78f0f84cc4f3c3e3b2cc29` | `5c5a93227a37d71eec9ac75f53733e4da2a10e7e` | `5c5a93227a37d71eec9ac75f53733e4da2a10e7e` | `5c5a93227a37d71eec9ac75f53733e4da2a10e7e` | `5c5a93227a37d71eec9ac75f53733e4da2a10e7e` |
 | `CR-006` blobs | lf | `b672b093be778d23d91501d8e94a7e8a16cd5a5b` | `b672b093be778d23d91501d8e94a7e8a16cd5a5b` | `9e180694fac28f2c44b5328d76003567692b36bd` | `9e180694fac28f2c44b5328d76003567692b36bd` | `9e180694fac28f2c44b5328d76003567692b36bd` | `9e180694fac28f2c44b5328d76003567692b36bd` |
 
@@ -1691,7 +2547,7 @@ At `51537844`, ignoring case, over `sdlc/artifacts/requirements`, `sdlc/artifact
 6. [x] `git hash-object` of each of the eight documents gives its "End, LF" blob; the front matter of all nine loads as YAML; "Code not yet at v7" stands in CNTR-MODERNIZATION-004 once and "Code not yet at v4" in CNTR-MODERNIZATION-007 once; the four searches of the plan's start condition C2 print 1, 1, 0 and 1
 7. [x] The plan stands at Amendment A2 (blob `016bfb58…`; its tool `35939554…`). Its start condition C2 reads ten things in the documents as Part 1 leaves them, four counts and six searches; the script tests all ten. If the approval changes a text of this record that one of them reads, the plan is amended again before its gates
 8. [x] "Execution" filled in; this record set to implemented; commit, before BUG-049's plan gates
-9. [ ] **Stays open: Z-1 to Z-6,** by the orchestrator, when BUG-049 closes, under the conditions of the table. After `close`, `git hash-object` of the four documents gives the "After close-out" blobs, or the difference is the one `git log` explains. At the same time: the three bug records of rulings 208 to 212, the owner's advice in the bug record worded anew, and the hand-over lines written into stories U-088, U-089 and U-073
+9. [x] **Done on 2026-12-25 (as thirty-three edits, Z-1 to Z-33, in five documents; see the two additions and "Close-out" under Execution). Was: stays open: Z-1 to Z-6,** by the orchestrator, when BUG-049 closes, under the conditions of the table. After `close`, `git hash-object` of the four documents gives the "After close-out" blobs, or the difference is the one `git log` explains. At the same time: the three bug records of rulings 208 to 212, the owner's advice in the bug record worded anew, and the hand-over lines written into stories U-088, U-089 and U-073
 
 If a text is changed in the review, the end blobs change too: `check` then reports `BAD` and prints the new ones.
 
@@ -1970,6 +2826,79 @@ Run again by a helper agent in a new folder outside every repository, with the s
 
 **Not verified in the second pass.** As in the first pass: nothing of the app was built or run, nothing on Android, the planner's probes not repeated, the fix read from the plan's text. Should 23 is by reading. The planner's second amendment does not exist yet and was not read; nor was the decision appendix's Record for rulings 208 to 211. The six passages that CR-005 and CR-006 quote were not counted again. The script's runs and the counts on the copies are the helper agent's.
 
+### Third pass: the addition at the close (2026-12-25)
+
+**Verdict: FAIL.** One Blocker, three Shoulds, four Coulds, four Observations. The Blocker is one clause, written twice, that the addition's own evidence contradicts; it is cured by words. Everything else of the twenty-five edits holds against the code at `0846512f` and against the evidence named, the device check above all; and the mechanics hold: all thirty-one close-out edits apply by text and in both orders, Z-1 to Z-6 are byte for byte those of `HEAD`, and the five blobs after the close-out are the record's. Findings are numbered on from the second pass (B-4; 32 to 38).
+
+Read for this pass: the addition's prose before Z-7; each of Z-7 to Z-31 as a word-by-word comparison of its old and its new text; Rule 6's bullets, Error Handling and both changelogs as they stand on a copy after `close`; rulings 216, 217 and 219; the device check in full; the code named below.
+
+**Blocker**
+
+| # | Edit | Finding | Expected words |
+|---|------|---------|----------------|
+| B-4 | Z-10; Z-25 | **"No run has produced such a cut" is untrue, and Z-27 says so in the same rule.** Z-10 (Rule 9): "Reasoned from the code; no run has produced such a cut, and none has shown a second copy". Z-25 ("Rule 6 stands"): "no run has produced such a cut or shown a second copy". Z-27 (b), a few bullets on: "the worker's helper, run around the library, recorded an upload that was confirmed 0.3, 1 and 1.9 s after the cancel and cut, at 2.0 s, one that was confirmed after 2.1 s or never". The depth check's second round has that run with its outcome (its table, the row "after 2.1 s": "nothing recorded; the server has the text and confirms it"): a close that fell between an upload's last byte and its confirmation, which is the cut these sentences speak of. What no run has shown is narrower: such a cut in a test of the app or on a device, and a second copy in a mail account | Z-10: "Reasoned from the code, and seen in a probe outside the app: the worker's helper, run around the mail library, cut at 2.0 s an upload that the server confirmed 2.1 s after the cancel, and the server had the text (CNTR-MODERNIZATION-007, its Rule 7, "What was shown", (b)). No test of the app and no run on a device has produced such a cut, and nobody has seen a second copy in a mail account." Z-25: "Reasoned from the code and seen in a probe outside the app ("What was shown", (b)); no test of the app and no run on a device has produced such a cut, and nobody has seen a second copy in a mail account." |
+
+**Shoulds**
+
+| # | Edit | Finding | Expected words |
+|---|------|---------|----------------|
+| 32 | Z-9; Z-25 | **"An SMS is taken again by the look-back record" leaves out the exception that Rule 6 states for the same gap.** Rule 6, "the same date", which Z-18 keeps: "SMS are safe through the look-back record, unless two are the same in date, address and text". The record holds date, address and text of each SMS it knows, so the twin of a stored SMS is taken for stored. With Z-9 and Z-25 the two contracts and Rule 6 say three things of one case. The case is rare (dates of SMS are in milliseconds); the sentence is flat | Z-9: "An SMS is taken again by the look-back record, with the exception that Rule 6 names (two that are the same in date, address and text)." Z-25: "an SMS is taken again by the look-back record, with the exception named there (BUG-052)" |
+| 33 | Z-12; Z-22; the new row of the close-out table | **"Bug record BUG-056 holds the limits (1) to (8) for a cure" and "holds the eight" say more than ruling 219 (1) gives that record.** Its list: a write blocked on an encrypted connection, a read behind a full send buffer with and without a cancel, a connect, a TLS record that trickles, a repeated go-ahead, the closing threads, the helper's two unguarded places. It names neither the host-name lookup (3) nor the adapter's pause (4) nor a close that waits at the end of a run (5), and the record is a scaffold whose body is still to be written. The table's new row asks only that the records "exist" | Either BUG-056's body names all eight before `close`, and the row says so ("the bug records they cite exist and hold what the edits say they hold"); or Z-12: "Bug record BUG-056 holds, for a cure, what of the limits (1) to (8) a watchdog or a plain socket under the TLS layer would end", and Z-22 likewise |
+| 34 | Rule 6 of CNTR-MODERNIZATION-007 (no edit); to be ruled | **There is a sentence that should point to BUG-059.** Rule 6: "`appendMessages` returns only after the server has stored **every** message of the call … only `OK` counts". The case BUG-059 holds goes against it: after a read error the library's size calculation returns 0, the upload is announced with 0 bytes, and an `OK` to that empty message would count as stored (the bug record's note of 2026-12-24, from BUG-051's reviews; by reading, run by nobody; older than this item). None of Rule 6's known gaps names it, and the addition says rightly that no text points to what BUG-059 holds. It is not made untrue by BUG-049, so it is no Blocker here | One more close-out edit, in Rule 6's list: "**Known gap: a size that cannot be computed.** After a read error in the calculation of a message's size the library announces 0 bytes; an `OK` to that empty upload would count as stored (by reading, run by nobody; as before v3; BUG-059)." Or the orchestrator rules that BUG-059's own change record brings it |
+
+**Coulds**
+
+| # | Edit | Finding | Proposed |
+|---|------|---------|----------|
+| 35 | Z-11 | Rule 9 keeps "What this rests on, in three kinds (in full: … "What was shown")" from CR-024, while Z-11 adds the check on a device to it and Z-27 makes "What was shown" "four kinds" | One edit more, or Z-11 widened to take the words in: "in four kinds" |
+| 36 | Z-9 or Z-18 | Which entries share a date in practice is said nowhere. The date of an MMS is in whole seconds (`BackupQueryBuilder.java:126-129`), that of a call-log entry in milliseconds (`:148-150`) | "In practice these are two MMS of the same second; the date of a call-log entry is in milliseconds" |
+| 37 | Z-20 | "One more copy at each run": the cut is a mail failure, so the same backup is tried again at attempts 0 to 3, and each attempt uploads the message once more; and what comes after that message in the run waits behind it, as Rule 6 says of a message the server refuses every time | "one more copy at each attempt, and what comes after that message is held back" |
+| 38 | Z-28 | Lines of Error Handling at 107, 106 and 98 characters. The section has had longer lines since CR-021 and nothing is searched there | Wrap, or leave |
+
+**Observations**
+
+- **Rulings 218 and 219 are not in the decision appendix** (no line at `0846512f` or in the working tree; 208 to 217 each have one). The row of the rulings fails until the orchestrator has written them; the addition says so itself.
+- **The four bug records of ruling 219 (1) are scaffolds outside Git.** Both contracts, the design and the story will name BUG-056, BUG-057 and BUG-058 (and BUG-052) on the day of the close; Should 33.
+- **"Before any code had reached it"** stays in both "Current version" bullets, in the Notes of CNTR-MODERNIZATION-004 and in DES-MODERNIZATION-005's paragraph, beside "it is done" in items 6. It is true as history and needs no edit.
+- **Two lines of the record's second output block** (`bad 1` with only CR-024's four arguments; `check` with `bad 173`) were not run again.
+
+**Found right, edit by edit**
+
+| Edits | Against |
+|-------|---------|
+| Z-11, Z-27 (d), Z-29: the check on a device | `device-check.txt`, line by line. "After its third message had been recorded": the tap came at the third "watermark advanced" line, and the fourth message was recorded 0.64 s after the mark. "Three times in or before its first message": tries 1 and 2 in the pass, try 3 before it. "Within two seconds of the tap": 0.67, 1.73, 1.87 and 1.06 s after a mark that was set before the tap, so no smaller figure can be given, and none is. "The next backup was served", "no call was cut": so in all four. "Did no harm", "was not looked at", "for a run that ends in time", "the counts are the app's own": QA's three reserves are in the words. "That a close ends a read on Android's TLS": not run, and said so in all three places. 2.1 to 3.0 s in ten backups and 0.4 to 1.0 s in 142 passes: the record's 2115 to 2990 ms and 397 to 1044 ms |
+| Z-9, Z-12, Z-18, Z-25, Z-30: the same date | `BackupQueryBuilder.java:124-152`: both queries ask for `date > ?` with the stored date, and the stored date is the returned date of the last call that returned (`BackupWorker.kt`, the write after the append). So an entry is left out exactly when its upload throws and the entry of its kind stored just before it in the same run has its date. "It is in neither place and stays so" is the plain consequence and is said. "A new way into it, since before v7 a cancel never made an upload in flight fail": right. Z-12 corrects "delayed, not lost" where it stood flat. With Should 32 and Could 36 |
+| Z-15, Z-24, Z-27 (b): the state without a cancel as run | The plan's Amendment A4 ("the sixth probe": through the library, both desktop TLS implementations, with and without a close by the app) and the depth check's second round (the same, and on the class files of the code before the fix), as far as their summaries say it; ruling 216. The words give two probes, desktop, loopback, a time-out of 4 s or 5 s in place of the 120 s, and "not run on Android": not more |
+| Z-20: a search of more than 300 s; `APPENDUID` | `ImapFolder.java:1196-1240` and `:1254-1288`: with an `APPENDUID` in the confirmation the id is taken from it and the loop goes on to the next message; without one the search by Message-ID runs inside the same call, and an I/O error in it throws although the `OK` was read. "Each later backup uploads the message again and meets the same search" follows; Could 37. The clock: `System.nanoTime()`, as the depth check read it; marked as general knowledge |
+| Z-28: a third unchecked exception | `ImapResponseParser.java:354-366` (a failure in the callback that is no I/O error is kept) and `:47-49` (thrown on as a `RuntimeException`); the adapter's `importMessageBody` catches the library's checked exception, an I/O error and an `IllegalArgumentException` only (`K9MailTransport.java`, its three catches). "Three", with the sentence from CR-024 that the count is not complete, reads right |
+| Z-26: a wrapper passes `close()` on | The MUST is right in itself: a transport that wraps one with connections and keeps the default leaves those connections open at every close, whatever the language. The sentence on Kotlin's `by` carries its reserve ("not confirmed by a compile"); it agrees with what I know of Kotlin's delegation and Java default methods, which is general knowledge too |
+| Z-8, Z-13, Z-14, Z-16, Z-23 | Each marked as general knowledge or as reasoned, with "run by nobody". None contradicts another sentence: Z-8 and Z-20 say of two different clocks what each does in a sleeping phone and in a frozen process. Z-14 puts the sentence on the code before v7 into the past tense, which it needs once Z-1 has taken the note of open code away |
+| Z-10: the measured pass; an upload longer than a job's time | The device check's figures; the second half is marked "reasoned; run by nobody". With B-4 |
+| Z-7, Z-17: item 8 of each changelog | They name what the edits bring and no more; items 6, 7 and 8 read in order after `close` |
+| Z-19, Z-21, Z-22, Z-30, Z-31: the bug records by id | Ruling 219 (1), for BUG-057 and BUG-058; Should 33 for BUG-056 |
+| "Found and not edited" | Agreed in each point. A stop by the system at every attempt (the security review's S-2): no sentence of the six documents is wrong about it; Error Handling's "a stopped run counts as a run attempt" and "the work returns to `ENQUEUED`" stand, and that nothing counts such a backup is the hand-over to story U-089 |
+
+**After all thirty-one, on a copy:** ten limits in Rule 9 and eight known gaps in Rule 7 with the same numbers (Z-7 to Z-31 add none and renumber none); no "Code not yet at", no item K-6 and no "Not in the code until" is left in the five documents, and "nothing had been run on Android" stands only in item 8 of CNTR-MODERNIZATION-004's changelog, which says that it is gone; BUG-052 and BUG-056 to BUG-058 are named where the texts speak of what is not built, BUG-059 nowhere (Should 34).
+
+**Script and mechanics**
+
+Run by a helper agent in a new folder outside every repository, with the script freshly taken from this record. Against the repository only `closeout` was run, which writes nothing; `git status --short` was the same before and after, and nothing is staged.
+
+| Run | Result |
+|-----|--------|
+| The script against that of `HEAD` | Three hunks: the description of `closeout` and `close`; the first test's numbers (31 close-out edits, 73 ids, five documents); one new line that prints the blobs after the close-out. Nothing else |
+| Z-1 to Z-6 against `git show HEAD:` of this record | Key, old text and new text byte for byte the same, all six. The 42 edits of Part 1 likewise |
+| `closeout` on the repository with the five arguments | `mode closeout texts 42 close-out 31 bad 0`, exit 0; 31 lines `ok` for Z-1 to Z-31; "reverse order gives the same texts"; the output is the record's block, line for line |
+| `closeout` without them | `bad 5`: the five documents, each with its present blob |
+| On copies: `close` with the five arguments | `written: 5 documents`, `bad 0`. After it: `CNTR-004=80bc963f…`, `CNTR-007=88e2ca92…`, `DES-005=b55e1f08…`, `DES-009=a149b3e0…`, `U-086=07bdefd2…` in the LF form, and the working-copy forms: all ten are the record's "After close-out" values. The other five files unchanged |
+| `close` once more | `bad 67`; nothing written |
+| Line endings; front matter | The three CRLF documents stay CRLF; DES-MODERNIZATION-009 keeps LF in lines 12 to 14 and story U-086 in lines 1 to 49. All nine front matters load as YAML after `close` |
+| The conditions of the table at `0846512f` | The thirteen searches print 3, 3, 1, 1, 1, 2, 2, 1, 1 and four times 1; the four files of "not touched" print nothing against `05c80659`, whose code is that of the start; the adapter's pair is `9 0`; `HungConnectionTest` has ten tests, the suite 1116. Each is checkable as written. Open: rulings 218 and 219 in the appendix; the bodies of the four bug records |
+
+**To be ruled by the orchestrator:** Should 34 (a known gap in Rule 6 for BUG-059 now, or with that record); Should 33 (the body of BUG-056, or narrower words).
+
+**Not verified in the third pass.** Nothing of the app was built or run. `review-code.md`, `review-security.md` and `qa-results.md` were not read by me: what the addition takes from them (S-2, S-3, S-5, S-6, W-1, W-5, Q-1, Q-5, QA's reading of the device check) is judged against the code, the device check and rulings 216 to 219, not against the reports' own words. The plan's Amendment A4 and the second-round reports were read only in the lines named above. `FetchBodyCallback.java` and `MimeMessage.java` (Z-28's two inputs) were not read; nor were the four new bug records. The old texts of Z-7 to Z-31 were read as word-by-word comparisons, and Rule 9 and Rule 7 after `close` through them, not once more in full. The script's runs and the texts on the copies are the helper agent's.
+
 ---
 
 ## Execution
@@ -2007,7 +2936,26 @@ The script of the section "Applier's check", taken out of this record after its 
 |--------|------|--------|-------|--------|
 | the commit that adds this record (its message names CR-023) | 2026-12-25 | `sdlc/modernization-plan` | this record, the nine documents, the decision appendix (Record 97) | Orchestrator |
 
-**Open after this commit:** the close-out edits Z-1 to Z-6, applied by the orchestrator when BUG-049 closes, under the conditions of their table.
+### Close-out (2026-12-25, at the close of BUG-049)
+
+BUG-049 was built as Part 1, CR-024 and the plan's Amendments A3 and A4 say (end commit `0846512f`; code review, security review and QA: PASS). The orchestrator then:
+
+1. Checked the conditions of the close-out table on `0846512f`: the thirteen searches print 3, 3, 1, 1, 1, 2, 2, 1, 1, 1, 1, 1 and 1 lines; `RestoreWorker.kt`, `ImapFolder.java`, `BackupTurn.kt` and `RemoteStore.java` are untouched; the adapter's pair is `9 0`; ten tests of `HungConnectionTest` and 1116 in all, 0 failures, in the end gate and in QA's own executed run; QA reports AC-1 to AC-3 in the words of the plan's section 8 and neither AC-1 nor AC-2 as fully met.
+2. Had the addition "at the close of BUG-049" written by this record's author (Z-7 to Z-33) and reviewed once (FAIL on one clause, corrected in a last round; ruling 220).
+3. Wrote the bodies of BUG-056 to BUG-059 (BUG-056 names each of the limits (1) to (8) and what would end it; BUG-059 the upload announced with 0 bytes) and Record 100 with rulings 218 to 220; rulings 208 to 220 stand in the decision appendix, each once in the singular.
+4. Took the script out of this record again and ran it from a folder outside the repository with the record's path and the five arguments (`CNTR-004=0e685345…`, `CNTR-007=838ed821…`, `DES-005=75b4b925…`, `DES-009=6f81ab6b…`, `U-086=45a0d576…`): `closeout`: `mode closeout texts 42 close-out 33 bad 0`; `close`: `written: 5 documents`, `mode close texts 42 close-out 33 bad 0`.
+5. Compared: `git hash-object` gives `4aaa74f29ed88d9394dbfc4221150287a9af5e25` for CNTR-MODERNIZATION-004, `b5bedcb93ca1e4968dcbbb3e8a595b3578c72cc2` for CNTR-MODERNIZATION-007, `b55e1f086820b858b72301ee73d861a7d4a01087` for DES-MODERNIZATION-005, `a149b3e01aac7a764ec9acabaa1969d10db484d3` for DES-MODERNIZATION-009 and `07bdefd20be628dd97a3d5022e45bc6fe6765f2a` for story U-086: the table's "After close-out" values. Both contracts are still `approved`; "Code not yet at v7" and "Code not yet at v4" are gone.
+
+| File | Change | Layer |
+|------|--------|-------|
+| `sdlc/artifacts/design/contracts/CNTR-MODERNIZATION-004-backup-scheduler.md` | Z-1, Z-2 and the edits of the addition at the close for this contract: the list of open code is gone; what the device check saw; the same-date clause; the measured pass; limits (1) and (6) as run; the clocks; the bug records by id; four kinds of evidence | Contract |
+| `sdlc/artifacts/design/contracts/CNTR-MODERNIZATION-007-mail-transport.md` | Z-3, Z-4 and the edits of the addition for this contract: the note of open code is gone; Rule 6's known gaps (the same date; a size that cannot be computed); Rule 7 (a wrapper passes `close()` on; a search of more than 300 s; known gaps 1 and 6 as run; "What was shown" in four kinds); Error Handling (a third known unchecked exception) | Contract |
+| `sdlc/artifacts/design/modernization/DES-MODERNIZATION-005-workmanager-scheduler-design.md`, `DES-MODERNIZATION-009-mail-acl-k9-unpin-design.md` | Z-5, Z-6, Z-29, Z-30 | Design |
+| `sdlc/artifacts/build/sprints/sprint-025/U-086-backups-wait-for-one-another.md` | Z-31: the bug records by id and the measured pass, in a done story's dated addition | Story text |
+
+**What stays outside this record:** BUG-056 (no watchdog), BUG-057 (a second copy after a cancel in a first message), BUG-058 (a restore), BUG-059 (a size of 0), BUG-052 (the same date), BUG-039 item 11 (the test that failed once); the hand-overs written into stories U-088, U-089 and U-073.
+
+**Was open after the commit of Part 1, and is done by the close-out above:** the close-out edits, applied by the orchestrator when BUG-049 closed, under the conditions of their table.
 
 ---
 
@@ -2015,5 +2963,5 @@ The script of the section "Applier's check", taken out of this record after its 
 
 - **Root Cause Category:** An accepted limit in an approved contract that was worded more favourably than the code (a time limit per read was taken for a limit per command), found by a security review after the lock of story U-086 made every later backup depend on it
 - **Prevention Recommendation:** A sentence in a contract that states a bound names what the bound rests on (a test of the app, a probe outside it, or general knowledge) and the cases it does not cover; a planner's or a ruling's words on a bound are checked by a run before they go into an approved text.
-- **Closed By:** Orchestrator (Part 1 is implemented; the close-out edits stay open until BUG-049 closes)
+- **Closed By:** Orchestrator (Part 1 implemented on 2026-12-25 before the plan gates; the thirty-three close-out edits applied on 2026-12-25 when BUG-049 closed)
 - **Date Closed:** 2026-12-25

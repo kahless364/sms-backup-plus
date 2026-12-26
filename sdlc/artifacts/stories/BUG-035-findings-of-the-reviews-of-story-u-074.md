@@ -143,3 +143,7 @@ Not done. Item 1's extra is older than this engagement; item 2's retry path was 
 
 - Placement: item 2 with or after story U-082; item 1 with the story that takes BUG-032's item 1 (both concern what another app may start), after the product owner's answer there.
 - Not verified: item 1 on a device; item 2 by a test.
+
+### Addendum of 2026-12-25 (from the close of BUG-049)
+
+From BUG-049's security review (S-4; by reading, not run): the `BACKUP` broadcast (with "3rd party integration" on) and the main-screen entry of this record replace the running backup of their kind. Since BUG-049 a replaced run is cut when its work has not ended within 2 s of the cancel; before, it finished the message in flight and recorded it. A loop of replacing starts can therefore leave one more copy of the same first message in the mail account at each cut (BUG-057 holds the cure: a check for a cancel right before the upload). Item 1 of this record (who may start a backup) decides how far another app can drive this.

@@ -118,3 +118,7 @@ One date per type as the only memory of what is stored, with a strict "greater t
 ## Notes
 
 Raised on 2026-12-24 at the close of BUG-051, by ruling 191. Not placed.
+
+### Addendum of 2026-12-25 (from the close of BUG-049)
+
+**A new way into this gap since BUG-049 (its security review, S-3; ruling 219 (2)).** Before BUG-049 a cancelled backup always finished the upload in flight. Now a cancelled run is cut when its work has not ended within a grace of 2 s. If the cut falls on the upload of an MMS or a call-log entry that has the date of the entry of its kind stored just before it in the same run, the upload throws, nothing is recorded for it, and the next backup's query (`date > ?`, `service/BackupQueryBuilder.java:124-152`) does not take it again. In practice these are two MMS of the same second (MMS dates are whole seconds; call-log dates are milliseconds). SMS are taken again by the look-back record, with the exception CNTR-MODERNIZATION-007's Rule 6 names. The two contracts say so since CR-023's close-out. Read, not run. The cure is this record's own (a query that also takes the entries of the stored date that were not uploaded); BUG-057's check for a cancel before the upload narrows the way in but does not close the gap.

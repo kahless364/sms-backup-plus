@@ -333,8 +333,6 @@ REQ-MODERNIZATION-012 it MUST:
 - **Previous version:** v3 (amended in place by CR-021, 2026-12-24). The signature of `appendMessages` changes in this text from `void` to `long`, and its `throws` clause gains `RequiresLoginException`; the policy below calls a changed signature breaking for the engine. No consumer has to change: the code has had this signature since stories U-025 and U-042 (BUG-010), and its one caller, `BackupWorker`, uses the returned date. New is what a return and a throw mean (Rule 6). `status` remains `approved`.
 - **Version before that:** v2 (amended in place by DES-MODERNIZATION-012 / REQ-MODERNIZATION-012; v1 introduced by MU-008 / DES-MODERNIZATION-009), implemented by story U-030. That amendment is below-the-port (adapter construction + converter collaborator) and **non-breaking for consumers** (it narrows `throws` clauses and strengthens the ACL invariant; no port signature changes).
 
-> **Code not yet at v4 (CR-023), until bug record BUG-049 is done.** v4 states the target. The code differs in two points. (1) The port has no operation `close()`, and nothing closes a transport's connections: `closeFolders()` hands each folder's connection back to the pool, and the pooled connections stay logged in until the server drops them (two of the three connections of an ordinary backup run, by the probe in BUG-049's plan). A cancel does not end a call that waits for the server. (2) The server's answer has no time limit: each single read has its 120 s, and a server that sends a byte before each 120 s is up keeps a call without end. Affected here: the operation `close()` and the places that name it (the boundary diagram, the list of call sites, Error Handling, the comment in the backup example), Rule 7, and the bracket in Rule 6's accepted limit "a message can be uploaded twice". The orchestrator deletes this note when BUG-049 closes.
-
 ### Changelog
 
 - **v4 — 2026-12-25 (CR-023; bug record BUG-049; the product owner's decision PO-S of 2026-12-24, decision appendix Record 84, that BUG-049 is fixed in this sprint before story U-073; the orchestrator's rulings 208 to 211 on the scope concerns of BUG-049's plan and of CR-023 and on its review).**
@@ -343,8 +341,9 @@ REQ-MODERNIZATION-012 it MUST:
   3. **Rule 6 is unchanged.** Its accepted limit "a message can be uploaded twice" names the two new ways in which a call can be cut: before the `OK` is read, or in the search for the new message's id after it.
   4. Consequences in the boundary diagram, in the list of call sites, in Error Handling and in the backup example.
   5. **Frontmatter:** `CR-023` in `change_records`.
-  6. The code reaches items 1 and 2 with bug record BUG-049; until then the note above says how it differs.
+  6. Bug record BUG-049 brought the code to items 1 and 2; it is done.
   7. **Corrected in place by CR-024 (2026-12-25; the orchestrator's rulings 213 to 215, after the first round of the plan gates of BUG-049), before bug record BUG-049 was built; no version step.** Rule 7: the engine closes at a cancel after a grace of 2 s in which the run's work may end by itself, and when a cancel can still leave a second copy ("Who closes", "Rule 6 stands"); known gap 1 has a second case, a read behind a full send buffer on an encrypted connection, which a close does not end; known gap 5 no longer says that such a close was not run; known gap 6 also names the library's own close of a connection after an I/O error; known gap 8 also names the login by XOAUTH2; the known gaps are eight, as before; connections that the mail library drops without closing them are named; "A call that a limit ends" says what a later call on the same folder can do, and Error Handling names it as a known exception beside the malformed reply, and says that the two are not a complete count; "What was shown" is written anew (ten tests; the runs of the plan gates; the kind of TLS socket that each Android level makes; what nothing shows). Versioning names the one place that calls `close()`. No operation, signature or exception mapping changes; one MUST of the engine is narrowed in time ("at once" became "after a grace of 2 s"). Frontmatter: `CR-024` in `change_records`.
+  8. **Completed at the close of bug record BUG-049 (2026-12-25; CR-023, its addition at the close; the orchestrator's rulings 216, 217, 219 and 220); no version step.** Rule 6 has a new known gap, a message whose size cannot be computed (BUG-059). Rule 6 and "Rule 6 stands": an MMS or a call-log entry with the date of the one stored before it is not uploaded again after a cut, and a close and the limit are new ways into that gap. Rule 7: a server that works on a search for more than 300 s is cut off, with what follows after an upload on a server that names no id; the limits are of running time; known gap 1 is narrow by chance only; known gap 6 without a close by the engine was run in two probes outside the app; an implementation that wraps another transport must pass `close()` on; "What was shown" has a fourth kind, the check on a device, and says what that check did not run. Error Handling names a third known unchecked exception, in a restore. The bug records that hold what stays open are named (BUG-056, BUG-057, BUG-058, BUG-059, and BUG-052 for the same date). No operation, signature or exception mapping changes.
 - **v3 — 2026-12-24 (CR-021; BUG-010, BUG-051; the product owner's decision PO-R, decision appendix Record 84).**
   1. **`appendMessages` returns `long`,** the highest message date of the call, and its `throws` clause also names `RequiresLoginException`. The contract catches up with the code (stories U-025 and U-042).
   2. **Confirmed append (new Rule 6):** what a return and a throw mean, what the caller may do only after a return, and the accepted limits and known gaps. A change of the mail library must preserve it (Backward compatibility).
@@ -420,6 +419,13 @@ REQ-MODERNIZATION-012 it MUST:
      number) can surface as an unchecked exception, which the adapter does not translate. No date
      is returned and nothing is recorded or counted, but the backup ends as failed at once
      instead of asking for a retry.
+   - **Known gap: a size that cannot be computed.** When the calculation of a message's size
+     fails (a read error, or a checked error of the library), the vendored library logs it,
+     takes the size for 0 and announces an upload of 0 bytes. What the server then gets and
+     answers was not run: if the text cannot be written either, the call throws; an `OK` to the
+     empty upload would count as stored, although the message's text is not there. By reading
+     (the library's size calculation and its `APPEND`); run by nobody; as before v3 and not
+     changed by bug record BUG-049; held by BUG-059.
    - **Known gap: a message the server refuses every time.** Each backup tries it again
      (exception: the next gap), and until the cause is removed it holds back what comes after
      it: a refused SMS the SMS after it in the run and all MMS and call-log entries; a refused
@@ -428,7 +434,11 @@ REQ-MODERNIZATION-012 it MUST:
    - **Known gap: the same date.** An MMS or call-log entry whose call throws is **not** tried
      again if an entry of its type with the same date was stored just before it: the next query
      asks only for later dates. SMS are safe through the look-back record, unless two are the
-     same in date, address and text (BUG-051, plan, SC-2).
+     same in date, address and text (BUG-051, plan, SC-2; held by BUG-052). A close by the
+     engine after the grace of Rule 7, and the limit for the server's answer, are two more ways
+     in which such a call throws. In practice the entries that share a date are two MMS of
+     the same second; the date of a call-log entry is in milliseconds (added at the close of
+     bug record BUG-049).
 7. **Closing a transport, and the time limits of a call (v4, CR-023 and CR-024; bug record
    BUG-049; rulings 208 to 211 and 213 to 215).** The rule holds for a backup and a restore
    alike, except where it names one of them.
@@ -471,9 +481,9 @@ REQ-MODERNIZATION-012 it MUST:
      leaves its connection open when the server offers the listing of the special folders and
      then refuses it; and a pooled connection whose `NOOP` the server refuses is neither closed
      nor put back into the pool. **A restore** does not close its transport, neither at a cancel
-     nor at its end (ruling 208): the thread of a cancelled restore goes on until its call
-     returns, and a restore leaves its pooled connections open until the server drops them. No
-     backup waits for a restore.
+     nor at its end (ruling 208; BUG-058): the thread of a cancelled restore goes on until its
+     call returns, and a restore leaves its pooled connections open until the server drops
+     them. No backup waits for a restore.
    - **The time limits of a call.** 30 s for the TCP connect, for all addresses and tries of
      one connection together. The TLS handshake has no limit of its own: it runs inside the
      first read of the connection's stream, and known gap 7 holds for it. 120 s of silence for
@@ -491,7 +501,22 @@ REQ-MODERNIZATION-012 it MUST:
      the final reply. An answer that needs more than 300 s to arrive is cut off, however
      steadily it comes. By the reckoning of BUG-049's plan the largest answer is the list of a
      very large folder in a restore; over a link slow enough for it to take more than 300 s,
-     that restore fails at each attempt.
+     that restore fails at each attempt (BUG-058). That reckoning is by size alone. A server
+     that works on a command for more than 300 s and sends lines of progress meanwhile is cut
+     off too; before v4 such a server could take as long as it liked. Two commands of the
+     transport are searches: the restore's list of a folder's messages, and, in an upload, the
+     search for the new message's id on a server that does not name it in its confirmation
+     (where the server names it, with `APPENDUID`, the library takes it from the confirmation
+     and does not search). If that second search is cut, the message is stored, the call throws
+     and nothing is recorded. The backup is then tried again, and later backups begin with the
+     same message: one more copy at each attempt, each meeting the same search, and what comes
+     after that message is held back as behind a message that the server refuses every time
+     (Rule 6). By reading; run by nobody; whether a given server names the id is that server's
+     to say (BUG-057). The 300 s, like the 120 s, are counted on a clock that does not advance
+     while the phone sleeps; it does advance while the system has frozen the process, so a
+     process that is frozen between its last byte and its next read for more than 300 s is cut
+     when it runs again, although the answer may have arrived (general knowledge of the platform
+     and a reading of the clock used; run by nobody).
    - **A call that a limit ends** fails as after any other I/O error. The operations that can
      throw do so with a `MailException`; a backup, and a restore whose check of the settings,
      opening of a folder or list of messages is ended, is then tried again and at last fails
@@ -504,17 +529,18 @@ REQ-MODERNIZATION-012 it MUST:
      this is at once (seen in a probe); with one that does not, each later message waits for
      it again: for the reply to the `NOOP`, or for a new connection, with the time limits above
      and their known gaps 3 and 7 (read, not run). Messages of the other kind go on, and
-     the restore ends as a success with a smaller count (rulings 209 and 211). What a later
-     call on the same folder does after a call that a limit has ended, as after any other I/O
-     error, is not promised: if the connection that should replace the cut one cannot be made,
-     the next upload to that folder fails with a `MailException`, and a further one can throw
-     an unchecked exception across the port (seen in a probe, with the server gone after the
-     cut; as before v4; the engine makes no such call).
-   - **Known gaps (rulings 208 to 211, 213, 215).** They are the accepted limits (1) to (8) of
-     CNTR-MODERNIZATION-004's Rule 9, with the same numbers. That rule's limits (9) and (10) (a
-     call outside the mail transport; who can cancel a run) are not this contract's. A close
-     does not end, or not at once, the calls of 1 to 4, and 5 is the close itself; no time
-     limit ends those of 6 to 8.
+     the restore ends as a success with a smaller count (rulings 209 and 211; BUG-058). What a
+     later call on the same folder does after a call that a limit has ended, as after any other
+     I/O error, is not promised: if the connection that should replace the cut one cannot be
+     made, the next upload to that folder fails with a `MailException`, and a further one can
+     throw an unchecked exception across the port (seen in a probe, with the server gone after
+     the cut; as before v4; the engine makes no such call).
+   - **Known gaps (rulings 208 to 211, 213, 215, 216).** They are the accepted limits (1) to (8)
+     of CNTR-MODERNIZATION-004's Rule 9, with the same numbers. That rule's limits (9) and (10)
+     (a call outside the mail transport; who can cancel a run) are not this contract's. A close
+     does not end, or not at once, the calls of 1 to 4, and 5 is the close itself; no time limit
+     ends those of 6 to 8. Bug record BUG-056 gathers the eight and says for each what would end
+     it.
    - **Known gap 1: an encrypted connection whose close cannot write its closing alert** (TLS
      from the start, or after STARTTLS; the app's default). The transport holds only the TLS
      socket, and the close of a TLS socket writes a closing alert before it closes the socket.
@@ -532,15 +558,17 @@ REQ-MODERNIZATION-012 it MUST:
      whose second close waits behind the first, the reading thread stays in its own close of the
      connection, and its call does not return either, as in case (a). Which of the two the other
      kind of Android's sockets does, the one over the file descriptor, is not known. Case (b) is
-     narrow: it needs a message whose end fills the send buffer just when the network stops
-     taking data. Without a `close()` the same state is that of known gap 6. Both cases were
-     seen in probes outside the app, on desktop TLS ("What was shown", (b)). In case (b) the
-     read ended by its time-out with both implementations; with Conscrypt's engine socket the
-     reading thread ended 117.5 s after the close began, and its own close of the connection
-     returned within a millisecond; with the desktop Java runtime's TLS the thread then waited
-     in its own close of the connection, behind the first close, and had not ended 131 s after
-     the close began; with 8 KiB less in the send buffer the close took about 2 ms and released
-     the reader. The file-descriptor kind was run nowhere.
+     narrow by chance: it needs a message whose end fills the send buffer just when the network
+     stops taking data. A mail server can aim for it, because it decides how many bytes it takes
+     (reasoned in the security review of bug record BUG-049; run by nobody). Without a `close()`
+     the same state is that of known gap 6. Both cases were seen in probes outside the app, on
+     desktop TLS ("What was shown", (b)). In case (b) the read ended by its time-out with both
+     implementations; with Conscrypt's engine socket the reading thread ended 117.5 s after the
+     close began, and its own close of the connection returned within a millisecond; with the
+     desktop Java runtime's TLS the thread then waited in its own close of the connection,
+     behind the first close, and had not ended 131 s after the close began; with 8 KiB less in
+     the send buffer the close took about 2 ms and released the reader. The file-descriptor kind
+     was run nowhere.
    - **Known gap 2: a TCP connect in flight** is not interrupted. It ends by itself within the
      30 s for connecting, and the call throws then.
    - **Known gap 3: a host-name lookup** is not interrupted either and has no limit of the
@@ -560,9 +588,15 @@ REQ-MODERNIZATION-012 it MUST:
      it on an unencrypted connection only (known gap 1). On an encrypted connection the
      library's own close of the connection after an I/O error is such a write too: it runs on
      the caller's thread before the call throws, and it writes the closing alert first. When a
-     read has ended by its 120 s behind a full send buffer and no close by the engine came
+     read has ended by its time limit behind a full send buffer and no close by the engine came
      first, that close waits, the call does not return, and a later `close()` by the engine does
-     not end it (reasoned from the probes of known gap 1; run by nobody; as before v4).
+     not end it. Seen in two probes outside the app, the planner's and the plan gates', through
+     the vendored library on the loopback address, with both desktop TLS implementations and a
+     read time-out of 4 s or 5 s in place of the 120 s: after the time-out the calling thread
+     stood in the library's own close of the connection; a later close by the app ended nothing,
+     and with the desktop Java runtime's TLS it did not return either; the thread returned when
+     the server dropped the connection. The same on the code as it was before v4. Not run on
+     Android.
    - **Known gap 7: a read under way on an encrypted or a compressed connection.** There one
      read of the connection's stream can take many reads from the socket, each with its own
      120 s: until a whole TLS record has arrived, and for the first read until the handshake
@@ -585,99 +619,150 @@ REQ-MODERNIZATION-012 it MUST:
      final `OK` of a message is read, or after it: in the search for the new message's id, or at
      a later message of the same call. In the first case the server may have stored the message,
      in the others it has. A later backup then uploads it again (Rule 6, "a message can be
-     uploaded twice"). At a cancel this needs that what the caller has in flight ("Who closes")
-     does not end within the grace, counted from the cancel, and that the close then falls
-     between the last byte of an upload and the return of the call: before the confirmation is
-     read or, where the server names no id for the new message, in the search that follows it.
-     That needs no slow server: an upload that is itself slow does it, and so does one that
-     begins late in the grace because the calls before it, the opening of a folder with its
-     logins, took their time; a server that is slow to confirm does it too. If the call returns
-     within the grace, the message is stored and recorded once. A cancel during an upload is an
-     ordinary event, though not a frequent one (CNTR-MODERNIZATION-004, Rule 9, which names
-     where such cancels come from). Reasoned from the planned code; run by nobody.
-   - **Implementations.** An implementation that makes no connection may keep the default
-     `close()`, which does nothing. One that makes connections MUST override it: the default
-     does not meet this rule for it. A change of the mail library must preserve this rule
-     (Backward compatibility): its adapter must close every connection from another thread,
+     uploaded twice"). The exception is Rule 6's known gap of the same date: an MMS or a
+     call-log entry that has the date of the entry of its kind stored just before it is not
+     taken again after such a throw, so that a cut can leave it out of the backup for good; an
+     SMS is taken again by the look-back record, with the exception named there (BUG-052). At a
+     cancel a second copy needs that what the caller has in flight ("Who closes") does not end
+     within the grace, counted from the cancel (for a transport that the engine first uses after
+     the cancel: from that first use), and that the close then falls between the last byte of an
+     upload and the return of the call: before the confirmation is read or, where the server
+     names no id for the new message, in the search that follows it. That needs no slow server:
+     an upload that is itself slow does it, and so does one that begins late in the grace
+     because the calls before it, the opening of a folder with its logins, took their time; a
+     server that is slow to confirm does it too. If the call returns within the grace, the
+     message is stored and recorded once. A cancel during an upload is an ordinary event, though
+     not a frequent one (CNTR-MODERNIZATION-004, Rule 9, which names where such cancels come
+     from). Reasoned from the code and seen in a probe outside the app ("What was shown", (b));
+     no test of the app and no run on a device has produced such a cut, and nobody has seen a
+     second copy in a mail account. What the check on a device measured, and what is not built:
+     CNTR-MODERNIZATION-004, Rule 9; BUG-057.
+   - **Implementations.** An implementation that makes no connection and wraps no other
+     transport may keep the default `close()`, which does nothing. One that makes connections
+     MUST override it: the default does not meet this rule for it. One that wraps another
+     transport MUST override it too and pass the call on. A Kotlin class that delegates the port
+     with `by` does not pass it on by itself, because the default is a method of a Java
+     interface (the code review's reading at bug record BUG-049, not confirmed by a compile; no
+     class of the app delegates the port today). A change of the mail library must preserve this
+     rule (Backward compatibility): its adapter must close every connection from another thread,
      refuse new ones, and bound the server's answer.
-   - **What was shown,** in three kinds that are not to be mixed. (a) By tests of the app (bug
+   - **What was shown,** in four kinds that are not to be mixed. (a) By tests of the app (bug
      record BUG-049; ten tests), through the port, with the real adapter and library and real
      sockets on the loopback address, all unencrypted. A close ends a blocked read: a backup
      that is cancelled while it waits for a reply that never comes ends as a cancellation and
-     gives its turn back within 5 s, the grace included. A cancel during an upload that the
-     server confirms half a second later cuts nothing: the message is recorded once, the next
-     backup does not upload it again, and the thread of the close at a cancel closes nothing. No
-     connection is left open after a backup, also after one whose upload the server refused. No
-     connection is opened after a close, and every later operation fails with a `MailException`:
-     the check of the settings, and a first and a second upload to a folder that was open. The
-     limit for the answer cuts off a server that goes on sending whole lines and never ends its
-     answer (with the limit set to 1.5 s), and does not cut off an answer that comes in time
-     (with the limit set to 4.5 s). Shown with transport doubles, not with the library: a backup
-     cancelled in its second pass closes its second transport; a second pass that fails while
-     the run is not cancelled keeps its mapping, and its transport is closed once, at the end.
-     That this close runs on the run's own thread and inside the turn is asserted by that test,
-     but none of the faults that were put into the code to prove the tests moves the close to
-     another thread or behind the turn, so those words of the assertion are not proven. Nothing
-     is tried near the 2 s of the grace: the server of the tests answers after half a second or
-     never. (b) By probes outside the app, on a desktop Java runtime and the loopback address;
-     none of them is a test of the app. The planner's (the plan of BUG-049; the library's
-     classes, the desktop Java runtime's TLS and the engine kind of socket of Conscrypt's
-     desktop build): on a connection that was encrypted from the start (not on one encrypted
-     after STARTTLS) a close ended a read, a read in the middle of a record and a handshake
-     within milliseconds; it did not end a blocked write, nor did the close return; and an idle
-     one closed within a millisecond although its peer never answered the closing alert. On an
-     unencrypted connection a close ended a blocked write. One read of an encrypted stream
-     stayed blocked for about 20 s under a read time-out of 1 s while a record arrived a byte at
-     a time. Twenty go-aheads made the library send a text twenty times. After a limit in one
-     message body the later bodies of that folder failed at once, the server answering. After a
-     close, three uploads to a folder that was open each failed with the library's checked
-     exception; after a cut by the limit for the answer the same folder went on with the
+     gives its turn back within 5 s, the grace included. The 5 s are asserted and were kept (the
+     whole test took 2.3 to 2.5 s in four runs); no fault that was put into the code makes that
+     assertion the one that fails. A cancel during an upload that the server confirms half a
+     second later cuts nothing: the message is recorded once, the next backup does not upload it
+     again, and the thread of the close at a cancel closes nothing. No connection is left open
+     after a backup, also after one whose upload the server refused. No connection is opened
+     after a close, and every later operation fails with a `MailException`: the check of the
+     settings, and a first and a second upload to a folder that was open. The limit for the
+     answer cuts off a server that goes on sending whole lines and never ends its answer (with
+     the limit set to 1.5 s), and does not cut off an answer whose reads each begin in time
+     (with the limit set to 4.5 s: the final reply came 6 s after the transport's last byte and
+     was not cut, because its read had begun before the limit ran out). Shown with transport
+     doubles, not with the library: a backup cancelled in its second pass closes its second
+     transport; a second pass that fails while the run is not cancelled keeps its mapping, and
+     its transport is closed once, at the end. That this close runs on the run's own thread and
+     inside the turn is asserted by that test, but none of the faults that were put into the
+     code to prove the tests moves the close to another thread or behind the turn, so those
+     words of the assertion are not proven. Nothing is tried near the 2 s of the grace: the
+     server of the tests answers after half a second or never. Every test uploads SMS; that an
+     MMS or a call-log entry is recorded only after its upload has returned rests on a reading
+     of the same lines. (b) By probes outside the app, on a desktop Java runtime and the
+     loopback address; none of them is a test of the app. The planner's (the plan of BUG-049;
+     the library's classes, the desktop Java runtime's TLS and the engine kind of socket of
+     Conscrypt's desktop build): on a connection that was encrypted from the start (not on one
+     encrypted after STARTTLS) a close ended a read, a read in the middle of a record and a
+     handshake within milliseconds; it did not end a blocked write, nor did the close return;
+     and an idle one closed within a millisecond although its peer never answered the closing
+     alert. On an unencrypted connection a close ended a blocked write. One read of an encrypted
+     stream stayed blocked for about 20 s under a read time-out of 1 s while a record arrived a
+     byte at a time. Twenty go-aheads made the library send a text twenty times. After a limit
+     in one message body the later bodies of that folder failed at once, the server answering.
+     After a close, three uploads to a folder that was open each failed with the library's
+     checked exception; after a cut by the limit for the answer the same folder went on with the
      transport's other connection; with the server gone after that cut, the second upload failed
      with the checked exception and the third threw an unchecked one across the port ("A call
      that a limit ends"). A skip on the watched stream was refused after the limit. A close in
      which the close of one connection throws left none of the other connections open. In a
      model of the worker's helper a reply that came half a second after the cancel was recorded
      and nothing was closed under the work, and a reply that would have come after two and a
-     half seconds was cut at 2 s. The plan gates' (the reports `expert-depth-check.md` and
-     `plan-review.md` beside the plan; they ran the planned library code as it stood before
-     ruling 213 changed it in three places: the check at the head of the opening of a
-     connection, the skip, and the close of every connection although one throws): 30,000 runs
-     of a backup's sequence of calls with a close at a random moment (12,500 unencrypted, 6,000
-     with the desktop Java runtime's TLS, 11,500 with Conscrypt's engine socket) left no
-     connection open and never hung, and every run that the close cut ended with the library's
-     checked exception and no other; a second race run of 6,400 rounds found no operation that
-     succeeded after the close had returned. Through the library, with both TLS implementations,
-     a close released a thread that waited for a reply within 0.3 to 3.5 ms and one that was
-     opening a connection within 36.2 ms (unencrypted: 73.5 ms at worst). A blocked write on an
-     encrypted connection was not ended, and neither was a read behind a full send buffer: known
-     gap 1, with its figures. (c) By reading or general knowledge only: a connect and a lookup
-     in flight; the adapter's pause; the figure of 300 s, which is the default in the code; the
-     grace near its 2 s through the worker (the model in (b) is of the helper alone); when a
-     cancel still leaves a second copy ("Rule 6 stands": nobody ran a cancel early in a pass of
-     the loop, or a large message on a slow link); that the close at a cancel has a thread of
-     its own; that `close()` does not throw; the retry after a limit; the login by XOAUTH2 in
-     known gap 8; the one place where the library skips on a connection's stream, which no input
-     was found to reach; a connection that the library drops without closing it (two paths were
-     read); what the library's own close of a connection does after a read's time-out behind a
-     full send buffer when no close by the engine came first (known gap 6: reasoned, run by
-     nobody); a connection encrypted after STARTTLS; a compressed connection; a restore beyond
-     the library's part, and one whose server has stopped answering. Which kind of TLS socket
-     Android makes was read in the platform's class files and sources (API 24, 26, 28, 29 and 33
-     to 37; not API 25, 27 and 30 to 32): the engine kind, which is the one that ran in (b), by
-     default from API 33 (Android 13) on; at API 24 (Android 7) only the other kind, over the
-     file descriptor, which is also the default at API 26, 28 and 29 (Android 8, 9 and 10). That
-     other kind closes in another order (it interrupts the pending read and write first) and was
-     run nowhere; and a phone's copy of the TLS library can be newer than the files that were
-     read. And everything on Android: nothing had been run there when this was written
-     (2026-12-25), and each of the cases of (b) could differ; what bug record BUG-049's check on
-     a device saw afterwards is recorded there.
+     half seconds was cut at 2 s. Without any close by the engine, a read that timed out behind
+     a full send buffer was followed by the library's own close on the same thread, which waited
+     (known gap 6). The plan gates' (the reports `expert-depth-check.md` and `plan-review.md`
+     beside the plan; they ran the planned library code as it stood before ruling 213 changed it
+     in three places: the check at the head of the opening of a connection, the skip, and the
+     close of every connection although one throws): 30,000 runs of a backup's sequence of calls
+     with a close at a random moment (12,500 unencrypted, 6,000 with the desktop Java runtime's
+     TLS, 11,500 with Conscrypt's engine socket) left no connection open and never hung, and
+     every run that the close cut ended with the library's checked exception and no other; a
+     second race run of 6,400 rounds found no operation that succeeded after the close had
+     returned. Through the library, with both TLS implementations, a close released a thread
+     that waited for a reply within 0.3 to 3.5 ms and one that was opening a connection within
+     36.2 ms (unencrypted: 73.5 ms at worst). A blocked write on an encrypted connection was not
+     ended, and neither was a read behind a full send buffer: known gap 1, with its figures. At
+     the plan gates' second round, on the library code as it was then planned, which is the code
+     that was built: the races were forced again (9,500 rounds in the plan review, 23,000 runs
+     in the depth check) without a connection left open, a hang or another class of exception;
+     the worker's helper, run around the library, recorded an upload that was confirmed 0.3, 1
+     and 1.9 s after the cancel and cut, at 2.0 s, one that was confirmed after 2.1 s or never;
+     the state of known gap 6 was seen as the planner had seen it, and the same on the code
+     before the fix; and in a model of a whole run with assumed delays, cancels at random
+     moments left a message on the server unrecorded in none of 400 runs on a fast link and in
+     32 of 400 on a mobile-like one, each of them after a cancel in the pass of a run's first
+     message. (c) By reading or general knowledge only: a connect and a lookup in flight; the
+     adapter's pause; the figure of 300 s, which is the default in the code; the grace near its
+     2 s through the worker (the model in (b) is of the helper alone); when a cancel still
+     leaves a second copy ("Rule 6 stands": nobody ran a cancel early in a pass of the loop, or
+     a large message on a slow link); that the close at a cancel has a thread of its own; that
+     `close()` does not throw; the retry after a limit; the login by XOAUTH2 in known gap 8; the
+     one place where the library skips on a connection's stream, which no input was found to
+     reach; a connection that the library drops without closing it (two paths were read); after
+     a close, the calls other than the three of (a): on a folder that was never opened, the list
+     and the fetch of messages, and the import's report; a server that works on a search for
+     more than 300 s; the third unchecked exception of Error Handling; the same date of an MMS
+     or a call-log entry after a cut; a wrapper that does not pass `close()` on; what the limits
+     and the grace do on a sleeping phone or in a frozen process; a connection encrypted after
+     STARTTLS; a compressed connection; a restore beyond the library's part, and one whose
+     server has stopped answering. Which kind of TLS socket Android makes was read in the
+     platform's class files and sources (API 24, 26, 28, 29 and 33 to 37; not API 25, 27 and 30
+     to 32): the engine kind, which is the one that ran in (b), by default from API 33 (Android
+     13) on; at API 24 (Android 7) only the other kind, over the file descriptor, which is also
+     the default at API 26, 28 and 29 (Android 8, 9 and 10). That other kind closes in another
+     order (it interrupts the pending read and write first) and was run nowhere; and a phone's
+     copy of the TLS library can be newer than the files that were read. And everything on
+     Android but what (d) names: each of the cases of (b) could differ there. (d) On a device
+     (the check of bug record BUG-049, `evidence/device-check.txt` beside its plan: a virtual
+     device at API level 36, whose TLS socket is the engine kind by the reading named under (c);
+     the owner's mail server over an encrypted connection; the build of the end gate). Ordinary
+     backups ended in "Done", no line of a failed close was written, and the login of the next
+     backup worked: the two streams and the close at a run's end did no harm there. That the
+     connections were closed was not looked at. A manual backup was stopped once after its third
+     message had been recorded, and three times in or before its first message. Each time the
+     run ended as a cancellation within two seconds of the tap, the next backup was served, and
+     no call was cut, because what was in flight ended inside the grace. So the grace was seen
+     under the real WorkManager for a run that ends in time, and "Stop" was seen to reach the
+     run's job. Not run there: a close under a call in flight, so that a close ends a read on
+     Android's TLS is still shown by no run on Android; a replacing start and a stop by the
+     system; anything of the known gaps. Measured there: the pass of a backup's first message
+     lasted 2.1 to 3.0 s (ten backups), longer than the grace; the passes of later messages
+     lasted 0.4 to 1.0 s (142 passes). Whether a message arrived twice in the mail account was
+     not looked at: the counts are the app's own, which cannot show a second copy; with no call
+     cut, none is expected.
 
 ## Error Handling
 
 All cross-boundary failures are communicated as app-owned `MailException` (or a subtype), or as
 `RequiresLoginException`, which is not a subtype of it (translation table; v3, CR-021); the known
-exceptions are two: a malformed reply (Rule 6) and a further call on a folder whose cut connection
-could not be replaced (Rule 7, "A call that a limit ends"; v4, CR-024). The adapter translates only the
+exceptions are three: a malformed reply (Rule 6); a further call on a folder whose cut
+connection could not be replaced (Rule 7, "A call that a limit ends"; v4, CR-024); and, in a
+restore, a failure inside the reading of a message's body that is no I/O error, which the
+library's parser throws on as an unchecked exception: a body that the MIME parser refuses, and a
+`FETCH` reply that names the body before the message's `UID`, which is valid IMAP (by reading,
+run by nobody; as before v4; BUG-058).
+The adapter translates only the
 library's checked exceptions, and nobody has searched the vendored library for every unchecked one; one
 more stands in the adapter itself and is not reached today: `openFolder` for a kind of message that has
 no folder name. `checkSettings`, `openFolder`, `getMessages` and `fetch` throw

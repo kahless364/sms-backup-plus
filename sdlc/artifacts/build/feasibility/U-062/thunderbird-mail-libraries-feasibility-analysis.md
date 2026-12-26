@@ -3944,3 +3944,29 @@ Recorder: Orchestrator.
 Rulings in this record: 216, 217.
 
 Recorder: Orchestrator.
+
+### Record 100 — 2026-12-25 (BUG-049 closed; CR-023's close-out; BUG-056 to BUG-059 raised; rulings 218 to 220)
+
+**BUG-049 is built, reviewed, checked and closed** (code `0846512f`). A backup run closes each mail transport it has used: when its work has ended, and when its job is cancelled and the work has not ended by itself within 2 s. A thread that waits for the server's reply then fails, the run ends as a cancellation, and the next backup is served. No read of a server's answer begins later than 300 s after the app's last byte. Ten new tests (eight failed first), 1116 in all, 0 failures, 2 skipped; nineteen failure-injection runs, all detected; code review, security review and QA: PASS.
+
+**What is not cured stands in the two contracts** (CNTR-MODERNIZATION-004 version 7, Rule 9: ten accepted limits; CNTR-MODERNIZATION-007 version 4, Rule 7: eight known gaps): above all a write that is blocked on an encrypted connection, which a cancel does not end.
+
+**The device check** (virtual device, Android 16, the owner's server over TLS): two ordinary backups ended in "Done" with the build; a manual backup stopped after its third message, and three stopped in or before their first message, ended as cancellations within two seconds of the tap, each without a cut. So the grace and the helper were seen under the real WorkManager, **and that a close ends a read on Android's TLS was not run.** Measured: the pass of a backup's first message lasted 2.1 to 3.0 s in ten backups, longer than the grace; later messages 0.4 to 1.0 s. 152 test SMS were sent and each recorded once by the app; the mail account's label was not read.
+
+**Ruling 218 (orchestrator):** the build stopped at its third Gradle run: the whole suite on the fix had one failure in an existing test that uses no mail connection (`AuthPreferencesTest`, the migration of two tokens behind a process-wide gate). Judged a timing fault of that test, by reading and not proven (the app's own start-up signals the same gate from a background thread after the test's reset); one repeat on the unchanged tree, which was green; for the rest of the build a failure of exactly that test had one repeat and counted in no injection's verdict. It failed in 1 of 5 runs of the whole suite. The code review and QA agree with the reading. It is item 11 of BUG-039.
+
+**Ruling 219 (orchestrator), for the close:** four bug records, all low and not placed: BUG-056 (no watchdog: what a cancel or the limit does not end, with the cure by a plain socket under the TLS layer), BUG-057 (a cancel during the first message of a backup can leave a second copy; the check for a cancel right before the upload), BUG-058 (a restore closes no connection and can end as a success with messages missing after a time limit), BUG-059 (a failed size calculation announces an upload of 0 bytes). An MMS or call-log entry whose upload is cut and which has the date of the one stored before it is not taken again: a new way into BUG-052's gap, accepted there and stated in the contracts. Hand-overs to stories U-088, U-089 and U-073; to U-089 above all: an automatic backup that the system stops at every attempt now ends as a cancellation each time and is counted by nothing. **The product owner is asked when BUG-057's check is built; the recommendation is with story U-088.**
+
+**Ruling 220 (orchestrator):** the review of the close-out's addition (FAIL on one clause, written twice) is taken in full: "no run has produced such a cut" was untrue, because the depth check's probe of the helper cut at 2.0 s an upload the server confirmed after 2.1 s; the contracts now say that no test of the app and no run on a device has produced such a cut and that nobody has seen a second copy in a mail account. The contracts also gained: the exception for two SMS that are the same in date, address and text; a known gap of the confirmed append for a size that cannot be computed (BUG-059); and four kinds of evidence named in Rule 9.
+
+**CR-023 is closed out** (thirty-three close-out edits in five documents: the notes of open code are gone; the state without a cancel as two probes ran it; a third known unchecked exception across the port; the same-date clause; a search of more than 300 s; what the device check saw and did not see; the bug records by id). CR-024 had been applied before the gates' second round.
+
+**What this item cost, and why:** one medium bug took two change records, four amendments of its plan, two rounds of gates and twenty-four Gradle runs. Eleven times the plan's, the contract's or the orchestrator's own words said more than was known; each time a reading or a run corrected them before the code was committed, among them two that changed the code (a grace before the close at a cancel, so that an upload the server confirms in time is not uploaded twice; a check so that a closed transport fails every later call in the ordinary way). Once the orchestrator passed a reviewer's wrong sentence on to the owner without reading the code, and corrected it.
+
+**For the owner's list:** if a backup hangs, "Stop" and a new start now help when the app was waiting for the server's reply. If the next backup still shows that it waits, force-stop the app and back up again. A "Stop" in the first second or two of a backup can leave that backup's first message twice in the mail account (BUG-057).
+
+**Order of what is left in sprint 025:** U-088, U-089, U-073.
+
+Rulings in this record: 218, 219, 220.
+
+Recorder: Orchestrator.
