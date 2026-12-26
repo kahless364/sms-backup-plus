@@ -278,6 +278,15 @@ public class K9MailTransport implements MailTransport {
     }
 
     /**
+     * BUG-049: closes every connection of the k-9 store, pooled or in use, from any thread, and lets it open
+     * none afterwards. The rule: CNTR-MODERNIZATION-007, Rule 7.
+     */
+    @Override
+    public void close() {
+        store.abortConnections();
+    }
+
+    /**
      * U-026: Bounded-residual converter bridge (CNTR-MODERNIZATION-007 §Converter residual).
      *
      * <p>Fetches the full message body for the given handle (via k-9 {@code folder.fetch})

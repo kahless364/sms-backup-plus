@@ -1,0 +1,87 @@
+ok  cca3f642444a7a219e0a4c41e2cb097ff42a48b6 k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapConnection.java
+ok  f20d94a9b9e0dd142dbbe68370c662c75cf4b7b4 k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapStore.java
+ok  c2cf4a7271ebcc6516c562b2417eee3029900b1b k9mail-vendored/NOTICE
+ok  761edcd89de154d5de34f9e77a87ffe05643244c app/src/main/java/com/zegoggles/smssync/mail/transport/K9MailTransport.java
+ok  5f439147e0ccdd7598a088c75baa41a9dd57b26f app/src/main/java/com/zegoggles/smssync/mail/transport/MailTransport.java
+ok  2d479c4dfea36440e6fa84eff57e4faa7d973400 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  76b4224989d70c8710c09d61784c713d9eead4c3 app/src/main/java/com/zegoggles/smssync/service/WorkerCancellation.kt
+ok  0e892529f97c43bb685e2ce7cbae4dd2377151d4 app/src/main/java/com/zegoggles/smssync/service/BackupTurn.kt
+ok  e2593edac2d216b06472bd68dd78cc8e06c8df7b app/src/test/java/com/zegoggles/smssync/mail/transport/ScriptedImapServer.kt
+ok  absent app/src/test/java/com/zegoggles/smssync/mail/transport/HungConnectionTest.kt
+ok  cca3f642444a7a219e0a4c41e2cb097ff42a48b6 k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapConnection.java
+ok  f20d94a9b9e0dd142dbbe68370c662c75cf4b7b4 k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapStore.java
+ok  c2cf4a7271ebcc6516c562b2417eee3029900b1b k9mail-vendored/NOTICE
+ok  761edcd89de154d5de34f9e77a87ffe05643244c app/src/main/java/com/zegoggles/smssync/mail/transport/K9MailTransport.java
+ok  5f439147e0ccdd7598a088c75baa41a9dd57b26f app/src/main/java/com/zegoggles/smssync/mail/transport/MailTransport.java
+ok  2d479c4dfea36440e6fa84eff57e4faa7d973400 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  76b4224989d70c8710c09d61784c713d9eead4c3 app/src/main/java/com/zegoggles/smssync/service/WorkerCancellation.kt
+ok  0e892529f97c43bb685e2ce7cbae4dd2377151d4 app/src/main/java/com/zegoggles/smssync/service/BackupTurn.kt
+ok  ba850354f2deb38f308c9c8d7528fef418175005 app/src/test/java/com/zegoggles/smssync/mail/transport/ScriptedImapServer.kt
+ok  f91e8969d51fa4d1fa02a4610c33a0e367aff8f9 app/src/test/java/com/zegoggles/smssync/mail/transport/HungConnectionTest.kt
+tests-exit=0
+BUILD FAILED in 1m 21s
+exit=1
+refusal=none
+files=1 tests=10 failures=8 errors=0 skipped=0
+  com.zegoggles.smssync.mail.transport.HungConnectionTest tests=10 failures=8 errors=0 skipped=0 47.289 s
+ok  failed 11.079 s cancelledInTheSecondAttemptAfterARefusedLogin_theSecondTransportIsClosedToo
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: end of the backup that was cancelled in its second attempt
+      expected: cancelled
+      but was : failure(auth_error_after_refresh)
+      end of the backup that was cancelled in its second attempt
+      expected: cancelled
+      but was : failure(auth_error_after_refresh)
+ok  failed 3.505 s afterABackup_noConnectionOfTheRunIsLeftOpen
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: connections of the run after its end
+      expected: 0 of 3 still open
+      but was : 2 of 3 still open
+      connections of the run after its end
+      expected: 0 of 3 still open
+      but was : 2 of 3 still open
+ok  failed 10.255 s cancelledWhileItWaitsForTheServer_endsCancelled_andTheNextBackupIsServed
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: end of the cancelled backup
+      expected: cancelled
+      but was : still runs
+      end of the cancelled backup
+      expected: cancelled
+      but was : still runs
+ok  failed 0.149 s afterClose_everyLaterOperationFailsWithAMailException_alsoOnAFolderThatWasOpen
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: the first upload after close()
+      expected: MailException: The connection was closed by the app
+      but was : returned normally
+      the first upload after close()
+      expected: MailException: The connection was closed by the app
+      but was : returned normally
+ok  passed 0.735 s cancelledDuringAnUploadTheServerConfirmsInTime_theMessageCounts_andIsNotUploadedAgain
+ok  passed 9.173 s answerThatComesInTime_isNotCutOff_thoughTheUploadTakesLongerThanTheLimit
+ok  failed 0.164 s secondAttemptFailsWhileTheRunIsNotCancelled_keepsItsMapping_andItsTransportIsClosedOnTheRunsThread
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: closes of the second transport
+      expected: closed 1 time(s), on the run's own thread, inside its turn
+      but was : closed 0 time(s)
+      closes of the second transport
+      expected: closed 1 time(s), on the run's own thread, inside its turn
+      but was : closed 0 time(s)
+ok  failed 3.162 s afterARefusedBackup_noConnectionOfTheRunIsLeftOpen
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: connections of the run after its end
+      expected: 0 of 3 still open
+      but was : 2 of 3 still open
+      connections of the run after its end
+      expected: 0 of 3 still open
+      but was : 2 of 3 still open
+ok  failed 8.249 s serverThatNeverEndsItsAnswer_theUploadFailsAtTheLimit_andTheNextBackupTakesTheSms
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: why the upload ended
+      expected: [No end of the server's answer within 1500 ms]
+      but was : [the connection ended first: readStringUntil(): end of stream reached]
+      why the upload ended
+      expected: [No end of the server's answer within 1500 ms]
+      but was : [the connection ended first: readStringUntil(): end of stream reached]
+ok  failed 0.151 s closedTransport_makesNoNewConnection_andItsCallsFailAtOnce
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: checkSettings() after close()
+      expected: MailException: The connection was closed by the app
+      but was : returned normally
+      checkSettings() after close()
+      expected: MailException: The connection was closed by the app
+      but was : returned normally
+class HungConnectionTest time 47.289 s
+RESULT run=RED cases=10 expected-failures=8 matches
+judge-exit=0

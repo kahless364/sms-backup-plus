@@ -8,6 +8,7 @@ import java.net.ServerSocket
 import java.net.Socket
 import java.util.concurrent.ConcurrentLinkedQueue
 import java.util.concurrent.CopyOnWriteArrayList
+import java.util.concurrent.atomic.AtomicInteger
 import kotlin.concurrent.thread
 
 /**
@@ -16,7 +17,7 @@ import kotlin.concurrent.thread
  * the order of their arrival. Without a script it stores the message and answers [ACCEPTED].
  *
  * A script is a list of steps: a line to send, in which [TAG] stands for the command's tag; a line that
- * begins with "+" also reads the message's text; [CLOSE] closes the connection.
+ * begins with "+" also reads the message's text; [CLOSE] closes the connection; [pause] waits (BUG-049).
  *
  * Messages are named by their X-smssync-date header. Everything recorded is recorded before the answer goes
  * out, so a test may read it when the library's call has returned. A connection that stays silent for
@@ -35,6 +36,9 @@ internal class ScriptedImapServer : AutoCloseable {
     val received = CopyOnWriteArrayList<Long>()
     /** The messages the server has answered with a final OK. */
     val stored = CopyOnWriteArrayList<Long>()
+    /** BUG-049: the connections accepted so far, and how many of them have ended, from either side. */
+    val accepted: Int get() = sockets.size
+    val ended = AtomicInteger()
 
     /** The final reply to every UID SEARCH, without its tag. */
     @Volatile
@@ -72,8 +76,10 @@ internal class ScriptedImapServer : AutoCloseable {
             it.soTimeout = SILENCE_MS
             Conversation(it, number).run()
         }
-    } catch (ended: IOException) {
+    } catch (gone: IOException) {
         // the client has gone, or was silent for too long
+    } finally {
+        ended.incrementAndGet()
     }
 
     private inner class Conversation(socket: Socket, private val number: Int) {
@@ -108,6 +114,10 @@ internal class ScriptedImapServer : AutoCloseable {
             var message: Long? = null
             for (step in scripts.poll() ?: ACCEPTED) {
                 if (step == CLOSE) return false
+                if (step.startsWith(PAUSE)) {
+                    Thread.sleep(step.removePrefix(PAUSE).toLong())
+                    continue
+                }
                 if (step.startsWith("$TAG OK")) stored.add(message ?: NO_TEXT)
                 send(step.replace(TAG, tag))
                 if (step.startsWith("+")) {
@@ -138,6 +148,9 @@ internal class ScriptedImapServer : AutoCloseable {
         const val TAG = "<tag>"
         const val GO_AHEAD = "+ go ahead"
         const val CLOSE = "<close>"
+        /** BUG-049: a step that waits for [ms] before the next one. */
+        fun pause(ms: Long) = "$PAUSE$ms"
+        private const val PAUSE = "<pause>"
         val ACCEPTED = listOf(GO_AHEAD, "$TAG OK [APPENDUID 1 7] stored")
         private const val SILENCE_MS = 30_000
         /** A message without the date header, or an OK without a text. */

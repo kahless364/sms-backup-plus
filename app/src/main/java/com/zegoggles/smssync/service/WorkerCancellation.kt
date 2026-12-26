@@ -16,10 +16,15 @@
 package com.zegoggles.smssync.service
 
 import android.util.Log
+import com.zegoggles.smssync.mail.transport.MailTransport
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.isActive
+import kotlinx.coroutines.job
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 
 /**
  * U-074 (BUG-024): the first statement of each broad catch on a worker's run path and of the
@@ -51,4 +56,60 @@ internal suspend fun rethrowIfCancelled(e: Exception, tag: String, site: String,
     if (logCancel) Log.i(tag, "$site: run cancelled")
     if (e is CancellationException) throw e
     context.ensureActive()
+}
+
+/** BUG-049: how long the work of a cancelled run gets to end by itself before its transport is closed. */
+internal const val CANCEL_GRACE_MS = 2_000L
+
+/**
+ * BUG-049: [work] is what a backup run does with [transport]. The transport is closed when the
+ * work has ended, however it ended, and when the job running the caller is cancelled meanwhile
+ * (CNTR-MODERNIZATION-007, Rule 7; CNTR-MODERNIZATION-004, Rule 9).
+ *
+ * At a cancel the work first gets [CANCEL_GRACE_MS] to end by itself: an upload whose reply
+ * comes in that time is recorded as before, and the run stops at its next check. Then the
+ * transport is closed. That ends a call of [work] that waits in a read or a TLS handshake on
+ * one of the transport's connections, or in a write on an unencrypted one: the call fails with
+ * a MailException, and the catch that receives it asks [rethrowIfCancelled].
+ *
+ * The close of an encrypted connection writes a closing alert first. While that cannot be
+ * written, the close waits and ends nothing on that connection (Rule 7, known gap 1): while
+ * the work is blocked in a write on it, when the run keeps its turn until that write ends by
+ * itself; or while its send buffer is full, when a read of the work ends by its own limit of
+ * 120 s. What follows then depends on the kind of TLS socket. With the engine kind, as far as
+ * it was run, the run ends and gives its turn back, and the closing thread and its socket stay
+ * until the operating system gives the connection up: one of each for every such cancel. With
+ * a TLS whose second close waits behind the first, the run stays in its own close of the
+ * connection and keeps its turn. What the socket over the file descriptor does (Android 7 to
+ * 10) is not known.
+ *
+ * A cancel reaches this on the thread that cancels (for a worker, a thread of WorkManager's),
+ * which must not wait. So the grace and the close after a cancel run on a thread of their own.
+ * The close at the end runs on the caller's thread. A cancel that comes when the work has ended
+ * closes nothing itself. [work] runs in the caller's own coroutine: no scope is opened around
+ * it, so [rethrowIfCancelled] inside it asks the run's own job.
+ */
+internal suspend fun <T> closingTransport(transport: MailTransport, work: suspend () -> T): T {
+    val workEnded = CountDownLatch(1)
+    val cancelWatch = Job(currentCoroutineContext().job)
+    cancelWatch.invokeOnCompletion { cause ->
+        if (cause != null) Thread({ closeUnlessTheWorkEnds(transport, workEnded) }, "transport-close").apply { isDaemon = true }.start()
+    }
+    try {
+        return work()
+    } finally {
+        workEnded.countDown()
+        cancelWatch.complete()
+        closeQuietly(transport)
+    }
+}
+
+/** On the closing thread: the grace, then the close. Once the work has ended nothing is closed here: its finally does that. */
+private fun closeUnlessTheWorkEnds(transport: MailTransport, workEnded: CountDownLatch) {
+    if (!workEnded.await(CANCEL_GRACE_MS, TimeUnit.MILLISECONDS)) closeQuietly(transport)
+}
+
+/** The port's close() does not throw. An implementation that does must not end the app or replace the run's result. */
+private fun closeQuietly(transport: MailTransport) {
+    runCatching { transport.close() }.onFailure { Log.w(BackupWorker.TAG, "closing the mail transport failed", it) }
 }

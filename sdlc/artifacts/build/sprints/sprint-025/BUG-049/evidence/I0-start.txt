@@ -1,0 +1,40 @@
+4d61204031656062931fe2bd1529b7cf6cd1f33a
+porcelain-end
+ancestor-exit=0
+changed-since-end
+status: implemented
+CR-024: status: implemented
+close() in the port's contract: 1
+Rule 7 there: 1
+the old limit of Rule 9: 0
+CNTR-007 in the record's front matter: 1
+CNTR-004 at v7: yes
+the tenth limit of Rule 9: yes
+Rule 9, a transport that was used: yes
+CNTR-007 at v4: yes
+the eighth known gap of Rule 7: yes
+Rule 7, has used: yes
+Rule 7, the grace: yes
+Rule 9, the grace: yes
+known gap 1, the full send buffer: yes
+limit (1), the full send buffer: yes
+0c75d813132f131f8504f5d7687524193af5ea0c
+ok  cca3f642444a7a219e0a4c41e2cb097ff42a48b6 k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapConnection.java
+ok  f20d94a9b9e0dd142dbbe68370c662c75cf4b7b4 k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapStore.java
+ok  c2cf4a7271ebcc6516c562b2417eee3029900b1b k9mail-vendored/NOTICE
+ok  761edcd89de154d5de34f9e77a87ffe05643244c app/src/main/java/com/zegoggles/smssync/mail/transport/K9MailTransport.java
+ok  5f439147e0ccdd7598a088c75baa41a9dd57b26f app/src/main/java/com/zegoggles/smssync/mail/transport/MailTransport.java
+ok  2d479c4dfea36440e6fa84eff57e4faa7d973400 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  76b4224989d70c8710c09d61784c713d9eead4c3 app/src/main/java/com/zegoggles/smssync/service/WorkerCancellation.kt
+ok  0e892529f97c43bb685e2ce7cbae4dd2377151d4 app/src/main/java/com/zegoggles/smssync/service/BackupTurn.kt
+ok  e2593edac2d216b06472bd68dd78cc8e06c8df7b app/src/test/java/com/zegoggles/smssync/mail/transport/ScriptedImapServer.kt
+ok  absent app/src/test/java/com/zegoggles/smssync/mail/transport/HungConnectionTest.kt
+state-exit=0
+U-085 status: done
+U-086 status: done
+BUG-051 status: done
+1106
+Picked up JAVA_TOOL_OPTIONS:  -Djava.nio.channels.spi.SelectorProvider=sun.nio.ch.WindowsSelectorProvider -Djdk.net.unixdomain.tmpdir=/nonexistent
+No Gradle daemons are running.
+
+Only Daemons for the current Gradle version are displayed. For more on this, please refer to https://docs.gradle.org/9.9.2/userguide/gradle_daemon.html#sec:status in the Gradle documentation.

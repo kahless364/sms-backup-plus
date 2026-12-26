@@ -5,6 +5,7 @@ import java.io.IOException;
 import java.nio.charset.CharacterCodingException;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -12,6 +13,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.WeakHashMap;
 
 import android.net.ConnectivityManager;
 import android.util.Log;
@@ -54,6 +56,18 @@ public class ImapStore extends RemoteStore {
     private String pathDelimiter = null;
     private final LinkedList<ImapConnection> connections = new LinkedList<ImapConnection>();
     private FolderNameCodec folderNameCodec;
+
+    /**
+     * BUG-049 (see NOTICE): no read of a server's answer begins later than this after the last byte sent to it,
+     * in milliseconds. It is no total for a command: a read that has begun is not cut off.
+     */
+    public static final int ANSWER_TIMEOUT = 300000;
+
+    // BUG-049 (see NOTICE): the connections this store has made and that somebody still holds, pooled or in use
+    private final Set<ImapConnection> madeConnections =
+            Collections.newSetFromMap(new WeakHashMap<ImapConnection, Boolean>());
+    private volatile boolean aborted = false;
+    private volatile int answerTimeout = ANSWER_TIMEOUT;
 
     /**
      * Cache of ImapFolder objects. ImapFolders are attached to a given folder on the server
@@ -369,7 +383,44 @@ public class ImapStore extends RemoteStore {
     }
 
     ImapConnection createImapConnection() {
-        return new ImapConnection(new StoreImapSettings(), mTrustedSocketFactory, connectivityManager);
+        ImapConnection connection =
+                new ImapConnection(new StoreImapSettings(), mTrustedSocketFactory, connectivityManager);
+        connection.setAnswerTimeout(answerTimeout);
+        synchronized (madeConnections) {
+            madeConnections.add(connection);
+        }
+        if (aborted) {
+            connection.abort();
+        }
+        return connection;
+    }
+
+    /**
+     * BUG-049 (see NOTICE): ends this store's use of the network, from any thread. Every connection the store
+     * has made is closed, pooled or in use, one after the other, also if the close of one throws; one that is
+     * made or connected later fails when it is opened. A thread that waits on one of them in a read or a TLS
+     * handshake, or in a write on an unencrypted connection, gets an I/O error. While the closing alert of an
+     * encrypted connection cannot be written (a write is blocked on it, or its send buffer is full), this
+     * call waits there and ends nothing on that connection (ImapConnection.abort).
+     */
+    public void abortConnections() {
+        aborted = true;
+        List<ImapConnection> made;
+        synchronized (madeConnections) {
+            made = new ArrayList<ImapConnection>(madeConnections);
+        }
+        for (ImapConnection connection : made) {
+            try {
+                connection.abort();
+            } catch (RuntimeException e) {
+                Log.w(LOG_TAG, "BUG-049: the close of a connection has thrown; the others are closed all the same", e);
+            }
+        }
+    }
+
+    /** BUG-049 (see NOTICE): for the connections made from now on, in milliseconds; 0 or below: no limit. */
+    public void setAnswerTimeout(int millis) {
+        answerTimeout = millis;
     }
 
     FolderNameCodec getFolderNameCodec() {

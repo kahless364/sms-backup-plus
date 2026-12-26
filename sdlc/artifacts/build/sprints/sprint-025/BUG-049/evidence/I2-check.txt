@@ -1,0 +1,30 @@
+state before the repeat of I2 (ruling 218)
+4d61204031656062931fe2bd1529b7cf6cd1f33a
+ M app/src/main/java/com/zegoggles/smssync/mail/transport/K9MailTransport.java
+ M app/src/main/java/com/zegoggles/smssync/mail/transport/MailTransport.java
+ M app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ M app/src/main/java/com/zegoggles/smssync/service/WorkerCancellation.kt
+ M app/src/test/java/com/zegoggles/smssync/mail/transport/ScriptedImapServer.kt
+ M k9mail-vendored/NOTICE
+ M k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapConnection.java
+ M k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapStore.java
+?? app/src/test/java/com/zegoggles/smssync/mail/transport/HungConnectionTest.kt
+porcelain-end
+plan eb67d59ea38de0f9252edc54ab9aad3fc591e7ca
+tool 0c75d813132f131f8504f5d7687524193af5ea0c
+ok  30f38e37f1327385835f1805537cd2b50414e865 k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapConnection.java
+ok  d2b326c4a42e373ce93edfd77e2a0186044d07d8 k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapStore.java
+ok  84940f3873423457dea2b5a03baf210424ceae41 k9mail-vendored/NOTICE
+ok  b13fe7a7b1ef45779f4906d170fd5152ae03a941 app/src/main/java/com/zegoggles/smssync/mail/transport/K9MailTransport.java
+ok  6234feb262155bf7e2da61605609058e5457bcae app/src/main/java/com/zegoggles/smssync/mail/transport/MailTransport.java
+ok  e0f4b4fafd5f44c11405839e43571ca33f04bad2 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  0c10fc2105e1b3b431ba0b158c16c1d7ac9bf727 app/src/main/java/com/zegoggles/smssync/service/WorkerCancellation.kt
+ok  0e892529f97c43bb685e2ce7cbae4dd2377151d4 app/src/main/java/com/zegoggles/smssync/service/BackupTurn.kt
+ok  ba850354f2deb38f308c9c8d7528fef418175005 app/src/test/java/com/zegoggles/smssync/mail/transport/ScriptedImapServer.kt
+ok  f91e8969d51fa4d1fa02a4610c33a0e367aff8f9 app/src/test/java/com/zegoggles/smssync/mail/transport/HungConnectionTest.kt
+state-exit=0
+staged: 0
+Picked up JAVA_TOOL_OPTIONS:  -Djava.nio.channels.spi.SelectorProvider=sun.nio.ch.WindowsSelectorProvider -Djdk.net.unixdomain.tmpdir=/nonexistent
+No Gradle daemons are running.
+
+Only Daemons for the current Gradle version are displayed. For more on this, please refer to https://docs.gradle.org/9.9.2/userguide/gradle_daemon.html#sec:status in the Gradle documentation.

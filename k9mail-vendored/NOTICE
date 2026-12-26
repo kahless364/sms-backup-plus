@@ -24,6 +24,25 @@ No other source modifications were made at the capture (U-027).
 
 Changes made since then, by SMS Backup+ (behavior changes unless noted):
 
+  BUG-049  ImapStore.abortConnections, ImapConnection.abort: added, so that the app
+           can close every connection of a store from another thread, pooled or in
+           use; none can be opened afterwards, and one whose connect is in flight
+           fails as soon as it is connected. A thread that waits on such a
+           connection in a read or a TLS handshake, or in a write on an unencrypted
+           connection, gets an I/O error. The close of an encrypted connection first
+           writes a closing alert: while a write is blocked on the connection, or
+           its send buffer is full, the closing call waits and ends nothing on it.
+           An aborted connection's open() throws an IOException, never the unchecked
+           "open() called after close()". The connection's socket field is volatile
+           for it.
+           ImapStore.ANSWER_TIMEOUT, ImapStore.setAnswerTimeout, ImapConnection: no
+           read of a server's answer begins later than 300 s after the last byte
+           sent to it (SocketTimeoutException). A read that has begun is not cut
+           off, and every byte sent starts the 300 s anew: it is no total for a
+           command. A skip on the stream is done by way of its reads, so that it
+           is asked as well. Before, only each single read from the socket had a limit
+           (120 s of silence). The IDLE code of ImapFolderPusher, which the app does
+           not use, waits longer than that for the server and would be cut off.
   BUG-051  ImapFolder.appendMessages: a final (tagged) reply to APPEND that is not
            OK throws NegativeImapResponseException, as the commands read through
            readStatusResponse do. Before, a message the server refused passed for a

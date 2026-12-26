@@ -1,0 +1,86 @@
+BUG-049 device check (plan section 10; rulings 213 (5) and 217 (3))
+Date: 2026-12-25 (device clock 21:12 to 21:25). Orchestrator. Virtual device Pixel_9_Pro, SDK level 36 (Android 16:
+by the depth check's reading of the platform's source the TLS socket of this level is the engine kind).
+Build installed: the end gate's debug APK of the uncommitted change, SHA-256
+ca8d833294c574e4af7d30c13d84e88945acf651a801804e5faa373231f7c232 (the hash the implementation log names).
+The mail server is the owner's own, over an encrypted connection.
+
+Outcome in short:
+  Steps 1 to 4 (regression): OBSERVED.
+  Step 5 (a manual backup stopped at a count of 3): OBSERVED, without a cut, at the second try.
+  Step 5b (stopped in the first message's pass): OBSERVED, without a cut, three tries.
+  That a close ends a read on Android's TLS: NOT RUN. No try produced a cut; every pass in flight ended inside the grace.
+  A FIGURE OF VALUE: the pass of a backup's first message lasted 2.1 to 3.0 s here, longer than the grace of 2 s.
+
+What this check is not: a blocked call, a trickle, the answer limit, a full send buffer with or without a cancel, a
+write that is not taken, anything on a real phone or a mobile network. A restore is not changed and was not run.
+
+Step 1. Storage: `df -h /data`: 1.3G available (77 % in use). Step 2. `adb install -r`: "Success"; `sync`, 10 s.
+
+Step 3 (one SMS "BUG-049 test 1" from 5550100, then "Backup"), after a backup with nothing left ("Done", "There were
+no items to backup.", one log line "nothing to backup"):
+  "Done" once; "Successfully backed up 1 item." once; "There were no items to backup." absent; "Error" absent.
+  Log since the mark (mark=1, crash=0): type=MANUAL; "starting backup (1 messages)"; "sending 1 SMS message(s) to
+  server."; "watermark advanced for SMS"; "backup complete, backedUp=1" (lines 1).
+  Lines that hold "MailException": 0; "No end of the server's answer": 0; "closing the mail transport failed": 0;
+  "exception while the run was being cancelled": 0.
+Step 4 (the same with "BUG-049 test 2", right after): the same labels and the same lines; "backedUp=1" lines 1; the
+  four counts 0. The automatic backup that the SMS queued ran some seconds later and logged "nothing to backup".
+  So a run's close of its connections at its end, and the two new streams, work over TLS on this device, and the
+  next login is not disturbed.
+
+Step 5, first try: thirty SMS "BUG-049 cancel 1" to "30", then "Backup". NOT CONCLUSIVE: the view could not be read
+  while the backup worked (the tool that looks for the "Stop" label got no idle state), no tap was made, and the
+  backup ended in "Done" with 28 messages (two of the thirty had not reached the phone's store yet). Used for the
+  pass times below.
+Step 5, second try: thirty more SMS ("BUG-049 cancel 31" to "60"); "Backup" (32 messages: these and the two left);
+  the button, which reads "Stop" while a backup works, tapped at its place when the log showed the third
+  "watermark advanced" line. Times of the device's log:
+    mark before the tap            21:17:34.249
+    fourth message recorded        21:17:34.885   (0.64 s after the mark: the pass in flight ended by itself)
+    "BackupWorker: run cancelled"  21:17:34.919   (0.67 s after the mark; lines 1)
+  Screen 10 s later: "Canceled". No line of a cut call ("exception while the run was being cancelled": 0),
+  "closing the mail transport failed" 0, "FATAL EXCEPTION" 0, "MailException" 0.
+  "Backup" again (27 s later): no line "waiting for another backup to finish"; "starting backup (28 messages)";
+  "backup complete, backedUp=28"; screen "Done".
+  The app recorded 4 and then 28 messages: 32, each once. OBSERVED: the helper works under the real WorkManager, the
+  run ended as a cancellation within a second of the tap, the turn was free for the next backup, and with no cut no
+  second copy can have come from this cancel.
+
+Step 5b (ruling 217 (3)): thirty more SMS each time ("BUG-049 first 61" to "150"), "Backup", "Stop" tapped as early
+  in the first message's pass as the tap could be placed.
+  Try 1: tapped 0.59 s after the first "sending" line. The first message was recorded 1.72 s after the mark (pass
+    2337 ms); "run cancelled" 8 ms later (1.73 s after the mark); no line of a cut call. Then "Backup": 29 messages,
+    "Done". The pass in flight ended 0.28 s inside the grace.
+  Try 2: tapped 0.49 s after the head of the first pass. The first message was recorded 1.86 s after the mark (pass
+    2356 ms); "run cancelled" 7 ms later; no line of a cut call. Then "Backup": 29 messages, "Done". The pass ended
+    0.14 s inside the grace.
+  Try 3: the tap came before the first pass had begun (the run was still connecting). "run cancelled" 1.06 s after
+    the mark; nothing was uploaded by that run; no line of a cut call. Then "Backup": 30 messages, "Done".
+  In all three: "closing the mail transport failed" 0, "FATAL EXCEPTION" 0, "MailException" 0, "No end of the
+  server's answer" 0; the screen showed "Canceled", then "Done".
+  OBSERVED, without a cut. No further try was made (three, as the plan allows).
+
+How long a pass lasted (from the log line "backing up" to the line that records the message; milliseconds):
+  first message of a backup (its pass opens the folder): 2526, 2119 (steps 3 and 4); 2795, 2717, 2115, 2337, 2621,
+    2356, 2990, 2263 (steps 5 and 5b). Smallest 2115, largest 2990. Every one is longer than the grace of 2 s.
+  later messages (142 passes in six backups): smallest 397, middle about 680, largest 1044. None near 2 s.
+  From the start of a run to the head of its first pass (settings check, connecting): about 1.1 to 1.5 s.
+So, on this device and the owner's server: a "Stop" during a later message never needs the grace's end; a "Stop" in
+the first 0.1 to 1.0 s of a backup's first message would outlast the grace and be cut. Whether such a cut leaves a
+second copy depends on where the close falls (plan 3.7) and on the server; it was not seen here. The emulator uses
+the desktop's network; a phone on a mobile network is slower, so its first pass is longer.
+
+Counts: 152 test SMS were sent (2, and five times thirty); the app's log shows 152 recorded uploads (1, 1, 28, 4,
+28, 1, 29, 1, 29, 0, 30), none twice. What the mail account's label holds was not read by the orchestrator (it has
+no access to the account); with no cut in any run no second copy is expected. The owner can look: 152 new messages
+from 5550100 dated 2026-12-25, texts "BUG-049 test 1", "BUG-049 test 2", "BUG-049 cancel 1" to "60" and
+"BUG-049 first 61" to "150", each once.
+
+Beside the app's lines the mail library logged its warnings "failed to connect" for the mail server's IPv6
+addresses, which the virtual device's network refuses, before each connection that worked (as in the device record
+of story U-085).
+
+State left behind: the app on the device is this build (made from the change before it was committed); its settings
+were not touched (auto backup on, "3rd party integration" on); 152 test SMS more on the device and in the mail
+account. View dumps and raw logs deleted; none is in the repository. The device was flushed and shut down.

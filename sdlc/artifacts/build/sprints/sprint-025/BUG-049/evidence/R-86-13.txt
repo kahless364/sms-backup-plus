@@ -1,0 +1,139 @@
+ok  30f38e37f1327385835f1805537cd2b50414e865 k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapConnection.java
+ok  d2b326c4a42e373ce93edfd77e2a0186044d07d8 k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapStore.java
+ok  84940f3873423457dea2b5a03baf210424ceae41 k9mail-vendored/NOTICE
+ok  b13fe7a7b1ef45779f4906d170fd5152ae03a941 app/src/main/java/com/zegoggles/smssync/mail/transport/K9MailTransport.java
+ok  6234feb262155bf7e2da61605609058e5457bcae app/src/main/java/com/zegoggles/smssync/mail/transport/MailTransport.java
+ok  e0f4b4fafd5f44c11405839e43571ca33f04bad2 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  0c10fc2105e1b3b431ba0b158c16c1d7ac9bf727 app/src/main/java/com/zegoggles/smssync/service/WorkerCancellation.kt
+ok  0e892529f97c43bb685e2ce7cbae4dd2377151d4 app/src/main/java/com/zegoggles/smssync/service/BackupTurn.kt
+ok  ba850354f2deb38f308c9c8d7528fef418175005 app/src/test/java/com/zegoggles/smssync/mail/transport/ScriptedImapServer.kt
+ok  f91e8969d51fa4d1fa02a4610c33a0e367aff8f9 app/src/test/java/com/zegoggles/smssync/mail/transport/HungConnectionTest.kt
+ok  30f38e37f1327385835f1805537cd2b50414e865 fixed-ImapConnection.java
+ok  d2b326c4a42e373ce93edfd77e2a0186044d07d8 fixed-ImapStore.java
+ok  84940f3873423457dea2b5a03baf210424ceae41 fixed-NOTICE
+ok  b13fe7a7b1ef45779f4906d170fd5152ae03a941 fixed-K9MailTransport.java
+ok  6234feb262155bf7e2da61605609058e5457bcae fixed-MailTransport.java
+ok  e0f4b4fafd5f44c11405839e43571ca33f04bad2 fixed-BackupWorker.kt
+ok  0c10fc2105e1b3b431ba0b158c16c1d7ac9bf727 fixed-WorkerCancellation.kt
+ok  0e892529f97c43bb685e2ce7cbae4dd2377151d4 fixed-BackupTurn.kt
+ok  ba850354f2deb38f308c9c8d7528fef418175005 fixed-ScriptedImapServer.kt
+ok  30f38e37f1327385835f1805537cd2b50414e865 k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapConnection.java
+ok  d2b326c4a42e373ce93edfd77e2a0186044d07d8 k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapStore.java
+ok  84940f3873423457dea2b5a03baf210424ceae41 k9mail-vendored/NOTICE
+ok  b13fe7a7b1ef45779f4906d170fd5152ae03a941 app/src/main/java/com/zegoggles/smssync/mail/transport/K9MailTransport.java
+ok  6234feb262155bf7e2da61605609058e5457bcae app/src/main/java/com/zegoggles/smssync/mail/transport/MailTransport.java
+ok  b0bf5d9e5952312ba8db28c0488a2d7cc11470cf app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  0c10fc2105e1b3b431ba0b158c16c1d7ac9bf727 app/src/main/java/com/zegoggles/smssync/service/WorkerCancellation.kt
+ok  0e892529f97c43bb685e2ce7cbae4dd2377151d4 app/src/main/java/com/zegoggles/smssync/service/BackupTurn.kt
+ok  ba850354f2deb38f308c9c8d7528fef418175005 app/src/test/java/com/zegoggles/smssync/mail/transport/ScriptedImapServer.kt
+ok  f91e8969d51fa4d1fa02a4610c33a0e367aff8f9 app/src/test/java/com/zegoggles/smssync/mail/transport/HungConnectionTest.kt
+APPLIED R-86-13
+ok  30f38e37f1327385835f1805537cd2b50414e865 fixed-ImapConnection.java
+ok  d2b326c4a42e373ce93edfd77e2a0186044d07d8 fixed-ImapStore.java
+ok  84940f3873423457dea2b5a03baf210424ceae41 fixed-NOTICE
+ok  b13fe7a7b1ef45779f4906d170fd5152ae03a941 fixed-K9MailTransport.java
+ok  6234feb262155bf7e2da61605609058e5457bcae fixed-MailTransport.java
+ok  e0f4b4fafd5f44c11405839e43571ca33f04bad2 fixed-BackupWorker.kt
+ok  0c10fc2105e1b3b431ba0b158c16c1d7ac9bf727 fixed-WorkerCancellation.kt
+ok  0e892529f97c43bb685e2ce7cbae4dd2377151d4 fixed-BackupTurn.kt
+ok  ba850354f2deb38f308c9c8d7528fef418175005 fixed-ScriptedImapServer.kt
+ok  30f38e37f1327385835f1805537cd2b50414e865 k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapConnection.java
+ok  d2b326c4a42e373ce93edfd77e2a0186044d07d8 k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapStore.java
+ok  84940f3873423457dea2b5a03baf210424ceae41 k9mail-vendored/NOTICE
+ok  b13fe7a7b1ef45779f4906d170fd5152ae03a941 app/src/main/java/com/zegoggles/smssync/mail/transport/K9MailTransport.java
+ok  6234feb262155bf7e2da61605609058e5457bcae app/src/main/java/com/zegoggles/smssync/mail/transport/MailTransport.java
+ok  e0f4b4fafd5f44c11405839e43571ca33f04bad2 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  0c10fc2105e1b3b431ba0b158c16c1d7ac9bf727 app/src/main/java/com/zegoggles/smssync/service/WorkerCancellation.kt
+ok  0e892529f97c43bb685e2ce7cbae4dd2377151d4 app/src/main/java/com/zegoggles/smssync/service/BackupTurn.kt
+ok  ba850354f2deb38f308c9c8d7528fef418175005 app/src/test/java/com/zegoggles/smssync/mail/transport/ScriptedImapServer.kt
+ok  f91e8969d51fa4d1fa02a4610c33a0e367aff8f9 app/src/test/java/com/zegoggles/smssync/mail/transport/HungConnectionTest.kt
+RESTORED
+restore-exit=0
+the tree after the restore:
+ok  30f38e37f1327385835f1805537cd2b50414e865 k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapConnection.java
+ok  d2b326c4a42e373ce93edfd77e2a0186044d07d8 k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapStore.java
+ok  84940f3873423457dea2b5a03baf210424ceae41 k9mail-vendored/NOTICE
+ok  b13fe7a7b1ef45779f4906d170fd5152ae03a941 app/src/main/java/com/zegoggles/smssync/mail/transport/K9MailTransport.java
+ok  6234feb262155bf7e2da61605609058e5457bcae app/src/main/java/com/zegoggles/smssync/mail/transport/MailTransport.java
+ok  e0f4b4fafd5f44c11405839e43571ca33f04bad2 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  0c10fc2105e1b3b431ba0b158c16c1d7ac9bf727 app/src/main/java/com/zegoggles/smssync/service/WorkerCancellation.kt
+ok  0e892529f97c43bb685e2ce7cbae4dd2377151d4 app/src/main/java/com/zegoggles/smssync/service/BackupTurn.kt
+ok  ba850354f2deb38f308c9c8d7528fef418175005 app/src/test/java/com/zegoggles/smssync/mail/transport/ScriptedImapServer.kt
+ok  f91e8969d51fa4d1fa02a4610c33a0e367aff8f9 app/src/test/java/com/zegoggles/smssync/mail/transport/HungConnectionTest.kt
+state-exit=0
+ M app/src/main/java/com/zegoggles/smssync/mail/transport/K9MailTransport.java
+ M app/src/main/java/com/zegoggles/smssync/mail/transport/MailTransport.java
+ M app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ M app/src/main/java/com/zegoggles/smssync/service/WorkerCancellation.kt
+ M app/src/test/java/com/zegoggles/smssync/mail/transport/ScriptedImapServer.kt
+ M k9mail-vendored/NOTICE
+ M k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapConnection.java
+ M k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapStore.java
+?? app/src/test/java/com/zegoggles/smssync/mail/transport/HungConnectionTest.kt
+porcelain-end
+BUILD FAILED in 1m 29s
+exit=1
+refusal=none
+files=2 tests=40 failures=4 errors=0 skipped=0
+  com.zegoggles.smssync.mail.transport.HungConnectionTest tests=10 failures=2 errors=0 skipped=0 59.37 s
+  com.zegoggles.smssync.service.BackupsWaitTest tests=30 failures=2 errors=0 skipped=0 42.788 s
+ok  passed 6.04 s turnIsGivenBack_afterACancelDuringAnUpload
+ok  passed 0.259 s manualThatWaits_foregroundOnce_waitPublished_replacedBeforeTheLogin
+ok  passed 0.301 s restoreBesideABusyBackup_ends
+ok  passed 0.145 s turnIsGivenBack_afterSuccess_nothing_retry_failure
+ok  passed 0.141 s waitingBackup_cancelled_endsAtOnce_theNextOneIsServed
+ok  passed 0.19 s manualWhoseWaitIsNotStoredYet_keepsItsPlace
+ok  passed 0.106 s manualStartedAgain_replacesAnOldWaitingState
+ok  passed 0.129 s skipBesideABusyBackup_ends
+ok  passed 0.126 s backupBesideAHeldRestore_ends
+ok  passed 0.117 s waitAtAttemptsFourAndTen_eachRunReturnsItsOwnResult
+ok  passed 0.13 s backupBesideAHeldSkip_ends
+ok  passed 0.115 s waitingBackup_cancelledAsItsTurnComes_theNextOneIsServed
+ok  passed 0.109 s smsDuringTheWait_uploadedByTheWaitingBackup
+ok  passed 0.11 s smsBeforeTheWait_uploadedByTheSecondBackup
+ok  failed 22.274 s refusedLogin_theSecondAttemptIsInsideTheTurn
+      java.lang.IllegalStateException: fixture: the run has not reached the gate
+      java.lang.IllegalStateException: fixture: the run has not reached the gate
+ok  passed 0.099 s autoBackupOff_startBesideABusyBackup_endsWithoutWaiting
+ok  passed 0.092 s autoBackupOn_regularScheduleNever_backsUp
+ok  passed 0.119 s switchedOffAndOnAgainDuringTheWait_theRunWorks
+ok  failed 10.117 s refusedLogin_theRunDoesNotWaitForItself_andGivesTheTurnBack
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: end of a backup with a refused login
+      expected: success
+      but was : no result
+      end of a backup with a refused login
+      expected: success
+      but was : no result
+ok  passed 0.144 s limitOne_secondBeginsBeforeTheFirstHasStored_nothingPassedOver
+ok  passed 0.112 s switchedOffDuringTheWait_incomingEndsAtItsTurn
+ok  passed 0.122 s autoBackupOn_incomingScheduleNever_backsUp
+ok  passed 0.082 s manualThatDoesNotWait_neverPublishesTheWait
+ok  passed 0.091 s waitingBackups_workInOrderOfArrival
+ok  passed 0.093 s cancelledInsideAnUpload_theReplacementWaitsUntilItHasReturned
+ok  passed 0.083 s incomingBusy_broadcastWaits
+ok  passed 0.081 s regularBusy_incomingWaits
+ok  passed 0.141 s switchedOffDuringTheWait_broadcastAndManualBackUp
+ok  passed 0.08 s regularBusy_manualWaits
+ok  passed 0.104 s switchedOffDuringTheWait_regularEndsAtItsTurn
+class BackupsWaitTest time 42.788 s
+ok  failed 33.597 s cancelledInTheSecondAttemptAfterARefusedLogin_theSecondTransportIsClosedToo
+      java.lang.IllegalStateException: fixture: the upload of the second transport was not reached
+      java.lang.IllegalStateException: fixture: the upload of the second transport was not reached
+ok  passed 0.405 s afterABackup_noConnectionOfTheRunIsLeftOpen
+ok  passed 2.159 s cancelledWhileItWaitsForTheServer_endsCancelled_andTheNextBackupIsServed
+ok  passed 0.092 s afterClose_everyLaterOperationFailsWithAMailException_alsoOnAFolderThatWasOpen
+ok  passed 0.643 s cancelledDuringAnUploadTheServerConfirmsInTime_theMessageCounts_andIsNotUploadedAgain
+ok  passed 9.1 s answerThatComesInTime_isNotCutOff_thoughTheUploadTakesLongerThanTheLimit
+ok  failed 10.151 s secondAttemptFailsWhileTheRunIsNotCancelled_keepsItsMapping_andItsTransportIsClosedOnTheRunsThread
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: end of the backup whose second attempt failed
+      expected: failure(auth_error_after_refresh)
+      but was : no result
+      end of the backup whose second attempt failed
+      expected: failure(auth_error_after_refresh)
+      but was : no result
+ok  passed 0.085 s afterARefusedBackup_noConnectionOfTheRunIsLeftOpen
+ok  passed 1.62 s serverThatNeverEndsItsAnswer_theUploadFailsAtTheLimit_andTheNextBackupTakesTheSms
+ok  passed 0.564 s closedTransport_makesNoNewConnection_andItsCallsFailAtOnce
+class HungConnectionTest time 59.37 s
+RESULT run=R-86-13 cases=40 expected-failures=4 matches
+judge-exit=0

@@ -1,0 +1,170 @@
+ok  cca3f642444a7a219e0a4c41e2cb097ff42a48b6 k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapConnection.java
+ok  f20d94a9b9e0dd142dbbe68370c662c75cf4b7b4 k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapStore.java
+ok  c2cf4a7271ebcc6516c562b2417eee3029900b1b k9mail-vendored/NOTICE
+ok  761edcd89de154d5de34f9e77a87ffe05643244c app/src/main/java/com/zegoggles/smssync/mail/transport/K9MailTransport.java
+ok  5f439147e0ccdd7598a088c75baa41a9dd57b26f app/src/main/java/com/zegoggles/smssync/mail/transport/MailTransport.java
+ok  2d479c4dfea36440e6fa84eff57e4faa7d973400 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  76b4224989d70c8710c09d61784c713d9eead4c3 app/src/main/java/com/zegoggles/smssync/service/WorkerCancellation.kt
+ok  0e892529f97c43bb685e2ce7cbae4dd2377151d4 app/src/main/java/com/zegoggles/smssync/service/BackupTurn.kt
+ok  ba850354f2deb38f308c9c8d7528fef418175005 app/src/test/java/com/zegoggles/smssync/mail/transport/ScriptedImapServer.kt
+ok  f91e8969d51fa4d1fa02a4610c33a0e367aff8f9 app/src/test/java/com/zegoggles/smssync/mail/transport/HungConnectionTest.kt
+ok  30f38e37f1327385835f1805537cd2b50414e865 k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapConnection.java
+ok  d2b326c4a42e373ce93edfd77e2a0186044d07d8 k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapStore.java
+ok  84940f3873423457dea2b5a03baf210424ceae41 k9mail-vendored/NOTICE
+ok  b13fe7a7b1ef45779f4906d170fd5152ae03a941 app/src/main/java/com/zegoggles/smssync/mail/transport/K9MailTransport.java
+ok  6234feb262155bf7e2da61605609058e5457bcae app/src/main/java/com/zegoggles/smssync/mail/transport/MailTransport.java
+ok  e0f4b4fafd5f44c11405839e43571ca33f04bad2 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  0c10fc2105e1b3b431ba0b158c16c1d7ac9bf727 app/src/main/java/com/zegoggles/smssync/service/WorkerCancellation.kt
+ok  0e892529f97c43bb685e2ce7cbae4dd2377151d4 app/src/main/java/com/zegoggles/smssync/service/BackupTurn.kt
+ok  ba850354f2deb38f308c9c8d7528fef418175005 app/src/test/java/com/zegoggles/smssync/mail/transport/ScriptedImapServer.kt
+ok  f91e8969d51fa4d1fa02a4610c33a0e367aff8f9 app/src/test/java/com/zegoggles/smssync/mail/transport/HungConnectionTest.kt
+ok  30f38e37f1327385835f1805537cd2b50414e865 fixed-ImapConnection.java
+ok  d2b326c4a42e373ce93edfd77e2a0186044d07d8 fixed-ImapStore.java
+ok  84940f3873423457dea2b5a03baf210424ceae41 fixed-NOTICE
+ok  b13fe7a7b1ef45779f4906d170fd5152ae03a941 fixed-K9MailTransport.java
+ok  6234feb262155bf7e2da61605609058e5457bcae fixed-MailTransport.java
+ok  e0f4b4fafd5f44c11405839e43571ca33f04bad2 fixed-BackupWorker.kt
+ok  0c10fc2105e1b3b431ba0b158c16c1d7ac9bf727 fixed-WorkerCancellation.kt
+ok  0e892529f97c43bb685e2ce7cbae4dd2377151d4 fixed-BackupTurn.kt
+ok  ba850354f2deb38f308c9c8d7528fef418175005 fixed-ScriptedImapServer.kt
+fix-exit=0
+warning: in the working copy of 'app/src/test/java/com/zegoggles/smssync/mail/transport/ScriptedImapServer.kt', LF will be replaced by CRLF the next time Git touches it
+9	0	app/src/main/java/com/zegoggles/smssync/mail/transport/K9MailTransport.java
+24	0	app/src/main/java/com/zegoggles/smssync/mail/transport/MailTransport.java
+10	2	app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+61	0	app/src/main/java/com/zegoggles/smssync/service/WorkerCancellation.kt
+15	2	app/src/test/java/com/zegoggles/smssync/mail/transport/ScriptedImapServer.kt
+19	0	k9mail-vendored/NOTICE
+108	3	k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapConnection.java
+52	1	k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapStore.java
+BUILD FAILED in 2m 54s
+exit=1
+refusal=none
+files=113 tests=1116 failures=1 errors=0 skipped=2
+  com.zegoggles.smssync.AppSettingsEventTest tests=4 failures=0 errors=0 skipped=0 13.459 s
+  com.zegoggles.smssync.AppTest tests=3 failures=0 errors=0 skipped=1 9.607 s
+  com.zegoggles.smssync.NetworkSecurityConfigTest tests=3 failures=0 errors=0 skipped=0 0.417 s
+  com.zegoggles.smssync.activity.FinishedRunScreenTest tests=9 failures=0 errors=0 skipped=0 21.676 s
+  com.zegoggles.smssync.activity.MainActivityRestoreTest tests=5 failures=0 errors=0 skipped=0 1.508 s
+  com.zegoggles.smssync.activity.MainViewModelTest tests=10 failures=0 errors=0 skipped=0 4.547 s
+  com.zegoggles.smssync.activity.PreferenceTitlesTest tests=2 failures=0 errors=0 skipped=0 9.383 s
+  com.zegoggles.smssync.activity.StatusPreferenceFlowHelperTest tests=4 failures=0 errors=0 skipped=0 0.928 s
+  com.zegoggles.smssync.activity.StatusPreferenceTest tests=12 failures=0 errors=0 skipped=0 2.711 s
+  com.zegoggles.smssync.activity.WaitingBackupScreenTest tests=2 failures=0 errors=0 skipped=0 5.144 s
+  com.zegoggles.smssync.activity.fragments.AdvancedSettingsServerTest tests=24 failures=0 errors=0 skipped=0 4.846 s
+  com.zegoggles.smssync.activity.fragments.EnrollmentDialogThemeTest tests=3 failures=0 errors=0 skipped=0 3.116 s
+  com.zegoggles.smssync.auth.GDataContactsAdapterTest tests=8 failures=0 errors=0 skipped=0 2.194 s
+  com.zegoggles.smssync.auth.OAuth2ClientTest tests=15 failures=0 errors=0 skipped=0 4.002 s
+  com.zegoggles.smssync.auth.OAuth2TokenTest tests=7 failures=0 errors=0 skipped=0 0.682 s
+  com.zegoggles.smssync.auth.PeopleApiContactsAdapterTest tests=12 failures=0 errors=0 skipped=0 2.717 s
+  com.zegoggles.smssync.auth.TokenRefresherTest tests=12 failures=0 errors=0 skipped=0 4.414 s
+  com.zegoggles.smssync.calendar.CalendarAccessorPost40Test tests=4 failures=0 errors=0 skipped=0 1.678 s
+  com.zegoggles.smssync.compat.SmsReceiverTest tests=5 failures=0 errors=0 skipped=0 5.681 s
+  com.zegoggles.smssync.contacts.ContactAccessorTest tests=4 failures=0 errors=0 skipped=0 1.549 s
+  com.zegoggles.smssync.contacts.ContactGroupsTest tests=2 failures=0 errors=0 skipped=0 0.303 s
+  com.zegoggles.smssync.di.EventModuleSingleInstanceTest tests=4 failures=0 errors=0 skipped=0 0.516 s
+  com.zegoggles.smssync.mail.AttachmentTest tests=1 failures=0 errors=0 skipped=0 0.209 s
+  com.zegoggles.smssync.mail.BackupImapStoreTest tests=11 failures=0 errors=0 skipped=0 1.251 s
+  com.zegoggles.smssync.mail.BackupStoreConfigTest tests=14 failures=0 errors=0 skipped=0 1.857 s
+  com.zegoggles.smssync.mail.CallFormatterTest tests=12 failures=0 errors=0 skipped=0 1.39 s
+  com.zegoggles.smssync.mail.ConversionResultTest tests=5 failures=0 errors=0 skipped=0 7.872 s
+  com.zegoggles.smssync.mail.HeaderGeneratorTest tests=5 failures=0 errors=0 skipped=0 0.423 s
+  com.zegoggles.smssync.mail.MessageConverterTest tests=9 failures=0 errors=0 skipped=0 2.752 s
+  com.zegoggles.smssync.mail.MessageGeneratorTest tests=17 failures=0 errors=0 skipped=0 3.19 s
+  com.zegoggles.smssync.mail.PersonLookupTest tests=5 failures=0 errors=0 skipped=0 1.847 s
+  com.zegoggles.smssync.mail.PersonRecordTest tests=22 failures=0 errors=0 skipped=0 2.288 s
+  com.zegoggles.smssync.mail.PinnedCertStoreTest tests=10 failures=0 errors=0 skipped=0 2.141 s
+  com.zegoggles.smssync.mail.PinnedCertificateSocketFactoryCreateSocketTest tests=15 failures=0 errors=0 skipped=0 2.069 s
+  com.zegoggles.smssync.mail.PinnedCertificateSocketFactoryExpiryTest tests=1 failures=0 errors=0 skipped=0 0.447 s
+  com.zegoggles.smssync.mail.PinnedCertificateSocketFactoryTest tests=8 failures=0 errors=0 skipped=0 0.695 s
+  com.zegoggles.smssync.mail.ssl.DefaultTrustedSocketFactoryHandshakeTest tests=19 failures=0 errors=0 skipped=0 2.805 s
+  com.zegoggles.smssync.mail.ssl.DefaultTrustedSocketFactoryHardeningTest tests=14 failures=0 errors=0 skipped=0 1.764 s
+  com.zegoggles.smssync.mail.ssl.DefaultTrustedSocketFactoryJdkProviderTest tests=11 failures=0 errors=0 skipped=0 4.892 s
+  com.zegoggles.smssync.mail.ssl.DefaultTrustedSocketFactorySniTest tests=14 failures=0 errors=0 skipped=0 1.347 s
+  com.zegoggles.smssync.mail.transport.BackupImapStoreDelegateIntegrationTest tests=9 failures=0 errors=0 skipped=0 1.635 s
+  com.zegoggles.smssync.mail.transport.HungConnectionTest tests=10 failures=0 errors=0 skipped=0 18.496 s
+  com.zegoggles.smssync.mail.transport.K9MailTransportCreateOpenTest tests=23 failures=0 errors=0 skipped=0 2.751 s
+  com.zegoggles.smssync.mail.transport.K9MailTransportHandleResolutionTest tests=4 failures=0 errors=0 skipped=0 0.408 s
+  com.zegoggles.smssync.mail.transport.K9MailTransportPortMethodsTest tests=13 failures=0 errors=0 skipped=0 1.867 s
+  com.zegoggles.smssync.mail.transport.K9MailTransportTest tests=44 failures=0 errors=0 skipped=0 3.847 s
+  com.zegoggles.smssync.mail.transport.K9MailTransportTranslationTest tests=10 failures=0 errors=0 skipped=0 0.9 s
+  com.zegoggles.smssync.mail.transport.MailExceptionTest tests=12 failures=0 errors=0 skipped=0 1.147 s
+  com.zegoggles.smssync.mail.transport.MessageImportResultTest tests=11 failures=0 errors=0 skipped=0 0.9 s
+  com.zegoggles.smssync.mail.transport.RefusedAppendTest tests=15 failures=0 errors=0 skipped=0 2.647 s
+  com.zegoggles.smssync.preferences.AuthPreferencesTest tests=46 failures=1 errors=0 skipped=1 6.44 s
+  com.zegoggles.smssync.preferences.CredentialMigrationGateTest tests=7 failures=0 errors=0 skipped=0 0.678 s
+  com.zegoggles.smssync.preferences.EncryptedPrefsSchemeRegressionTest tests=5 failures=0 errors=0 skipped=0 0.871 s
+  com.zegoggles.smssync.preferences.EncryptedPrefsSecretStoreDegradedTest tests=4 failures=0 errors=0 skipped=0 1.656 s
+  com.zegoggles.smssync.preferences.EncryptionDegradedGateTest tests=13 failures=0 errors=0 skipped=0 1.932 s
+  com.zegoggles.smssync.preferences.InMemorySecretStoreTest tests=8 failures=0 errors=0 skipped=0 0.06 s
+  com.zegoggles.smssync.preferences.PreferencesTest tests=5 failures=0 errors=0 skipped=0 0.53 s
+  com.zegoggles.smssync.preferences.SmsBackupWindowTest tests=6 failures=0 errors=0 skipped=0 1.054 s
+  com.zegoggles.smssync.receiver.BackupBroadcastReceiverTest tests=2 failures=0 errors=0 skipped=0 0.263 s
+  com.zegoggles.smssync.receiver.BootReceiverTest tests=1 failures=0 errors=0 skipped=0 0.152 s
+  com.zegoggles.smssync.service.AutoBackupOffOrderTest tests=3 failures=0 errors=0 skipped=0 0.736 s
+  com.zegoggles.smssync.service.AutoBackupOffRunTest tests=20 failures=0 errors=0 skipped=0 6.404 s
+  com.zegoggles.smssync.service.AutoBackupOffSwitchTest tests=13 failures=0 errors=0 skipped=0 1.964 s
+  com.zegoggles.smssync.service.BackupConfigTest tests=5 failures=0 errors=0 skipped=0 0.53 s
+  com.zegoggles.smssync.service.BackupCursorsTest tests=9 failures=0 errors=0 skipped=0 0.727 s
+  com.zegoggles.smssync.service.BackupItemsFetcherTest tests=7 failures=0 errors=0 skipped=0 0.79 s
+  com.zegoggles.smssync.service.BackupQueryBuilderTest tests=8 failures=0 errors=0 skipped=0 0.48 s
+  com.zegoggles.smssync.service.BackupQueryBuilderWindowTest tests=3 failures=0 errors=0 skipped=0 0.318 s
+  com.zegoggles.smssync.service.BackupWorkerCancelledRunTest tests=7 failures=0 errors=0 skipped=0 1.98 s
+  com.zegoggles.smssync.service.BackupWorkerForegroundApi24Test tests=1 failures=0 errors=0 skipped=0 3.257 s
+  com.zegoggles.smssync.service.BackupWorkerForegroundTest tests=12 failures=0 errors=0 skipped=0 15.153 s
+  com.zegoggles.smssync.service.BackupWorkerIntegrationTest tests=8 failures=0 errors=0 skipped=0 1.462 s
+  com.zegoggles.smssync.service.BackupWorkerLoopCancellationTest tests=2 failures=0 errors=0 skipped=0 0.344 s
+  com.zegoggles.smssync.service.BackupWorkerRetryCapTest tests=11 failures=0 errors=0 skipped=0 1.492 s
+  com.zegoggles.smssync.service.BackupWorkerTest tests=9 failures=0 errors=0 skipped=0 1.762 s
+  com.zegoggles.smssync.service.BackupWorkerWatermarkTest tests=6 failures=0 errors=0 skipped=0 0.929 s
+  com.zegoggles.smssync.service.BackupsWaitTest tests=30 failures=0 errors=0 skipped=0 6.932 s
+  com.zegoggles.smssync.service.BulkFetcherTest tests=3 failures=0 errors=0 skipped=0 0.234 s
+  com.zegoggles.smssync.service.CalendarSyncerTest tests=3 failures=0 errors=0 skipped=0 0.547 s
+  com.zegoggles.smssync.service.CancelEventTest tests=2 failures=0 errors=0 skipped=0 0.128 s
+  com.zegoggles.smssync.service.LateVisibleSmsBackupTest tests=26 failures=0 errors=0 skipped=0 6.177 s
+  com.zegoggles.smssync.service.LateVisibleSmsOverlapAndGuardsTest tests=6 failures=0 errors=0 skipped=0 3.005 s
+  com.zegoggles.smssync.service.LateVisibleSmsRegressionTest tests=3 failures=0 errors=0 skipped=0 1.066 s
+  com.zegoggles.smssync.service.LateVisibleSmsSkipResetRestoreTest tests=11 failures=0 errors=0 skipped=0 3.567 s
+  com.zegoggles.smssync.service.RegularRegistrationTest tests=9 failures=0 errors=0 skipped=0 1.586 s
+  com.zegoggles.smssync.service.RestoreConfigTest tests=3 failures=0 errors=0 skipped=0 0.253 s
+  com.zegoggles.smssync.service.RestoreWorkerCheckpointTest tests=20 failures=0 errors=0 skipped=0 4.74 s
+  com.zegoggles.smssync.service.RestoreWorkerForegroundTest tests=5 failures=0 errors=0 skipped=0 6.734 s
+  com.zegoggles.smssync.service.RestoreWorkerIntegrationTest tests=19 failures=0 errors=0 skipped=0 5.051 s
+  com.zegoggles.smssync.service.RestoreWorkerRetryCapTest tests=8 failures=0 errors=0 skipped=0 1.169 s
+  com.zegoggles.smssync.service.RestoreWorkerTest tests=13 failures=0 errors=0 skipped=0 1.196 s
+  com.zegoggles.smssync.service.SmsBackupRecordSizeTest tests=1 failures=0 errors=0 skipped=0 5.215 s
+  com.zegoggles.smssync.service.SmsBinaryColumnTest tests=17 failures=0 errors=0 skipped=0 5.532 s
+  com.zegoggles.smssync.service.SmsBinaryConverterTest tests=2 failures=0 errors=0 skipped=0 0.197 s
+  com.zegoggles.smssync.service.SmsFirstRunTest tests=13 failures=0 errors=0 skipped=0 4.854 s
+  com.zegoggles.smssync.service.SmsProviderFaultsTest tests=17 failures=0 errors=0 skipped=0 5.255 s
+  com.zegoggles.smssync.service.SmsRecordOverlapTest tests=22 failures=0 errors=0 skipped=0 9.251 s
+  com.zegoggles.smssync.service.SmsSelectionGapsTest tests=4 failures=0 errors=0 skipped=0 2.017 s
+  com.zegoggles.smssync.service.SmsShortReadTest tests=14 failures=0 errors=0 skipped=0 4.045 s
+  com.zegoggles.smssync.service.UpgradeSeedLockTest tests=1 failures=0 errors=0 skipped=0 0.636 s
+  com.zegoggles.smssync.service.WorkManagerCancelCollectorTest tests=2 failures=0 errors=0 skipped=0 0.247 s
+  com.zegoggles.smssync.service.WorkManagerSchedulerRegularBootTest tests=32 failures=0 errors=0 skipped=0 4.255 s
+  com.zegoggles.smssync.service.WorkManagerSchedulerTest tests=25 failures=0 errors=0 skipped=0 5.009 s
+  com.zegoggles.smssync.service.WorkerEngineFactoryTest tests=4 failures=0 errors=0 skipped=0 0.301 s
+  com.zegoggles.smssync.service.exception.ExceptionCoverageTest tests=3 failures=0 errors=0 skipped=0 0.2 s
+  com.zegoggles.smssync.service.state.BackupStateCoverageTest tests=19 failures=0 errors=0 skipped=0 1.216 s
+  com.zegoggles.smssync.service.state.DefaultSyncStateRepositoryTest tests=8 failures=0 errors=0 skipped=0 0.595 s
+  com.zegoggles.smssync.service.state.RestoreStateTest tests=7 failures=0 errors=0 skipped=0 0.529 s
+  com.zegoggles.smssync.service.state.StateTest tests=8 failures=0 errors=0 skipped=0 0.388 s
+  com.zegoggles.smssync.service.state.SyncEventTest tests=11 failures=0 errors=0 skipped=0 0.71 s
+  com.zegoggles.smssync.service.state.SyncStateRepositoryTest tests=8 failures=0 errors=0 skipped=0 0.325 s
+  com.zegoggles.smssync.utils.WindowInsetsUtilTest tests=3 failures=0 errors=0 skipped=0 0.382 s
+  com.zegoggles.smssync.worker.BackupTriggerWorkerTest tests=15 failures=0 errors=0 skipped=0 1.282 s
+ok  passed 2.407 s cancelledInTheSecondAttemptAfterARefusedLogin_theSecondTransportIsClosedToo
+ok  passed 0.5 s afterABackup_noConnectionOfTheRunIsLeftOpen
+ok  passed 2.358 s cancelledWhileItWaitsForTheServer_endsCancelled_andTheNextBackupIsServed
+ok  passed 0.236 s afterClose_everyLaterOperationFailsWithAMailException_alsoOnAFolderThatWasOpen
+ok  passed 0.817 s cancelledDuringAnUploadTheServerConfirmsInTime_theMessageCounts_andIsNotUploadedAgain
+ok  passed 9.23 s answerThatComesInTime_isNotCutOff_thoughTheUploadTakesLongerThanTheLimit
+ok  passed 0.214 s secondAttemptFailsWhileTheRunIsNotCancelled_keepsItsMapping_andItsTransportIsClosedOnTheRunsThread
+ok  passed 0.242 s afterARefusedBackup_noConnectionOfTheRunIsLeftOpen
+ok  passed 1.826 s serverThatNeverEndsItsAnswer_theUploadFailsAtTheLimit_andTheNextBackupTakesTheSms
+ok  passed 0.639 s closedTransport_makesNoNewConnection_andItsCallsFailAtOnce
+class HungConnectionTest time 18.496 s
+BAD Gradle ended with ['exit=1']
+RESULT run=FIXED cases=10 expected-failures=0 DOES NOT MATCH
+judge-exit=1

@@ -1,0 +1,56 @@
+FILE BackupWorker.kt lines=200 missed=7
+MISSED BackupWorker.kt | calendarSyncer.syncCalendar(result)
+MISSED BackupWorker.kt | Result.success(workDataOf(PROGRESS_KEY_BACKED_UP to 0, PROGRESS_KEY_ITEMS_TO_SYNC to 0))
+MISSED BackupWorker.kt | } catch (refreshEx: TokenRefreshException) {
+MISSED BackupWorker.kt | Result.failure(workDataOf(KEY_FAILURE_REASON to "token_refresh_failed"))
+MISSED BackupWorker.kt | Log.w(TAG, "BackupWorker: no new token obtained, giving up (currentTry=${config.currentTry})")
+MISSED BackupWorker.kt | Log.w(TAG, "BackupWorker: unexpected XOAuth2 status ${e.status}")
+MISSED BackupWorker.kt | return Result.failure(workDataOf(KEY_FAILURE_REASON to "auth_error"))
+FILE WorkerCancellation.kt lines=24 missed=2
+MISSED WorkerCancellation.kt | context.ensureActive()
+MISSED WorkerCancellation.kt | }
+FILE K9MailTransport.java lines=247 missed=42
+MISSED K9MailTransport.java | } catch (XOAuth2AuthenticationFailedException e) {
+MISSED K9MailTransport.java | throw new XOAuth2FailedException(e.getStatus(), e);
+MISSED K9MailTransport.java | List<ImapMessage> imapMessages = backupFolder.getMessagesInternal(max, flagged, since);
+MISSED K9MailTransport.java | List<MailMessageHandle> handles = new ArrayList<MailMessageHandle>(imapMessages.size());
+MISSED K9MailTransport.java | for (ImapMessage msg : imapMessages) {
+MISSED K9MailTransport.java | handles.add(new MailMessageHandle(msg.getUid(), msg));
+MISSED K9MailTransport.java | }
+MISSED K9MailTransport.java | return handles;
+MISSED K9MailTransport.java | fp.add(FetchProfile.Item.DATE);
+MISSED K9MailTransport.java | folder.folder.fetch(messages, fp, null);
+MISSED K9MailTransport.java | } catch (AuthenticationFailedException e) {
+MISSED K9MailTransport.java | throw new RequiresLoginException();
+MISSED K9MailTransport.java | }
+MISSED K9MailTransport.java | }
+MISSED K9MailTransport.java | } catch (Exception e) {
+MISSED K9MailTransport.java | Log.w(TAG, e);
+MISSED K9MailTransport.java | return uri.toString();
+MISSED K9MailTransport.java | return mTrustedSocketFactory;
+MISSED K9MailTransport.java | folder.close();        // releases the stale connection back to the pool
+MISSED K9MailTransport.java | closePooledConnections(); // drains the pool so getConnection() creates a fresh one
+MISSED K9MailTransport.java | }
+MISSED K9MailTransport.java | } catch (IllegalArgumentException e) {
+MISSED K9MailTransport.java | Log.e(TAG, "K9 error", e);
+MISSED K9MailTransport.java | throw new MessagingException(e.getMessage());
+MISSED K9MailTransport.java | return executeSimpleCommand(buildSearchQuery(type, since, flagged));
+MISSED K9MailTransport.java | final List<ImapMessage> msgs = search(searcher, null);
+MISSED K9MailTransport.java | Log.i(TAG, "Found " + msgs.size() + " msgs" +
+MISSED K9MailTransport.java | (since == null ? "" : " (since " + since + ")"));
+MISSED K9MailTransport.java | if (max > 0 && msgs.size() > max) {
+MISSED K9MailTransport.java | if (LOCAL_LOGV) Log.v(TAG, "Fetching envelopes");
+MISSED K9MailTransport.java | FetchProfile fp = new FetchProfile();
+MISSED K9MailTransport.java | fp.add(FetchProfile.Item.DATE);
+MISSED K9MailTransport.java | fetch(msgs, fp, null);
+MISSED K9MailTransport.java | if (LOCAL_LOGV) Log.v(TAG, "Sorting");
+MISSED K9MailTransport.java | sort(msgs, MessageComparator.INSTANCE);
+MISSED K9MailTransport.java | if (LOCAL_LOGV) Log.v(TAG, "Sorting done");
+MISSED K9MailTransport.java | messages = new ArrayList<ImapMessage>(max);
+MISSED K9MailTransport.java | messages.addAll(msgs.subList(0, max));
+MISSED K9MailTransport.java | } else {
+MISSED K9MailTransport.java | messages = msgs;
+MISSED K9MailTransport.java | Collections.reverse(messages);
+MISSED K9MailTransport.java | return messages;
+FILE MailTransport.java lines=1 missed=0
+FILE ScriptedImapServer.kt lines=77 missed=0

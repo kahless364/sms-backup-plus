@@ -1,0 +1,51 @@
+--- closingTransport(
+app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt:217:        return closingTransport(transport) { executeBackup(config, preferences, authPreferences, applicationContext) }
+app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt:533:                        closingTransport(newTransport) {
+app/src/main/java/com/zegoggles/smssync/service/WorkerCancellation.kt:92:internal suspend fun <T> closingTransport(transport: MailTransport, work: suspend () -> T): T {
+lines=3
+--- rethrowIfCancelled(
+app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt:161:            rethrowIfCancelled(e, TAG, "BackupWorker", logCancel = true)
+app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt:326:            rethrowIfCancelled(e, TAG, "BackupWorker.fetchAndBackupItems")
+app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt:541:                    rethrowIfCancelled(ignored, TAG, "BackupWorker.handleAuthError")   // BUG-049, as in fetchAndBackupItems
+lines=3
+--- store.abortConnections()
+app/src/main/java/com/zegoggles/smssync/mail/transport/K9MailTransport.java:286:        store.abortConnections();
+lines=1
+--- default void close()
+app/src/main/java/com/zegoggles/smssync/mail/transport/MailTransport.java:151:    default void close() {
+lines=1
+--- ANSWER_TIMEOUT = 300000
+k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapStore.java:64:    public static final int ANSWER_TIMEOUT = 300000;
+lines=1
+--- failIfAborted();
+k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapConnection.java:109:        failIfAborted();
+k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapConnection.java:125:            failIfAborted();
+lines=2
+--- connection.abort();
+k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapStore.java:393:            connection.abort();
+k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapStore.java:414:                connection.abort();
+lines=2
+--- BUG-049
+k9mail-vendored/NOTICE:27:  BUG-049  ImapStore.abortConnections, ImapConnection.abort: added, so that the app
+lines=1
+--- not touched
+not-touched-end
+--- the adapter
+9	0	app/src/main/java/com/zegoggles/smssync/mail/transport/K9MailTransport.java
+--- the thread of the close
+--- "transport-close"
+app/src/main/java/com/zegoggles/smssync/service/WorkerCancellation.kt:96:        if (cause != null) Thread({ closeUnlessTheWorkEnds(transport, workEnded) }, "transport-close").apply { isDaemon = true }.start()
+lines=1
+--- amendment A3
+--- CANCEL_GRACE_MS = 2_000L
+app/src/main/java/com/zegoggles/smssync/service/WorkerCancellation.kt:62:internal const val CANCEL_GRACE_MS = 2_000L
+lines=1
+--- workEnded.await(CANCEL_GRACE_MS
+app/src/main/java/com/zegoggles/smssync/service/WorkerCancellation.kt:109:    if (!workEnded.await(CANCEL_GRACE_MS, TimeUnit.MILLISECONDS)) closeQuietly(transport)
+lines=1
+--- public long skip(long count)
+k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapConnection.java:829:        public long skip(long count) throws IOException {
+lines=1
+--- catch (RuntimeException e)
+k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapStore.java:415:            } catch (RuntimeException e) {
+lines=1

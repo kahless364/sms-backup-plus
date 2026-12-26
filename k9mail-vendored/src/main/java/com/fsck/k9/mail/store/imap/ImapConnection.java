@@ -3,6 +3,8 @@ package com.fsck.k9.mail.store.imap;
 
 import java.io.BufferedInputStream;
 import java.io.BufferedOutputStream;
+import java.io.FilterInputStream;
+import java.io.FilterOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -68,7 +70,7 @@ class ImapConnection {
     private final int socketConnectTimeout;
     private final int socketReadTimeout;
 
-    private Socket socket;
+    private volatile Socket socket;   // BUG-049 (see NOTICE): abort() reads it from another thread
     private PeekableInputStream inputStream;
     private OutputStream outputStream;
     private ImapResponseParser responseParser;
@@ -77,6 +79,10 @@ class ImapConnection {
     private ImapSettings settings;
     private Exception stacktraceForClose;
     private boolean open = false;
+    // BUG-049 (see NOTICE): set by abort(); and the limit for the server's answer (no read begins after it)
+    private volatile boolean aborted = false;
+    private int answerTimeout = 0;
+    private long answerDeadline;
 
 
     public ImapConnection(ImapSettings settings, TrustedSocketFactory socketFactory,
@@ -98,6 +104,9 @@ class ImapConnection {
     }
 
     public void open() throws IOException, MessagingException {
+        // BUG-049 (see NOTICE): an aborted connection is never opened, and it never answers with the unchecked
+        // "open() called after close()" below: its caller gets an I/O error, however often it asks.
+        failIfAborted();
         if (open) {
             return;
         } else if (stacktraceForClose != null) {
@@ -113,6 +122,7 @@ class ImapConnection {
 
         try {
             socket = connect();
+            failIfAborted();
             configureSocket();
             setUpStreamsAndParserFromSocket();
 
@@ -234,9 +244,10 @@ class ImapConnection {
     }
 
     private void setUpStreamsAndParser(InputStream input, OutputStream output) {
-        inputStream = new PeekableInputStream(new BufferedInputStream(input, BUFFER_SIZE));
+        restartAnswerClock();
+        inputStream = new PeekableInputStream(new BufferedInputStream(new AnswerInput(input), BUFFER_SIZE));
         responseParser = new ImapResponseParser(inputStream);
-        outputStream = new BufferedOutputStream(output, BUFFER_SIZE);
+        outputStream = new BufferedOutputStream(new AnswerClock(output), BUFFER_SIZE);
     }
 
     private void readInitialResponse() throws IOException {
@@ -758,6 +769,100 @@ class ImapConnection {
         } while (!response.isContinuationRequested());
 
         return response;
+    }
+
+    /**
+     * BUG-049 (see NOTICE): closes this connection's socket, from any thread, and nothing else. A thread that
+     * waits on it in a read or a TLS handshake, or in a write on an unencrypted connection, gets an I/O error
+     * and does the rest, as after any other one. The close of an encrypted connection first writes a closing
+     * alert. While that cannot be written, this call does not return and ends nothing: while a thread is
+     * blocked in a write on the connection, or while its send buffer is full. In the second case a thread
+     * that waits in a read is not released either: its read ends by the read limit. A connect in flight is
+     * not interrupted: the connection fails as soon as it is connected.
+     */
+    void abort() {
+        aborted = true;
+        IOUtils.closeQuietly(socket);
+    }
+
+    private void failIfAborted() throws IOException {
+        if (aborted) {
+            throw new IOException("The connection was closed by the app");
+        }
+    }
+
+    /**
+     * BUG-049 (see NOTICE): how long after the last byte sent a read of the server's answer may still begin, in
+     * milliseconds; 0 or below: no limit.
+     */
+    void setAnswerTimeout(int millis) {
+        answerTimeout = millis;
+    }
+
+    private void restartAnswerClock() {
+        answerDeadline = System.nanoTime() + answerTimeout * 1000000L;
+    }
+
+    /**
+     * BUG-049 (see NOTICE): no read begins after the time for the server's answer is up. A read that has begun
+     * is not cut off.
+     */
+    private class AnswerInput extends FilterInputStream {
+        AnswerInput(InputStream in) {
+            super(in);
+        }
+
+        @Override
+        public int read() throws IOException {
+            failIfLate();
+            return in.read();
+        }
+
+        @Override
+        public int read(byte[] buffer, int offset, int length) throws IOException {
+            failIfLate();
+            return in.read(buffer, offset, length);
+        }
+
+        /** By way of the reads above: the stream's own skip would read from the socket without being asked. */
+        @Override
+        public long skip(long count) throws IOException {
+            byte[] buffer = new byte[BUFFER_SIZE];
+            long skipped = 0;
+            while (skipped < count) {
+                int read = read(buffer, 0, (int) Math.min(buffer.length, count - skipped));
+                if (read < 0) {
+                    break;
+                }
+                skipped += read;
+            }
+            return skipped;
+        }
+
+        private void failIfLate() throws IOException {
+            if (answerTimeout > 0 && System.nanoTime() - answerDeadline > 0) {
+                throw new SocketTimeoutException("No end of the server's answer within " + answerTimeout + " ms");
+            }
+        }
+    }
+
+    /** BUG-049 (see NOTICE): the time for the server's answer begins anew with everything that is sent. */
+    private class AnswerClock extends FilterOutputStream {
+        AnswerClock(OutputStream out) {
+            super(out);
+        }
+
+        @Override
+        public void write(int oneByte) throws IOException {
+            out.write(oneByte);
+            restartAnswerClock();
+        }
+
+        @Override
+        public void write(byte[] buffer, int offset, int length) throws IOException {
+            out.write(buffer, offset, length);
+            restartAnswerClock();
+        }
     }
 
     private static class ConnectableAddress implements Comparable<ConnectableAddress> {

@@ -212,7 +212,9 @@ class BackupWorker @AssistedInject constructor(
             preferences.isAppLogDebug
         )
 
-        return executeBackup(config, preferences, authPreferences, applicationContext)
+        // BUG-049: the transport is closed when the run's work has ended, and after a short grace when the run is
+        // cancelled (closingTransport says which waiting calls that ends; CNTR-MODERNIZATION-007, Rule 7).
+        return closingTransport(transport) { executeBackup(config, preferences, authPreferences, applicationContext) }
     }
 
     /**
@@ -320,6 +322,8 @@ class BackupWorker @AssistedInject constructor(
             Result.failure(workDataOf(KEY_FAILURE_REASON to "auth_failed"))
         } catch (e: MailException) {
             // U-026: MailException replaces k-9 MessagingException
+            // BUG-049: a cancelled run ends as a cancellation here too; closing its transport causes such an exception.
+            rethrowIfCancelled(e, TAG, "BackupWorker.fetchAndBackupItems")
             Log.w(TAG, "BackupWorker: MailException — retrying", e)
             retryOrGiveUp(TAG, "BackupWorker")
         } catch (e: SecurityException) {
@@ -525,12 +529,16 @@ class BackupWorker @AssistedInject constructor(
                     )
                     val retryItemsToSync = retryCursors.count()
                     if (retryItemsToSync > 0) {
-                        backupCursors(retryCursors, retryConfig, preferences, converter, calendarSyncer, retryItemsToSync)
+                        // BUG-049: the second transport is closed like the first.
+                        closingTransport(newTransport) {
+                            backupCursors(retryCursors, retryConfig, preferences, converter, calendarSyncer, retryItemsToSync)
+                        }
                     } else {
                         Result.success(workDataOf(PROGRESS_KEY_BACKED_UP to 0, PROGRESS_KEY_ITEMS_TO_SYNC to 0))
                     }
                 } catch (ignored: MailException) {
                     // U-026: MailException replaces MessagingException
+                    rethrowIfCancelled(ignored, TAG, "BackupWorker.handleAuthError")   // BUG-049, as in fetchAndBackupItems
                     Log.w(TAG, "BackupWorker: MailException during token refresh", ignored)
                     Result.failure(workDataOf(KEY_FAILURE_REASON to "auth_error_after_refresh"))
                 } catch (refreshEx: TokenRefreshException) {

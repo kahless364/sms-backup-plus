@@ -1,0 +1,66 @@
+end of the injections (session 2, after R-51-5): all nineteen
+4d61204031656062931fe2bd1529b7cf6cd1f33a
+ M app/src/main/java/com/zegoggles/smssync/mail/transport/K9MailTransport.java
+ M app/src/main/java/com/zegoggles/smssync/mail/transport/MailTransport.java
+ M app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ M app/src/main/java/com/zegoggles/smssync/service/WorkerCancellation.kt
+ M app/src/test/java/com/zegoggles/smssync/mail/transport/ScriptedImapServer.kt
+ M k9mail-vendored/NOTICE
+ M k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapConnection.java
+ M k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapStore.java
+?? app/src/test/java/com/zegoggles/smssync/mail/transport/HungConnectionTest.kt
+porcelain-end
+plan eb67d59ea38de0f9252edc54ab9aad3fc591e7ca
+tool 0c75d813132f131f8504f5d7687524193af5ea0c
+ok  30f38e37f1327385835f1805537cd2b50414e865 k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapConnection.java
+ok  d2b326c4a42e373ce93edfd77e2a0186044d07d8 k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapStore.java
+ok  84940f3873423457dea2b5a03baf210424ceae41 k9mail-vendored/NOTICE
+ok  b13fe7a7b1ef45779f4906d170fd5152ae03a941 app/src/main/java/com/zegoggles/smssync/mail/transport/K9MailTransport.java
+ok  6234feb262155bf7e2da61605609058e5457bcae app/src/main/java/com/zegoggles/smssync/mail/transport/MailTransport.java
+ok  e0f4b4fafd5f44c11405839e43571ca33f04bad2 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  0c10fc2105e1b3b431ba0b158c16c1d7ac9bf727 app/src/main/java/com/zegoggles/smssync/service/WorkerCancellation.kt
+ok  0e892529f97c43bb685e2ce7cbae4dd2377151d4 app/src/main/java/com/zegoggles/smssync/service/BackupTurn.kt
+ok  ba850354f2deb38f308c9c8d7528fef418175005 app/src/test/java/com/zegoggles/smssync/mail/transport/ScriptedImapServer.kt
+ok  f91e8969d51fa4d1fa02a4610c33a0e367aff8f9 app/src/test/java/com/zegoggles/smssync/mail/transport/HungConnectionTest.kt
+state-exit=0
+9	0	app/src/main/java/com/zegoggles/smssync/mail/transport/K9MailTransport.java
+24	0	app/src/main/java/com/zegoggles/smssync/mail/transport/MailTransport.java
+10	2	app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+61	0	app/src/main/java/com/zegoggles/smssync/service/WorkerCancellation.kt
+15	2	app/src/test/java/com/zegoggles/smssync/mail/transport/ScriptedImapServer.kt
+19	0	k9mail-vendored/NOTICE
+108	3	k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapConnection.java
+52	1	k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapStore.java
+M-1 RESULT run=M-1 cases=10 expected-failures=2 matches | BUILD FAILED in 1m 4s | exit=1 refusal=none | files=1 tests=10 failures=2 errors=0 skipped=0 | class HungConnectionTest time 36.004 s | RESTORED restore-exit=0 judge-exit=0
+M-2 RESULT run=M-2 cases=10 expected-failures=3 matches | BUILD FAILED in 53s | exit=1 refusal=none | files=1 tests=10 failures=3 errors=0 skipped=0 | class HungConnectionTest time 27.466 s | RESTORED restore-exit=0 judge-exit=0
+M-3 RESULT run=M-3 cases=10 expected-failures=1 matches | BUILD FAILED in 54s | exit=1 refusal=none | files=1 tests=10 failures=1 errors=0 skipped=0 | class HungConnectionTest time 21.942 s | RESTORED restore-exit=0 judge-exit=0
+M-4 RESULT run=M-4 cases=10 expected-failures=1 matches | BUILD FAILED in 59s | exit=1 refusal=none | files=1 tests=10 failures=1 errors=0 skipped=0 | class HungConnectionTest time 23.642 s | RESTORED restore-exit=0 judge-exit=0
+M-5 RESULT run=M-5 cases=10 expected-failures=2 matches | BUILD FAILED in 1m 16s | exit=1 refusal=none | files=1 tests=10 failures=2 errors=0 skipped=0 | class HungConnectionTest time 26.81 s | RESTORED restore-exit=0 judge-exit=0
+M-6 RESULT run=M-6 cases=10 expected-failures=5 matches | BUILD FAILED in 1m 27s | exit=1 refusal=none | files=1 tests=10 failures=5 errors=0 skipped=0 | class HungConnectionTest time 36.326 s | RESTORED restore-exit=0 judge-exit=0
+M-7 RESULT run=M-7 cases=10 expected-failures=4 matches | BUILD FAILED in 1m 6s | exit=1 refusal=none | files=1 tests=10 failures=4 errors=0 skipped=0 | class HungConnectionTest time 36.519 s | RESTORED restore-exit=0 judge-exit=0
+M-8 RESULT run=M-8 cases=10 expected-failures=2 matches | BUILD FAILED in 39s | exit=1 refusal=none | files=1 tests=10 failures=2 errors=0 skipped=0 | class HungConnectionTest time 22.174 s | RESTORED restore-exit=0 judge-exit=0
+M-9 RESULT run=M-9 cases=10 expected-failures=2 matches | BUILD FAILED in 40s | exit=1 refusal=none | files=1 tests=10 failures=2 errors=0 skipped=0 | class HungConnectionTest time 21.502 s | RESTORED restore-exit=0 judge-exit=0
+M-10 RESULT run=M-10 cases=10 expected-failures=3 matches | BUILD FAILED in 1m 7s | exit=1 refusal=none | files=1 tests=10 failures=3 errors=0 skipped=0 | class HungConnectionTest time 39.948 s | RESTORED restore-exit=0 judge-exit=0
+M-11 RESULT run=M-11 cases=10 expected-failures=1 matches | BUILD FAILED in 1m | exit=1 refusal=none | files=1 tests=10 failures=1 errors=0 skipped=0 | class HungConnectionTest time 32.533 s | RESTORED restore-exit=0 judge-exit=0
+M-12 RESULT run=M-12 cases=10 expected-failures=1 matches | BUILD FAILED in 1m 11s | exit=1 refusal=none | files=1 tests=10 failures=1 errors=0 skipped=0 | class HungConnectionTest time 23.449 s | RESTORED restore-exit=0 judge-exit=0
+M-13 RESULT run=M-13 cases=10 expected-failures=1 matches | BUILD FAILED in 1m 22s | exit=1 refusal=none | files=1 tests=10 failures=1 errors=0 skipped=0 | class HungConnectionTest time 33.699 s | RESTORED restore-exit=0 judge-exit=0
+M-14 RESULT run=M-14 cases=10 expected-failures=1 matches | BUILD FAILED in 1m 3s | exit=1 refusal=none | files=1 tests=10 failures=1 errors=0 skipped=0 | class HungConnectionTest time 22.009 s | RESTORED restore-exit=0 judge-exit=0
+M-15 RESULT run=M-15 cases=10 expected-failures=2 matches | BUILD FAILED in 47s | exit=1 refusal=none | files=1 tests=10 failures=2 errors=0 skipped=0 | class HungConnectionTest time 21.973 s | RESTORED restore-exit=0 judge-exit=0
+M-16 RESULT run=M-16 cases=10 expected-failures=1 matches | BUILD FAILED in 54s | exit=1 refusal=none | files=1 tests=10 failures=1 errors=0 skipped=0 | class HungConnectionTest time 23.859 s | RESTORED restore-exit=0 judge-exit=0
+R-86-6 RESULT run=R-86-6 cases=40 expected-failures=6 matches | BUILD FAILED in 1m 16s | exit=1 refusal=none | files=2 tests=40 failures=6 errors=0 skipped=0 | class BackupsWaitTest time 47.149 s; class HungConnectionTest time 50.38 s | RESTORED restore-exit=0 judge-exit=0
+R-86-13 RESULT run=R-86-13 cases=40 expected-failures=4 matches | BUILD FAILED in 1m 29s | exit=1 refusal=none | files=2 tests=40 failures=4 errors=0 skipped=0 | class BackupsWaitTest time 42.788 s; class HungConnectionTest time 59.37 s | RESTORED restore-exit=0 judge-exit=0
+R-51-5 RESULT run=R-51-5 cases=25 expected-failures=7 matches | BUILD FAILED in 55s | exit=1 refusal=none | files=2 tests=25 failures=7 errors=0 skipped=0 | class RefusedAppendTest time 5.871 s; class HungConnectionTest time 23.669 s | RESTORED restore-exit=0 judge-exit=0
+count: applied 19 restored 19 judged-matches 19 not-matching 0
+injected blobs seen (one line each in its evidence file):
+  M-14 005150228f59b3255bb7338392a7030944e070bf lines=1
+  M-15 4b07c75d5e7b9ba6843b7e5a17053cff8a6fed62 lines=1
+  M-16 382802c26dbacf3d6ba9adef34f5b9197e8611fa lines=1
+  R-86-6 ab5bc6de20824dd15f08524a46e7dad5991c664b lines=1
+  R-86-13 b0bf5d9e5952312ba8db28c0488a2d7cc11470cf lines=1
+  R-51-5 c09049c07ca5cd3b047c40f5c07987fc59394408 lines=1
+the tree after each restore of session 2 (state-exit lines): M-14:state-exit=0 M-15:state-exit=0 M-16:state-exit=0 R-86-6:state-exit=0 R-86-13:state-exit=0 R-51-5:state-exit=0 
+staged: 0
+Picked up JAVA_TOOL_OPTIONS:  -Djava.nio.channels.spi.SelectorProvider=sun.nio.ch.WindowsSelectorProvider -Djdk.net.unixdomain.tmpdir=/nonexistent
+No Gradle daemons are running.
+
+Only Daemons for the current Gradle version are displayed. For more on this, please refer to https://docs.gradle.org/9.9.2/userguide/gradle_daemon.html#sec:status in the Gradle documentation.

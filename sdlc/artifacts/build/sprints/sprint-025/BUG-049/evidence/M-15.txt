@@ -1,0 +1,103 @@
+ok  30f38e37f1327385835f1805537cd2b50414e865 k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapConnection.java
+ok  d2b326c4a42e373ce93edfd77e2a0186044d07d8 k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapStore.java
+ok  84940f3873423457dea2b5a03baf210424ceae41 k9mail-vendored/NOTICE
+ok  b13fe7a7b1ef45779f4906d170fd5152ae03a941 app/src/main/java/com/zegoggles/smssync/mail/transport/K9MailTransport.java
+ok  6234feb262155bf7e2da61605609058e5457bcae app/src/main/java/com/zegoggles/smssync/mail/transport/MailTransport.java
+ok  e0f4b4fafd5f44c11405839e43571ca33f04bad2 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  0c10fc2105e1b3b431ba0b158c16c1d7ac9bf727 app/src/main/java/com/zegoggles/smssync/service/WorkerCancellation.kt
+ok  0e892529f97c43bb685e2ce7cbae4dd2377151d4 app/src/main/java/com/zegoggles/smssync/service/BackupTurn.kt
+ok  ba850354f2deb38f308c9c8d7528fef418175005 app/src/test/java/com/zegoggles/smssync/mail/transport/ScriptedImapServer.kt
+ok  f91e8969d51fa4d1fa02a4610c33a0e367aff8f9 app/src/test/java/com/zegoggles/smssync/mail/transport/HungConnectionTest.kt
+ok  30f38e37f1327385835f1805537cd2b50414e865 fixed-ImapConnection.java
+ok  d2b326c4a42e373ce93edfd77e2a0186044d07d8 fixed-ImapStore.java
+ok  84940f3873423457dea2b5a03baf210424ceae41 fixed-NOTICE
+ok  b13fe7a7b1ef45779f4906d170fd5152ae03a941 fixed-K9MailTransport.java
+ok  6234feb262155bf7e2da61605609058e5457bcae fixed-MailTransport.java
+ok  e0f4b4fafd5f44c11405839e43571ca33f04bad2 fixed-BackupWorker.kt
+ok  0c10fc2105e1b3b431ba0b158c16c1d7ac9bf727 fixed-WorkerCancellation.kt
+ok  0e892529f97c43bb685e2ce7cbae4dd2377151d4 fixed-BackupTurn.kt
+ok  ba850354f2deb38f308c9c8d7528fef418175005 fixed-ScriptedImapServer.kt
+ok  4b07c75d5e7b9ba6843b7e5a17053cff8a6fed62 k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapConnection.java
+ok  d2b326c4a42e373ce93edfd77e2a0186044d07d8 k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapStore.java
+ok  84940f3873423457dea2b5a03baf210424ceae41 k9mail-vendored/NOTICE
+ok  b13fe7a7b1ef45779f4906d170fd5152ae03a941 app/src/main/java/com/zegoggles/smssync/mail/transport/K9MailTransport.java
+ok  6234feb262155bf7e2da61605609058e5457bcae app/src/main/java/com/zegoggles/smssync/mail/transport/MailTransport.java
+ok  e0f4b4fafd5f44c11405839e43571ca33f04bad2 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  0c10fc2105e1b3b431ba0b158c16c1d7ac9bf727 app/src/main/java/com/zegoggles/smssync/service/WorkerCancellation.kt
+ok  0e892529f97c43bb685e2ce7cbae4dd2377151d4 app/src/main/java/com/zegoggles/smssync/service/BackupTurn.kt
+ok  ba850354f2deb38f308c9c8d7528fef418175005 app/src/test/java/com/zegoggles/smssync/mail/transport/ScriptedImapServer.kt
+ok  f91e8969d51fa4d1fa02a4610c33a0e367aff8f9 app/src/test/java/com/zegoggles/smssync/mail/transport/HungConnectionTest.kt
+APPLIED M-15
+ok  30f38e37f1327385835f1805537cd2b50414e865 fixed-ImapConnection.java
+ok  d2b326c4a42e373ce93edfd77e2a0186044d07d8 fixed-ImapStore.java
+ok  84940f3873423457dea2b5a03baf210424ceae41 fixed-NOTICE
+ok  b13fe7a7b1ef45779f4906d170fd5152ae03a941 fixed-K9MailTransport.java
+ok  6234feb262155bf7e2da61605609058e5457bcae fixed-MailTransport.java
+ok  e0f4b4fafd5f44c11405839e43571ca33f04bad2 fixed-BackupWorker.kt
+ok  0c10fc2105e1b3b431ba0b158c16c1d7ac9bf727 fixed-WorkerCancellation.kt
+ok  0e892529f97c43bb685e2ce7cbae4dd2377151d4 fixed-BackupTurn.kt
+ok  ba850354f2deb38f308c9c8d7528fef418175005 fixed-ScriptedImapServer.kt
+ok  30f38e37f1327385835f1805537cd2b50414e865 k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapConnection.java
+ok  d2b326c4a42e373ce93edfd77e2a0186044d07d8 k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapStore.java
+ok  84940f3873423457dea2b5a03baf210424ceae41 k9mail-vendored/NOTICE
+ok  b13fe7a7b1ef45779f4906d170fd5152ae03a941 app/src/main/java/com/zegoggles/smssync/mail/transport/K9MailTransport.java
+ok  6234feb262155bf7e2da61605609058e5457bcae app/src/main/java/com/zegoggles/smssync/mail/transport/MailTransport.java
+ok  e0f4b4fafd5f44c11405839e43571ca33f04bad2 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  0c10fc2105e1b3b431ba0b158c16c1d7ac9bf727 app/src/main/java/com/zegoggles/smssync/service/WorkerCancellation.kt
+ok  0e892529f97c43bb685e2ce7cbae4dd2377151d4 app/src/main/java/com/zegoggles/smssync/service/BackupTurn.kt
+ok  ba850354f2deb38f308c9c8d7528fef418175005 app/src/test/java/com/zegoggles/smssync/mail/transport/ScriptedImapServer.kt
+ok  f91e8969d51fa4d1fa02a4610c33a0e367aff8f9 app/src/test/java/com/zegoggles/smssync/mail/transport/HungConnectionTest.kt
+RESTORED
+restore-exit=0
+the tree after the restore:
+ok  30f38e37f1327385835f1805537cd2b50414e865 k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapConnection.java
+ok  d2b326c4a42e373ce93edfd77e2a0186044d07d8 k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapStore.java
+ok  84940f3873423457dea2b5a03baf210424ceae41 k9mail-vendored/NOTICE
+ok  b13fe7a7b1ef45779f4906d170fd5152ae03a941 app/src/main/java/com/zegoggles/smssync/mail/transport/K9MailTransport.java
+ok  6234feb262155bf7e2da61605609058e5457bcae app/src/main/java/com/zegoggles/smssync/mail/transport/MailTransport.java
+ok  e0f4b4fafd5f44c11405839e43571ca33f04bad2 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  0c10fc2105e1b3b431ba0b158c16c1d7ac9bf727 app/src/main/java/com/zegoggles/smssync/service/WorkerCancellation.kt
+ok  0e892529f97c43bb685e2ce7cbae4dd2377151d4 app/src/main/java/com/zegoggles/smssync/service/BackupTurn.kt
+ok  ba850354f2deb38f308c9c8d7528fef418175005 app/src/test/java/com/zegoggles/smssync/mail/transport/ScriptedImapServer.kt
+ok  f91e8969d51fa4d1fa02a4610c33a0e367aff8f9 app/src/test/java/com/zegoggles/smssync/mail/transport/HungConnectionTest.kt
+state-exit=0
+ M app/src/main/java/com/zegoggles/smssync/mail/transport/K9MailTransport.java
+ M app/src/main/java/com/zegoggles/smssync/mail/transport/MailTransport.java
+ M app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ M app/src/main/java/com/zegoggles/smssync/service/WorkerCancellation.kt
+ M app/src/test/java/com/zegoggles/smssync/mail/transport/ScriptedImapServer.kt
+ M k9mail-vendored/NOTICE
+ M k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapConnection.java
+ M k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapStore.java
+?? app/src/test/java/com/zegoggles/smssync/mail/transport/HungConnectionTest.kt
+porcelain-end
+BUILD FAILED in 47s
+exit=1
+refusal=none
+files=1 tests=10 failures=2 errors=0 skipped=0
+  com.zegoggles.smssync.mail.transport.HungConnectionTest tests=10 failures=2 errors=0 skipped=0 21.973 s
+ok  passed 6.415 s cancelledInTheSecondAttemptAfterARefusedLogin_theSecondTransportIsClosedToo
+ok  passed 0.428 s afterABackup_noConnectionOfTheRunIsLeftOpen
+ok  passed 2.204 s cancelledWhileItWaitsForTheServer_endsCancelled_andTheNextBackupIsServed
+ok  failed 0.153 s afterClose_everyLaterOperationFailsWithAMailException_alsoOnAFolderThatWasOpen
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: the second upload after close()
+      expected: MailException: The connection was closed by the app
+      but was : IllegalStateException: open() called after close(). Check wrapped exception to see where close() was called.
+      the second upload after close()
+      expected: MailException: The connection was closed by the app
+      but was : IllegalStateException: open() called after close(). Check wrapped exception to see where close() was called.
+ok  passed 0.653 s cancelledDuringAnUploadTheServerConfirmsInTime_theMessageCounts_andIsNotUploadedAgain
+ok  passed 9.1 s answerThatComesInTime_isNotCutOff_thoughTheUploadTakesLongerThanTheLimit
+ok  passed 0.088 s secondAttemptFailsWhileTheRunIsNotCancelled_keepsItsMapping_andItsTransportIsClosedOnTheRunsThread
+ok  passed 0.093 s afterARefusedBackup_noConnectionOfTheRunIsLeftOpen
+ok  passed 1.646 s serverThatNeverEndsItsAnswer_theUploadFailsAtTheLimit_andTheNextBackupTakesTheSms
+ok  failed 0.57 s closedTransport_makesNoNewConnection_andItsCallsFailAtOnce
+      com.google.common.truth.Platform$ComparisonFailureWithFacts: connections the server has accepted since the close
+      expected: 0 new
+      but was : 1 new
+      connections the server has accepted since the close
+      expected: 0 new
+      but was : 1 new
+class HungConnectionTest time 21.973 s
+RESULT run=M-15 cases=10 expected-failures=2 matches
+judge-exit=0

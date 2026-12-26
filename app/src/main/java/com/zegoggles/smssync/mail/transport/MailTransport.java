@@ -128,6 +128,30 @@ public interface MailTransport {
     void closeFolders();
 
     /**
+     * Ends this transport's use of the network (BUG-049; CNTR-MODERNIZATION-007, Rule 7). May be called from
+     * any thread and more than once, and does <strong>not</strong> throw. Every connection the transport has
+     * made is closed, pooled or in use, and none is opened afterwards: every later operation that needs the
+     * server fails, with a {@link MailException} or, for {@link #importMessageBody}, with its report of a
+     * failure. {@link #closeFolders()} may still be called.
+     *
+     * <p>A call of another thread that waits in a read or in a TLS handshake on one of these connections, or
+     * in a write on an unencrypted one, ends in the same way. <strong>The close of an encrypted connection
+     * first writes a closing alert. While that cannot be written, this call does not return and ends nothing
+     * on that connection:</strong> while a thread is blocked in a write on it, or while its send buffer is
+     * full; a read that waits behind a full send buffer then ends by its own limit of 120 s (Rule 7, known
+     * gap 1). A connect in flight, a host-name lookup and the adapter's pause after it has created a folder
+     * end by themselves first (known gaps 2 to 4). A caller that must not wait calls this from a thread of
+     * its own.
+     *
+     * <p>The worker closes each transport a backup run has used: when the run's work has ended, and when the
+     * run is cancelled, after a grace of 2 s in which the work may end by itself. A restore does not close
+     * its transport. The default does nothing: for an implementation that makes no connection. One that makes
+     * connections must override it.
+     */
+    default void close() {
+    }
+
+    /**
      * Fetches the full body for the given message handle and converts it to a
      * {@link MessageImportResult} using the supplied {@link MessageConverter}.
      *
