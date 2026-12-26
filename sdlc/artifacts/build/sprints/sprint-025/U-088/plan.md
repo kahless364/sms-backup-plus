@@ -5,15 +5,15 @@ gate_id: "planning"
 checkpoint: "planning"
 verdict: "PASS"
 agent: "Solution Architect"
-timestamp: "2026-12-26T12:30:00Z"
+timestamp: "2026-12-26T11:16:09Z"
 iteration: 1
-amendment: "A1"   # after the plan gates' first round; ruling 224: words, code comments, step commands, three injections, one assertion
+amendment: "A2"   # after the build's stop at injection M-14 (run 19, row D4); ruling 226: M-14's expected set and the tool's judge; no test, wait, code or pristine copy changes. A1: ruling 224
 base_commit: "44c94c51"   # CR-025 implemented (documents only); the code is as at 0846512f
 contracts_verified:
   - CNTR-MODERNIZATION-007   # v5 (CR-025): held against the planned code sentence by sentence by the contract verification; for A1 read in the sentences that gate cites
   - CNTR-MODERNIZATION-004   # v8 (CR-025): the same
   - CNTR-MODERNIZATION-006   # v1, amended in place by CR-025: the same
-risks_identified: 13
+risks_identified: 15
 ---
 
 # Implementation Plan: U-088 — A Message the Mail Server Refuses Holds Back Only Its Own Kind, and the Screen Gives the Server's Reason
@@ -24,8 +24,8 @@ risks_identified: 13
 **The new subtype.** The vendored `NegativeImapResponseException` becomes public and gets a nested `RefusedAppend`, thrown at the one place where a final reply to `APPEND` is not `OK`. The adapter catches it at one place, in `appendMessages`, and throws `MessageRefusedException` (a `MailException`) with the reply's free text, put through one filter. A refused search, `SELECT` or login cannot have the type.
 **The screen.** A failed `MANUAL` backup whose result names `message_refused` gives the error state an app-owned `RefusedBackupException`; the status row shows "Error" and `The mail server refused a message (SMS). The server says: “Mailbox is full”. The next backup tries it again.`, or `… and gave no reason. …`. Two new English strings; no existing string changes. The worker's general failure reason is never shown.
 **BUG-057's first criterion** is a part of its own (ruling 221): two lines in the loop, one test, one injection, two edits of existing tests, two runs of BUG-049's injections. `PART_B57 = False` in the tool and the deletion of the rows marked **B57** take it out.
-**The tests:** 47 new ones for the story in four classes (1116 becomes **1163**): 31 fail first, 16 are guards; one more for BUG-057's part (**1164**). 36 injections for the story (33 before Amendment A1), one for the part, 7 of earlier items run again; every new test fails under at least one. **50 Gradle runs in three developer sessions** (17, 17 and 16); 45 without the part.
-**What was done for this plan** (section 13): every edit of this plan was applied to a clone of the repository by the plan's own tool, and the blobs in the tool are those of that clone. The changed and new main files and all new and changed test files were **compiled** there, with the Kotlin compiler 2.4.21 and the JDK 25 against the class files of the last build; each of the 44 injections was applied, and each injected file compiled (for Amendment A1 all of it again, in a fresh clone of `44c94c51`). The filter and the library's parser were **run** on 20 replies. The size of the failure's data was **run** with WorkManager's own `Data` class. **No test of the app was run:** every "fails first" and every expected failing set is derived by reading, and is named so.
+**The tests:** 47 new ones for the story in four classes (1116 becomes **1163**): 31 fail first, 16 are guards; one more for BUG-057's part (**1164**). 36 injections for the story (33 before Amendment A1), one for the part, 7 of earlier items run again; every new test fails under at least one. **51 Gradle runs in three developer sessions** (17; 18, with M-14 twice and the stop of Amendment A2 between; 16); 46 without the part.
+**What was done for this plan** (section 13): every edit of this plan was applied to a clone of the repository by the plan's own tool, and the blobs in the tool are those of that clone. The changed and new main files and all new and changed test files were **compiled** there, with the Kotlin compiler 2.4.21 and the JDK 25 against the class files of the last build; each of the 44 injections was applied, and each injected file compiled (for Amendment A1 all of it again, in a fresh clone of `44c94c51`). The filter and the library's parser were **run** on 20 replies. The size of the failure's data was **run** with WorkManager's own `Data` class. **No test of the app was run for the plan:** every "fails first" and every expected failing set is derived by reading, and is named so. **Since then the build has run** (the developer's log; Amendment A2): runs 1 to 18 as planned, and run 19, M-14, whose set was wrong.
 
 Short names: `IMAP/` = `k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/`; `Folder`, `Neg`, `Parser` = `IMAP/ImapFolder.java`, `IMAP/NegativeImapResponseException.java`, `IMAP/ImapResponseParser.java`; `Adapter`, `Port`, `Refused` = `K9MailTransport.java`, `MailTransport.java`, `MessageRefusedException.java` in `app/src/main/java/com/zegoggles/smssync/mail/transport/`; `BW`, `WC`, `Retry`, `Cursors` = `BackupWorker.kt`, `WorkerCancellation.kt`, `WorkerRetry.kt`, `BackupCursors.java` in `app/src/main/java/com/zegoggles/smssync/service/`; `Marks` = `preferences/DataTypePreferences.java`; `VM`, `Row` = `activity/MainViewModel.kt`, `activity/StatusPreference.java`; `Server` = `app/src/test/java/com/zegoggles/smssync/mail/transport/ScriptedImapServer.kt`. Line numbers of code are those of `0846512f`, which is the code of HEAD `44c94c51`. "Kind" = a `DataType`. Every statement about the code says how it is known: **read**, **traced** (followed call by call), **compiled**, **run** (in the scratch folder, outside the app), or **derived** (reasoned, not run).
 
@@ -79,6 +79,61 @@ After the plan gates' first round on blob `f29fe1f8` (plan review FAIL, contract
 
 **What moved.** The blobs of every state from `tests` on, of F-1, F-4, F-5, F-6 and F-7, of the injected states and of the tool (section 5; all from the clone, for both states of the part). **What did not:** the design; every result of sections 3.1 to 3.7; the 48 tests' names and count (10, 12, 20, 5, 1); the 39 red and 3 red results; the expected sets of the 41 earlier injections, but for two fragments (`30000 ms`; `MailException: <none>`); the four numstat pairs and the fifteen searches that CR-025's close-out fixes (counted again on the clone: section 13).
 
+## Amendment A2 (2026-12-26)
+
+**What stopped.** The build ran session 1 as planned (runs 1 to 17: the gate, the red run with 39 of 72, the fix, the part's red run, the complete change with 1164 tests, M-1 to M-12, each matching). In session 2 the check and M-13 (run 18) were as planned. **M-14 (run 19) did not match:** `RESULT run=M-14 cases=62 expected-failures=1 DOES NOT MATCH` (`evidence/M-14.txt`). A_SAME failed with the planned text. Beside it X5 (`RefusalTextTest.userName_isReplacedInAnyCase_beforeTheTextIsCut`) failed at its second asserting line: `MailException: <none>` where the refusal's type was expected. The other 60 passed. The fault was restored, the tree is at the state `final`, the session stopped by row D4. **Ruling 226: the expected set was wrong, not the code and not a test.** HEAD is `9129eeda`, the build's `START`. Line numbers that this amendment names are those of the working tree at `final`.
+
+**What was wrong, and why the reading missed it.**
+
+1. **The sentence was untrue.** Risk R4 said: "The other tests open new connections (traced, not run)". The planner had followed A_SAME and the worker tests, where each backup has a transport of its own, and wrote the sentence for all. X2, X3 and X5 upload two to four times through one transport and one folder.
+2. **The reading stopped at the server.** It said what the scripted server does with the text (it reads the lines as commands; a line without a blank ends the connection's thread) and did not follow the library on the other end of the same socket. Read now: the library writes a message's text in **four writes** (the header lines, the empty line, the body, the line end; section 6). The server's thread ends at the second and closes the socket. A write that comes after that can fail, and the upload then ends as an I/O error: a plain `MailException`, not the refusal. **So the fault can change every upload that a tagged reply other than `OK` refuses, the first one of a test too, and not only an upload that follows.**
+3. **"Traced, not run" named no evidence for a behaviour of two threads.** A trace follows one order of events. Which thread is first here is not fixed.
+
+**What the first run shows** (read for A2 in the run's result files, which still lie in the build folder; they are no repository files and the next Gradle run removes them; the developer's log has the same three counts):
+
+- The error streams hold the server's exception at `ScriptedImapServer.kt:101` 11 times for X, 6 times for A and 10 times for K; none for W and S. The uploads that a tagged reply other than `OK` refuses, counted in the tests: 12 in X, 10 in A, 10 in K. **So once in X and four times in A the server's thread had not come to the text's empty line when the test's end closed its socket:** the server's thread is often behind the test's thread.
+- In K the two numbers are equal, and K has accepted uploads of SMS, MMS and calls beside the refused ones: an accepted upload ends no thread.
+- X's 11 exceptions stand on the connections 1, 1, 1, 1, 1, 2, 1, 2, 3, 1, 2, in the order they were written. If that is the order of the tests (as the result file lists them), X5 has the last two: its second upload had a connection of its own, and the library had read the refusal on it and was writing the text when the upload failed. That fits an I/O error in that write (point 2). **It is a reading of the stream's order, no proof:** the result file holds no stack of the `MailException`, and the library's log line for an I/O error is not in the output.
+
+**Probe 3** (run for A2: plain sockets on the loopback address of this machine, JDK 25; no class of the app or of the library). A client writes the six header lines, the empty line, `text` and the line end in four writes; a server reads lines, answers each line that has a blank, and closes the socket at the first line without one; when the server's thread has ended, the client sends one more command and reads.
+
+| Pause before the third and the fourth write | Rounds | The fourth write failed | The command after it |
+|---------------------------------------------|--------|-------------------------|----------------------|
+| none; the server reads through a buffer, as the scripted server does | 300 | 5 | an I/O error in all 300 (in 220 at its write, in 80 at its read; no line was read) |
+| 200 µs | 300 | 295 | an I/O error in all 300 |
+| 2 ms; 50 ms | 300; 40 | 300; 40 | an I/O error in all |
+| none; the server reads byte by byte | 300 | 0 | an I/O error in all 300 |
+
+A write after the server's close can fail on this machine, and how often depends on timing alone. A command that follows on the same connection always met an I/O error there; the library answers that by closing the connection and opening another (`Folder:130-139`, read).
+
+**What changed.**
+
+| What | Where |
+|------|-------|
+| **M-14's set:** one test must fail with the planned text (A_SAME); **23 tests may fail or pass**, each named with its reason; 38 must pass. What a test of the 23 does under this fault is **not determined**, and the plan does not predict it | 6, "M-14 under Amendment A2" |
+| **The tool's judge** has a may-fail set for a run (`MAY`): a test in it may fail or pass; a failure outside both sets, or a required test that passes or fails with another text, is `DOES NOT MATCH`. The result line of such a run ends `may-fail=23 of-them-failed=n`. For such a run the judge also counts the server's exception in each class's error stream. S3 under M-12 keeps its form (it must fail, with any text): that form does not fit a test that may pass | T-1; 6 |
+| **The 30 runs not yet run** (M-15 to M-36, MB-1, the seven runs again) were read again for the same mechanism and for sets that rest on timing or on a sentence without evidence. **No set changes.** One required failure rests on a race with about 0.48 s of room (R-49-14) and stays required; one sequence on the wire is read and was never run (M-27, K8c) | 6, "The runs not yet run, read again" |
+| **M-14 is run again under a name of its own,** `inj M-14 M-14-a2`; the first run's files stay. Before it the session takes the tool out of this plan again, in place of the old file, and checks it. Session 2 goes on with the runs 20 to 35, session 3 has the runs 36 to 51 | 7 |
+| Rows D1, D4 and D12; risk R4 corrected, R14 and R15 new; "Not verified" 1 corrected, 13 new; the files `S2b-check.txt` and `M-14-a2.txt`; the log's words for AC-8 | 9; 12; 13; 8 |
+
+**What did not change:** no test, no wait, no limit, no line of code, no pristine copy, no blob of a state or of an injected file, no expected set but M-14's, no criterion of CR-025's close-out. The tool differs from A1's in the judge, the new table `MAY`, one name and one line of its head (40 lines more, 8 fewer); its blob is `4b7d489be9cc7253c5c8af7facc7c0f2c3388517` (A1: `36f0258c0b27e45da08403633f5e752358f13ea2`).
+
+**The sets of M-1 to M-13 stand as run.** None of them rests on this mechanism: of the faults that were run, only M-5 edits a file of the library, and it changes which exception the parser throws, not what the library writes. Without M-14 the library writes a message's text only after a go-ahead, and the scripted server reads that text by its length, not line by line (`Server:140-141`, read). **Not seen:** the result files of those runs are overwritten, and the evidence files hold no error stream; that no server thread ended with the exception in them is read, and it agrees with K's count in run 19.
+
+**What was run for A2** (scratch folder outside the repository; no Gradle, no test of the app; the repository was only read):
+
+| | What | Result |
+|---|------|--------|
+| Probe 3 | above | the table above |
+| The new tool on the repository's working tree, read-only, from a scratch copy | `u state final` | 24 lines `ok`, exit 0: the tree is at `final`, and the new tool states the same blobs as A1's |
+| The new judge on the first run's result files (in the build folder), with a stand-in for Gradle's log (one line `exit=1`) | `u judge M-14 …` | `RESULT run=M-14 cases=62 expected-failures=1 may-fail=23 of-them-failed=1 matches`; `ok  failed` A_SAME; `may failed` X5; 22 lines `may passed`, 38 `ok  passed`; the five counts 6, 11, 10, 0, 0 |
+| The session's commands with a stand-in for `./gradlew`, in a scratch clone at `final` with the tool of A1 and then the tool of this plan's text | the first run as it was (`inj M-14`), the tool's replacement, the check `S2b-check`, `inj M-14 M-14-a2` | With the plan and the tool of A1, the stand-in's run gave `RESULT run=M-14 cases=62 expected-failures=1 DOES NOT MATCH` with `BAD failed` for X5 and `judge-exit=1`, as run 19 did. After the tool's replacement from this plan's text: `written`, this plan's tool blob, 24 lines `ok`, `state-exit=0`, the 24 status lines, and, at a HEAD that is `START`, `ancestor-exit=0` and nothing before `changed-since-start`; M-14's line there was that of the first run. `inj M-14 M-14-a2`: `APPLIED M-14`, `RESTORED`, `restore-exit=0`, `RESULT run=M-14 cases=62 expected-failures=1 may-fail=23 of-them-failed=1 matches`, `judge-exit=0`, 23 lines `may`, 38 `ok  passed`, no `BAD`. It wrote `M-14-a2.txt` and the four files `M-14-a2…` of the work folder; **the five files of the first run had the same blobs before and after.** Session 3's loop then gave M-14 the line of `M-14-a2.txt`. The stand-in puts run 19's result files in place and ends with 1: these are run 19's results judged twice, not a second run of the tests |
+| The tool from this plan's text in a fresh clone of `44c94c51` | all steps, both states of `PART_B57`, the 44 faults applied and restored | every blob as stated, and each equal to A1's |
+| The tool's two versions compared | `git diff --no-index` | the judge, `MAY`, `SIGN`, `A_SEVERAL`, one line of the head; no blob line |
+| The plan's shell blocks | `bash -n` | no syntax error |
+
+**Read for A2, and not read:** section 13, item 13.
+
 ## 1. Start Conditions, and the Ledger of the Story's Criteria
 
 Each condition has a stop rule: if it does not hold, the developer stops and reports, and changes nothing.
@@ -124,7 +179,7 @@ Each condition has a stop rule: if it does not hold, the developer stops and rep
 | AC-5 | Built. X1 to X10; the table of AC-5 **run** on the parser and the filter (probe 1) | 3.4; 13 |
 | AC-6 | Built. W17; 698 bytes at the most, **run** (probe 2) | 3.5 |
 | AC-7 (a) to (e) | Built. S1 to S5; (e): two English strings, no other language file changes | 3.6 |
-| AC-8 | Built: the three edits of `RefusedAppendTest.kt` (R-2 to R-4); the new assertion fails under M-14 (**derived**) | 6 |
+| AC-8 | Built: the three edits of `RefusedAppendTest.kt` (R-2 to R-4); the new assertion fails under M-14 (**read** again for A2, and **seen** in the build's run 19) | 6 |
 | AC-9 | 36 injections (the story's 32 and M-33 to M-36). Every new test fails under at least one (A1: M-34 for W14, M-35 for X10) | 6 |
 | AC-10 | Six places in two files, each named; the sixth by ruling 222 (1). BUG-057's part: four places in two files | 6 |
 | AC-11 | The diff lists files of "Affected Code" only (ruling 222 (2) and (3) on the two that change in another way than the story thought); new preference keys: three; the count 1116 → 1163 (1164) | 7, 8 |
@@ -667,7 +722,7 @@ The two lines stand inside the `try` of the upload, before the call of `appendBa
 | The complete change | the tool's state `final` | the state `fixed` |
 | `BW` | blob `7837821def851295e4c10972c40d89da44d0256f` | blob `2eb65ab59842b0bb296f9f491a7f3e812a9e573d` |
 | Injections | MB-1; R-49-14 and R-49-16 (BUG-057's AC-6) | they go; all others stay, and the tool has their blobs for both states |
-| Runs | 50 | 45 |
+| Runs | 51 (M-14 twice: Amendment A2) | 46 |
 | Tests | 1164 | 1163 |
 | Change record | CR-025 was applied with the part (ruling 223 (6)): its edits Q-1 to Q-8 stand in the two contracts, which say "it is part of v8 (BUG-057, AC-1; not in the code until story U-088 is done with that part)" | **An amendment of this plan is not enough:** a correction record takes CR-025's eight Q texts out of CNTR-MODERNIZATION-004 and -007, and the record's close runs with `PART_B57 = False` (its close-out edits Y-1 to Y-9 go) |
 | The steps | I3 and I4 as written | I3 and I4 go; the whole suite of I2 is then the one before the injections |
@@ -2326,7 +2381,7 @@ class CancelBeforeUploadTest {
 
 #### T-1 `sdlc/artifacts/build/sprints/sprint-025/U-088/evidence/tools/u088.py`
 
-Blob `36f0258c0b27e45da08403633f5e752358f13ea2`. Step I0 writes it from this section.
+Blob `4b7d489be9cc7253c5c8af7facc7c0f2c3388517`. Step I0 writes it from this section; since Amendment A2 the second part of session 2 writes it again, in place of the file of A1 (blob `36f0258c0b27e45da08403633f5e752358f13ea2`).
 
 ```python
 """U-088: the tests, the version that does nothing, the fix, BUG-057's part, the injections and the verdict on a run.
@@ -2341,7 +2396,7 @@ From the repository root:
   python -B -I -X utf8 u088.py inject <WORK> <id>   one fault, only on the complete change
   python -B -I -X utf8 u088.py restore <WORK>       the pristine copies back
   python -B -I -X utf8 u088.py classes <run>        the --tests arguments of a run
-  python -B -I -X utf8 u088.py judge <run> <test-results-dir> <Gradle's log>
+  python -B -I -X utf8 u088.py judge <run> <test-results-dir> <Gradle's log>   a test of the run's may-fail set (MAY) may fail or pass
   python -B -I -X utf8 u088.py totals <test-results-dir>   the sums and one line for each class
   python -B -I -X utf8 u088.py cover <jacoco.xml>   the LINE counters of the packages, and the missed lines of the changed files with their text
   python -B -I -X utf8 u088.py newmissed <cover of I0> <cover of the end>
@@ -3293,6 +3348,7 @@ LATE, ORDER = PKG + 'service.LateVisibleSmsBackupTest', PKG + 'service.LateVisib
 A_NO, A_BAD, A_NOGO = 'noAfterTheText_isAFailedUpload', 'badAfterTheText_isAFailedUpload', 'noInsteadOfTheGoAhead_isAFailedUpload'
 A_LOGIN, A_TAG = 'refusalThatNamesALogin_isStillAMailException', 'refusalUnderAnotherTag_isAFailedUpload'
 A_SAME = 'afterARefusal_theNextUploadUsesTheSameConnection'
+A_SEVERAL = 'severalMessagesInOneCall_theSecondRefused_theCallFails'
 A_SMS, A_THREE = 'refusedSms_leavesNoTrace_andTheNextBackupTakesIt', 'secondOfThreeSmsRefused_theFirstCounts_theOthersWaitForTheNextBackup'
 A_SEARCH, A_MALFORMED = 'searchRefusedAfterTheOk_theUploadFails_andIsRepeated', 'malformedReply_failsTheBackupAtOnce_andLeavesNoTrace'
 X1, X2, X3 = 'refusedAppend_isAMessageRefusedException_withTheServersWords', 'replyWithoutWords_hasNoText', 'controlCharactersAndLineBreaks_becomeOneSpace'
@@ -3477,6 +3533,24 @@ WANT = {
     'R-49-14': {HUNG: {H_IN_TIME: ('what the backup left that was cancelled during its upload', 'watermark none; 0 recorded')}},
     'R-49-16': {HUNG: {H_IN_TIME: ('closes after a work that ended inside the grace', '1 by the closing thread')}},
 }
+# ---- Amendment A2 (ruling 226): the tests whose result in a run is not determined; each may fail or pass ---------
+# Under M-14 the library writes a refused message's text to the connection, in four writes: the header lines, the
+# empty line, the body, the line end. The scripted server reads the lines as commands, ends that connection's thread
+# at the empty line (an unchecked exception) and closes the socket. A write of the library that comes after that can
+# end as an I/O error; the upload then fails as a plain MailException and not as a refusal. That can meet every
+# upload that a tagged reply other than OK refuses, the first one of a test too. An upload that follows on the same
+# folder finds its connection closed, and the library opens another. Which thread is first is a matter of timing:
+# the plan does not say what such a test does, and the judge takes both. The value is the reason it prints.
+ONE, AGAIN_ON_ONE = 'one refused upload', ' refused uploads on one folder, each after the other'
+MAY = {
+    'M-14': {
+        A: {A_NO: ONE, A_BAD: ONE, A_NOGO: ONE, A_LOGIN: ONE, A_TAG: ONE, A_SEVERAL: ONE, A_SMS: ONE, A_THREE: ONE},
+        X: {X1: ONE, X2: 'four' + AGAIN_ON_ONE, X3: 'two' + AGAIN_ON_ONE, X4: ONE, X5: 'two' + AGAIN_ON_ONE, X6: ONE, X7: ONE},
+        K: {K1: ONE, K2: ONE, K3: ONE, K4: ONE, K5: 'three refused uploads, one of each kind, each on its own folder', K6: ONE, K7: ONE, K8E: ONE},
+    },
+}
+# what the judge counts in the error stream of a class of such a run: the sign that a server thread has ended so
+SIGN = {'M-14': 'IndexOutOfBoundsException'}
 # the files whose missed lines 'cover' lists: (package in the report, source file)
 SVC, MT = 'com/zegoggles/smssync/service', 'com/zegoggles/smssync/mail/transport'
 COVERED = [(SVC, BW), (SVC, RETRY), (SVC, CURSORS), (MT, ADAPTER), (MT, REFUSED_EX), (MT, SERVER),
@@ -3574,8 +3648,13 @@ def from_plan(plan, files):
 
 
 def judge(run, results, log):
-    bad, cases, expected = 0, 0, 0
+    """A test of the run's set must fail with the set's texts; a test of its may-fail set (MAY, Amendment A2) may
+    fail or pass; every other test must pass. A failure outside both sets, or a pass inside the first, does not match."""
+    bad, cases, expected, open_cases, open_failed = 0, 0, 0, 0, 0
     for cls, want in WANT[run].items():
+        may = MAY.get(run, {}).get(cls, {})
+        if set(want) & set(may):
+            sys.exit('BAD a test stands in both sets of ' + run)
         files = glob.glob(os.path.join(results, f'TEST-{cls}.xml'))
         suite = ET.parse(files[0]).getroot() if files else ET.Element('none')
         seen = set()
@@ -3586,22 +3665,30 @@ def judge(run, results, log):
             text = '' if fault is None else ((fault.get('message') or '') + '\n' + (fault.text or '')).split('\n\tat ')[0]
             texts = want.get(name)
             texts = (texts,) if isinstance(texts, str) else texts
-            good = (fault is None and case.find('skipped') is None) if texts is None else fault is not None and all(t in text for t in texts)
+            if name in may:
+                good = case.find('skipped') is None
+                open_failed += fault is not None
+                print('may' if good else 'BAD', 'passed' if fault is None else 'failed', case.get('time') + ' s', name, '| not determined under this fault:', may[name])
+            else:
+                good = (fault is None and case.find('skipped') is None) if texts is None else fault is not None and all(t in text for t in texts)
+                print('ok ' if good else 'BAD', 'passed' if fault is None else 'failed', case.get('time') + ' s', name)
             bad += not good
-            print('ok ' if good else 'BAD', 'passed' if fault is None else 'failed', case.get('time') + ' s', name)
             if fault is not None:
                 print('      ' + '\n      '.join(text.strip().splitlines()[:6]))
         known = CASES[cls]
-        if (seen != known) if isinstance(known, set) else (len(seen) != known) or not set(want) <= seen:
+        if (seen != known) if isinstance(known, set) else (len(seen) != known) or not (set(want) | set(may)) <= seen:
             bad += 1
             print(f'BAD cases of {cls}: {len(seen)} seen;', sorted(seen ^ known) if isinstance(known, set) else f'{known} expected, or an expected one is missing')
-        cases, expected = cases + len(seen), expected + len(want)
+        cases, expected, open_cases = cases + len(seen), expected + len(want), open_cases + len(may)
         print(f"class {cls.split('.')[-1]} time {suite.get('time')} s")
+        if run in SIGN:
+            print(f"class {cls.split('.')[-1]} error stream: {(suite.findtext('system-err') or '').count(SIGN[run])} times {SIGN[run]}")
     end = [x for x in read(log).decode('utf-8', 'replace').splitlines() if x.startswith('exit=')]
-    if len(end) != 1 or (end[0] == 'exit=0') != (expected == 0):
+    if len(end) != 1 or (end[0] == 'exit=0') != (expected + open_failed == 0):
         bad += 1
         print('BAD Gradle ended with', end or 'no exit line')
-    print(f'RESULT run={run} cases={cases} expected-failures={expected}', 'matches' if not bad else 'DOES NOT MATCH')
+    open_text = f' may-fail={open_cases} of-them-failed={open_failed}' if run in MAY else ''
+    print(f'RESULT run={run} cases={cases} expected-failures={expected}{open_text}', 'matches' if not bad else 'DOES NOT MATCH')
     sys.exit(1 if bad else 0)
 
 
@@ -3829,7 +3916,7 @@ No test starts a backup inside another backup's callback on the same thread. The
 |------|-------|-----|---------|
 | R-1 | `RefusedAppendTest.kt`, the class comment | it cites "v3" and says nothing of the type | two lines more |
 | R-2 | `noInsteadOfTheGoAhead_isAFailedUpload_andTheTextIsNotSent` (`:73-79`) | AC-8, ruling 194: the assertion `server.received` is empty cannot fail | the name ends at `…_isAFailedUpload`, the assertion goes |
-| R-3, R-4 | `afterARefusal_theNextUploadUsesTheSameConnection` (`:95-109`) | AC-8 | one assertion more, right after the third upload: the words the server has read as commands are all commands of IMAP. If the library had sent a refused message's text, the server would have read its header lines as commands. **The allowed words are the commands of IMAP and of its common extensions (31 words), not the exact set the library sends** (ruling 222 (5)). The plan review read that every command the library sends on this test's way begins with one of them; under M-14 the test's later line on the three `APPEND` would fail too and is not reached |
+| R-3, R-4 | `afterARefusal_theNextUploadUsesTheSameConnection` (`:95-109`) | AC-8 | one assertion more, right after the third upload: the words the server has read as commands are all commands of IMAP. If the library had sent a refused message's text, the server would have read its header lines as commands. **The allowed words are the commands of IMAP and of its common extensions (31 words), not the exact set the library sends** (ruling 222 (5)). The plan review read that every command the library sends on this test's way begins with one of them; under M-14 the test's later line on the three `APPEND` would fail too and is not reached (run 19: the new line failed, with eight words) |
 | R-5, R-6 | `refusedSms_leavesNoTrace_andTheNextBackupTakesIt` (`:161-172`) | the harness runs it as `MANUAL` (AC-4 (a)); the log line of a refusal is another one | `failure; …` in place of `retry; …`; the line "the mail server refused a message (SMS); this kind waits for the next backup", whose exception's cause still holds the reply |
 | R-7 | `secondOfThreeSmsRefused_…` (`:179-187`) | AC-4 (a) | `failure; …` |
 | R-8 | `assertRefusal` (`:245-250`) | it asserts the class `MailException` and the cause's class by name | the type `MessageRefusedException` and the cause `RefusedAppend`, each line with a message |
@@ -3842,7 +3929,7 @@ No test starts a backup inside another backup's callback on the same thread. The
 
 ### Injections (one at a time, on the complete change)
 
-Each run executes the classes A (`RefusedAppendTest`), X, K, W and S, unless the table names others. Every other test of those classes must pass. The sets are **derived**; a run that differs is a stop (row D4). The tests of A stand under the tool's names: A_SMS = `refusedSms_leavesNoTrace_andTheNextBackupTakesIt`, A_THREE = `secondOfThreeSmsRefused_…`, A_SEARCH = `searchRefusedAfterTheOk_theUploadFails_andIsRepeated`, A_MALFORMED = `malformedReply_failsTheBackupAtOnce_andLeavesNoTrace`, A_SAME = `afterARefusal_theNextUploadUsesTheSameConnection`, and A_NO, A_BAD, A_NOGO, A_LOGIN, A_TAG = the five tests that call `assertRefusal`. Where no value stands in brackets, the tool asks for the asserting line's message, or, for the unedited lines of A, for a piece of the text that was found.
+Each run executes the classes A (`RefusedAppendTest`), X, K, W and S, unless the table names others. Every other test of those classes must pass, but for the tests of a run's **may-fail set**, which only M-14 has (Amendment A2; its part below). The sets are **derived**; a run that differs is a stop (row D4). The tests of A stand under the tool's names: A_SMS = `refusedSms_leavesNoTrace_andTheNextBackupTakesIt`, A_THREE = `secondOfThreeSmsRefused_…`, A_SEARCH = `searchRefusedAfterTheOk_theUploadFails_andIsRepeated`, A_MALFORMED = `malformedReply_failsTheBackupAtOnce_andLeavesNoTrace`, A_SAME = `afterARefusal_theNextUploadUsesTheSameConnection`, A_SEVERAL = `severalMessagesInOneCall_theSecondRefused_theCallFails`, and A_NO, A_BAD, A_NOGO, A_LOGIN, A_TAG = the five tests that call `assertRefusal`. Where no value stands in brackets, the tool asks for the asserting line's message, or, for the unedited lines of A, for a piece of the text that was found.
 
 | Id | The fault | Must fail, and only these (with the value found, where one is asked for) |
 |----|-----------|-------------------------------------------------------------------------|
@@ -3859,7 +3946,7 @@ Each run executes the classes A (`RefusedAppendTest`), X, K, W and S, unless the
 | M-11 | the filter cuts before it replaces the user name (`Refused`) | X5 (`us…`) |
 | M-12 | the row uses the server's text as the format string (`Row`) | S1 (`ERROR: Error, Mailbox is full`), S3, S5 (`ERROR: Error, Mailbox is full`) |
 | M-13 | the view model never reads the reason (`VM`) | S1 (`Error during backup/restore`), S2 (`Error during backup/restore`), S3 (`Error during backup/restore`), S5 (`Error during backup/restore`) |
-| M-14 | the library writes the message's text after a final reply that is not `OK` (`Folder`) | A_SAME |
+| M-14 | the library writes the message's text after a final reply that is not `OK` (`Folder`) | A_SAME. **May fail or pass, not determined (A2):** A_NO, A_BAD, A_NOGO, A_LOGIN, A_TAG, A_SEVERAL, A_SMS, A_THREE; X1, X2, X3, X4, X5, X6, X7; K1, K2, K3, K4, K5, K6, K7, K8e. Every other test must pass |
 | M-15 | a refused `MANUAL` run is treated as a quiet one (`BW`) | A_SMS, A_THREE; K1 (`retry`), K3 (`retry`), K5 (`retry`), K6 (`retry`); W1 (`retry`), W11 (`retry`), W17 (`no failure: retry`); S5 |
 | M-16 | a `MANUAL` run ends at its first refusal (`BW`) | K1 (`[SMS+0]`), K3 (`[]`), K5 (`[SMS+0]`), K6 (`[SMS+0]`), K7 (`[SMS+1, SMS+2, MMS+120, CALLLOG+300]`), K8e (`failure(message_refused) [SMS+0] SMS none`); W12 (`failure(message_refused) [SMS]`), W13 (`failure(message_refused)`), W16 (`failure(message_refused) [SMS]`), W17 (`refused_kinds=SMS; refused_text`), W19 (`through=[] otherFailure=true`); S5 (`message (SMS)`) |
 | M-17 | no refusal counts as new (`BW`) | K2 (`failure(message_refused)`); W2 (`failure(message_refused)`), W4 (`failure(message_refused)`), W5 (`failure(message_refused)`), W11 (`failure(message_refused)`) |
@@ -3903,7 +3990,81 @@ Each run executes the classes A (`RefusedAppendTest`), X, K, W and S, unless the
 
 The expected texts of the six from BUG-049 and U-086 are those of BUG-049's tool, where they were seen. **Not run again, and why:** U-084's and U-085's injections sit in the write after the upload (`setMaxSyncedDateAfterAppend`) and in the fetch, which this story does not touch; U-086's M-6 sits in `BackupTurn.kt`, which it does not touch; the injections of U-081 (the retry cap) were not looked up, and `retryOrGiveUp` is asserted for every attempt by W1 to W5, W15 and W16 here and by the unchanged `BackupWorkerRetryCapTest` and `RestoreWorkerRetryCapTest` in the whole suite.
 
-**What each run must print** (`cases` = the tests of its classes; `expected-failures`):
+### M-14 under Amendment A2: one test must fail, 23 may fail or pass, 38 must pass
+
+Line numbers in this part and in the next are those of the working tree at `final`. Of the library's files only `Folder` differs there from HEAD, and only below its line 1196.
+
+**What the fault does, step by step** (each step **read**; step 3 and what follows it also **modelled** with plain sockets in probe 3; the whole **run once**, in the build's run 19):
+
+1. The fault's line stands in the loop that reads the replies to an `APPEND` (`Folder:1182-1194`): the library writes the message's text not only after a go-ahead but also after a tagged reply whose first word is not `OK`. A tagged `OK` in any case of letters, an untagged line and a connection that ends do not take that branch. The planned throw follows as before (`Folder:1198-1201`).
+2. **The text goes to the socket in four writes.** `MimeMessage.writeTo` (`MimeMessage.java:417-426`) lets the header write and flush its lines (`MimeHeader.java:96-107`), writes and flushes the empty line, and lets the body write itself; the body's stream flushes when it is closed (`TextBody.java:131-144`, `SignSafeOutputStream.java:79-92`); `Folder:1190-1192` adds the line end and flushes. Each flush empties the connection's buffer of 1024 bytes into the socket (`ImapConnection.java:250`). A message with several parts makes more writes.
+3. **The scripted server stands at the top of its loop and reads each line as a command** (`Server:101`): the line is split at its first blank into two names. A header line has a blank: its second word is recorded, and the server answers `<first word> OK done` (`Server:102`, `:120`). **The empty line has none: the split gives one part, the thread ends with `IndexOutOfBoundsException`, and the socket is closed** (`Server:83-92`, which catches I/O errors only). The body and the line end may then still be on their way.
+4. **At the same upload:** a write of the library that comes after the server's close can fail. That is an `IOException` inside `appendMessages`: the handler closes the connection and the folder and throws "IO Error" (`Folder:1249-1251`, `:1384-1394`), and the adapter makes a plain `MailException` of it (`Adapter:220-225`), **not a `MessageRefusedException`**. If no write fails, the refusal is thrown as planned. Which of the two happens depends on whether the server's thread comes to the empty line before the library's thread has made its last two writes. Probe 3: without a pause the last write failed in 5 of 300 rounds, with a pause of 200 µs in 295.
+5. **At an upload that follows on the same folder** (one transport hands out the folder it has: `Adapter:448-458`): `appendMessages` first sends `NOOP` on the folder's connection (`Folder:130-139`). The server never answers it, because its thread ends at the empty line, which stands before that command. The library reads the server's answers to the header lines as replies with other tags and passes them over (`Parser:94-110`), and then meets the end of the stream or a reset; or its write of `NOOP` fails already. Each is an `IOException`: it closes the connection (`ImapConnection.java:671-686`, `:694-716`) and is not thrown on (`Folder:136-138`); the folder takes a new connection (`ImapStore.java:332-348`; a closed one does not come into the pool: `:356-362`), and the upload goes on over it. If it is refused, step 4 applies to it. Probe 3: the command after the server's close met an I/O error in every round. **By this reading an upload that follows is not harmed by what went before. That was never run alone; and every refused upload among them is one more case of step 4.**
+6. **A folder of another kind, and a later backup of the same test, use other connections.** A new folder asks the store, which gives a pooled connection after a `NOOP` on it or makes a new one (`Folder:253-289`, `:86-110`). The connection of a refused kind's folder comes into the pool only at `closeFolders`, at the pass's end (`Folder:213-231`; it sends nothing), and the run then closes its transport. Every backup of these tests has a transport of its own.
+
+**The test that must fail: A_SAME, with "words the server has read as commands and that are none of IMAP's".** Why this is determined (**read**; **seen** in run 19): its first upload is refused in place of the go-ahead and its second after the text, so the fault writes a text twice. The two lines that make these uploads (`RefusedAppendTest.kt:106-107`) take any `MailException`, the refusal and the I/O error alike. The second upload cannot send its `APPEND` before the server has closed the first connection (step 5: its `NOOP` waits for the end of the stream; or step 4 has closed the connection already, and only the server's close makes a write fail). The server closes only after it has recorded the six header words of the first message (`Server:102` stands before the answer and before the next line is read). The third upload is accepted over a new connection and returns its date (line 108). So line 109 finds at least those six words. The line behind it, on the three `APPEND`, is not reached.
+
+**The 23 tests that may fail or pass.** In each of them the fault's branch runs at least once, so step 4 can meet it. **What such a test does under M-14 is not determined. This plan does not say which of them fail; in a second run it can be others, or none.** In run 19 one of them failed (X5) and 22 passed.
+
+| Class | Tests | Uploads that a tagged reply other than `OK` refuses | What then depends on step 4 |
+|-------|-------|------|------|
+| A | A_NO, A_BAD, A_LOGIN, A_TAG | one each, after the text (`999 NO not for you` has a tag too) | `assertRefusal` asks for the type and for the cause |
+| A | A_NOGO | one, in place of the go-ahead | the same |
+| A | A_SEVERAL | one: the second message of one call | By reading, nothing: the test takes any `MailException` and reads what the server has stored and received, which is recorded before the reply goes out. It stands in the set because the fault's write happens in it |
+| A | A_SMS, A_THREE | one each, in the first backup | an I/O error ends that backup with `retry`, where the test expects `failure` |
+| X | X1, X4, X6, X7 | one each (`FOO bar baz` is a tagged reply other than `OK`) | the first asserting line asks for the type |
+| X | **X2** (four), **X3** (two), **X5** (two) | **on one folder, each after the other:** steps 4 and 5 | every asserting line asks for the type |
+| K | K1, K2, K3, K4, K6, K7, K8e | one each (K6: in place of the go-ahead) | an I/O error is no refusal: the run ends at it with `retry`, and no further kind is offered |
+| K | K5 | three, one of each kind, each on its own folder and connection | the same, at each of them |
+
+**The 38 tests that must pass,** and why the fault's branch does not run in them (**read**, test by test):
+
+| Class | Tests | Why |
+|-------|-------|-----|
+| A | `okWithAppendUid_isStored_withoutASearch` | the final reply is `ok`: the fault compares without regard to case, as the throw does |
+| A | `okWithoutAppendUid_isStored_andTheMessageIsLookedUp`, A_SEARCH | the `APPEND` gets its `OK`; the search is another command, read at another place (`Folder:1276`) |
+| A | `untaggedLinesBeforeTheOk_decideNothing` | an untagged `NO` has no tag |
+| A | `connectionClosedBeforeTheReply_isAnIoError` | no tagged reply comes. Its two uploads go to one folder, each ended by the script's close, the second over a new connection: as without the fault |
+| A | A_MALFORMED | the library throws at the untagged line (`Folder:1185`), before the fault's line |
+| X | X8 | the refused commands are the search and the `SELECT` |
+| X | X9, X10 | they call the filter and open no connection |
+| K | K8a, K8b, K8c, K8d | a connection that ends; a refused search; the untagged line; a refused `SELECT`, with no `APPEND` at all |
+| W (20), S (5) | all | no library and no socket: W has `RefusingTestTransport` and the recording double, S its own workers and W's fixture. **Scope verified via grep:** `ScriptedImapServer(` is constructed in `RefusedAppendTest.kt`, `RefusalTextTest.kt`, `RefusedKindsTest.kt` and `HungConnectionTest.kt` and in no other file under `app/src/test`; `K9MailTransport` stands neither in W's file nor in S's |
+
+**No test of K uploads again to the folder of a refused kind** (the loop passes the kind over: `BW:415`), and A's worker tests give each backup a transport of its own (`RefusedAppendTest.kt:259`): step 5 meets A_SAME, X2, X3 and X5 only. Those four are the tests ruling 226 (2) names, "that upload again on the same connection after a refusal". **The set is wider because the reading for A2 found step 4, which needs no second upload.**
+
+**What M-14's run shows, and what it does not.** It shows that AC-8's one assertion sees a text that was sent without a go-ahead. The 23 show nothing in this run. Each new test among them must fail in the red run and under at least one other injection (X1 to X7, K1 to K3, K5 to K7 and K8e under M-33; K4 under M-2, which is run), and Amendment A2 changes none of those sets.
+
+**How the tool judges it.** `MAY['M-14']` holds the 23 with their reasons. A test of it is printed as `may passed` or `may failed`, with the reason, and a failure with its first six lines; it is never `BAD` (but for a skipped test). Every other test is judged as before: A_SAME must fail with the planned text, the 38 must pass. The line `RESULT run=M-14 cases=62 expected-failures=1 may-fail=23 of-them-failed=n matches` names how many of the 23 failed. For each class of the run one line counts the server's exception in the class's error stream (`class … error stream: n times IndexOutOfBoundsException`): in run 19 these were 6, 11, 10, 0 and 0.
+
+### The runs not yet run, read again for Amendment A2 (ruling 226 (3))
+
+Two questions were put to each of the 30 runs. **(a)** Does the fault change what the library writes or reads on a connection, end a thread of the scripted server otherwise than its script does, or make the app use a connection again that the complete change leaves alone, so that a later upload or a later backup of the same test meets another state? **(b)** Does the expected set rest on timing, or on a sentence that names no evidence?
+
+**Read for it:** each fault's own lines in the tool (`INJ`) against the tree at `final`; `BW:291-348` and `:386-533`; `WC:50-115`; the six steps above; every test of A, X, K and `HungConnectionTest` by its script; W13, W14, C1 and the fixture `RefusedTestAttempt` (`RefusedBackupResultTest.kt:243-265`, `:461-530`); `HungConnectionTest.kt` in full; the evidence of the earlier builds for the seven runs again (`sprint-025/BUG-049/evidence/M-3.txt`, `M-4.txt`, `M-5.txt`, `M-14.txt`, `M-16.txt`, `R-51-5.txt`, `R-86-13.txt`; `BUG-051/evidence/M-5.txt`: each `matches`, once). **The expected sets themselves were not derived a second time line by line:** they are the sets of A1, which the plan review derived too.
+
+**To (a), for all 30:** only M-14 edits the library's write path. Read in `INJ`: M-15 to M-24, M-26 to M-29, M-32, M-34, M-36, MB-1, R-51-5, R-49-3, R-49-4, R-49-5 and R-86-13 edit `BW`; M-25 `Marks`; M-30 and M-35 `Refused`; M-31 `VM`; M-33 `Adapter`, its catch alone; R-49-14 and R-49-16 `WC`. None edits `Folder`, `Parser`, `ImapConnection.java` or the scripted server. So in all 30 every exchange on a connection is, byte for byte, one that the complete change can make; what a fault can change is which calls of the port the worker makes, and in which order. Three of them do that in a test with real sockets: M-16 (fewer), M-22 and M-27 (the run goes on after a failure).
+
+| Run | (a) On the connections | (b) Timing, or a sentence without evidence | Result |
+|-----|------------------------|---------------------------------------------|--------|
+| M-15, M-17, M-18, M-19, M-20, M-21, M-23, M-24, M-25, M-26, M-32 | Nothing: they decide the run's end, a mark or the result's data after the port's calls have returned. The calls and their order are those of the complete change | M-15: S5 fails when its wait of 30 s runs out, a limit and no race; **seen** at `stub` (run 2) and under M-1 (run 6). The others: none | no change |
+| M-16 | Fewer calls: a `MANUAL` run ends at its refusal; nothing follows on any connection. K7's next backup has its own transport | none | no change |
+| M-22 | K8e goes on after the MMS folder's connection has ended (the script's close: the server's thread returns and closes; the library's handler closes its end), with the call on another folder and connection (step 6). **The same sequence on the wire ran under M-4** (run 9), which matched with the same piece `failure(message_refused) [SMS+0, MMS+120, CALLLOG+300]` | none | no change |
+| M-27 | K8c: after the reply that cannot be read, the SMS folder keeps a connection on which the library has an `APPEND` without a final reply, while the server waits for a command. The fault lets the run go on with the MMS, which has a folder and connections of its own (step 6); the SMS folder's connection is not used again and is closed at the run's end. A_MALFORMED: one SMS, nothing follows. **Read; no run so far has uploaded anything after this reply** | none | no change; named in section 13 |
+| M-28, M-34 | Nothing: W13 and W14 use the double | The cancel is called by the double inside the upload, on the attempt's own thread: no second thread and no wait. For M-28 the way from that cancel to the loop's end without a throw **ran under M-3** (run 8: W13 ended `success`) | no change |
+| M-29, M-30, M-31, M-35 | Nothing: the calendar double; the filter, which X9 and X10 call directly (the uploads of X use the name `user` and no surrogate); the view model | S and `FinishedRunScreenTest` wait for a work's end up to 30 s, as in every run | no change |
+| M-33 | The exchanges of the complete change; only the adapter's type differs. X2, X3 and X5 fail at their first asserting line, before a second upload | **Its set for A, X and K is the red run's** (the same objects in the tool; run 2 matched): at `stub` the adapter does not translate a refusal either. W and S use doubles | no change |
+| M-36 | Nothing | The counts are recorded inside the publishing call, on the worker's thread (`RefusedBackupResultTest.kt:492-499`); the line passed in every run of session 1 in which K1 and K2 came to it | no change |
+| MB-1 | Nothing: C, and the two changed classes, use recording doubles | C1's order is fixed by its gate (the test waits until the run stands in its first `openFolder`, cancels, then opens the gate), not by time. The same line was **seen** failing in run 4, on the code without the part's two lines | no change |
+| R-51-5 | Nothing: the write of the watermark moves; the port's calls are those of the complete change | A: none. `HungConnectionTest`: its three tests come to the failing line through lines that rest on the class's own limits, as in each whole-suite run (runs 1, 3 and 5 passed); the pieces asked for (`watermark D+0; 1 recorded`) do not depend on time | no change |
+| R-49-3 | The app closes a connection that waits for a reply; the server's thread ends by the socket's end, an I/O error that `serve` catches. The test's next backup has a recording double | A limit that runs out (the grace of 2 s), no race. Read for A2: a plain `MailException` still comes to the catch the fault edits (`BW:336`); the loop's new catch takes a refusal only (`BW:438`) | no change |
+| R-49-4, R-49-5 | Nothing: both transports are doubles | Limits that run out (the grace; the fixture's 6 s) | no change |
+| R-86-13 | Nothing: doubles | The bench's limits run out (about 100 s for the two classes in BUG-049's build); the two tests of `BackupsWaitTest` may fail with any text, as before | no change |
+| **R-49-14** | The app closes the connection at the cancel, during the upload | **A race with a stated room.** The test fails only if the close comes before the server's reply, which the script sends 500 ms after it has the text (`REPLY_AFTER_MS`); the test cancels within one poll of 20 ms after that. If the machine stalls for about 0.48 s between the two, the reply wins, the test passes, and the run does not match. Seen once to fail (BUG-049's `M-14.txt`, after 0.33 s) | **The failure stays required:** in a may-fail set the run would show nothing. A run that does not match is row D4, and the report names the test's time |
+| R-49-16 | Nothing changes on the wire | The test's last line waits for the closing thread's end before it counts (`HungConnectionTest.kt:482-485`): no race. The lines before it need the reply inside the grace, as in every whole-suite run | no change |
+
+**What each run must print** (`cases` = the tests of its classes; `expected-failures`; for M-14 also the size of its may-fail set):
 
 | Run | `cases` | `expected-failures` |
 |-----|---------|---------------------|
@@ -3924,7 +4085,7 @@ The expected texts of the six from BUG-049 and U-086 are those of BUG-049's tool
 | M-11 | 62 | 1 |
 | M-12 | 62 | 3 |
 | M-13 | 62 | 4 |
-| M-14 | 62 | 1 |
+| M-14 | 62 | 1; `may-fail=23 of-them-failed=n` |
 | M-15 | 62 | 10 |
 | M-16 | 62 | 12 |
 | M-17 | 62 | 5 |
@@ -4039,7 +4200,7 @@ git grep -h "@Test" HEAD -- 'app/src/test/**/*.java' 'app/src/test/**/*.kt' | gr
 run I0 $GATE; san "$L/I0-run.txt" "$E/I0-gate.txt"; grep -vE '^  com\.' "$E/I0-gate.txt"; known; cov I0
 ```
 
-Expected: `written`; HEAD, noted as `START`; nothing before `porcelain-end`; `ancestor-exit=0` and nothing before `changed-since-code`; `status: implemented`; **the five blobs of start condition C2, each before its file's name** (`1a33cb26…` CNTR-MODERNIZATION-004, `df4d7352…` -006, `8ed4298b…` -007, `75da3b2b…` DES-MODERNIZATION-005, `53eb0c22…` DES-MODERNIZATION-009; in full in C2), and nothing between them and `documents-end`; the tool's blob `36f0258c0b27e45da08403633f5e752358f13ea2`; 24 lines `ok` (7 of them `absent`), `state-exit=0`; four times `status: done`; `2.9.1`; `1116`; no daemon `BUSY`. Gate: `BUILD SUCCESSFUL`, `exit=0`, `refusal=none`, `files=113 tests=1116 failures=0 errors=0 skipped=2`; `failed tests: 0`. Coverage, the `PACKAGE` lines: `activity` 390 to 420 of 1023; `mail.transport` 325 of 367; `preferences` 490 (or 485) of 583; `service` 1535 of 1697; `service.exception` 15 of 19. The `FILE` lines: `BackupWorker.kt lines=200 missed=7`, `WorkerRetry.kt lines=4`, `BackupCursors.java lines=44`, `K9MailTransport.java lines=247`, `ScriptedImapServer.kt lines=77`, `DataTypePreferences.java lines=145`, `MainViewModel.kt lines=144`, `StatusPreference.java lines=297`; `MessageRefusedException.java` and `RefusedBackupException.java` are "not in the report". **Begin the implementation log now.**
+Expected: `written`; HEAD, noted as `START`; nothing before `porcelain-end`; `ancestor-exit=0` and nothing before `changed-since-code`; `status: implemented`; **the five blobs of start condition C2, each before its file's name** (`1a33cb26…` CNTR-MODERNIZATION-004, `df4d7352…` -006, `8ed4298b…` -007, `75da3b2b…` DES-MODERNIZATION-005, `53eb0c22…` DES-MODERNIZATION-009; in full in C2), and nothing between them and `documents-end`; the tool's blob (when I0 ran, with the plan of A1: `36f0258c0b27e45da08403633f5e752358f13ea2`; this plan's tool is `4b7d489be9cc7253c5c8af7facc7c0f2c3388517` and is checked at `S2b-check`); 24 lines `ok` (7 of them `absent`), `state-exit=0`; four times `status: done`; `2.9.1`; `1116`; no daemon `BUSY`. Gate: `BUILD SUCCESSFUL`, `exit=0`, `refusal=none`, `files=113 tests=1116 failures=0 errors=0 skipped=2`; `failed tests: 0`. Coverage, the `PACKAGE` lines: `activity` 390 to 420 of 1023; `mail.transport` 325 of 367; `preferences` 490 (or 485) of 583; `service` 1535 of 1697; `service.exception` 15 of 19. The `FILE` lines: `BackupWorker.kt lines=200 missed=7`, `WorkerRetry.kt lines=4`, `BackupCursors.java lines=44`, `K9MailTransport.java lines=247`, `ScriptedImapServer.kt lines=77`, `DataTypePreferences.java lines=145`, `MainViewModel.kt lines=144`, `StatusPreference.java lines=297`; `MessageRefusedException.java` and `RefusedBackupException.java` are "not in the report". **Begin the implementation log now.**
 
 **Repeat of I0** (rows D5, D16), the gate alone; the start checks are not run twice:
 
@@ -4117,24 +4278,54 @@ inj M-1
 
 Expected each time: only `ok`, `APPLIED M-n`, `RESTORED`, `restore-exit=0`; `exit=1`; `RESULT run=M-n cases=… expected-failures=… matches` with the numbers of section 6; `judge-exit=0`. After an interrupted call the first command is `u restore "$WORK"`.
 
-**Repeat of an injection's run** (row D5 only; a set that does not match is row D4 and has no repeat): `inj M-1 M-1-r2`. The fault is applied and restored again, and the files of the first run stay.
+**Repeat of an injection's run** (row D5 only; a set that does not match is row D4 and has no repeat by the developer; M-14's second run, `M-14-a2`, is Amendment A2's, not a repeat): `inj M-1 M-1-r2`. The fault is applied and restored again, and the files of the first run stay.
 
 **End of session 1.** The log holds: `START`; the blobs; the totals of I0 to I4; the coverage of I0, I2 and I4; one line for each injection; each repeat with both runs' names; rows that fired. `./gradlew --status` shows no daemon `BUSY`. If the session has to end earlier: after I1, after I2, after I4 or between two injections, never elsewhere.
 
-### Session 2 (runs 18 to 34)
+### Session 2 (runs 18 to 35)
+
+**Its first part ran with the plan and the tool of Amendment A1** (tool blob `36f0258c0b27e45da08403633f5e752358f13ea2`): the check `S2-check`, M-13 (run 18, `matches`) and M-14 (run 19, which did not match the set of A1; row D4; Amendment A2). Its check was:
 
 ```bash
 { git rev-parse HEAD; git status --porcelain --untracked-files=all -- $CODE; git hash-object --no-filters $TL/u088.py; u state $ENDSTATE; echo "state-exit=$?"
 for i in $(seq 1 12); do echo "M-$i $(grep -h '^RESULT' $E/M-$i.txt $E/M-$i-r2.txt 2>/dev/null | tail -1)"; done; ./gradlew --status; } > "$L/S2-check.log" 2>&1; san "$L/S2-check.log" $E/S2-check.txt; cat $E/S2-check.txt
 ```
 
-Expected: `START` (another HEAD is right only if the brief names it); under `app` and `k9mail-vendored` the lines of section 8, "Files", and nothing else; the tool's blob; only `ok`, `state-exit=0`; twelve `matches`; no daemon `BUSY`. Then `inj M-13` to `inj M-29`, one by one (runs 18 to 34).
+Expected then, and found: `START`; under `app` and `k9mail-vendored` the lines of section 8, "Files", and nothing else; the tool's blob; only `ok`, `state-exit=0`; twelve `matches`; no daemon `BUSY`.
 
-### Session 3 (runs 35 to 50)
+**Its second part (runs 20 to 35), after Amendment A2.** `START` is `9129eeda` (`evidence/I0-start.txt`); the brief names the HEAD, which is `START` or a commit after it that holds this plan. The tree is at the state `final`, and the pristine copies lie in the same work folder as before. **First the tool is taken out of this plan again, in place of the old file** (the old tool stays readable in Git: it is the tool of the plan at `START`); then the check; no Gradle run before both are as expected:
 
-The check of session 2 under the names `S3-check` and with `seq 1 29`. Then `inj` for `M-30` to `M-36` (runs 35 to 41), for `MB-1` (run 42, **B57**), for `R-51-5`, `R-49-3`, `R-49-4`, `R-49-5`, `R-86-13` (runs 43 to 47) and for `R-49-14`, `R-49-16` (runs 48 and 49, **B57**). `R-86-13` takes longer: the bench waits for its limits.
+```bash
+py -c "
+import re, sys
+t = open(sys.argv[1], encoding='utf-8', newline='').read().replace('\r\n', '\n')
+b = re.search(r'^#### T-1 .*?^\x60{3}python\n(.*?)^\x60{3}$', t, re.S | re.M).group(1)
+open(sys.argv[2], 'wb').write(b.encode()); print('written')
+" $PL $TL/u088.py
+{ git rev-parse HEAD; git merge-base --is-ancestor 9129eeda HEAD; echo "ancestor-exit=$?"; git diff --name-only 9129eeda HEAD -- $CODE; echo "changed-since-start"
+git status --porcelain --untracked-files=all -- $CODE; git hash-object --no-filters $TL/u088.py; u state $ENDSTATE; echo "state-exit=$?"
+for i in $(seq 1 14); do echo "M-$i $(grep -h '^RESULT' $E/M-$i.txt $E/M-$i-r2.txt $E/M-$i-a2.txt $E/M-$i-a2-r2.txt 2>/dev/null | tail -1)"; done; ./gradlew --status; } > "$L/S2b-check.log" 2>&1; san "$L/S2b-check.log" $E/S2b-check.txt; cat $E/S2b-check.txt
+```
 
-### I6 — End (run 50)
+Expected: `written`; the HEAD the brief names; `ancestor-exit=0`, and nothing before `changed-since-start` (no file of the code folders was committed since `START`); the 24 lines of section 8, "Files", and nothing else under `app` and `k9mail-vendored`; **the tool's blob `4b7d489be9cc7253c5c8af7facc7c0f2c3388517`**; 24 lines `ok`, none `BAD`, `state-exit=0`; thirteen `matches` (M-1 to M-13) and, for M-14, the line of its first run, `RESULT run=M-14 cases=62 expected-failures=1 DOES NOT MATCH`; no daemon `BUSY`. Anything else is row D1.
+
+**M-14's second run, under a name of its own (run 20):**
+
+```bash
+inj M-14 M-14-a2
+```
+
+Expected: only `ok`, `APPLIED M-14`, `RESTORED`, `restore-exit=0`; `exit=1`; one line `ok  failed … afterARefusal_theNextUploadUsesTheSameConnection` with "words the server has read as commands and that are none of IMAP's"; 23 lines that begin `may passed` or `may failed`, each with its reason; 38 lines `ok  passed`; no line `BAD`; five lines `class … error stream: n times IndexOutOfBoundsException`, with `0 times` for `RefusedBackupResultTest` and `RefusedBackupScreenTest`; **`RESULT run=M-14 cases=62 expected-failures=1 may-fail=23 of-them-failed=n matches`** with n from 0 to 23; `judge-exit=0`. **No n is a stop, and no test of the 23 is a finding, whichever of them fail** (section 6). A `BAD` line, or a result that does not match, is row D4 again.
+
+The call writes only files whose names begin `M-14-a2` (`evidence/M-14-a2.txt`; in the work folder `M-14-a2.log`, `M-14-a2-run.txt`, `M-14-a2-blobs.txt`, `M-14-a2-all.txt`). **The files of the first run stay as they are** (`evidence/M-14.txt` and the four in the work folder). A repeat by row D5 is `inj M-14 M-14-a2-r2`. **The log names both runs:** run 19, `M-14`, judged by the set of A1, which was wrong (`DOES NOT MATCH`, row D4, Amendment A2); run 20, `M-14-a2`, judged by the set of A2, with its n, the tests of the 23 that failed, each with the first lines of its text, and the five counts.
+
+Then `inj M-15` to `inj M-29`, one by one (runs 21 to 35), as planned.
+
+### Session 3 (runs 36 to 51)
+
+The check of session 2's second part **without its first command** (the tool's file stays; its blob is checked), under the names `S3-check` and with `seq 1 29`. Expected as there, with 29 `matches`: the line of M-14 is that of its second run, taken from `M-14-a2.txt`, and it ends `may-fail=23 of-them-failed=n matches`. Then `inj` for `M-30` to `M-36` (runs 36 to 42), for `MB-1` (run 43, **B57**), for `R-51-5`, `R-49-3`, `R-49-4`, `R-49-5`, `R-86-13` (runs 44 to 48) and for `R-49-14`, `R-49-16` (runs 49 and 50, **B57**). `R-86-13` takes longer: the bench waits for its limits. **`R-49-14` rests on a race with about 0.48 s of room** (section 6): if its one test passes, the run does not match, which is row D4; the report then names the test's time.
+
+### I6 — End (run 51)
 
 ```bash
 u state $ENDSTATE > "$L/I6-gate-blobs.txt" 2>&1; grep -q BAD "$L/I6-gate-blobs.txt" || { run I6-gate $GATE; save $END I6-gate; known; cov I6-gate && newm I6-gate; }
@@ -4209,7 +4400,7 @@ Expected: `exit=0`, `refusal=none`, `files=118 tests=1164 failures=0 errors=0 sk
 - "AC-2: watermark, record, marks and the published counts of a refused run are shown by tests (the counts in two tests, for a refused SMS with one row behind it)."
 - "AC-5: the type and the filter are shown by tests; the table of AC-5 was also run on the library's parser outside the app. Text that is not ASCII comes out as the library reads it, one character for each byte (the story's limit 5). A space of Unicode's class Zs is treated as a space, which the story's list does not name. No surrogate pair is split; a letter and a combining mark behind it can be. A user name with characters outside ASCII is not found in a text sent as UTF-8, and a name written in another form is not found (ruling 223 (4))."
 - "AC-7: shown by tests of the real status row under Robolectric. A rotation, a reopened screen and a process that has died are read, not run. After a process death the reason is not shown again (the story's limit 6). After a second tap the row keeps the earlier refusal's sentence until the new backup publishes its first state; the first work the screen can see is the new one (read in WorkManager 2.9.1's class files by the depth check, not run)."
-- "AC-8: the new assertion allows the commands of IMAP and of its common extensions, not the exact set the library sends; it was seen failing under M-14." (If M-14's run matched.)
+- "AC-8: the new assertion allows the commands of IMAP and of its common extensions, not the exact set the library sends; it was seen failing under M-14, in both runs of that injection (runs 19 and 20). Under that fault the scripted server ends a connection at the text's empty line, and an upload the server refuses can then end as an I/O error: 23 tests may fail or pass in that run, and n of them failed in run 20 (one, X5, in run 19)." (With the n of `M-14-a2.txt`; if its run matched.)
 - "AC-12: a regression check only. The refusal itself cannot be shown: it needs a mail server that refuses on purpose."
 - **B57:** "BUG-057, AC-1: built with this story. Shown with a transport double: a run that is cancelled while its folder is being opened uploads nothing. Not shown with real sockets or on a device. BUG-057's criteria 2 to 4 are not built; an upload that itself lasts longer than the grace of 2 s is still cut."
 - For the working assumptions: "Built on WA-1 to WA-5 as the story has them; none was answered by the product owner before the build." (Or what the brief says.)
@@ -4225,16 +4416,16 @@ command ls -1 $TL     # u088.py only
 
 (The tests name a message by `<date@test>`, which the first search would take for an address if an evidence file held it. The tool prints six lines of a failure at the most; if the scan finds such a line, row D10.)
 
-**Files.** Under `app/src/main` and `k9mail-vendored`, 14 paths: ` M` for `Folder`, `Neg`, `k9mail-vendored/NOTICE`, `Adapter`, `Port`, `BW`, `Retry`, `Cursors`, `Marks`, `VM`, `Row`, `app/src/main/res/values/strings.xml`; `??` for `Refused` and `service/exception/RefusedBackupException.java`. Under `app/src/test`: ` M` for `ScriptedImapServer.kt`, `RefusedAppendTest.kt`, `HungConnectionTest.kt` and, **B57**, `LateVisibleSmsBackupTest.kt`, `LateVisibleSmsRegressionTest.kt`; `??` for `RefusalTextTest.kt`, `RefusedKindsTest.kt`, `RefusedBackupResultTest.kt`, `RefusedBackupScreenTest.kt` and, **B57**, `CancelBeforeUploadTest.kt`. **For the orchestrator's commit:** these; `$W/implementation-log.md`; `$TL/u088.py`; the evidence files `I0-{start,gate,coverage,missed}.txt`, `I1-red.txt`, `I2-suite.txt`, `I2-suite-{coverage,missed,newmissed}.txt`, `I3-b57red.txt`, `I4-suite.txt`, `I4-suite-{coverage,missed,newmissed}.txt`, `pristine.txt`, `M-1.txt` to `M-36.txt`, `MB-1.txt`, `S2-check.txt`, `S3-check.txt`, the seven `R-….txt`, `I6-gate.txt`, `I6-gate-{coverage,missed,newmissed}.txt`, `I6-cr.txt`, `I6-final.txt`. **And, for each step that was repeated, the files of its second run beside those of its first:** `I0-r2-{gate,coverage,missed}.txt`; `I1-red-r2.txt`; `I2-suite-r2.txt` with `I2-suite-r2-{coverage,missed,newmissed}.txt`; `I3-b57red-r2.txt`; `I4-suite-r2.txt` with its three; `M-n-r2.txt`; `I6-gate-r2.txt` with its three. A first run that failed has no coverage files.
+**Files.** Under `app/src/main` and `k9mail-vendored`, 14 paths: ` M` for `Folder`, `Neg`, `k9mail-vendored/NOTICE`, `Adapter`, `Port`, `BW`, `Retry`, `Cursors`, `Marks`, `VM`, `Row`, `app/src/main/res/values/strings.xml`; `??` for `Refused` and `service/exception/RefusedBackupException.java`. Under `app/src/test`: ` M` for `ScriptedImapServer.kt`, `RefusedAppendTest.kt`, `HungConnectionTest.kt` and, **B57**, `LateVisibleSmsBackupTest.kt`, `LateVisibleSmsRegressionTest.kt`; `??` for `RefusalTextTest.kt`, `RefusedKindsTest.kt`, `RefusedBackupResultTest.kt`, `RefusedBackupScreenTest.kt` and, **B57**, `CancelBeforeUploadTest.kt`. **For the orchestrator's commit:** these; `$W/implementation-log.md`; `$TL/u088.py`; the evidence files `I0-{start,gate,coverage,missed}.txt`, `I1-red.txt`, `I2-suite.txt`, `I2-suite-{coverage,missed,newmissed}.txt`, `I3-b57red.txt`, `I4-suite.txt`, `I4-suite-{coverage,missed,newmissed}.txt`, `pristine.txt`, `M-1.txt` to `M-36.txt`, **`M-14-a2.txt`**, `MB-1.txt`, `S2-check.txt`, **`S2b-check.txt`**, `S3-check.txt`, the seven `R-….txt`, `I6-gate.txt`, `I6-gate-{coverage,missed,newmissed}.txt`, `I6-cr.txt`, `I6-final.txt`. **And, for each step that was repeated, the files of its second run beside those of its first:** `I0-r2-{gate,coverage,missed}.txt`; `I1-red-r2.txt`; `I2-suite-r2.txt` with `I2-suite-r2-{coverage,missed,newmissed}.txt`; `I3-b57red-r2.txt`; `I4-suite-r2.txt` with its three; `M-n-r2.txt` (for M-14's second run `M-14-a2-r2.txt`); `I6-gate-r2.txt` with its three. A first run that failed has no coverage files.
 
 ## 9. Decision Table (every row is binding; no row is a repair)
 
 | Row | Observation | What the developer does |
 |-----|-------------|-------------------------|
-| D1 | At I0 or at a session's check: another HEAD than expected, another blob (the tool's included), another count, a change under `CODE` since `0846512f`, CR-025 not `implemented`, **one of the five documents with another blob than start condition C2 names, or a line before `documents-end`**, a story of C5 not `done`, another WorkManager version, a daemon `BUSY`, or a sign that another work item is being built | Stop and report |
+| D1 | At I0 or at a session's check: another HEAD than expected, another blob (the tool's included), another count, a change under `CODE` since `0846512f`, CR-025 not `implemented`, **one of the five documents with another blob than start condition C2 names, or a line before `documents-end`**, a story of C5 not `done`, another WorkManager version, a daemon `BUSY`, or a sign that another work item is being built. **At the check `S2b-check`:** another tool blob than this plan states, `ancestor-exit` other than 0, a line before `changed-since-start`, or a line of M-1 to M-13 without `matches` | Stop and report |
 | D2 | A gate or the suite fails (a compiler or lint message included), or another total of tests | Except in D5 and D16: stop and report. A failing **existing** test is a stop, never an edit (AC-10) |
 | D3 | The red run, of the story or of BUG-057's part, does not match: a test that must fail passes, a guard fails, another message or value | Except in D5: **stop and report** the case and its text. Nothing is adjusted: no test, no wait, no limit, no code, no expected set. A test with several asserting lines (W19 has nine states) stops at its first difference: the report names that line, and that the lines behind it were not reached |
-| D4 | An injection or a run-again does not match | It is restored already (check with `u state $ENDSTATE`). Stop and report; no repeat |
+| D4 | An injection or a run-again does not match | It is restored already (check with `u state $ENDSTATE`). Stop and report; no repeat. **No difference, and no row:** a test of a run's may-fail set that fails, or that passes (M-14's 23; the tool prints `may`) |
 | D5 | The only extra failures are class-level ones with no test case run and "Couldn't create lock file … `.robolectric-download-lock`" | Not conclusive: infrastructure. **The step's "Repeat" command of section 7, once** (for an injection: `inj M-n M-n-r2`); never the step's first lines again. A second occurrence is a stop |
 | D6 | The tool prints `BAD`, or one of its commands fails | Stop and report. Nothing else runs; never by Git |
 | D7 | `refusal=YES`, or a dependency's verification fails | The session ends at once |
@@ -4242,7 +4433,7 @@ command ls -1 $TL     # u088.py only
 | D9 | Coverage: another total than section 7 states for one of the five packages, or another `lines=` in a `FILE` line; a package's missed count above the stated one; `newm` with a text beyond the expected, at I2, I4 or I6; a floor that fails | Stop and report. **No stop:** `activity`'s covered count inside its range, and its missed lines inside the thirty the tool knows; fewer missed lines |
 | D10 | `sanitize.py` refuses, or the scan finds a line | Leave the file out, stop and report the line numbers |
 | D11 | In a run that must pass: a failure text "the turn was still taken", "fixture:", "has not ended within", **"has ended within"** (the screen tests' wait of 30 s ran out), "still runs", "no result" or `TimeoutCancellationException`; or one of the new classes takes more than 60 s | Stop and report the text and the times; no repeat |
-| D12 | A test passes in one run and fails in another on the same code | Stop and report: a finding, also if a repeat would pass. The exception is D16 |
+| D12 | A test passes in one run and fails in another on the same code | Stop and report: a finding, also if a repeat would pass. The exception is D16. **A second exception (A2):** the 23 tests of M-14's may-fail set, between the two runs of M-14 and between a run and its repeat |
 | D13 | The brief names no work folder | Ask; start nothing |
 | D14 | A failure text "Cannot connect to host", "Unable to connect", "Address already in use" or another socket error at the first command; or every test of X or K takes 30 s | The loopback connection is blocked or does not answer as read (endpoint security?). Stop, no second try, report the text and the times |
 | D15 | **Any other difference from an "Expected" paragraph:** another numstat pair, another `lines=` in `I6-cr.txt`, a line between `--- not touched` or `--- other languages` and its end, another `cases=` | Stop and report |
@@ -4319,10 +4510,10 @@ The record's close-out texts are written already and are applied only if its con
 
 | # | Risk | Answer |
 |---|------|--------|
-| R1 | No test of the app was run for this plan; 31 red labels, 16 guards and 44 expected failing sets are derived (41 of them a second time, by the plan review) | Every asserting line has its own message; the tool names the first difference; rows D3 and D4 stop. The code and every injection are compiled |
+| R1 | No test of the app was run for this plan; 31 red labels, 16 guards and 44 expected failing sets are derived (41 of them a second time, by the plan review). **One of the 44 was wrong (M-14; Amendment A2); 30 are not yet run** | Every asserting line has its own message; the tool names the first difference; rows D3 and D4 stop. The code and every injection are compiled |
 | R2 | The MMS and call rows of K go through the real converter and the harness's provider doubles; this plan has read that `SmsRecordOverlapTest.logLine_lateSms` and `SmsProviderFaultsTest` do the same, not run it. The date header of an MMS is taken for its seconds (`HeaderGenerator.java:78`, read) | The first run of K shows it; a difference is row D3 |
 | R3 | The suite has one process-wide turn; a test that leaves it taken hangs later ones | K, W and S start no backup beside the test's thread; C uses the bench and its closing rule |
-| R4 | M-14 makes the scripted server read message text as commands and end a connection's thread with an unchecked exception (a stack trace in the test's output) | Wanted: the new assertion reads the recorded words. The other tests open new connections (traced, not run) |
+| R4 | M-14 makes the library write a refused message's text; the scripted server reads its lines as commands and ends that connection's thread at the text's empty line with an unchecked exception (a stack trace in the class's error stream), and closes the socket. **Corrected by A2.** The answer that stood here, "The other tests open new connections (traced, not run)", was untrue: four tests upload again to the same folder, and, beyond that, the library can meet the closed socket while it still writes the text, so every upload that a tagged reply other than `OK` refuses can end as an I/O error | One test must fail (A_SAME: read, and seen in run 19), 23 may fail or pass, 38 must pass (section 6). The mechanism is **read** in the library and the fixture and **modelled** in probe 3; with the real library it was **run once** (run 19). Nobody has run it twice, and what a test of the 23 does is not determined |
 | R5 | A known refusal at attempt 0 gives a quiet backup no retry; with the schedule "Never" and no new message nothing tries again, as today | The story's Notes; U-089 tells the owner |
 | R6 | A mark that Android's backup carries to a new phone, or that stays after the owner changes the server, takes the quick retries from the first refusal there | The story's limit 7; nothing is lost |
 | R7 | `NegativeImapResponseException` is public now: other code could catch the base class and take every refused command for a refusal | One catch in the app, of the nested type; M-5 shows what the tests do against the wider catch |
@@ -4332,6 +4523,8 @@ The record's close-out texts are written already and are applied only if its con
 | R11 | `HungConnectionTest`'s refused run counts three connections; if a later test set-up there enables calls, a refused run opens more | Read; H-1 changes one word only |
 | R12 | The JaCoCo totals are the plan review's count on this plan's first text; Amendment A1 was checked against them by line tables only | A1 changes no executable line of a counted class (section 7); another total is a stop (D9) |
 | R13 | The known timing fault of one existing test meets about one whole-suite run in five; this build has four such runs | Row D16 and the "Repeat" command of each step (the plan review's B-2) |
+| R14 | In M-14's run 23 tests show nothing: a fault that only they would catch under that injection is not seen there | M-14 is in the list for AC-8's one assertion, which stays required. Each new test among the 23 must fail in the red run and under another injection (section 6); A2 changes none of those sets |
+| R15 | R-49-14's one required failure rests on a race with about 0.48 s of room (the close against the server's reply); a stalled machine lets the test pass | Kept required, and named as timing in section 6 and at session 3; a run that does not match is row D4, and its report names the test's time. Seen once to fail, in BUG-049's build |
 
 ### Scope concerns (options and a recommendation each; who rules)
 
@@ -4384,6 +4577,7 @@ The record's close-out texts are written already and are applied only if its con
 | Compile, tests | The five new test files, the scripted server and the four changed test files, against the test classes of the last build | No error; two warnings of a redundant cast in an unchanged file |
 | Compile, injections | Each of the 44 injections applied on the complete change, and each injected file compiled | No error |
 | **Amendment A1** | In a fresh clone of `44c94c51`: the regenerated tool applied in all its steps, taken from this plan's text; both states of `PART_B57`; all 44 faults applied and restored; the changed main files, the eleven new or changed test files and all 44 injected files compiled as before; CR-025's fifteen searches, its count A, the count of tests and the four numstat pairs counted on the complete change; the line tables of the counted classes compared with those before A1; `git rev-parse 44c94c51:<path>` for the five documents | Every blob as the tool states it; no compile error; 2, 1, 1, 3, 3, 3, 1, 2, 2, 6, 1, 2, 1 and, for the part, 1 and 2; 10, 12, 20, 5, 1; 1164; `3 2`, `43 1`, `19 3`, `8 5`; the same line tables; the five blobs of C2. **Not run again for A1:** probe 1 and probe 2 (the filter's code and the three values are unchanged) |
+| **Amendment A2** | Probe 3 (plain sockets); the new tool on the repository's working tree, read-only, from a scratch copy (`u state final`); the new judge on the result files of run 19; the session's commands with a stand-in for `./gradlew` in a scratch clone; the tool from this plan's text in a fresh clone of `44c94c51`, all steps, both states of `PART_B57`, the 44 faults; `bash -n` on the shell blocks | The table in "Amendment A2". 24 lines `ok`; `RESULT run=M-14 cases=62 expected-failures=1 may-fail=23 of-them-failed=1 matches` for run 19's files; every blob of a state and of an injected file equal to A1's. **Not run again for A2:** the compiles (no file that is compiled changes), probes 1 and 2, the line tables, CR-025's searches |
 | Probe 1 | The library's own `ImapResponseParser` (class files of the last build), the planned `RefusedAppend` and the planned filter, on 20 final replies and three direct inputs | The table of 3.4 |
 | Probe 2 | `androidx.work.Data` of work-runtime 2.9.1 with the three keys | 79, 298, 698 and 696 bytes; the limit 10240 |
 | Line tables | `javap -c -l` on the classes of the changed files, before and after, the gate's filter applied | Section 7, "Coverage" |
@@ -4391,7 +4585,7 @@ The record's close-out texts are written already and are applied only if its con
 
 **Not verified:**
 
-1. **No test of the app was run, by anybody.** Whether each new test passes on the complete change, fails at `stub` with the stated message, and fails under each injection as stated, is derived by reading the code and the fixtures. The plan review derived the red runs, the complete change and all 41 sets of the first text a second time, with the same result. **The three sets of A1 (M-34, M-35, M-36) and the new last line of K1 and K2 are derived by the planner alone.**
+1. **No test of the app was run by the planner or by a gate.** Whether each new test passes on the complete change, fails at `stub` with the stated message, and fails under each injection as stated, is derived by reading the code and the fixtures. **The build has run since** (the developer's log): the red runs, the complete change and M-1 to M-13 were as derived; M-14 was not (Amendment A2); **the 30 runs after it are still derived only.** The plan review derived the red runs, the complete change and all 41 sets of the first text a second time, with the same result. **The three sets of A1 (M-34, M-35, M-36) and the new last line of K1 and K2 are derived by the planner alone.**
 2. An MMS and a call written by the real library to the scripted server (the plan review read the provider doubles, the converter's headers and three existing tests that send such rows to a recording transport).
 3. The JaCoCo totals after A1 (the plan review counted them for the first text; A1 was compared by line tables).
 4. What a real mail server sends when it refuses, and in which character set; the owner's server was not asked.
@@ -4403,6 +4597,7 @@ The record's close-out texts are written already and are applied only if its con
 10. **A second tap on "Backup" right after a refused one.** Read by the depth check (its section 4), run by nobody, and not built as a test (ruling 224 (7)): the first work the screen can see is the new one, because the enqueue that deletes the old failed work stands before the first query on WorkManager's one executor; the old sentence, with the server's old words, stays on the row until the new run publishes its first state. The tests of S give each backup a WorkManager of its own. Whether a test of the second tap fits the test library's first query was not followed.
 11. Lint and the two strings without translations: closed by the plan review's reading (`app/lint.xml` sets `MissingTranslation` to `ignore`); not run.
 12. **For Amendment A1 the planner read:** the three gate artifacts in full; rulings 222 to 224; of CR-025 its sections "Against the plan's proposed texts", "The working assumptions", "The accepted limits", the close-out's table of searches and conditions, the texts Z-3, Z-6 and Y-4, "What story U-089 must find" and the hand-overs. **Not read:** the rest of CR-025 (its edits E, G, J, L, O, Q word for word, its script, its review); the three contracts as CR-025 left them, beyond the sentences the contract verification cites; `WorkManagerCancelCollector.kt` and `StatusPreference.java` beyond the log lines named in section 10. The stub state's test compile (the red run) was not repeated for A1; the plan review compiled it for the first text, and A1's changes of the tests name nothing that the edits U add.
+13. **For Amendment A2.** **Read:** ruling 226 and the orchestrator's note before it, and ruling 225; `evidence/M-14.txt` in full; of the implementation log its hand-over, its summary, session 2's part, the table of the Gradle runs and the rows that fired (not its other parts); the result files of run 19 in the build folder (the failure's text, the three error streams); in the tree at `final`: `ScriptedImapServer.kt`, `RefusalTextTest.kt`, `RefusedAppendTest.kt`, `RefusedKindsTest.kt` in full, `HungConnectionTest.kt` (`:60-490`), `CancelBeforeUploadTest.kt` (`:30-76`), `RefusedBackupResultTest.kt` (`:236-272`, `:410-530`), `K9MailTransport.java` (`:1-400`, `:425-720`), `BackupWorker.kt` (`:291-372`, `:386-560`), `WorkerCancellation.kt` (`:1-115`), and of the library `ImapFolder.java` (`:118-292`, `:1155-1300`, `:1384-1400`), `ImapConnection.java` (`:104-120`, `:640-735`), `ImapResponseParser.java` (`:36-215`), `ImapStore.java` (`:320-372`), `MimeMessage.java` (`:417-426`), `MimeHeader.java` (`:96-124`), `TextBody.java` (`:42-53`, `:131-144`), `SignSafeOutputStream.java` (`:21-92`), `EOLConvertingOutputStream.java`; the result lines of eight evidence files of BUG-049 and BUG-051. **Not read, not run, not known:** (a) what the real library does under M-14 at each refused upload was run once, by the build; the planner has read it and has modelled the sockets, and has not run the library; (b) why X5 failed in run 19 is told from the order of the error stream and from the reading, and is not proved: no stack of its `MailException` is in the result file; (c) the developer's raw logs in the work folder (`M-14.log` and the copy of the result files) were not available to the planner; (d) the expected sets of the 30 runs not yet run were read again for the two questions of section 6 only, and not derived again line by line; (e) M-27 with K8c, an upload to another folder while one connection has an `APPEND` without a final reply: read, never run; (f) that no server thread ended with the exception in the runs 1 to 18: read, and agreeing with K's count in run 19, but not seen, because those result files are gone; (g) `W` and `S` were not read again in full: that they have no socket is known by a search and by their fixtures; (h) the new judge has judged the result files of run 19 only; `inj`, `run` and `save` with the name `M-14-a2` were run with a stand-in for `./gradlew`, not with Gradle; (i) probe 3 is of this machine and of plain sockets: another machine, or the library's own streams, can give other rates.
 
 ## 14. Criteria, Quality
 
@@ -4414,7 +4609,7 @@ The record's close-out texts are written already and are applied only if its con
 | AC-5 | F-1, F-3, U-1, U-5; X1 to X10; M-5, M-10, M-11, M-30, M-33, M-35 | derived; the table run in probe 1 |
 | AC-6 | `refusalData` (U-17), N-3; W17; M-24, M-32 | derived; the size run in probe 2 |
 | AC-7 | U-21 to U-28, N-12, F-2; S1 to S5; M-12, M-13, M-31 | derived |
-| AC-8 | R-2 to R-4, R-9; M-14 | derived |
+| AC-8 | R-2 to R-4, R-9; M-14 | read again for A2; seen failing in run 19; M-14's other 61 tests: section 6 |
 | AC-9 | section 6; steps I1, I5 | — |
 | AC-10 | section 6, "Existing tests that change on purpose"; SC-1 | — |
 | AC-11 | I0, I6; section 8 | — |
@@ -4451,6 +4646,13 @@ The record's close-out texts are written already and are applied only if its con
 | The plan gates' first round (A1) | `sdlc/artifacts/build/sprints/sprint-025/U-088/plan-review.md`, `contract-verification.md`, `expert-depth-check.md` | In full: every finding has a row in "Amendment A1" |
 | CR-025 (A1) | `sdlc/artifacts/build/change-records/CR-025-a-refused-message-holds-back-only-its-own-kind-before-u-088.md` | In the parts section 13, item 12, names: what it did otherwise than this plan proposed; its close-out conditions; what U-089 must find |
 | Rulings 222 to 224 (A1) | the story's "Implementation Notes" | In full |
+| Rulings 225 and 226, and the orchestrator's note on the build (A2) | the story's "Implementation Notes" | In full; ruling 226 binds Amendment A2 |
+| The build's evidence and log (A2) | `sdlc/artifacts/build/sprints/sprint-025/U-088/evidence/M-14.txt`, `sdlc/artifacts/build/sprints/sprint-025/U-088/implementation-log.md` | The run that did not match, in full; the log in the parts section 13, item 13, names |
+| The result files of run 19 (A2) | `app/build/test-results/testDebugUnitTest/TEST-*.xml` (the build folder; no repository files) | The failure's text and the error streams of the five classes |
+| The tests and fixtures under M-14 (A2) | `app/src/test/java/com/zegoggles/smssync/mail/transport/ScriptedImapServer.kt`, `RefusalTextTest.kt`, `RefusedAppendTest.kt`, `RefusedKindsTest.kt`, `HungConnectionTest.kt`; `app/src/test/java/com/zegoggles/smssync/service/RefusedBackupResultTest.kt`, `CancelBeforeUploadTest.kt`, `BackupTurnFixtures.kt` (`:99-111`) | In the tree at `final`: every test of A, X and K by its script; the cancel tests; the fixtures |
+| The library's write and read paths (A2) | `k9mail-vendored/src/main/java/com/fsck/k9/mail/store/imap/ImapFolder.java`, `ImapConnection.java`, `ImapResponseParser.java`, `ImapStore.java`; `k9mail-vendored/src/main/java/com/fsck/k9/mail/internet/MimeMessage.java`, `MimeHeader.java`, `TextBody.java`; `k9mail-vendored/src/main/java/com/fsck/k9/mail/filter/SignSafeOutputStream.java`, `EOLConvertingOutputStream.java` | The lines section 13, item 13, names: how a text is written, what a command after the server's close meets |
+| `K9MailTransport.java`, `BackupWorker.kt`, `WorkerCancellation.kt` (A2) | `app/src/main/java/com/zegoggles/smssync/mail/transport/`, `app/src/main/java/com/zegoggles/smssync/service/` | In the tree at `final`: the folder the adapter hands out; the loop, its catches and ends; the close at a cancel |
+| The earlier builds' runs of the seven runs again (A2) | `sdlc/artifacts/build/sprints/sprint-025/BUG-049/evidence/M-3.txt`, `M-4.txt`, `M-5.txt`, `M-14.txt`, `M-16.txt`, `R-51-5.txt`, `R-86-13.txt`; `sdlc/artifacts/build/sprints/sprint-025/BUG-051/evidence/M-5.txt` | Their result lines and failed tests: each matched, once |
 | BUG-049's plan, tool and evidence | `sdlc/artifacts/build/sprints/sprint-025/BUG-049/plan.md`, `evidence/tools/bug049.py`, `evidence/I4-{coverage,missed,lines}.txt` | The form; the tool's frame; the injections run again; the coverage at HEAD |
 | BUG-045's tool | `sdlc/artifacts/build/sprints/sprint-025/BUG-045/evidence/tools/bug045.py` | The thirty timing-dependent lines of package `activity` |
 | The framework's plan template | the plugin's `templates/build-artifacts/build-plan.md` | The required parts |
@@ -4465,7 +4667,7 @@ The record's close-out texts are written already and are applied only if its con
 
 ## Verdict
 
-**PASS,** for a build that starts at a commit with this plan on `44c94c51`'s documents and code: CR-025 is `implemented` and applied (C2, checked at I0 by five blobs), and rulings 222 to 224 have settled the scope concerns that were the orchestrator's (C3). The three contracts are approved; the contract verification held 167 of their sentences against the planned code and found none untrue, and Amendment A1 changes no behaviour of that code. The plan's words and the planned comments now say "pass" where the contracts do, and "gone through" as CNTR-MODERNIZATION-004 has it. The loop, the marks, the subtype, the filter, the result's data and the screen are given as code that compiles; every edit is applied by the plan's own tool, whose blobs come from a clone of `44c94c51`; every injection applies and compiles; CR-025's close-out conditions are counted on that clone. **What the plan still does not have is a run of the app's tests:** the red labels and the expected failing sets are derived (by the planner, and for the first text a second time by the plan review), and the decision table stops the build at the first difference. BUG-057's first criterion is a part that one constant takes out of the code; taking it out of the contracts now needs a correction record.
+**PASS,** for a build that starts at a commit with this plan on `44c94c51`'s documents and code: CR-025 is `implemented` and applied (C2, checked at I0 by five blobs), and rulings 222 to 224 have settled the scope concerns that were the orchestrator's (C3). The three contracts are approved; the contract verification held 167 of their sentences against the planned code and found none untrue, and Amendment A1 changes no behaviour of that code. The plan's words and the planned comments now say "pass" where the contracts do, and "gone through" as CNTR-MODERNIZATION-004 has it. The loop, the marks, the subtype, the filter, the result's data and the screen are given as code that compiles; every edit is applied by the plan's own tool, whose blobs come from a clone of `44c94c51`; every injection applies and compiles; CR-025's close-out conditions are counted on that clone. **Amendment A2** changes one expected set and the tool's judge, after the build's run 19: M-14 has one test that must fail and 23 whose result under that fault is not determined; no test, wait, code or pristine copy changes, and `u state final` with the new tool prints the same 24 lines on the working tree. The build goes on at session 2's second part (runs 20 to 35). **What the plan did not have when it was written is a run of the app's tests:** the red labels and the expected failing sets are derived (by the planner, and for the first text a second time by the plan review), and the decision table stops the build at the first difference. BUG-057's first criterion is a part that one constant takes out of the code; taking it out of the contracts now needs a correction record.
 
 ## Phase Completion Report
 ---
@@ -4476,5 +4678,5 @@ artifact_path: "sdlc/artifacts/build/sprints/sprint-025/U-088/plan.md"
 story_status: "in-progress"
 current_build_phase: "planning"
 errors: []
-notes: "Amendment A1 after the plan gates' first round and ruling 224, on 44c94c51 (CR-025 applied). No behaviour of the planned production code changes. Words and comments: 'never a success' is said of a pass, with the one case in which a run succeeds; 'gone through' and the removal of a mark have 'in a pass that ended without another failure', also in the comment of BackupAttempt and in the hand-over to U-089; the filter's javadoc says what the contract says. Steps: each has its repeat for rows D5 and D16 as commands with -r2 names. Start condition C2 names CR-025 and five blobs; section 11 points to the record. The screen tests wait 30 s. New: one assertion on the published counts (K1, K2) and three injections (M-34 for W14, M-35 for X10, M-36 for the count). 47 + 1 tests as before; 36 + 1 injections, 7 run again; 50 Gradle runs in three sessions (17, 17, 16). CR-025's fifteen searches, count A, 1164 and the four numstat pairs counted again on the clone. Compiled and applied outside the app; no test of the app was run."
+notes: "Amendment A2 after the build's stop at injection M-14 (run 19, row D4) and ruling 226, at HEAD 9129eeda (the build's START). M-14's expected set was wrong: under that fault the library writes a refused message's text in four writes, the scripted server ends the connection's thread at the text's empty line and closes the socket, and a write after that can end the upload as an I/O error in place of the refusal. New set: A_SAME must fail with the planned text; 23 tests of A, X and K may fail or pass (not determined, not predicted); 38 must pass. The tool's judge has a may-fail set (MAY); its new blob is in section 5 and in the check S2b-check. M-14 is run again as inj M-14 M-14-a2; the first run's files stay. The 30 runs not yet run were read again for the same mechanism and for timing: no set changes; R-49-14 rests on a race with about 0.48 s of room and stays required; M-27 with K8c is read and was never run. Session 2 goes on with the runs 20 to 35, session 3 has 36 to 51. No test, wait, code, pristine copy or blob of a state changes: u state final with the new tool prints 24 ok on the repository's working tree. No Gradle and no test of the app was run by the planner. Amendment A1 stands as it was."
 ---
