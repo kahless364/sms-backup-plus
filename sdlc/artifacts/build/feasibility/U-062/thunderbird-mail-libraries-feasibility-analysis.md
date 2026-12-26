@@ -4058,3 +4058,23 @@ Recorder: Orchestrator.
 Rulings in this record: 230, 231, 232, 233.
 
 Recorder: Orchestrator.
+
+---
+
+### Record 105 — 2026-12-26 (story U-089: the plan gates passed; Amendments A1 and A2; rulings 234 to 236)
+
+**The plan of story U-089 has passed its three gates:** contract verification and plan review at their first round, the depth check at its second, limited one. The first instances of all three stopped on a usage limit before they wrote anything; new instances on another model did the work. The plan had been amended before the gates (Amendment A1: a wrong expected value, the contract's words, the change record's close-out searches run on a clone). **Beyond what earlier gates did,** the depth check ran the 56 planned tests in three states, all 41 injections and the 1164 existing tests outside Gradle in a scratch clone: as planned, with one existing test that fails by that set-up and fails there without the change too. The build's own runs decide.
+
+**Ruling 234 (orchestrator):** the planned test that reads "alert once" stays, with its injection; CR-026 gets an addition at the close, because the record as applied says that no test shows it. A limit (the switch-off forgets the stretch by a deferred write) is confirmed by the plan's author, with two additions for the same place.
+
+**Ruling 235 (orchestrator), on the gates' findings:** the plan and the contract's limit (3) were untrue as worded: they said that with the regular schedule "Never" new messages every few minutes keep every backup from giving up. Read by the orchestrator in the scheduler: the content trigger runs at most once in 15 minutes, and with the default delay a failing backup gives up after about 8.5 minutes plus the time of its attempts. What is true is limited to slow attempts (about 78 s or more each) and to a delay of 30 minutes or 1 hour, with which the backup never starts. The orchestrator had put the untrue form to the product owner and corrected it. A new stated limit: a backup that finds nothing to send asks no server, counts as complete and ends the stretch. The plan is amended in words only; the contract is corrected by CR-026's addition at the close, because the build compares the documents' blobs.
+
+**Ruling 236 (orchestrator):** four sentences of the plan corrected after the depth check's second round; no gate again.
+
+**The build:** 56 new tests (1164 becomes 1220), 41 injections, 46 Gradle runs in three developer sessions.
+
+**For the product owner, open and not blocking:** as in Record 104, with the corrected limit above, and whether a backup that finds nothing to send may end the count of failures (with B-5).
+
+Rulings in this record: 234, 235, 236.
+
+Recorder: Orchestrator.
