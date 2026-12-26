@@ -349,8 +349,6 @@ REQ-MODERNIZATION-012 it MUST:
 - **Version before that:** v3 (amended in place by CR-021, 2026-12-24). The signature of `appendMessages` changes in this text from `void` to `long`, and its `throws` clause gains `RequiresLoginException`; the policy below calls a changed signature breaking for the engine. No consumer has to change: the code has had this signature since stories U-025 and U-042 (BUG-010), and its one caller, `BackupWorker`, uses the returned date. New is what a return and a throw mean (Rule 6). `status` remains `approved`.
 - **Earlier versions:** v2 (amended in place by DES-MODERNIZATION-012 / REQ-MODERNIZATION-012; v1 introduced by MU-008 / DES-MODERNIZATION-009), implemented by story U-030. That amendment is below-the-port (adapter construction + converter collaborator) and **non-breaking for consumers** (it narrows `throws` clauses and strengthens the ACL invariant; no port signature changes).
 
-> **Code not yet at v5 (CR-025), until story U-088 is done.** v5 states the target. The code differs in three points. (1) There is no type `MessageRefusedException`: a refused `APPEND` is thrown as a plain `MailException`, like every other refused command, and the vendored library's `NegativeImapResponseException` is not public and has no nested type for it. (2) Nothing reads or filters the free text of a refusing reply; it stands only in the message of the exception's cause, together with the command. (3) The backup worker does not go on after a refusal: a refused message holds back everything that comes after it in the run, the other kinds included, as the known gap said before v5. Affected here: the fourth type of the exception hierarchy and its row in the translation table; the bracket in the interface's comment; in Rule 6 the sentences on the subtype in "Throw", the part "The server's reason", in the known gap "a message the server refuses every time" that the run goes on with the other kinds, and in the known gap "the same date" the sentence on the refusal's mark; the comment of v5 in the backup example. The orchestrator deletes this note when story U-088 closes.
-
 ### Changelog
 
 - **v5 — 2026-12-26 (CR-025; story U-088; the product owner's decisions PO-U of 2026-12-24, decision appendix Record 88, and PO-X of the same day, Record 90; the orchestrator's rulings 195, 196, 221 and 222).**
@@ -358,10 +356,11 @@ REQ-MODERNIZATION-012 it MUST:
   2. **Rule 6, "The server's reason",** in place of "Not promised here": the exception carries the reply's free text, filtered for display, or none.
   3. **Rule 6, known gap "a message the server refuses every time":** it holds back the later entries of its own kind and no other kind, because after a refusal the run goes on with the other kinds (CNTR-MODERNIZATION-004 v8, Error Handling); the app never skips a message (PO-U). Three accepted limits are named: a limit per backup, a restore or a Skip beside a held-back SMS, and that only a refused `APPEND` lets a run go on.
   4. **Rule 6, known gap "the same date"** (ruling 196): a refusal is named as a way into it, which it was before v5 too; new with v5 is only that the refusal's mark goes with the next pass that goes through the kind and ends without another failure (CNTR-MODERNIZATION-004 v8, Error Handling, "The marks"). And the gap is open without a throw as well: when a run ends between two entries of one date, and for an entry that becomes visible late. Reasoned from a reading of the two queries; run by nobody; BUG-052 holds the gap.
-  5. Consequences in the interface's comment, in the breaking-change policy and in the backup example; a bullet in Rule 6 says what the sentences of v5 rest on.
+  5. Consequences in the interface's comment, in the breaking-change policy and in the backup example; a bullet in Rule 6 said what the sentences of v5 rested on before the build (at the close: what was shown, item 8).
   6. **Frontmatter:** `CR-025` in `change_records`.
-  7. The code reaches items 1 to 3 with story U-088; until then the note above says how it differs.
-- **v5, the part for bug record BUG-057 — 2026-12-26 (CR-025, its edits Q-6 and Q-7; BUG-057, AC-1; the orchestrator's ruling 221).** Rule 7, "Rule 6 stands": an upload does not begin late in the grace behind the opening of a folder, because the engine asks once more whether the run is cancelled right before the upload (CNTR-MODERNIZATION-004 v8, Rule 9). No operation, signature or exception mapping changes. The code reaches this with story U-088; until then the sentence says how the code differs.
+  7. Story U-088 brought the code to items 1 to 3; it is done.
+  8. **Completed at the close of story U-088 (2026-12-26; CR-025, its addition at the close; the orchestrator's rulings 224 to 228); no version step.** Rule 6 says what was shown and by what, and what nobody ran. "The server's reason" has a third stated limit of the user name's replacement (a stored name with a blank at its end) and says that the filter has run on a desktop Java runtime only and that the server's words can close a consumer's quotation marks. "Throw" and Error Handling name one known case that is no refusal although its reply is tagged and not `OK` (an unchecked exception; reasoned, run by nobody; as before v5). The known gap "a message the server refuses every time" and the backup example say "pass" where they said "run", as CNTR-MODERNIZATION-004 does. The bug records that hold what stays open: BUG-061 (the filter and the server's words) and, for the same date, BUG-052. No operation, signature or exception mapping changes.
+- **v5, the part for bug record BUG-057 — 2026-12-26 (CR-025, its edits Q-6 and Q-7; BUG-057, AC-1; the orchestrator's ruling 221).** Rule 7, "Rule 6 stands": an upload does not begin late in the grace behind the opening of a folder, because the engine asks once more whether the run is cancelled right before the upload (CNTR-MODERNIZATION-004 v8, Rule 9). No operation, signature or exception mapping changes. Story U-088 brought the code there; it is done.
 - **v4 — 2026-12-25 (CR-023; bug record BUG-049; the product owner's decision PO-S of 2026-12-24, decision appendix Record 84, that BUG-049 is fixed in this sprint before story U-073; the orchestrator's rulings 208 to 211 on the scope concerns of BUG-049's plan and of CR-023 and on its review).**
   1. **New operation `close()`,** with a default that does nothing. It ends a transport's use of the network. The port in the code has one more operation, `importMessageBody`, which this contract still does not list (CR-021).
   2. **New Rule 7:** what `close()` does, also to a call in flight; who closes, and that a restore does not; the time limits of a call, among them a new limit of 300 s for the server's answer, counted from the last byte the transport has sent; what a restore does when a limit ends a call; eight known gaps, which are the accepted limits (1) to (8) of CNTR-MODERNIZATION-004's Rule 9, among them that a close does not end a write that is blocked on an encrypted connection. A change of the mail library must preserve the rule (Backward compatibility).
@@ -428,7 +427,12 @@ REQ-MODERNIZATION-012 it MUST:
      whatever its text says, and so is an I/O error. A refused `APPEND` has the subtype
      `MessageRefusedException` (v5, CR-025; story U-088). Every final, tagged reply to an
      `APPEND` that is not `OK` counts as one, also a reply with another status word than `NO`
-     or `BAD`, which no server that keeps to the protocol sends. No other failure has that
+     or `BAD`, which no server that keeps to the protocol sends. One known case is none,
+     although its reply is tagged and not `OK`: a reply that is no status reply and has
+     `[ALERT]` with a list in round brackets behind it would make the library throw an
+     unchecked exception as it takes the alert's text, and that exception would cross the
+     port (reasoned by the security review of story U-088 from the parser; run by nobody; the
+     same before v5; held by BUG-061; Error Handling). No other failure has that
      subtype, and no other operation of the port throws it: not an I/O error, not a reply that
      cannot be read, not a refused login, not a folder that the server refuses to open (a
      refused `SELECT` or `NOOP` at the head of an upload included), and not the search for the
@@ -470,12 +474,28 @@ REQ-MODERNIZATION-012 it MUST:
      and as the server's words, never as a format string or as markup. The exception's own
      message is not for display (the hierarchy above). What is shown, and to whom, is the
      consumer's (CNTR-MODERNIZATION-004 v8, Error Handling; CNTR-MODERNIZATION-006, Error
-     Handling). Stated limits (story U-088, stated limit 5; ruling 223 (4)). A text that is
-     not ASCII can come out garbled, because the library reads one character for each byte.
-     For the same reason a user name with characters outside ASCII is not found in a text
-     that the server sends as UTF-8, and a name that the server writes in another form (a
-     part of it, or encoded) is not found either (reasoned from the library's reading and
-     the filter; run by nobody; the text is shown to the owner alone). What a real mail
+     Handling). Stated limits (story U-088, stated limit 5; rulings 223 (4) and 228 (5); bug
+     record BUG-061 holds those of the filter). A text that is not ASCII can come out
+     garbled, because the library reads one character for each byte. For the same reason a
+     user name with characters outside ASCII is not found in a text that the server sends as
+     UTF-8, and a name that the server writes in another form (a part of it, or encoded) is
+     not found either (reasoned from the library's reading and the filter; run by the
+     security review of story U-088 on the built filter, outside the app, for a name with an
+     umlaut sent as UTF-8 and for a part of an address, and found as stated; through the
+     library or a server run by nobody; the text is shown to the owner alone). A stored name
+     with a blank at its end is not found in a text that has the name without the blank (run
+     by the same review on the built filter). The filter lets a straight quotation mark
+     through, so the server's words can close the quotation marks between which a consumer
+     shows them, with a straight mark where the app's are curly (run by the same review;
+     CNTR-MODERNIZATION-006, Error Handling). The filter walks the whole line before it cuts,
+     so its time grows with the line's length (run by the same review on a desktop: 16.5 s
+     for a line of 40 million characters with a name of 254); by that review's reasoning this
+     time runs on the worker's thread and a cancel does not end it, so the bound of
+     CNTR-MODERNIZATION-004's Rule 9 is not stated for it. The filter has run on a desktop
+     Java runtime only, in the tests of the app and in the probes; on Android its character
+     classes and its search without regard to case use other tables, and the story's check
+     on a device could make no refusal (by the same review nothing that can arrive today,
+     one character for each byte, depends on the difference: reasoned). What a real mail
      server writes when it refuses, and in which character set, is not known. A change of
      the mail library must keep the type; with a library that gives no free text for a
      failed `APPEND` the text is null (Backward compatibility).
@@ -493,8 +513,10 @@ REQ-MODERNIZATION-012 it MUST:
    - **Known gap: a message the server refuses every time (v5, CR-025; story U-088).** The app
      never skips it on its own: the product owner has decided so (PO-U). Every backup that
      comes as far as the message offers it again (exception: the next gap), and until the
-     cause is removed it holds back the later entries of its own kind in each run. It holds
-     back no other kind: after a refusal, and only then, the run goes on with the other kinds
+     cause is removed it holds back the later entries of its own kind in each pass (a run has
+     a second pass only after a renewed XOAUTH2 login, and that pass offers every kind
+     again). It holds back no other kind: after a refusal, and only then, the run goes on
+     with the other kinds
      (CNTR-MODERNIZATION-004 v8, Error Handling, "A message the mail server refuses"). Before
      v5 a refused SMS also held back all MMS and call-log entries, and a refused MMS all
      call-log entries. Three accepted limits (rulings 195 and 196; story U-088, "Stated
@@ -531,17 +553,48 @@ REQ-MODERNIZATION-012 it MUST:
      dates and cut at the limit, and neither kind has a look-back (`BackupQueryBuilder`).
      The ways without a throw are reasoned from that reading and were run by nobody. BUG-052
      holds the gap; story U-088 does not build it.
-   - **What the sentences of v5 rest on (CR-025), until story U-088 is done.** No test of the
-     app has run them. The planned code was read and, outside the app, compiled (the plan of
-     story U-088, its sections 3 to 5 and 13). One probe outside the app was run for that
-     plan: the library's own parser from the last build, the planned type for a refused
-     `APPEND` and the planned filter gave, for 20 final replies and three direct inputs, the
-     texts that "The server's reason" describes. That no other failure has the subtype is
-     read in the planned change of the library, which constructs the type at one place, the
-     test of the final reply to an `APPEND`, and in the planned adapter, which catches it in
-     `appendMessages` alone. What a backup does after a refusal is read in the planned
-     worker. The tests of story U-088 are planned, and what they are to show is derived, not
-     run. The orchestrator replaces this bullet when story U-088 closes.
+   - **What was shown (v5; story U-088).** By tests of the app, against a scripted server on
+     the loopback address, unencrypted, with the real adapter and mail library; they passed in
+     the end gate of the build (`evidence/I6-gate.txt` beside the story's plan: 1164 tests, 0
+     failures). Through the port (`RefusalTextTest`, 10 tests): a refused `APPEND` is a
+     `MessageRefusedException` with the server's words and with the library's exception as
+     its cause; through the server, these cases of the filter: a reply without words;
+     control characters, a line feed, a no-break space and a soft hyphen; a long text; the
+     user name in any case of its letters, replaced before the cut; another status word; the
+     signs of a format string (`%s`, `%1$d`), markup and a link, which are passed on. A
+     search that is refused after the `OK`, and a refused `SELECT`, are no refusal. And, on
+     the filter alone, that an empty or a missing user name replaces nothing and that no
+     surrogate pair is cut. Each of the ten was seen failing at least once: seven on the
+     version of the code that does nothing (`evidence/I1-red.txt`), the other three each
+     under one fault that the build put into the complete code (the search and the `SELECT`:
+     `evidence/M-5.txt`; the user name: `evidence/M-30.txt`; the surrogate pairs:
+     `evidence/M-35.txt`). A test stops at its first failing line, so a run proves one
+     asserting line of it, and a line that failed in no run has only passed. Of what is
+     named above these are: that the library's exception is the cause; of the replies without
+     words, the two with a response code in brackets; the four characters of Latin-1; the
+     refused `SELECT` (the worker's test of a folder that cannot be opened failed under the
+     same fault); the missing user name; and of the surrogate pairs the cut after an odd
+     number of units and the surrogate without its partner. Under one fault, M-14, the
+     scripted server's conversation breaks, and what a test that uses that server does then
+     is not determined: the failure of one of these ten in each of its two runs shows
+     nothing (rulings 226 and 227). With the real
+     worker on top (`RefusedKindsTest`, 12 tests): that a refusal holds back its own kind
+     only, and that four other failures end the run (CNTR-MODERNIZATION-004 v8, Error
+     Handling, "What was shown"). By probes outside the app: for the plan of story U-088 the
+     library's own parser from the build before the story, the planned type and the planned
+     filter gave, for 20 final replies and three direct inputs, the texts that "The server's
+     reason" describes; and the security review of story U-088 ran the built filter for the
+     three limits of the user name and for the quotation mark, as "The server's reason"
+     says. Read or reasoned only, and run by
+     nobody: what a real mail server writes when it refuses, and in which character set; a
+     text beyond Latin-1, or one sent as UTF-8, as a server sends it (one test sends four
+     characters of Latin-1 through the scripted server, and the filter alone meets
+     characters beyond them); a user name outside ASCII, or in another form, through the
+     library and a server; the filter on Android's own runtime;
+     the limit per backup and the restore of the known gap "a message the server refuses
+     every time"; every way into the known gap "the same date"; and anything of a refusal on
+     a device: the story's check there (`evidence/device-check.txt`) met none, because the
+     owner's server refuses nothing; an ordinary manual backup still ended in "Done".
 7. **Closing a transport, and the time limits of a call (v4, CR-023 and CR-024; bug record
    BUG-049; rulings 208 to 211 and 213 to 215).** The rule holds for a backup and a restore
    alike, except where it names one of them.
@@ -736,8 +789,7 @@ REQ-MODERNIZATION-012 it MUST:
      An upload does not begin late in the grace because the calls before it, the opening of a
      folder with its logins, took their time: when the folder is open the engine asks once
      more whether the run is cancelled, and a cancelled run begins no upload
-     (CNTR-MODERNIZATION-004 v8, Rule 9; v5, CR-025, its part for bug record BUG-057, AC-1; not
-     in the code until story U-088 is done with that part: until then such an upload begins).
+     (CNTR-MODERNIZATION-004 v8, Rule 9; v5, CR-025, its part for bug record BUG-057, AC-1).
      If the call returns within the grace, the
      message is stored and recorded once. A cancel during an upload is an ordinary event, though
      not a frequent one (CNTR-MODERNIZATION-004, Rule 9, which names where such cancels come
@@ -823,8 +875,12 @@ REQ-MODERNIZATION-012 it MUST:
      message. (c) By reading or general knowledge only: a connect and a lookup in flight; the
      adapter's pause; the figure of 300 s, which is the default in the code; the grace near its
      2 s through the worker (the model in (b) is of the helper alone); when a cancel still
-     leaves a second copy ("Rule 6 stands": nobody ran a cancel early in a pass of the loop, or
-     a large message on a slow link); that the close at a cancel has a thread of its own; that
+     leaves a second copy ("Rule 6 stands": a cancel early in a pass of the loop was run by one
+     test of the app, with a transport double that waits in the opening of a folder and with
+     no real socket (`CancelBeforeUploadTest`, story U-088; bug record BUG-057, AC-1), and
+     three times on a device, where each run ended before an upload was recorded
+     (CNTR-MODERNIZATION-004, Rule 9); nobody ran a large message on a slow link); that the
+     close at a cancel has a thread of its own; that
      `close()` does not throw; the retry after a limit; the login by XOAUTH2 in known gap 8; the
      one place where the library skips on a connection's stream, which no input was found to
      reach; a connection that the library drops without closing it (two paths were read); after
@@ -864,7 +920,9 @@ REQ-MODERNIZATION-012 it MUST:
 
 All cross-boundary failures are communicated as app-owned `MailException` (or a subtype), or as
 `RequiresLoginException`, which is not a subtype of it (translation table; v3, CR-021); the known
-exceptions are three: a malformed reply (Rule 6); a further call on a folder whose cut
+exceptions are four: a malformed reply (Rule 6); a tagged reply to an `APPEND` that is no status
+reply and has `[ALERT]` with a list behind it (Rule 6, "Throw"; reasoned, run by nobody; held by
+BUG-061); a further call on a folder whose cut
 connection could not be replaced (Rule 7, "A call that a limit ends"; v4, CR-024); and, in a
 restore, a failure inside the reading of a message's body that is no I/O error, which the
 library's parser throws on as an unchecked exception: a body that the MIME parser refuses, and a
@@ -906,7 +964,7 @@ try {
             // ... only now: watermark (from confirmedMaxDate), look-back record, count ...
             // v5 (CR-025): this example leaves one catch out. The worker catches a
             // MessageRefusedException here, by its type, which only the upload throws, holds
-            // the refused kind back for the rest of the run and goes on with the other kinds
+            // the refused kind back for the rest of the pass and goes on with the other kinds
             // (CNTR-MODERNIZATION-004 v8, Error Handling).
         }
     }

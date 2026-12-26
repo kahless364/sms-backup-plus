@@ -332,9 +332,11 @@ Both sides MUST honor these:
   a `State` with `state == ERROR` and a non-null `exception` (see `State.isError()`,
   `State.getErrorMessage()`), emitted via `emitState`. The boundary does NOT throw across
   itself; consumers render the error from the carried `State`.
-- **The error state of a refused backup (CR-025; story U-088; not in the code until that
-  story is done: until then the error state of every failed backup carries a plain
-  `MailException`).** When a backup that was started on the screen fails because the mail
+- **The error state of a refused backup (CR-025; story U-088; the state, its general text
+  for other readers and what the status row makes of it are shown by the five tests of
+  `RefusedBackupScreenTest`, from the view model through WorkManager's test library to the
+  status row under Robolectric, and on no device; the limits at the end of this bullet are
+  read, not run).** When a backup that was started on the screen fails because the mail
   server refused a message and nothing else failed (CNTR-MODERNIZATION-004 v8, Error
   Handling), `MainViewModel` emits a `BackupState` with `state == ERROR` whose `exception` is
   the app-owned `service.exception.RefusedBackupException`. It carries the refused kinds
@@ -345,7 +347,11 @@ Both sides MUST honor these:
   shows it as any other error. The status row makes its own sentence of the two values: the
   kinds in brackets, by the names the app has for them (working assumption WA-1 of story
   U-088, open to the product owner), and the server's text as an argument of that sentence,
-  as plain text; or it says that the server gave no reason. No field, constructor, method
+  as plain text; or it says that the server gave no reason. The sentence puts the server's
+  text between quotation marks, and the filter lets a straight quotation mark through: the
+  server's words can close the quotation themselves, with a straight mark where the app's
+  are curly, and read on as if they were the app's (run by the security review of story
+  U-088 on the built filter, outside the app; held by BUG-061). No field, constructor, method
   signature or `SmsSyncState` value changes, and `State` is not edited. Accepted limits (story
   U-088, stated limits 6 and 8). The state is emitted only for a backup that the screen
   started and still observes when it ends; it lives until the next state is emitted, and no

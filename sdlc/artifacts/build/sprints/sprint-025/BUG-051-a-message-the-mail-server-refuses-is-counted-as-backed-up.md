@@ -171,3 +171,9 @@ After the loop in `appendMessages`, test the tagged reply: anything but `OK` thr
 ## Notes
 
 Raised on 2026-12-24 from the security review of BUG-045 (which rated it Medium and said the rating was a judgement). Rated high here, because the loss is silent and lasting and the status says the opposite. The product owner has not yet said when it is to be fixed.
+
+### Addendum of 2026-12-26 (from the close of story U-088)
+
+**Two things the mail library does with a server that does not keep to the protocol, seen in the depth check of story U-088's plan** (`sdlc/artifacts/build/sprints/sprint-025/U-088/expert-depth-check.md`, O-2; run there on the library's class files against a scripted server, on the planned files and on those of the build before; **not read by the orchestrator in the code**): a tagged `OK` in place of the go-ahead counts as stored although the message's text was never sent; and a second go-ahead sends the text twice. Both belong to this record's accepted limit "the tag is not compared". A server that keeps to the protocol does neither. Story U-088 changed neither.
+
+**What story U-088 built on this record's fix:** a refused upload now has a type of its own at the mail port (`MessageRefusedException`); the run goes on with the other kinds and holds the refused kind back; nothing is recorded for the refused message, as this record's fix has it. One test of this record changed on purpose (`RefusedAppendTest`: the assertion of the exact class; the two tests whose refused manual backup now ends as a failure and not as a retry).

@@ -1373,6 +1373,615 @@ X-6 of CR-018 (story U-073) replaces the sentence "These states are read in the 
 
 ---
 
+## Addition of 2026-12-26, at the close of story U-088
+
+Story U-088 is built (commit `83d6272f`), reviewed, checked on a device and validated. This record was applied before the build with `PART_B57 = True` (commit `44c94c51`), and the part for BUG-057 was built. Its 23 close-out edits were written before the build, from the planned tests. **This addition holds each of them against what ran,** replaces seven by texts that say what was shown and no more, adds eight edits that the rulings 225 and 228 and the contract verification's close notes ask for, and gives the conditions of the close-out table as they were found on the commit. The orchestrator runs `closeout` and `close` afterwards.
+
+`<start>` is `9129eeda` and `<end>` is `83d6272f`. Line numbers of code are those of `83d6272f`. "The log" = `sdlc/artifacts/build/sprints/sprint-025/U-088/implementation-log.md`; "the evidence" = the files of `sdlc/artifacts/build/sprints/sprint-025/U-088/evidence/`, named here by their file names; "the QA record", "the code review", "the security review" and "the contract verification" = `qa-results.md`, `review-code.md`, `review-security.md` and `contract-verification.md` in the story's folder. Rulings 224 to 228 are in the story's Implementation Notes.
+
+**What this addition changes outside itself:** the script under "Applier's check" (it knows the seven replaced edits and holds the new blobs after the close-out), the two tables of blobs (their last two columns), "The output" (run again with the script as it stands, on copies of the documents as they were before this record), and two sentences beside the script that name its counts. Nothing else: the rounds, the edits of the first part, the 23 close-out edits and their table, the reviewer's section and "Execution" are as they were. The seven replaced edits stay in the record with their ids; the script reads them and does not apply them.
+
+### What was read for it
+
+In full: the story's rulings 224 to 228; `evidence/device-check.txt`; bug record BUG-061; the log's head, summary, "The Three Lists" and "In the Plan's Words"; the QA record's parts on the injections, on M-14, on the device check, on this record's conditions, "Shown by Nothing" and "Not Examined"; the code review's warnings and observations; the contract verification's second pass, sections 4 and 5. In the evidence: the totals and `RESULT` lines of `I1-red.txt`, `I3-b57red.txt`, `I4-suite.txt`, `I6-gate.txt` and `I6-final.txt`; the failing lines of `M-7.txt` and `M-17.txt`; the lines of `M-14.txt` and `M-14-a2.txt` around the required test and the `RESULT` lines of both. In the code at `83d6272f`: the five new test files, which are letter for letter the files of the plan as amended (compared by script); the loop of `BackupWorker.kt` (`:405-446`); the filter (`MessageRefusedException.java:60-100`); the adapter's folder objects (`K9MailTransport.java:432-458`); the default labels (`DataType.java:16-17`); `AlertResponse.java`; the stored user name (`AuthPreferences.java:204-206`, `:304-306`); the two strings (`strings.xml:73-74`).
+
+### The 23 close-out edits, one by one
+
+"Stands" = every sentence of the edit's new text is true of what ran, and the edit is applied as written. "Replaced" = the edit is not applied; the edit named takes its place, with the same old text.
+
+| Edit | Result | Against what |
+|------|--------|--------------|
+| Z-1 | Stands | The list of open code goes: the code does what item K-7 said it did not yet do (the searches below), and the tests that the version line calls a gate exist and passed (`I6-gate.txt`) |
+| Z-2 | **Replaced by Z-15** | Its sentence is true; the changelog entry gets an item 8 on what the close added, and names the bug records that hold what stays open, BUG-061 among them (ruling 228 (5)) |
+| Z-3 | **Replaced by Z-16** | Five things. (1) It did not say how far the tests are proven: each was seen failing at its first failing case only, so the cases for `INCOMING` and `BROADCAST_INTENT` of the retry and of the known refusal, attempts 2 and 5 of a `MANUAL` run and attempt 64 of the cap have only passed (read in `M-17.txt:171-177` and `M-7.txt:179-185`, where the `REGULAR` case fails; since the last round the list is whole and made from all the evidence files, and the `MANUAL` case of a refusal in a second pass, which this row named with the QA record, is not in it: it failed under M-15). (2) The two clauses of "The marks" that no test shows were missing (ruling 225 (3)). (3) Nothing said that the fault M-14 proves none of these tests (rulings 226 and 227). (4) "That a mark outlives the process" and the waits between the attempts were missing from what nobody ran (the QA record, "Shown by Nothing"). (5) The evidence is now named. Everything else of its text is true of the built tests, which are the planned ones |
+| Z-4 | Stands | The note of open code goes: searches 1 and 3, and the four numstat pairs |
+| Z-5 | **Replaced by Z-17** | As Z-2, for CNTR-MODERNIZATION-007 |
+| Z-6 | **Replaced by Z-18** | (1) How far the ten tests are proven, with their evidence. (2) Under M-14 one test of this class failed in each of its two runs (`M-14.txt:153`: `userName_isReplacedInAnyCase_beforeTheTextIsCut`; `M-14-a2.txt:148`: `longText_isCutTo200_andEndsInAnEllipsis`), each as a plain mail failure; the text says that this shows nothing (rulings 226 and 227). (3) The security review's two runs of the built filter are a probe outside the app and are named. (4) "The filter on Android's own runtime" was missing from what nobody ran (BUG-061, item 6). Everything else stands |
+| Z-7 | Stands | Five tests of `RefusedBackupScreenTest` passed (`I6-gate.txt:36`); S1 asserts the state, the row's two lines and the general text for another reader; "the limits at the end of this bullet are read, not run" agrees with the QA record's list |
+| Z-8 | Stands | — |
+| Z-9 | **Replaced by Z-19** | "(its AC-1 to AC-8)" was wrong: AC-8 is met by an edited test of `RefusedAppendTest`, which is none of the 47. "Of which it records those that fail before the change" is now a figure: 31 failed on the version that does nothing, 16 are guards, each seen failing under one fault (the log, "The Three Lists"). The limit of "seen failing" is said, and that two tests assert the published counts (Amendment A1 of the plan) |
+| Z-10 | Stands | No test of the story met a real mail server, an encrypted connection or a device (the log, "In the Plan's Words") |
+| Z-11 | Stands | — |
+| Z-12, Z-13, Z-14 | Stand | Searches 1 and 3 |
+| Y-1, Y-2, Y-3 | Stand | Search 14 prints 1 line and search 15 prints 2 (`BackupWorker.kt:435`, `:585`); `CancelBeforeUploadTest` passed at the end gate and failed without the check (`I3-b57red.txt`; `MB-1.txt`). On the device no opening outlasted the 2 s, so the second half of Y-3's sentence ("the close cuts the opening first") stays reasoned |
+| Y-4 | **Replaced by Y-10** | **One clause was untrue of what was done, and the figures are now known.** It said that each try was stopped "within the first second after the tap"; the record has the tap on "Stop" 1.26 to 1.46 s after the worker's start line and 0.21 to 0.22 s after the line that the first message is being sent. It said that the record tells for each try where the tap fell; it does, and all three fell before the check, which is now said with what it is concluded from. No try's tap was left unplaced (ruling 225 (3): no words of its own were needed). The evidence of the one test is named |
+| Y-5, Y-6 | Stand | — |
+| Y-7 | **Replaced by Y-11** | True of the test; the three tries on a device are a second run of "a cancel early in a pass", and the sentence stands in the list of what nobody ran |
+| Y-8 | Stands | — |
+| Y-9 | Stands | The sentence is of tests of the app; the device is named in the same row's last words, which bug record BUG-049's close wrote |
+
+### The edits that are new
+
+| Edit | Asked for by | Where it stands, and why there |
+|------|--------------|--------------------------------|
+| Z-20 | Ruling 228 (2); the code review's W-2 | CNTR-MODERNIZATION-004, the new bullet: "the folder object of the refused kind, with its connection". CNTR-MODERNIZATION-007 has no sentence of the like |
+| Z-21 | Ruling 228 (5); BUG-061, item 5 | CNTR-MODERNIZATION-004, the new bullet, where it says what becomes of a failure's data: a reader of "For periodic work WorkManager … keeps no data of one" would take it that nothing is stored for a quiet backup |
+| Z-22, Z-23 | The contract verification's observation O-2 | CNTR-MODERNIZATION-007, the example's comment and the known gap: "pass" where they said "run", with the one case in which a run has two |
+| Z-24 | Ruling 228 (5); BUG-061, items 1, 2 and 6 | CNTR-MODERNIZATION-007, "The server's reason", among the stated limits |
+| Z-25, Z-26 | Ruling 228 (5); the security review's note N-4 | CNTR-MODERNIZATION-007, "Throw", right behind "Every final, tagged reply … counts as one", which the case breaks; and Error Handling, whose count of the known unchecked exceptions goes from three to four |
+| Z-27 | Ruling 228 (5); BUG-061, item 1 | CNTR-MODERNIZATION-006, the new bullet, where it says that the status row shows the server's text "as plain text" |
+
+**BUG-061's seven items, and where each stands:** item 1 (the quotation marks) in Z-24 and Z-27; item 2 (a name with a blank at its end) in Z-24; item 5 (the text stored with a failed quiet one-time backup) in Z-21; item 6 (desktop Java only) in Z-24 and in Z-18's list; item 7 (the note N-4) in Z-25 and Z-26. **Two are left to the bug record.** Item 4 (only the adapter's one call filters): the contract already binds the producer ("Before it is given out it passes one filter"), and what is open is a safeguard in the code, which goes to story U-073 with the hand-over. Item 3 (the filter walks a whole line before it cuts: 16.5 s for a line of 40 million characters on a desktop, by the review's run): no sentence of "The server's reason" states a time. **It does touch one stated bound,** and that is named here for the orchestrator and not edited: CNTR-MODERNIZATION-004's Rule 9 lets the turn be free within 5 s of a cancel but for ten accepted limits, and by the review's reasoning the filter's time runs on the worker's thread and is not ended by a cancel. It needs a reply of many million characters, which no server that works as mail servers do sends, and it was measured on a desktop only; if it is to stand in Rule 9, it is an eleventh limit there, by the record that takes BUG-061 up.
+
+### What each new or changed sentence rests on
+
+| Sentence | Rests on |
+|----------|----------|
+| The tests passed (Z-16, Z-18, Z-19, Y-10) | `I6-gate.txt`: `BUILD SUCCESSFUL`, `files=118 tests=1164 failures=0 errors=0 skipped=2`; the QA record's own gate run with the same totals |
+| What each class shows (Z-16, Z-18) | The test files at `83d6272f`, read in the second round as the plan had them and compared by script now: equal to the amended plan's, which differs from the first plan in one assertion of two tests (the published counts) and in the wait of the screen tests |
+| "Seen failing at least once"; "31 … and the 16 others" (Z-16, Z-18, Z-19) | The log, "The Three Lists": lists 1 and 2 with the run for each test; `I1-red.txt` (`RESULT run=RED cases=72 expected-failures=39 matches`); the QA record's own count ("48 of 48 new tests seen failing") |
+| "At its first failing case only" (Z-16, Z-19) | Read: `M-17.txt:171-177` (the retry: "end of a refused REGULAR backup at attempt 0", expected `retry`, was `failure(message_refused)`) and `M-7.txt:179-185` (the known refusal: "the first attempt of a REGULAR backup", expected the failure, was `retry`); the tests' loops begin with `REGULAR` (`RefusedBackupResultTest.kt:96`, `:118`, `:412`). Since the last round: a search of the 47 evidence files of the two red runs and of the faults for every failing line of every test ("Last round", the second table) |
+| M-14 (Z-16, Z-18) | Rulings 226 and 227; `M-14.txt:202` (`DOES NOT MATCH`), `M-14-a2.txt:207` (`may-fail=23 of-them-failed=1 matches`); `M-14-a2.txt:129` and `:148` |
+| The two clauses of "The marks" (Z-16) | Ruling 225 (3); the log's list 3; the QA record, "Shown by Nothing" |
+| The folder object (Z-20) | Read: one map entry for each `DataType` (`K9MailTransport.java:434-435`, `:448-457`); `SMS` and `MMS` both take `PreferenceKeys.IMAP_FOLDER` and `Defaults.SMS_FOLDER` (`DataType.java:16-17`). Not run as such: no test asserts which mailbox an MMS goes to after a refused SMS |
+| A failed one-time work keeps its data (Z-21) | The security review's reading of WorkManager 2.9.1's class files (its S-5; BUG-061, item 5). **Not read for this record.** That the worker returns the same data for every type is read (`BackupWorker.kt:532`, `:542-544`) |
+| A name with a blank at its end; a straight quotation mark (Z-24, Z-27) | Run by the security review on the built filter outside the app (BUG-061, items 1 and 2). Read for this record in the filter: the name is searched as it is stored, as a literal (`MessageRefusedException.java:86-88`), after the text was trimmed (`:85`); a quotation mark is in none of the six classes that become a space (`:99-110`). That the stored name is not trimmed: `AuthPreferences.java:204-206`, `:304-306` |
+| Desktop Java only (Z-18, Z-24) | The tests run under Robolectric on the build's Java runtime; the probes ran on a desktop. That nothing which can arrive today depends on the difference is the security review's reasoning |
+| The case that is no refusal (Z-25, Z-26) | The security review's note N-4: reasoned from the parser, run by nobody. Read for this record: the nested type's constructor takes the alert's text first, and `AlertResponse.getAlertText` returns the reply's third element as a string when its second is the list `[ALERT]` (`AlertResponse.java:14-25`). The parser was not read |
+| The check on a device (Y-10, Y-11; the last words of Z-16 and Z-18) | `device-check.txt`, every figure from its lines 28 to 41; the place of the "sending" line before the opening of the folder is read (`BackupWorker.kt:423`, `:435`) |
+
+### The further close-out edits, Z-15 to Z-27, Y-10 and Y-11
+
+Written as the 23 are. Z-15 to Z-19, Y-10 and Y-11 have the old text of the edit they replace. The old texts of Z-26 and Y-11 stand in CNTR-MODERNIZATION-007 since before this record; every other old text was written by the first part. No two edits of the close-out share a word of a document.
+
+| Edit | What must be true | What shows it |
+|------|-------------------|---------------|
+| **Z-15** | As Z-1; bug record BUG-061 exists and holds the security review's six findings and its note N-4 | "The conditions of the close-out table, at `83d6272f`" below: all hold. `sdlc/artifacts/stories/BUG-061-the-mail-servers-words-on-the-screen-limits-of-the-filter-and-of-the-sentence.md` is committed with the close |
+| **Z-16** | As Z-3; the evidence files that the text names are in `<end>`; the story's check on a device recorded "Done" for an ordinary manual backup and nothing to back up for the next | Holds: count A gives 12, 20 and 5; `I6-gate.txt`, `I1-red.txt`, `M-7.txt`, `M-17.txt` and `device-check.txt` are in `83d6272f`; `device-check.txt`, steps 1 and 2 |
+| **Z-17** | As Z-4 and Z-15 | Holds |
+| **Z-18** | As Z-6; `M-5.txt`, `M-30.txt` and `M-35.txt` are in `<end>` and name the three guards | Holds: count A gives 10 and 12; the log's table of the guards (X8 under M-5, X9 under M-30, X10 under M-35) |
+| **Z-19** | As Z-9: 47 tests in the four classes, 1164 in all; 31 of the 47 fail on the version that does nothing | Holds: count A; 1116 at `9129eeda` and 1164 at `83d6272f`; the log's summary of I1 and its two lists |
+| **Z-20** | The adapter keeps one folder object for each kind, and SMS and MMS have one default label | Holds, by reading at `83d6272f` (above) |
+| **Z-21** | The worker returns the refusal's data for every type of backup that fails on a refusal | Holds: search 10 (`BackupWorker.kt:532`) and searches 4 to 6 |
+| **Z-22** | As Z-1 (the worker holds a kind back for a pass; a second pass begins anew) | Holds: search 12 (`attempt.beginPass()` at `BackupWorker.kt:631`) |
+| **Z-23** | As Z-22 | Holds |
+| **Z-24** | The filter is as the security review ran it: nothing of the mail port or the library changed after its review | Holds: `git diff --numstat 83d6272f HEAD -- app k9mail-vendored` prints nothing |
+| **Z-25** | The library's test of the final reply and its reading of the alert's text are as the review read them | Holds: the numstat pair of `ImapFolder.java` is `3 2`; `AlertResponse.java` is not among the changed files |
+| **Z-26** | As Z-25 | Holds |
+| **Z-27** | The app's sentence puts the server's text between quotation marks | Holds: search 8 (`strings.xml:73`) |
+| **Y-10** | As Y-1; the story's check on a device holds three tries of BUG-057's part with the times that the text names, and the mail account's label was not read | Holds: `device-check.txt:28-41`, `:45` |
+| **Y-11** | As Y-7 and Y-10 | Holds |
+
+**Z-15. [CNTR-004] Changelog of v8, item 7, and a new item 8: what the close of story U-088 added (in place of Z-2)**
+Old:
+~~~text
+7. The code reaches items 1 to 3 with story U-088; until then the list of open code above says how it differs.
+~~~
+New:
+~~~text
+7. Story U-088 brought the code to items 1 to 3; it is done. 8. **Completed at the close of story U-088 (2026-12-26; CR-025, its addition at the close; the orchestrator's rulings 224 to 228); no version step.** The bullet "A message the mail server refuses" says what was shown and by what: the tests of the app with the evidence of the build, the probe outside the app, and what nobody ran, among it two clauses of "The marks". It says "the folder object of the refused kind, with its connection" where it said "the folder", because SMS and MMS share one mailbox. It says that a failed one-time backup of a quiet type stores the server's filtered text where nothing shows it. The bug records that hold what stays open: BUG-061 (the server's words on the screen, and where they are stored) and, for the same date, BUG-052. No operation, signature, `BackupType` value, `SchedulerState` variant, invariant or figure changes.
+~~~
+
+**Z-16. [CNTR-004] Error Handling, "A message the mail server refuses": what was shown, as the build showed it (in place of Z-3)**
+Old:
+~~~text
+**What this bullet rests on, until story U-088 is done.** No test of the app has run it. It is read from the planned code of story U-088 (the plan's sections 3.1 to 3.5; that code was compiled outside the app). One probe outside the app was run for that plan: WorkManager's own data class (work-runtime 2.9.1) took the failure's three values in 79 bytes for three kinds without a text and in 298, 698 and 696 bytes with three texts of 200 units (ASCII, characters of three bytes, surrogate pairs), against the library's limit of 10,240; that 698 is the most for any text of 200 units is reckoned from the encoding, not run. The tests of story U-088 are planned, and what they are to show is derived, not run. That a failed periodic work keeps no data and begins its next period at attempt 0 is the story's reading of WorkManager 2.9.1, not read again. The orchestrator replaces this part when story U-088 closes.
+~~~
+New:
+~~~text
+**What was shown (story U-088).** By tests of the app, which passed in the end gate of the build (`evidence/I6-gate.txt` beside the story's plan: 1164 tests, 0 failures, 2 skipped) and in the validation's own run of the gate. With the real worker, adapter and mail library, against a scripted server on the loopback address, unencrypted and with a login by `LOGIN` (`RefusedKindsTest`, 12 tests; every backup in them is one attempt at attempt 0, and one test runs two backups, a `MANUAL` one and then a `REGULAR` one): what a run does after a refused SMS, a refused MMS and a refused call-log entry, after a refusal of every kind and after a refusal that comes instead of the go-ahead, in a `MANUAL` run and, for a refused SMS, in a `REGULAR` run too; what is stored, recorded and marked for the refused kind; that the next backup offers the held-back SMS and uploads nothing twice; and that a connection that ends, a refused search after the `OK`, a reply that cannot be read and a folder that cannot be opened end the run with no other kind offered, a connection that ends after a refusal included. With the real worker over a transport double that refuses by kind (`RefusedBackupResultTest`, 20 tests): result (a) at attempts 0, 2 and 5; the retry of (b) at attempts 0 to 3 for each of the three quiet types, and its failure at attempts 4 and 64 for a `REGULAR` run; result (c) for each quiet type, and the retry of a known refusal at attempt 1; each of these failures by its reason, and the data of a `MANUAL` run's failure, which stay under 1,000 bytes with three kinds and a text of 200 characters of three bytes each; that a mark is written, by a `MANUAL` run too, is removed for a kind that was gone through, also for one without rows and in a second pass, is kept for a kind that the limit per backup left out, and is forgotten by `clearLastSyncData()` (that Reset and the removal of the account call it is read); that no mark keeps a kind out of a run; a refusal in a second pass; a refused login, a connection error and a cancel after a refusal; a refusal that arrives in a cancelled run; and what the worker knows of an attempt when it ends. From the view model through WorkManager's test library to the status row, under Robolectric (`RefusedBackupScreenTest`, 5 tests): what the screen shows for a refused `MANUAL` backup, and that it shows three other failed backups, a failure without data and a failed restore as before (that it does so for every other failure is read: one comparison). How far these 37 tests are proven: each was seen failing at least once, on the version of the code that does nothing (`evidence/I1-red.txt`) or, where it passes there, under one of the faults that the build put into the complete code one at a time (`evidence/M-1.txt` to `evidence/M-36.txt`; the story's implementation log names the run for each). A test stops at its first failing line, so a run proves one asserting line of it, and a line that failed in no run has only passed. Of what is named above these lines are: of (a), attempts 2 and 5; of the retry of (b), attempts 1 to 3 of a `REGULAR` run and every attempt of an `INCOMING` and of a `BROADCAST_INTENT` run (the `REGULAR` case at attempt 0 fails first: `evidence/M-17.txt`), and of its failure attempt 64; of (c) and of the retry of a known refusal at attempt 1, the cases for `INCOMING` and for `BROADCAST_INTENT` (`evidence/M-7.txt`); of the data, the key that is absent, the three kinds in order and the size; of the marks, a kind without rows beside a kind that is backed up, that the kind which the limit left out was not offered, and the kinds that a run offered whose kinds were all marked; that a backup which the server takes ends in success; that a run in which a refusal arrives after the cancel ends as a cancellation (its missing mark is the line that failed); of what the worker knows of an attempt, its lines after an unchecked exception, after a complete success, for a Skip and for a run that ends because auto backup is off; of the tests with the scripted server, the lines on what was offered and on the number of uploads where a line on what the server holds stands before them, what was recorded for a refused call-log entry, and what the server holds after a refusal of every kind; of the screen, the general text for another reader, the row for two kinds from a result that the test makes itself, that the row holds no link, the buttons, and, of the other failures, all but the first of the three failed backups, the failure without data and the failed restore with them. Each fault ran once, M-14 twice. M-14 proves none of these tests: under it the scripted server's conversation breaks, and what a test that uses that server does then is not determined (rulings 226 and 227). Run outside the app, in a probe for the story's plan: WorkManager's own data class (work-runtime 2.9.1) took the failure's three values in 79 bytes for three kinds without a text and in 298, 698 and 696 bytes with three texts of 200 units (ASCII, characters of three bytes, surrogate pairs), against the library's limit of 10,240; that 698 is the most for any text of 200 units is reckoned from the encoding, not run. Read or derived, and run by nobody: that the waiting entries of a refused kind use a limit per backup up (limit (1)); of limit (2), that a stop by the system raises the attempt count; the limits (3) to (7); two clauses of "The marks", that a mark is kept when another failure ends the pass after its kind was gone through, and that the marks are read after the wait for a turn; that a kind which is switched off keeps its mark; that a mark outlives the process; a second pass that ends in success after a first pass that had noted a refusal; the waits of 30, 60, 120 and 240 s between the attempts of a quiet backup; what the screen shows between the attempts of a `MANUAL` backup that met a connection error; what WorkManager does with the failure and the attempt count of periodic work (the story's reading of 2.9.1); a refusal by a real mail server; and anything of a refusal on a device: the story's check there (`evidence/device-check.txt`) met none, because the owner's server refuses nothing; an ordinary manual backup of two messages still ended in "Done", and a second one right after it found nothing to back up.
+~~~
+
+**Z-17. [CNTR-007] Changelog of v5, item 7, and a new item 8: what the close of story U-088 added (in place of Z-5)**
+Old:
+~~~text
+  7. The code reaches items 1 to 3 with story U-088; until then the note above says how it differs.
+~~~
+New:
+~~~text
+  7. Story U-088 brought the code to items 1 to 3; it is done.
+  8. **Completed at the close of story U-088 (2026-12-26; CR-025, its addition at the close; the orchestrator's rulings 224 to 228); no version step.** Rule 6 says what was shown and by what, and what nobody ran. "The server's reason" has a third stated limit of the user name's replacement (a stored name with a blank at its end) and says that the filter has run on a desktop Java runtime only and that the server's words can close a consumer's quotation marks. "Throw" and Error Handling name one known case that is no refusal although its reply is tagged and not `OK` (an unchecked exception; reasoned, run by nobody; as before v5). The known gap "a message the server refuses every time" and the backup example say "pass" where they said "run", as CNTR-MODERNIZATION-004 does. The bug records that hold what stays open: BUG-061 (the filter and the server's words) and, for the same date, BUG-052. No operation, signature or exception mapping changes.
+~~~
+
+**Z-18. [CNTR-007] Rule 6: what was shown, as the build showed it (in place of Z-6)**
+Old:
+~~~text
+   - **What the sentences of v5 rest on (CR-025), until story U-088 is done.** No test of the
+     app has run them. The planned code was read and, outside the app, compiled (the plan of
+     story U-088, its sections 3 to 5 and 13). One probe outside the app was run for that
+     plan: the library's own parser from the last build, the planned type for a refused
+     `APPEND` and the planned filter gave, for 20 final replies and three direct inputs, the
+     texts that "The server's reason" describes. That no other failure has the subtype is
+     read in the planned change of the library, which constructs the type at one place, the
+     test of the final reply to an `APPEND`, and in the planned adapter, which catches it in
+     `appendMessages` alone. What a backup does after a refusal is read in the planned
+     worker. The tests of story U-088 are planned, and what they are to show is derived, not
+     run. The orchestrator replaces this bullet when story U-088 closes.
+~~~
+New:
+~~~text
+   - **What was shown (v5; story U-088).** By tests of the app, against a scripted server on
+     the loopback address, unencrypted, with the real adapter and mail library; they passed in
+     the end gate of the build (`evidence/I6-gate.txt` beside the story's plan: 1164 tests, 0
+     failures). Through the port (`RefusalTextTest`, 10 tests): a refused `APPEND` is a
+     `MessageRefusedException` with the server's words and with the library's exception as
+     its cause; through the server, these cases of the filter: a reply without words;
+     control characters, a line feed, a no-break space and a soft hyphen; a long text; the
+     user name in any case of its letters, replaced before the cut; another status word; the
+     signs of a format string (`%s`, `%1$d`), markup and a link, which are passed on. A
+     search that is refused after the `OK`, and a refused `SELECT`, are no refusal. And, on
+     the filter alone, that an empty or a missing user name replaces nothing and that no
+     surrogate pair is cut. Each of the ten was seen failing at least once: seven on the
+     version of the code that does nothing (`evidence/I1-red.txt`), the other three each
+     under one fault that the build put into the complete code (the search and the `SELECT`:
+     `evidence/M-5.txt`; the user name: `evidence/M-30.txt`; the surrogate pairs:
+     `evidence/M-35.txt`). A test stops at its first failing line, so a run proves one
+     asserting line of it, and a line that failed in no run has only passed. Of what is
+     named above these are: that the library's exception is the cause; of the replies without
+     words, the two with a response code in brackets; the four characters of Latin-1; the
+     refused `SELECT` (the worker's test of a folder that cannot be opened failed under the
+     same fault); the missing user name; and of the surrogate pairs the cut after an odd
+     number of units and the surrogate without its partner. Under one fault, M-14, the
+     scripted server's conversation breaks, and what a test that uses that server does then
+     is not determined: the failure of one of these ten in each of its two runs shows
+     nothing (rulings 226 and 227). With the real
+     worker on top (`RefusedKindsTest`, 12 tests): that a refusal holds back its own kind
+     only, and that four other failures end the run (CNTR-MODERNIZATION-004 v8, Error
+     Handling, "What was shown"). By probes outside the app: for the plan of story U-088 the
+     library's own parser from the build before the story, the planned type and the planned
+     filter gave, for 20 final replies and three direct inputs, the texts that "The server's
+     reason" describes; and the security review of story U-088 ran the built filter for the
+     three limits of the user name and for the quotation mark, as "The server's reason"
+     says. Read or reasoned only, and run by
+     nobody: what a real mail server writes when it refuses, and in which character set; a
+     text beyond Latin-1, or one sent as UTF-8, as a server sends it (one test sends four
+     characters of Latin-1 through the scripted server, and the filter alone meets
+     characters beyond them); a user name outside ASCII, or in another form, through the
+     library and a server; the filter on Android's own runtime;
+     the limit per backup and the restore of the known gap "a message the server refuses
+     every time"; every way into the known gap "the same date"; and anything of a refusal on
+     a device: the story's check there (`evidence/device-check.txt`) met none, because the
+     owner's server refuses nothing; an ordinary manual backup still ended in "Done".
+~~~
+
+**Z-19. [DES-005] Design Validation, the row "A message the mail server refuses": the test classes, and how far the tests are proven (in place of Z-9)**
+Old:
+~~~text
+Planned with story U-088, which adds the tests and records which of them fail before the change; none of them exists until that story is done, and this row says what they are to show.
+~~~
+New:
+~~~text
+Shown by 47 tests in four classes, which story U-088 added (its AC-1 to AC-7): `RefusedKindsTest` (12 tests), `RefusedBackupResultTest` (20), `RefusalTextTest` (10) and `RefusedBackupScreenTest` (5). All passed in the build's end gate (1164 tests, 0 failures, 2 skipped). 31 of them failed on the version of the code that does nothing, and the 16 others, which pass there, each failed under one of the faults that the build put into the complete code one at a time; the story's implementation log names the run for each. A test stops at its first failing line, so a run proves one asserting line of it; a line that failed in no run has only passed, among them the cases for `INCOMING` and for `BROADCAST_INTENT`, the later attempts of the retry, of a `MANUAL` run and of the cap, the absent key and the size of the failure's data, and all but the first of the other failures on the screen. The two contracts have the whole list (CNTR-MODERNIZATION-004 v8, Error Handling, and CNTR-MODERNIZATION-007 v5, its Rule 6, each under "What was shown"). Two of the tests also assert the counts that a refused run publishes.
+~~~
+
+**Z-20. [CNTR-004] Error Handling, "What the run does": the folder object, not the mailbox (ruling 228 (2); the code review's W-2)**
+Old:
+~~~text
+the folder of the refused kind is not used again in that pass.
+~~~
+New:
+~~~text
+the folder object of the refused kind, with its connection, is not used again in that pass. That is said of the object, not of the mailbox on the server: the adapter keeps one folder object with a connection of its own for each kind, and SMS and MMS always have one label, because both read one setting for the folder's name, with one default (the call log has a setting of its own), so that after a refused SMS the MMS of the same pass are uploaded to the same mailbox, over the MMS's own object (read in `K9MailTransport`, `DataType` and `DataTypePreferences`).
+~~~
+
+**Z-21. [CNTR-004] Error Handling, "The result": where the failure's data stay (ruling 228 (5); BUG-061, item 5)**
+Old:
+~~~text
+A retry carries no data. For periodic work WorkManager records no failure (the bullet above) and, by the story's reading of WorkManager 2.9.1, keeps no data of one.
+~~~
+New:
+~~~text
+A retry carries no data. For periodic work WorkManager records no failure (the bullet above) and keeps no data of one; a failed one-time work keeps its data (both read in the class files of WorkManager 2.9.1, the first for the story, the second by the security review of story U-088). So the server's filtered text of a failed `INCOMING` or `BROADCAST_INTENT` backup is stored in WorkManager's database as that of a `MANUAL` one is, and nothing shows it (held by BUG-061; story U-089 decides whether it reads the text there).
+~~~
+
+**Z-22. [CNTR-007] Example, backup write path: "pass" where it said "run" (the contract verification's O-2)**
+Old:
+~~~text
+            // the refused kind back for the rest of the run and goes on with the other kinds
+~~~
+New:
+~~~text
+            // the refused kind back for the rest of the pass and goes on with the other kinds
+~~~
+
+**Z-23. [CNTR-007] Rule 6, known gap "a message the server refuses every time": "pass" where it said "run" (the contract verification's O-2)**
+Old:
+~~~text
+     cause is removed it holds back the later entries of its own kind in each run. It holds
+     back no other kind: after a refusal, and only then, the run goes on with the other kinds
+~~~
+New:
+~~~text
+     cause is removed it holds back the later entries of its own kind in each pass (a run has
+     a second pass only after a renewed XOAUTH2 login, and that pass offers every kind
+     again). It holds back no other kind: after a refusal, and only then, the run goes on
+     with the other kinds
+~~~
+
+**Z-24. [CNTR-007] Rule 6, "The server's reason": a third limit of the user name; the quotation marks; the filter's time; desktop Java only (ruling 228 (5); BUG-061, items 1, 2, 3 and 6)**
+Old:
+~~~text
+     Handling). Stated limits (story U-088, stated limit 5; ruling 223 (4)). A text that is
+     not ASCII can come out garbled, because the library reads one character for each byte.
+     For the same reason a user name with characters outside ASCII is not found in a text
+     that the server sends as UTF-8, and a name that the server writes in another form (a
+     part of it, or encoded) is not found either (reasoned from the library's reading and
+     the filter; run by nobody; the text is shown to the owner alone). What a real mail
+~~~
+New:
+~~~text
+     Handling). Stated limits (story U-088, stated limit 5; rulings 223 (4) and 228 (5); bug
+     record BUG-061 holds those of the filter). A text that is not ASCII can come out
+     garbled, because the library reads one character for each byte. For the same reason a
+     user name with characters outside ASCII is not found in a text that the server sends as
+     UTF-8, and a name that the server writes in another form (a part of it, or encoded) is
+     not found either (reasoned from the library's reading and the filter; run by the
+     security review of story U-088 on the built filter, outside the app, for a name with an
+     umlaut sent as UTF-8 and for a part of an address, and found as stated; through the
+     library or a server run by nobody; the text is shown to the owner alone). A stored name
+     with a blank at its end is not found in a text that has the name without the blank (run
+     by the same review on the built filter). The filter lets a straight quotation mark
+     through, so the server's words can close the quotation marks between which a consumer
+     shows them, with a straight mark where the app's are curly (run by the same review;
+     CNTR-MODERNIZATION-006, Error Handling). The filter walks the whole line before it cuts,
+     so its time grows with the line's length (run by the same review on a desktop: 16.5 s
+     for a line of 40 million characters with a name of 254); by that review's reasoning this
+     time runs on the worker's thread and a cancel does not end it, so the bound of
+     CNTR-MODERNIZATION-004's Rule 9 is not stated for it. The filter has run on a desktop
+     Java runtime only, in the tests of the app and in the probes; on Android its character
+     classes and its search without regard to case use other tables, and the story's check
+     on a device could make no refusal (by the same review nothing that can arrive today,
+     one character for each byte, depends on the difference: reasoned). What a real mail
+~~~
+
+**Z-25. [CNTR-007] Rule 6, "Throw": one known case that is no refusal (ruling 228 (5); the security review's note N-4)**
+Old:
+~~~text
+     `APPEND` that is not `OK` counts as one, also a reply with another status word than `NO`
+     or `BAD`, which no server that keeps to the protocol sends. No other failure has that
+~~~
+New:
+~~~text
+     `APPEND` that is not `OK` counts as one, also a reply with another status word than `NO`
+     or `BAD`, which no server that keeps to the protocol sends. One known case is none,
+     although its reply is tagged and not `OK`: a reply that is no status reply and has
+     `[ALERT]` with a list in round brackets behind it would make the library throw an
+     unchecked exception as it takes the alert's text, and that exception would cross the
+     port (reasoned by the security review of story U-088 from the parser; run by nobody; the
+     same before v5; held by BUG-061; Error Handling). No other failure has that
+~~~
+
+**Z-26. [CNTR-007] Error Handling: a fourth known unchecked exception (ruling 228 (5); the security review's note N-4; the old text stands in the document since before this record)**
+Old:
+~~~text
+exceptions are three: a malformed reply (Rule 6); a further call on a folder whose cut
+~~~
+New:
+~~~text
+exceptions are four: a malformed reply (Rule 6); a tagged reply to an `APPEND` that is no status
+reply and has `[ALERT]` with a list behind it (Rule 6, "Throw"; reasoned, run by nobody; held by
+BUG-061); a further call on a folder whose cut
+~~~
+
+**Z-27. [CNTR-006] Error Handling, "The error state of a refused backup": the quotation marks do not bind the server's words (ruling 228 (5); BUG-061, item 1)**
+Old:
+~~~text
+  as plain text; or it says that the server gave no reason. No field, constructor, method
+~~~
+New:
+~~~text
+  as plain text; or it says that the server gave no reason. The sentence puts the server's
+  text between quotation marks, and the filter lets a straight quotation mark through: the
+  server's words can close the quotation themselves, with a straight mark where the app's
+  are curly, and read on as if they were the app's (run by the security review of story
+  U-088 on the built filter, outside the app; held by BUG-061). No field, constructor, method
+~~~
+
+**Y-10. [CNTR-004] Rule 9, the check is part of v8: what was shown, and what the check on a device showed (in place of Y-4)**
+Old:
+~~~text
+it is part of v8 (BUG-057, AC-1; not in the code until story U-088 is done with that part). An upload that itself lasts longer than the grace is still cut (BUG-057, AC-3), and that record's three neighbours stay as they are (its AC-4). What the part rests on: a reading of the planned code, and one planned test of the app with a transport double that waits in the opening of a folder (planned; derived, not run); nothing with real sockets, under the real WorkManager or on a device.
+~~~
+New:
+~~~text
+it is part of v8 (BUG-057, AC-1; built with story U-088). An upload that itself lasts longer than the grace is still cut (BUG-057, AC-3), and that record's three neighbours stay as they are (its AC-4). What the part rests on. One test of the app with a transport double that waits in the opening of a folder (`CancelBeforeUploadTest`, one test): a run that is cancelled there uploads nothing, and the next backup takes the message; the test failed without the check (`evidence/I3-b57red.txt` beside the story's plan, and `evidence/MB-1.txt` with the check taken out again) and passes with it. No test with real sockets. On a device (the check of story U-088, `evidence/device-check.txt`: a virtual device at API level 36, the owner's mail server over an encrypted connection, the real WorkManager): three tries, each a manual backup of two new messages with a tap on "Stop" 0.21 to 0.22 s after the log's line that the first message is being sent, which the worker writes before it opens the folder. The runs ended as cancellations 1.423, 1.560 and 1.888 s after the tap, inside the grace, with no line for a stored message and no warning of an exception in a cancelled run, and the backup after each took both messages. So in all three the tap fell before the check, by the lines around it: the code writes no line at the check, and that a run ended there, and not at the loop's head or by the close, is concluded and not seen. No try fell after the check, and no opening outlasted the 2 s. In the four backups of that check that ran to their end, the pass of a first message took 2.0 to 2.7 s. That no second copy arose in the mail account was not looked at: its label was not read.
+~~~
+
+**Y-11. [CNTR-007] Rule 7, "What was shown", (c): a cancel early in a pass was run by one test with a double, and three times on a device (in place of Y-7; the old text stands in the document since before this record)**
+Old:
+~~~text
+     leaves a second copy ("Rule 6 stands": nobody ran a cancel early in a pass of the loop, or
+     a large message on a slow link); that the close at a cancel has a thread of its own; that
+~~~
+New:
+~~~text
+     leaves a second copy ("Rule 6 stands": a cancel early in a pass of the loop was run by one
+     test of the app, with a transport double that waits in the opening of a folder and with
+     no real socket (`CancelBeforeUploadTest`, story U-088; bug record BUG-057, AC-1), and
+     three times on a device, where each run ended before an upload was recorded
+     (CNTR-MODERNIZATION-004, Rule 9); nobody ran a large message on a slow link); that the
+     close at a cancel has a thread of its own; that
+~~~
+
+### The conditions of the close-out table, at `83d6272f`
+
+Run for this addition on the commit, with `git grep -nF '<text>' 83d6272f -- <path>` for the searches. Each line gives the search's number, the number of lines it printed, and where they are.
+
+```text
+search 1:  lines=2   K9MailTransport.java:216; ImapFolder.java:1199
+search 2:  lines=1   BackupWorker.kt:438
+search 3:  lines=1   K9MailTransport.java:218
+search 4:  lines=3   MainViewModel.kt:281; BackupWorker.kt:542, :742
+search 5:  lines=3   MainViewModel.kt:284; BackupWorker.kt:543, :744
+search 6:  lines=3   MainViewModel.kt:286; BackupWorker.kt:544, :746
+search 7:  lines=1   DataTypePreferences.java:325
+search 8:  lines=2   values/strings.xml:73, :74
+search 9:  lines=2   MainViewModel.kt:286; RefusedBackupException.java:23
+search 10: lines=6   BackupWorker.kt:168, :341, :532; RestoreWorker.kt:189, :264; WorkerRetry.kt:29
+search 11: lines=1   BackupWorker.kt:505
+search 12: lines=2   BackupWorker.kt:205, :631
+search 13: lines=1   k9mail-vendored/NOTICE:27
+search 14: lines=1   BackupWorker.kt:431
+search 15: lines=2   BackupWorker.kt:435, :585
+other languages:  git grep -lF 'status_refused_details' 83d6272f -- 'app/src/main/res/values-*'   prints nothing
+not touched:      git diff --numstat 9129eeda 83d6272f -- <the paths of the list, State.java with them>   prints nothing
+count A:          RefusalTextTest.kt 10; RefusedKindsTest.kt 12; RefusedBackupResultTest.kt 20; RefusedBackupScreenTest.kt 5; CancelBeforeUploadTest.kt 1
+the count of tests (AC-11's command): 1116 at 9129eeda; 1164 at 83d6272f
+numstat 9129eeda 83d6272f:  3 2  ImapFolder.java;  43 1  NegativeImapResponseException.java;  19 3  K9MailTransport.java;  8 5  MailTransport.java
+State.java:       git diff --numstat 9129eeda 83d6272f -- <its path>   prints nothing
+since the build:  git diff --numstat 83d6272f HEAD -- app k9mail-vendored   prints nothing
+```
+
+**Every condition of the table holds,** with the part for BUG-057. Three remarks:
+
+- **Search 12** finds `attempt.begin(` and `attempt.beginPass()`: the count 2 is the plan's, and it means one call of each.
+- **The end gate** is `I6-gate.txt` (`files=118 tests=1164 failures=0 errors=0 skipped=2`) and the QA record's own run with the same totals. No Gradle run was made for this addition.
+- **The stop rules of Z-3, Z-6 and Y-4** ask for the story's check on a device: it was run; step 1 ended in "Done"; step 3 has three tries, and the label was not read. Y-4's own condition as the second round wrote it ("each stopped within the first second after the tap on "Backup"") is **not** what the record shows, which is why Y-4 is replaced and not applied.
+
+Also checked for "What story U-089 must find": `git grep -n "class BackupAttempt" 83d6272f -- app/src/main` prints 1 line (`BackupWorker.kt:840`); the three functions of the marks are at `DataTypePreferences.java:332`, `:341` and `:348`; `RefusingTestTransport` and `RefusedTestAttempt` are named in three test files. Rulings 221 to 228 are found in the story at `83d6272f`, each by its name in the singular.
+
+### How the close-out is run
+
+From a folder outside every repository, with the script as it stands under "Applier's check" and `PART_B57 = True`, which is the state that was applied:
+
+```text
+python -I -X utf8 -B cr025.py <repository root> applied
+python -I -X utf8 -B cr025.py <repository root> closeout
+python -I -X utf8 -B cr025.py <repository root> close
+```
+
+`applied` and `closeout` write nothing. `close` writes the five documents or, if a check is bad, none; what it does when a write fails is said under "Applier's check". No `KEY=blob` argument is needed: the five documents have the blobs that this record's first part left (`git ls-files -s` at `83d6272f`: `1a33cb26…`, `df4d7352…`, `8ed4298b…`, `75da3b2b…`, `53eb0c22…`). The script applies 33 close-out edits: 23 of the story's part (Z-1, Z-4, Z-7, Z-8, Z-10 to Z-28) and 10 of BUG-057's (Y-1 to Y-3, Y-5, Y-6, Y-8 to Y-12).
+
+### The output on copies, and on the repository
+
+Run on 2026-12-26 on fresh copies of the five documents and of this record, taken from the working tree at `83d6272f`, in a scratch folder outside the repository. Where lines are left out, a line in square brackets says how many and of what kind.
+
+```text
+$ cr025.py <copies> applied
+ok  5 paths, 40 + 8 edits, 28 + 12 close-out edits (7 of them replaced by others) and one condition for each, each found once in the record
+PART_B57 = True ; edits 48 ; close-out edits 33
+[48 lines left out: `ok`, one for each of the 48 edits of the first part: "old text gone (G-13, L-3, O-4, Q-5, Q-8: stays), new text once"]
+ok  CNTR-004 end blob, LF form 1a33cb263074de07dfcbd5f75f8cfc6dac4d30e4
+ok  CNTR-004 end blob, working copy (crlf) 9eed1cf761c13ab0eb7d8f74dbf62628db717ee3
+ok  CNTR-006 end blob, LF form df4d7352f9240dcee1234b6c1291a7b7a514349c
+ok  CNTR-006 end blob, working copy (crlf) b2807bde5157fd27aad74f267ecb4196d80f1d76
+ok  CNTR-007 end blob, LF form 8ed4298bb6d1d2010e1af2da35e5b07dd3ba0507
+ok  CNTR-007 end blob, working copy (crlf) b8f0a655ef8d99fe7febb5bf679a8c8b54f4d4a8
+ok  DES-005 end blob, LF form 75da3b2b23ca7e00271a3b4b7dec484bad055b1f
+ok  DES-005 end blob, working copy (crlf) 6f490aa980d7f5c986f15d176ad2449268765f62
+ok  DES-009 end blob, LF form 53eb0c223b424792e05b6d4c9af16f56abb1738a
+ok  DES-009 end blob, working copy (mixed) 3df7b5f421906105a672b9d03abf8b2aa833fc51
+ok  end: CR-018 X-6 finds its old text once
+ok  end: current versions v7, v8 of CNTR-004; v4, v5 of CNTR-007; v1 of CNTR-006: 0 1 0 1 1
+ok  end: MessageRefusedException is named in CNTR-004, CNTR-006, CNTR-007, DES-005, DES-009: yes no yes no yes
+ok  end: the words of BUG-057's part (three of today, one of the part, one of today): 0 0 1 0
+ok  end: marks of open code (CNTR-004, CNTR-006, CNTR-007, DES-005, DES-009): 11 2 7 3 3
+mode applied PART_B57 True edits 48 close-out 33 bad 0
+
+$ cr025.py <copies> closeout
+ok  5 paths, 40 + 8 edits, 28 + 12 close-out edits (7 of them replaced by others) and one condition for each, each found once in the record
+PART_B57 = True ; edits 48 ; close-out edits 33
+ok  CNTR-004 is as expected before the close-out; blob, LF form 1a33cb263074de07dfcbd5f75f8cfc6dac4d30e4
+ok  CNTR-006 is as expected before the close-out; blob, LF form df4d7352f9240dcee1234b6c1291a7b7a514349c
+ok  CNTR-007 is as expected before the close-out; blob, LF form 8ed4298bb6d1d2010e1af2da35e5b07dd3ba0507
+ok  DES-005 is as expected before the close-out; blob, LF form 75da3b2b23ca7e00271a3b4b7dec484bad055b1f
+ok  DES-009 is as expected before the close-out; blob, LF form 53eb0c223b424792e05b6d4c9af16f56abb1738a
+ok  Z-1 CNTR-004 old before the close-out 1, old before 1, new before 1; old after 0, new after 1
+ok  Z-4 CNTR-007 old before the close-out 1, old before 1, new before 1; old after 0, new after 1
+ok  Z-7 CNTR-006 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-8 DES-005 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-10 DES-005 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-11 DES-005 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-12 DES-009 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-13 DES-009 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-14 DES-009 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-15 CNTR-004 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-16 CNTR-004 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-17 CNTR-007 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-18 CNTR-007 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-19 DES-005 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-20 CNTR-004 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-21 CNTR-004 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-22 CNTR-007 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-23 CNTR-007 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-24 CNTR-007 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-25 CNTR-007 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-26 CNTR-007 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-27 CNTR-006 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-28 CNTR-007 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Y-1 CNTR-004 old before the close-out 1, old before 1, new before 1; old after 0, new after 1
+ok  Y-2 CNTR-004 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Y-3 CNTR-004 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Y-5 CNTR-004 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Y-6 CNTR-007 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Y-8 CNTR-007 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Y-9 DES-005 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Y-10 CNTR-004 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Y-11 CNTR-007 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Y-12 CNTR-004 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  close-out: reverse order gives the same texts
+ok  close: CR-018 X-6 finds its old text once
+ok  close: current versions v7, v8 of CNTR-004; v4, v5 of CNTR-007; v1 of CNTR-006: 0 1 0 1 1
+ok  close: MessageRefusedException is named in CNTR-004, CNTR-006, CNTR-007, DES-005, DES-009: yes no yes no yes
+ok  close: the words of BUG-057's part (three of today, one of the part, one of today): 0 0 1 0
+ok  close: marks of open code (CNTR-004, CNTR-006, CNTR-007, DES-005, DES-009): 0 0 0 0 0
+[33 lines left out: `condition`, one for each close-out edit that is applied, with the two cells of its row]
+ok  CNTR-004 close blob, LF form 9719b3b262197203c4c151d89cc5ec3122e00283
+ok  CNTR-004 close blob, working copy (crlf) 989a631f4d161ffbcff7d2d38dd14874afcd61e0
+ok  CNTR-006 close blob, LF form a89a49cf01f87fb73da5d52de94f03f7be423a2c
+ok  CNTR-006 close blob, working copy (crlf) b6257453610d4d915d7e02f7d75e0969d493bd6d
+ok  CNTR-007 close blob, LF form 4ff4d2114cf089437510ba73122473b615b741f0
+ok  CNTR-007 close blob, working copy (crlf) 5afefa011ce555c4b8a2bfcfca2ae4c84d8ca8dc
+ok  DES-005 close blob, LF form 6709b18dcbaabf360da96e6ec6c65f6f7404816c
+ok  DES-005 close blob, working copy (crlf) 29e589a427c3e6706263a3e4335c720cbe37a79c
+ok  DES-009 close blob, LF form 4ba6dbe77a4a04bd0e8727a6c00da86db8291778
+ok  DES-009 close blob, working copy (mixed) 1871181ebaf5c036216f686515a9c0e6e3b885dd
+after the close-out, LF form: CNTR-004=9719b3b262197203c4c151d89cc5ec3122e00283 CNTR-006=a89a49cf01f87fb73da5d52de94f03f7be423a2c CNTR-007=4ff4d2114cf089437510ba73122473b615b741f0 DES-005=6709b18dcbaabf360da96e6ec6c65f6f7404816c DES-009=4ba6dbe77a4a04bd0e8727a6c00da86db8291778
+mode closeout PART_B57 True edits 48 close-out 33 bad 0
+
+$ cr025.py <copies> close
+[1 lines left out: the lines `ok` of mode `closeout`, as above]
+PART_B57 = True ; edits 48 ; close-out edits 33
+[44 lines left out: the lines `ok` of mode `closeout`, as above]
+[33 lines left out: `condition`, as in `closeout`]
+[10 lines left out: the lines `ok` of mode `closeout`, as above]
+after the close-out, LF form: CNTR-004=9719b3b262197203c4c151d89cc5ec3122e00283 CNTR-006=a89a49cf01f87fb73da5d52de94f03f7be423a2c CNTR-007=4ff4d2114cf089437510ba73122473b615b741f0 DES-005=6709b18dcbaabf360da96e6ec6c65f6f7404816c DES-009=4ba6dbe77a4a04bd0e8727a6c00da86db8291778
+written: CNTR-004 new blob, LF form 9719b3b262197203c4c151d89cc5ec3122e00283 ; working copy 989a631f4d161ffbcff7d2d38dd14874afcd61e0
+written: CNTR-006 new blob, LF form a89a49cf01f87fb73da5d52de94f03f7be423a2c ; working copy b6257453610d4d915d7e02f7d75e0969d493bd6d
+written: CNTR-007 new blob, LF form 4ff4d2114cf089437510ba73122473b615b741f0 ; working copy 5afefa011ce555c4b8a2bfcfca2ae4c84d8ca8dc
+written: DES-005 new blob, LF form 6709b18dcbaabf360da96e6ec6c65f6f7404816c ; working copy 29e589a427c3e6706263a3e4335c720cbe37a79c
+written: DES-009 new blob, LF form 4ba6dbe77a4a04bd0e8727a6c00da86db8291778 ; working copy 1871181ebaf5c036216f686515a9c0e6e3b885dd
+written: 5 documents
+mode close PART_B57 True edits 48 close-out 33 bad 0
+```
+
+After `close` the two blobs of each copy were computed with `git hash-object` and found equal to the script's own figures. **On the repository, with this record in its place, `applied` and `closeout` were run, which write nothing:** both ended in `bad 0`, and their output was the same, letter for letter, as on the copies. `close` was not run on the repository; that is the orchestrator's.
+
+### The blobs after the close-out
+
+The blobs after the edits are unchanged (the documents are applied). The blobs after the close-out are new for all five documents; the tables under "The blobs" have them for both values of `PART_B57`. For the state that was applied:
+
+| Document | Before the close-out (as applied), LF | working copy | After the close-out, LF | working copy |
+|----------|---------------------------------------|--------------|-------------------------|--------------|
+| CNTR-004 | `1a33cb263074de07dfcbd5f75f8cfc6dac4d30e4` | `9eed1cf761c13ab0eb7d8f74dbf62628db717ee3` | `9719b3b262197203c4c151d89cc5ec3122e00283` | `989a631f4d161ffbcff7d2d38dd14874afcd61e0` |
+| CNTR-006 | `df4d7352f9240dcee1234b6c1291a7b7a514349c` | `b2807bde5157fd27aad74f267ecb4196d80f1d76` | `a89a49cf01f87fb73da5d52de94f03f7be423a2c` | `b6257453610d4d915d7e02f7d75e0969d493bd6d` |
+| CNTR-007 | `8ed4298bb6d1d2010e1af2da35e5b07dd3ba0507` | `b8f0a655ef8d99fe7febb5bf679a8c8b54f4d4a8` | `4ff4d2114cf089437510ba73122473b615b741f0` | `5afefa011ce555c4b8a2bfcfca2ae4c84d8ca8dc` |
+| DES-005 | `75da3b2b23ca7e00271a3b4b7dec484bad055b1f` | `6f490aa980d7f5c986f15d176ad2449268765f62` | `6709b18dcbaabf360da96e6ec6c65f6f7404816c` | `29e589a427c3e6706263a3e4335c720cbe37a79c` |
+| DES-009 | `53eb0c223b424792e05b6d4c9af16f56abb1738a` | `3df7b5f421906105a672b9d03abf8b2aa833fc51` | `4ba6dbe77a4a04bd0e8727a6c00da86db8291778` | `1871181ebaf5c036216f686515a9c0e6e3b885dd` |
+
+**The other value of `PART_B57` is kept consistent:** the script holds its blobs, and "The output" shows its six runs on copies of the documents as they were before this record. It was not applied anywhere and is of no use to the repository as it stands.
+
+### What story U-089 must find, as built
+
+This takes the place of the list "What story U-089 must find at the close" for the hand-over; that list was written before the build and stays as it was. Line numbers are those of `83d6272f`.
+
+| What | Where |
+|------|-------|
+| CNTR-MODERNIZATION-004 at version 8, after this record's close-out: the bullet "A message the mail server refuses" with "What was shown"; the known gap, whose last sentences are "The end of any other run (`INCOMING`, `REGULAR`, `BROADCAST_INTENT`) is not observed, so a refusal there tells the owner nothing; story U-089 is to change that for automatic backups. No story owns the rest of this gap." | The script's line "current versions" after `close` |
+| The worker's record of an attempt, `BackupWorker.attempt`, a `BackupAttempt` (`didBackup`, `successful`, `refused`, `goneThrough`, `failedOtherwise`, `knownAtStart`) | `BackupWorker.kt:840`; filled at `:205` (`begin`), `:505` (`endPass`) and `:631` (`beginPass`). **No production code reads it today,** and the member is marked as visible for tests only (the code review's O-2 (c)) |
+| **Once a second pass has begun, `refused` and `goneThrough` hold only what that pass noted** (`beginPass` clears both), so `successful` can be true although the first pass noted a refusal. If the token refresh fails, no second pass begins: the record then still holds the first pass's refused kinds, with `failedOtherwise` true (the code review's O-2 (d); `beginPass` stands behind the refresh, read) | `BackupWorker.kt:631` |
+| **`goneThrough` is filled only when a pass has ended without another failure** (ruling 223 (2)). Shown by no test: a kind that was finished before another failure ended the pass (W19's connection error comes at the first upload) | `BackupWorker.kt:505`; the contract verification's C-6 |
+| **A reader of the record asks first whether the attempt returned a result.** `passEnded` runs before the last check for a cancellation, so in a run that then ends as a cancellation the record says `failedOtherwise = false`, and the marks of the kinds gone through are already removed (the code review's O-2 (a)). An attempt that fails before `begin` returns a failure while the record says `didBackup = false` and `failedOtherwise = false` (O-2 (b)) | `BackupWorker.kt:205`; read by the code review, not by this record's author beyond the three calls |
+| The constants `REASON_MESSAGE_REFUSED`, `KEY_REFUSED_KINDS`, `KEY_REFUSED_TEXT` | `BackupWorker.kt:742`, `:744`, `:746` |
+| The marks: the keys `backup_refused_SMS`, `backup_refused_MMS`, `backup_refused_CALLLOG`; `getRefused`, `markRefused`, `clearRefused` | `DataTypePreferences.java:325`, `:332`, `:341`, `:348`. **Story U-089 does not derive the refused kinds from the marks.** A kind that is switched off keeps its mark until it is switched on again and a pass that ends without another failure goes through it, or until Reset or the removal of the account (the contract verification's C-5; the plan said "until Reset or the removal of the account", one way too few) |
+| The term "gone through": of a pass that ended without another failure | CNTR-MODERNIZATION-004, the new bullet, "The marks" |
+| **The older sentence of the loop's comment is reworded by story U-089** at its edit of the worker (ruling 228 (1)): "If [openFolder] or [appendMessages] throws …, the exception propagates out of the loop" is untrue of a refusal when read alone; the paragraph behind it says what a refusal does | `BackupWorker.kt:361-364`, `:368`; the code review's W-1, with a wording |
+| **The server's filtered text is stored with a failed `INCOMING` or `BROADCAST_INTENT` backup** and read by nothing; story U-089 says whether it reads it there. If not, BUG-061 proposes that only a `MANUAL` failure stores it | BUG-061, item 5; Z-21 |
+| 1164 tests. The fixtures `RefusingTestTransport`, `RefusedTestAttempt` and `withAnEasyTokenRefresh` | `RefusedBackupResultTest.kt`, used by two other classes |
+| **The scripted server of the tests is fragile under a fault:** it ends a connection's thread at a line without a blank and answers `OK` to any command it does not know. Under a fault that makes the library write something unexpected, tests that use it can fail or pass (M-14; rulings 226 and 227). An item of BUG-039 (ruling 228 (3)) | `ScriptedImapServer.kt:101`; the code review's W-3 |
+
+### Hand-overs at the close (the orchestrator writes them; no story is edited by this record)
+
+The nine hand-overs of "Cascade Analysis" stand. What the build, the reviews and the rulings add:
+
+1. **Story U-088, its closing note.** The record of AC-9 is the log's table of the Gradle runs with its 45 evidence files, not a file `mutation-log.md` (ruling 228 (4)). "Keeps its mark until Reset or the removal of the account" is said with the third way (the contract verification's C-5; ruling 225 (2)). With BUG-057's part each message has two calls of `openFolder` at the port; on the wire nothing more is sent, by reading (the QA record's issue 1). The working assumptions WA-1 to WA-5 and BUG-057's part are still unanswered by the product owner.
+2. **Story U-089:** the table above.
+3. **Story U-073.** (a) One folder object with a connection of its own for each kind is what keeps a refused kind's connection out of the rest of the pass; it is a property of today's adapter and no rule of the port (ruling 228 (2); the code review's W-2). A mail library that hands out one folder for each name changes what Z-20's sentence says. (b) Only the adapter's one call filters the server's text; the exception's constructor takes any string (BUG-061, item 4). (c) The filter has run on desktop Java only, and with a library that decodes UTF-8 it meets text that the stated limits of "The server's reason" were not written for (BUG-061, item 6).
+4. **BUG-061** (new, low, not placed): the security review's six findings and its note N-4. Named in the two contracts' changelogs and in "The server's reason". Its item 3 (the filter's time on a very long line) touches the bound of CNTR-MODERNIZATION-004's Rule 9 and is not in a contract (above).
+5. **BUG-039, a new item:** the scripted server's two habits (ruling 228 (3)), with the code review's proposal.
+6. **BUG-057.** Its AC-1 is built, and its AC-5 is met by this record's part. The check on a device ran three tries that fell before the check; no try fell after it, no opening outlasted the grace, and the label was not read. Its AC-2 to AC-4 stay open.
+7. **BUG-051,** by an addendum of the orchestrator (ruling 224 (9)): a tagged `OK` in place of the go-ahead counts as stored although the text was never sent, and a second go-ahead sends the text twice (the depth check's run of the library; not read for this record and in no contract).
+8. **BUG-052** and the later story on the screen (PO-P): as before.
+
+### Last round (2026-12-26, after the third review pass)
+
+The third review pass ("Third pass: the addition at the close" in the review section) gave PASS with seven Shoulds and three Coulds. **All seven Shoulds are cured and all three Coulds are taken;** each was checked first against the evidence or the code, and none was found wrong. Seven edit texts of this addition changed (Z-15, Z-16, Z-18, Z-19, Z-20, Z-24, Z-27), and two edits are new (Z-28, Y-12); the blobs after the close-out are new for the three contracts and for DES-MODERNIZATION-005. In the addition itself two rows of its tables and two sentences were corrected to fit (the row of Z-3, the row "At its first failing case only", the count of the edits that the script applies, and item 2 of "Not verified"). Nothing else was changed.
+
+| Finding | Checked against | What was done | Edit |
+|---------|-----------------|---------------|------|
+| S-14: the list of what "has only passed" is not whole | A search of the 47 evidence files of the two red runs and of the faults (`I1-red.txt`, `I3-b57red.txt`, `M-1.txt` to `M-36.txt`, `M-14-a2.txt`, `MB-1.txt`, the seven `R-….txt`) for the first line of every failure of every test, held against the asserting lines of the test files at `83d6272f` | Cured, and wider than the reviewer's examples: the list is now every asserting line of the 37 tests that failed in no run, as far as a sentence above it names what the line asserts (the second table). **One case of the first list was wrong the other way:** the `MANUAL` case of a refusal in a second pass did fail, under M-15 (`M-15.txt`: "end of a MANUAL backup refused in its second pass"); the QA record names it among the cases that only passed, and so did this addition. The rule is worded as it is: a test stops at its first failing line, so a run proves one line; another run can prove a later one | Z-16, Z-19 |
+| S-15: "Every fault ran once" | `M-14.txt`, `M-14-a2.txt` | Cured: "Each fault ran once, M-14 twice." | Z-16 |
+| S-16: the limit of the proof is missing in CNTR-MODERNIZATION-007 | The same search, for the ten tests of `RefusalTextTest` | Cured, with two cases more than the reviewer's five: that the library's exception is the cause (the second and third line of the first test failed in no run), and the two replies without words that have a response code in brackets | Z-18 |
+| S-17: "run by nobody" of the two stated limits of the user name | `review-security.md:68`, `:76-77` (read): both run on the built filter, a part of an address and a name with an umlaut sent as UTF-8 | Cured: the sentence names the review's run and what it ran; "through the library or a server run by nobody" stays. A name that is "encoded" was not among the review's cases and is covered by "reasoned" | Z-24, Z-18 |
+| S-18: one clause speaks of the build as to come | Ruling 221; ruling 223 (6); the part is built (search 14) | Cured by a further edit of the part: "by which the part was built with story U-088; the product owner has not answered, and if the answer is no, an amendment takes the part out of the code and a correction of CR-025 takes it out of the contracts". Y-5 stands | Y-12 |
+| S-19: "one label by default" says less than the code | `DataTypePreferences.java:60-62` (`getFolder`: the kind's own setting, with the kind's default); `DataType.java:16-18`: SMS and MMS name one setting and one default, the call log another setting and another default | Cured: "SMS and MMS always have one label, because both read one setting for the folder's name, with one default (the call log has a setting of its own)"; the changelog's item 8 says "share one mailbox" | Z-20, Z-15 |
+| S-20: BUG-061, item 3 (the filter's time) | The orchestrator's ruling for this round: one sentence among the stated limits, no eleventh limit in Rule 9. The figures: BUG-061, item 3 (the security review's run; not repeated). Rule 9 as it stands after the close: the 5 s are stated for "a thread of the run that waits in a read or in a TLS handshake on a mail connection, or in a write on an unencrypted one", and the head of its limits says "In these cases", not "only in these" (read in the closed copy) | Cured as ruled: one sentence in "The server's reason". No sentence of Rule 9 contradicts it. BUG-061's item 3 is now named in a contract; the paragraph above that left it to the bug record is overtaken in that point | Z-24 |
+| C-15 | `strings.xml:73`: the app's marks are U+201C and U+201D | Taken in both places: "with a straight mark where the app's are curly" | Z-24, Z-27 |
+| C-16 | `device-check.txt:44` | Taken: "the story's check on a device could make no refusal" | Z-24 |
+| C-17 | The changelog of v5, item 5, after the close | Taken, by a further edit: "a bullet in Rule 6 said what the sentences of v5 rested on before the build (at the close: what was shown, item 8)" | Z-28 |
+| The third Observation (the comment of `run`) | The script | The comment names Y-1 too | the script |
+
+**The asserting lines that failed in no run, by test.** Made by the search named under S-14; a test that is not in this table had every one of its asserting lines fail in some run. Z-16 and Z-18 carry these lines as far as their sentences name what is asserted; the lines of the last two rows are named in no contract sentence.
+
+| Test class | Lines that have only passed |
+|------------|-----------------------------|
+| `RefusedBackupResultTest` | A refused `MANUAL` run at attempts 2 and 5. The retry of a new refusal: `REGULAR` at attempts 1 to 3, `INCOMING` and `BROADCAST_INTENT` at every attempt. The cap at attempt 64. A known refusal, first and second attempt, for `INCOMING` and `BROADCAST_INTENT`. The success of the next backup after a refused one; of the backup whose second pass found nothing; of the backup whose limit left a kind out, and the kinds it offered. The second case of the kind without rows (an SMS backed up, no MMS). The kinds offered by a run whose kinds were all marked. The data: the absent key, the three kinds, the size. The end of a run in which a refusal arrives after the cancel. The record of an attempt: after an unchecked exception, after a complete success, for a Skip, with auto backup off |
+| `RefusedKindsTest` | "Offered to the server" after a refused SMS (both types), a refused MMS and a refused call; the number of `APPEND` commands (three tests); watermarks and record after a refused call; "on the server" when every kind is refused; the end of the next backup |
+| `RefusedBackupScreenTest` | The general text for another reader; the row for MMS and call log from a made result; no link in the row; the buttons and the kinds offered of the real worker's run; of the other failures the second and third reason, the failure without data and the failed restore |
+| `RefusalTextTest` | The cause and its message; the replies `NO [LIMIT]` and `BAD [CLIENTBUG]` with a control character; the four characters of Latin-1; the refused `SELECT`; the missing user name; the cut after an odd number of units; the surrogate without its partner with the characters that are not shown |
+| `RefusedBackupResultTest`, in no contract sentence | The closes of the second transport after a refusal in a second pass; the uploads recorded by a run cancelled after a refusal; a `MANUAL` connection error at attempts 3 and 4 |
+| `CancelBeforeUploadTest` | The end as a cancellation, what the cancelled backup left, the end of the next backup and its uploads (the count of uploads is the line that failed) |
+
+The last row touches Y-10's sentence "a run that is cancelled there uploads nothing, and the next backup takes the message": its second half has only passed. Y-10 says of the test that it "failed without the check and passes with it", which is true of the test; the half is named here and not in the contract, because this round's instruction is to change nothing but the findings (for the orchestrator: one clause, if wanted).
+
+| Edit | What must be true | What shows it |
+|------|-------------------|---------------|
+| **Z-28** | As Z-6: the bullet on what the sentences rest on is replaced at this close | Holds: Z-18 is applied by the same run of the script |
+| **Y-12** | As Y-1; the product owner has not answered on the part for BUG-057 | Holds: search 14 prints 1 line; no answer is named in the story's notes at `83d6272f` (rulings 221 to 228) or in the QA record ("Issues Found", 4) |
+
+**Z-28. [CNTR-007] Changelog of v5, item 5: the bullet on what the sentences rested on is now "What was shown" (the third review pass, C-17)**
+Old:
+~~~text
+a bullet in Rule 6 says what the sentences of v5 rest on.
+~~~
+New:
+~~~text
+a bullet in Rule 6 said what the sentences of v5 rested on before the build (at the close: what was shown, item 8).
+~~~
+
+**Y-12. [CNTR-004] Changelog, the part's entry: the part is built, and what happens if the product owner says no (the third review pass, S-18)**
+Old:
+~~~text
+the orchestrator's ruling 221, by which the part is built with story U-088 and is left out if the product owner says no or later).**
+~~~
+New:
+~~~text
+the orchestrator's ruling 221, by which the part was built with story U-088; the product owner has not answered, and if the answer is no, an amendment takes the part out of the code and a correction of CR-025 takes it out of the contracts).**
+~~~
+
+### Not verified in this addition
+
+1. **Nothing was built or run but the script and Git's read commands.** No Gradle, no device. Every statement on a test's result is from the evidence files, the log and the QA record.
+2. **The log was not read from its first line to its last** (1803 lines): its head, summary, "The Three Lists" and "In the Plan's Words" were read; its session parts, its table of the Gradle runs and its "Test Results" were not. Of the 45 evidence files of the faults, `M-7.txt`, `M-17.txt`, `M-14.txt` and `M-14-a2.txt` were read at the lines named; in the last round all of them and the two red runs were searched by a script for each test's failing lines, and not read otherwise.
+3. **The two reviews and the QA record were not read in full.** Of the security review only what BUG-061 carries was read; its runs of the built filter were not repeated. That a failed one-time work keeps its data (Z-21) and the case of Z-25 and Z-26 are the security review's, not read or run here beyond the lines named.
+4. **The plan gates' reports** (`plan-review.md`, `expert-depth-check.md`) and the contract verification's first pass were not read. The plan as amended was read at Amendment A1's table only; its test files by the comparison with the built ones.
+5. The built main code was read at the places named, not in full; that it is the planned code is the log's (`u state final`: 24 lines `ok`, `I6-final.txt`) and was not compared for this record.
+6. The device's raw logs are outside the repository; `device-check.txt` is the orchestrator's summary.
+7. The applied documents were not read again in full. Each old text of the new edits was found exactly once by the script, and the new texts were read at their places in a closed copy.
+8. `close` was run on copies only.
+
+---
+
 ## Order of application
 
 E, G, J, L, O and, with the part for BUG-057, Q, in any order; the script tries both directions. **Before** the plan gates of story U-088 and before its start commit: the plan's start conditions C1 and C2 want a start commit that holds this record as `implemented`. Z and, with the part, Y, in any order, **after** the story's `<end>`.
@@ -1406,10 +2015,13 @@ closeout: at the close of story U-088: applies the close-out edits in memory, bo
           the condition of each. Writes nothing. Each document must have its end blob (LF form), or the
           one given as KEY=blob.
 close:    the same; writes the documents only if nothing is bad, and prints each one's new blob.
-PART_B57: True takes the part for bug record BUG-057 too (edits Q-1 to Q-8, close-out edits Y-1 to Y-9);
-          False leaves both out, and the documents then say of BUG-057 what they say today."""
+PART_B57: True takes the part for bug record BUG-057 too (edits Q-1 to Q-8, the close-out edits Y);
+          False leaves both out, and the documents then say of BUG-057 what they say today.
+REPLACED: the close-out edits that the addition at the close of story U-088 replaces by others; they are
+          read from the record and not applied."""
 import hashlib, os, re, sys
 PART_B57 = True
+REPLACED = {'Z-2': 'Z-15', 'Z-3': 'Z-16', 'Z-5': 'Z-17', 'Z-6': 'Z-18', 'Z-9': 'Z-19', 'Y-4': 'Y-10', 'Y-7': 'Y-11'}
 here = os.path.abspath(os.getcwd())
 while True:
     if os.path.exists(os.path.join(here, '.git')): sys.exit('stop: the current directory is inside a repository')
@@ -1428,15 +2040,15 @@ START = {
     'DES-009': ('mixed', 'a149b3e01aac7a764ec9acabaa1969d10db484d3', 'e2edf6cb1cc82108ebae28e0618e147a3fd7d3ab')}
 # PART_B57 -> document -> after the edits: LF form, working copy; after the close-out: LF form, working copy
 WANT = {True: {
-    'CNTR-004': ('1a33cb263074de07dfcbd5f75f8cfc6dac4d30e4', '9eed1cf761c13ab0eb7d8f74dbf62628db717ee3', '0ff91c2c578a4321394db10b97fcad4db29fd0fb', 'c7ae4df140d9500de2884f6f92c2f94ab5c51411'),
-    'CNTR-006': ('df4d7352f9240dcee1234b6c1291a7b7a514349c', 'b2807bde5157fd27aad74f267ecb4196d80f1d76', '21fbce426cbfb0560dcb97246d30af5bb5a4709f', '17fa430dfd0061c82507046e6e3cc8583719acb6'),
-    'CNTR-007': ('8ed4298bb6d1d2010e1af2da35e5b07dd3ba0507', 'b8f0a655ef8d99fe7febb5bf679a8c8b54f4d4a8', '7c11c84717acab27d6f74ba99555ce5c249bdd90', '9195058f70fc44617fff336d6dd1661e5f43f9b1'),
-    'DES-005': ('75da3b2b23ca7e00271a3b4b7dec484bad055b1f', '6f490aa980d7f5c986f15d176ad2449268765f62', '0eeb0f61542dfadab13630d269fe7fa3659250d2', '9150b672b2b651e00ecd22617d67c7a65c37fb2c'),
+    'CNTR-004': ('1a33cb263074de07dfcbd5f75f8cfc6dac4d30e4', '9eed1cf761c13ab0eb7d8f74dbf62628db717ee3', '9719b3b262197203c4c151d89cc5ec3122e00283', '989a631f4d161ffbcff7d2d38dd14874afcd61e0'),
+    'CNTR-006': ('df4d7352f9240dcee1234b6c1291a7b7a514349c', 'b2807bde5157fd27aad74f267ecb4196d80f1d76', 'a89a49cf01f87fb73da5d52de94f03f7be423a2c', 'b6257453610d4d915d7e02f7d75e0969d493bd6d'),
+    'CNTR-007': ('8ed4298bb6d1d2010e1af2da35e5b07dd3ba0507', 'b8f0a655ef8d99fe7febb5bf679a8c8b54f4d4a8', '4ff4d2114cf089437510ba73122473b615b741f0', '5afefa011ce555c4b8a2bfcfca2ae4c84d8ca8dc'),
+    'DES-005': ('75da3b2b23ca7e00271a3b4b7dec484bad055b1f', '6f490aa980d7f5c986f15d176ad2449268765f62', '6709b18dcbaabf360da96e6ec6c65f6f7404816c', '29e589a427c3e6706263a3e4335c720cbe37a79c'),
     'DES-009': ('53eb0c223b424792e05b6d4c9af16f56abb1738a', '3df7b5f421906105a672b9d03abf8b2aa833fc51', '4ba6dbe77a4a04bd0e8727a6c00da86db8291778', '1871181ebaf5c036216f686515a9c0e6e3b885dd')}, False: {
-    'CNTR-004': ('260c84a11ac5420cf3310c6434fc2ee02d4c3149', '8d79cfdf611013a9beb59d0a679240f853e8261f', '1a494312b1cde13a2b36a032b6e573b079fdcfd9', '9489c615ec953e722aebe2ca1e9fd1ab87bb4a50'),
-    'CNTR-006': ('df4d7352f9240dcee1234b6c1291a7b7a514349c', 'b2807bde5157fd27aad74f267ecb4196d80f1d76', '21fbce426cbfb0560dcb97246d30af5bb5a4709f', '17fa430dfd0061c82507046e6e3cc8583719acb6'),
-    'CNTR-007': ('32dfd1b6b3eb562a24e5b8d32cda99ef7f11d16e', '881b82417718772ae7d89e9109c4a0cb9805df75', '5e6544f25e85c2077ca2e7d6838e0859ddf064be', '0e8759e654930c909493cebbc3f05811e7c47ecc'),
-    'DES-005': ('75da3b2b23ca7e00271a3b4b7dec484bad055b1f', '6f490aa980d7f5c986f15d176ad2449268765f62', 'a705f8382e612d413e1fea8652dd22ac28097b28', 'e472c107bda808c5d2ec647939138bfa749d5c93'),
+    'CNTR-004': ('260c84a11ac5420cf3310c6434fc2ee02d4c3149', '8d79cfdf611013a9beb59d0a679240f853e8261f', '3d67a0db61e8cf0b778d479966a5e2383701ce54', '0df8901bbdf8093aa5a253b11c196780f562b2f7'),
+    'CNTR-006': ('df4d7352f9240dcee1234b6c1291a7b7a514349c', 'b2807bde5157fd27aad74f267ecb4196d80f1d76', 'a89a49cf01f87fb73da5d52de94f03f7be423a2c', 'b6257453610d4d915d7e02f7d75e0969d493bd6d'),
+    'CNTR-007': ('32dfd1b6b3eb562a24e5b8d32cda99ef7f11d16e', '881b82417718772ae7d89e9109c4a0cb9805df75', '9708728213cc84c3dfc6c2eaa727fd159bb38504', '240fb5ca560f7002acd876e26599ed443d786966'),
+    'DES-005': ('75da3b2b23ca7e00271a3b4b7dec484bad055b1f', '6f490aa980d7f5c986f15d176ad2449268765f62', '190274211da5037eb564290a3cd760df795c2bb7', '8ee0444ec67d1487292fb17c8adbabde59fbc445'),
     'DES-009': ('53eb0c223b424792e05b6d4c9af16f56abb1738a', '3df7b5f421906105a672b9d03abf8b2aa833fc51', '4ba6dbe77a4a04bd0e8727a6c00da86db8291778', '1871181ebaf5c036216f686515a9c0e6e3b885dd')}}[PART_B57]
 # marks of open code in each document: at the start (and again after the close-out); after the edits
 OPEN = re.compile(r'(?i)code not yet at v|not\s+in\s+the\s+code\s+until|until\s+story\s+U-088\s+is\s+done|'
@@ -1461,7 +2073,7 @@ term_rows = re.findall(r'^\| \*\*([ZY]-\d+)\*\* \| (.+?) \| (.+?) \|$', rec, re.
 terms = dict((i, (must, shows)) for i, must, shows in term_rows)
 def of(letters): return [r for r in rows if r[0][0] in letters]
 story, part, z, y = of('EGJLO'), of('Q'), of('Z'), of('Y')
-edits, close = story + (part if PART_B57 else []), z + (y if PART_B57 else [])
+edits, close = story + (part if PART_B57 else []), [r for r in z + (y if PART_B57 else []) if r[0] not in REPLACED]
 left = [] if PART_B57 else part
 docs, docs2 = sorted({r[1] for r in edits}), sorted({r[1] for r in close})
 bad = 0
@@ -1477,7 +2089,7 @@ def do(text, old, new):
 def run(text, order, show, name='old at start'):
     first, text = text, dict(text)
     for i, k, o, n in order:
-        # G-13, L-3, O-4, Q-5 and Q-8 only add: their old text stays. Z-1 and Z-4 only delete: their new text is the end of their old one.
+        # G-13, L-3, O-4, Q-5 and Q-8 only add: their old text stays. Z-1, Z-4 and Y-1 only delete: their new text is an end or a beginning of their old one.
         s, b, was = lf(first[k]).count(o), lf(text[k]).count(o), lf(text[k]).count(n)
         good = s == b == 1 and was == o.count(n)
         if b == 1: text[k] = do(text[k], o, n)
@@ -1539,11 +2151,12 @@ def store(text, keys):
     if failed: return
     for k in keys: print('written:', k, 'new blob, LF form', blob(lf(text[k])), '; working copy', blob(text[k]))
     print('written: %d documents' % len(keys))
-test(sorted(paths) == sorted(START) and len(path_rows) == 5 and (len(story), len(part), len(z), len(y)) == (40, 8, 14, 9)
-     and len(rows) == 71 and len({r[0] for r in rows}) == 71 and all(r[1] in paths for r in rows)
+test(sorted(paths) == sorted(START) and len(path_rows) == 5 and (len(story), len(part), len(z), len(y)) == (40, 8, 28, 12)
+     and len(rows) == 88 and len({r[0] for r in rows}) == 88 and all(r[1] in paths for r in rows)
      and all('..' not in p for p in paths.values()) and len(docs) == 5
-     and len(term_rows) == 23 and sorted(terms) == sorted(r[0] for r in z + y),
-     '5 paths, 40 + 8 edits, 14 + 9 close-out edits and one condition for each, each found once in the record')
+     and len(term_rows) == 40 and sorted(terms) == sorted(r[0] for r in z + y)
+     and all(a in terms and b in terms and a[0] == b[0] for a, b in REPLACED.items()),
+     '5 paths, 40 + 8 edits, 28 + 12 close-out edits (7 of them replaced by others) and one condition for each, each found once in the record')
 print('PART_B57 =', PART_B57, '; edits', len(edits), '; close-out edits', len(close))
 start = {k: raw(os.path.join(root, p)) for k, p in paths.items()}
 if mode in ('closeout', 'close'):
@@ -1563,7 +2176,7 @@ elif mode == 'applied':
 else:
     compare(start, 0, 'start', docs)
     marks(start, 'start')
-    for i, k, o, n in story + part + [r for r in y if r[0] in ('Y-7', 'Y-9')]:
+    for i, k, o, n in story + part + [r for r in z + y if r[0] in ('Z-26', 'Y-7', 'Y-9', 'Y-11')]:
         test(lf(start[k]).count(o) == 1, i, k, 'old text stands exactly once at the start')
     end = run(start, edits, True)
     test(run(start, edits[::-1], False) == end, 'reverse order gives the same texts')
@@ -1582,7 +2195,7 @@ sys.exit(1 if bad else 0)
 - **At the close of story U-088:** `… closeout`, then `… close`. Both print one line `condition` for each close-out edit, with what must be true and what shows it; the script cannot test those itself. Both refuse a document that has changed since `apply`, unless its present blob (LF form) is given as `KEY=<blob>` after the record's path.
 - **Without the part for BUG-057:** the same commands with `PART_B57 = False` in the script. The edits Q and Y are then not applied; `check` and `applied` still prove that each old text of Q stands once and that no new text of Q is there.
 
-**What the script also tests,** at the start, after the edits and after the close-out: CR-018's open close-out edit X-6 finds its old text once in CNTR-MODERNIZATION-004; the current versions (v7 and v4 at the start; v8 and v5 afterwards; v1 of CNTR-MODERNIZATION-006 throughout); in which documents `MessageRefusedException` is named (none at the start; afterwards the two contracts with a version step and DES-MODERNIZATION-009); four word groups of BUG-057's part, which show whether the part is in; and the marks of open code in each document, by one search for the words that every such mark of this record holds ("Code not yet at v", "not in the code until", "until story U-088 is done", "until that story is done", "until then", "until it is done", "note of open code)"): none at the start, the recorded numbers after the edits, none after the close-out. Before it uses them, the script tests that it has found 5 rows of paths, 71 edits and 23 condition rows in this record, each id once (second round; the review's C-11): a further line of one of these three forms anywhere in the record is reported as `BAD`.
+**What the script also tests,** at the start, after the edits and after the close-out: CR-018's open close-out edit X-6 finds its old text once in CNTR-MODERNIZATION-004; the current versions (v7 and v4 at the start; v8 and v5 afterwards; v1 of CNTR-MODERNIZATION-006 throughout); in which documents `MessageRefusedException` is named (none at the start; afterwards the two contracts with a version step and DES-MODERNIZATION-009); four word groups of BUG-057's part, which show whether the part is in; and the marks of open code in each document, by one search for the words that every such mark of this record holds ("Code not yet at v", "not in the code until", "until story U-088 is done", "until that story is done", "until then", "until it is done", "note of open code)"): none at the start, the recorded numbers after the edits, none after the close-out. Before it uses them, the script tests that it has found 5 rows of paths and, since the addition at the close of story U-088 and its last round, 88 edits and 40 condition rows in this record (71 and 23 before the addition), each id once (second round; the review's C-11): a further line of one of these three forms anywhere in the record is reported as `BAD`. Seven of the close-out edits are replaced by others of that addition (the constant `REPLACED`); the script reads them and does not apply them.
 
 ### The blobs
 
@@ -1590,20 +2203,20 @@ sys.exit(1 if bad else 0)
 
 | Document | Line endings | Start, LF | Start, working copy | End, LF | End, working copy | After the close-out, LF | After the close-out, working copy |
 |----------|--------------|-----------|---------------------|---------|-------------------|-------------------------|-----------------------------------|
-| `CNTR-004` blobs | crlf | `4aaa74f29ed88d9394dbfc4221150287a9af5e25` | `ffbb4f1d27c786c7938aba05748ae7e01e214201` | `1a33cb263074de07dfcbd5f75f8cfc6dac4d30e4` | `9eed1cf761c13ab0eb7d8f74dbf62628db717ee3` | `0ff91c2c578a4321394db10b97fcad4db29fd0fb` | `c7ae4df140d9500de2884f6f92c2f94ab5c51411` |
-| `CNTR-006` blobs | crlf | `63277172d49a4b36d7ba65baba9f94cf544091f1` | `396e716ebd83e96cee3c8fc4be4ad70830cb9d4e` | `df4d7352f9240dcee1234b6c1291a7b7a514349c` | `b2807bde5157fd27aad74f267ecb4196d80f1d76` | `21fbce426cbfb0560dcb97246d30af5bb5a4709f` | `17fa430dfd0061c82507046e6e3cc8583719acb6` |
-| `CNTR-007` blobs | crlf | `b5bedcb93ca1e4968dcbbb3e8a595b3578c72cc2` | `0d7203dac763abeae15eeb9d15e3bcb1f350675e` | `8ed4298bb6d1d2010e1af2da35e5b07dd3ba0507` | `b8f0a655ef8d99fe7febb5bf679a8c8b54f4d4a8` | `7c11c84717acab27d6f74ba99555ce5c249bdd90` | `9195058f70fc44617fff336d6dd1661e5f43f9b1` |
-| `DES-005` blobs | crlf | `b55e1f086820b858b72301ee73d861a7d4a01087` | `70a9fcdc909ffbf3f68eb6a0cd5946fece72b497` | `75da3b2b23ca7e00271a3b4b7dec484bad055b1f` | `6f490aa980d7f5c986f15d176ad2449268765f62` | `0eeb0f61542dfadab13630d269fe7fa3659250d2` | `9150b672b2b651e00ecd22617d67c7a65c37fb2c` |
+| `CNTR-004` blobs | crlf | `4aaa74f29ed88d9394dbfc4221150287a9af5e25` | `ffbb4f1d27c786c7938aba05748ae7e01e214201` | `1a33cb263074de07dfcbd5f75f8cfc6dac4d30e4` | `9eed1cf761c13ab0eb7d8f74dbf62628db717ee3` | `9719b3b262197203c4c151d89cc5ec3122e00283` | `989a631f4d161ffbcff7d2d38dd14874afcd61e0` |
+| `CNTR-006` blobs | crlf | `63277172d49a4b36d7ba65baba9f94cf544091f1` | `396e716ebd83e96cee3c8fc4be4ad70830cb9d4e` | `df4d7352f9240dcee1234b6c1291a7b7a514349c` | `b2807bde5157fd27aad74f267ecb4196d80f1d76` | `a89a49cf01f87fb73da5d52de94f03f7be423a2c` | `b6257453610d4d915d7e02f7d75e0969d493bd6d` |
+| `CNTR-007` blobs | crlf | `b5bedcb93ca1e4968dcbbb3e8a595b3578c72cc2` | `0d7203dac763abeae15eeb9d15e3bcb1f350675e` | `8ed4298bb6d1d2010e1af2da35e5b07dd3ba0507` | `b8f0a655ef8d99fe7febb5bf679a8c8b54f4d4a8` | `4ff4d2114cf089437510ba73122473b615b741f0` | `5afefa011ce555c4b8a2bfcfca2ae4c84d8ca8dc` |
+| `DES-005` blobs | crlf | `b55e1f086820b858b72301ee73d861a7d4a01087` | `70a9fcdc909ffbf3f68eb6a0cd5946fece72b497` | `75da3b2b23ca7e00271a3b4b7dec484bad055b1f` | `6f490aa980d7f5c986f15d176ad2449268765f62` | `6709b18dcbaabf360da96e6ec6c65f6f7404816c` | `29e589a427c3e6706263a3e4335c720cbe37a79c` |
 | `DES-009` blobs | mixed | `a149b3e01aac7a764ec9acabaa1969d10db484d3` | `e2edf6cb1cc82108ebae28e0618e147a3fd7d3ab` | `53eb0c223b424792e05b6d4c9af16f56abb1738a` | `3df7b5f421906105a672b9d03abf8b2aa833fc51` | `4ba6dbe77a4a04bd0e8727a6c00da86db8291778` | `1871181ebaf5c036216f686515a9c0e6e3b885dd` |
 
 **`PART_B57 = False`** (the part for BUG-057 left out)
 
 | Document | Line endings | Start, LF | Start, working copy | End, LF | End, working copy | After the close-out, LF | After the close-out, working copy |
 |----------|--------------|-----------|---------------------|---------|-------------------|-------------------------|-----------------------------------|
-| `CNTR-004` blobs | crlf | `4aaa74f29ed88d9394dbfc4221150287a9af5e25` | `ffbb4f1d27c786c7938aba05748ae7e01e214201` | `260c84a11ac5420cf3310c6434fc2ee02d4c3149` | `8d79cfdf611013a9beb59d0a679240f853e8261f` | `1a494312b1cde13a2b36a032b6e573b079fdcfd9` | `9489c615ec953e722aebe2ca1e9fd1ab87bb4a50` |
-| `CNTR-006` blobs | crlf | `63277172d49a4b36d7ba65baba9f94cf544091f1` | `396e716ebd83e96cee3c8fc4be4ad70830cb9d4e` | `df4d7352f9240dcee1234b6c1291a7b7a514349c` | `b2807bde5157fd27aad74f267ecb4196d80f1d76` | `21fbce426cbfb0560dcb97246d30af5bb5a4709f` | `17fa430dfd0061c82507046e6e3cc8583719acb6` |
-| `CNTR-007` blobs | crlf | `b5bedcb93ca1e4968dcbbb3e8a595b3578c72cc2` | `0d7203dac763abeae15eeb9d15e3bcb1f350675e` | `32dfd1b6b3eb562a24e5b8d32cda99ef7f11d16e` | `881b82417718772ae7d89e9109c4a0cb9805df75` | `5e6544f25e85c2077ca2e7d6838e0859ddf064be` | `0e8759e654930c909493cebbc3f05811e7c47ecc` |
-| `DES-005` blobs | crlf | `b55e1f086820b858b72301ee73d861a7d4a01087` | `70a9fcdc909ffbf3f68eb6a0cd5946fece72b497` | `75da3b2b23ca7e00271a3b4b7dec484bad055b1f` | `6f490aa980d7f5c986f15d176ad2449268765f62` | `a705f8382e612d413e1fea8652dd22ac28097b28` | `e472c107bda808c5d2ec647939138bfa749d5c93` |
+| `CNTR-004` blobs | crlf | `4aaa74f29ed88d9394dbfc4221150287a9af5e25` | `ffbb4f1d27c786c7938aba05748ae7e01e214201` | `260c84a11ac5420cf3310c6434fc2ee02d4c3149` | `8d79cfdf611013a9beb59d0a679240f853e8261f` | `3d67a0db61e8cf0b778d479966a5e2383701ce54` | `0df8901bbdf8093aa5a253b11c196780f562b2f7` |
+| `CNTR-006` blobs | crlf | `63277172d49a4b36d7ba65baba9f94cf544091f1` | `396e716ebd83e96cee3c8fc4be4ad70830cb9d4e` | `df4d7352f9240dcee1234b6c1291a7b7a514349c` | `b2807bde5157fd27aad74f267ecb4196d80f1d76` | `a89a49cf01f87fb73da5d52de94f03f7be423a2c` | `b6257453610d4d915d7e02f7d75e0969d493bd6d` |
+| `CNTR-007` blobs | crlf | `b5bedcb93ca1e4968dcbbb3e8a595b3578c72cc2` | `0d7203dac763abeae15eeb9d15e3bcb1f350675e` | `32dfd1b6b3eb562a24e5b8d32cda99ef7f11d16e` | `881b82417718772ae7d89e9109c4a0cb9805df75` | `9708728213cc84c3dfc6c2eaa727fd159bb38504` | `240fb5ca560f7002acd876e26599ed443d786966` |
+| `DES-005` blobs | crlf | `b55e1f086820b858b72301ee73d861a7d4a01087` | `70a9fcdc909ffbf3f68eb6a0cd5946fece72b497` | `75da3b2b23ca7e00271a3b4b7dec484bad055b1f` | `6f490aa980d7f5c986f15d176ad2449268765f62` | `190274211da5037eb564290a3cd760df795c2bb7` | `8ee0444ec67d1487292fb17c8adbabde59fbc445` |
 | `DES-009` blobs | mixed | `a149b3e01aac7a764ec9acabaa1969d10db484d3` | `e2edf6cb1cc82108ebae28e0618e147a3fd7d3ab` | `53eb0c223b424792e05b6d4c9af16f56abb1738a` | `3df7b5f421906105a672b9d03abf8b2aa833fc51` | `4ba6dbe77a4a04bd0e8727a6c00da86db8291778` | `1871181ebaf5c036216f686515a9c0e6e3b885dd` |
 
 **How they were computed:** the five documents were copied from the working copy at `70fb7261` to a scratch folder outside the repository, and the script, taken from this record's parts, was run on fresh copies for each value of `PART_B57` (`check`, `apply`, `applied`, `check` again, `closeout`, `close`). "Working copy" is `git hash-object --no-filters` of the copy; "LF" is the same on the text with every CRLF turned into LF. After `apply` and after `close` each copy's two blobs were computed with `git hash-object` and found equal to the script's own figures, for both values. The start values, LF, are the blobs of `HEAD` (`git ls-files -s` at `70fb7261`); the five documents have no uncommitted change. CNTR-MODERNIZATION-006 and DES-MODERNIZATION-009 are the same for both values; DES-MODERNIZATION-005 differs only after the close-out (Y-9). The script compares the working-copy form only when a document's line endings are of the recorded kind.
@@ -1612,14 +2225,14 @@ If a hook of the framework changes `updated_at` when a document is written, `app
 
 ### The output
 
-Run on 2026-12-26, in the third round, on fresh copies in a scratch folder outside the repository, with the script as it stands above. Mode `check` with `PART_B57 = True` was then run once on the repository itself, with this record in its place, and gave the same output, letter for letter; it writes nothing. Where lines are left out, a line in square brackets says how many and of what kind; those lines are the author's, not the script's.
+Run again on 2026-12-26 for the addition at the close of story U-088, with the script as it stands above, on fresh copies in a scratch folder outside the repository. **The copies are the five documents as they were before this record was applied** (taken from Git at `70fb7261`, with the line endings of the working copy; their blobs are the start blobs of the tables), because the documents in the repository are applied now and mode `check` reports `BAD` there, as it must. What was run on copies of the documents as they stand, and on the repository, is in that addition. Where lines are left out, a line in square brackets says how many and of what kind; those lines are the author's, not the script's.
 
 `PART_B57 = True`, mode `check`, in full:
 
 ```text
 $ cr025.py <copies> check
-ok  5 paths, 40 + 8 edits, 14 + 9 close-out edits and one condition for each, each found once in the record
-PART_B57 = True ; edits 48 ; close-out edits 23
+ok  5 paths, 40 + 8 edits, 28 + 12 close-out edits (7 of them replaced by others) and one condition for each, each found once in the record
+PART_B57 = True ; edits 48 ; close-out edits 33
 ok  CNTR-004 start blob, LF form 4aaa74f29ed88d9394dbfc4221150287a9af5e25
 ok  CNTR-004 start blob, working copy (crlf) ffbb4f1d27c786c7938aba05748ae7e01e214201
 ok  CNTR-006 start blob, LF form 63277172d49a4b36d7ba65baba9f94cf544091f1
@@ -1683,8 +2296,10 @@ ok  Q-5 CNTR-004 old text stands exactly once at the start
 ok  Q-6 CNTR-007 old text stands exactly once at the start
 ok  Q-7 CNTR-007 old text stands exactly once at the start
 ok  Q-8 CNTR-007 old text stands exactly once at the start
+ok  Z-26 CNTR-007 old text stands exactly once at the start
 ok  Y-7 CNTR-007 old text stands exactly once at the start
 ok  Y-9 DES-005 old text stands exactly once at the start
+ok  Y-11 CNTR-007 old text stands exactly once at the start
 ok  E-1 CNTR-007 old at start 1, old before 1, new before 0; old after 0, new after 1
 ok  E-2 CNTR-007 old at start 1, old before 1, new before 0; old after 0, new after 1
 ok  E-3 CNTR-007 old at start 1, old before 1, new before 0; old after 0, new after 1
@@ -1750,45 +2365,55 @@ ok  end: MessageRefusedException is named in CNTR-004, CNTR-006, CNTR-007, DES-0
 ok  end: the words of BUG-057's part (three of today, one of the part, one of today): 0 0 1 0
 ok  end: marks of open code (CNTR-004, CNTR-006, CNTR-007, DES-005, DES-009): 11 2 7 3 3
 ok  Z-1 CNTR-004 old before the close-out 1, old before 1, new before 1; old after 0, new after 1
-ok  Z-2 CNTR-004 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
-ok  Z-3 CNTR-004 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
 ok  Z-4 CNTR-007 old before the close-out 1, old before 1, new before 1; old after 0, new after 1
-ok  Z-5 CNTR-007 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
-ok  Z-6 CNTR-007 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
 ok  Z-7 CNTR-006 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
 ok  Z-8 DES-005 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
-ok  Z-9 DES-005 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
 ok  Z-10 DES-005 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
 ok  Z-11 DES-005 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
 ok  Z-12 DES-009 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
 ok  Z-13 DES-009 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
 ok  Z-14 DES-009 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-15 CNTR-004 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-16 CNTR-004 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-17 CNTR-007 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-18 CNTR-007 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-19 DES-005 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-20 CNTR-004 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-21 CNTR-004 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-22 CNTR-007 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-23 CNTR-007 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-24 CNTR-007 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-25 CNTR-007 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-26 CNTR-007 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-27 CNTR-006 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Z-28 CNTR-007 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
 ok  Y-1 CNTR-004 old before the close-out 1, old before 1, new before 1; old after 0, new after 1
 ok  Y-2 CNTR-004 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
 ok  Y-3 CNTR-004 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
-ok  Y-4 CNTR-004 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
 ok  Y-5 CNTR-004 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
 ok  Y-6 CNTR-007 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
-ok  Y-7 CNTR-007 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
 ok  Y-8 CNTR-007 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
 ok  Y-9 DES-005 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Y-10 CNTR-004 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Y-11 CNTR-007 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
+ok  Y-12 CNTR-004 old before the close-out 1, old before 1, new before 0; old after 0, new after 1
 ok  close-out: reverse order gives the same texts
 ok  close: CR-018 X-6 finds its old text once
 ok  close: current versions v7, v8 of CNTR-004; v4, v5 of CNTR-007; v1 of CNTR-006: 0 1 0 1 1
 ok  close: MessageRefusedException is named in CNTR-004, CNTR-006, CNTR-007, DES-005, DES-009: yes no yes no yes
 ok  close: the words of BUG-057's part (three of today, one of the part, one of today): 0 0 1 0
 ok  close: marks of open code (CNTR-004, CNTR-006, CNTR-007, DES-005, DES-009): 0 0 0 0 0
-ok  CNTR-004 close blob, LF form 0ff91c2c578a4321394db10b97fcad4db29fd0fb
-ok  CNTR-004 close blob, working copy (crlf) c7ae4df140d9500de2884f6f92c2f94ab5c51411
-ok  CNTR-006 close blob, LF form 21fbce426cbfb0560dcb97246d30af5bb5a4709f
-ok  CNTR-006 close blob, working copy (crlf) 17fa430dfd0061c82507046e6e3cc8583719acb6
-ok  CNTR-007 close blob, LF form 7c11c84717acab27d6f74ba99555ce5c249bdd90
-ok  CNTR-007 close blob, working copy (crlf) 9195058f70fc44617fff336d6dd1661e5f43f9b1
-ok  DES-005 close blob, LF form 0eeb0f61542dfadab13630d269fe7fa3659250d2
-ok  DES-005 close blob, working copy (crlf) 9150b672b2b651e00ecd22617d67c7a65c37fb2c
+ok  CNTR-004 close blob, LF form 9719b3b262197203c4c151d89cc5ec3122e00283
+ok  CNTR-004 close blob, working copy (crlf) 989a631f4d161ffbcff7d2d38dd14874afcd61e0
+ok  CNTR-006 close blob, LF form a89a49cf01f87fb73da5d52de94f03f7be423a2c
+ok  CNTR-006 close blob, working copy (crlf) b6257453610d4d915d7e02f7d75e0969d493bd6d
+ok  CNTR-007 close blob, LF form 4ff4d2114cf089437510ba73122473b615b741f0
+ok  CNTR-007 close blob, working copy (crlf) 5afefa011ce555c4b8a2bfcfca2ae4c84d8ca8dc
+ok  DES-005 close blob, LF form 6709b18dcbaabf360da96e6ec6c65f6f7404816c
+ok  DES-005 close blob, working copy (crlf) 29e589a427c3e6706263a3e4335c720cbe37a79c
 ok  DES-009 close blob, LF form 4ba6dbe77a4a04bd0e8727a6c00da86db8291778
 ok  DES-009 close blob, working copy (mixed) 1871181ebaf5c036216f686515a9c0e6e3b885dd
-mode check PART_B57 True edits 48 close-out 23 bad 0
+mode check PART_B57 True edits 48 close-out 33 bad 0
 ```
 
 `PART_B57 = True`, the modes `apply`, `applied`, `check` once more, `closeout` and `close`, one after the other on the same copies:
@@ -1796,19 +2421,19 @@ mode check PART_B57 True edits 48 close-out 23 bad 0
 ```text
 $ cr025.py <copies> apply
 [1 lines left out: the lines `ok` of mode `check`, as above]
-PART_B57 = True ; edits 48 ; close-out edits 23
-[168 lines left out: the lines `ok` of mode `check`, as above]
+PART_B57 = True ; edits 48 ; close-out edits 33
+[180 lines left out: the lines `ok` of mode `check`, as above]
 written: CNTR-004 new blob, LF form 1a33cb263074de07dfcbd5f75f8cfc6dac4d30e4 ; working copy 9eed1cf761c13ab0eb7d8f74dbf62628db717ee3
 written: CNTR-006 new blob, LF form df4d7352f9240dcee1234b6c1291a7b7a514349c ; working copy b2807bde5157fd27aad74f267ecb4196d80f1d76
 written: CNTR-007 new blob, LF form 8ed4298bb6d1d2010e1af2da35e5b07dd3ba0507 ; working copy b8f0a655ef8d99fe7febb5bf679a8c8b54f4d4a8
 written: DES-005 new blob, LF form 75da3b2b23ca7e00271a3b4b7dec484bad055b1f ; working copy 6f490aa980d7f5c986f15d176ad2449268765f62
 written: DES-009 new blob, LF form 53eb0c223b424792e05b6d4c9af16f56abb1738a ; working copy 3df7b5f421906105a672b9d03abf8b2aa833fc51
 written: 5 documents
-mode apply PART_B57 True edits 48 close-out 23 bad 0
+mode apply PART_B57 True edits 48 close-out 33 bad 0
 
 $ cr025.py <copies> applied
-ok  5 paths, 40 + 8 edits, 14 + 9 close-out edits and one condition for each, each found once in the record
-PART_B57 = True ; edits 48 ; close-out edits 23
+ok  5 paths, 40 + 8 edits, 28 + 12 close-out edits (7 of them replaced by others) and one condition for each, each found once in the record
+PART_B57 = True ; edits 48 ; close-out edits 33
 [48 lines left out: `ok`, one for each edit: "old text gone (G-13, L-3, O-4, Q-5, Q-8: stays), new text once"]
 ok  CNTR-004 end blob, LF form 1a33cb263074de07dfcbd5f75f8cfc6dac4d30e4
 ok  CNTR-004 end blob, working copy (crlf) 9eed1cf761c13ab0eb7d8f74dbf62628db717ee3
@@ -1825,65 +2450,65 @@ ok  end: current versions v7, v8 of CNTR-004; v4, v5 of CNTR-007; v1 of CNTR-006
 ok  end: MessageRefusedException is named in CNTR-004, CNTR-006, CNTR-007, DES-005, DES-009: yes no yes no yes
 ok  end: the words of BUG-057's part (three of today, one of the part, one of today): 0 0 1 0
 ok  end: marks of open code (CNTR-004, CNTR-006, CNTR-007, DES-005, DES-009): 11 2 7 3 3
-mode applied PART_B57 True edits 48 close-out 23 bad 0
+mode applied PART_B57 True edits 48 close-out 33 bad 0
 
 $ cr025.py <copies> check
-[1 lines left out: of which 179 begin with `BAD`: the documents are no longer at their start]
-PART_B57 = True ; edits 48 ; close-out edits 23
-[220 lines left out: of which 179 begin with `BAD`: the documents are no longer at their start]
-mode check PART_B57 True edits 48 close-out 23 bad 179
+[1 lines left out: of which 181 begin with `BAD`: the documents are no longer at their start]
+PART_B57 = True ; edits 48 ; close-out edits 33
+[233 lines left out: of which 181 begin with `BAD`: the documents are no longer at their start]
+mode check PART_B57 True edits 48 close-out 33 bad 181
 
 $ cr025.py <copies> closeout
-ok  5 paths, 40 + 8 edits, 14 + 9 close-out edits and one condition for each, each found once in the record
-PART_B57 = True ; edits 48 ; close-out edits 23
+ok  5 paths, 40 + 8 edits, 28 + 12 close-out edits (7 of them replaced by others) and one condition for each, each found once in the record
+PART_B57 = True ; edits 48 ; close-out edits 33
 ok  CNTR-004 is as expected before the close-out; blob, LF form 1a33cb263074de07dfcbd5f75f8cfc6dac4d30e4
 ok  CNTR-006 is as expected before the close-out; blob, LF form df4d7352f9240dcee1234b6c1291a7b7a514349c
 ok  CNTR-007 is as expected before the close-out; blob, LF form 8ed4298bb6d1d2010e1af2da35e5b07dd3ba0507
 ok  DES-005 is as expected before the close-out; blob, LF form 75da3b2b23ca7e00271a3b4b7dec484bad055b1f
 ok  DES-009 is as expected before the close-out; blob, LF form 53eb0c223b424792e05b6d4c9af16f56abb1738a
-[23 lines left out: `ok`, one for each close-out edit]
+[33 lines left out: `ok`, one for each close-out edit]
 ok  close-out: reverse order gives the same texts
 ok  close: CR-018 X-6 finds its old text once
 ok  close: current versions v7, v8 of CNTR-004; v4, v5 of CNTR-007; v1 of CNTR-006: 0 1 0 1 1
 ok  close: MessageRefusedException is named in CNTR-004, CNTR-006, CNTR-007, DES-005, DES-009: yes no yes no yes
 ok  close: the words of BUG-057's part (three of today, one of the part, one of today): 0 0 1 0
 ok  close: marks of open code (CNTR-004, CNTR-006, CNTR-007, DES-005, DES-009): 0 0 0 0 0
-[23 lines left out: `condition`, one for each close-out edit, with the two cells of its row in the close-out table]
-ok  CNTR-004 close blob, LF form 0ff91c2c578a4321394db10b97fcad4db29fd0fb
-ok  CNTR-004 close blob, working copy (crlf) c7ae4df140d9500de2884f6f92c2f94ab5c51411
-ok  CNTR-006 close blob, LF form 21fbce426cbfb0560dcb97246d30af5bb5a4709f
-ok  CNTR-006 close blob, working copy (crlf) 17fa430dfd0061c82507046e6e3cc8583719acb6
-ok  CNTR-007 close blob, LF form 7c11c84717acab27d6f74ba99555ce5c249bdd90
-ok  CNTR-007 close blob, working copy (crlf) 9195058f70fc44617fff336d6dd1661e5f43f9b1
-ok  DES-005 close blob, LF form 0eeb0f61542dfadab13630d269fe7fa3659250d2
-ok  DES-005 close blob, working copy (crlf) 9150b672b2b651e00ecd22617d67c7a65c37fb2c
+[33 lines left out: `condition`, one for each close-out edit, with the two cells of its row in the close-out table]
+ok  CNTR-004 close blob, LF form 9719b3b262197203c4c151d89cc5ec3122e00283
+ok  CNTR-004 close blob, working copy (crlf) 989a631f4d161ffbcff7d2d38dd14874afcd61e0
+ok  CNTR-006 close blob, LF form a89a49cf01f87fb73da5d52de94f03f7be423a2c
+ok  CNTR-006 close blob, working copy (crlf) b6257453610d4d915d7e02f7d75e0969d493bd6d
+ok  CNTR-007 close blob, LF form 4ff4d2114cf089437510ba73122473b615b741f0
+ok  CNTR-007 close blob, working copy (crlf) 5afefa011ce555c4b8a2bfcfca2ae4c84d8ca8dc
+ok  DES-005 close blob, LF form 6709b18dcbaabf360da96e6ec6c65f6f7404816c
+ok  DES-005 close blob, working copy (crlf) 29e589a427c3e6706263a3e4335c720cbe37a79c
 ok  DES-009 close blob, LF form 4ba6dbe77a4a04bd0e8727a6c00da86db8291778
 ok  DES-009 close blob, working copy (mixed) 1871181ebaf5c036216f686515a9c0e6e3b885dd
-after the close-out, LF form: CNTR-004=0ff91c2c578a4321394db10b97fcad4db29fd0fb CNTR-006=21fbce426cbfb0560dcb97246d30af5bb5a4709f CNTR-007=7c11c84717acab27d6f74ba99555ce5c249bdd90 DES-005=0eeb0f61542dfadab13630d269fe7fa3659250d2 DES-009=4ba6dbe77a4a04bd0e8727a6c00da86db8291778
-mode closeout PART_B57 True edits 48 close-out 23 bad 0
+after the close-out, LF form: CNTR-004=9719b3b262197203c4c151d89cc5ec3122e00283 CNTR-006=a89a49cf01f87fb73da5d52de94f03f7be423a2c CNTR-007=4ff4d2114cf089437510ba73122473b615b741f0 DES-005=6709b18dcbaabf360da96e6ec6c65f6f7404816c DES-009=4ba6dbe77a4a04bd0e8727a6c00da86db8291778
+mode closeout PART_B57 True edits 48 close-out 33 bad 0
 
 $ cr025.py <copies> close
 [1 lines left out: the lines `ok` of mode `closeout`, as above]
-PART_B57 = True ; edits 48 ; close-out edits 23
-[34 lines left out: the lines `ok` of mode `closeout`, as above]
-[23 lines left out: `condition`, as in `closeout`]
+PART_B57 = True ; edits 48 ; close-out edits 33
+[44 lines left out: the lines `ok` of mode `closeout`, as above]
+[33 lines left out: `condition`, as in `closeout`]
 [10 lines left out: the lines `ok` of mode `closeout`, as above]
-after the close-out, LF form: CNTR-004=0ff91c2c578a4321394db10b97fcad4db29fd0fb CNTR-006=21fbce426cbfb0560dcb97246d30af5bb5a4709f CNTR-007=7c11c84717acab27d6f74ba99555ce5c249bdd90 DES-005=0eeb0f61542dfadab13630d269fe7fa3659250d2 DES-009=4ba6dbe77a4a04bd0e8727a6c00da86db8291778
-written: CNTR-004 new blob, LF form 0ff91c2c578a4321394db10b97fcad4db29fd0fb ; working copy c7ae4df140d9500de2884f6f92c2f94ab5c51411
-written: CNTR-006 new blob, LF form 21fbce426cbfb0560dcb97246d30af5bb5a4709f ; working copy 17fa430dfd0061c82507046e6e3cc8583719acb6
-written: CNTR-007 new blob, LF form 7c11c84717acab27d6f74ba99555ce5c249bdd90 ; working copy 9195058f70fc44617fff336d6dd1661e5f43f9b1
-written: DES-005 new blob, LF form 0eeb0f61542dfadab13630d269fe7fa3659250d2 ; working copy 9150b672b2b651e00ecd22617d67c7a65c37fb2c
+after the close-out, LF form: CNTR-004=9719b3b262197203c4c151d89cc5ec3122e00283 CNTR-006=a89a49cf01f87fb73da5d52de94f03f7be423a2c CNTR-007=4ff4d2114cf089437510ba73122473b615b741f0 DES-005=6709b18dcbaabf360da96e6ec6c65f6f7404816c DES-009=4ba6dbe77a4a04bd0e8727a6c00da86db8291778
+written: CNTR-004 new blob, LF form 9719b3b262197203c4c151d89cc5ec3122e00283 ; working copy 989a631f4d161ffbcff7d2d38dd14874afcd61e0
+written: CNTR-006 new blob, LF form a89a49cf01f87fb73da5d52de94f03f7be423a2c ; working copy b6257453610d4d915d7e02f7d75e0969d493bd6d
+written: CNTR-007 new blob, LF form 4ff4d2114cf089437510ba73122473b615b741f0 ; working copy 5afefa011ce555c4b8a2bfcfca2ae4c84d8ca8dc
+written: DES-005 new blob, LF form 6709b18dcbaabf360da96e6ec6c65f6f7404816c ; working copy 29e589a427c3e6706263a3e4335c720cbe37a79c
 written: DES-009 new blob, LF form 4ba6dbe77a4a04bd0e8727a6c00da86db8291778 ; working copy 1871181ebaf5c036216f686515a9c0e6e3b885dd
 written: 5 documents
-mode close PART_B57 True edits 48 close-out 23 bad 0
+mode close PART_B57 True edits 48 close-out 33 bad 0
 ```
 
 `PART_B57 = False`, on fresh copies, the same six runs:
 
 ```text
 $ cr025.py <copies> check
-ok  5 paths, 40 + 8 edits, 14 + 9 close-out edits and one condition for each, each found once in the record
-PART_B57 = False ; edits 40 ; close-out edits 14
+ok  5 paths, 40 + 8 edits, 28 + 12 close-out edits (7 of them replaced by others) and one condition for each, each found once in the record
+PART_B57 = False ; edits 40 ; close-out edits 23
 ok  CNTR-004 start blob, LF form 4aaa74f29ed88d9394dbfc4221150287a9af5e25
 ok  CNTR-004 start blob, working copy (crlf) ffbb4f1d27c786c7938aba05748ae7e01e214201
 ok  CNTR-006 start blob, LF form 63277172d49a4b36d7ba65baba9f94cf544091f1
@@ -1899,7 +2524,7 @@ ok  start: current versions v7, v8 of CNTR-004; v4, v5 of CNTR-007; v1 of CNTR-0
 ok  start: MessageRefusedException is named in CNTR-004, CNTR-006, CNTR-007, DES-005, DES-009: no no no no no
 ok  start: the words of BUG-057's part (three of today, one of the part, one of today): 1 1 0 1
 ok  start: marks of open code (CNTR-004, CNTR-006, CNTR-007, DES-005, DES-009): 0 0 0 0 0
-[90 lines left out: `ok`, one for each edit, as above; with the eight edits Q "left out: old text once, new text absent"]
+[92 lines left out: `ok`, one for each edit, as above; with the eight edits Q "left out: old text once, new text absent"]
 ok  reverse order gives the same texts
 [8 lines left out: `ok`, one for each edit, as above; with the eight edits Q "left out: old text once, new text absent"]
 ok  CNTR-004 end blob, LF form 260c84a11ac5420cf3310c6434fc2ee02d4c3149
@@ -1917,40 +2542,40 @@ ok  end: current versions v7, v8 of CNTR-004; v4, v5 of CNTR-007; v1 of CNTR-006
 ok  end: MessageRefusedException is named in CNTR-004, CNTR-006, CNTR-007, DES-005, DES-009: yes no yes no yes
 ok  end: the words of BUG-057's part (three of today, one of the part, one of today): 1 1 0 1
 ok  end: marks of open code (CNTR-004, CNTR-006, CNTR-007, DES-005, DES-009): 5 2 4 3 3
-[14 lines left out: `ok`, one for each edit, as above; with the eight edits Q "left out: old text once, new text absent"]
+[23 lines left out: `ok`, one for each edit, as above; with the eight edits Q "left out: old text once, new text absent"]
 ok  close-out: reverse order gives the same texts
 ok  close: CR-018 X-6 finds its old text once
 ok  close: current versions v7, v8 of CNTR-004; v4, v5 of CNTR-007; v1 of CNTR-006: 0 1 0 1 1
 ok  close: MessageRefusedException is named in CNTR-004, CNTR-006, CNTR-007, DES-005, DES-009: yes no yes no yes
 ok  close: the words of BUG-057's part (three of today, one of the part, one of today): 1 1 0 1
 ok  close: marks of open code (CNTR-004, CNTR-006, CNTR-007, DES-005, DES-009): 0 0 0 0 0
-ok  CNTR-004 close blob, LF form 1a494312b1cde13a2b36a032b6e573b079fdcfd9
-ok  CNTR-004 close blob, working copy (crlf) 9489c615ec953e722aebe2ca1e9fd1ab87bb4a50
-ok  CNTR-006 close blob, LF form 21fbce426cbfb0560dcb97246d30af5bb5a4709f
-ok  CNTR-006 close blob, working copy (crlf) 17fa430dfd0061c82507046e6e3cc8583719acb6
-ok  CNTR-007 close blob, LF form 5e6544f25e85c2077ca2e7d6838e0859ddf064be
-ok  CNTR-007 close blob, working copy (crlf) 0e8759e654930c909493cebbc3f05811e7c47ecc
-ok  DES-005 close blob, LF form a705f8382e612d413e1fea8652dd22ac28097b28
-ok  DES-005 close blob, working copy (crlf) e472c107bda808c5d2ec647939138bfa749d5c93
+ok  CNTR-004 close blob, LF form 3d67a0db61e8cf0b778d479966a5e2383701ce54
+ok  CNTR-004 close blob, working copy (crlf) 0df8901bbdf8093aa5a253b11c196780f562b2f7
+ok  CNTR-006 close blob, LF form a89a49cf01f87fb73da5d52de94f03f7be423a2c
+ok  CNTR-006 close blob, working copy (crlf) b6257453610d4d915d7e02f7d75e0969d493bd6d
+ok  CNTR-007 close blob, LF form 9708728213cc84c3dfc6c2eaa727fd159bb38504
+ok  CNTR-007 close blob, working copy (crlf) 240fb5ca560f7002acd876e26599ed443d786966
+ok  DES-005 close blob, LF form 190274211da5037eb564290a3cd760df795c2bb7
+ok  DES-005 close blob, working copy (crlf) 8ee0444ec67d1487292fb17c8adbabde59fbc445
 ok  DES-009 close blob, LF form 4ba6dbe77a4a04bd0e8727a6c00da86db8291778
 ok  DES-009 close blob, working copy (mixed) 1871181ebaf5c036216f686515a9c0e6e3b885dd
-mode check PART_B57 False edits 40 close-out 14 bad 0
+mode check PART_B57 False edits 40 close-out 23 bad 0
 
 $ cr025.py <copies> apply
 [1 lines left out: the lines `ok` of mode `check`, as above]
-PART_B57 = False ; edits 40 ; close-out edits 14
-[159 lines left out: the lines `ok` of mode `check`, as above]
+PART_B57 = False ; edits 40 ; close-out edits 23
+[170 lines left out: the lines `ok` of mode `check`, as above]
 written: CNTR-004 new blob, LF form 260c84a11ac5420cf3310c6434fc2ee02d4c3149 ; working copy 8d79cfdf611013a9beb59d0a679240f853e8261f
 written: CNTR-006 new blob, LF form df4d7352f9240dcee1234b6c1291a7b7a514349c ; working copy b2807bde5157fd27aad74f267ecb4196d80f1d76
 written: CNTR-007 new blob, LF form 32dfd1b6b3eb562a24e5b8d32cda99ef7f11d16e ; working copy 881b82417718772ae7d89e9109c4a0cb9805df75
 written: DES-005 new blob, LF form 75da3b2b23ca7e00271a3b4b7dec484bad055b1f ; working copy 6f490aa980d7f5c986f15d176ad2449268765f62
 written: DES-009 new blob, LF form 53eb0c223b424792e05b6d4c9af16f56abb1738a ; working copy 3df7b5f421906105a672b9d03abf8b2aa833fc51
 written: 5 documents
-mode apply PART_B57 False edits 40 close-out 14 bad 0
+mode apply PART_B57 False edits 40 close-out 23 bad 0
 
 $ cr025.py <copies> applied
-ok  5 paths, 40 + 8 edits, 14 + 9 close-out edits and one condition for each, each found once in the record
-PART_B57 = False ; edits 40 ; close-out edits 14
+ok  5 paths, 40 + 8 edits, 28 + 12 close-out edits (7 of them replaced by others) and one condition for each, each found once in the record
+PART_B57 = False ; edits 40 ; close-out edits 23
 [48 lines left out: `ok`, one for each edit: "old text gone (G-13, L-3, O-4, Q-5, Q-8: stays), new text once"]
 ok  CNTR-004 end blob, LF form 260c84a11ac5420cf3310c6434fc2ee02d4c3149
 ok  CNTR-004 end blob, working copy (crlf) 8d79cfdf611013a9beb59d0a679240f853e8261f
@@ -1967,57 +2592,57 @@ ok  end: current versions v7, v8 of CNTR-004; v4, v5 of CNTR-007; v1 of CNTR-006
 ok  end: MessageRefusedException is named in CNTR-004, CNTR-006, CNTR-007, DES-005, DES-009: yes no yes no yes
 ok  end: the words of BUG-057's part (three of today, one of the part, one of today): 1 1 0 1
 ok  end: marks of open code (CNTR-004, CNTR-006, CNTR-007, DES-005, DES-009): 5 2 4 3 3
-mode applied PART_B57 False edits 40 close-out 14 bad 0
+mode applied PART_B57 False edits 40 close-out 23 bad 0
 
 $ cr025.py <copies> check
 [1 lines left out: of which 148 begin with `BAD`: the documents are no longer at their start]
-PART_B57 = False ; edits 40 ; close-out edits 14
-[201 lines left out: of which 148 begin with `BAD`: the documents are no longer at their start]
-mode check PART_B57 False edits 40 close-out 14 bad 148
+PART_B57 = False ; edits 40 ; close-out edits 23
+[212 lines left out: of which 148 begin with `BAD`: the documents are no longer at their start]
+mode check PART_B57 False edits 40 close-out 23 bad 148
 
 $ cr025.py <copies> closeout
-ok  5 paths, 40 + 8 edits, 14 + 9 close-out edits and one condition for each, each found once in the record
-PART_B57 = False ; edits 40 ; close-out edits 14
+ok  5 paths, 40 + 8 edits, 28 + 12 close-out edits (7 of them replaced by others) and one condition for each, each found once in the record
+PART_B57 = False ; edits 40 ; close-out edits 23
 ok  CNTR-004 is as expected before the close-out; blob, LF form 260c84a11ac5420cf3310c6434fc2ee02d4c3149
 ok  CNTR-006 is as expected before the close-out; blob, LF form df4d7352f9240dcee1234b6c1291a7b7a514349c
 ok  CNTR-007 is as expected before the close-out; blob, LF form 32dfd1b6b3eb562a24e5b8d32cda99ef7f11d16e
 ok  DES-005 is as expected before the close-out; blob, LF form 75da3b2b23ca7e00271a3b4b7dec484bad055b1f
 ok  DES-009 is as expected before the close-out; blob, LF form 53eb0c223b424792e05b6d4c9af16f56abb1738a
-[14 lines left out: `ok`, one for each close-out edit]
+[23 lines left out: `ok`, one for each close-out edit]
 ok  close-out: reverse order gives the same texts
 ok  close: CR-018 X-6 finds its old text once
 ok  close: current versions v7, v8 of CNTR-004; v4, v5 of CNTR-007; v1 of CNTR-006: 0 1 0 1 1
 ok  close: MessageRefusedException is named in CNTR-004, CNTR-006, CNTR-007, DES-005, DES-009: yes no yes no yes
 ok  close: the words of BUG-057's part (three of today, one of the part, one of today): 1 1 0 1
 ok  close: marks of open code (CNTR-004, CNTR-006, CNTR-007, DES-005, DES-009): 0 0 0 0 0
-[14 lines left out: `condition`, one for each close-out edit, with the two cells of its row in the close-out table]
-ok  CNTR-004 close blob, LF form 1a494312b1cde13a2b36a032b6e573b079fdcfd9
-ok  CNTR-004 close blob, working copy (crlf) 9489c615ec953e722aebe2ca1e9fd1ab87bb4a50
-ok  CNTR-006 close blob, LF form 21fbce426cbfb0560dcb97246d30af5bb5a4709f
-ok  CNTR-006 close blob, working copy (crlf) 17fa430dfd0061c82507046e6e3cc8583719acb6
-ok  CNTR-007 close blob, LF form 5e6544f25e85c2077ca2e7d6838e0859ddf064be
-ok  CNTR-007 close blob, working copy (crlf) 0e8759e654930c909493cebbc3f05811e7c47ecc
-ok  DES-005 close blob, LF form a705f8382e612d413e1fea8652dd22ac28097b28
-ok  DES-005 close blob, working copy (crlf) e472c107bda808c5d2ec647939138bfa749d5c93
+[23 lines left out: `condition`, one for each close-out edit, with the two cells of its row in the close-out table]
+ok  CNTR-004 close blob, LF form 3d67a0db61e8cf0b778d479966a5e2383701ce54
+ok  CNTR-004 close blob, working copy (crlf) 0df8901bbdf8093aa5a253b11c196780f562b2f7
+ok  CNTR-006 close blob, LF form a89a49cf01f87fb73da5d52de94f03f7be423a2c
+ok  CNTR-006 close blob, working copy (crlf) b6257453610d4d915d7e02f7d75e0969d493bd6d
+ok  CNTR-007 close blob, LF form 9708728213cc84c3dfc6c2eaa727fd159bb38504
+ok  CNTR-007 close blob, working copy (crlf) 240fb5ca560f7002acd876e26599ed443d786966
+ok  DES-005 close blob, LF form 190274211da5037eb564290a3cd760df795c2bb7
+ok  DES-005 close blob, working copy (crlf) 8ee0444ec67d1487292fb17c8adbabde59fbc445
 ok  DES-009 close blob, LF form 4ba6dbe77a4a04bd0e8727a6c00da86db8291778
 ok  DES-009 close blob, working copy (mixed) 1871181ebaf5c036216f686515a9c0e6e3b885dd
-after the close-out, LF form: CNTR-004=1a494312b1cde13a2b36a032b6e573b079fdcfd9 CNTR-006=21fbce426cbfb0560dcb97246d30af5bb5a4709f CNTR-007=5e6544f25e85c2077ca2e7d6838e0859ddf064be DES-005=a705f8382e612d413e1fea8652dd22ac28097b28 DES-009=4ba6dbe77a4a04bd0e8727a6c00da86db8291778
-mode closeout PART_B57 False edits 40 close-out 14 bad 0
+after the close-out, LF form: CNTR-004=3d67a0db61e8cf0b778d479966a5e2383701ce54 CNTR-006=a89a49cf01f87fb73da5d52de94f03f7be423a2c CNTR-007=9708728213cc84c3dfc6c2eaa727fd159bb38504 DES-005=190274211da5037eb564290a3cd760df795c2bb7 DES-009=4ba6dbe77a4a04bd0e8727a6c00da86db8291778
+mode closeout PART_B57 False edits 40 close-out 23 bad 0
 
 $ cr025.py <copies> close
 [1 lines left out: the lines `ok` of mode `closeout`, as above]
-PART_B57 = False ; edits 40 ; close-out edits 14
-[25 lines left out: the lines `ok` of mode `closeout`, as above]
-[14 lines left out: `condition`, as in `closeout`]
+PART_B57 = False ; edits 40 ; close-out edits 23
+[34 lines left out: the lines `ok` of mode `closeout`, as above]
+[23 lines left out: `condition`, as in `closeout`]
 [10 lines left out: the lines `ok` of mode `closeout`, as above]
-after the close-out, LF form: CNTR-004=1a494312b1cde13a2b36a032b6e573b079fdcfd9 CNTR-006=21fbce426cbfb0560dcb97246d30af5bb5a4709f CNTR-007=5e6544f25e85c2077ca2e7d6838e0859ddf064be DES-005=a705f8382e612d413e1fea8652dd22ac28097b28 DES-009=4ba6dbe77a4a04bd0e8727a6c00da86db8291778
-written: CNTR-004 new blob, LF form 1a494312b1cde13a2b36a032b6e573b079fdcfd9 ; working copy 9489c615ec953e722aebe2ca1e9fd1ab87bb4a50
-written: CNTR-006 new blob, LF form 21fbce426cbfb0560dcb97246d30af5bb5a4709f ; working copy 17fa430dfd0061c82507046e6e3cc8583719acb6
-written: CNTR-007 new blob, LF form 5e6544f25e85c2077ca2e7d6838e0859ddf064be ; working copy 0e8759e654930c909493cebbc3f05811e7c47ecc
-written: DES-005 new blob, LF form a705f8382e612d413e1fea8652dd22ac28097b28 ; working copy e472c107bda808c5d2ec647939138bfa749d5c93
+after the close-out, LF form: CNTR-004=3d67a0db61e8cf0b778d479966a5e2383701ce54 CNTR-006=a89a49cf01f87fb73da5d52de94f03f7be423a2c CNTR-007=9708728213cc84c3dfc6c2eaa727fd159bb38504 DES-005=190274211da5037eb564290a3cd760df795c2bb7 DES-009=4ba6dbe77a4a04bd0e8727a6c00da86db8291778
+written: CNTR-004 new blob, LF form 3d67a0db61e8cf0b778d479966a5e2383701ce54 ; working copy 0df8901bbdf8093aa5a253b11c196780f562b2f7
+written: CNTR-006 new blob, LF form a89a49cf01f87fb73da5d52de94f03f7be423a2c ; working copy b6257453610d4d915d7e02f7d75e0969d493bd6d
+written: CNTR-007 new blob, LF form 9708728213cc84c3dfc6c2eaa727fd159bb38504 ; working copy 240fb5ca560f7002acd876e26599ed443d786966
+written: DES-005 new blob, LF form 190274211da5037eb564290a3cd760df795c2bb7 ; working copy 8ee0444ec67d1487292fb17c8adbabde59fbc445
 written: DES-009 new blob, LF form 4ba6dbe77a4a04bd0e8727a6c00da86db8291778 ; working copy 1871181ebaf5c036216f686515a9c0e6e3b885dd
 written: 5 documents
-mode close PART_B57 False edits 40 close-out 14 bad 0
+mode close PART_B57 False edits 40 close-out 23 bad 0
 ```
 
 A write that fails, `PART_B57 = True`, mode `apply` on fresh copies; the lines of mode `check` before them are left out. First with the fourth document made read-only, then with the third replacement made to fail (the script was started through three lines that put a failing function in the place of `os.replace`). After each run all five documents had their start blobs and no file was left beside them:
@@ -2026,12 +2651,12 @@ A write that fails, `PART_B57 = True`, mode `apply` on fresh copies; the lines o
 $ cr025.py <copies> apply        (DES-005 is read-only)
 BAD writing failed at a document (PermissionError). Replaced before the failure: none; put back: none; still changed: none
     If a document is still changed, restore the documents from Git (git checkout -- <the paths of the file keys>) and run again.
-mode apply PART_B57 True edits 48 close-out 23 bad 1
+mode apply PART_B57 True edits 48 close-out 33 bad 1
 
 $ cr025.py <copies> apply        (the third replacement fails)
 BAD writing failed at a document (PermissionError). Replaced before the failure: CNTR-004 CNTR-006; put back: CNTR-004 CNTR-006; still changed: none
     If a document is still changed, restore the documents from Git (git checkout -- <the paths of the file keys>) and run again.
-mode apply PART_B57 True edits 48 close-out 23 bad 1
+mode apply PART_B57 True edits 48 close-out 33 bad 1
 ```
 
 ---
@@ -2402,6 +3027,80 @@ Taken out of this record again (181 lines) and run by a helper agent on fresh co
 - **The app's backup rules** (`backup_descriptor.xml`) and the scripted server's two lines on its character set were read for this pass; WorkManager, the library's parser, `StatusPreference.java` and `State.java` were not, as before.
 - **The device record of BUG-049** was not read (S-7).
 
+### Third pass: the addition at the close (2026-12-26)
+
+**Verdict: PASS.** No Blocker. Seven Shoulds (S-14 to S-20), three Coulds (C-15 to C-17), four Observations. No sentence of the 31 close-out texts says that a test, a fault or the device showed something that the test's code, the evidence file or the device record does not hold, and no figure is wrong. What the Shoulds find is of another kind: four limits of "seen failing" and of "run by nobody" that are worded narrower or wider than the evidence (S-14 to S-17), one clause that still speaks of the build as open (S-18), one "by default" that says less than the code (S-19), and the item the author left out on purpose (S-20). The close-out can be applied once each Should is taken or declined with a reason; texts that are taken change the blobs after the close-out, and `closeout` and the table are then done again.
+
+Read for this pass, not the author's account of it: the closed copies of the documents (made by `close` on copies of `83d6272f`) at every place that a replaced or a new edit changes, and at the changelogs; rulings 224 to 228; `device-check.txt` in full; the QA record's parts on the injections, M-14, the device and "Shown by Nothing"; the security review's findings S-1 to S-6 in detail and its notes; BUG-061's items; the evidence files named below; and the code at `83d6272f` where a sentence says what it does. Line numbers of code are those of `83d6272f`.
+
+**What was held against what, and found right**
+
+| Text | Against |
+|------|---------|
+| The totals (Z-16, Z-18, Z-19): 1164 tests, 0 failures, 2 skipped; 47 tests in four classes; 31 and 16 | `I6-gate.txt:25`, `:28` and the class lines `:36`, `:79`, `:81`, `:117`; `I1-red.txt:110-116` (4 + 7 + 7 + 13 = 31 of the 47 failed on the version that does nothing); the log's table of the guards with a run for each |
+| "the `REGULAR` case fails first" (Z-16) | `M-17.txt:171-177` ("at attempt 0, the refusal new": expected `retry`); `M-7.txt:179-185` ("the first attempt of a REGULAR backup whose refusal was known") |
+| M-14 (Z-16, Z-18) | `M-14.txt:202` (`DOES NOT MATCH`), `M-14-a2.txt:207` (`may-fail=23 of-them-failed=1 matches`); one test of `RefusalTextTest` failed in each run; rulings 226 and 227 |
+| Two tests assert the published counts (Z-19) | `RefusedKindsTest.kt:92`, in the helper of K1 and K2 |
+| Y-10, every figure | `device-check.txt:29-31`: the tap 0.210, 0.222 and 0.214 s after the "sending" line; the end 1.423, 1.560 and 1.888 s after the tap; 0 stored, no warning; `:13`, `:37`: 2672, 2033, 2295 and 2049 ms for a first message; `:45`: the label not read. The "sending" line stands before the opening of the folder (`BackupWorker.kt:423`, `:435`). That the tap fell before the check is said as concluded, which is what the device record says (`:46-47`). `CancelBeforeUploadTest` failed in `I3-b57red.txt:57` and `MB-1.txt:121` and passed in `I6-gate.txt:225` |
+| Y-11 | Three tries on a device, none with an upload recorded; the sentence stands under what is read or reasoned, with the test and the device named |
+| Y-9 (stands) | Its list is of what no test of the app shows; the device is no test of the app |
+| Z-20, but for S-19 | One map entry and one folder object for each kind (`K9MailTransport.java:434-435`, `:448-457`); a folder takes a connection of its own when it opens (`ImapFolder.java:144`) |
+| Z-21 | The worker gives the same data for every type (`BackupWorker.kt:532`, `:544`); that a failed one-time work keeps its output and a periodic one stores none is the security review's reading of the class files (its S-5), and the text says so |
+| Z-22, Z-23 | `attempt.beginPass()` (`BackupWorker.kt:631`); the skip of a refused kind is by pass (`:415`) |
+| Z-24, the blank at the name's end; Z-27 | The security review's S-2, case (a), and S-1: both run on the built filter outside the app. The app's string (`strings.xml:73`) |
+| Z-25, Z-26 | `AlertResponse.java:15-24`: the third element is taken as a string when the second is the list `[ALERT]`. Both places say "reasoned … run by nobody" and "the same before v5", as the review's note N-4 does. **The count is right after the edit:** a malformed reply; the reply with `[ALERT]` and a list; a further call on a folder whose connection could not be replaced; in a restore, the reading of a body. Four, and "one more stands in the adapter itself" stays as it was |
+| Z-15, Z-17 | Each sentence of the two items 8 names something that the same close-out writes; BUG-061 has the review's six findings and its note as seven items |
+| The sixteen edits that stand | Z-1 and Z-4 take out the two notes; Z-7's head names what S1 to S5 assert; Z-8, Z-10 to Z-14, Y-1 to Y-3, Y-5 (with S-18), Y-6 and Y-8 take out a mark or put "it is done" in its place |
+
+**Shoulds**
+
+| # | Edit | Finding | Expected words |
+|---|------|---------|----------------|
+| S-14 | Z-16; Z-19 | **The list of the cases that "have only passed" is given as the list and is not whole, and two of the missing cases are claimed a few lines above it.** By the tests' code and the evidence, no file of the evidence has a failing line for attempt 1, 2 or 3 of the retry of (b), for any type: the loop of that test begins with `REGULAR` at attempt 0, and it fails there under each fault that breaks it. And none has a failing line for the second and third case of the data test: the key that is absent when the first refused kind has no text, and the size under 1,000 bytes. The paragraph says "the retry of (b) at attempts 0 to 3 for each of the three quiet types" and "the data …, which stay under 1,000 bytes" among what was shown. The QA record's own list, from which this one is taken, also names "the lines of W19 behind the first" | Z-16: "… and its later cases have only passed, among them: of (b) the attempts 1 to 3 of every type and attempt 64; of (b) and (c) the cases for `INCOMING` and for `BROADCAST_INTENT` …; attempts 2 and 5 of (a); the `MANUAL` case of a refusal in a second pass; of the data, the key that is absent and the size." Z-19: "…: among them the cases for `INCOMING` and for `BROADCAST_INTENT`, the later attempts of the retry, of a `MANUAL` run and of the cap, …" |
+| S-15 | Z-16 | **"Every fault ran once."** M-14 ran twice (`M-14.txt`, `M-14-a2.txt`), and Z-18 says "in each of its two runs" in the other contract. The sentence is the QA record's, which has the same slip | "Every fault ran once, M-14 twice." |
+| S-16 | Z-18 | **CNTR-MODERNIZATION-007 gets "Each of the ten was seen failing at least once" without the limit that CNTR-MODERNIZATION-004 gets.** Five cases that its list of what was shown names have only passed, by a search of every evidence file for their asserting lines: the four characters of Latin-1 through the server (the second case of X3; this record's own second-round correction rests on it); the refused `SELECT` at the port (the second half of X8: under M-5 only "when the search after the OK is refused" failed, `M-5.txt:151-154`); the missing user name (X9: only the empty one failed, `M-30.txt:149`); and of X10 the cut after an odd number of units and the surrogate without its partner (only the even cut failed, `M-35.txt:145`). The bracket "(the search and the `SELECT`: `evidence/M-5.txt`; …)" names the test by two cases of which one failed | After the bracket: "A test with several cases was seen failing at its first failing case only. Of these ten the later cases have only passed: the four characters of Latin-1, the refused `SELECT` (the worker's test of a folder that cannot be opened failed under the same fault), the missing user name, and of the surrogate pairs the cut after an odd number of units and the surrogate without its partner." |
+| S-17 | Z-24, in what it leaves; Z-18 | **"run by nobody" is no longer true of the two stated limits of the user name.** The security review ran both on the built filter, outside the app: "the two stated limits (ruling 223 (4)) were run too and are as stated" (`review-security.md:68`, with the rows "another form" and "outside ASCII, sent as UTF-8" of its table, `:76-77`). Z-24 rewrites the sentence before and the sentence after and leaves "(reasoned from the library's reading and the filter; run by nobody; …)"; Z-18 lists "a user name outside ASCII" under "run by nobody" and says of the review's runs only "the two limits that "The server's reason" names as run". The fault is on the cautious side; the sentence is untrue all the same | Z-24: "(reasoned from the library's reading and the filter; run by the security review of story U-088 on the built filter, outside the app, and found as stated; through the library or a server by nobody; the text is shown to the owner alone)". Z-18: "ran the built filter for the four limits of the user name and of the quotation mark"; in the list "a user name outside ASCII through the library" |
+| S-18 | Y-5, as it stands; the changelog entry of BUG-057's part in CNTR-MODERNIZATION-004 | **After the close one clause still speaks of the build as to come:** "the orchestrator's ruling 221, by which the part is built with story U-088 and is left out if the product owner says no or later", right before "Story U-088 brought the code there; it is done." The part is built; it can no longer be left out, only taken out by a correction record (ruling 224 (8)). The product owner has not answered (the QA record, "Issues Found", 4) | A further close-out edit with that clause as its old text: "the orchestrator's ruling 221, by which the part was built with story U-088; the product owner has not answered, and if the answer is no, a correction record takes the part out of the contracts and the code" |
+| S-19 | Z-20; Z-15, item 8 | **"SMS and MMS have one label by default" says less than the code and lets a reader think that the owner can part them.** Both kinds read one setting, `imap_folder`, with one default name (`DataType.java:16-17`; `DataTypePreferences.java:60-62`): they have one label whatever the owner sets. The words follow ruling 228 (2) and the code review's W-2. Read for this pass, as the coordinator asked | Z-20: "…, and SMS and MMS have one label, because both read one setting with one default name, so that after a refused SMS …". Item 8: "because SMS and MMS share one mailbox" |
+| S-20 | Left out on purpose: BUG-061, item 3, and CNTR-MODERNIZATION-004's Rule 9 | **Rule 9 as it will stand says nothing that is more than is known; but after the close no approved text names the one case that this story adds.** The bound of 5 s is stated for "a thread of the run that waits in a read or in a TLS handshake on a mail connection, or in a write on an unencrypted one"; the head of the limits says "In these cases the turn stays taken for longer", not "only in these"; and the count stands as "ten accepted limits, each stated" (the changelog of v7; the Notes), a count of what is stated. A thread that computes is the subject of no sentence there, and limit (9) names four calls outside the mail transport. So no sentence becomes untrue. What a reader of the rule does not learn: the filter walks the whole line of a refusing reply before it cuts, on the run's thread, and by the security review's reasoning neither the cancel nor the close ends it (its S-3: 16.5 s for a line of 40 million characters with a name of 254 on a desktop; a phone was not measured; the effect on the turn is reasoned and run by nobody). Z-24 names items 1, 2 and 6 of the bug record and not this one, and the two items 8 describe BUG-061 by the screen, the filter's limits and the stored text. It cannot stand among the "Accepted limits" before a ruling accepts it; the author is right in that | The smallest true wording, one sentence and no eleventh limit. In Z-24, among the stated limits: "The filter walks the whole line before it cuts, so its time grows with the line's length (run by the same review on a desktop: 16.5 s for a line of 40 million characters with a name of 254); by that review's reasoning this time runs on the worker's thread and a cancel does not end it, so the bound of CNTR-MODERNIZATION-004's Rule 9 is not stated for it (held by BUG-061)." If the orchestrator wants it in Rule 9 itself: after "… and room for a loaded phone.", "The 5 s are stated for a thread that waits on a mail connection, not for one that computes (one known case: the filter of a very long refusing reply, CNTR-MODERNIZATION-007, its Rule 6; BUG-061)." |
+
+**Coulds**
+
+| # | Edit | Finding | Proposed |
+|---|------|---------|----------|
+| C-15 | Z-24; Z-27 | "the filter lets a straight quotation mark through: the server's words can close the quotation themselves": the app's marks are curly (`strings.xml:73`), and the curly mark cannot arrive today (the review's S-1: "the forgery shows a straight mark where the app's is curly") | "…, with a straight mark where the app's are curly" |
+| C-16 | Z-24 | "no refusal can be made on a device": none can be made there without disturbing the owner's account (`device-check.txt:44`) | "and the story's check on a device could make no refusal" |
+| C-17 | Z-17 leaves it | Item 5 of the changelog of v5 still says "a bullet in Rule 6 says what the sentences of v5 rest on"; after the close that bullet is "What was shown", which item 8 names | "(at the close: what was shown, item 8)" behind it |
+
+**Observations**
+
+- **The script.** `REPLACED` names the seven edits and their successors; the close-out list leaves the seven out; the self-test asks for 27 and 11 close-out edits, 86 edits and 38 condition rows, each id once, and for a condition row of every replaced edit and of its successor. The 31 `condition` lines that `closeout` prints are, cell for cell, the rows of the two tables for those 31 ids. Both ways of a failed write were run this time: a document that cannot be opened (nothing replaced), and a replacement made to fail at the third document (two replaced, both put back). After each all five documents were as before, the exit code was 1, and no file was left beside a document.
+- **The tables for `PART_B57 = False`** cannot be reached from the repository any more. They were checked on copies of the documents as they were at `70fb7261`: `check` ends in `bad 0` for both values, all 40 values of the two tables are the ones computed, and the two `check` blocks of "The output" are the script's output line for line. In the block for `False` the third line in square brackets describes close-out lines as edit lines; its count is right.
+- **The comment of `run`** names Z-1 and Z-4 as the edits that only delete; Y-1 is a third (its figures in the output are the same). The script handles it by the counts.
+- **For the story's closing note, not for this record:** ruling 224 (9) sends two findings of the depth check on the go-ahead to BUG-051's accepted limit. CNTR-MODERNIZATION-007's Rule 6 has no sentence on them, and this record adds none; that is as the ruling has it.
+
+**The amended documents after `close`**
+
+Run by a helper agent on fresh copies of the working files at `83d6272f`, in a folder outside every repository; `applied` and `closeout` were also run on the repository, where they write nothing.
+
+| Run | Result |
+|-----|--------|
+| The repository: `applied`, `closeout` | `mode applied PART_B57 True edits 48 close-out 31 bad 0`; `mode closeout PART_B57 True edits 48 close-out 31 bad 0`, 31 lines `condition`; the five documents, the record and `git status --short` unchanged |
+| Copies: `applied`, `closeout`, `close`, `close` again | `bad 0`; `bad 0`; `written: 5 documents`, `bad 0`; `bad 67`, nothing written |
+| The blobs | The ten values after the close-out, computed with `git hash-object` in both forms, are those of the table under "The blobs after the close-out" and of the table for `PART_B57 = True`; the documents at `83d6272f` have that table's values before the close-out |
+| The marks of open code | 11, 2, 7, 3 and 3 before; none in any of the five documents after |
+| Line endings | CRLF kept; DES-MODERNIZATION-009 with its lines 12 to 14 as LF |
+| Sentences that speak of the build as to come | A search of the closed copies for the story, the part, the test classes and the words "planned", "not yet", "is to": one found, S-18. "the planned type and the planned filter" in Z-18 is of the probe that ran before the build, and "story U-089 is to change that" is of the next story. The two version lines and the two changelogs agree with their items 8 |
+
+**Not read or run in this pass**
+
+- **Nothing of the app was built or run, and no device was used.** The evidence files were searched for the asserting lines named above and read at the lines cited; no evidence file was read in full, and the output of passing tests not at all. `I6-cr.txt` and `I6-final.txt` were not opened: the searches' counts are taken from the author's run on the commit and the QA record's own.
+- **The implementation log** was read at its table of the guards and at the lines a search found; `review-code.md` and `contract-verification.md` were not opened (W-2 and O-2 as the rulings and the QA record give them).
+- **The built tests** were not compared with the amended plan's by this reviewer; the test code was read in the plan in the earlier passes, and at `83d6272f` only at the lines cited.
+- **The library's parser** was not read: the case of Z-25 is the security review's reasoning, checked here only in `AlertResponse.java`. WorkManager's class files were not read.
+- **The closed copies** were read where a replaced or a new edit changes them and in the lines around, Rule 9 and the new bullet in full, the bullet of CNTR-MODERNIZATION-006 and the two changelogs. Where a standing edit only takes out a mark (the three rows of DES-MODERNIZATION-009, the row "INV-3" of DES-MODERNIZATION-005, "Rule 6 stands" in CNTR-MODERNIZATION-007), the copy was not read again; the marks' count of none stands for those. No document was read from its first line to its last. The addition was read from its head to the conditions at `83d6272f` and at "How the close-out is run"; "The output", "What story U-089 must find, as built", the hand-overs at the close and "Not verified in this addition" were not read.
+- **The script's runs are the helper agent's.**
+
 ---
 
 ## Execution
@@ -2435,3 +3134,33 @@ The script of this record, taken out after its approval and run from a folder ou
 | the commit that adds this record (its message names CR-025) | 2026-12-26 | `sdlc/modernization-plan` | this record, the five documents, story U-088's notes (rulings 221 to 223), the decision appendix (Record 101) | Orchestrator |
 
 **Open after this commit:** the plan gates of story U-088; the plan's amendment in its row 9 and in its two code comments (ruling 223 (1); this record's hand-over 1); the close-out edits at the story's close; a correction record for the eight Q texts if the product owner says no or later to BUG-057's part.
+
+### Close-out (2026-12-26, at the close of story U-088)
+
+Story U-088 was built as the first part of this record and the plan's Amendments A1 and A2 say (end commit `83d6272f`; code review, security review and QA: PASS). The orchestrator then:
+
+1. Had the addition "at the close of story U-088" written by this record's author: of the 23 close-out edits written before the build sixteen stand and seven are replaced (Z-15 to Z-19, Y-10, Y-11), and ten are new (Z-20 to Z-28, Y-12). It was reviewed once (PASS with seven Shoulds, all taken in a last round; rulings 228 and 229).
+2. Checked the conditions of the close-out table on `83d6272f` (the addition has their output): the fifteen searches print 2, 1, 1, 3, 3, 3, 1, 2, 2, 6, 1, 2, 1, 1 and 2 lines; nothing under "other languages" and "not touched"; the tests of the five new classes are 10, 12, 20, 5 and 1; 1116 tests at `9129eeda` and 1164 at `83d6272f`, 0 failures and 2 skipped in the end gate and in QA's own executed run; the four pairs are `3 2`, `43 1`, `19 3`, `8 5`.
+3. Took the script out of this record again and ran it from a folder outside the repository, without further arguments: `applied`: `mode applied PART_B57 True edits 48 close-out 33 bad 0`; `closeout`: `mode closeout PART_B57 True edits 48 close-out 33 bad 0`; `close`: `written: 5 documents`, `mode close PART_B57 True edits 48 close-out 33 bad 0`.
+4. Compared: `git hash-object` gives `9719b3b262197203c4c151d89cc5ec3122e00283` for CNTR-MODERNIZATION-004, `a89a49cf01f87fb73da5d52de94f03f7be423a2c` for CNTR-MODERNIZATION-006, `4ff4d2114cf089437510ba73122473b615b741f0` for CNTR-MODERNIZATION-007, `6709b18dcbaabf360da96e6ec6c65f6f7404816c` for DES-MODERNIZATION-005 and `4ba6dbe77a4a04bd0e8727a6c00da86db8291778` for DES-MODERNIZATION-009: the table's values after the close-out. The three contracts are still `approved`; no note of open code is left in the five documents.
+5. Wrote bug record BUG-061 (the security review's six Low findings and its note N-4; the number BUG-060 is not used), the addenda into BUG-039 (item 12), BUG-051, BUG-052, BUG-057 and stories U-089 and U-073, and Record 103 with rulings 226 to 229.
+
+| File | Change | Layer |
+|------|--------|-------|
+| `sdlc/artifacts/design/contracts/CNTR-MODERNIZATION-004-backup-scheduler.md` | The note of open code is gone; "What this bullet rests on" became what was shown, with the cases that have only passed and what nobody ran; the folder object, not the mailbox; the text stored with a failed quiet one-time backup; Rule 9 with what the one test and the three tries on a device showed; the changelog names BUG-061 and BUG-052 | Contract |
+| `sdlc/artifacts/design/contracts/CNTR-MODERNIZATION-007-mail-transport.md` | The note of open code is gone; "What was shown" for Rule 6 with the limit of the proof; "pass" where the example and the known gap said "run"; "The server's reason" with a third stated limit of the name's replacement, the quotation marks, desktop Java only and the filter's time on a very long line; a tagged reply that is no refusal (reasoned, run by nobody) in "Throw" and in Error Handling | Contract |
+| `sdlc/artifacts/design/contracts/CNTR-MODERNIZATION-006-sync-state-repository.md` | The mark of open code is gone; the quotation marks do not bind the server's words | Contract |
+| `sdlc/artifacts/design/modernization/DES-MODERNIZATION-005-workmanager-scheduler-design.md`, `DES-MODERNIZATION-009-mail-acl-k9-unpin-design.md` | The test classes by name with what each ran against; the marks of open code are gone | Design |
+
+**What stays outside this record:** BUG-061 (the server's words on the screen), BUG-057 (its criteria 2 to 5), BUG-052 (the same date), BUG-039 item 12 (the tests' scripted server), the working assumptions WA-1 to WA-5 and BUG-057's part, which the product owner has not answered: if one is overruled, the code is amended and a correction of this record follows.
+
+**Was open after the commit of the first part, and is done by the close-out above:** the close-out edits, applied by the orchestrator when story U-088 closed, under the conditions of their table.
+
+---
+
+## Closure
+
+- **Root Cause Category:** A change of behaviour that the product owner decided (a refused message holds back only its own kind; a manual backup stops at once and shows the reason), stated in the approved contracts before the code was built and corrected against the build at its close
+- **Prevention Recommendation:** A plan's proposed contract sentences are held against the plan's own code by the record's author before they are approved ("never", "only", "every" above all); a close-out text written before a build is read again against the evidence at the close, test by test, and says which cases of a test have only passed.
+- **Closed By:** Orchestrator (the first part implemented on 2026-12-26 before the plan gates; the thirty-three close-out edits applied on 2026-12-26 when story U-088 closed)
+- **Date Closed:** 2026-12-26

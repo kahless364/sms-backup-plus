@@ -124,3 +124,11 @@ The grace counts from the cancel, and one pass of the loop does several things w
 ## Notes
 
 Raised on 2026-12-25 at the close of BUG-049 (rulings 213 (4), 215 (2), 217 (2), 219). Not placed; the product owner is asked when it is built.
+
+### Addendum of 2026-12-26 (from the close of story U-088)
+
+**AC-1 of this record is built with story U-088** (the orchestrator's ruling 221; the product owner was asked and has not answered; if the owner says no, the part is taken out by an amendment and a correction of CR-025). `backupCursors` opens the message's folder, asks `ensureActive()`, and then calls the upload as it stands (`BackupWorker.kt`; one test, `CancelBeforeUploadTest`, with a transport double; one injection, MB-1, which the test caught; BUG-049's injections M-14 and M-16 run again and caught as before). Of AC-6: the two existing tests that count `openFolder` now expect two calls for each message.
+
+**On the device** (the story's `evidence/device-check.txt`; the virtual device, Android 16, the owner's server over TLS): three manual backups were stopped by a tap on "Stop" 0.21 to 0.22 s after the first message's "sending" line, while its folder was being opened. Each run ended as a cancellation 1.423, 1.560 and 1.888 s after the tap, with no line for a stored message and no warning, and the next backup took both messages. The code writes no line at the check; that the run ended there is concluded from the lines around it. The mail account's label was not read.
+
+**Still open:** AC-2 to AC-5 of this record (an upload that itself outlasts the grace is still cut; nothing with real sockets in a test; no tap after the check was tried on the device). CNTR-MODERNIZATION-004 v8, Rule 9, and CNTR-MODERNIZATION-007 v5, "Rule 6 stands", say what is built and what is not (CR-025).

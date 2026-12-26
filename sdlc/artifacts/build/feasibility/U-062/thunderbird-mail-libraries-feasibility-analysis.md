@@ -4008,3 +4008,31 @@ Recorder: Orchestrator.
 Rulings in this record: 224, 225.
 
 Recorder: Orchestrator.
+
+---
+
+### Record 103 — 2026-12-26 (story U-088 closed; CR-025's close-out; BUG-061 raised; rulings 226 to 229)
+
+**Story U-088 is built, reviewed, checked and closed** (code `83d6272f`). A message the mail server refuses holds back only its own kind: the backup goes on with the other kinds, nothing is recorded for the refused message, and the refused message and the later ones of its kind are offered again by the next backup. A manual backup then fails at once, and the status row shows the kind and the server's own words after one filter. Every other backup retries under the cap, or fails at once when the refusal was already known. With it BUG-057's first criterion is built: a check for a cancel right before each upload. 48 new tests, 1164 in all, 0 failures, 2 skipped; 37 injections and 7 runs again, each matching; code review, security review and QA: PASS.
+
+**The build stopped once** (run 19 of 51). **Ruling 226 (orchestrator):** under injection M-14 a test failed beside the plan's set; the expected set was wrong, not the code or a test: that fault makes the library write a refused message's text, the tests' scripted server reads its lines as commands and ends the connection at a line without a blank, and the tests that upload more than once through one transport then meet a broken conversation (read by the orchestrator in the test server and the test class). The plan's author and the plan review had both derived the set by the same reading. **Ruling 227 (orchestrator):** Amendment A2 gives M-14 one required failure and 23 tests whose result under the fault is not determined, wider than ruling 226 named, because the same upload can fail while the library still writes the text (a probe with plain sockets: the last write failed in 5 of 300 rounds without a pause, in 295 with a pause of 200 microseconds); one injection that rests on a race stays a required failure; no plan gate is run again for the amendment. The second run matched, with another of the 23 failing than in the first.
+
+**Ruling 228 (orchestrator), on the reviews and the device check:** an older sentence of the loop's comment that is untrue alone is corrected by the paragraph behind it and is reworded with story U-089, not now; "its folder is not used again" is true of the folder object, not of the mailbox, and the contracts say so at the close; the record of the injections is the implementation log's table with its evidence files; the security review's six Low findings and one note are one bug record; two covered lines beyond the plan's figure are not named; the orchestrator force-stopped the app on the virtual device once by mistake during the check and opened it again at once (no data cleared; the scheduled jobs came back), which the evidence file says.
+
+**The check on a device** (virtual device, Android 16, the owner's server over TLS): an ordinary manual backup ended in "Done" with its count, a second found nothing, the idle row shows the newest item's date. Three manual backups were stopped by a tap on "Stop" 0.21 to 0.22 s after the first message's "sending" line: each ended as a cancellation 1.423, 1.560 and 1.888 s after the tap, with no line for a stored message and no warning, and the next backup took both messages. **No refusal was seen on the device, and none can be made there without disturbing the owner's account;** the mail account's label was not read.
+
+**Ruling 229 (orchestrator), for the close:** the filter's time on a very long reply line stands among the stated limits of the server's text, not as an eleventh limit of the rule on a cancelled run; one close-out sentence on the test of BUG-057's part stands as written; three small corrections of the plan's words go to the closing note and to story U-089; the change record's author found one case seen failing that QA's record had among those that only passed; the scope and count commands of the story hold at the end commit.
+
+**CR-025 is closed out** (33 close-out edits in five documents; of the 23 written before the build sixteen stood, seven were replaced and ten are new). The contracts now say what each test ran against, which cases of a test have only passed, and what nobody ran.
+
+**Raised:** BUG-061 (low, not placed: the server's words can close the app's quotation marks; an account name stored with a blank at its end is not taken out of the text; the filter walks a whole line before the cut; only the adapter's one call filters; the text is stored with failed quiet one-time backups; the filter has run on desktop Java only; one tagged reply that would cross the port as an unchecked exception, reasoned and older than the story). The number BUG-060 is not used. BUG-039 has an item 12 (the tests' scripted server). BUG-057 stays open with its criteria 2 to 5.
+
+**What this item cost, and why:** one story took one change record with three rounds before the build and two at the close, two amendments of its plan, two rounds of gates and 51 Gradle runs plus QA's. The plan's and the change record's words said more than was known in many places, each corrected by a reading or a run before it reached an approved text or the commit (the change record's first review: three Blockers and thirteen Shoulds; the contract verification's first round: 27 places of the plan; seven of the 23 close-out texts replaced at the close); one wrong prediction reached the build and stopped it for one amendment. No defect was found in the code after it was written.
+
+**For the product owner, open and not blocking:** the working assumptions WA-1 to WA-5 of story U-088 as built (the screen names the kind; the idle row's date moves while a kind is held back; a backup started by another app is a quiet one; a known refusal gets one try for each schedule; a connection error after a refusal decides the result); whether BUG-057's part stays; the order of the sentence on the screen (BUG-061, item 1).
+
+**Order of what is left in sprint 025:** U-089, U-073.
+
+Rulings in this record: 226, 227, 228, 229.
+
+Recorder: Orchestrator.
