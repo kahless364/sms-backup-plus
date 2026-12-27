@@ -106,7 +106,7 @@ pipeline: ''
 domain: modernization
 requirement_source: authored
 alignment_audit: passed
-updated_at: '2026-12-26T23:05:19.615Z'
+updated_at: '2026-12-27T00:52:32.715Z'
 current_build_phase: implementation
 ---
 
@@ -482,6 +482,19 @@ Alignment audit: iteration 1 FAIL (four points where the criteria had not taken 
 1. **Before each commit that names `gradle/verification-metadata.xml`** the proof record of that increment must hold both `vm-proof-exit=0` and `also-trust=0`; the review's command shows it, and anything else is row D6 (a stop). `commit73` alone looks only at what was added.
 2. **A lost rule** (a line that begins with `- ` in the comparison of the R8 configuration) that names `com.zegoggles`, `com.fsck` or a component of the manifest is a stop by row D8, although the tool marks it `[NOT-FORECAST]`.
 3. **The block of L0** is run in calls of their own: the tests, the edit and the gates in one; each fault run in one; then lint.
+
+**Orchestrator note, 2026-12-26, on the build: session 1 stopped in I0 after its first run (row D13); ruling 244.** The baseline is as expected in every figure but one: the check for Kotlin warnings is blind (`ctx=BLIND`). The plan's `gates` runs Gradle with `--warning-mode all`, and since Kotlin 2.4.21 that flag hides the compiler's `w: ` lines. Story U-071 had found and ruled this (ruling 141, hand-over H-13, "for U-072 and U-073") and story U-072 had left the flag out of its gate for it; the plan and its three gates missed it. Nothing is committed; no build file is touched.
+
+**Ruling 244 (orchestrator):**
+
+1. **The gates run is made without `--warning-mode all`.** Gradle's own deprecations come from a run of their own with the flag, before the gates run: `clean :app:assembleDebug` as U-072 did it. At an increment that changes a dependency this run is at the same time the enforced build that AC-14 (f) asks for before the gates; at I0 and L0 it is the record of AC-1 (k) and AC-19. Nothing about the compilers is read from it.
+2. **Amendment A3** changes the tool and the steps so, and holds the records of the two runs apart. **Its author also reads every hand-over and ruling of U-071 and U-072 that names this story, or a tool or a flag this plan uses, against the plan,** and lists each with what the plan does about it, so that no other known trap is left.
+3. No plan gate is run again: the change takes a flag out and adds a run that a sister story has used; the amendment's author tries it on the real log of I0's first run and on the sister story's logs or evidence, and the first run of I0 shows at once whether the check sees. If it is blind again, the session stops again.
+4. Run 1 of I0 stays in the record as what it is; I0 is run again under its second name.
+
+**Orchestrator note, 2026-12-26, on Amendment A3 of the plan (blob `3c4d8c61`): ruling 245.** The gates run without the flag; a run of its own with it comes first (44 Gradle runs in all, one made). The two checks were tried on real logs: blind on I0's first run, 33 and 31 warnings on gate logs of U-087 and U-072. The amendment's author searched the records of U-071 and U-072 for points that touch this story (a table in the amendment) and changed six more things.
+
+**Ruling 245 (orchestrator):** (1) The amendment stands; the build goes on with I0's second name. (2) Four points that U-071 and U-072 named for this story cannot be built under its AC-22 and are not built: the Mockito agent (ruling 156), the unused `auto-service`, the eight assignments that Gradle 10 will refuse, the cure for lint turning red at a new release. They go to BUG-039 at this story's close, with a proposal to the product owner for one small build-upkeep story after the sprint. (3) That the shrunk release build was never started on a device, and that no live advisory check was made for the new versions, stands in this story's list of what is not shown.
 
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
