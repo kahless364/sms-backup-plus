@@ -496,6 +496,35 @@ Alignment audit: iteration 1 FAIL (four points where the criteria had not taken 
 
 **Ruling 245 (orchestrator):** (1) The amendment stands; the build goes on with I0's second name. (2) Four points that U-071 and U-072 named for this story cannot be built under its AC-22 and are not built: the Mockito agent (ruling 156), the unused `auto-service`, the eight assignments that Gradle 10 will refuse, the cure for lint turning red at a new release. They go to BUG-039 at this story's close, with a proposal to the product owner for one small build-upkeep story after the sprint. (3) That the shrunk release build was never started on a device, and that no live advisory check was made for the new versions, stands in this story's list of what is not shown.
 
+**Orchestrator note, 2026-12-26, on the build: I0, R and A are done (`c1e9ec6a`, `b49d5f67`, every compared line as forecast); P stopped by row D6 after its writer pass; ruling 246.** The tool marks two added components `(FOREIGN)`: `androidx.core:core` 1.6.0 and `androidx.core:core-ktx` 1.1.0. Read by the orchestrator in the module files of the local cache and in the verification file: `preference` 1.2.1 asks for the first, `activity-ktx` 1.5.1 and `fragment-ktx` 1.3.6 for the second (both are brought by `preference`); of each only the metadata file was recorded (`core-1.6.0.module`, `core-ktx-1.1.0.pom`), no jar and no AAR; the app resolves 1.9.0 of both. They are the losing versions of P's own closure.
+
+**Ruling 246 (orchestrator):**
+
+1. **The two components are accepted,** and `savedstate-ktx` 1.2.0 with them (the same case). P goes on with `pub`, `wm` and the gates; the writer pass is not repeated.
+2. **For the later increments (C, L, W): a component marked `(FOREIGN)` or `OTHER` is no stop if all four hold, shown in an evidence file like `P-foreign.txt`:** (a) a component of this increment's forecast, or one that such a component brings, asks for exactly this version in its module file or POM; (b) only metadata files of it are recorded (`.module`, `.pom`), no `.jar` and no `.aar`; (c) none of the three resolved classpaths of the gates run holds this version; (d) its checksum is `equal` in `pub`. (a) and (b) are shown before `pub`, (d) by `pub`, (c) after the gates and before the commit. If one fails, or the component's group is not one that the libraries of this story or their closure belong to, it is row D6 as before.
+3. The log names each such component with its asker. `commit73` does not look at the mark; the developer prints the check before the commit.
+
+**Orchestrator note, 2026-12-26, on the build: P (`3dbf0fdb`), C (`10ceff70`) and L0 (`f5f84e67`) are done, every compared line as forecast, the six mutations and the two new faults caught; L stopped after its writer pass by rows D7 and D6; ruling 247.**
+
+**Ruling 247 (orchestrator):**
+
+1. **The lint error at L** (`EmptySuperCall`, `MainViewModel.kt:366`): Lifecycle 2.11.1 marks `ViewModel.onCleared()` with `@EmptySuper`, and the build treats lint warnings as errors. Read by the orchestrator in the code and in the developer's `javap` record: the library's method is empty in 2.6.2 and in 2.11.1, so the call does nothing before or after the raise. **The one line `super.onCleared()` is removed in increment L** (blob of the file after it: `f18c007060766a064c350575ad40a2164696aa16`; before: `053c8d65…`). It is a change that the library raise forces, of the kind AC-18 and IC-1 provide for (fixed at the call site, listed with file, line and reason), and AC-22 is read with it. No lint file is changed and nothing is suppressed. What shows that nothing else changes: the BUG-005 test and the whole suite pass, and lint is green. Not taken: a baseline entry or a suppression, which would hide a finding that is right.
+2. **`collection-ktx` 1.3.0 at L is accepted.** Read by the orchestrator in the module files: `collection-jvm` 1.4.2 names it as a constraint; that version was resolved before L and is still asked for by `security-crypto`. Only its metadata file is recorded. **Condition (a) of ruling 246 (2) is widened for all increments:** the asker may also be a component that the verification file held before the increment, and the request may be a constraint. Conditions (b), (c) and (d) stay as they are, and all of them have to hold.
+3. **L's writer pass stands;** its only failed task was lint, and the edit of one Kotlin line changes no dependency. Lint is run again after the edit, under a second name, and must be green.
+
+**Orchestrator note, 2026-12-26, on the build and on CR-027: ruling 248.** Increment L is done (`58e6df6c`: 1222 tests, 0 failed; lint green; 46 lines of the comparison not forecast in that form, each traced to its cause and judged by 3.7; one line of `MainViewModel.kt` removed by ruling 247). CR-027 is drafted and reviewed: the two limits hold; FAIL on one sentence of a second contract that the record did not name.
+
+**Ruling 248 (orchestrator), on CR-027:**
+
+1. **The review's B-1, S-1, S-2 and S-3 are taken, all now and none at the close:** CNTR-MODERNIZATION-007 says "No backup waits for a restore", which limit (11) makes untrue in the same way as the sentence of CNTR-MODERNIZATION-004 that the record corrects; and it names Rule 9's limits (9) and (10) without (11). Both are corrected in place, as is the status line of CNTR-MODERNIZATION-004.
+2. **The author's scope concerns:** the clause on limit (7) in limit (11), "of this rule's four types" and "For a turn" stay (the approved sentences said more than the gates' own finding, or contradicted a neighbour); no version step; the further places for the close join Part 2.
+3. **The review's Coulds that change the approved sentences of limits (10) and (11)** are not taken: the sentences are true without them. The others are the author's to take where they cost nothing.
+4. For session 3: the file `MainViewModel.kt` belongs to the allowed list of W.6 (ruling 247), and the count of files under `res/` is 483 where section 3.4 says 447.
+
+**Orchestrator note, 2026-12-26: CR-027 is implemented before increment W; ruling 249.** CNTR-MODERNIZATION-004 (version 9, in place, blob `79de615e`) has limits (10) and (11) of Rule 9; CNTR-MODERNIZATION-007 (version 5, in place, blob `f5470a3e`) has two sentences to match.
+
+**Ruling 249 (orchestrator):** two sentences of DES-MODERNIZATION-005 of the same kind (`:395`, `:532`), found by the record's author, are corrected at the story's close with those of DES-MODERNIZATION-014: they describe Rule 9 and point to it, and no step of the build rests on them.
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
 

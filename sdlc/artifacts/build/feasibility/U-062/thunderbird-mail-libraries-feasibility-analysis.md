@@ -4124,3 +4124,17 @@ Recorder: Orchestrator.
 Rulings in this record: 239, 240, 241, 242, 243.
 
 Recorder: Orchestrator.
+
+---
+
+### Record 108 — 2026-12-26 (story U-073: five of six library families raised; CR-027 before WorkManager; rulings 244 to 249)
+
+**Raised and committed one by one** (local commits; the orchestrator pushes them after the reviews, ruling 29): core-role 1.1.0 (`c1e9ec6a`), annotation 1.11.0 (`b49d5f67`), preference 1.2.1 (`3dbf0fdb`), coroutines 1.11.0 (`10ceff70`), a test for the main screen's collecting and one changed test (`f5f84e67`), Lifecycle 2.11.1 (`58e6df6c`). After each the whole suite passed (1220, from the new test on 1222; 2 skipped), every added checksum equalled the one its repository publishes, and every difference of the built app was forecast or traced to its cause. The six faults of story U-067 are still caught on the new coroutines.
+
+**The build stopped four times, each time rightly.** **Ruling 244 (orchestrator):** the gates ran with a flag that hides the Kotlin warnings their own check reads; story U-071 had recorded this for this story by name, and the plan, its three gates and the orchestrator had missed it; the flag goes into a run of its own. **Ruling 245 (orchestrator):** four upkeep points that earlier stories named for this one do not fit its scope and go to BUG-039. **Ruling 246 (orchestrator):** older versions that an added library names, of which only a metadata file is recorded, are accepted under four conditions that have to be shown. **Ruling 247 (orchestrator):** Lifecycle's own lint check names one call of an empty method in `MainViewModel.kt` as an error; the line is removed, no suppression; the method is empty in both versions. It is the one line of production code this story changes so far.
+
+**Rulings 248 and 249 (orchestrator), on CR-027:** implemented before WorkManager 2.12.0 is taken in. CNTR-MODERNIZATION-004, Rule 9: Android's time limit for a foreground service stops a manual backup, a Skip or a restore with the new version, and the work starts again at once (with the old one Android would have ended the app); on a phone with two cores two blocked calls can hold up a cancel. CNTR-MODERNIZATION-007 follows in two sentences, which the record's review found.
+
+Rulings in this record: 244, 245, 246, 247, 248, 249.
+
+Recorder: Orchestrator.

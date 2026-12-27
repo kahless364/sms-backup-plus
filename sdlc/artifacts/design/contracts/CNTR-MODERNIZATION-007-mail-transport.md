@@ -14,6 +14,7 @@ change_records:
   - CR-023
   - CR-024
   - CR-025
+  - CR-027
 id: CNTR-MODERNIZATION-007
 title: ''
 domain: modernization
@@ -344,13 +345,14 @@ REQ-MODERNIZATION-012 it MUST:
 > interface (§"Interface: `MailTransport`") is not edited.
 
 ## Versioning
-- **Current version:** v5 (amended in place by CR-025, 2026-12-26). v5 adds one app-owned exception subtype, `MessageRefusedException`, for a message that the server refuses, with the server's free text for display, and says in Rule 6 what a refusal is and what it holds back. The policy below calls a new subtype a breaking change for `State` and asks for a contract revision and a `State` update. This is the revision (ruling 222 (4)). `State` is not edited: the subtype has the base type's text, and the one consumer that tells it from the base type is the backup worker, which catches it in its upload loop (CNTR-MODERNIZATION-004 v8, Error Handling). No operation and no signature changes, and a consumer that catches `MailException` and does not know the subtype behaves as before. New for the producer is the duty to throw the subtype for a refused `APPEND` and for nothing else; new for the engine is what Rule 6 says a backup does after it. `status` remains `approved`.
+- **Current version:** v5 (amended in place by CR-025, 2026-12-26, and by CR-027 on the same day, without a version step). v5 adds one app-owned exception subtype, `MessageRefusedException`, for a message that the server refuses, with the server's free text for display, and says in Rule 6 what a refusal is and what it holds back. The policy below calls a new subtype a breaking change for `State` and asks for a contract revision and a `State` update. This is the revision (ruling 222 (4)). `State` is not edited: the subtype has the base type's text, and the one consumer that tells it from the base type is the backup worker, which catches it in its upload loop (CNTR-MODERNIZATION-004 v8, Error Handling). No operation and no signature changes, and a consumer that catches `MailException` and does not know the subtype behaves as before. New for the producer is the duty to throw the subtype for a refused `APPEND` and for nothing else; new for the engine is what Rule 6 says a backup does after it. `status` remains `approved`.
 - **Previous version:** v4 (amended in place by CR-023, 2026-12-25, and corrected in place by CR-024 on the same day, before any code had reached it). v4 adds one operation, `close()`, and one rule on closing a transport and on the time limits of a call (Rule 7). The policy below calls a new port operation breaking for the engine. No implementation and no caller has to change: the operation has a default that does nothing, so every implementation of the port, the test doubles included, compiles as it is, and it is called in one place, a helper of the backup worker (`closingTransport`) that only `BackupWorker` uses, with bug record BUG-049. New for the producer and for the engine are the duties of Rule 7; new for every caller is the limit of 300 s for the server's answer. `status` remains `approved`.
 - **Version before that:** v3 (amended in place by CR-021, 2026-12-24). The signature of `appendMessages` changes in this text from `void` to `long`, and its `throws` clause gains `RequiresLoginException`; the policy below calls a changed signature breaking for the engine. No consumer has to change: the code has had this signature since stories U-025 and U-042 (BUG-010), and its one caller, `BackupWorker`, uses the returned date. New is what a return and a throw mean (Rule 6). `status` remains `approved`.
 - **Earlier versions:** v2 (amended in place by DES-MODERNIZATION-012 / REQ-MODERNIZATION-012; v1 introduced by MU-008 / DES-MODERNIZATION-009), implemented by story U-030. That amendment is below-the-port (adapter construction + converter collaborator) and **non-breaking for consumers** (it narrows `throws` clauses and strengthens the ACL invariant; no port signature changes).
 
 ### Changelog
 
+- **v5, two sentences of Rule 7 on CNTR-MODERNIZATION-004's Rule 9 — 2026-12-26 (CR-027; story U-073; the orchestrator's ruling 248 (1)); no version step.** "Who closes" says that no backup waits for a restore for its turn, and points to a wait of another kind, which that rule names in its new limit (11). The head of the known gaps names limit (11) among the limits that are not this contract's. No operation, signature or exception mapping changes, and no duty of the producer or of the engine.
 - **v5 — 2026-12-26 (CR-025; story U-088; the product owner's decisions PO-U of 2026-12-24, decision appendix Record 88, and PO-X of the same day, Record 90; the orchestrator's rulings 195, 196, 221 and 222).**
   1. **New app-owned exception subtype `MessageRefusedException`,** a `MailException`. `appendMessages` throws it when the server's final reply to a message's `APPEND` is not `OK`, and nothing else throws it; it has a row of its own in the translation table. The policy below asks for a contract revision for a new subtype: this is it (ruling 222 (4)). No operation and no signature changes, and `State` is not edited.
   2. **Rule 6, "The server's reason",** in place of "Not promised here": the exception carries the reply's free text, filtered for display, or none.
@@ -639,7 +641,8 @@ REQ-MODERNIZATION-012 it MUST:
      nor put back into the pool. **A restore** does not close its transport, neither at a cancel
      nor at its end (ruling 208; BUG-058): the thread of a cancelled restore goes on until its
      call returns, and a restore leaves its pooled connections open until the server drops
-     them. No backup waits for a restore.
+     them. For its turn no backup waits for a restore (CNTR-MODERNIZATION-004, Rule 9; that
+     rule's limit (11) names a wait of another kind).
    - **The time limits of a call.** 30 s for the TCP connect, for all addresses and tries of
      one connection together. The TLS handshake has no limit of its own: it runs inside the
      first read of the connection's stream, and known gap 7 holds for it. 120 s of silence for
@@ -693,8 +696,9 @@ REQ-MODERNIZATION-012 it MUST:
      throw an unchecked exception across the port (seen in a probe, with the server gone after
      the cut; as before v4; the engine makes no such call).
    - **Known gaps (rulings 208 to 211, 213, 215, 216).** They are the accepted limits (1) to (8)
-     of CNTR-MODERNIZATION-004's Rule 9, with the same numbers. That rule's limits (9) and (10)
-     (a call outside the mail transport; who can cancel a run) are not this contract's. A close
+     of CNTR-MODERNIZATION-004's Rule 9, with the same numbers. That rule's limits (9) to (11)
+     (a call outside the mail transport; who can cancel a run; the threads that WorkManager
+     shares with the workers) are not this contract's. A close
      does not end, or not at once, the calls of 1 to 4, and 5 is the close itself; no time limit
      ends those of 6 to 8. Bug record BUG-056 gathers the eight and says for each what would end
      it.
@@ -1046,4 +1050,4 @@ DataType dataType = converter.getDataType(/* adapter-resolved message */);   // 
 - **One-line note:** Contract content for CNTR-MODERNIZATION-007; v2 amended in place per
   DES-MODERNIZATION-012 / REQ-MODERNIZATION-012 (adapter-construction + converter-boundary clauses;
   `MailTransport` interface unchanged); v3 amended in place per CR-021 (`appendMessages`: return
-  value and Rule 6); v4 amended in place per CR-023 (the operation `close()` and Rule 7) and corrected in place per CR-024; v5 amended in place per CR-025 (the exception subtype `MessageRefusedException` for a message that the server refuses, and what Rule 6 says of a refusal). Status: approved.
+  value and Rule 6); v4 amended in place per CR-023 (the operation `close()` and Rule 7) and corrected in place per CR-024; v5 amended in place per CR-025 (the exception subtype `MessageRefusedException` for a message that the server refuses, and what Rule 6 says of a refusal) and in place per CR-027 (two sentences of Rule 7 on limit (11) of CNTR-MODERNIZATION-004's Rule 9). Status: approved.
