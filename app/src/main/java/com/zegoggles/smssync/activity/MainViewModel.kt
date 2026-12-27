@@ -363,7 +363,6 @@ class MainViewModel @Inject constructor(
      * is cleared (Activity destroyed), preventing leaks.
      */
     override fun onCleared() {
-        super.onCleared()
         backupObserverJob?.cancel()
         restoreObserverJob?.cancel()
         backupCancelCollectorJob?.cancel()

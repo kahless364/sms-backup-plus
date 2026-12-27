@@ -1,0 +1,18 @@
+    1 EmptySuperCall Error
+    1 LintBaseline Hint
+    1 LintBaselineFixed Hint
+NOTE LintBaseline: 50 errors were filtered out because they are listed in the baseline file, lint-baseline.xml
+NOTE LintBaselineFixed: 1 errors/warnings were listed in the baseline file (lint-baseline.xml) but not found in the project; perhaps they have been fixed? Another possible explanation is that lint recently stopped analyzing (and including results from) dependent projects by default. You can turn this back on with `android.lintOptions.checkDependencies=true`. Unmatched issue types: ObsoleteLintCustomCheck
+TOTAL issues=3 ids=3
+baseline-entries 51
+  <repo>\app\lint-baseline.xml: Hint: 1 errors/warnings were listed in the baseline file (lint-baseline.xml) but not found in the project; perhaps they have been fixed? Another possible explanation is that lint recently stopped analyzing (and including results from) dependent projects by default. You can turn this back on with android.lintOptions.checkDependencies=true. Unmatched issue types: ObsoleteLintCustomCheck [LintBaselineFixed]
+  <repo>\app\lint-baseline.xml: Hint: 50 errors were filtered out because they are listed in the baseline file, lint-baseline.xml [LintBaseline]
+1 errors/warnings were listed in the baseline file (<repo>\app\lint-baseline.xml) but not found in the project; perhaps they have been fixed?
+> Lint found errors in the project; aborting build.
+<repo>\app\lint-baseline.xml: Hint: 1 errors/warnings were listed in the baseline file (lint-baseline.xml) but not found in the project; perhaps they have been fixed? Another possible explanation is that lint recently stopped analyzing (and including results from) dependent projects by default. You can turn this back on with android.lintOptions.checkDependencies=true. Unmatched issue types: ObsoleteLintCustomCheck [LintBaselineFixed]
+<repo>\app\lint-baseline.xml: Hint: 50 errors were filtered out because they are listed in the baseline file, lint-baseline.xml [LintBaseline]
+Lint found 1 error (and 50 errors filtered by baseline lint-baseline.xml)
+Lint found 1 error. First failure:
+NEW EmptySuperCall Error No need to call `super.onCleared`; the super method is defined to be empty
+findings 0 -> 1
+lint-exit=0

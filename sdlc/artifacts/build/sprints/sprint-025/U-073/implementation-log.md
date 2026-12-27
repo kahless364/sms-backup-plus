@@ -3,8 +3,8 @@ artifact_type: implementation-log
 story_id: "U-073"
 verdict: ""                        # empty until session 3 has ended: the build is not complete
 agent: "Developer"
-timestamp: "2026-12-27T02:33:59Z"
-files_changed: 4
+timestamp: "2026-12-27T02:51:10Z"
+files_changed: 5
 files_created: 1
 tests_added: 2
 tests_passing: 1220
@@ -15,15 +15,16 @@ tests_passing: 1220
 ## Hand-Over (kept current; read this first)
 
 <!-- HANDOVER -->
-- **Session 1 of 3 is complete:** I0, R, A and P. **Session 2 (C, L0, L) is under way;** it opened with `resume73 P`, every line
-  as expected.
-- **C and L0 are complete;** L0 is committed together with this line. **Next: L** (the pattern of plan, section 7, with `K=L`,
-  `PREV=L0`).
-- **For C, L and W, ruling 246 (2):** a component marked `(FOREIGN)` or `OTHER` is no stop if its four conditions are shown in an
-  evidence file like `E/P-foreign.txt`; `commit73` does not look at the mark.
+- **Sessions 1 and 2 of 3 are complete:** I0, R, A, P, C, L0 and L. L is committed together with this line.
+- **Next: session 3 (W).** It opens with `resume73 L` and the check for CR-027, which the orchestrator commits first (plan,
+  section 7). The raw logs, `jacoco.xml`, `mapping.txt` and the resource tables of I0 and L lie in the work folder and are needed
+  there.
+- **For W, ruling 246 (2) as widened by ruling 247 (2):** a component marked `(FOREIGN)` or `OTHER` is no stop if its four
+  conditions are shown in an evidence file like `E/L-foreign.txt`. The asker may also be a component that the file held before, and
+  the request a constraint. `commit73` does not look at the mark.
 <!-- /HANDOVER -->
 - **The plan** is `sdlc/artifacts/build/sprints/sprint-025/U-073/plan.md`, blob
-  `3c4d8c615a96b12dc12a35c55c7af13c36adb1d0` (Amendments A1, A2 and A3). Rulings 239 to 246 stand in the story.
+  `3c4d8c615a96b12dc12a35c55c7af13c36adb1d0` (Amendments A1, A2 and A3). Rulings 239 to 247 stand in the story.
 - **`START` = `504ea552c09f27db4d8b9b429ee7cd5d11cd760c`** (`evidence/I0-start.txt`), the commit of Amendment A3. Run 1 was made
   on `82694214a3b1b261e8bc051c6dc5e3b82b34be5f` (`evidence/I0-run1-start.txt`); between the two only the plan and the story have
   changed.
@@ -307,6 +308,72 @@ the test asserts nothing about them.
 
 No repeat, no row fired.
 
+## L — Lifecycle 2.6.2 to 2.11.1 (runs 28 to 30, and lint again; AC-10; stopped once by rows D7 and D6, ruling 247)
+
+**The edit** (`u edit L`): two lines of `app/build.gradle`, blob `60cbfbfd…`, as the plan states. **By ruling 247 (1) one line of
+production code goes as well:** `super.onCleared()` in `MainViewModel.kt`, blob now `f18c0070…`, `0 1` lines (`E/L-beside.txt`).
+
+| Step | Result | Evidence |
+|---|---|---|
+| Writer pass (before the edit of `MainViewModel.kt`; stands by ruling 247 (3)) | `BUILD FAILED in 3m 21s`, `exit=1`; the only failed task is `:app:lintDebug`. The unit tests, R8, both assemblies and the floors in the same run passed | `E/L-beside.txt`, `E/L-writer-lint.txt` |
+| Proof | configuration block unchanged, 0 entries removed or altered, 51 added; `vm-proof-exit=0`, `also-trust=0`. Ruling 243 (1): `proof good` | `E/L-vm-proof.txt`, `E/L-beside.txt` |
+| Components | 1018 to 1048. Added 30, forecast 29, both 29; no `FORECAST-NOT-SEEN`; `missing=0`, `unread-new=0`. One `OTHER`, below | `E/L-vm-proof.txt`, `E/L-vm-added.txt` |
+| **Lint after the edit** (`lint L L-r2`, online) | `exit=0`, **no new issue;** 50 filtered by the baseline (51 before), one entry unmatched | `E/L-lint.txt` |
+| Published checksums | `PUBLISHED files=51 equal=51 DIFFERENT=0 not-published=0 no-cached-file=0 not-asked=0`, last line `COMPLETE` | `E/L-published.txt` |
+| `wm`, the enforced debug build | `exit=0`; 10 warnings, 9 kinds, 8 assignments; nothing new | `E/L-gradle-warnings.txt` |
+| Gates | `BUILD SUCCESSFUL in 2m 45s`, `exit=0`; `files=122 tests=1222 failures=0 errors=0 skipped=2`; `ac23-exit=0`; 18 floors hold | `E/L-gates.txt`, `E/L-cases.txt`, `E/L-coverage.txt` |
+| Compilers' warnings | 33 (2, 29, 2), none for `coroutineContext`; `ctx-exit=0`, `kwarn-exit=0`; none new | `E/L-warnings.txt` |
+
+### The three records against L0
+
+`E/L-compare.txt`: `VERDICT as-forecast=167 not-forecast=46 stop=0 broken=0 parts=12/12`; against I0 `broken=0 parts=12/12`.
+
+- **Manifests (3.3):** no difference, 119 elements. One row differs by number and none by name: the app's icon has another number.
+  The invariants stand (`E/L-apk.txt`).
+- **Classpaths (3.1):** nineteen versions move and ten coordinates are new on each of the three, all as forecast; 99, 99 and 149
+  coordinates. **`androidx.core` comes to 1.13.1 through `savedstate-android` 1.4.0,** which asks for `core-ktx` 1.13.1, and that
+  for `core` 1.13.1 (`E/L-beside.txt`).
+- **APK entries (3.4):** the marker of `core-viewtree` and three licence files as forecast. The files under `res/`: below.
+- **R8 (3.5):** 135 to 105 names kept, the 30 forecast ones gone, none of the app's names lost. The changed section and the two new
+  ones are as forecast, line by line. Three more new sections: below. 408 classes have another short name, only counted.
+- **Coverage:** `MainViewModel` 108/122 to 107/121, by the edit; below.
+
+**The 46 lines that were not forecast, judged by 3.7** (`E/L-judged.txt`, `judged=all causes found`):
+
+| Lines | What | Cause | Judgment |
+|---|---|---|---|
+| 42 | debug APK: `res/drawable-…/ic_call_….png` and `.xml`, six pictures in seven folders | files of `core` 1.13.1, which the raise brings. The plan forecast the same six pictures as one file each in `drawable/`; the library has them once for each screen density. The 45 new names in the APK are exactly the 45 that `core` 1.13.1 has and 1.9.0 has not | recorded, no stop |
+| 1 | release APK: files under `res/` 438 to 483, where 447 were forecast | the same 45 files; their names are shortened there | recorded, no stop |
+| 3 | R8: new sections of `collection-ktx`, `core-viewtree` and `savedstate-ktx` | libraries of the forecast. Each section is one comment line, "Intentionally empty proguard rules …", the same text as in the library, and no rule | recorded, no stop |
+
+So the resource count for W is 483 and not the 447 of section 3.4.
+
+**Two lines of the coverage comparison** (`coverage-not-accepted=2`): `TOTAL … MainViewModel 108/122 -> 107/121` and `LINE-GONE …
+MainViewModel.kt:371`. **Cause: the line that ruling 247 took out.** With line 366 taken out of L0's report and the later lines moved
+up by one, the reports of the file are the same, line by line. The package `activity` goes from 450/1037 to 449/1036, floor held.
+In `mapping.txt` the section of `MainViewModel` is the same as well once that line is out and the later numbers are one lower
+(short names and R8's comment lines left aside). Nothing else about `MainViewModel` differs.
+
+### Rows D7 and D6, and ruling 247
+
+**D7: the lint error `EmptySuperCall`** at `MainViewModel.kt:366`: "No need to call `super.onCleared`; the super method is defined
+to be empty" (`E/L-writer-lint.txt`, `E/L-lint-cause.txt`). In 2.11.1 `ViewModel.onCleared()` carries `@EmptySuper`, in 2.6.2 it does
+not; its body is empty in both, so the call did nothing. The plan's 3.6 had not foreseen it: it looked at the checks that the
+library brings, not at lint's own checks that react to the library's annotations. The session stopped; ruling 247 (1) takes the
+line out. No lint file is changed and nothing is suppressed.
+
+**What ruling 239 (5) asks:** `ObsoleteLintCustomCheck` is gone, in both lint runs; its baseline entry is the unmatched one, listed
+and left. The Lifecycle library's two checks, `RepeatOnLifecycleWrongUsage` and `UnsafeLifecycleWhenUsage`, report nothing.
+
+**D6: `androidx.collection:collection-ktx:1.3.0`,** marked "a version of a raised library". The four conditions of ruling 246 (2), (a)
+as widened by ruling 247 (2), hold (`E/L-foreign.txt`, `ruling-246=good`): (a) `collection-jvm` 1.4.2, which the file held before,
+names it as a constraint, and `security-crypto` 1.1.0 still asks for `collection` 1.4.2; (b) one module file, no jar and no AAR;
+(c) the three classpaths hold 1.5.0; (d) `equal` in `pub`.
+
+**Must hold (AC-10, `E/L-beside.txt`).** (a) `MainActivityFlowCollectionStopTest` (2) and `MainViewModelTest` (10) pass; no test file
+differs from HEAD. (b) The search finds `MainActivityFlowHelper.kt`, `MainViewModel.kt`, `OAuth2WebAuthFlowHelper.kt` and a comment in
+`MainActivity.java`, and no observer.
+
 ## Records Made Once
 
 ### AC-2: the versions re-resolved on 2026-12-26 (plan, section 1)
@@ -356,11 +423,15 @@ CR-027 states it as a limit of the contract before session 3.
 
 ### Forced changes
 
-One: SC-1's edit of the BUG-005 test in `MainViewModelTest.kt`, made at L0 (ruling 240 (1)). No production code.
+1. **Test code, at L0:** SC-1's edit of the BUG-005 test in `MainViewModelTest.kt` (ruling 240 (1)).
+2. **Production code, at L (AC-18, IC-1; ruling 247 (1)):** `app/src/main/java/com/zegoggles/smssync/activity/MainViewModel.kt:366`,
+   the call `super.onCleared()` is removed. Reason: Lifecycle 2.11.1 marks the empty method with `@EmptySuper`, and lint reports the
+   call as an error. No code of the app calls `onCleared()`; it is an override that the library calls. No signature changes.
 
 ### Capabilities Inventory
 
-This story replaces no code of the app: at R, A, P and C only version lines of two build files change. What must survive is
+This story replaces no code of the app: up to L only version lines of two build files change, and one call without effect goes
+(forced changes). What must survive is
 the story's section "Existing Behavior to Preserve", shown at each increment by the whole suite, the manifest invariants
 and the R8 comparison.
 
@@ -370,7 +441,7 @@ No new production code. The two new test classes come at L0 (made) and W and are
 
 ### Contract Adherence
 
-The story lists no `integration_contracts` and changes no production file. The invariant of CNTR-MODERNIZATION-005 (the
+The story lists no `integration_contracts`; its one production change is the call named under the forced changes. The invariant of CNTR-MODERNIZATION-005 (the
 exported `BACKUP` receiver) is the `bbr` figure in each `apk.txt`; the scheduler contract's tests run at every increment.
 
 ## Runtime Claims
@@ -387,12 +458,12 @@ the build and the comparisons named here show it.
   tests=19 failed=0`, `RestoreWorkerCheckpointTest tests=20 failed=0` (`E/C-cases.txt`); `inj M-1a` to `inj M-3b`: `RESULT …
   matches` six times (`E/mutations/`).
 
-- **Claim:** the main screen takes no event while it is stopped, and its collection ends with the screen (Lifecycle 2.6.2, L0).
+- **Claim:** the main screen takes no event while it is stopped, and its collection ends with the screen (Lifecycle 2.6.2 at L0, 2.11.1 at L).
 - **Class:** timing/expiry
 - **Probe design:** the test moves a real `LifecycleRegistry` of a mocked `MainActivity` through its states and emits an event in
   each; events are not repeated for a new collector, so one that was emitted while nothing collected stays away. With the block
   set to collect from `CREATED` on, the test has to fail. Not covered: a real activity, which is the device step.
-- **Probe command + raw output:** `gates L0`: `tests=1222 failures=0`; `inj M-L0`: `RESULT M-L0 cases=2 failed=1 skipped=0 matches`.
+- **Probe command + raw output:** `gates L0` and `gates L`: `tests=1222 failures=0` each; the fault on 2.6.2 only: `inj M-L0`: `RESULT M-L0 cases=2 failed=1 skipped=0 matches`.
 
 ## What Is Not Shown
 
@@ -411,6 +482,8 @@ the build and the comparisons named here show it.
 |---|---|---|---|
 | I0, run 1 | run 3, under the name `I0-r2`, by Amendment A3 | D13 | Stop: `ctx=BLIND` in place of `ctx-exit=0`; cured by the amendment |
 | P, run 11 | none | D6 | Stop: `(FOREIGN)` for `core` 1.6.0 and `core-ktx` 1.1.0; accepted by ruling 246 |
+| L, run 28 | lint only, as `L-r2`, after the edit of ruling 247 (1) | D7 | Stop: the new lint error `EmptySuperCall`, caused by the raise; cured by ruling 247 |
+| L, run 28 | none | D6 | `collection-ktx` 1.3.0: condition (a) of ruling 246 (2) did not hold as written; accepted by ruling 247 (2) |
 
 ## Commits
 
@@ -420,4 +493,5 @@ the build and the comparisons named here show it.
 | A | `b49d5f6744dfd5c628b3533007938f335d4109fc` | `app/build.gradle`, `k9mail-vendored/build.gradle`, `gradle/verification-metadata.xml` |
 | P | `3dbf0fdb70d43a351beafd9c2e4189ea4bd70069` | `app/build.gradle`, `gradle/verification-metadata.xml` |
 | C | `10ceff70f247495a4762af7df74b789c9ffda735` | `app/build.gradle`, `gradle/verification-metadata.xml` |
-| L0 | (named after the commit is made) | the two test files `activity/MainActivityFlowCollectionStopTest.kt` and `activity/MainViewModelTest.kt` |
+| L0 | `f5f84e67594bfd7b140d82ab7b3ac9a7a198b8ef` | the two test files `activity/MainActivityFlowCollectionStopTest.kt` and `activity/MainViewModelTest.kt` |
+| L | (named after the commit is made) | `app/build.gradle`, `app/src/main/java/com/zegoggles/smssync/activity/MainViewModel.kt`, `gradle/verification-metadata.xml` |

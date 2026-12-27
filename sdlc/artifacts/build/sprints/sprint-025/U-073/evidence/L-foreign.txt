@@ -1,0 +1,44 @@
+# L: ruling 246 (2), the four conditions for each added component that the forecast does not name. Read from the module files and POMs in the local Gradle cache; no Gradle run
+## files recorded for each added component
+androidx.annotation:annotation-experimental:1.4.0 annotation-experimental-1.4.0.aar annotation-experimental-1.4.0.module
+androidx.collection:collection:1.5.0 collection-1.5.0.module
+androidx.collection:collection-jvm:1.5.0 collection-jvm-1.5.0.jar collection-jvm-1.5.0.module
+androidx.collection:collection-ktx:1.3.0 collection-ktx-1.3.0.module
+androidx.collection:collection-ktx:1.5.0 collection-ktx-1.5.0.jar collection-ktx-1.5.0.module
+androidx.core:core:1.13.1 core-1.13.1.aar core-1.13.1.module
+androidx.core:core-ktx:1.13.1 core-ktx-1.13.1.aar core-ktx-1.13.1.module
+androidx.core:core-viewtree:1.0.0 core-viewtree-1.0.0.aar core-viewtree-1.0.0.module
+androidx.lifecycle:lifecycle-common:2.11.1 lifecycle-common-2.11.1.module
+androidx.lifecycle:lifecycle-common-jvm:2.11.1 lifecycle-common-jvm-2.11.1.jar lifecycle-common-jvm-2.11.1.module
+androidx.lifecycle:lifecycle-livedata:2.11.1 lifecycle-livedata-2.11.1.aar lifecycle-livedata-2.11.1.module
+androidx.lifecycle:lifecycle-livedata-core:2.11.1 lifecycle-livedata-core-2.11.1.aar lifecycle-livedata-core-2.11.1.module
+androidx.lifecycle:lifecycle-livedata-core-ktx:2.11.1 lifecycle-livedata-core-ktx-2.11.1.aar lifecycle-livedata-core-ktx-2.11.1.module
+androidx.lifecycle:lifecycle-runtime:2.11.1 lifecycle-runtime-2.11.1.module
+androidx.lifecycle:lifecycle-runtime-android:2.11.1 lifecycle-runtime-android-2.11.1.module lifecycle-runtime.aar
+androidx.lifecycle:lifecycle-runtime-ktx:2.11.1 lifecycle-runtime-ktx-2.11.1.module
+androidx.lifecycle:lifecycle-runtime-ktx-android:2.11.1 lifecycle-runtime-ktx-android-2.11.1.module lifecycle-runtime-ktx.aar
+androidx.lifecycle:lifecycle-service:2.11.1 lifecycle-service-2.11.1.aar lifecycle-service-2.11.1.module
+androidx.lifecycle:lifecycle-viewmodel:2.11.1 lifecycle-viewmodel-2.11.1.aar lifecycle-viewmodel-2.11.1.module
+androidx.lifecycle:lifecycle-viewmodel-android:2.11.1 lifecycle-viewmodel-android-2.11.1.module lifecycle-viewmodel.aar
+androidx.lifecycle:lifecycle-viewmodel-ktx:2.11.1 lifecycle-viewmodel-ktx-2.11.1.aar lifecycle-viewmodel-ktx-2.11.1.module
+androidx.lifecycle:lifecycle-viewmodel-savedstate:2.11.1 lifecycle-viewmodel-savedstate-2.11.1.module
+androidx.lifecycle:lifecycle-viewmodel-savedstate-android:2.11.1 lifecycle-viewmodel-savedstate-android-2.11.1.module lifecycle-viewmodel-savedstate.aar
+androidx.profileinstaller:profileinstaller:1.4.0 profileinstaller-1.4.0.aar profileinstaller-1.4.0.module
+androidx.savedstate:savedstate:1.4.0 savedstate-1.4.0.module
+androidx.savedstate:savedstate-android:1.4.0 savedstate-android-1.4.0.module savedstate.aar
+androidx.savedstate:savedstate-ktx:1.4.0 savedstate-ktx-1.4.0.aar savedstate-ktx-1.4.0.module
+org.jetbrains.kotlinx:kotlinx-serialization-bom:1.7.3 kotlinx-serialization-bom-1.7.3.pom
+org.jetbrains.kotlinx:kotlinx-serialization-core:1.7.3 kotlinx-serialization-core-1.7.3.module
+org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.7.3 kotlinx-serialization-core-jvm-1.7.3.jar kotlinx-serialization-core-jvm-1.7.3.module
+## components listed before that have got another file
+grown-end
+## the components that are not of the forecast: 1
+androidx.collection:collection-ktx:1.3.0
+  (a) asked for by none of the forecast components and none that they bring -> does not hold in the narrow form of ruling 246 (2)
+      in the whole local cache: androidx.collection:collection-jvm:1.4.2 ['module constraint', 'pom managed'] listed before
+      (a) as widened by ruling 247 (2), the asker may be a component listed before and the request a constraint -> holds
+      metadata files that could not be read: 12
+  (b) recorded: collection-ktx-1.3.0.module -> holds
+  (c) resolved instead: releaseRuntimeClasspath 1.5.0; debugRuntimeClasspath 1.5.0; debugUnitTestRuntimeClasspath 1.5.0 -> holds
+  (d) pub: collection-ktx-1.3.0.module equal -> holds
+ruling-246=good

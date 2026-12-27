@@ -1,0 +1,62 @@
+# state after ruling 247; the writer pass and its lint record came before the edit of MainViewModel.kt
+# ruling 243 (1)
+proof good
+# the change
+--- a/app/build.gradle
++++ b/app/build.gradle
+-    implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.6.2'
+-    implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.6.2'
++    implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.11.1'
++    implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.11.1'
+--- a/app/src/main/java/com/zegoggles/smssync/activity/MainViewModel.kt
++++ b/app/src/main/java/com/zegoggles/smssync/activity/MainViewModel.kt
+-        super.onCleared()
+numstat 0	1	app/src/main/java/com/zegoggles/smssync/activity/MainViewModel.kt
+# blobs
+60cbfbfd4e9916bb842813dc1af299d86bc53dbc
+f18c007060766a064c350575ad40a2164696aa16
+9a665d9127726923bd3bf64c84928ba53e16ae1b
+state 60cbfbfd4e99 bbe105fd1d71 9a665d912772
+# the writer pass (before the edit)
+# failed tasks of the writer pass, and the end of the test and coverage tasks
+> Task :app:assembleDebug
+> Task :app:minifyReleaseWithR8
+> Task :app:assembleRelease
+> Task :app:testDebugUnitTest
+> Task :app:lintDebug FAILED
+> Task :app:jacocoTestCoverageVerification
+# the writer pass
+> Task :app:minifyReleaseWithR8
+BUILD FAILED in 3m 21s
+exit=1
+files=122 tests=1222 failures=0 errors=0 skipped=2
+# AC-10 (a): test files that differ from HEAD
+test-end
+BUG-005: activity.MainViewModelTest tests=10 failed=0 skipped=0
+U-073: activity.MainActivityFlowCollectionStopTest tests=2 failed=0 skipped=0
+# AC-10 (b): the names searched in app/src/main
+app/src/main/java/com/zegoggles/smssync/activity/MainActivity.java:165:        // Uses repeatOnLifecycle(STARTED) via MainActivityFlowHelper.
+app/src/main/java/com/zegoggles/smssync/activity/MainActivityFlowHelper.kt:4:import androidx.lifecycle.lifecycleScope
+app/src/main/java/com/zegoggles/smssync/activity/MainActivityFlowHelper.kt:5:import androidx.lifecycle.repeatOnLifecycle
+app/src/main/java/com/zegoggles/smssync/activity/MainActivityFlowHelper.kt:15: * with a single lifecycleScope.launch { repeatOnLifecycle(STARTED) { ..
+app/src/main/java/com/zegoggles/smssync/activity/MainActivityFlowHelper.kt:22:        activity.lifecycleScope.launch {
+app/src/main/java/com/zegoggles/smssync/activity/MainActivityFlowHelper.kt:23:            activity.repeatOnLifecycle(Lifecycle.State.STARTED) {
+app/src/main/java/com/zegoggles/smssync/activity/MainActivityFlowHelper.kt:35:        activity.lifecycleScope.launch {
+app/src/main/java/com/zegoggles/smssync/activity/MainActivityFlowHelper.kt:36:            activity.repeatOnLifecycle(Lifecycle.State.STARTED) {
+app/src/main/java/com/zegoggles/smssync/activity/MainViewModel.kt:6:import androidx.lifecycle.viewModelScope
+app/src/main/java/com/zegoggles/smssync/activity/MainViewModel.kt:52: * BUG-005 fix is preserved: viewModelScope-launched jobs are cancelled in onClea
+app/src/main/java/com/zegoggles/smssync/activity/MainViewModel.kt:73:     * These are launched in viewModelScope, which is automatically cancelled in 
+app/src/main/java/com/zegoggles/smssync/activity/MainViewModel.kt:198:     * Runs in viewModelScope — cancelled automatically in onCleared() (BUG-00
+app/src/main/java/com/zegoggles/smssync/activity/MainViewModel.kt:201:        backupObserverJob = viewModelScope.launch {
+app/src/main/java/com/zegoggles/smssync/activity/MainViewModel.kt:222:     * Runs in viewModelScope — cancelled automatically in onCleared() (BUG-00
+app/src/main/java/com/zegoggles/smssync/activity/MainViewModel.kt:225:        restoreObserverJob = viewModelScope.launch {
+app/src/main/java/com/zegoggles/smssync/activity/auth/OAuth2WebAuthFlowHelper.kt:5:import androidx.lifecycle.lifecycleScope
+app/src/main/java/com/zegoggles/smssync/activity/auth/OAuth2WebAuthFlowHelper.kt:6:import androidx.lifecycle.repeatOnLifecycle
+app/src/main/java/com/zegoggles/smssync/activity/auth/OAuth2WebAuthFlowHelper.kt:26:        lifecycleOwner.lifecycleScope.launch {
+app/src/main/java/com/zegoggles/smssync/activity/auth/OAuth2WebAuthFlowHelper.kt:27:            lifecycleOwner.repeatOnLifecycle(Lifecycle.State.START
+# lines of code in app/src/main that name onCleared
+app/src/main/java/com/zegoggles/smssync/activity/MainViewModel.kt:365:    override fun onCleared() {
+# the way of androidx.core to 1.13.1, from the tree of the release classpath
+|    |    |    |    |         |    \--- androidx.savedstate:savedstate-android:1.4.0
+|    |    |    |    |         |         +--- androidx.core:core-ktx:1.13.1 (*)
+|    |    |    |    |         |         +--- androidx.core:core-viewtree:1.0.0 (*)

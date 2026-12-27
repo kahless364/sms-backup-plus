@@ -1,0 +1,46 @@
+# L: the new lint finding, where it is and where it comes from. Read from the lint report of the writer pass and the two AARs in the local cache; no Gradle run
+## the finding
+EmptySuperCall Error priority 9 - No need to call `super.onCleared`; the super method is defined to be empty
+explanation: For methods annotated with `@EmptySuper`, overriding methods should not also call the super implementation, either because it is empty, or perhaps it contains code not intended to be run when the method is overridden.
+app/src/main/java/com/zegoggles/smssync/activity/MainViewModel.kt:366
+## the code
+    override fun onCleared() {
+        super.onCleared()
+        backupObserverJob?.cancel()
+        restoreObserverJob?.cancel()
+        backupCancelCollectorJob?.cancel()
+        restoreCancelCollectorJob?.cancel()
+    }
+last commit of this line: 4b966da2
+overrides of onCleared in app/src/main: 1
+## ViewModel.onCleared() in the library (javap)
+lifecycle-viewmodel 2.6.2, AAR e4ff4338999e1c6c9c724719f5d4aa7dd61bf6f545d5256a27a9d375df9f2330
+  protected void onCleared();
+    descriptor: ()V
+    flags: (0x0004) ACC_PROTECTED
+    Code:
+      stack=0, locals=1, args_size=1
+         0: return
+lifecycle-viewmodel-android 2.11.1, AAR 5305020bb0eb1944014407ec16b1c056eba196baa5a4693c05b2267d32e96331
+  protected void onCleared();
+    descriptor: ()V
+    flags: (0x0004) ACC_PROTECTED
+    Code:
+      stack=0, locals=1, args_size=1
+         0: return
+    RuntimeInvisibleAnnotations:
+      0: #56()
+        androidx.annotation.EmptySuper
+## both sums in the verification file of the writer pass
+2
+## the build's own lint setting, and the lint files against HEAD
+67:        warningsAsErrors true
+lint-files-end
+## what CI runs
+50:        run: ./gradlew test lint jacocoTestReport assembleRelease
+57:        run: ./gradlew :app:jacocoTestCoverageVerification
+## lint ids in the report of L; the two checks of the Lifecycle library are not among them
+    1 EmptySuperCall Error
+    1 LintBaseline Hint
+    1 LintBaselineFixed Hint
+0

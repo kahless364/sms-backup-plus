@@ -1,0 +1,52 @@
+## 1. the new files under res/ in the debug APK, against the files of the library core
+core 1.13.1, AAR 2c27de199535675005553066597a4b20fa1eea7c228ab4ef6b32b5fe39ca1f59 in the verification file
+files under res/ (without values): core 1.9.0 32, core 1.13.1 76; new in 1.13.1 45, gone 1
+new in the debug APK 45, gone 0; the same names as the new ones of core: True
+lines [NOT-FORECAST] among them 42, all in core 1.13.1 and not in 1.9.0: True
+   6 res/drawable-anydpi-v21/ic_call_….
+   6 res/drawable-hdpi-v4/ic_call_….
+   6 res/drawable-ldpi-v4/ic_call_….
+   6 res/drawable-mdpi-v4/ic_call_….
+   6 res/drawable-xhdpi-v4/ic_call_….
+   6 res/drawable-xxhdpi-v4/ic_call_….
+   6 res/drawable-xxxhdpi-v4/ic_call_….
+drawable/ic_call_….xml, the forecast names, in the AAR: 0
+release: 438 -> 483, 45 more; the debug APK has 45 more
+## 2. the three new sections of the R8 configuration that the forecast does not name
+jar-rules:lib/META-INF/proguard/androidx-collection-collection-ktx.pro
+   rules 0; text: '# Intentionally empty proguard rules to indicate this library is safe to shrink'
+   file META-INF/proguard/androidx-collection-collection-ktx.pro of androidx.collection:collection-ktx:1.5.0, the same text: True; its sum is in the verification file: True
+lib:core-viewtree/proguard.txt
+   rules 0; text: '# Intentionally empty proguard rules to indicate this library is safe to shrink'
+   file proguard.txt of androidx.core:core-viewtree:1.0.0, the same text: True; its sum is in the verification file: True
+lib:savedstate-ktx/proguard.txt
+   rules 0; text: '# Intentionally empty proguard rules to indicate this library is safe to shrink'
+   file proguard.txt of androidx.savedstate:savedstate-ktx:1.4.0, the same text: True; its sum is in the verification file: True
+## 3. coverage: MainViewModel.kt, line by line, L0 against L
+line 366 in L0 (missed and covered instructions, missed and covered branches): (0, 2, 0, 0)
+L0 without line 366, the later lines moved up by one, is the same as L: True
+lines after the edit: L0 [367, 368, 369, 370, 371] L [366, 367, 368, 369, 370]
+L0 com.zegoggles.smssync.activity rule=com.zegoggles.smssync.activity floor=0.10 450/1037 ratio=0.4339 spare=346 OK
+L com.zegoggles.smssync.activity rule=com.zegoggles.smssync.activity floor=0.10 449/1036 ratio=0.4334 spare=345 OK
+coverage lines of the comparison:
+   TOTAL com/zegoggles/smssync/activity/MainViewModel 108/122 -> 107/121
+   LINE-GONE com/zegoggles/smssync/activity/MainViewModel.kt:371
+   coverage-not-accepted=2
+   cov-diff-exit=1
+## 4. mapping.txt: the original lines of MainViewModel.kt that lie in onCleared, 365 and later
+L0 lines of the section 176 onCleared 5 original lines [366, 367, 368, 369, 370]
+   1:3:void onCleared():366:366
+   4:12:void onCleared():367:367
+   13:19:void onCleared():368:368
+   20:26:void onCleared():369:369
+   27:34:void onCleared():370:370
+L lines of the section 175 onCleared 4 original lines [366, 367, 368, 369]
+   1:9:void onCleared():366:366
+   10:16:void onCleared():367:367
+   17:23:void onCleared():368:368
+   24:31:void onCleared():369:369
+the whole section without short names and without R8 comment lines; L0 with line 366 out and the later lines of onCleared and failureOf up by one, against L: the same
+judged=all causes found
+## 5. the one file under res/ that core 1.13.1 no longer has: res/layout-v16/notification_template_custom_big.xml; what the debug APK holds of that name
+L0: res/layout-v21/notification_template_custom_big.xml
+L: res/layout-v21/notification_template_custom_big.xml

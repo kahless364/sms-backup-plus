@@ -1,0 +1,20 @@
+components before 1018 after 1048
+configuration block unchanged: True
+removed-or-altered entries: 0
+added entries: 51
+added components: 30
+  group androidx.annotation: 1
+  group androidx.collection: 4
+  group androidx.core: 3
+  group androidx.lifecycle: 15
+  group androidx.profileinstaller: 1
+  group androidx.savedstate: 3
+  group org.jetbrains.kotlinx: 3
+vm-proof-exit=0
+also-trust=0
+OTHER androidx.collection:collection-ktx:1.3.0 (a version of a raised library)
+added 30, forecast 29, both 29
+comps-exit=0
+new-components=30 unread-new=0
+components=1048 poms-read=766 poms-not-in-cache=282 missing=0
+cold-meta-exit=0

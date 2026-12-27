@@ -119,8 +119,8 @@ dependencies {
     implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0'
     // U-020: lifecycle-runtime-ktx for lifecycleScope + repeatOnLifecycle in Flow helpers.
     // lifecycle-viewmodel-ktx for ViewModel + ViewModelProvider in MainViewModel.
-    implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.6.2'
-    implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.6.2'
+    implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.11.1'
+    implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.11.1'
 
     // U-020: implementation 'com.squareup:otto:1.3.8' removed (AC-1).
     // Otto bus is entirely unreachable at compile time after this story.
