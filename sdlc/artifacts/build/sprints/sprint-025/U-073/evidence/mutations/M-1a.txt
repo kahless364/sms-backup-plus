@@ -1,0 +1,6 @@
+BUILD FAILED in 50s
+exit=1
+as-expected BackupWorkerLoopCancellationTest#backupCursors_cancelledAfterSecondAppend_stopsAtNextPass com.google.common.truth.Platform$ComparisonFailureWithFacts: expected: 2 but was : 3 expected: 2 but was : 3 at com.zegoggles.smssync.service.BackupWorkerLoopCancellationTest$backupCursors_cancelledAfterSecondAppend_stopsAtNextPass$1.invokeSuspend(BackupWorker
+SET BackupWorkerCancelledRunTest=7/7 BackupWorkerLoopCancellationTest=1/2 CancelBeforeUploadTest=1/1 RestoreWorkerCheckpointTest=20/20 RestoreWorkerIntegrationTest=19/19 RestoreWorkerRetryCapTest=8/8
+RESULT M-1a cases=57 failed=1 skipped=0 matches
+judge-exit=0

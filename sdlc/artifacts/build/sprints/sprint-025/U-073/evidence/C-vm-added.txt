@@ -1,0 +1,6 @@
+org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0
+org.jetbrains.kotlinx:kotlinx-coroutines-bom:1.11.0
+org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0
+org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.11.0
+org.jetbrains.kotlinx:kotlinx-coroutines-test:1.11.0
+org.jetbrains.kotlinx:kotlinx-coroutines-test-jvm:1.11.0

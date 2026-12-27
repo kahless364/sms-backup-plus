@@ -3,7 +3,7 @@ artifact_type: implementation-log
 story_id: "U-073"
 verdict: ""                        # empty until session 3 has ended: the build is not complete
 agent: "Developer"
-timestamp: "2026-12-27T02:09:55Z"
+timestamp: "2026-12-27T02:26:18Z"
 files_changed: 3
 files_created: 0
 tests_added: 0
@@ -15,9 +15,9 @@ tests_passing: 1218
 ## Hand-Over (kept current; read this first)
 
 <!-- HANDOVER -->
-- **Session 1 of 3 is complete:** I0, R, A and P. P is committed together with this line.
-- **Next: session 2 (C, L0, L).** It opens with `resume73 P` (plan, section 7). The raw logs, `jacoco.xml`, `mapping.txt` and
-  the resource tables of I0 and P lie in the work folder and are needed there.
+- **Session 1 of 3 is complete:** I0, R, A and P. **Session 2 (C, L0, L) is under way;** it opened with `resume73 P`, every line
+  as expected.
+- **C is complete** and is committed together with this line. **Next: L0** (plan, section 7: `u tests`, `u edit L0`, `wm L0 C`, …).
 - **For C, L and W, ruling 246 (2):** a component marked `(FOREIGN)` or `OTHER` is no stop if its four conditions are shown in an
   evidence file like `E/P-foreign.txt`; `commit73` does not look at the mark.
 <!-- /HANDOVER -->
@@ -228,6 +228,55 @@ for each of them, shown before the commit (`E/P-foreign.txt`, `ruling-246=good`)
 it brings; (b) one metadata file each, no jar and no AAR; (c) the three classpaths of P's gates hold `core` and `core-ktx` 1.9.0
 and `savedstate-ktx` 1.2.1 in their place; (d) `equal` in `pub`.
 
+## C — coroutines 1.7.3 to 1.11.0 (runs 14 to 22; AC-8)
+
+**The edit** (`u edit C`): three lines of `app/build.gradle` (`core`, `android`, `test`), blob `4b59370f…`, as the plan states
+(`E/C-beside.txt`).
+
+| Step | Result | Evidence |
+|---|---|---|
+| Writer pass | `BUILD SUCCESSFUL in 3m 15s`, `exit=0`, no failed task. It held the unit tests, R8 and lint as well | `E/C-beside.txt`, `E/C-lint.txt` |
+| Proof | configuration block unchanged, 0 entries removed or altered, 9 added; `vm-proof-exit=0`, `also-trust=0`. Ruling 243 (1): `proof good` | `E/C-vm-proof.txt`, `E/C-beside.txt` |
+| Components | 1012 to 1018. Added 6, forecast 6, both 6; no `OTHER`, no `(FOREIGN)`; `missing=0`, `unread-new=0` | `E/C-vm-proof.txt`, `E/C-vm-added.txt` |
+| Lint | no new issue, 51 filtered, as at I0 | `E/C-lint.txt` |
+| Published checksums | `PUBLISHED files=9 equal=9 DIFFERENT=0 not-published=0 no-cached-file=0 not-asked=0`, last line `COMPLETE` | `E/C-published.txt` |
+| `wm`, the enforced debug build | `exit=0`; 10 warnings, 9 kinds, 8 assignments; nothing new | `E/C-gradle-warnings.txt` |
+| Gates | `BUILD SUCCESSFUL in 2m 46s`, `exit=0`; `files=121 tests=1220 failures=0 errors=0 skipped=2`; `ac23-exit=0`; 18 floors hold | `E/C-gates.txt`, `E/C-cases.txt`, `E/C-coverage.txt` |
+| Compilers' warnings | 33 (2, 29, 2), none for `coroutineContext`; `ctx-exit=0`, `kwarn-exit=0`; none new | `E/C-warnings.txt` |
+
+**Files: nine, where the plan's estimate said 14.** As at A, the writer recorded what a build asks for: the module files, the BOM's
+POM and three jars.
+
+**The three records against P** (`E/C-compare.txt`): `VERDICT as-forecast=38 not-forecast=0 stop=0 broken=0 parts=12/12`;
+against I0 `broken=0 parts=12/12`. No line had to be judged by 3.7.
+
+- **Manifests:** no difference, 119 elements. The invariants stand (`E/C-apk.txt`).
+- **Classpaths (3.1):** `core`, `core-jvm`, `android` and `bom` 1.7.3 to 1.11.0, with `test` and `test-jvm` on the unit-test one.
+  `kotlin-stdlib-common` is gone; `kotlin-stdlib-jdk7` and `-jdk8` go from 1.8.20 to 1.8.0. 89, 89 and 139 coordinates.
+- **APK entries:** none new, none gone. In the release two service files have other short names, which R8 gives (3.4).
+- **R8 (3.5):** the section `coroutines.pro` has the six forecast lines more, and three comment lines differ. 135 names kept, none
+  of the app's names lost. 414 classes have another short name, which is chance and only counted.
+- **Coverage:** no difference.
+
+### The stop rule (F-1; AC-8 (c) and (d))
+
+**The cancellation tests pass unmodified:** no file under `app/src` differs (`E/C-beside.txt`); each class of the list has its line
+in `E/C-cases.txt`, `HungConnectionTest` (10) and `BackupsWaitTest` (30) among them. **No Kotlin warning names `coroutineContext` in
+a worker** (`E/C-warnings.txt`). That the check can see one: on the logs of the three faults that ask the old way it finds one
+each, "use withContext(...) inside doWork() instead" (`E/C-beside.txt`).
+
+**The six mutations of U-067,** each one run of 57 tests, judged against the plan's 4.2 with the message (`E/mutations/M-….txt`; begin
+and restore in `E/mutation-log.md`):
+
+| Id | Failed, and at what | Result |
+|---|---|---|
+| M-1a, M-1b | `BackupWorkerLoopCancellationTest` … `cancelledAfterSecondAppend_stopsAtNextPass`: expected 2, was 3 | `cases=57 failed=1 skipped=0 matches`, both |
+| M-2a, M-2b | `RestoreWorkerIntegrationTest` … `cancelledDuringSecondImport_stopsAtNextPass`: expected 2, was 4; … `_endsCancelledWithoutErrorLine`: null in place of a `CancellationException`; `RestoreWorkerRetryCapTest.cancelledRun_atAttempt4_endsCancelled`: `success` in place of `cancelled` | `cases=57 failed=3 skipped=0 matches`, both |
+| M-3a, M-3b | `RestoreWorkerCheckpointTest` … `cancelledAfterThirdInsert_stopsAtNextPass`: expected 3, was 5; … `cancelledBeforeFirstPass_insertsNothing`: expected 0, was 5; … `cancelledAfterThirdInsert_endsCancelledWithoutErrorLine`: null in place of a `CancellationException` | `cases=57 failed=3 skipped=0 matches`, both |
+
+Every fault was taken out in the same call (`restored … ok`, `git diff -- app/src/main has 0 lines`). As the plan says of M-1: it
+proves the first check in the loop and says nothing of the second. No repeat, no row fired.
+
 ## Records Made Once
 
 ### AC-2: the versions re-resolved on 2026-12-26 (plan, section 1)
@@ -281,7 +330,7 @@ None so far. SC-1's edit of `MainViewModelTest.kt` belongs to L0 (session 2).
 
 ### Capabilities Inventory
 
-This story replaces no code of the app: at R, A and P only version lines of two build files change. What must survive is
+This story replaces no code of the app: at R, A, P and C only version lines of two build files change. What must survive is
 the story's section "Existing Behavior to Preserve", shown at each increment by the whole suite, the manifest invariants
 and the R8 comparison.
 
@@ -298,6 +347,15 @@ exported `BACKUP` receiver) is the `bbr` figure in each `apk.txt`; the scheduler
 
 None by this story at R, A and P: it adds no behaviour. That the app behaves as before is claimed only as far as the tests,
 the build and the comparisons named here show it.
+
+- **Claim:** on coroutines 1.11.0 a cancelled backup or restore still stops at the next pass of its loop.
+- **Class:** crash/interrupt resilience
+- **Probe design:** the existing tests of story U-067 cancel the run's job from inside the second append, import or third insert,
+  the moment at which a real cancel arrives, and count what the run still does. The six mutations take the check away or make it
+  ask the old way, and the tests have to fail. Not covered: Android's own stop, which is the device step.
+- **Probe command + raw output:** `gates C`: `BackupWorkerLoopCancellationTest tests=2 failed=0`, `RestoreWorkerIntegrationTest
+  tests=19 failed=0`, `RestoreWorkerCheckpointTest tests=20 failed=0` (`E/C-cases.txt`); `inj M-1a` to `inj M-3b`: `RESULT …
+  matches` six times (`E/mutations/`).
 
 ## What Is Not Shown
 
@@ -322,4 +380,5 @@ the build and the comparisons named here show it.
 |---|---|---|
 | R | `c1e9ec6a630a2ffa21a0aa81226599955b2e6133` | `app/build.gradle`, `gradle/verification-metadata.xml` |
 | A | `b49d5f6744dfd5c628b3533007938f335d4109fc` | `app/build.gradle`, `k9mail-vendored/build.gradle`, `gradle/verification-metadata.xml` |
-| P | (named after the commit is made) | `app/build.gradle`, `gradle/verification-metadata.xml` |
+| P | `3dbf0fdb70d43a351beafd9c2e4189ea4bd70069` | `app/build.gradle`, `gradle/verification-metadata.xml` |
+| C | (named after the commit is made) | `app/build.gradle`, `gradle/verification-metadata.xml` |

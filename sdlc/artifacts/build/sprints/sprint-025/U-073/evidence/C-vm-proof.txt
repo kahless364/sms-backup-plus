@@ -1,0 +1,13 @@
+components before 1012 after 1018
+configuration block unchanged: True
+removed-or-altered entries: 0
+added entries: 9
+added components: 6
+  group org.jetbrains.kotlinx: 6
+vm-proof-exit=0
+also-trust=0
+added 6, forecast 6, both 6
+comps-exit=0
+new-components=6 unread-new=0
+components=1018 poms-read=736 poms-not-in-cache=282 missing=0
+cold-meta-exit=0

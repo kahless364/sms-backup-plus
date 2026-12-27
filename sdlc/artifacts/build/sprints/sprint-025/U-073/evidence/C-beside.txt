@@ -1,0 +1,54 @@
+# ruling 243 (1)
+proof good
+# the change
+--- a/app/build.gradle
++++ b/app/build.gradle
+-    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.3'
+-    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3'
++    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0'
++    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0'
+-    testImplementation 'org.jetbrains.kotlinx:kotlinx-coroutines-test:1.7.3'
++    testImplementation 'org.jetbrains.kotlinx:kotlinx-coroutines-test:1.11.0'
+# failed tasks of the writer pass
+0
+# the writer pass
+> Task :app:minifyReleaseWithR8
+BUILD SUCCESSFUL in 3m 15s
+exit=0
+files=121 tests=1220 failures=0 errors=0 skipped=2
+# blobs
+state 4b59370fa205 bbe105fd1d71 1b636ff68ebe
+4b59370fa205dd57bb9a65397f8e8dd0c4059ac5
+1b636ff68ebeb09841834f14f770adfd005e3ccf
+# AC-8 (c): files under app/src that differ from HEAD
+app-src-end
+# the check of the Kotlin warnings on the logs of the three faults that ask the old way: it sees them
+M-1a
+kotlin-warnings=1 coroutineContext-in-the-workers=1
+STOP a Kotlin warning names coroutineContext in a worker
+ctx-exit=1
+M-2a
+kotlin-warnings=1 coroutineContext-in-the-workers=1
+STOP a Kotlin warning names coroutineContext in a worker
+ctx-exit=1
+M-3a
+kotlin-warnings=1 coroutineContext-in-the-workers=1
+STOP a Kotlin warning names coroutineContext in a worker
+ctx-exit=1
+# the kinds of the compiler's warnings that name coroutineContext in these logs
+w: app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt:433:17 'val coroutineContext: CoroutineDispatcher' is deprecated. use withContext(...) inside doWork() instead.
+w: app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt:305:21 'val coroutineContext: CoroutineDispatcher' is deprecated. use withContext(...) inside doWork() instead.
+w: app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt:394:21 'val coroutineContext: CoroutineDispatcher' is deprecated. use withContext(...) inside doWork() instead.
+# the mutations
+SET BackupWorkerCancelledRunTest=7/7 BackupWorkerLoopCancellationTest=1/2 CancelBeforeUploadTest=1/1 RestoreWorkerCheckpointTest=20/20 RestoreWorkerIntegrationTest=19/19 RestoreWorkerRetryCapTest=8/8
+RESULT M-1a cases=57 failed=1 skipped=0 matches
+SET BackupWorkerCancelledRunTest=7/7 BackupWorkerLoopCancellationTest=1/2 CancelBeforeUploadTest=1/1 RestoreWorkerCheckpointTest=20/20 RestoreWorkerIntegrationTest=19/19 RestoreWorkerRetryCapTest=8/8
+RESULT M-1b cases=57 failed=1 skipped=0 matches
+SET BackupWorkerCancelledRunTest=7/7 BackupWorkerLoopCancellationTest=2/2 CancelBeforeUploadTest=1/1 RestoreWorkerCheckpointTest=20/20 RestoreWorkerIntegrationTest=17/19 RestoreWorkerRetryCapTest=7/8
+RESULT M-2a cases=57 failed=3 skipped=0 matches
+SET BackupWorkerCancelledRunTest=7/7 BackupWorkerLoopCancellationTest=2/2 CancelBeforeUploadTest=1/1 RestoreWorkerCheckpointTest=20/20 RestoreWorkerIntegrationTest=17/19 RestoreWorkerRetryCapTest=7/8
+RESULT M-2b cases=57 failed=3 skipped=0 matches
+SET BackupWorkerCancelledRunTest=7/7 BackupWorkerLoopCancellationTest=2/2 CancelBeforeUploadTest=1/1 RestoreWorkerCheckpointTest=17/20 RestoreWorkerIntegrationTest=19/19 RestoreWorkerRetryCapTest=8/8
+RESULT M-3a cases=57 failed=3 skipped=0 matches
+SET BackupWorkerCancelledRunTest=7/7 BackupWorkerLoopCancellationTest=2/2 CancelBeforeUploadTest=1/1 RestoreWorkerCheckpointTest=17/20 RestoreWorkerIntegrationTest=19/19 RestoreWorkerRetryCapTest=8/8
+RESULT M-3b cases=57 failed=3 skipped=0 matches

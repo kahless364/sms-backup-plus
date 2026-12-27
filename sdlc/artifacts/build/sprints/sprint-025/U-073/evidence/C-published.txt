@@ -1,0 +1,10 @@
+org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0	kotlinx-coroutines-android-1.11.0.jar	c2cb206d27017c7d1bf5ff179787397543d13748dbabb0d7237e1585e0b29044	central	sha256	equal
+org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0	kotlinx-coroutines-android-1.11.0.module	7b7d1dddf188817deaad738e92e11faa5abdf937c87120cdf036102566ad4be3	central	sha256	equal
+org.jetbrains.kotlinx:kotlinx-coroutines-bom:1.11.0	kotlinx-coroutines-bom-1.11.0.pom	f65860bce58a2bfadf05fdc516d38333421f0e387fef87e24449c0394c80d254	central	sha256	equal
+org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0	kotlinx-coroutines-core-1.11.0.module	1e19785d34728b7525d7a77ff32ead4547d51cc7a45d4ac44d4de608169b0c0d	central	sha256	equal
+org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.11.0	kotlinx-coroutines-core-jvm-1.11.0.jar	d1d75aa01dffbb4d1c520e67e4c4e7f5f6174718e7cb4632412503f2f0e604fa	central	sha256	equal
+org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.11.0	kotlinx-coroutines-core-jvm-1.11.0.module	5b255653ad6b1f21e0c46108605f129e3aa56ed9414849cc9f5b436441517528	central	sha256	equal
+org.jetbrains.kotlinx:kotlinx-coroutines-test:1.11.0	kotlinx-coroutines-test-1.11.0.module	ba1e78c5397aa934a74b9e799d290e6b769f604daadb30640f91ae6fcaf81d6d	central	sha256	equal
+org.jetbrains.kotlinx:kotlinx-coroutines-test-jvm:1.11.0	kotlinx-coroutines-test-jvm-1.11.0.jar	d4f7ee71da708af4719dceb6d3200c8f9dc5146ea1a812cb628ed53c64196f96	central	sha256	equal
+org.jetbrains.kotlinx:kotlinx-coroutines-test-jvm:1.11.0	kotlinx-coroutines-test-jvm-1.11.0.module	83553592a446adf922dc66afb7565a3b00c52958708c210c284e7761d31d0f86	central	sha256	equal
+COMPLETE	vm=1b636ff68ebeb09841834f14f770adfd005e3ccf	files=9
