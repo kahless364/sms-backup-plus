@@ -4138,3 +4138,29 @@ Recorder: Orchestrator.
 Rulings in this record: 244, 245, 246, 247, 248, 249.
 
 Recorder: Orchestrator.
+
+---
+
+### Record 109 — 2026-12-27 (story U-073 closed; CR-027's close-out; sprint 025 complete; rulings 250 to 252)
+
+**Story U-073 is built, reviewed, checked and closed** (`c1e9ec6a` to `eb9c3eda`): core-role 1.1.0, annotation 1.11.0, preference 1.2.1, coroutines 1.11.0, Lifecycle 2.11.1, WorkManager 2.12.0. One line of production code changed. 1225 tests, 0 failures, 2 skipped; code review, security review and QA: PASS.
+
+**The check on a device** (virtual device, Android 16): the new build was installed over the old one while a backup was waiting, and the backup ran; manual, triggered and regular backups, cancel, replace, a stop by the system and a restart behaved as the contract says. No message was lost or doubled.
+
+**Ruling 250 (orchestrator), on the device check:** the restore passes for this story, because its failure at the end is BUG-018 and the end of the process at the role's hand-back is BUG-040, both older; what was not opened or not read is named; BUG-062 is raised.
+
+**Ruling 251 (orchestrator), on the contract:** limit (1) of the notification after a day of failures names the cases that WorkManager 2.12.0 adds, in which nothing is counted.
+
+**Ruling 252 (orchestrator), on QA:** ruling 250 (1) holds for IC-6 and REQ-MODERNIZATION-016, AC-13, too; the open points are BUG-039, item 14; the cut lines of the device extracts are complete now.
+
+**BUG-062 (new, low severity, medium priority):** after the app is swiped away, WorkManager takes this for a forced stop, and the next new message can fail to start its backup; the regular backup sends it. Older than this story. Beside it, a ready trigger waited more than 50 minutes on an idle virtual device; the cause is not known.
+
+**CR-027 is closed out** (28 edits in three documents).
+
+**Sprint 025 is complete:** its 20 items are done.
+
+**For the product owner, open and not blocking:** BUG-062, a cure in the code (recommended) or a text only; a small build-upkeep story (BUG-039, item 14); one start of the shrunk release build before it goes on the phone; whether `Pixel_4_2` (Android 11) may be started once for the TLS check (BUG-039, item 8); and what Records 101, 103 and 106 name.
+
+Rulings in this record: 250, 251, 252.
+
+Recorder: Orchestrator.

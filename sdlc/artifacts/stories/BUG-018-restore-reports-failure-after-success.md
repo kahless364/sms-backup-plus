@@ -185,3 +185,7 @@ Advisory only — refined during story planning.
 <!-- Summarized from workspace artifacts -->
 
 ## Notes
+
+### Addendum of 2026-12-27 (from the close of story U-073)
+
+**Seen again on Android 16 with the new libraries** (virtual device, WorkManager 2.12.0): the deleted message came back once, then the run ended as a failure with "Unknown URL" for `content://sms/conversations/-1`. So the fault does not come from the old libraries and is not cured by the new ones. **REQ-MODERNIZATION-016, AC-13** (a restore that completes on the upgraded build) is not reached in its own words until this bug is cured; the story passed by its rulings 250 (1) and 252 (1). Evidence: `sdlc/artifacts/build/sprints/sprint-025/U-073/evidence/IC3-to-IC6-emulator.txt`, step 7.

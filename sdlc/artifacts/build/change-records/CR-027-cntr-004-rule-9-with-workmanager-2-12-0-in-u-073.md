@@ -1235,3 +1235,18 @@ On fresh copies of the three documents from `eb9c3eda`, once with CRLF and once 
 2. **Taken from the gates and not repeated:** the bytes with 2.12.0; `androidx.core` 1.13.1; the emptied database; the notes of 2.10.0-alpha03; everything about 2.9.1's class files. For the surrogate pairs with 2.9.1 CV found 698 bytes where the contract has 696, from the earlier probe; the figure stays as run.
 3. **BUG-062** was taken from its record; that WorkManager reads such an exit as a forced stop was read here in 2.12.0 (`ForceStopRunnable.java:222-256`).
 4. **Not read or searched again:** requirements and code. The contract was searched for "nobody", "not observed" and the stops by the system; that search found E-5.
+
+## Close-out (2026-12-27, at the close of story U-073)
+
+Story U-073 is built (WorkManager 2.12.0: `eb9c3eda`), reviewed, checked on a device and validated (QA: PASS). The orchestrator then:
+
+1. Accepted the addition as written, with E-5 (on no list, but IC-7 (c) observed what that clause called run by nobody) and with the narrower words of E-7 on the blocked network, which are right against ruling 251's.
+2. Closed the story first, so that E-1's "it is done" is true; took the addition's script out of this record and ran it from a folder outside the repository: `check`, `apply` and `applied` each end in `bad 0`; 28 edits in three documents.
+3. Compared the blobs (LF form) with the addition's table: `2a1267f6…` for CNTR-MODERNIZATION-004, `f8199e6f…` for DES-MODERNIZATION-014, `4b7c0951…` for DES-MODERNIZATION-005. No note of open code is left.
+
+No sentence of the addition rests on the regular backup after the restart (IC-8), which was still running when it was written; it has passed since.
+
+- **Root Cause Category:** A library's behaviour that changed with its version, stated in the approved contract before the version was committed and corrected against the device check at the close
+- **Prevention Recommendation:** When a library is raised, the contract's sentences that name its old version are listed in the story's plan, each with what would make it untrue. Here the plan's gates found the one that was untrue (Android's time limit for a foreground service) before the build.
+- **Closed By:** Orchestrator (first part on 2026-12-26, before WorkManager's commit; close-out on 2026-12-27)
+- **Date Closed:** 2026-12-27

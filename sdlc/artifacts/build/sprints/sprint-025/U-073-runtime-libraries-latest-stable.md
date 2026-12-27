@@ -1,6 +1,6 @@
 ---
 type: story
-status: in-progress
+status: done
 sprint: '025'
 artifact_type: user-story
 priority: medium
@@ -106,8 +106,9 @@ pipeline: ''
 domain: modernization
 requirement_source: authored
 alignment_audit: passed
-updated_at: '2026-12-27T07:03:16.545Z'
-current_build_phase: validation
+updated_at: '2026-12-27T07:08:56.268Z'
+resolution: done
+updated_date: 2026-12-27
 ---
 
 # U-073: Raise the Runtime Libraries to Latest Stable, One Family at a Time
@@ -537,8 +538,20 @@ Alignment audit: iteration 1 FAIL (four points where the criteria had not taken 
 
 **Ruling 251 (orchestrator), on the close of CR-027:** besides Part 2's list, limit (1) of the notification bullet in CNTR-MODERNIZATION-004 names two cases that are not reported: a run that WorkManager 2.12.0 stops because the network is blocked (security S-1), and a worker that cannot be created (S-2). X-6 of CR-018 is applied with the wording of ruling 250 (2). The contract's rule on the content trigger points to BUG-062 where it would otherwise promise that every new message starts a backup.
 
+**Orchestrator, closing note, 2026-12-27: ruling 252.** The story is built (seven local commits, `c1e9ec6a` to `eb9c3eda`), reviewed (code and security: PASS, four Low findings each), checked on the virtual device with Android 16, and validated (QA: PASS; 32 criteria, 21 met as written, 11 with a limit that a ruling covers; 1225 tests, 0 failures, 2 skipped). CR-027's close-out is applied (28 edits in three documents; no note of open code is left).
+
+**Ruling 252 (orchestrator), on QA's findings and for the close:** (1) **I-2: ruling 250 (1) holds for IC-6 and for REQ-MODERNIZATION-016, AC-13, too.** The exception at the end of the restore is BUG-018 and older than this story, so the story passes; AC-13 in its own words (a restore that completes) is not reached on Android 16 until BUG-018 is cured, and BUG-018 now says so. That the exception comes from the same line as before is concluded, not read: neither record has a stack trace. (2) **I-1 and I-3 go to BUG-039, item 14,** with the reviews' L-1 to L-3, S-3, S-4 and O-2 and the four points of ruling 245 (2). (3) **I-4 is cured:** the extracts in `evidence/IC3-to-IC6-emulator.txt`, `IC7-emulator.txt` and `IC8-emulator.txt` had cut WorkManager's result lines behind the class name; they were made again from the same logs, only those lines changed, and the three lines of IC-7 now end with "was cancelled". (4) IC-5 is met: the old build is identified by its SHA-256 instead of its last update time. (5) **The scope at the end,** run by the orchestrator: `git diff --name-only 504ea552 eb9c3eda` lists, outside `sdlc`, the two build files, `gradle/verification-metadata.xml`, a comment in `AndroidManifest.xml`, one removed line in `MainViewModel.kt` (ruling 247) and three test files; 1225 `@Test` annotations, 1220 at the start. (6) **Seen or run by nobody, so that the PASS is not read for more:** a run that Android stops because it blocks the network, a worker that cannot be created, Android's six-hour limit, a phone with two cores, the call-log screen and the password dialog on the new preference library, a rollback on a device, the shrunk release build started once, and a check of the new versions against a live list of known vulnerabilities.
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
+
+- **Plan gates** (`U-073/plan-review.md`, `contract-verification.md`, `expert-depth-check.md`): three FAILs at the first round, none on the approach; PASS at the third (rulings 241 to 243). The depth check ran the whole suite on the new classes outside Gradle and opened a database of WorkManager 2.9.1 with 2.12.0.
+- **Build** (`U-073/implementation-log.md`): seven commits in three sessions; four stops, each ruled on (rulings 244 to 247); every added checksum compared with the published one; 1225 tests, 0 failures, 2 skipped; 18 coverage floors; lint green.
+- **Code review** (`U-073/review-code.md`): PASS, no blocker. L-1 to L-3 (what the tests on the view model and on the recorded states do not check) and O-2: BUG-039, item 14. L-4 (the log's row for W): filled in.
+- **Security review** (`U-073/review-security.md`): PASS, nothing above Low. S-1 and S-2 (two kinds of automatic backup that end without being counted): the contract's limit (1), by CR-027. S-3 (two cores): Rule 9, limit (11). S-4 (the shrunk build never started): BUG-039, item 14, and the owner's list.
+- **Device** (`U-073/evidence/IC3-to-IC6-emulator.txt`, `IC7-emulator.txt`, `IC8-emulator.txt`): the update over a waiting backup, manual, triggered and regular backups, the restore, cancel, replace, a stop by the system and a restart. No message lost or doubled. Known faults seen again: BUG-018, BUG-040. New: BUG-062.
+- **QA** (`U-073/qa-results.md`): PASS; own gates, six own faults, own check of versions and of all 119 added files. Findings I-1 to I-4: ruling 252.
+- **Change record:** CR-027 (three rounds before WorkManager's commit; the addition at the close).
 
 ## Notes
 

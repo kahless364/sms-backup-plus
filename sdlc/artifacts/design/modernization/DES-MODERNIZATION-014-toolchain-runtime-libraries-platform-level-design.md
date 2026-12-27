@@ -38,6 +38,7 @@ change_records:
   - CR-020
   - CR-022
   - CR-023
+  - CR-027
 type: ''
 id: DES-MODERNIZATION-014
 title: 'Toolchain, Runtime Libraries and Platform Level 37: One Sequenced Upgrade Plan (REQ-MODERNIZATION-015, -016, -017)'
@@ -83,6 +84,12 @@ updated_at: '2026-11-21T08:45:43.427Z'
 > CNTR-MODERNIZATION-007 at v4 (the operation `close()` and its Rule 7). Where story S4 relies on
 > CNTR-MODERNIZATION-004, the version that is current when S4 starts is meant: the work items before it in
 > the sprint are expected to change that contract again.
+
+> Note added 2026-12-27 by CR-027, at the close of story U-073, which is S4 (no decision of this design
+> changes). CNTR-MODERNIZATION-004 is at v9. A16 and A20 are answered: going back from WorkManager 2.12.0
+> needs no app-data clear and no password. Dated notes stand at A12, A16, A20, in the second table of D1,
+> at three places of D10, in D19, at risk 4 and at PO-3. The validation and audit tables are history and
+> are not edited.
 
 ## Overview
 
@@ -276,15 +283,15 @@ an explicit first step of a story with a stop rule. That step is named in the la
 | A9 | `Pixel_10_Pro` is the emulator never to touch | verified | Standing instruction of the product owner, recorded in the decision appendix, Record 14, row 2; consistent with U-060 Step 10 and `U-060/evidence/qa/qa-ac5-device.txt:2` |
 | A10 | Platform certificate transparency applies to the default factory's trust path | assumed | Code: `TrustManagerFactory.java:76`, `:106-107` uses the platform trust manager with the two-argument check. Whether CT runs on that call is not documented in the research. The disposition does not depend on it (D15) |
 | A11 | ECH is not used on the app's raw `SSLSocket`s | assumed | Research §4.5: "when the networking library supports it". Observed by the REQ-017 AC-9 handshake at 37 (D15) |
-| A12 | No REQ-016 library forces compileSdk above 35 | verified (research) | Research §2.3: "The directly declared latest-stable set above does not force androidx.core:core above 1.12.0". Moot anyway: S3 (compileSdk 37) precedes S4 |
+| A12 | No REQ-016 library forces compileSdk above 35 | verified (research) | Research §2.3: "The directly declared latest-stable set above does not force androidx.core:core above 1.12.0". Moot anyway: S3 (compileSdk 37) precedes S4. Note 2026-12-27 (CR-027): the app resolves 1.13.1 (D1, second table). The statement holds: no AAR of the release runtime classpath states more than 35 (read in their metadata) |
 | A13 | AGP 9.5.2 accepts the `compileSdkVersion` / `minSdkVersion` / `targetSdkVersion` DSL names | needs_check | S2-I3 build. If forced to `compileSdk` and the like, the change is recorded and the AC-2 / AC-5 greps are adapted (D12) |
 | A14 | Robolectric 4.18.1 still offers `@LooperMode(LEGACY)` and `@ConscryptMode(OFF)`, used by `DefaultTrustedSocketFactoryJdkProviderTest.java:130-131` | needs_check | S2-I7. The class's three guards fail by name if isolation breaks (U-063 deviation 14) |
 | A15 | Robolectric 4.18.1 runs at SDK 24 and 29 on JDK 25 without `--add-opens` | needs_check | S2-I7 procedure (D7) |
-| A16 | Whether WorkManager 2.9.1 can open a database that 2.12.0 has migrated | unknown | Not verified, by the audit either. S4 planning reads WorkManager's database migration and downgrade settings before PO-3's cost is stated. Until then rollback is described as possibly needing an app-data clear (D19) |
+| A16 | Whether WorkManager 2.9.1 can open a database that 2.12.0 has migrated | unknown; answered by S4 | Not verified, by the audit either. S4 planning reads WorkManager's database migration and downgrade settings before PO-3's cost is stated. Until then rollback is described as possibly needing an app-data clear (D19). **Note 2026-12-27 (CR-027): yes, by emptying it.** The database has version 20 in 2.9.1 and 24 in 2.12.0; 2.9.1 is built to drop and remake its tables at a downgrade (read in its class files). Run outside the build by the depth check of story U-073, without a crash; not run on a device |
 | A17 | The research's "Gradle 9.7.0 + AGP 9.3.1 + KGP 2.4.21 sits inside every published range" holds | contradicted | The Gradle 9.7.x page, as read for U-060, lists Kotlin "through 2.4.20-Beta1" (`U-060/implementation-log.md` §1d). That log does not show the page's own fetch date; the planner's sources were fetched 2026-11-11. Corrected in D3 |
 | A18 | The CI runner image `ubuntu-22.04` is still offered | needs_check | S2-I13 re-reads GitHub's runner-image list. If retired, the change is recorded |
 | A19 | No dependency coordinate is a `-SNAPSHOT` | verified | `grep SNAPSHOT` over the four build files: no match |
-| A20 | WorkManager's `setProgress` is a suspension point at which a cancelled worker stops | not verifiable here | The library source is not in this repository. The loops call it on every pass (`BackupWorker.kt:361`, `RestoreWorker.kt:321`, `:406`). F-1's bound rests on it (D10; BUG-022) |
+| A20 | WorkManager's `setProgress` is a suspension point at which a cancelled worker stops | not verifiable here; read by S4 | The library source is not in this repository. The loops call it on every pass (`BackupWorker.kt:361`, `RestoreWorker.kt:321`, `:406`). F-1's bound rests on it (D10; BUG-022). **Note 2026-12-27 (CR-027):** read in the source of 2.12.0: it awaits a future, and that wait can be cancelled; if the progress is already stored, it returns at once without a check. Nothing rests on it since BUG-022: the loops ask the job itself, and the six faults that take that check away or make it ask the old way are caught on 2.12.0 (story U-073) |
 | A21 | `androidx.test:monitor` (pulled by Robolectric 4.18.1 at 1.8.0) has a `minCompileSdk` no higher than 35 | not verified | If it is higher, S3 moves to just after S2-I3 (D2, N-6 rule) |
 | A22 | The rule IDs of the 39 pre-existing lint errors | not verified | U-060 recorded only counts and the first finding (`ContactAccessorTest`, `CheckResult`). S1-I0 records the rule IDs |
 
@@ -433,7 +440,7 @@ On the classpath but not named in any requirement table, and **not overridden**:
 | Library | Version | How it arrives | Why not overridden |
 |---|---|---|---|
 | `com.google.crypto.tink:tink-android` | 1.8.0 (newest 1.24.0) | `security-crypto` | Forcing Tink under a deprecated wrapper changes the cipher library beneath stored credentials, outside the design that owns them (D11) |
-| `androidx.core:core` | 1.12.0 | WorkManager 2.12.0 (research §2.3) | Not declared; 1.19.1 would need compileSdk 37 and AGP 9.1.0. Part B decides when Thunderbird brings it |
+| `androidx.core:core` | 1.12.0. Note 2026-12-27 (CR-027): resolved is 1.13.1, from increment L of S4 on | WorkManager 2.12.0 (research §2.3). 1.13.1 comes with Lifecycle 2.11.1, through `savedstate` 1.4.0 (story U-073, the records of the release classpath at L and W) | Not declared; 1.19.1 would need compileSdk 37 and AGP 9.1.0. Part B decides when Thunderbird brings it |
 | `org.conscrypt:conscrypt-openjdk-uber`, `org.bouncycastle:bcprov-jdk18on` | via Robolectric | test runtime | They follow Robolectric; the TLS tests read the live provider (U-063 E2) |
 | ByteBuddy | 1.17.7 | Mockito 5.24.0 | Follows Mockito |
 
@@ -1132,7 +1139,7 @@ Upgrading coroutines first stops the WorkManager increment from moving coroutine
 | preference 1.1.0 → 1.2.1 | 1.1.1: depends on Fragment 1.2.4. 1.2.0: Kotlin nullability (source-breaking for Kotlin callers); `PreferenceFragmentCompat` "now looks for implementations of the `OnPreferenceStartFragmentCallback`" (parent fragments first). 1.2.1: depends on Activity 1.5.1. The library is in maintenance mode | Java callers only (no Kotlin file imports `androidx.preference`). `MainActivity` implements `OnPreferenceStartFragmentCallback` and `OnPreferenceStartScreenCallback` (`MainActivity.java:106-109`). No parent fragment implements them, so lookup still ends at the activity | `preferences*` tests (floor 0.65); AC-11 device run of every preference screen; classpath diff records the fragment and activity versions |
 | coroutines 1.7.3 → 1.11.0 | 1.8.0: `runTest` default timeout 60 s; "On Android, ensure that `Dispatchers.Main != Dispatchers.Main.immediate`"; `SharedFlow.collect` registers as subscriber before its first suspension. 1.9.0 and 1.11.0 advanced deprecation levels in the test API. 1.11.0 deprecated `CoroutineDispatcher` as a context key and fixed `SharedFlow` simultaneous cancellation and an R8 `shareIn`/`stateIn` issue | Tests use only `runTest` (4 imports) and `UnconfinedTestDispatcher` (2). No `runBlockingTest`, `TestCoroutineDispatcher`, `TestCoroutineScope` or `setMain` | All `state` and `SyncStateRepository` tests (CNTR-006); `MainViewModelTest` (BUG-005); any test changed for an API change is listed with its replacement (AC-5) |
 | Lifecycle 2.6.2 → 2.11.1 | 2.7.0: keep rules for `LifecycleObserver` removed. 2.8.0: "`lifecycle-runtime-ktx` is now empty, with all APIs being moved into `lifecycle-runtime`" (same for `-viewmodel-ktx`). 2.9.0: "`Lifecycle.DESTROYED` state is terminal". 2.10.0: minSdk 23 | `lifecycleScope`, `repeatOnLifecycle`, `viewModelScope`, `ViewModel`, `LifecycleOwner` imports only; no reflective `LifecycleObserver` | Keep the `-ktx` coordinates REQ-016 names; they still resolve and pull the base artifacts. `MainViewModelTest` no-leak tests (AC-10); R8 C-2 keep set unchanged |
-| WorkManager 2.9.1 → 2.12.0 (with work-testing) | 2.10.0: "compiled with SDK 35", adds `Configuration.workerCoroutineContext`. 2.10.5: "Fix foreground service stopping when there are pending commands". 2.11.0: minSdk 23. 2.11.2: periodic work failing with an uncaught exception is rescheduled again. 2.12.0: minSdk 24; `Configuration.Builder` accepts a worker-execution listener. **Nothing stated** about the `SystemForegroundService` manifest entry, `InitializationProvider`, `ForegroundInfo` or content-URI triggers | `CoroutineWorker`, `setForeground(ForegroundInfo(..., FOREGROUND_SERVICE_TYPE_DATA_SYNC))` (`BackupWorker.kt:533-537`), `PeriodicWorkRequest` with `addContentUriTrigger` (`WorkManagerScheduler.kt:232-253`), `Configuration` and `HiltWorkerFactory` in `App.java`, manifest override (`AndroidManifest.xml:140-143`) and provider removal (`:246-249`) | AC-7: merged-manifest invariant: `SystemForegroundService` still `foregroundServiceType="dataSync"`, `InitializationProvider` still absent, every other difference justified. AC-8: `WorkManagerSchedulerTest` and the worker tests unmodified. AC-13: device scheduled run |
+| WorkManager 2.9.1 → 2.12.0 (with work-testing) | 2.10.0: "compiled with SDK 35", adds `Configuration.workerCoroutineContext`. 2.10.5: "Fix foreground service stopping when there are pending commands". 2.11.0: minSdk 23. 2.11.2: periodic work failing with an uncaught exception is rescheduled again. 2.12.0: minSdk 24; `Configuration.Builder` accepts a worker-execution listener. **Nothing stated** about the `SystemForegroundService` manifest entry, `InitializationProvider`, `ForegroundInfo` or content-URI triggers. Note 2026-12-27 (CR-027): not so for foreground workers. The notes of 2.10.0-alpha03 name a fix for those of the type "data sync" that time out; what it means for this app is limit (10) of CNTR-MODERNIZATION-004's Rule 9 | `CoroutineWorker`, `setForeground(ForegroundInfo(..., FOREGROUND_SERVICE_TYPE_DATA_SYNC))` (`BackupWorker.kt:533-537`), `PeriodicWorkRequest` with `addContentUriTrigger` (`WorkManagerScheduler.kt:232-253`), `Configuration` and `HiltWorkerFactory` in `App.java`, manifest override (`AndroidManifest.xml:140-143`) and provider removal (`:246-249`) | AC-7: merged-manifest invariant: `SystemForegroundService` still `foregroundServiceType="dataSync"`, `InitializationProvider` still absent, every other difference justified. AC-8: `WorkManagerSchedulerTest` and the worker tests unmodified. AC-13: device scheduled run |
 
 **F-1 (finding, outside these requirements).** The three cancellation checks
 `coroutineContext.ensureActive()` (`BackupWorker.kt:331`, `RestoreWorker.kt:311`, `:399`) resolve
@@ -1154,7 +1161,7 @@ overrun to at most one more message (backup) or one more item (restore) after ca
 - *Verifiable in this repository:* the loop structure, and that `setProgress` is called on every
   pass.
 - *Not verifiable here:* that WorkManager's `setProgress` suspension is cancellable (A20). The
-  library source is not in the repository.
+  library source is not in the repository. Note 2026-12-27 (CR-027): read by S4; the answer is in A20.
 
 Decisions on F-1:
 
@@ -1173,7 +1180,8 @@ Decisions on F-1:
 **`-Werror`.** The D3 javac rule applies to every S4 increment.
 
 **Database.** WorkManager keeps its own internal database. Whether 2.9.1 can open one that 2.12.0
-has migrated is unknown (A16). Rollback is covered in D19.
+has migrated is unknown (A16). Rollback is covered in D19. Note 2026-12-27 (CR-027): it can, by
+emptying it (A16).
 
 **Rejected.** *WorkManager first, as REQ-016's table lists it.* It would move coroutines and
 Lifecycle transitively inside the riskiest increment.
@@ -1743,7 +1751,7 @@ Per story:
 | S1 | Revert. Devices: reinstall the previous debug APK with `adb install -r`, same `versionCode` 1602 |
 | S2 | Revert. Re-apply nothing: the `gradlew` block is restored with the reverted wrapper commit |
 | S3 | Revert the single compileSdk commit |
-| S4 | Revert. **Device caveat, unverified (A16):** WorkManager keeps an internal database. Whether 2.9.1 can open one that 2.12.0 has migrated is not known. S4 planning reads WorkManager's database migration and downgrade settings first. Only if a downgrade fails does rolling S4 back on a device need an app-data clear, which loses the stored credentials (only the owner re-enters them). PO-3 states the cost as it is then known: "possible", or "certain", or "none" |
+| S4 | Revert. **Device caveat, unverified (A16):** WorkManager keeps an internal database. Whether 2.9.1 can open one that 2.12.0 has migrated is not known. S4 planning reads WorkManager's database migration and downgrade settings first. Only if a downgrade fails does rolling S4 back on a device need an app-data clear, which loses the stored credentials (only the owner re-enters them). PO-3 states the cost as it is then known: "possible", or "certain", or "none". **Note 2026-12-27 (CR-027): it is "none"** (A16). 2.9.1 empties WorkManager's own database: what waits or retries there is lost, and an interrupted restore is not resumed. The app registers its automatic backups again after the install; its settings, records and credentials are in other files (read; not run on a device) |
 | S5 | Revert the targetSdk commit (and its co-landed fixes) |
 
 The release build is not distributed: the app is private and unpublished, so a rollback concerns
@@ -2091,7 +2099,7 @@ Ranked by probability × impact.
 | 1 | OTP SMS permanently missing from backups after targetSdk 37 (D14) | **Conditional:** High if any of the owner's devices runs Android 17, otherwise Low until one does / High (data completeness) | S5-I4 gated on the measurement and, if confirmed, BUG-021 (Record 13, row 4); one bug for both cases | D14 measurement, under its stop rule |
 | 2 | Device validation impossible without the owner's permission (no API 24 image; the only API 37 AVD is the protected `Pixel_10_Pro`) | High / High (REQ-017 cannot close) | PO-2 asked now; D16 fallbacks state what they prove | — |
 | 3 | The toolchain set fails outside the vendor ranges (G1 to G5) | Medium / High (effort) | Increment order isolates the component; F1 to F5 pre-specified | Gates, `--warning-mode all`, KSP file list |
-| 4 | WorkManager 2.12 changes its manifest entry or foreground behaviour (the BUG-016 class); the database rollback may be irreversible on a device (unverified, A16) | Medium / High | Manifest invariant check; device run on DV-1 within the authorisation plus PO-3; rollback caveat D19 | AC-7 diff; AC-13 run |
+| 4 | WorkManager 2.12 changes its manifest entry or foreground behaviour (the BUG-016 class); the database rollback may be irreversible on a device (unverified, A16). Note 2026-12-27 (CR-027): the manifest entry is the same, the foreground behaviour did change (CNTR-MODERNIZATION-004, Rule 9, limit (10)), and a rollback needs no app-data clear (A16) | Medium / High | Manifest invariant check; device run on DV-1 within the authorisation plus PO-3; rollback caveat D19 | AC-7 diff; AC-13 run |
 | 5 | Coverage floor breach (receiver zero headroom; scheduler margin; the AGP 9.5 unit-test manifest) | Medium / Medium | `BackupBroadcastReceiverTest` first (S1-I2); per-increment measurement | G3 |
 | 6 | Robolectric 4.18.1 changes the TLS test provider, `LooperMode` isolation, or needs JVM flags | Medium / Medium | D7 procedure; U-063 guards; tests never loosened | S2-I7 |
 | 7 | The verification writer hides an unexpected artifact | Low / High (supply chain) | D5 single-path restore, one pass, additions-only proof, group review | D5 step 4 and 5 |
@@ -2147,6 +2155,7 @@ device or server in use, or needs the owner's machine, accounts or password.
 
      If S4 must be rolled back on a device, an app-data clear (and so re-entering the password) may
      be needed. Whether it is needed is checked before this question is put (A16).
+     Note 2026-12-27 (CR-027): checked by reading and by a run outside the build; it is not needed.
 4. **PO-4, first CI run (REQ-015 AC-18).** CI runs only for pull requests to `master`. May a pull
    request be *opened*, not merged, from `sdlc/modernization-plan` to `master` to trigger it? If
    not, AC-18 is recorded "not reached", with a local CI-parity run.

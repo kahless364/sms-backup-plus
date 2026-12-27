@@ -650,7 +650,7 @@ D8 for the five lines of W (recorded by 3.7).
 | C | `10ceff70f247495a4762af7df74b789c9ffda735` | `app/build.gradle`, `gradle/verification-metadata.xml` |
 | L0 | `f5f84e67594bfd7b140d82ab7b3ac9a7a198b8ef` | the two test files `activity/MainActivityFlowCollectionStopTest.kt` and `activity/MainViewModelTest.kt` |
 | L | `58e6df6c1783d06e5b26056c5b410c9cf979c87b` | `app/build.gradle`, `app/src/main/java/com/zegoggles/smssync/activity/MainViewModel.kt`, `gradle/verification-metadata.xml` |
-| W | (named after the commit is made) | `app/build.gradle`, `app/src/main/AndroidManifest.xml`, `gradle/verification-metadata.xml`, `app/src/test/java/com/zegoggles/smssync/service/RecordedWorkStateTest.kt` |
+| W | `eb9c3eda` (filled in by the orchestrator at the close; `evidence/W-final.txt` was made before this commit) | `app/build.gradle`, `app/src/main/AndroidManifest.xml`, `gradle/verification-metadata.xml`, `app/src/test/java/com/zegoggles/smssync/service/RecordedWorkStateTest.kt` |
 
 ## Phase Completion Report
 ---
