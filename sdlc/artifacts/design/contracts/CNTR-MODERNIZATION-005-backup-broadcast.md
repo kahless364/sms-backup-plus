@@ -9,6 +9,7 @@ change_records:
   - CR-018
   - CR-020
   - CR-026
+  - CR-029
 id: CNTR-MODERNIZATION-005
 title: 'Public com.zegoggles.smssync.BACKUP Broadcast Trigger'
 domain: modernization
@@ -212,6 +213,10 @@ fire-and-forget implicit broadcast with no result mechanism:
   the broadcast is silently ignored; only a debug log line is written
   (`"...but ignored"`, line 44). The sender receives no error. This is intended — it is the user's
   privacy gate, not a failure.
+- **The credential store could not be opened** (CNTR-MODERNIZATION-003, "The mark of an unavailable
+  store"): while that mark is set, a broadcast enqueues nothing, also with the gate open. Only the
+  app's log says so; the sender learns nothing. The post-condition, here and under Versioning, holds
+  with this exception. So in the code since story U-054; noted by CR-029.
 - **Backup enqueue/execution failure:** any failure of the enqueued backup (network down, auth
   expired, IMAP error) is surfaced through the app's own notification/state channels, **never back
   to the broadcast sender**. The broadcast contract guarantees *enqueue*, not *successful backup
