@@ -1,0 +1,4 @@
+BUILD FAILED in 34s
+gradle-exit=1
+com.zegoggles.smssync.CredentialStoreStartTest cases=17 failed=7 as planned
+RESULT F-3 matches
