@@ -1,6 +1,7 @@
 ---
 type: story
-status: draft
+status: planned
+sprint: '026'
 artifact_type: user-story
 priority: medium
 complexity: medium
@@ -40,6 +41,7 @@ title: At its start the app plans a backup for messages not yet backed up
 pipeline: ''
 domain: modernization
 requirement_source: bug:BUG-062
+updated_at: '2026-12-27T13:22:52.631Z'
 ---
 
 # U-092: At Its Start the App Plans a Backup for Messages Not Yet Backed Up

@@ -1,6 +1,7 @@
 ---
 type: story
-status: draft
+status: planned
+sprint: '026'
 artifact_type: user-story
 priority: medium
 complexity: medium
@@ -34,6 +35,7 @@ title: The small debts of the build and its tests are cleared, and the shrunk re
 pipeline: ''
 domain: modernization
 requirement_source: bug:BUG-039
+updated_at: '2026-12-27T13:22:53.518Z'
 ---
 
 # U-093: The Small Debts of the Build and Its Tests Are Cleared, and the Shrunk Release Build Is Started Once

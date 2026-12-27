@@ -4208,3 +4208,21 @@ Recorder: Orchestrator.
 Rulings in this record: 254.
 
 Recorder: Orchestrator.
+
+---
+
+### Record 112 — 2026-12-27 (sprint 026 is planned; rulings 255 to 257)
+
+**Ruling 255:** the four stories were reviewed together. All Blockers, Shoulds and Coulds are taken into the stories by their authors, each checked against the code first. The two Blockers: a check on the device that WorkManager does not allow (U-090, DC-3), and an order of events in which the SMS role was taken from a restore about to begin (U-091; the story now lists 16 orders).
+
+**Ruling 256:** CR-028 is approved and implemented before the code of BUG-048. A readable old credential that the encrypted store does not hold stays, because it can be the only copy (dated note in REQ-MODERNIZATION-004). The record's "Execution" section has the five points.
+
+**Ruling 257:** the 60 s limit of U-091's stored note runs from the moment at which the app is seen to hold the SMS role.
+
+**Corrected towards the product owner:** the answer "keep trying" (Record 111, item 2) was given for "about 8 minutes". That is the sum of the waits. With a server that is silent it is about 17 minutes, with every attempt cut at 300 s about 32, and a server that sends byte by byte has no bound. Proposed to the owner: an overall limit of about 10 minutes without progress, after which the restore ends as incomplete and the role goes back. **Open;** it is needed before U-090 is planned.
+
+**Sprint 026:** BUG-048, U-090, U-091, U-092, U-093, one per wave, strictly serial. U-090, U-091 and U-092 each need a change record before their code.
+
+Rulings in this record: 255 to 257.
+
+Recorder: Orchestrator.

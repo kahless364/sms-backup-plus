@@ -1,6 +1,7 @@
 ---
 type: bug
-status: ready
+status: planned
+sprint: '026'
 artifact_type: bug
 severity: high
 priority: high
@@ -31,7 +32,7 @@ id: BUG-048
 title: One failed opening of the credential store blocks manual, incoming and broadcast backups and every restore for good; a password left readable by an interrupted migration is never removed
 domain: build
 origin: code-review
-updated_at: '2026-12-24T06:45:00.914Z'
+updated_at: '2026-12-27T13:22:49.945Z'
 ---
 
 # BUG-048: One Failed Opening of the Credential Store Blocks Backups and Restores for Good; a Password Left Readable by an Interrupted Migration Is Never Removed
@@ -236,6 +237,14 @@ The check for the marker was put in front of everything, tidying up included. Th
 
 ## Implementation Notes
 <!-- Added by agents during build -->
+
+**Orchestrator note, 2026-12-27 (rulings 254 and 256; CR-028).**
+
+- **CR-028 is `implemented`:** CNTR-MODERNIZATION-003 and DES-MODERNIZATION-004 already state what this record's code will do, with a note of open code. IC-1 is met. The line numbers in "Contract" above are those before CR-028.
+- **AC-2 (c):** its test uses a regular schedule above 0. With "Never", `scheduleRegular()` cancels a leftover `REGULAR` entry by Rule 4a of CNTR-MODERNIZATION-004, and that is right.
+- **SC-1:** a readable old entry whose secret the store does not hold stays, because it can be the only copy; REQ-MODERNIZATION-004 has a dated note.
+- **At the close:** the close-out edits of CR-028; the last note of CNTR-MODERNIZATION-003 ("still `draft`"); one clause in CNTR-MODERNIZATION-006 (the view model and the app's start publish or replace the encryption error).
+- **Q-1 (a notification that backups are blocked)** is not built here; it is named to the product owner at the close.
 
 ## Review Findings
 <!-- Summarized from workspace artifacts -->

@@ -1,6 +1,7 @@
 ---
 type: story
-status: draft
+status: planned
+sprint: '026'
 artifact_type: user-story
 priority: high
 complexity: high
@@ -41,6 +42,7 @@ title: A restore examines every message and ends with its true result
 pipeline: ''
 domain: modernization
 requirement_source: bug:BUG-040
+updated_at: '2026-12-27T13:22:50.847Z'
 ---
 
 # U-090: A Restore Examines Every Message and Ends with Its True Result
@@ -296,7 +298,7 @@ These stay true in this story: 004:357 (a restore's transport is not closed at a
 - **Q-1, answered by the product owner:** after a lost connection the restore keeps trying within the cap (about 8 minutes), as today, and then ends as incomplete.
 - **Q-2 and Q-3:** the working assumptions stand (the limit per kind is a later story; the texts as proposed). They are named to the product owner at the close.
 - **Closing the restore's mail connections** goes to U-091 (its SC-1), not here. The connection that is dropped after a broken answer (AC-8) stays here.
-- **BUG-048 is built before this story** and changes `EncryptedPrefsSecretStore` only.
+- **BUG-048 is built before this story.** It changes `EncryptedPrefsSecretStore` and `App.java` and adds a small class for the start; none of these is a file of this story.
 
 **Ruling 255 (orchestrator), 2026-12-27, on the review of the four stories (two FAILs: one Blocker each in U-090 and U-091; ten Shoulds):** all Blockers and Shoulds are taken into the stories before their plans. For this story: B-1 (DC-3 ends the process instead of a system stop), S-1 to S-5, C-1 to C-5. The story is not cut in two; the plan builds it in the review's five steps. Its Scope Concerns 3 and 5 go to BUG-058 at the close.
 

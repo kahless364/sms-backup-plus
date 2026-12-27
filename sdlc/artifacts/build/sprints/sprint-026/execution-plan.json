@@ -1,0 +1,205 @@
+{
+  "execution_plan": {
+    "version": "1.0.0",
+    "pipeline": "sprint-execution",
+    "instance_id": "sprint-026",
+    "plan_type": "sprint-execution",
+    "variation": null,
+    "variation_rationale": null,
+    "steps": [
+      {
+        "step_id": "BUG-048",
+        "agent": "story-build-manager",
+        "agent_model": null,
+        "expected_artifacts": [
+          "sdlc/artifacts/build/sprints/sprint-026/BUG-048/plan.md",
+          "sdlc/artifacts/build/sprints/sprint-026/BUG-048/implementation-log.md",
+          "sdlc/artifacts/build/sprints/sprint-026/BUG-048/review-code.md",
+          "sdlc/artifacts/build/sprints/sprint-026/BUG-048/review-security.md",
+          "sdlc/artifacts/build/sprints/sprint-026/BUG-048/qa-results.md"
+        ],
+        "gate": {
+          "name": "wave-gate",
+          "verdict_type": "audit_gate",
+          "max_iterations": 1
+        },
+        "enabled": true,
+        "skip_reason": null,
+        "depends_on": [],
+        "parallel_group": "wave-1"
+      },
+      {
+        "step_id": "U-090",
+        "agent": "story-build-manager",
+        "agent_model": null,
+        "expected_artifacts": [
+          "sdlc/artifacts/build/sprints/sprint-026/U-090/plan.md",
+          "sdlc/artifacts/build/sprints/sprint-026/U-090/implementation-log.md",
+          "sdlc/artifacts/build/sprints/sprint-026/U-090/review-code.md",
+          "sdlc/artifacts/build/sprints/sprint-026/U-090/review-security.md",
+          "sdlc/artifacts/build/sprints/sprint-026/U-090/qa-results.md"
+        ],
+        "gate": {
+          "name": "wave-gate",
+          "verdict_type": "audit_gate",
+          "max_iterations": 1
+        },
+        "enabled": true,
+        "skip_reason": null,
+        "depends_on": [
+          "BUG-048"
+        ],
+        "parallel_group": "wave-2"
+      },
+      {
+        "step_id": "U-091",
+        "agent": "story-build-manager",
+        "agent_model": null,
+        "expected_artifacts": [
+          "sdlc/artifacts/build/sprints/sprint-026/U-091/plan.md",
+          "sdlc/artifacts/build/sprints/sprint-026/U-091/implementation-log.md",
+          "sdlc/artifacts/build/sprints/sprint-026/U-091/review-code.md",
+          "sdlc/artifacts/build/sprints/sprint-026/U-091/review-security.md",
+          "sdlc/artifacts/build/sprints/sprint-026/U-091/qa-results.md"
+        ],
+        "gate": {
+          "name": "wave-gate",
+          "verdict_type": "audit_gate",
+          "max_iterations": 1
+        },
+        "enabled": true,
+        "skip_reason": null,
+        "depends_on": [
+          "U-090"
+        ],
+        "parallel_group": "wave-3"
+      },
+      {
+        "step_id": "U-092",
+        "agent": "story-build-manager",
+        "agent_model": null,
+        "expected_artifacts": [
+          "sdlc/artifacts/build/sprints/sprint-026/U-092/plan.md",
+          "sdlc/artifacts/build/sprints/sprint-026/U-092/implementation-log.md",
+          "sdlc/artifacts/build/sprints/sprint-026/U-092/review-code.md",
+          "sdlc/artifacts/build/sprints/sprint-026/U-092/review-security.md",
+          "sdlc/artifacts/build/sprints/sprint-026/U-092/qa-results.md"
+        ],
+        "gate": {
+          "name": "wave-gate",
+          "verdict_type": "audit_gate",
+          "max_iterations": 1
+        },
+        "enabled": true,
+        "skip_reason": null,
+        "depends_on": [
+          "U-091"
+        ],
+        "parallel_group": "wave-4"
+      },
+      {
+        "step_id": "U-093",
+        "agent": "story-build-manager",
+        "agent_model": null,
+        "expected_artifacts": [
+          "sdlc/artifacts/build/sprints/sprint-026/U-093/plan.md",
+          "sdlc/artifacts/build/sprints/sprint-026/U-093/implementation-log.md",
+          "sdlc/artifacts/build/sprints/sprint-026/U-093/review-code.md",
+          "sdlc/artifacts/build/sprints/sprint-026/U-093/review-security.md",
+          "sdlc/artifacts/build/sprints/sprint-026/U-093/qa-results.md"
+        ],
+        "gate": {
+          "name": "wave-gate",
+          "verdict_type": "audit_gate",
+          "max_iterations": 1
+        },
+        "enabled": true,
+        "skip_reason": null,
+        "depends_on": [
+          "U-092"
+        ],
+        "parallel_group": "wave-5"
+      }
+    ],
+    "checkpoints": [
+      {
+        "checkpoint_id": "wave-1-complete",
+        "after_steps": [
+          "BUG-048"
+        ],
+        "gates": [
+          {
+            "gate_id": "wave-1-gate",
+            "agent": "deterministic",
+            "severity": "blocking"
+          }
+        ]
+      },
+      {
+        "checkpoint_id": "wave-2-complete",
+        "after_steps": [
+          "U-090"
+        ],
+        "gates": [
+          {
+            "gate_id": "wave-2-gate",
+            "agent": "deterministic",
+            "severity": "blocking"
+          }
+        ]
+      },
+      {
+        "checkpoint_id": "wave-3-complete",
+        "after_steps": [
+          "U-091"
+        ],
+        "gates": [
+          {
+            "gate_id": "wave-3-gate",
+            "agent": "deterministic",
+            "severity": "blocking"
+          }
+        ]
+      },
+      {
+        "checkpoint_id": "wave-4-complete",
+        "after_steps": [
+          "U-092"
+        ],
+        "gates": [
+          {
+            "gate_id": "wave-4-gate",
+            "agent": "deterministic",
+            "severity": "blocking"
+          }
+        ]
+      },
+      {
+        "checkpoint_id": "wave-5-complete",
+        "after_steps": [
+          "U-093"
+        ],
+        "gates": [
+          {
+            "gate_id": "wave-5-gate",
+            "agent": "deterministic",
+            "severity": "blocking"
+          }
+        ]
+      }
+    ],
+    "overrides_applied": {
+      "agent_overrides": {},
+      "gate_additions": [],
+      "pipeline_override": null
+    },
+    "metadata": {
+      "created_by": "sprint-manager",
+      "created_at": "2026-12-27T13:24:07Z",
+      "context_summary": "Sprint sprint-026 with 5 work items (BUG-048 and 4 stories) across 5 waves (strictly serial); starts after sprint 025, complete at 7c0f15c2",
+      "plan_revision": 1,
+      "re_consultation_reason": null,
+      "file_overlap_flags": []
+    }
+  }
+}
