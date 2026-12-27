@@ -4102,3 +4102,25 @@ Recorder: Orchestrator.
 Rulings in this record: 237, 238.
 
 Recorder: Orchestrator.
+
+---
+
+### Record 107 — 2026-12-26 (story U-073 planned; the plan gates passed at the third round; rulings 239 to 243)
+
+**Story U-073, the last of sprint 025, is planned** (`sprint-025/U-073/plan.md`): core-role, annotation, preference, coroutines, Lifecycle and WorkManager are raised to latest stable, one family at a time, each with its own local commit. No target has moved since 2026-11-21. No production code changes. 35 Gradle runs in three developer sessions; the unit tests go from 1220 to 1225.
+
+**What was run ahead, outside Gradle:** the whole unit-test suite on the new coroutines, Lifecycle and WorkManager classes (for WorkManager with stand-ins for two libraries): one test fails, because it calls a private method of Lifecycle that has another name now. **A database written by WorkManager 2.9.1 was opened with 2.12.0** at API 29 and 35: no scheduled work lost or doubled, every start time kept, an interrupted run resumed; the way back empties the database without a crash, and the app registers its work again.
+
+**Ruling 239 (orchestrator), at the start:** the story's older order, versions and counts give way to today's; the whole suite passes unmodified after every increment; the device criteria are allowed by the product owner's decision of 2026-11-21; the TLS check on Android 11 is not of this story and is put to the owner; "lint red" means a finding that this story's raises cause; no `--refresh-dependencies`.
+
+**Ruling 240 (orchestrator), on the plan's scope concerns:** the one test is changed to end its view model through the library's public API, with its assertions unchanged and a fault that shows it can fail; a change record (CR-027) before WorkManager's increment is committed.
+
+**Rulings 241 and 242 (orchestrator), on the gates' findings.** First round: three FAILs, none on the approach: no fault run could have started (a carriage return in an argument); differences that are certain to appear were missing and each would have stopped the build; a device helper could never agree with itself; the proposed contract sentence on Android's time limit for a foreground service was untrue at its end. **Added by the orchestrator:** the checksums that Gradle's writer adds are compared with those the repositories publish before each commit, as the product owner decided on 2026-12-22 for added checksums, because some of the new versions already stand in this machine's cache, filled by other builds. Second round: the plan review showed that a comparison that was cut off, with a wrong checksum among the rest, still led to a commit; cured, and shown by seventeen refused cases.
+
+**Ruling 243 (orchestrator):** three points of the third round bind the developer through the brief.
+
+**For the product owner, open and not blocking:** whether the virtual device `Pixel_4_2` (Android 11) may be started once for the TLS check (BUG-039, item 8).
+
+Rulings in this record: 239, 240, 241, 242, 243.
+
+Recorder: Orchestrator.
