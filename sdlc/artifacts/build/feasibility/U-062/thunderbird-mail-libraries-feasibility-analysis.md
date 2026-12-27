@@ -4164,3 +4164,26 @@ Recorder: Orchestrator.
 Rulings in this record: 250, 251, 252.
 
 Recorder: Orchestrator.
+
+---
+
+### Record 110 — 2026-12-27 (the product owner's decisions after sprint 025; the TLS floor on Android 11; ruling 253)
+
+**Decided by the product owner on 2026-12-27:**
+
+1. **BUG-062 (a message after the app was swiped away):** a cure in the code. At each start the app looks for messages not yet backed up and plans a backup.
+2. **`Pixel_4_2` may be started once for the TLS check.** Done, see below; the permission is used up.
+3. **Next is a short sprint (026):** the restore bugs, the swipe fix and a small build clean-up with the first start of the shrunk release build. After it: the newest target level, the newer mail library, then RCS and Google sign-in.
+4. **The end of a restore (BUG-040, Q-1):** the role goes back at once, and a notification says the result.
+5. **The start of a restore (BUG-040, Q-2):** a restore that the user starts begins at the first message.
+6. **BUG-036 (a lost connection reported as a finished restore) joins the sprint.**
+
+**The TLS floor holds on Android 11** (BUG-039, item 8): the app's four sockets enable TLS 1.2 and 1.3 only, while the platform's own default enables 1.0 and 1.1 too (`sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/H14-api30-tls-floor.txt`).
+
+**A finding on the way:** an MMS that arrives while the app holds the SMS role, so during a restore, is dropped by the app (its receiver is empty). It was named to the owner with question 4 and stands in BUG-040.
+
+**Ruling 253 (orchestrator), on the shape of sprint 026:** four stories, in this order, one at a time: (1) the restore worker (BUG-018, BUG-036, BUG-040 item 2); (2) the end of a restore for the user (BUG-040 item 1); (3) the look at the start (BUG-062, weighed with BUG-043, item 1); (4) the build upkeep (BUG-039, item 14, and the first start of the shrunk release build on `Pixel_9_Pro`). The numbers shown after a cancelled or partly failed restore (BUG-050) are taken in only as far as story (1) or (2) needs them. Each story that changes what a contract says gets its change record before the code.
+
+Rulings in this record: 253.
+
+Recorder: Orchestrator.

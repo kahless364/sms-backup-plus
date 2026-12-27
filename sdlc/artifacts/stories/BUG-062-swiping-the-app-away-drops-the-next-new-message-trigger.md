@@ -207,3 +207,7 @@ Intake note. WorkManager cannot tell a swipe from a forced stop by the reason al
 - Raised on 2026-12-26 from the device step of story U-073. Not placed in a sprint.
 - **Question for the owner:** cure it in code (direction 1), or state it in the text (direction 6)? For BUG-025 the choice was the text; there the message's backup was late but planned, here it is not planned at all.
 - The number of days or messages affected so far is not known.
+
+### Addendum of 2026-12-27
+
+**The product owner decided: a cure in the code,** not a text alone. The direction proposed to the owner is the first of "Suggested Approach": at the start of the process the app looks for messages that are not backed up yet and plans a backup. Sprint 026.

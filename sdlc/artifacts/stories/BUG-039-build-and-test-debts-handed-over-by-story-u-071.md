@@ -330,3 +330,7 @@ Cures the code review names, neither tried: in the tests, `@Config(application =
 - **Comments that name WorkManager 2.9.1 alone:** `WorkManagerScheduler.kt:359`, `BackupWorkerLoopCancellationTest.kt:38`, `WorkManagerSchedulerRegularBootTest.kt:52` and `:240`. A comment that is untrue: `WorkerForeground.kt:31`.
 - **The shrunk release build was never started** (security S-4); the new library's keep rules are weaker. Once on a virtual device before it goes on the phone. **No live check for known vulnerabilities** of the new versions was made.
 - **For information:** on Android 9 and 10 a change from Wi-Fi to mobile data can stop a running automatic backup, which starts again later (code review O-2, read). The owner's phones have Android 11 or later. With two processor cores, two blocked calls can hold up "Stop" (security S-3; CNTR-MODERNIZATION-004, Rule 9, limit (11); the cure is BUG-056).
+
+### Addendum of 2026-12-27: item 8 is done
+
+**The product owner allowed one start of `Pixel_4_2` (Android 11). The check passes:** the app's four sockets (default and pinned factory, implicit TLS and STARTTLS) enable exactly TLS 1.2 and TLS 1.3; in the same run the platform's default factory enables TLS 1.0 and 1.1 as well. Limit: the app's classes were loaded by a shell program, not by the installed app. Evidence: `sdlc/artifacts/build/sprints/sprint-025/U-071/evidence/H14-api30-tls-floor.txt`, program beside it in `tools/`. AC-6 of this record is met.

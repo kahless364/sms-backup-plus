@@ -260,3 +260,9 @@ Item 1: the app holds the role only for the restore and gives it up by disabling
 - The kill on any build older than HEAD, below Android 10, on a physical phone, and on the cancel and failure paths.
 - Which permissions are revoked, and whether backup still works afterwards.
 - How the SMS provider treats inserts from an app without the role.
+
+### Addendum of 2026-12-27: the product owner's answers, and a new finding
+
+- **Q-1 (the end of a restore):** the role is given back at once, as today, and a notification says the result, for example "Restore finished: 28 messages restored". The app may still be closed by Android.
+- **Q-2 (the start of a restore):** a restore that the user starts always begins at the first message. A run that Android or WorkManager interrupts and starts again by itself may still go on from its checkpoint.
+- **New, read in the code by the orchestrator:** while the app holds the SMS role, `compat/MmsReceiver.onReceive` is empty, so an MMS that arrives during a restore is neither stored nor fetched: the app loses it (what the network does afterwards is not known). An incoming SMS is stored (`compat/SmsReceiver.storeMessage`), without an alert. Not run on a device. The owner knew of both when choosing; how short the role is held, and what the user is told before a restore, belongs to the story on item 1.

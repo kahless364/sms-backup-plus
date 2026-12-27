@@ -1,0 +1,15 @@
+BUG-039, item 8 (plan H-14 of story U-071): the TLS floor of the app's own sockets on Android 11. 2026-12-27, run by the orchestrator.
+Device: AVD Pixel_4_2 (API 30), started once by the product owner's permission of 2026-12-27, read-only (its disk was not changed), app not installed.
+Classes: the debug APK of eb9c3eda (SHA-256 1508aa41...), loaded by a shell program (app_process) beside tools/TlsFloorProbe.java. So the factories and
+the platform are the real ones; the process is the shell's, not the app's. STARTTLS: layered over a socket to a loopback listener. No handshake.
+
+sdk=30 release=11 provider=AndroidOpenSSL version 1.0
+CONTROL-before platform-default implicit enabled=[TLSv1, TLSv1.1, TLSv1.2, TLSv1.3] supported=[TLSv1, TLSv1.1, TLSv1.2, TLSv1.3] class=com.android.org.conscrypt.Java8EngineSocket
+CONTROL-before platform-default starttls enabled=[TLSv1, TLSv1.1, TLSv1.2, TLSv1.3] supported=[TLSv1, TLSv1.1, TLSv1.2, TLSv1.3] class=com.android.org.conscrypt.Java8EngineSocket
+APP default-factory implicit enabled=[TLSv1.2, TLSv1.3] supported=[TLSv1, TLSv1.1, TLSv1.2, TLSv1.3] class=com.android.org.conscrypt.Java8EngineSocket
+APP default-factory starttls enabled=[TLSv1.2, TLSv1.3] supported=[TLSv1, TLSv1.1, TLSv1.2, TLSv1.3] class=com.android.org.conscrypt.Java8EngineSocket
+APP pinned-factory implicit enabled=[TLSv1.2, TLSv1.3] supported=[TLSv1, TLSv1.1, TLSv1.2, TLSv1.3] class=com.android.org.conscrypt.Java8EngineSocket
+APP pinned-factory starttls enabled=[TLSv1.2, TLSv1.3] supported=[TLSv1, TLSv1.1, TLSv1.2, TLSv1.3] class=com.android.org.conscrypt.Java8EngineSocket
+CONTROL-after platform-default implicit enabled=[TLSv1, TLSv1.1, TLSv1.2, TLSv1.3] supported=[TLSv1, TLSv1.1, TLSv1.2, TLSv1.3] class=com.android.org.conscrypt.Java8EngineSocket
+
+Result: PASS. The four app sockets enable exactly TLS 1.2 and 1.3; the platform's default lists 1.0 and 1.1 as well, before and after. Run twice, equal.

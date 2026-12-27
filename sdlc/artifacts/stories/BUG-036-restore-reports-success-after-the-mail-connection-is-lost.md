@@ -135,3 +135,7 @@ Not done beyond the Description. Whether the legacy restore service behaved the 
 - Severity medium: a restore can end incomplete while the app says it finished; the data is still on the mail server and a second restore completes it.
 - Placement: after story U-081 (the retry helper) and before story U-073's device checks if the sprint has room; otherwise the next sprint. Not yet planned.
 - Not verified: a run of this case; whether an existing test covers part of it; how long the first failing fetch waits before it errors.
+
+### Addendum of 2026-12-27
+
+The product owner takes this bug into sprint 026, together with BUG-018 and BUG-040, because all three change the restore worker.
