@@ -1,0 +1,127 @@
+BUG-048, device step (plan section 8), 2026-12-27, run by the orchestrator
+
+AVD Pixel_9_Pro, Android 16 (API 36), 1.1 GB free. Updated over the installed app of story U-073 (nothing uninstalled, no data cleared).
+Build: app-debug.apk of 9099daef, SHA-256 5173f6b1d58ca2a974b2e382c3c2487c78dcca5c00288ac43af52faac83ac035.
+Read only, through run-as: times and sizes of the two files, COUNTS of names, WorkManager's own table; no value was read out.
+This step cannot show the cure (that needs a failed opening of the real key store). It shows that a healthy app is unharmed.
+
+Verdict by the plan's four points: (1) PASS, (2) PASS, (3) PASS as far as the server's acceptance of the message (backedUp=1; the mailbox
+itself was not read), (4) PASS: none of the three lines, no crash.
+Beside the plan: the cold starts were made with "am kill" after Home. Only 823 MB, then 690 MB were free at first, because the Play Store was
+updating stock apps; the update of one stock app (YouTube) was rolled back, as the owner allowed on 2026-12-24.
+
+== Point 1: the update
+== before
+FILE credentials.xml 2026-11-11 15:56:40.311686464 -0600 1460
+FILE credentials_meta.xml 2026-11-11 15:46:24.742891085 -0600 143
+OLD-ENTRIES {'login_password': 0, 'oauth2_token': 0, 'oauth2_refresh_token': 0} entries 4
+MARK not true
+ENTRY CONTENT_TRIGGER f29c0388 ENQUEUED periods=3 gen=0
+ENTRY INCOMING 0b3c785b SUCCEEDED periods=0 gen=0
+ENTRY MANUAL 86135736 CANCELLED periods=0 gen=0
+ENTRY REGULAR 1400fa31 ENQUEUED periods=3 gen=2
+ENTRY RESTORE 1fb34cf9 FAILED periods=0 gen=0
+T0 12-27 09:33:53.000
+== update
+Performing Streamed Install
+Success
+    lastUpdateTime=2026-12-27 09:33:53
+FILE credentials.xml 2026-11-11 15:56:40.311686464 -0600 1460
+FILE credentials_meta.xml 2026-11-11 15:46:24.742891085 -0600 143
+OLD-ENTRIES {'login_password': 0, 'oauth2_token': 0, 'oauth2_refresh_token': 0} entries 4
+MARK not true
+ENTRY CONTENT_TRIGGER 57c66898 ENQUEUED periods=0 gen=0
+ENTRY INCOMING 0b3c785b SUCCEEDED periods=0 gen=0
+ENTRY MANUAL 86135736 CANCELLED periods=0 gen=0
+ENTRY REGULAR a4366815 ENQUEUED periods=1 gen=0
+ENTRY RESTORE 1fb34cf9 FAILED periods=0 gen=0
+== log
+12-27 09:33:54.210 V/SMSBackup+( 6001): enableOrDisableComponent(true, BootReceiver)
+12-27 09:33:54.237 V/SMSBackup+( 6001): onReceive(android.app.ReceiverRestrictedContext@d9ee4d8,Intent { act=android.intent.action.MY_PACKAGE_REPLACED flg=0x4000010 pkg=com.zegoggles.smssync cmp=com.zegoggles.smssync/.receiver.Pac
+12-27 09:33:54.238 D/SMSBackup+( 6001): now installed version: 1602
+12-27 09:33:54.238 V/SMSBackup+( 6001): autoBackupSettingsChanged()
+12-27 09:33:54.238 V/SMSBackup+( 6001): enableOrDisableComponent(true, BootReceiver)
+12-27 09:33:54.250 D/SMSBackup+( 6001): WorkManagerScheduler.cancelRegular: cancelled REGULAR
+12-27 09:33:54.250 D/SMSBackup+( 6001): WorkManagerScheduler.cancelAll: cancelled REGULAR + CONTENT_TRIGGER
+12-27 09:33:54.301 D/SMSBackup+( 6001): CredentialMigrationGate: migration gate signalled
+12-27 09:33:54.316 D/SMSBackup+( 6001): WorkManagerScheduler.scheduleRegular: registered REGULAR (UPDATE) with interval=7200s, firstRunDelay=0s, network=CONNECTED
+12-27 09:33:54.316 D/SMSBackup+( 6001): WorkManagerScheduler.scheduleContentTrigger: enqueued CONTENT_TRIGGER
+12-27 09:33:54.434 D/WM-WorkerWrapper( 6001): Starting work for com.zegoggles.smssync.service.BackupWorker
+12-27 09:33:54.435 D/SMSBackup+( 6001): BackupWorker.doWork: starting backup, type=REGULAR, attempt=0
+12-27 09:33:54.490 V/SMSBackup+( 6001): whitelisted ids for backup: null
+12-27 09:33:54.495 V/SMSBackup+( 6001): getItemsForDataType(type=SMS, max=-1)
+12-27 09:33:54.543 V/SMSBackup+( 6001): getItemsForDataType(type=MMS, max=-1)
+12-27 09:33:54.549 I/SMSBackup+( 6001): BackupWorker: nothing to backup
+12-27 09:33:54.563 I/WM-WorkerWrapper( 6001): Worker result SUCCESS for Work [ id=a4366815-f98a-46dc-ad81-11d7cc8f3754, class=com.zegoggles.smssync.service.BackupWorker, tags={ com.zegoggles.smssync.service.BackupWorker,REGULAR }
+
+== Point 2: two cold starts (the row's texts are the screen's; no picture was kept)
+== cold start 1
+process-gone
+LaunchState: COLD
+TotalTime: 1041
+resource-id="com.zegoggles.smssync:id/details_sync_label"
+resource-id="com.zegoggles.smssync:id/restore_button"
+resource-id="com.zegoggles.smssync:id/status_label"
+resource-id="com.zegoggles.smssync:id/sync_button"
+text="Idle"
+FILE credentials.xml 2026-11-11 15:56:40.311686464 -0600 1460
+FILE credentials_meta.xml 2026-11-11 15:46:24.742891085 -0600 143
+OLD-ENTRIES {'login_password': 0, 'oauth2_token': 0, 'oauth2_refresh_token': 0} entries 4
+MARK not true
+ENTRY CONTENT_TRIGGER 57c66898 ENQUEUED periods=0 gen=0
+ENTRY INCOMING 0b3c785b SUCCEEDED periods=0 gen=0
+ENTRY MANUAL 86135736 CANCELLED periods=0 gen=0
+ENTRY REGULAR a4366815 ENQUEUED periods=1 gen=0
+ENTRY RESTORE 1fb34cf9 FAILED periods=0 gen=0
+== cold start 2
+process-gone
+LaunchState: COLD
+TotalTime: 1028
+resource-id="com.zegoggles.smssync:id/details_sync_label"
+resource-id="com.zegoggles.smssync:id/restore_button"
+resource-id="com.zegoggles.smssync:id/status_label"
+resource-id="com.zegoggles.smssync:id/sync_button"
+text="Idle"
+FILE credentials.xml 2026-11-11 15:56:40.311686464 -0600 1460
+FILE credentials_meta.xml 2026-11-11 15:46:24.742891085 -0600 143
+OLD-ENTRIES {'login_password': 0, 'oauth2_token': 0, 'oauth2_refresh_token': 0} entries 4
+MARK not true
+ENTRY CONTENT_TRIGGER 57c66898 ENQUEUED periods=0 gen=0
+ENTRY INCOMING 0b3c785b SUCCEEDED periods=0 gen=0
+ENTRY MANUAL 86135736 CANCELLED periods=0 gen=0
+ENTRY REGULAR a4366815 ENQUEUED periods=1 gen=0
+ENTRY RESTORE 1fb34cf9 FAILED periods=0 gen=0
+== message 09:34:46
+OK
+
+== Points 3 and 4: one new SMS, and the log since the update
+12-27 09:34:57.025 V/SMSBackup+( 6221): onChange(false, content://sms/raw/1)
+12-27 09:34:57.228 V/SMSBackup+( 6221): onChange(false, content://sms/raw)
+12-27 09:34:57.630 V/SMSBackup+( 6221): onChange(false, content://sms/213)
+12-27 09:34:57.666 D/SMSBackup+( 6221): BackupTriggerWorker.doWork: content-URI trigger fired; enqueueing delayed incoming backup with initialDelay=60s
+12-27 09:34:57.670 D/SMSBackup+( 6221): WorkManagerScheduler.scheduleIncoming: enqueued INCOMING with delay=60s, network=CONNECTED
+12-27 09:36:47.862 D/SMSBackup+( 6221): BackupWorker.doWork: starting backup, type=INCOMING, attempt=0
+12-27 09:36:47.926 V/SMSBackup+( 6221): getItemsForDataType(type=SMS, max=-1)
+12-27 09:36:47.942 V/SMSBackup+( 6221): getItemsForDataType(type=MMS, max=-1)
+12-27 09:36:47.948 I/SMSBackup+( 6221): BackupWorker: starting backup (1 messages)
+12-27 09:36:49.160 V/SMSBackup+( 6221): BackupWorker: backing up: CursorAndType{type=SMS, cursor=android.content.ContentResolver$CursorWrapperInner@b541baf}
+12-27 09:36:49.186 V/SMSBackup+( 6221): Looked up unknown address: 5550148
+12-27 09:36:49.195 V/SMSBackup+( 6221): BackupWorker: sending 1 SMS message(s) to server.
+12-27 09:36:52.127 D/SMSBackup+( 6221): BackupWorker: watermark advanced for SMS to 1798385687189
+12-27 09:36:52.130 I/SMSBackup+( 6221): BackupWorker: backup complete, backedUp=1
+FILE credentials.xml 2026-11-11 15:56:40.311686464 -0600 1460
+FILE credentials_meta.xml 2026-11-11 15:46:24.742891085 -0600 143
+OLD-ENTRIES {'login_password': 0, 'oauth2_token': 0, 'oauth2_refresh_token': 0} entries 4
+MARK not true
+ENTRY CONTENT_TRIGGER 57c66898 ENQUEUED periods=1 gen=0
+ENTRY INCOMING e3db4358 SUCCEEDED periods=0 gen=0
+ENTRY MANUAL 86135736 CANCELLED periods=0 gen=0
+ENTRY REGULAR a4366815 ENQUEUED periods=1 gen=0
+ENTRY RESTORE 1fb34cf9 FAILED periods=0 gen=0
+== the lines that must be absent, since 09:33:53
+the credential store opens again: 0
+readable credential entries: 0
+CredentialStoreStart:: 0
+FATAL EXCEPTION: 0
+encrypted store: 0
+gate signalled: 3

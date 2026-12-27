@@ -32,8 +32,8 @@ id: BUG-048
 title: One failed opening of the credential store blocks manual, incoming and broadcast backups and every restore for good; a password left readable by an interrupted migration is never removed
 domain: build
 origin: code-review
-updated_at: '2026-12-27T14:50:57.193Z'
-current_build_phase: implementation
+updated_at: '2026-12-27T15:43:24.139Z'
+current_build_phase: validation
 ---
 
 # BUG-048: One Failed Opening of the Credential Store Blocks Backups and Restores for Good; a Password Left Readable by an Interrupted Migration Is Never Removed
@@ -260,6 +260,12 @@ The check for the marker was put in front of everything, tidying up included. Th
 1. Contract verification S-6 and S-7: into the correction by hand of CNTR-MODERNIZATION-006 at the close (after CR-029's `close` and `closed`). C-4 (`clear()` throws beside a readable old entry): to BUG-042 at the close.
 2. Contract verification C-6 (the status row has no key, so its saved picture is never kept, and a text about a missing permission is lost at every rotation already today): R7 is no new risk. No code or test depends on it; it goes to the list of small points at the close.
 3. Depth check C-5 (the assertion on the gate goes blind if the log text is reworded; one control line cures it): to BUG-038 at the close, so that the text the gates have read is the text that is built.
+
+**Ruling 261 (orchestrator), 2026-12-27, after the code review (PASS, 5 Low), the security review (PASS, 4 Low, all older than this change) and the device step (PASS).**
+
+1. No code changes now. Code review L-1 (a log line that is also written when nothing is registered), L-2, L-3 and L-5 (comments) and L-4 (an exception of the migration is not logged) go to BUG-042, which will change the same files.
+2. Security review S-1 to S-4 go to BUG-042 at the close. **Corrects ruling 258 (5):** "SC-1 to SC-3" there are the plan's numbers. This record's own SC-1 (signing out leaves a readable entry) and SC-3 (the library can write its own keys unencrypted when the credentials file is first created) had no owner by that; both go to BUG-042.
+3. The cure rests on tests with a double. No failed opening of the real key store has been seen or made.
 
 ## Review Findings
 <!-- Summarized from workspace artifacts -->

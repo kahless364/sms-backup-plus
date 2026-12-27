@@ -1,0 +1,35 @@
+BUG-048, QA's own runs at 9099daef, 2026-12-27 (app/ equal to the commit before the first run and after the second)
+
+== Run 1: 13 classes, :app:testDebugUnitTest --rerun
+> Task :app:testDebugUnitTest
+BUILD SUCCESSFUL in 44s
+55 actionable tasks: 3 executed, 52 up-to-date
+gradle-exit=0
+com.zegoggles.smssync.AppSettingsEventTest tests=4 failures=0 errors=0 skipped=0
+com.zegoggles.smssync.CredentialStoreStartTest tests=17 failures=0 errors=0 skipped=0
+com.zegoggles.smssync.activity.MainViewModelTest tests=10 failures=0 errors=0 skipped=0
+com.zegoggles.smssync.preferences.AuthPreferencesTest tests=46 failures=0 errors=0 skipped=1
+  skipped: u012_robolectricSmoke_encryptedPrefsSecretStore_migrateFromPlaintext
+com.zegoggles.smssync.preferences.CredentialMarkAndLeftoversTest tests=12 failures=0 errors=0 skipped=0
+com.zegoggles.smssync.preferences.CredentialMigrationGateTest tests=7 failures=0 errors=0 skipped=0
+com.zegoggles.smssync.preferences.EncryptedPrefsSecretStoreDegradedTest tests=4 failures=0 errors=0 skipped=0
+com.zegoggles.smssync.preferences.EncryptionDegradedGateTest tests=13 failures=0 errors=0 skipped=0
+com.zegoggles.smssync.receiver.BackupBroadcastReceiverTest tests=2 failures=0 errors=0 skipped=0
+com.zegoggles.smssync.receiver.BootReceiverTest tests=1 failures=0 errors=0 skipped=0
+com.zegoggles.smssync.service.RegularRegistrationTest tests=9 failures=0 errors=0 skipped=0
+com.zegoggles.smssync.service.WorkManagerSchedulerRegularBootTest tests=32 failures=0 errors=0 skipped=0
+com.zegoggles.smssync.service.WorkManagerSchedulerTest tests=25 failures=0 errors=0 skipped=0
+total tests=182 failures=0 errors=0 skipped=1
+
+== Run 2: one fault of QA's own, the two new classes
+EncryptedPrefsSecretStore.java:150, in the catch of get():
+-            return null;
++            return appContext.getSharedPreferences(CREDENTIALS_FILE_NAME, Context.MODE_PRIVATE).getString(key, null);
+BUILD FAILED in 37s
+gradle-exit=1
+com.zegoggles.smssync.CredentialStoreStartTest 17 0 0 0 fresh
+com.zegoggles.smssync.preferences.CredentialMarkAndLeftoversTest 12 2 0 0 fresh
+  FAILED openingFailsAtThreeStarts_oldEntries_markStays_fileUnchanged | com.google.common.truth.AssertionErrorWithFacts: start 1: password / expected: null / but was : old password
+  FAILED marker_oldEntriesTheStoreLacksOrCannotDecrypt_stay_andTheMarkGoes | com.google.common.truth.AssertionErrorWithFacts: missing keys / for key       : oauth2_refresh_token / expected value: old refresh token / --- / expected      : {oauth2_token=old token, oauth2_refresh_token=old refresh token, encrypted:login_password=password, encrypted:oauth2_refresh_token=not readable, encrypted:__secretstore_migration_complete__=1} / but was       : {encrypted:oauth2_refresh_token=not readable, encrypted:login_password=password, oauth2_token=old token, encrypted:__secretstore_migration_complete__=1}
+total tests=29 failures=2 errors=0 skipped=0
+after taking it out: git diff --quiet HEAD -- app -> 0
