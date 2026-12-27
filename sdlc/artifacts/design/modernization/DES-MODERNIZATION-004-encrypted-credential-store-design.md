@@ -11,7 +11,8 @@ related_stories: []
 related_design_docs: []
 integration_contracts:
   - CNTR-MODERNIZATION-003
-change_records: []
+change_records:
+  - CR-028
 type: ''
 id: DES-MODERNIZATION-004
 title: ''
@@ -240,6 +241,11 @@ migrateCredentialsToEncrypted():
   5. (steady state) SecretStore reads/writes only the encrypted store
 ```
 
+> **Note added 2026-12-27 by CR-028.** Steps 1 and 3 above are amended by CNTR-MODERNIZATION-003,
+> which governs. Step 1: a start that finds the marker migrates nothing, but it removes readable
+> leftovers whose secret the store holds, and the mark that an earlier start could not open the
+> store. Step 3: a value that the store already holds is not overwritten. The code: BUG-048.
+
 **File-name reconciliation (must be resolved at implementation/plan time):** AC-4 requires
 the encrypted successor to remain backup-excluded. Two correct realizations exist; the
 implementer MUST pick one explicitly:
@@ -276,6 +282,12 @@ which both stores lack the secret.**
 | Before step-3 commit | intact | no marker; partial/none | Replay from plaintext (idempotent) — user unaffected |
 | After step-3 commit, before step 4 | intact (Opt B) / N/A (Opt A) | complete + marker | Marker short-circuits; opportunistic plaintext clear |
 | After step 4 | cleared | complete + marker | Steady state; no-op |
+
+> **Note added 2026-12-27 by CR-028.** "None in the Option-A same-file case" and "N/A (Opt A)" are
+> wrong: the library encrypts the key names too, so the old entries stand beside the encrypted ones
+> until they are removed. After an interruption between steps 3 and 4 the next start that opens the
+> store removes them. One whose secret the store lacks or cannot decrypt stays, because it can be
+> the only copy; the first two answers under Design Validation are to be read with this exception.
 
 This guarantees AC-2's "a failure mid-migration must not leave the user unable to
 authenticate."

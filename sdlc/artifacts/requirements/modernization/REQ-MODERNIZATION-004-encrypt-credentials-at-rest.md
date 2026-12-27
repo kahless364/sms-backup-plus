@@ -71,3 +71,5 @@ and rooted devices. `EncryptedSharedPreferences` closes CWE-312 at the single
 
 Boundary: `preferences/AuthPreferences.java` (`getCredentials()`/`setCredentials()` seam).
 Traceability: SEC-002/CAP-003, ARCH-009; MU-004; source assessment 20260529-modernization.
+
+**Note added 2026-12-27 (CR-028, ruling 256):** criterion 3 has one exception. If an interrupted migration has left a readable entry whose secret the encrypted store does not hold or cannot decrypt, the entry stays, because it can be the only copy (CNTR-MODERNIZATION-003, "Readable leftovers").

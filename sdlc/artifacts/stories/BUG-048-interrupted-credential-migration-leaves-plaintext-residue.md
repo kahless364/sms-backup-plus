@@ -2,122 +2,237 @@
 type: bug
 status: ready
 artifact_type: bug
-severity: low
-priority: medium
-complexity: low
+severity: high
+priority: high
+complexity: medium
 parallel_eligible: true
 iteration: 1
-requirements: []
-design_docs: []
+requirements:
+  - REQ-MODERNIZATION-004
+design_docs:
+  - DES-MODERNIZATION-004
 integration_contracts:
   - CNTR-MODERNIZATION-003
+  - CNTR-MODERNIZATION-004
 dependencies: []
 related_items:
   - U-087
   - BUG-042
+  - BUG-008
+  - U-040
+  - U-054
+  - BUG-032
+  - BUG-043
+  - U-089
+  - U-092
 platforms: []
 tags: []
 id: BUG-048
-title: If the app is killed in the middle of the one-time credential migration, the readable password stays in its private file for good
+title: One failed opening of the credential store blocks manual, incoming and broadcast backups and every restore for good; a password left readable by an interrupted migration is never removed
 domain: build
 origin: code-review
 updated_at: '2026-12-24T06:45:00.914Z'
 ---
 
-# BUG-048: If the App Is Killed in the Middle of the One-Time Credential Migration, the Readable Password Stays in Its Private File for Good
+# BUG-048: One Failed Opening of the Credential Store Blocks Backups and Restores for Good; a Password Left Readable by an Interrupted Migration Is Never Removed
+
+**How to read this record.** *Read*: read in the code or a library at `19531d7c`. *Run*: executed. *Assumed*: neither. **Nothing here was run.** `…` stands for `app/src/main/java/com/zegoggles/smssync`; "the class" is `…/preferences/EncryptedPrefsSecretStore.java`.
+
+**Words.** *Store*: the encrypted credential store. *Opening*: `getEncrypted()`, which needs the phone's key store. *Marker*: "migration complete", inside the store. *Mark*: the flag "encryption failed" (`__secretstore_encryption_degraded__`) in the file `credentials_meta`. *Old entries*: the readable `login_password`, `oauth2_token`, `oauth2_refresh_token` of a build before the store. *Regular backup* and *trigger*: the lasting entries `REGULAR` and `CONTENT_TRIGGER`.
 
 ## Description
 
-At its first start after the update that introduced the encrypted credential store, the app moves the mail password and the two OAuth tokens from the old, readable settings file into the encrypted one. It does this in two writes: first the encrypted copy with a "migration complete" marker, committed synchronously; then the removal of the three readable entries from the old file.
+One cause, two effects. At every start of the app a background thread runs `migrateFromPlaintext()`. **When it finds the marker it returns at once (`:229-231`, `:267-269`), before anything is tidied up.**
 
-If the app's process ends between the two writes (the window is milliseconds, in that one start), the next start finds the marker and returns at once. **Nothing ever removes the readable entries afterwards.** The password or tokens then stay readable in the app's private file for as long as the app is installed. The same early return also skips the line that clears the "encryption degraded" flag, so a flag set by an earlier start (the key store was unavailable then) would stay on, and backups stay blocked.
+1. **The mark stays for good (the serious one).** If the store cannot be opened at a start, the class sets the mark (`:253-263`), also when the migration was finished long ago. The next start opens the store, finds the marker and returns before the line that takes the mark away (`:290`). No later start does better. The mark refuses manual backups, incoming backups, backups asked for by another app, and restores.
+2. **Old entries stay for good (the original finding, SR-1 of story U-087).** The migration writes the encrypted values and the marker, then removes the old entries. If the process ends between the two writes, the next start finds the marker and returns. The password or tokens stay readable in the app's private file.
 
-The contract of the credential store promises otherwise: CNTR-MODERNIZATION-003, "Interruption safety": "crash after step-3 commit before step-4 clear → marker short-circuits and an opportunistic clear removes any residue." The code has the short-circuit and no clear.
+### What the mark stops, and what it does not (read)
 
-Found by reading in the security review of story U-087 (finding SR-1), confirmed by reading by that story's QA and by the orchestrator. **Not reproduced.** It is older than U-087 and has nothing to do with its change; it came up because U-087's device step ends the app's process many times.
+| Path | With the mark |
+|------|---------------|
+| "Backup", "Skip", "Restore" on the screen | Refused, with "Encryption error — backup paused" (`…/activity/MainViewModel.kt:132`, `:168`) |
+| A new message (incoming backup) | Refused, log line only (`…/scheduler/WorkManagerScheduler.kt:144`) |
+| A backup asked for by another app | Refused, log line only (`:395`) |
+| Registering the regular backup or the trigger (settings change, app update, restart) | Refused (`:187`, `:213`, `:265`, `:337`) |
+| **A regular backup that is already registered** | **Runs, and succeeds if the store opens again:** the worker does not ask for the mark (BUG-032, item 3) |
+
+So "all backups are blocked" is not exact: the regular backup goes on, **until the next change of a schedule setting or the next app update.** Both cancel the two entries first and are then refused the new ones (`…/App.java`, `rescheduleJobs()`; BUG-043, row g). From then on nothing backs up. With the regular schedule "Never" that is so from the first day.
+
+### Can the mark go away in another way? No (read)
+
+Only `migrateFromPlaintext()` writes the mark (search over `app/src/main`), and only `App.onCreate` leads to it (`App.java:200-218`), once per process, on its own thread.
+
+- Entering the password or signing in again stores the value and leaves the mark. **The screen promises the opposite:** "Backup and restore are blocked until credentials are re-entered" (`values/strings.xml:85`).
+- Reset, account removal, restart and app update leave it. Clearing the app's data removes it, together with the settings and the positions of the last backup.
+
+### The cases
+
+| | State at a start | Today | Wanted |
+|---|---|---|---|
+| A | Marker there, mark set by an earlier failed opening; the store opens | **The mark stays for good** | The mark goes; automatic backups are registered again (AC-1 to AC-3) |
+| B | No marker, mark set; the store opens | Values move, mark goes. But **a password entered in the meantime is replaced by the old one** (`:275-277` write without looking) | As today, but what the store already holds wins (AC-4) |
+| C | Marker there, old entries left | They stay for good | Removed, if the store holds a value for them (AC-6, AC-7) |
+| D | The store cannot be opened, at this and every later start (key lost, file from another phone) | Mark stays, nothing removed or read | The same (AC-5). The way out is BUG-042, item 2 |
+| E | Marker there, store opens, one value cannot be decrypted | `get` answers "none" | The same; the mark goes, an old entry of that name stays |
+| F | A new phone set up from a cloud backup: the mark is copied, the credentials file is not | No marker: like B, the mark goes | The same |
+| G | Marker there, no mark, no old entries (the normal case) | Nothing is written | The same (AC-8) |
+
+**Does a failed opening do lasting harm to the file?** No, as read in `tink-android` 1.8.0: existing key sets are only read, and an error is passed on. So case A is real if the key store fails for a moment. How often that happens is not known.
+
+**Later openings in the same process** (read): a failure is not remembered; each `AuthPreferences` has its own store object, and each use tries again. The credentials can be usable seconds after the start while the mark refuses every backup.
+
+## Severity
+
+**High; before: low.** One short failure stops the app's main function without an end, the advice on the screen does not help, and the only cure costs the settings and a second upload of all messages. Automatic backups can stop without a sign. Not critical: no message or password is lost, and it has never been seen. **Priority high:** the product owner made it the first item of sprint 026 (2026-12-27). It must also come before BUG-032, item 3, which would make the mark stop the regular backup too. Effect 2 alone would still be low: a window of milliseconds in one start, in a private file.
 
 ## Steps to Reproduce
 
-Not run. By the code:
+Not run; to be shown by tests, with a store whose `getEncrypted()` the test controls.
 
-1. A device with the old, readable credentials (a build before the encrypted store) and a stored password.
-2. Install a build with the encrypted store and start it; end the process after the encrypted commit and before the removal (a test can do this by a store whose second commit throws, or by a hook between the two writes).
-3. Start the app again.
-4. Observe: the marker is found, the method returns, and the old file still holds `login_password` (and the tokens, if there were any) in readable form.
+1. **Effect 1.** Migrate. New object whose opening throws: `migrateFromPlaintext()`. New object whose opening works: `migrateFromPlaintext()`. `isEncryptionDegraded()` is still true.
+2. **Effect 2.** A store with marker and password, and an old file that still holds `login_password`: `migrateFromPlaintext()`. The old entry is still there.
+3. **Case B.** Old password "old", no marker, the store already holds "new": `migrateFromPlaintext()`. The store now holds "old".
 
 ## Expected Behavior
 
-When the marker is present, the three readable entries are removed if they are still there, and the "encryption degraded" flag is cleared, before the method returns (the contract's "opportunistic clear").
+As the column "Wanted". In no case does the app read or write a credential in readable form to get a backup going, and in no case does it clear or replace the encrypted file by itself.
 
-## Actual Behavior
-
-`EncryptedPrefsSecretStore.migrateFromPlaintext()` returns as soon as it finds the marker. The readable entries and a set flag stay.
-
-## Evidence
-
-`app/src/main/java/com/zegoggles/smssync/preferences/EncryptedPrefsSecretStore.java`, at the commit that closes story U-087:
-
-- `:267-269`: `if (enc.contains(MIGRATION_COMPLETE_KEY)) { return; }`: the short-circuit, with nothing before the return.
-- `:274-279`: the encrypted values and the marker, committed synchronously ("the durability barrier").
-- `:282-286`: the removal of `login_password`, `oauth2_token` and `oauth2_refresh_token` from the old file, in a second commit.
-- `:290`: `setEncryptionDegraded(false)`, after both.
-
-Contract: `sdlc/artifacts/design/contracts/CNTR-MODERNIZATION-003-…md`, the rules "No plaintext residue" and "Interruption safety" (about lines 166 to 173) and the table of crash points (about line 247: "After step-3 commit, before step-4 clear … marker short-circuits; opportunistic clear").
-
-On the engagement's own virtual device the migration finished long ago: on 2026-12-24 the three entries occurred 0, 0 and 0 times in the old file (counts only, read for U-087's device step).
+**In the same process** the mark stays, even if the store opens there later; it goes at the next start (WA-1).
 
 ## Acceptance Criteria
 
-- [ ] AC-1: Given the encrypted store with the marker and an old file that still holds one or more of the three readable entries, when the migration method runs, then the three entries are gone from the old file afterwards and the encrypted values are unchanged. A test proves it and fails on today's code.
-- [ ] AC-2: Given the same state with the "encryption degraded" flag set, then the flag is cleared. A test proves it and fails on today's code.
-- [ ] AC-3: Given the marker and an old file without the entries (the ordinary case at every later start), then nothing is written (no commit to either file); a test proves it, so that a start does not gain a write.
-- [ ] AC-4: The order that makes the migration safe is unchanged: the readable entries are never removed before the encrypted commit has returned; the tests of the migration pass unedited.
-- [ ] AC-5: If the readable value differs from the encrypted one when the residue is found (the user changed the password between the two starts through a path that wrote the old file: the planner says whether such a path exists), the record says which one wins and why; no secret is logged.
-- [ ] AC-6: The log line for a removed residue names no value and no account.
+**Terms.** *Start* = what `App.onCreate` starts for the migration, run to its end, with what it hands to the main thread. **Red** = fails at `19531d7c`; **guard** = holds today and must hold. Labels are derived, not run. All are unit tests; the orders are forced, not timed.
 
-### Integration Criteria (if fix modifies component boundaries)
+- [ ] AC-1 (the mark goes; **red**): Given the marker and the mark, when a start opens the store, then `isEncryptionDegraded()` is false afterwards, also for a new object, and `scheduleManual`, `scheduleIncoming`, `scheduleImmediate` and `scheduleRestore` enqueue again. This holds for **both** early returns (`:229` and `:267`), or the first one is removed.
+- [ ] AC-2 (automatic backups come back): Given a start at which the mark was set before and is gone after the migration:
+  - (a) (**red**) auto backup on, neither entry registered: afterwards the regular backup and the trigger are registered.
+  - (b) (**red**) the same start is the one after an app update, whose settings event cancels both entries: afterwards both are registered, whether the event is handled before the mark goes, or after.
+  - (c) (**guard**) a regular backup that is still registered keeps its id, and nothing is cancelled by the recovery itself.
+  - (d) (**guard**) auto backup off: nothing is registered. Regular schedule "Never": no regular backup. Incoming schedule "Never": no trigger.
+  - (e) (**guard**) a start at which the mark was not set, or is still set at the end, makes no call to the scheduler.
+- [ ] AC-3 (the screen; **red**): Given the main screen was opened during such a start and shows the encryption error, when the mark has gone, then the state no longer carries `EncryptionDegradedException`. Another state (a running backup, another error) is not replaced. If the mark stays, the error stays.
+- [ ] AC-4 (failed before the migration): Given no marker, the mark, and old entries, when a start opens the store, then
+  - (a) (**guard**) the store holds the values and the marker, the old entries and the mark are gone;
+  - (b) (**red**) a value the store already holds is kept, and the old entry of that name is removed.
+- [ ] AC-5 (lasting failure; **guard**): Given an opening that fails at three starts in a row, with and without old entries, then the mark is set after each; the credentials file is unchanged, entry by entry; `get("login_password")` is null although an old entry exists; `put` throws and writes no readable entry; the scheduler refuses as today.
+- [ ] AC-6 (old entries are removed; **red**): Given the marker and old entries for which the store returns a value, when a start opens the store, then these old entries are gone and the store's values and marker are unchanged. If the two values differ, **the store's wins:** no code has written the old entries since the store came, so the store's value is never the older one. One test uses a double that keeps old and encrypted entries **in one file under different names**, as the library does.
+- [ ] AC-7 (nothing is lost; **guard**, tested against fault F-5): Given the marker and three old entries, of which the store holds one, lacks one and fails to decrypt one, then only the first is removed, no exception leaves the method, and the mark goes.
+- [ ] AC-8 (no needless write): A start in case G writes to neither file (**guard**). A failed opening while the mark is already set does not write it again (**red**).
+- [ ] AC-9 (order and existing tests; **guard**): An old entry is removed only after the store's commit has returned. The tests of `EncryptedPrefsSecretStoreDegradedTest`, `EncryptionDegradedGateTest`, `AuthPreferencesTest`, `CredentialMigrationGateTest` and the scheduler pass unedited. The gate passes; no coverage floor is lowered. `@Test` count at `19531d7c`: 1225; the new count is recorded.
+- [ ] AC-10 (log): One line when the mark goes and one when old entries are removed. New lines name no value, account or exception text.
 
-- [ ] IC-1: CNTR-MODERNIZATION-003's sentence on the opportunistic clear is met as worded, or the contract is corrected by a change record if the planner finds the sentence itself wrong.
+**Faults the tests must catch** (each put in alone, then taken out; recorded):
 
-## Impact Analysis
+| Fault | Caught by |
+|---|---|
+| F-1: the mark is taken away only at the second early return | AC-1 |
+| F-2: the mark is taken away before the opening, or after a failed one | AC-5 |
+| F-3: the registration is left out; F-4: it goes through `cancelAll()` | AC-2 (a), (b); (c) |
+| F-5: old entries are removed without asking the store | AC-7 |
+| F-6: the migration overwrites what the store holds | AC-4 (b) |
+| F-7: the mark is written at every start | AC-8 |
+| F-8: the encryption error is taken off the screen while the mark stays | AC-3 |
 
-- **Who is affected:** a user whose app was killed in the few milliseconds between the two writes of the one start that migrated. For the owner's devices: the virtual device is not affected (checked); the owner's phones cannot be checked from here (the check needs a debuggable build and `run-as`, or a look at the file on a rooted device).
-- **What is exposed:** the mail password (an app password of the mail account) or the OAuth tokens, readable in the app's private settings file. Another app cannot read that file. A device-to-device transfer or a backup of app data can copy it (BUG-042 is about exactly that file).
-- **Why low:** a window of milliseconds in one start in the app's life; no remote trigger; the file is private. But the consequence lasts for good and the contract promises the opposite.
+### Integration Criteria
+
+- [ ] IC-1: A change record for CNTR-MODERNIZATION-003 is approved **before** the code (see "Contract").
+- [ ] IC-2: A test goes through the entry point that `App.onCreate` calls, and a check shows that `App.onCreate` calls it.
+- [ ] IC-3: File name and key of the mark, and the marker, are unchanged, so that marks already on a phone are found.
+- [ ] IC-4: The recovery does not send the settings event. CNTR-MODERNIZATION-004, Rule 4b, stays true: "Starting the process or opening the main screen does not emit the event."
+
+## A Block That Already Exists on a Phone
+
+The update lifts it without any action or password, if the store can be opened. Installing it starts the app (`…/receiver/PackageReplacedReceiver.java`); that start takes the mark away.
+
+**The trap:** the same start handles the settings event of the update, which cancels the regular backup and the trigger and asks for new ones. It runs beside the migration, so it can still see the mark and be refused. **Without AC-2 (b) the update that lifts the block could end the last automatic backup.** Messages that arrived during the block are not lost: the position of the last backup has not moved. A regular backup registered anew runs at once and takes them. With "Never", the next message, a tap, or story U-092 does.
+
+If the store still cannot be opened, the mark stays, rightly.
+
+## Contract
+
+A change record comes first. Sentences of `sdlc/artifacts/design/contracts/CNTR-MODERNIZATION-003-secret-store.md` that become untrue:
+
+| Line | Sentence | Why |
+|---|---|---|
+| 71 | "no-op once MIGRATION_COMPLETE marker is set" | A start with the marker may take the mark away and remove old entries |
+| 156-157 | "If the marker is present, the routine is a no-op (return immediately)." | The same. It already contradicts 172-173 |
+| 162; 226 | "if marker present → return;" and the example's first line | The same |
+| 163; 231-234 | "`put` each present secret as ciphertext" and the example | Not if the store already holds one (AC-4 b) |
+| 166-167 | "the three key strings MUST NOT be readable as plaintext from any backing file" | An old entry the store does not hold stays (AC-7) |
+| 172-173; 247 | "an opportunistic clear removes any residue" | Only what the store holds (AC-7) |
+
+**Already untrue or missing today;** the same change record should settle them:
+
+- 167-168 and 247, "the encrypted store overwrites in place": the library encrypts the names too (read), so old entries stay beside the new ones until they are removed. DES-MODERNIZATION-004, lines 269 and 277, says the same.
+- **The contract does not mention the mark at all,** nor `isEncryptionDegraded()`: when it is set, when it goes, what it refuses.
+- 194-196, "the only consequence is a one-time re-auth": not after a lost key (BUG-042, item 2). Leave it to that record.
+
+DES-MODERNIZATION-004, line 231, needs a dated note. No sentence found in CNTR-MODERNIZATION-004 becomes untrue; its caller note (line 56) already names `App` for both registrations.
 
 ## Suggested Approach
 
-In the branch that finds the marker: if the old file contains any of the three keys, remove them in one commit; clear the degraded flag if set; then return. A few lines, with the tests of AC-1 to AC-4. It can be planned alone or with BUG-042, which concerns the same file.
+1. **In the class:** one tidy-up for both early returns. Old entries: for each of the three names that is present, ask the store for its value; if there is one, remove the old entry; one commit for all. Then take the mark away if it is set. In the migration itself, skip a name the store already holds. Set the mark only if it is not set.
+2. **At the start:** read the mark before and after the migration. If it was set and is gone, post **one step to the main thread**: with auto backup on, `scheduleRegular()` and, with an incoming delay above 0, `scheduleContentTrigger()`, without `cancelAll()`; and replace the encryption error on the screen if it is the current state. The settings event and the screen's check also run on the main thread, so each of them runs wholly before or wholly after this step, and no order is left in which the old mark wins.
+3. Put step 2 in a small class, so that a test can reach it.
+4. Correct the comments that become untrue: the class (`:58-66`, `:199-200`, `:299-307`; `:326-328` is untrue today, BUG-042), `SecretStore.java:52-66`, `App.java` at the migration.
+
+A note for the tests: a double that overrides `getEncrypted()` never reaches the first early return, because the private field stays empty.
 
 ## Affected Code
 
-- `app/src/main/java/com/zegoggles/smssync/preferences/EncryptedPrefsSecretStore.java` (`migrateFromPlaintext`, the branch at `:267-269`)
-- The tests of the migration under `app/src/test/java/com/zegoggles/smssync/preferences/` (the planner names them)
+- `…/preferences/EncryptedPrefsSecretStore.java`, `…/App.java`, a new small class for the start; comments in `…/preferences/SecretStore.java`
+- `app/src/test/java/com/zegoggles/smssync/preferences/EncryptedPrefsSecretStoreDegradedTest.java` (new tests beside the existing ones); tests for the new class
+
+## Impact Analysis
+
+- **Who is affected:** any phone on which the opening failed at one start since story U-054 made the mark refuse backups. Its owner sees "Encryption error — backup paused" at each opening of the app. Whether the owner's phones are in this state is not known.
+- **Exposure by effect 2:** a readable mail password or tokens in the app's private file. Other apps cannot read it; a transfer to a new phone can copy it (BUG-042). On the virtual device the three names occurred 0 times on 2026-12-24 (run then, counts only).
+- **Risk of the change:** removing an old entry the store does not hold (AC-7); taking the mark away while credentials are still only readable ones (AC-5).
 
 ## Existing Behavior to Preserve
 
-- The migration's order and its synchronous commit; the behaviour when the key store is unavailable (no migration, the flag set, a retry at the next start).
-- No write at an ordinary start.
+- The order of the migration and its synchronous commit; a retry at each start after a failure; the mark after a failed opening, also when the migration is complete.
+- All refusals of story U-054. No key-store work on the main thread at a start (story U-035).
+- A process that ends between the mark's removal and the step on the main thread leaves the registrations missing, as in BUG-043, row g. The window is milliseconds; accepted.
 
 ## Verification Steps
 
-1. Tests for AC-1 to AC-4, failing first where the criteria say so.
-2. The gate: `./gradlew :app:assembleDebug :app:testDebugUnitTest :app:jacocoTestCoverageVerification`.
+1. The tests, each red one first seen failing; the table of faults.
+2. `./gradlew :app:assembleDebug :app:testDebugUnitTest :app:jacocoTestCoverageVerification`.
+3. **Device (`Pixel_9_Pro`): the cure itself cannot be shown there.** A failed opening, a mark or an old entry would have to be written into the app's data or forced through the key store, and neither is allowed. What can be shown, by reading only, is that a healthy app is unharmed:
+   - after the update: mark not set, three names 0 times (counts only), regular backup and trigger registered;
+   - after two further cold starts: modification times of `credentials.xml` and `credentials_meta.xml` unchanged;
+   - the main screen shows no encryption error.
+
+   The record of the build says that the cure rests on tests with a double, not on the real key store.
+
+## Open Question for the Owner
+
+**Q-1: Should a notification tell you when backups are blocked because the credential store cannot be opened?**
+
+- After this fix only a *lasting* failure still blocks. The app's screen says so, but only when you open it.
+- The notification of story U-089 covers it in part (read). Refused backups are not counted. A regular backup that is still registered runs, fails at the login and is counted, so the notification comes after about a day. After a settings change or an app update no entry is left, and nothing tells you.
+- **Recommendation: yes, one notification, but together with BUG-042, item 2.** Today it could not say what helps: by the code, entering the password again fails in that state.
+- **Working assumption:** this record builds no notification.
+
+## Working Assumptions and Scope Concerns
+
+- **WA-1: the mark does not go inside the same process.** A successful later opening happens in a getter or while a password is stored, often on the main thread, and the registrations of AC-2 would be needed there too. The next start does it in one place, off the main thread. Cost: until the process ends, backups stay refused, also after the password was entered again as the screen advises. *Alternative:* a stored password also ends the block.
+- **SC-1:** After an interrupted migration *and* a later sign-out, the store lacks the tokens, so AC-7 keeps their old entries readable. Two rare events together; to copy them back would undo the sign-out. *Alternative:* `remove()` also removes the old entry of that name.
+- **SC-2:** The migration does not look at the answer of its commit (`:279`), against the contract's lines 199-200. No loss follows, as read in Android's `SharedPreferencesImpl` (level 36): both writes go to one file, and the second writes the whole content. Left as it is.
+- **SC-3:** By the order of calls in `tink-android` 1.8.0, a **new** credentials file whose key store fails at the wrong moment could get its key set unencrypted. Not examined further; not part of this record.
+
+**Out of scope:** the way out of a lasting failure and the exclusions (BUG-042); the mark at the start of a worker (BUG-032, item 3); missing registrations for other reasons (BUG-043); waiting messages at a start (U-092).
 
 ## Root Cause Analysis
 
-The idempotency check (the marker) was put in front of everything, the clean-up included. The contract's crash-point table foresaw the case; the code did not carry it over.
-
-## Technical Context
-
-- Five lines of a neighbouring class, `CredentialMigrationGate.java` (157, 164, 165, 172, 173), are covered only by timing (BUG-039, item 3): the tests of that gate are thread-dependent; new tests for this record should not add to that.
+The check for the marker was put in front of everything, tidying up included. The contract's table of crash points foresaw the old entries; the code did not carry it over. Story U-040 then added the mark for the time *before* the migration (its tests cover only that), but set it at every failed opening. Story U-054 made it refuse backups, which turned a wrong flag into a block.
 
 ## Supporting Documentation
 
-- `sdlc/artifacts/build/sprints/sprint-025/U-087/review-security.md` (SR-1 and its advice for the device step)
-- `sdlc/artifacts/build/sprints/sprint-025/U-087/qa-results.md` (confirmation by reading)
-- CNTR-MODERNIZATION-003; BUG-042
-- Decision appendix, Record 76
+- `sdlc/artifacts/build/sprints/sprint-025/U-087/review-security.md` (SR-1) and `qa-results.md` beside it; decision appendix, Records 76 and 110
+- CNTR-MODERNIZATION-003; DES-MODERNIZATION-004; REQ-MODERNIZATION-004; BUG-008, U-040, U-054; BUG-042, BUG-043
 
 ## Implementation Notes
 <!-- Added by agents during build -->
@@ -127,5 +242,6 @@ The idempotency check (the marker) was put in front of everything, the clean-up 
 
 ## Notes
 
-- Raised by the orchestrator on 2026-12-24 from the security review of story U-087.
-- Not verified: nothing was run; whether any of the owner's phones is in this state is unknown.
+- Raised by the orchestrator on 2026-12-24 from the security review of story U-087, as the interrupted migration alone.
+- 2026-12-27: rewritten after the finding that the same early return leaves the mark set for good.
+- **Not verified:** nothing was run; no failed opening has been seen on a device; how often a key store fails for a moment; what the real library does in the cases above, beyond its compiled code; whether any of the owner's phones has the mark or old entries.

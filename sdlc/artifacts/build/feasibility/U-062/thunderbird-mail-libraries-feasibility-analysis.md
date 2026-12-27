@@ -4187,3 +4187,24 @@ Recorder: Orchestrator.
 Rulings in this record: 253.
 
 Recorder: Orchestrator.
+
+---
+
+### Record 111 — 2026-12-27 (sprint 026: the stories are written; the product owner's answers; ruling 254)
+
+**Written:** U-090 (the restore worker), U-091 (the end of a restore for the user), U-092 (the look at the start), U-093 (build upkeep and the first start of the shrunk release build).
+
+**Decided by the product owner on 2026-12-27:**
+
+1. **BUG-048 is the first item of the sprint.** Read by the author of U-093 and confirmed in the code by the orchestrator: `EncryptedPrefsSecretStore.migrateFromPlaintext` sets the mark "encryption degraded" whenever the encrypted store cannot be opened at a start, also long after the migration. The next start that can open it finds the migration marker and returns before the line that takes the mark away. Backups and restores then stay blocked for good. The record named only a window of milliseconds. Not seen, not run.
+2. **A lost connection during a restore:** keep trying within the cap (about 8 minutes), then end as incomplete.
+3. **After a restart of the phone** the look may plan a backup if a message waits. This narrows the answer of 2026-12-22 (Record 26) for that case alone.
+4. **The trial app** (the shrunk release build with an id of its own) may be installed on `Pixel_9_Pro` and is removed afterwards.
+
+**Found by U-091's author, read in the code:** today the SMS role goes back only while the app's screen is visible. After Home during a restore the app stays the SMS app until it is opened again, and an MMS that arrives is lost. The owner was told to keep the app on the screen until U-091 is built.
+
+**Ruling 254 (orchestrator), on the points between the stories:** a restore closes its mail connections in U-091 (BUG-058, AC-1), because "Stop" could otherwise keep the role with the app for minutes; the working assumptions that were not put to the owner stand and are named at each close; BUG-043, item 1, stays out; the order is BUG-048, U-090, U-091, U-092, U-093.
+
+Rulings in this record: 254.
+
+Recorder: Orchestrator.
