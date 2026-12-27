@@ -1,0 +1,47 @@
+#### R against I0
+== merged manifest debug
+elements 117 -> 117  [as forecast]
+manifest-exit=0
+== packaged manifest debug
+rows that differ 0 by number, 0 by name
+elements 117 -> 117  [as forecast]
+packaged-exit=0
+== APK entries debug
+entries 537 -> 537, res/ 438 -> 438
+entries-exit=0
+== merged manifest release
+elements 117 -> 117  [as forecast]
+manifest-exit=0
+== packaged manifest release
+rows that differ 0 by number, 0 by name
+elements 117 -> 117  [as forecast]
+packaged-exit=0
+== APK entries release
+entries 517 -> 517, res/ 438 -> 438
+entries-exit=0
+== releaseRuntimeClasspath
+MOVED androidx.core:core-role 1.0.0-beta01 -> 1.1.0  [as forecast]
+coordinates 83 -> 83
+coords-exit=0
+== debugRuntimeClasspath
+MOVED androidx.core:core-role 1.0.0-beta01 -> 1.1.0  [as forecast]
+coordinates 83 -> 83
+coords-exit=0
+== debugUnitTestRuntimeClasspath
+MOVED androidx.core:core-role 1.0.0-beta01 -> 1.1.0  [as forecast]
+coordinates 133 -> 133
+coords-exit=0
+== R8 kept names
+kept names 135 -> 135: 0 new, 0 gone, forecast 0 and 0  [as forecast]
+kept-exit=0
+== R8 configuration
+rules-exit=0
+== mapping of the app and the mail library
+classes 520 -> 520; another short name: 0
+names-exit=0
+== coverage
+coverage-not-accepted=0
+cov-diff-exit=0
+
+VERDICT as-forecast=8 not-forecast=0 stop=0 broken=0 parts=12/12
+verdict-exit=0

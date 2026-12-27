@@ -1,0 +1,51 @@
+# Why the two warning checks of I0 are blind (read from the raw log of run I0-gates; no further Gradle run)
+run: ./gradlew --console=plain --offline --no-build-cache --no-configuration-cache --warning-mode all clean :app:assembleDebug :app:testDebugUnitTest :app:jacocoTestReport :app:jacocoTestCoverageVerification :app:assembleRelease
+lines that begin with 'w: ': 0
+blocks 'Problem found: Kotlin compiler', by kind:
+     11 Problem found: Kotlin compiler: DEPRECATION
+      1 Problem found: Kotlin compiler: UNNECESSARY_SAFE_CALL
+     15 Problem found: Kotlin compiler: USELESS_CAST
+blocks in all: 27
+w: lines in U-087's record of the same three tasks (a gate without the flag): 33
+lines naming coroutineContext: 0
+blocks whose Location is BackupWorker.kt or RestoreWorker.kt in app/src/main: 0
+-- locations (task sources: main twice, debug and release)
+      2 app/src/main/java/com/zegoggles/smssync/activity/SmsDefaultRoleHelper.kt:111
+      2 app/src/main/java/com/zegoggles/smssync/activity/SmsDefaultRoleHelper.kt:116
+      1 app/src/test/java/com/zegoggles/smssync/activity/StatusPreferenceFlowHelperTest.kt:66
+      1 app/src/test/java/com/zegoggles/smssync/activity/StatusPreferenceFlowHelperTest.kt:80
+      1 app/src/test/java/com/zegoggles/smssync/preferences/EncryptionDegradedGateTest.kt:57
+      1 app/src/test/java/com/zegoggles/smssync/service/BackupWorkerIntegrationTest.kt:157
+      1 app/src/test/java/com/zegoggles/smssync/service/BackupWorkerIntegrationTest.kt:291
+      1 app/src/test/java/com/zegoggles/smssync/service/BackupWorkerIntegrationTest.kt:90
+      1 app/src/test/java/com/zegoggles/smssync/service/BackupWorkerLoopCancellationTest.kt:149
+      1 app/src/test/java/com/zegoggles/smssync/service/BackupWorkerTest.kt:40
+      1 app/src/test/java/com/zegoggles/smssync/service/BackupWorkerTest.kt:60
+      1 app/src/test/java/com/zegoggles/smssync/service/BackupWorkerWatermarkTest.kt:90
+      1 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsBackupTest.kt:279
+      1 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsBackupTest.kt:371
+      1 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt:353
+      1 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsFixtures.kt:451
+      1 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsOverlapAndGuardsTest.kt:75
+      1 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsSkipResetRestoreTest.kt:161
+      1 app/src/test/java/com/zegoggles/smssync/service/LateVisibleSmsSkipResetRestoreTest.kt:172
+      1 app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerCheckpointTest.kt:114
+      1 app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerCheckpointTest.kt:248
+      1 app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerCheckpointTest.kt:293
+      1 app/src/test/java/com/zegoggles/smssync/service/RestoreWorkerTest.kt:43
+      1 app/src/test/java/com/zegoggles/smssync/service/WorkManagerSchedulerRegularBootTest.kt:81
+      1 app/src/test/java/com/zegoggles/smssync/service/WorkManagerSchedulerTest.kt:56
+-- the known cause, in the repository
+625:**Why the gate log is blind.** With `--warning-mode all` the Kotlin 2.4.21 plugin prints each warning as a block: `Problem found: Kotlin
+626-compiler: <ID> (id: …)`, two text lines, then `Location: <file>:<line>`. I5's gate log has no `w:` line and 26 blocks; the writer pass
+627-of the same tree has 31 `w:` lines. The five missing are the **last five "Cast is redundant" warnings in the writer pass's order**, and
+628-exactly 15 are shown; the other kinds, 11 blocks, are complete. So it is a cap of 15 per kind, not the removal of duplicates
+629-(inferred from this one log). A block has no column either.
+5185:13. **H-13, for U-072 and U-073 (Amendment A7):** since Kotlin 2.4.21 a run with `--warning-mode all` prints no `w:` line, and at most 15
+5186-    warnings of a kind in another form. Read compiler warnings from a run without the flag (the writer pass, or KC), and believe a
+5187-    count of 0, the F-1 rule's included, only if the same log shows at least one compiler warning.
+5188-14. **H-14, a device check offered to U-073 or the library swap (Amendment A8, ruling 148; reworded by Amendment A11, SR-2; not part of this story).** "On an
+224:- The gate runs **without** `--warning-mode all`, because since Kotlin 2.4.21 that flag hides the compiler's warning lines. It starts with
+225-  `clean` and without the build cache, so everything compiles.
+-- the flag in this story's tool
+52:gates() { local k=$1 n=${2:-$1} c; run $n-gates $OFF --warning-mode all $GATES || return 1; echo "$n" > "$WORK/$k-gates-name"

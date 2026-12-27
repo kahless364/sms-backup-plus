@@ -1,0 +1,15 @@
+kotlin-warnings=0 coroutineContext-in-the-workers=0
+ctx=BLIND
+TASK :app:compileDebugKotlin warnings=0
+TASK :app:compileDebugUnitTestKotlin warnings=0
+TASK :app:compileReleaseKotlin warnings=0
+kotlin-warnings=0 errors=0
+STOP BLIND: no compiler warning of any kind in this log (ruling 141)
+kwarn-exit=1
+JAVAC warning: [options] source value 8 is obsolete and will be removed in a future release
+JAVAC warning: [options] target value 8 is obsolete and will be removed in a future release
+JAVAC warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+JAVAC warning: [options] source value 8 is obsolete and will be removed in a future release
+JAVAC warning: [options] target value 8 is obsolete and will be removed in a future release
+JAVAC warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+JAVAC warning: The following options were not recognized by any processor: '[dagger.fastInit, dagger.hilt.android.internal.disableAndroidSuperclassValidation, dagger.hilt.android.internal.projectType, dagger.hilt.internal.useAggregatingRootProcessor]'

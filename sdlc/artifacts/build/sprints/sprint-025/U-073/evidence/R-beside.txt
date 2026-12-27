@@ -1,0 +1,19 @@
+# AC-3: pre-release names in the two build files
+app/build.gradle:138:    // U-055 (SE-003/BT-004): upgraded from 1.1.0-alpha06 to 1.1.0 stable.
+app/build.gradle:140:    // and is the first non-alpha/non-beta release of the 1.1.x line that exposes the
+app/build.gradle:144:    // EncryptedSharedPreferences.create() API surface is identical between 1.1.0-alpha06 and
+# AC-3: the same on lines that are no comment
+0
+# AC-5: MainActivityRestoreTest
+<testsuite name="com.zegoggles.smssync.activity.MainActivityRestoreTest" tests="5" skipped="0" failures="0" errors="0" time="1.28"
+# AC-5: the production sources and the test
+app-src-end
+# ruling 243 (1)
+proof good
+# the change
+--- a/app/build.gradle
++++ b/app/build.gradle
+-    implementation 'androidx.core:core-role:1.0.0-beta01'
++    implementation 'androidx.core:core-role:1.1.0'
+# failed tasks of the writer pass
+0

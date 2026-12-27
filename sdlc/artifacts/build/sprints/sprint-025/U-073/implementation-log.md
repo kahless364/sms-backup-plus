@@ -1,0 +1,223 @@
+---
+artifact_type: implementation-log
+story_id: "U-073"
+verdict: ""                        # empty until session 3 has ended: the build is not complete
+agent: "Developer"
+timestamp: "2026-12-27T01:46:50Z"
+files_changed: 2
+files_created: 0
+tests_added: 0
+tests_passing: 1218
+---
+
+# Implementation Log: U-073
+
+## Hand-Over (kept current; read this first)
+
+<!-- HANDOVER -->
+- **Session 1 of 3 goes on:** I0 and R are done; R is committed together with this line. Next: A, then P.
+- **To take it up:** plan section 7.0, "After an interruption", with `resume73 R`.
+<!-- /HANDOVER -->
+- **The plan** is `sdlc/artifacts/build/sprints/sprint-025/U-073/plan.md`, blob
+  `3c4d8c615a96b12dc12a35c55c7af13c36adb1d0` (Amendments A1, A2 and A3). Rulings 239 to 245 stand in the story.
+- **`START` = `504ea552c09f27db4d8b9b429ee7cd5d11cd760c`** (`evidence/I0-start.txt`), the commit of Amendment A3. Run 1 was made
+  on `82694214a3b1b261e8bc051c6dc5e3b82b34be5f` (`evidence/I0-run1-start.txt`); between the two only the plan and the story have
+  changed.
+- **The tools,** taken out of the plan's text by the command of I0: `evidence/tools/u073.py`, blob
+  `fae664c0d1eb3217829e2d1a0ae7559034b93ee4`; `evidence/tools/s73.sh`, blob
+  `d852337d53d9ffd03bafaca2a27a53a517563cf5`. Both are the blobs the plan expects. Run 1 used their versions of Amendment A2
+  (`e57468a3…`, `459a60ee…`).
+- Raw logs, `jacoco.xml`, `mapping.txt` and the resource tables lie in the work folder that the brief names, outside the
+  repository; it is not named here. `E` below is `evidence/` beside this file.
+
+## What Amendment A3 Changed (rulings 244 and 245)
+
+Session 1 stopped after run 1, because the check for Kotlin warnings was blind (row D13; below). Since the amendment:
+
+- **The gates run without `--warning-mode all`,** so their log holds the compiler's `w: ` lines. A blind check is a stop at every
+  increment (row D5a), and the tool refuses the commit.
+- **A run of its own, `wm`, comes before the gates** and has the flag. It records Gradle's own warnings; at R, A, P, C, L and W it
+  is at the same time the enforced `:app:assembleDebug` of AC-14 (f). Nothing about the compilers is read from it.
+- `commit73` asks for the proof lines of ruling 243 (1) itself, and for records made on the build files as they stand. A lost rule
+  that names the app, the mail library or a component of the manifest is a `[STOP]` by itself.
+- Every Gradle run has `-Pandroid.builder.sdkDownload=false`.
+- **Run 1 stays in the record as what it is:** a whole gate with the flag. Its records have names of their own (`I0-run1-…`).
+
+## I0 — Start and Baseline (AC-1; runs 1 to 4)
+
+The start check was made twice, on the two commits above; the two records differ in the `START` line and nowhere else.
+
+`E/I0-start.txt`, no line differs from the plan's "Expected": `START`; nothing before `porcelain-end` and before
+`changed-since-planning-end`; `tools=ok`; eight files `ok`, `state-exit=0`; `components 995 also-trust 0`;
+`waiting-marked-open 0`; the twelve change records `implemented`; the 25 stories and bugs `done`; `0` (no note of open
+code in CNTR-MODERNIZATION-004); the mutation log of U-067 is there; `minSdkVersion 24`. Versions in use: Gradle 9.9.2,
+AGP 9.5.2, Kotlin 2.4.21, JDK 25. Nobody else used Gradle (`busy-end` alone).
+
+### Run 1: the gates with the flag, and the stop
+
+`E/I0-run1-gates.txt`: `BUILD SUCCESSFUL in 3m 35s`, `exit=0`; the three dependency reports ended with `exit=0` as well.
+
+| What | Found | As expected | Evidence |
+|---|---|---|---|
+| Tests | `files=121 tests=1220 failures=0 errors=0 skipped=2`; `count 1220`, `ignore 2` | yes | `E/I0-run1-cases.txt` |
+| Classes that rest on library internals | `ac23-exit=0` | yes | `E/I0-run1-cases.txt` |
+| Coverage | `RULES 18`, `floors-exit=0` (smallest spare: 0 lines) | yes | `E/I0-run1-coverage.txt` |
+| Invariants, debug and release | `fgs=1/1 init=0/0 bbr=1/1 min=1 target=1` | yes | `E/I0-run1-apk.txt` |
+| `.so` files; class majors; `SwitchingProvider` | 0 and 0; 61, 61, 52; 18 and 18 | yes | `E/I0-run1-apk.txt` |
+| Coordinates: release, debug, unit test | 83, 83, 133. The tool's `TOTAL` says 84, 84, 135: it also counts the lines of the project's own modules | yes | `E/I0-figures.txt` |
+| Kept names; manifest elements; `res/` entries; classes in the mapping | 135; 117; 438; 520 | yes | `E/I0-figures.txt` |
+| **Kotlin warnings** | **`kotlin-warnings=0`, `ctx=BLIND`, and `STOP BLIND` from `kwarn`** | **no** | `E/I0-run1-warnings.txt` |
+
+### The figure that is not as expected: row D13
+
+The plan expects `ctx-exit=0`. The check found no line that begins with `w: ` and says `BLIND`. Row D5 names the same result
+as a stop, but for C and W only; for the baseline it is row D13: stop after run 1.
+
+**The compiler did run and did warn.** The raw log holds 27 blocks `Problem found: Kotlin compiler: …`: 15 `USELESS_CAST`,
+11 `DEPRECATION`, 1 `UNNECESSARY_SAFE_CALL`. Story U-087's record of the same three tasks, from a gate without the flag, has
+33 `w: ` lines. Story U-071 found the reason: `--warning-mode all` changes the form and shows at most 15 of a kind.
+
+**What the blocks show, and what they do not.** No line of the log names `coroutineContext`, and no block lies in
+`BackupWorker.kt` or `RestoreWorker.kt`. `DEPRECATION`, the kind that such a warning would have, stands at 11, below the 15.
+This is a reading by hand of run 1 and no replacement for the check.
+
+**Nothing was changed to get past it:** no edit of the tool, no second run, no other flags. `lint I0` was not run, because
+row D13 ends the session after run 1.
+
+**The decision:** ruling 244 and Amendment A3. `I0-warnings-blind.txt` and `I0-figures.txt` were made from run 1.
+
+### Run 2: Gradle's own warnings (`wm I0 -`)
+
+`exit=0`, `gradle-warnings=10 kinds=9 assignments=8`, `wm-exit=0` (`E/I0-gradle-warnings.txt`), as expected. The same reading of
+run 1's log gives 12, 9 and 8 (`E/I0-run1-gradle-warnings.txt`), also as expected.
+
+### Run 3: the gates again (`gates I0 I0-r2 && rec I0 -`)
+
+`BUILD SUCCESSFUL in 3m 34s`, `exit=0` (`E/I0-gates.txt`), `rec=done I0`. **The check sees now:**
+`kotlin-warnings=33 coroutineContext-in-the-workers=0`, `ctx-exit=0`; 2, 29 and 2 warnings in the three compile tasks,
+`kwarn-exit=0`; the seven known `JAVAC` lines (`E/I0-warnings.txt`).
+
+Every figure of run 1 came again: tests, coverage (line for line), coordinates, invariants, majors, `SwitchingProvider`
+(`E/I0-cases.txt`, `I0-coverage.txt`, `I0-apk.txt`). One line of the record differs, the SHA-256 of the **release** APK; the
+debug APK is identical. No figure of the plan is meant by it: story U-071 found the same from build to build (its log, "only
+the release APK's hash differs").
+
+### Run 4: lint (`lint I0`, online)
+
+`exit=0`, no new issue; `51 errors were filtered out because they are listed in the baseline file`; 51 baseline entries
+(`E/I0-lint.txt`). **This is the baseline:** no finding stands before the first change, so none about a newer version either.
+
+## R — core-role 1.0.0-beta01 to 1.1.0 (runs 5 to 7; AC-3, AC-5)
+
+**The edit** (`u edit R`): one line of `app/build.gradle`, blob `7d1f4fe0…`, as the plan states (`E/R-beside.txt`).
+
+| Step | Result | Evidence |
+|---|---|---|
+| Writer pass | `BUILD SUCCESSFUL in 3m 30s`, `exit=0`, no failed task | `E/R-beside.txt`, `E/R-lint.txt` |
+| Proof | configuration block unchanged, 0 entries removed or altered, 2 added; `vm-proof-exit=0`, `also-trust=0`. Ruling 243 (1): `proof good` | `E/R-vm-proof.txt`, `E/R-beside.txt` |
+| Components | 995 to 996. Added 1, forecast 1, both 1: `androidx.core:core-role:1.1.0`. `missing=0`, `unread-new=0` | `E/R-vm-proof.txt`, `E/R-vm-added.txt` |
+| Published checksums | `PUBLISHED files=2 equal=2 DIFFERENT=0 not-published=0 no-cached-file=0 not-asked=0`, last line `COMPLETE` | `E/R-published.txt` |
+| Lint | no new issue, 51 filtered, as at I0 | `E/R-lint.txt` |
+| `wm`, the enforced debug build | `exit=0`; 10 warnings, 9 kinds, 8 assignments; nothing new | `E/R-gradle-warnings.txt` |
+| Gates | `BUILD SUCCESSFUL in 3m 5s`, `exit=0`; `files=121 tests=1220 failures=0 errors=0 skipped=2`; `ac23-exit=0`; 18 floors hold | `E/R-gates.txt`, `E/R-cases.txt`, `E/R-coverage.txt` |
+| Compilers' warnings | 33 (2, 29, 2), none for `coroutineContext`; `ctx-exit=0`, `kwarn-exit=0`; none new | `E/R-warnings.txt` |
+
+**The three records against I0** (`E/R-compare.txt`): `VERDICT as-forecast=8 not-forecast=0 stop=0 broken=0 parts=12/12`.
+
+- **Manifests:** no difference, merged or packaged, debug or release. The invariants stand (`E/R-apk.txt`).
+- **Classpaths:** `core-role` 1.0.0-beta01 to 1.1.0 on all three, the forecast of 3.1. Nothing else.
+- **APK entries, R8, mapping, coverage:** no difference.
+
+**Must hold.** AC-3: the search for pre-release names finds three comment lines and no dependency. AC-5: no source file is
+changed; `MainActivityRestoreTest` passes with its five tests, unmodified (`E/R-beside.txt`). No repeat, no row fired.
+
+## Records Made Once
+
+### AC-2: the versions re-resolved on 2026-12-26 (plan, section 1)
+
+GM = Google Maven's version listing, MC = Maven Central's, RN = the library's page of release notes. Read by the planner;
+this log carries the record, the developer did not ask the listings again.
+
+| Coordinate | Today | Newest stable | Source | Newer, excluded | Target |
+|---|---|---|---|---|---|
+| `androidx.core:core-role` | 1.0.0-beta01 | 1.1.0 (2025-03-12) | GM; RN `core` | none | stands |
+| `androidx.annotation:annotation` | 1.1.0 (app), 1.7.1 (vendored) | 1.11.0 (2026-09-23) | GM; RN `annotation` | none | stands |
+| `androidx.preference:preference` | 1.1.0 | 1.2.1 (2023-07-26) | GM; RN `preference` | 1.3.0-rc01 | stands |
+| `kotlinx-coroutines-core`, `-android`, `-test` | 1.7.3 | 1.11.0 | MC; GitHub release 1.11.0 | 1.12.0-rc01 | stands |
+| `lifecycle-runtime-ktx`, `lifecycle-viewmodel-ktx` | 2.6.2 | 2.11.1 (2026-11-18) | GM; RN `lifecycle` | 2.12.0-rc01 | stands |
+| `work-runtime-ktx`, `work-testing` | 2.9.1 | 2.12.0 (2026-09-23) | GM; RN `work` | none | stands |
+| `androidx.security:security-crypto` | 1.1.0 | 1.1.0 (2025-07-30) | GM; RN `security` | none | unchanged |
+| `junit:junit` | 4.13.2 | 4.13.2 (2021-02-13) | MC | none | unchanged |
+| `com.beetstra.jutf7:jutf7` | 1.0.0 | 1.0.0, the only version | MC | none | unchanged |
+
+**No target moved, so D1a decides nothing.** The three release candidates and Gradle 9.9.4 are follow-ups.
+
+### AC-4: three libraries confirmed
+
+- **`security-crypto` 1.1.0: unchanged.** The newest stable, and deprecated: "Deprecated all APIs in favour of existing
+  platform APIs and direct use of Android Keystore" (entries 1.1.0-alpha07 and 1.1.0-beta01). Its replacement is the
+  owner's open item PO-5 (PO-F) and is not begun here. `tink-android` 1.8.0 is not overridden.
+- **`junit` 4.13.2: unchanged.** No newer release on this line since 2021.
+- **`jutf7` 1.0.0: unchanged.** The only version published (CR-010).
+
+### AC-20: going back (plan, section 2.7)
+
+| Question | Answer |
+|---|---|
+| Version of WorkManager's database | 2.9.1: 20; 2.12.0: 24 |
+| Can 2.9.1 open a database of version 24? | Yes, by emptying it (`fallbackToDestructiveMigration()`, which allows a downgrade) |
+| What is lost | WorkManager's own entries only: what waits, retries, results. Not the app's settings, records or credentials |
+| Who registers the backups again | the app, in `PackageReplacedReceiver`, if auto backup is on |
+
+**Rollback cost of S4 on a device: none.** Read by the planner and run by the depth check outside the build, not on a
+device. It is confirmed at W in the artifact that the build resolves (step W.3).
+
+### Shared threads (SC-4)
+
+In WorkManager 2.12.0 the library's own tasks share `Dispatchers.Default` with the workers. On a device with two processor
+cores two blocked runs can hold up a cancel (run by the depth check outside the build). No change here (ruling 240 (4));
+CR-027 states it as a limit of the contract before session 3.
+
+### Forced changes
+
+None so far. SC-1's edit of `MainViewModelTest.kt` belongs to L0 (session 2).
+
+### Capabilities Inventory
+
+This story replaces no code of the app: at R, A and P only version lines of two build files change. What must survive is
+the story's section "Existing Behavior to Preserve", shown at each increment by the whole suite, the manifest invariants
+and the R8 comparison.
+
+### Integration Path
+
+No new production code. The two new test classes come at L0 and W and are run by `:app:testDebugUnitTest`.
+
+### Contract Adherence
+
+The story lists no `integration_contracts` and changes no production file. The invariant of CNTR-MODERNIZATION-005 (the
+exported `BACKUP` receiver) is the `bbr` figure in each `apk.txt`; the scheduler contract's tests run at every increment.
+
+## Runtime Claims
+
+None by this story at R, A and P: it adds no behaviour. That the app behaves as before is claimed only as far as the tests,
+the build and the comparisons named here show it.
+
+## What Is Not Shown
+
+- A network that Android blocks for the app will stop a running automatic backup from W on, and it starts again later.
+- No test covers the block of `MainActivityFlowHelper` that collects the state (the test of L0 covers the events).
+- The behaviour after Android's six-hour limit for a foreground service.
+- A device with two processor cores.
+- Every device step: it is the orchestrator's, after the reviews. The preference screens on 1.2.1 (IC-4) are among them.
+
+## Repeats and Rows That Fired
+
+| Step | Repeat | Row | Result |
+|---|---|---|---|
+| I0, run 1 | run 3, under the name `I0-r2`, by Amendment A3 | D13 | Stop: `ctx=BLIND` in place of `ctx-exit=0`; cured by the amendment |
+
+## Commits
+
+| Increment | Commit | Files outside this folder |
+|---|---|---|
+| R | (named after the commit is made) | `app/build.gradle`, `gradle/verification-metadata.xml` |

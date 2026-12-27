@@ -1,0 +1,64 @@
+START 504ea552c09f27db4d8b9b429ee7cd5d11cd760c
+sdlc/modernization-plan
+porcelain-end
+changed-since-planning-end
+tools=ok
+ok  82cc027eb313c39f774b33c440972c0ef26ecd74 app/build.gradle
+ok  6eaf1978ea09590eb0908023165e348cb8d41fab k9mail-vendored/build.gradle
+ok  c1f18f623687594ded974bed3f499c321c42389b app/src/main/AndroidManifest.xml
+ok  e678679b790df7124d35f56609158c5b2dd8a2ef app/src/test/java/com/zegoggles/smssync/activity/MainViewModelTest.kt
+ok  1e210b04a27696862efbe773d723b06958df57c2 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  b5b89f3789c4f2fb08d4bf072045d66cb4dc213e app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt
+ok  e1c812f49a0c8a32a30edd9e1b3b3a42b952c74f app/src/main/java/com/zegoggles/smssync/activity/MainActivityFlowHelper.kt
+ok  352de240704597caf7ea55f7667bda053d0708e8 app/src/main/java/com/zegoggles/smssync/scheduler/WorkManagerScheduler.kt
+state-exit=0
+components 995 also-trust 0
+waiting-marked-open 0
+CR-010 status: implemented
+CR-011 status: implemented
+CR-016 status: implemented
+CR-017 status: implemented
+CR-018 status: implemented
+CR-020 status: implemented
+CR-021 status: implemented
+CR-022 status: implemented
+CR-023 status: implemented
+CR-024 status: implemented
+CR-025 status: implemented
+CR-026 status: implemented
+U-067 status: done
+U-068 status: done
+U-069 status: done
+U-070 status: done
+U-071 status: done
+U-072 status: done
+U-074 status: done
+U-075 status: done
+U-076 status: done
+U-077 status: done
+U-078 status: done
+U-079 status: done
+U-080 status: done
+U-081 status: done
+U-082 status: done
+U-083 status: done
+U-084 status: done
+U-085 status: done
+U-086 status: done
+U-087 status: done
+U-088 status: done
+U-089 status: done
+BUG-045 status: done
+BUG-049 status: done
+BUG-051 status: done
+0
+sdlc/artifacts/build/sprints/sprint-023/U-067/evidence/mutation-log.md
+24:        minSdkVersion 24
+Picked up JAVA_TOOL_OPTIONS:  -Djava.nio.channels.spi.SelectorProvider=sun.nio.ch.WindowsSelectorProvider -Djdk.net.unixdomain.tmpdir=/nonexistent
+Gradle 9.9.2
+Kotlin:        2.4.21
+Launcher JVM:  25.0.5.1 (Oracle Corporation 25.0.5.1+4-LTS-20)
+Daemon JVM:    Compatible with Java 25, any vendor, nativeImageCapable=false (from gradle/gradle-daemon-jvm.properties)
+10:        classpath 'com.android.tools.build:gradle:9.5.2'
+14:        classpath 'org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.21'
+busy-end

@@ -1,0 +1,3 @@
+androidx.core:core-role:1.1.0	core-role-1.1.0.aar	fbb4e3291d79ae8acc00adc34716750494126fcbd35626cd9ed405c7db09038c	google	sha256	equal
+androidx.core:core-role:1.1.0	core-role-1.1.0.module	e383c025c238908e8617680a05d6d7efc7d59405e6ce06c8cde73a7a4692d20e	google	sha256	equal
+COMPLETE	vm=8ddf4c84c33d22813d3451252817b2c6df1489e8	files=2
