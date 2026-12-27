@@ -1,0 +1,26 @@
+components before 998 after 1012
+configuration block unchanged: True
+removed-or-altered entries: 0
+added entries: 25
+added components: 14
+  group androidx.activity: 1
+  group androidx.collection: 2
+  group androidx.core: 2
+  group androidx.customview: 1
+  group androidx.fragment: 1
+  group androidx.lifecycle: 1
+  group androidx.preference: 1
+  group androidx.savedstate: 2
+  group androidx.slidingpanelayout: 1
+  group androidx.transition: 1
+  group androidx.window: 1
+vm-proof-exit=0
+also-trust=0
+OTHER androidx.core:core:1.6.0 (FOREIGN)
+OTHER androidx.core:core-ktx:1.1.0 (FOREIGN)
+OTHER androidx.savedstate:savedstate-ktx:1.2.0 (a version of a raised library)
+added 14, forecast 11, both 11
+comps-exit=0
+new-components=14 unread-new=0
+components=1012 poms-read=730 poms-not-in-cache=282 missing=0
+cold-meta-exit=0

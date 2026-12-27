@@ -1,0 +1,26 @@
+androidx.activity:activity-ktx:1.5.1	activity-ktx-1.5.1.aar	fd69a5ccb99244cb7c5224580a58e23238d10ed4086199a33e9bfc31c4e4834f	google	sha256	equal
+androidx.activity:activity-ktx:1.5.1	activity-ktx-1.5.1.module	890eb6f3aa3d119236b4c96ec6b1beb647c296a4d99ca7e4a500a164a95ca2cb	google	sha256	equal
+androidx.collection:collection-ktx:1.1.0	collection-ktx-1.1.0.jar	2bfc54475c047131913361f56d0f7f019c6e5bee53eeb0eb7d94a7c499a05227	google	sha1	equal
+androidx.collection:collection-ktx:1.1.0	collection-ktx-1.1.0.pom	721e76e74ee4158d3fe9759074b7eceed4ff7d84ed34a3faca5843fb874ac946	google	sha1	equal
+androidx.collection:collection-ktx:1.4.2	collection-ktx-1.4.2.jar	c6deada2fac53b8ea6523dbda77597b128006674616f140f04df23264c6d1aa3	google	sha256	equal
+androidx.collection:collection-ktx:1.4.2	collection-ktx-1.4.2.module	8a68e297cd92c80789acc033e2b3d7cbd7941f9234335f00c037205df200bcf5	google	sha256	equal
+androidx.core:core:1.6.0	core-1.6.0.module	8348e2b5c0c7e283370b85037cec8b32b4acab8d73a7a53235a372446b1387c8	google	sha256	equal
+androidx.core:core-ktx:1.1.0	core-ktx-1.1.0.pom	729d11bad16d87c6212dc9ab80e9c770d333115062136e0732164a6b1696e11c	google	sha1	equal
+androidx.customview:customview:1.1.0	customview-1.1.0.aar	01f76ab043770a97b054046f9815717b82ce0355c02967d16c61981359dc189a	google	sha256	equal
+androidx.customview:customview:1.1.0	customview-1.1.0.pom	c814d435f73e9e6d169886d0eb96b5c5361feb48449fbbb315c908c03c588c94	google	sha256	equal
+androidx.fragment:fragment-ktx:1.3.6	fragment-ktx-1.3.6.aar	3f84a013fdeb8bac92d4ab607aebf39a4ff945f4585a635960ed769cd0255df1	google	sha256	equal
+androidx.fragment:fragment-ktx:1.3.6	fragment-ktx-1.3.6.module	a775bab4e5ef78605c2b0f8bc9dcd9e2c2dd6b5d5d9320012a69a5d01375059a	google	sha256	equal
+androidx.lifecycle:lifecycle-livedata-core-ktx:2.6.2	lifecycle-livedata-core-ktx-2.6.2.aar	9f2c16e33a55ba8d67a3623a55befff2ec80643e3f0a926760df1d957c3f8aef	google	sha256	equal
+androidx.lifecycle:lifecycle-livedata-core-ktx:2.6.2	lifecycle-livedata-core-ktx-2.6.2.module	1d6ef93736ae001c226bf2cb4b180bcb0718199a1d3868ee8846f4cc8318b779	google	sha256	equal
+androidx.preference:preference:1.2.1	preference-1.2.1.aar	40ca8adfdb7effb61facb39bd9ca2e2f3a40d106743b0cd6dc9e21e8bedd4f85	google	sha256	equal
+androidx.preference:preference:1.2.1	preference-1.2.1.module	b9a4dc6d8d232878f717dfac00c77bf384bbb52c26e4064f7bcaa966c10a2629	google	sha256	equal
+androidx.savedstate:savedstate-ktx:1.2.0	savedstate-ktx-1.2.0.module	1c834feaa235c69ca9feacee06ba57d11d6f6a5fb4125a49dfce2679a313dfb7	google	sha256	equal
+androidx.savedstate:savedstate-ktx:1.2.1	savedstate-ktx-1.2.1.aar	8553f87e7136c24ec5243560f48f1c32cba56daa77722f89589a5cafcb8f7894	google	sha256	equal
+androidx.savedstate:savedstate-ktx:1.2.1	savedstate-ktx-1.2.1.module	94359184b2ba51c0f498a2b9055d37b372231ef9bcc54a4972ac99f0303afff1	google	sha256	equal
+androidx.slidingpanelayout:slidingpanelayout:1.2.0	slidingpanelayout-1.2.0.aar	5f53339be2a4f90a9abea3571dd59e70a8a49e7f15dd82974a3898b4652e8714	google	sha256	equal
+androidx.slidingpanelayout:slidingpanelayout:1.2.0	slidingpanelayout-1.2.0.module	3531bf0081b78538589f7e840fc0f7c70a45c4d8a2d17fb2f0eaceee2a99b59b	google	sha256	equal
+androidx.transition:transition:1.4.1	transition-1.4.1.aar	36d28d9ec33a8c64313842bce99c95736da5b27a6b3a513639050de82f075726	google	sha256	equal
+androidx.transition:transition:1.4.1	transition-1.4.1.module	dec13dbe9ab525bcb115b47b4f219ce262c4892859c653912f898964eccf79ae	google	sha256	equal
+androidx.window:window:1.0.0	window-1.0.0.aar	3212985be4127373ca4d0ea7f8b81a250ae2105e924f7940105d067a0f9ac130	google	sha256	equal
+androidx.window:window:1.0.0	window-1.0.0.module	536773d2b2d65c26ce06b8c95e0fb415f1ad25d9b87330170f508689d3ad5ffb	google	sha256	equal
+COMPLETE	vm=64527d420da9218dc6df106f84557b5df5daf1dd	files=25

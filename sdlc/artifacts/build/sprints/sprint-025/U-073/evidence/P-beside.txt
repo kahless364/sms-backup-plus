@@ -1,0 +1,40 @@
+# ruling 243 (1)
+proof good
+# the change
+--- a/app/build.gradle
++++ b/app/build.gradle
+-    implementation 'androidx.preference:preference:1.1.0'
++    implementation 'androidx.preference:preference:1.2.1'
+# failed tasks of the writer pass
+0
+# the writer pass
+> Task :app:minifyReleaseWithR8
+BUILD SUCCESSFUL in 3m 46s
+exit=0
+files=121 tests=1220 failures=0 errors=0 skipped=2
+# blobs
+state b5fd7d71bb7c bbe105fd1d71 64527d420da9
+64527d420da9218dc6df106f84557b5df5daf1dd
+# AC-7: Kotlin files of the app that name androidx.preference
+kotlin-end
+# AC-7: who implements the callbacks
+app/src/main/java/com/zegoggles/smssync/activity/MainActivity.java:106:        PreferenceFragmentCompat.OnPreferenceStartFragmentCallback,
+app/src/main/java/com/zegoggles/smssync/activity/MainActivity.java:107:        PreferenceFragmentCompat.OnPreferenceStartScreenCallback,
+callbacks-end
+# AC-7: activity and fragment on the debug classpath
+androidx.activity:activity-ktx:1.5.1
+androidx.activity:activity:1.5.1
+androidx.fragment:fragment-ktx:1.3.6
+androidx.fragment:fragment:1.5.1
+# AC-7: the preferences package
+com.zegoggles.smssync.preferences rule=com.zegoggles.smssync.preferences* floor=0.65 533/626 ratio=0.8514 spare=126 OK
+# AC-7: its test classes, and any change under app/src
+AuthPreferencesTest tests=46 failures=0 errors=0 skipped=1
+CredentialMigrationGateTest tests=7 failures=0 errors=0 skipped=0
+EncryptedPrefsSchemeRegressionTest tests=5 failures=0 errors=0 skipped=0
+EncryptedPrefsSecretStoreDegradedTest tests=4 failures=0 errors=0 skipped=0
+EncryptionDegradedGateTest tests=13 failures=0 errors=0 skipped=0
+InMemorySecretStoreTest tests=8 failures=0 errors=0 skipped=0
+PreferencesTest tests=5 failures=0 errors=0 skipped=0
+SmsBackupWindowTest tests=6 failures=0 errors=0 skipped=0
+app-src-end

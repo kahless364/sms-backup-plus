@@ -3,7 +3,7 @@ artifact_type: implementation-log
 story_id: "U-073"
 verdict: ""                        # empty until session 3 has ended: the build is not complete
 agent: "Developer"
-timestamp: "2026-12-27T01:57:25Z"
+timestamp: "2026-12-27T02:09:55Z"
 files_changed: 3
 files_created: 0
 tests_added: 0
@@ -15,11 +15,14 @@ tests_passing: 1218
 ## Hand-Over (kept current; read this first)
 
 <!-- HANDOVER -->
-- **Session 1 of 3 goes on:** I0, R and A are done; A is committed together with this line. Next: P.
-- **To take it up:** plan section 7.0, "After an interruption", with `resume73 A`.
+- **Session 1 of 3 is complete:** I0, R, A and P. P is committed together with this line.
+- **Next: session 2 (C, L0, L).** It opens with `resume73 P` (plan, section 7). The raw logs, `jacoco.xml`, `mapping.txt` and
+  the resource tables of I0 and P lie in the work folder and are needed there.
+- **For C, L and W, ruling 246 (2):** a component marked `(FOREIGN)` or `OTHER` is no stop if its four conditions are shown in an
+  evidence file like `E/P-foreign.txt`; `commit73` does not look at the mark.
 <!-- /HANDOVER -->
 - **The plan** is `sdlc/artifacts/build/sprints/sprint-025/U-073/plan.md`, blob
-  `3c4d8c615a96b12dc12a35c55c7af13c36adb1d0` (Amendments A1, A2 and A3). Rulings 239 to 245 stand in the story.
+  `3c4d8c615a96b12dc12a35c55c7af13c36adb1d0` (Amendments A1, A2 and A3). Rulings 239 to 246 stand in the story.
 - **`START` = `504ea552c09f27db4d8b9b429ee7cd5d11cd760c`** (`evidence/I0-start.txt`), the commit of Amendment A3. Run 1 was made
   on `82694214a3b1b261e8bc051c6dc5e3b82b34be5f` (`evidence/I0-run1-start.txt`); between the two only the plan and the story have
   changed.
@@ -164,6 +167,67 @@ against I0 `broken=0 parts=12/12`.
 **Must hold.** AC-6: both modules compile, the vendored one at its Java 8 level included; no javac warning under `-Werror`;
 the majors are 61, 61 and 52 as before (`E/A-apk.txt`). No repeat, no row fired.
 
+## P — preference 1.1.0 to 1.2.1 (runs 11 to 13; AC-7; stopped once by row D6, ruling 246)
+
+**The edit** (`u edit P`): one line of `app/build.gradle`, blob `b5fd7d71…`, as the plan states.
+
+| Step | Result | Evidence |
+|---|---|---|
+| Writer pass | `BUILD SUCCESSFUL in 3m 46s`, `exit=0`, no failed task. It held the unit tests, R8 and lint as well | `E/P-beside.txt`, `E/P-lint.txt` |
+| Proof | configuration block unchanged, 0 entries removed or altered, 25 added; `vm-proof-exit=0`, `also-trust=0`. Ruling 243 (1): `proof good` | `E/P-vm-proof.txt`, `E/P-beside.txt` |
+| Components | 998 to 1012. **Added 14, forecast 11, both 11**; no `FORECAST-NOT-SEEN`; `missing=0`, `unread-new=0` | `E/P-vm-proof.txt`, `E/P-vm-added.txt` |
+| Lint | no new issue, 51 filtered, as at I0. The new check library of 3.6 is not reported | `E/P-lint.txt` |
+| Published checksums | `PUBLISHED files=25 equal=25 DIFFERENT=0 not-published=0 no-cached-file=0 not-asked=0`, last line `COMPLETE`. Three of the 25 by SHA-1, the only kind published for them | `E/P-published.txt` |
+| `wm`, the enforced debug build | `exit=0`; 10 warnings, 9 kinds, 8 assignments; nothing new | `E/P-gradle-warnings.txt` |
+| Gates | `BUILD SUCCESSFUL in 2m 45s`, `exit=0`; `files=121 tests=1220 failures=0 errors=0 skipped=2`; `ac23-exit=0`; 18 floors hold | `E/P-gates.txt`, `E/P-cases.txt`, `E/P-coverage.txt` |
+| Compilers' warnings | 33 (2, 29, 2), none for `coroutineContext`; `ctx-exit=0`, `kwarn-exit=0`; none new | `E/P-warnings.txt` |
+
+**The three records against A** (`E/P-compare.txt`): `VERDICT as-forecast=72 not-forecast=0 stop=0 broken=0 parts=12/12`;
+against I0 `broken=0 parts=12/12`. No line had to be judged by 3.7.
+
+- **Manifests:** the two `uses-library` elements of `androidx.window`, `extensions` and `sidecar`, both `required="false"`;
+  117 elements become 119 (3.3). They come from the library, and a device without them installs and runs the app as before
+  (the plan, general knowledge). The invariants stand (`E/P-apk.txt`).
+- **Classpaths:** three versions move (`preference`, `customview`, `slidingpanelayout`) and seven coordinates are new, each as in
+  3.1; 90, 90 and 140 coordinates. `activity` and `fragment` stay at 1.5.1; `activity-ktx` is 1.5.1, `fragment-ktx` 1.3.6
+  (`E/P-beside.txt`).
+- **APK entries:** the six forecast version markers. In the release two service files have other short names, which R8 gives.
+- **R8:** it did not stop on `androidx.window`, the risk of 11.1. New sections: `window` and `transition`, their eleven lines as
+  forecast; `aapt_rules.txt` is unchanged. 135 names kept, none of the app's names lost. 427 classes have another short name,
+  which is chance and only counted.
+- **Coverage:** no difference.
+
+**Must hold (AC-7, `E/P-beside.txt`).** No Kotlin file names `androidx.preference`. `MainActivity` (`:106`, `:107`) is the only
+class that implements the two callbacks, so no parent fragment does, and the new lookup still ends at the activity. The tests of
+the `preferences` package pass unmodified; its coverage is 0.8514 with a floor of 0.65. The screens themselves are IC-4, on the
+device.
+
+### Row D6: two components marked `(FOREIGN)`
+
+| Added, not in the forecast | The tool's note | What is recorded of it | Who asks for it |
+|---|---|---|---|
+| `androidx.core:core:1.6.0` | `(FOREIGN)` | its module file only | `preference` 1.2.1 itself |
+| `androidx.core:core-ktx:1.1.0` | `(FOREIGN)` | its POM only | `activity-ktx` 1.5.1 and `fragment-ktx` 1.3.6, which `preference` 1.2.1 asks for |
+| `androidx.savedstate:savedstate-ktx:1.2.0` | a version of a raised library | its module file only | `activity-ktx` 1.5.1 |
+
+Read from the module files in the local cache, without a Gradle run (`E/P-foreign.txt`). No other `androidx` module in the cache
+asks for one of the three.
+
+**So all three lie in the closure of the raise,** and they are what section 3.2 allows as `OTHER`: versions that lose against
+a higher one, of which Gradle reads the metadata and takes no jar or AAR.
+
+**Why the tool says foreign.** It knows a family by the groups that the increment's forecast names. P's forecast names nothing of
+the group `androidx.core`, so each version of `core` gets that mark, whoever asks for it.
+
+**Why it is a stop all the same.** Row D6 and section 3.2 name the mark `(FOREIGN)` itself as the stop, with no exception for a
+component whose origin is found; section 3.7 is for the comparison of the records and does not speak of this list. `commit73`
+does not look at the mark, so it would not have held the commit back. Nothing was adjusted, and the session ended there.
+
+**Ruling 246 accepts the three components,** and P went on from its writer pass, which was not repeated. Its four conditions hold
+for each of them, shown before the commit (`E/P-foreign.txt`, `ruling-246=good`): (a) asked for by `preference` 1.2.1 or by what
+it brings; (b) one metadata file each, no jar and no AAR; (c) the three classpaths of P's gates hold `core` and `core-ktx` 1.9.0
+and `savedstate-ktx` 1.2.1 in their place; (d) `equal` in `pub`.
+
 ## Records Made Once
 
 ### AC-2: the versions re-resolved on 2026-12-26 (plan, section 1)
@@ -241,6 +305,8 @@ the build and the comparisons named here show it.
 - No test covers the block of `MainActivityFlowHelper` that collects the state (the test of L0 covers the events).
 - The behaviour after Android's six-hour limit for a foreground service.
 - A device with two processor cores.
+- The shrunk release build was never started on a device, and the new versions were not checked against a live list of known
+  vulnerabilities (ruling 245 (3)).
 - Every device step: it is the orchestrator's, after the reviews. The preference screens on 1.2.1 (IC-4) are among them.
 
 ## Repeats and Rows That Fired
@@ -248,10 +314,12 @@ the build and the comparisons named here show it.
 | Step | Repeat | Row | Result |
 |---|---|---|---|
 | I0, run 1 | run 3, under the name `I0-r2`, by Amendment A3 | D13 | Stop: `ctx=BLIND` in place of `ctx-exit=0`; cured by the amendment |
+| P, run 11 | none | D6 | Stop: `(FOREIGN)` for `core` 1.6.0 and `core-ktx` 1.1.0; accepted by ruling 246 |
 
 ## Commits
 
 | Increment | Commit | Files outside this folder |
 |---|---|---|
 | R | `c1e9ec6a630a2ffa21a0aa81226599955b2e6133` | `app/build.gradle`, `gradle/verification-metadata.xml` |
-| A | (named after the commit is made) | `app/build.gradle`, `k9mail-vendored/build.gradle`, `gradle/verification-metadata.xml` |
+| A | `b49d5f6744dfd5c628b3533007938f335d4109fc` | `app/build.gradle`, `k9mail-vendored/build.gradle`, `gradle/verification-metadata.xml` |
+| P | (named after the commit is made) | `app/build.gradle`, `gradle/verification-metadata.xml` |

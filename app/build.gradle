@@ -132,7 +132,7 @@ dependencies {
     // U-017: firebase-jobdispatcher:0.8.6 removed (Gate G3 — AC-7).
     // WorkManagerScheduler (work-runtime-ktx:2.9.1 below) is now the sole scheduler.
     implementation 'androidx.annotation:annotation:1.11.0'
-    implementation 'androidx.preference:preference:1.1.0'
+    implementation 'androidx.preference:preference:1.2.1'
     implementation 'androidx.core:core-role:1.1.0'
     // U-011: EncryptedSharedPreferences adapter for SecretStore port (CNTR-MODERNIZATION-003).
     // U-055 (SE-003/BT-004): upgraded from 1.1.0-alpha06 to 1.1.0 stable.

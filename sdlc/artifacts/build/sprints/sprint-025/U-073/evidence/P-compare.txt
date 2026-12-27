@@ -1,0 +1,241 @@
+#### P against A
+== merged manifest debug
+ADDED /manifest/application[com.zegoggles.smssync.App]/uses-library[androidx.window.extensions] {'name': 'androidx.window.extensions', 'required': 'false'}  [as forecast]
+ADDED /manifest/application[com.zegoggles.smssync.App]/uses-library[androidx.window.sidecar] {'name': 'androidx.window.sidecar', 'required': 'false'}  [as forecast]
+elements 117 -> 119  [as forecast]
+manifest-exit=0
+== packaged manifest debug
+rows that differ 1 by number, 0 by name
++ application/uses-library {"name": "\"androidx.window.extensions\"", "required": "false"}  [as forecast]
++ application/uses-library {"name": "\"androidx.window.sidecar\"", "required": "false"}  [as forecast]
+elements 117 -> 119  [as forecast]
+packaged-exit=0
+== APK entries debug
++ META-INF/androidx.activity_activity-ktx.version  [as forecast]
++ META-INF/androidx.fragment_fragment-ktx.version  [as forecast]
++ META-INF/androidx.lifecycle_lifecycle-livedata-core-ktx.version  [as forecast]
++ META-INF/androidx.savedstate_savedstate-ktx.version  [as forecast]
++ META-INF/androidx.transition_transition.version  [as forecast]
++ META-INF/androidx.window_window.version  [as forecast]
+entries 538 -> 544, res/ 438 -> 438
+entries-exit=0
+== merged manifest release
+ADDED /manifest/application[com.zegoggles.smssync.App]/uses-library[androidx.window.extensions] {'name': 'androidx.window.extensions', 'required': 'false'}  [as forecast]
+ADDED /manifest/application[com.zegoggles.smssync.App]/uses-library[androidx.window.sidecar] {'name': 'androidx.window.sidecar', 'required': 'false'}  [as forecast]
+elements 117 -> 119  [as forecast]
+manifest-exit=0
+== packaged manifest release
+rows that differ 1 by number, 0 by name
++ application/uses-library {"name": "\"androidx.window.extensions\"", "required": "false"}  [as forecast]
++ application/uses-library {"name": "\"androidx.window.sidecar\"", "required": "false"}  [as forecast]
+elements 117 -> 119  [as forecast]
+packaged-exit=0
+== APK entries release
+- META-INF/services/xh (service file, its name is R8's)  [as forecast]
+- META-INF/services/z20 (service file, its name is R8's)  [as forecast]
++ META-INF/androidx.activity_activity-ktx.version  [as forecast]
++ META-INF/androidx.fragment_fragment-ktx.version  [as forecast]
++ META-INF/androidx.lifecycle_lifecycle-livedata-core-ktx.version  [as forecast]
++ META-INF/androidx.savedstate_savedstate-ktx.version  [as forecast]
++ META-INF/androidx.transition_transition.version  [as forecast]
++ META-INF/androidx.window_window.version  [as forecast]
++ META-INF/services/ai (service file, its name is R8's)  [as forecast]
++ META-INF/services/d30 (service file, its name is R8's)  [as forecast]
+entries 518 -> 524, res/ 438 -> 438
+entries-exit=0
+== releaseRuntimeClasspath
+ADDED androidx.activity:activity-ktx - -> 1.5.1  [as forecast]
+ADDED androidx.collection:collection-ktx - -> 1.4.2  [as forecast]
+MOVED androidx.customview:customview 1.0.0 -> 1.1.0  [as forecast]
+ADDED androidx.fragment:fragment-ktx - -> 1.3.6  [as forecast]
+ADDED androidx.lifecycle:lifecycle-livedata-core-ktx - -> 2.6.2  [as forecast]
+MOVED androidx.preference:preference 1.1.0 -> 1.2.1  [as forecast]
+ADDED androidx.savedstate:savedstate-ktx - -> 1.2.1  [as forecast]
+MOVED androidx.slidingpanelayout:slidingpanelayout 1.0.0 -> 1.2.0  [as forecast]
+ADDED androidx.transition:transition - -> 1.4.1  [as forecast]
+ADDED androidx.window:window - -> 1.0.0  [as forecast]
+coordinates 83 -> 90
+coords-exit=0
+== debugRuntimeClasspath
+ADDED androidx.activity:activity-ktx - -> 1.5.1  [as forecast]
+ADDED androidx.collection:collection-ktx - -> 1.4.2  [as forecast]
+MOVED androidx.customview:customview 1.0.0 -> 1.1.0  [as forecast]
+ADDED androidx.fragment:fragment-ktx - -> 1.3.6  [as forecast]
+ADDED androidx.lifecycle:lifecycle-livedata-core-ktx - -> 2.6.2  [as forecast]
+MOVED androidx.preference:preference 1.1.0 -> 1.2.1  [as forecast]
+ADDED androidx.savedstate:savedstate-ktx - -> 1.2.1  [as forecast]
+MOVED androidx.slidingpanelayout:slidingpanelayout 1.0.0 -> 1.2.0  [as forecast]
+ADDED androidx.transition:transition - -> 1.4.1  [as forecast]
+ADDED androidx.window:window - -> 1.0.0  [as forecast]
+coordinates 83 -> 90
+coords-exit=0
+== debugUnitTestRuntimeClasspath
+ADDED androidx.activity:activity-ktx - -> 1.5.1  [as forecast]
+ADDED androidx.collection:collection-ktx - -> 1.4.2  [as forecast]
+MOVED androidx.customview:customview 1.0.0 -> 1.1.0  [as forecast]
+ADDED androidx.fragment:fragment-ktx - -> 1.3.6  [as forecast]
+ADDED androidx.lifecycle:lifecycle-livedata-core-ktx - -> 2.6.2  [as forecast]
+MOVED androidx.preference:preference 1.1.0 -> 1.2.1  [as forecast]
+ADDED androidx.savedstate:savedstate-ktx - -> 1.2.1  [as forecast]
+MOVED androidx.slidingpanelayout:slidingpanelayout 1.0.0 -> 1.2.0  [as forecast]
+ADDED androidx.transition:transition - -> 1.4.1  [as forecast]
+ADDED androidx.window:window - -> 1.0.0  [as forecast]
+coordinates 133 -> 140
+coords-exit=0
+== R8 kept names
+kept names 135 -> 135: 0 new, 0 gone, forecast 0 and 0  [as forecast]
+kept-exit=0
+== R8 configuration
+NEW lib:transition/proguard.txt (14 comment lines)
+  section new  [as forecast]
+  + -keepclassmembers class androidx.transition.ChangeBounds$* extends android.animation.AnimatorListenerAdapter {  [as forecast]
+  + androidx.transition.ChangeBounds$ViewBounds mViewBounds;  [as forecast]
+  + }  [as forecast]
+NEW lib:window/proguard.txt (16 comment lines)
+  section new  [as forecast]
+  + -if class androidx.window.layout.SidecarCompat {  [as forecast]
+  + public setExtensionCallback(androidx.window.layout.ExtensionInterfaceCompat$ExtensionCallbackInterface);  [as forecast]
+  + }  [as forecast]
+  + }  [as forecast]
+  + -keep class androidx.window.layout.SidecarCompat$TranslatingCallback,  [as forecast]
+  + androidx.window.layout.SidecarCompat$DistinctSidecarElementCallback {  [as forecast]
+  + public onDeviceStateChanged(androidx.window.sidecar.SidecarDeviceState);  [as forecast]
+  + public onWindowLayoutChanged(android.os.IBinder, androidx.window.sidecar.SidecarWindowLayoutInfo);  [as forecast]
+rules-exit=0
+== mapping of the app and the mail library
+classes 520 -> 520; another short name: 427
+names-exit=0
+== coverage
+coverage-not-accepted=0
+cov-diff-exit=0
+
+VERDICT as-forecast=72 not-forecast=0 stop=0 broken=0 parts=12/12
+verdict-exit=0
+#### P against I0
+== merged manifest debug
+ADDED /manifest/application[com.zegoggles.smssync.App]/uses-library[androidx.window.extensions] {'name': 'androidx.window.extensions', 'required': 'false'}
+ADDED /manifest/application[com.zegoggles.smssync.App]/uses-library[androidx.window.sidecar] {'name': 'androidx.window.sidecar', 'required': 'false'}
+elements 117 -> 119
+manifest-exit=0
+== packaged manifest debug
+rows that differ 1 by number, 0 by name
++ application/uses-library {"name": "\"androidx.window.extensions\"", "required": "false"}
++ application/uses-library {"name": "\"androidx.window.sidecar\"", "required": "false"}
+elements 117 -> 119
+packaged-exit=0
+== APK entries debug
++ META-INF/androidx.activity_activity-ktx.version
++ META-INF/androidx.fragment_fragment-ktx.version
++ META-INF/androidx.lifecycle_lifecycle-livedata-core-ktx.version
++ META-INF/androidx.savedstate_savedstate-ktx.version
++ META-INF/androidx.transition_transition.version
++ META-INF/androidx.window_window.version
++ META-INF/androidx/annotation/annotation/LICENSE.txt
+entries 537 -> 544, res/ 438 -> 438
+entries-exit=0
+== merged manifest release
+ADDED /manifest/application[com.zegoggles.smssync.App]/uses-library[androidx.window.extensions] {'name': 'androidx.window.extensions', 'required': 'false'}
+ADDED /manifest/application[com.zegoggles.smssync.App]/uses-library[androidx.window.sidecar] {'name': 'androidx.window.sidecar', 'required': 'false'}
+elements 117 -> 119
+manifest-exit=0
+== packaged manifest release
+rows that differ 1 by number, 0 by name
++ application/uses-library {"name": "\"androidx.window.extensions\"", "required": "false"}
++ application/uses-library {"name": "\"androidx.window.sidecar\"", "required": "false"}
+elements 117 -> 119
+packaged-exit=0
+== APK entries release
+- META-INF/services/xh (service file, its name is R8's)
+- META-INF/services/z20 (service file, its name is R8's)
++ META-INF/androidx.activity_activity-ktx.version
++ META-INF/androidx.fragment_fragment-ktx.version
++ META-INF/androidx.lifecycle_lifecycle-livedata-core-ktx.version
++ META-INF/androidx.savedstate_savedstate-ktx.version
++ META-INF/androidx.transition_transition.version
++ META-INF/androidx.window_window.version
++ META-INF/androidx/annotation/annotation/LICENSE.txt
++ META-INF/services/ai (service file, its name is R8's)
++ META-INF/services/d30 (service file, its name is R8's)
+entries 517 -> 524, res/ 438 -> 438
+entries-exit=0
+== releaseRuntimeClasspath
+ADDED androidx.activity:activity-ktx - -> 1.5.1
+MOVED androidx.annotation:annotation 1.8.1 -> 1.11.0
+MOVED androidx.annotation:annotation-jvm 1.8.1 -> 1.11.0
+ADDED androidx.collection:collection-ktx - -> 1.4.2
+MOVED androidx.core:core-role 1.0.0-beta01 -> 1.1.0
+MOVED androidx.customview:customview 1.0.0 -> 1.1.0
+ADDED androidx.fragment:fragment-ktx - -> 1.3.6
+ADDED androidx.lifecycle:lifecycle-livedata-core-ktx - -> 2.6.2
+MOVED androidx.preference:preference 1.1.0 -> 1.2.1
+ADDED androidx.savedstate:savedstate-ktx - -> 1.2.1
+MOVED androidx.slidingpanelayout:slidingpanelayout 1.0.0 -> 1.2.0
+ADDED androidx.transition:transition - -> 1.4.1
+ADDED androidx.window:window - -> 1.0.0
+coordinates 83 -> 90
+coords-exit=0
+== debugRuntimeClasspath
+ADDED androidx.activity:activity-ktx - -> 1.5.1
+MOVED androidx.annotation:annotation 1.8.1 -> 1.11.0
+MOVED androidx.annotation:annotation-jvm 1.8.1 -> 1.11.0
+ADDED androidx.collection:collection-ktx - -> 1.4.2
+MOVED androidx.core:core-role 1.0.0-beta01 -> 1.1.0
+MOVED androidx.customview:customview 1.0.0 -> 1.1.0
+ADDED androidx.fragment:fragment-ktx - -> 1.3.6
+ADDED androidx.lifecycle:lifecycle-livedata-core-ktx - -> 2.6.2
+MOVED androidx.preference:preference 1.1.0 -> 1.2.1
+ADDED androidx.savedstate:savedstate-ktx - -> 1.2.1
+MOVED androidx.slidingpanelayout:slidingpanelayout 1.0.0 -> 1.2.0
+ADDED androidx.transition:transition - -> 1.4.1
+ADDED androidx.window:window - -> 1.0.0
+coordinates 83 -> 90
+coords-exit=0
+== debugUnitTestRuntimeClasspath
+ADDED androidx.activity:activity-ktx - -> 1.5.1
+MOVED androidx.annotation:annotation 1.8.1 -> 1.11.0
+MOVED androidx.annotation:annotation-jvm 1.8.1 -> 1.11.0
+ADDED androidx.collection:collection-ktx - -> 1.4.2
+MOVED androidx.core:core-role 1.0.0-beta01 -> 1.1.0
+MOVED androidx.customview:customview 1.0.0 -> 1.1.0
+ADDED androidx.fragment:fragment-ktx - -> 1.3.6
+ADDED androidx.lifecycle:lifecycle-livedata-core-ktx - -> 2.6.2
+MOVED androidx.preference:preference 1.1.0 -> 1.2.1
+ADDED androidx.savedstate:savedstate-ktx - -> 1.2.1
+MOVED androidx.slidingpanelayout:slidingpanelayout 1.0.0 -> 1.2.0
+ADDED androidx.transition:transition - -> 1.4.1
+ADDED androidx.window:window - -> 1.0.0
+coordinates 133 -> 140
+coords-exit=0
+== R8 kept names
+kept names 135 -> 135: 0 new, 0 gone, forecast 0 and 0
+kept-exit=0
+== R8 configuration
+CHANGED jar-rules:lib/META-INF/proguard/androidx-annotations.pro 
+  - -keepclassmembers,allowobfuscation class * {
+  + -keepclassmembers,allowobfuscation,allowshrinking class * {
+  + @androidx.annotation.DoNotInline <fields>;
+NEW lib:transition/proguard.txt (14 comment lines)
+  section new
+  + -keepclassmembers class androidx.transition.ChangeBounds$* extends android.animation.AnimatorListenerAdapter {
+  + androidx.transition.ChangeBounds$ViewBounds mViewBounds;
+  + }
+NEW lib:window/proguard.txt (16 comment lines)
+  section new
+  + -if class androidx.window.layout.SidecarCompat {
+  + public setExtensionCallback(androidx.window.layout.ExtensionInterfaceCompat$ExtensionCallbackInterface);
+  + }
+  + }
+  + -keep class androidx.window.layout.SidecarCompat$TranslatingCallback,
+  + androidx.window.layout.SidecarCompat$DistinctSidecarElementCallback {
+  + public onDeviceStateChanged(androidx.window.sidecar.SidecarDeviceState);
+  + public onWindowLayoutChanged(android.os.IBinder, androidx.window.sidecar.SidecarWindowLayoutInfo);
+rules-exit=0
+== mapping of the app and the mail library
+classes 520 -> 520; another short name: 427
+names-exit=0
+== coverage
+coverage-not-accepted=0
+cov-diff-exit=0
+
+VERDICT as-forecast=0 not-forecast=0 stop=0 broken=0 parts=12/12
+verdict-exit=0

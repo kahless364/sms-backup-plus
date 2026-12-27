@@ -1,0 +1,66 @@
+# P: the three components that the forecast does not name, and who asks for them. Read from the module files in the local Gradle cache; no Gradle run
+## files recorded for each added component
+androidx.activity:activity-ktx:1.5.1 activity-ktx-1.5.1.aar activity-ktx-1.5.1.module
+androidx.collection:collection-ktx:1.1.0 collection-ktx-1.1.0.jar collection-ktx-1.1.0.pom
+androidx.collection:collection-ktx:1.4.2 collection-ktx-1.4.2.jar collection-ktx-1.4.2.module
+androidx.core:core:1.6.0 core-1.6.0.module
+androidx.core:core-ktx:1.1.0 core-ktx-1.1.0.pom
+androidx.customview:customview:1.1.0 customview-1.1.0.aar customview-1.1.0.pom
+androidx.fragment:fragment-ktx:1.3.6 fragment-ktx-1.3.6.aar fragment-ktx-1.3.6.module
+androidx.lifecycle:lifecycle-livedata-core-ktx:2.6.2 lifecycle-livedata-core-ktx-2.6.2.aar lifecycle-livedata-core-ktx-2.6.2.module
+androidx.preference:preference:1.2.1 preference-1.2.1.aar preference-1.2.1.module
+androidx.savedstate:savedstate-ktx:1.2.0 savedstate-ktx-1.2.0.module
+androidx.savedstate:savedstate-ktx:1.2.1 savedstate-ktx-1.2.1.aar savedstate-ktx-1.2.1.module
+androidx.slidingpanelayout:slidingpanelayout:1.2.0 slidingpanelayout-1.2.0.aar slidingpanelayout-1.2.0.module
+androidx.transition:transition:1.4.1 transition-1.4.1.aar transition-1.4.1.module
+androidx.window:window:1.0.0 window-1.0.0.aar window-1.0.0.module
+## who asks for the three, among the androidx modules in the local cache; + = added by this increment, = = listed before, - = not in the file
+androidx.core:core:1.6.0 <- + androidx.preference:preference:1.2.1 ['api', 'runtime']
+androidx.core:core-ktx:1.1.0 <- + androidx.activity:activity-ktx:1.5.1 ['api', 'runtime']
+androidx.core:core-ktx:1.1.0 <- + androidx.fragment:fragment-ktx:1.3.6 ['api', 'runtime']
+androidx.savedstate:savedstate-ktx:1.2.0 <- + androidx.activity:activity-ktx:1.5.1 ['api', 'runtime']
+## what the raised library and the added ones ask for
+androidx.activity:activity-ktx:1.5.1 -> androidx.activity:activity:1.5.1, androidx.core:core-ktx:1.1.0, androidx.lifecycle:lifecycle-runtime-ktx:2.5.1, androidx.lifecycle:lifecycle-viewmodel-ktx:2.5.1, androidx.savedstate:savedstate-ktx:1.2.0
+androidx.collection:collection-ktx:1.1.0 -> androidx.collection:collection:1.1.0
+androidx.collection:collection-ktx:1.4.2 -> androidx.collection:collection:1.4.2
+androidx.core:core:1.6.0 -> androidx.annotation:annotation-experimental:1.1.0, androidx.annotation:annotation:1.2.0, androidx.collection:collection:1.0.0, androidx.lifecycle:lifecycle-runtime:2.0.0, androidx.versionedparcelable:versionedparcelable:1.1.1
+androidx.core:core-ktx:1.1.0 -> androidx.annotation:annotation:1.1.0, androidx.core:core:1.1.0
+androidx.customview:customview:1.1.0 -> androidx.annotation:annotation:1.1.0, androidx.collection:collection:1.1.0, androidx.core:core:1.3.0
+androidx.fragment:fragment-ktx:1.3.6 -> androidx.activity:activity-ktx:1.2.2, androidx.collection:collection-ktx:1.1.0, androidx.core:core-ktx:1.1.0, androidx.fragment:fragment:1.3.6, androidx.lifecycle:lifecycle-livedata-core-ktx:2.3.1, androidx.lifecycle:lifecycle-viewmodel-ktx:2.3.1, androidx.savedstate:savedstate-ktx:1.1.0
+androidx.lifecycle:lifecycle-livedata-core-ktx:2.6.2 -> androidx.lifecycle:lifecycle-livedata-core:2.6.2
+androidx.preference:preference:1.2.1 -> androidx.activity:activity-ktx:1.5.1, androidx.annotation:annotation:1.2.0, androidx.appcompat:appcompat:1.1.0, androidx.collection:collection:1.0.0, androidx.core:core:1.6.0, androidx.fragment:fragment-ktx:1.3.6, androidx.recyclerview:recyclerview:1.0.0, androidx.slidingpanelayout:slidingpanelayout:1.2.0
+androidx.savedstate:savedstate-ktx:1.2.0 -> androidx.savedstate:savedstate:1.2.0
+androidx.savedstate:savedstate-ktx:1.2.1 -> androidx.savedstate:savedstate:1.2.1
+androidx.slidingpanelayout:slidingpanelayout:1.2.0 -> androidx.annotation:annotation:1.1.0, androidx.core:core:1.1.0, androidx.customview:customview:1.1.0, androidx.transition:transition:1.4.1, androidx.window:window:1.0.0
+androidx.transition:transition:1.4.1 -> androidx.annotation:annotation:1.1.0, androidx.collection:collection:1.1.0, androidx.core:core:1.1.0
+androidx.window:window:1.0.0 -> androidx.annotation:annotation:1.2.0, androidx.collection:collection:1.1.0, androidx.core:core:1.3.2
+## versions of core and core-ktx in the verification file before P
+<component group="androidx.core" name="core" version="1.0.0"
+<component group="androidx.core" name="core" version="1.1.0"
+<component group="androidx.core" name="core" version="1.2.0"
+<component group="androidx.core" name="core" version="1.8.0"
+<component group="androidx.core" name="core" version="1.9.0"
+<component group="androidx.core" name="core-ktx" version="1.2.0"
+<component group="androidx.core" name="core-ktx" version="1.9.0"
+## what P's own entries say about the comparison in the tool
+OTHER androidx.core:core:1.6.0 (FOREIGN)
+OTHER androidx.core:core-ktx:1.1.0 (FOREIGN)
+OTHER androidx.savedstate:savedstate-ktx:1.2.0 (a version of a raised library)
+added 14, forecast 11, both 11
+## ruling 246 (2), the four conditions, for each component marked OTHER or (FOREIGN)
+androidx.core:core:1.6.0
+  (a) asked for by androidx.preference:preference:1.2.1 -> holds
+  (b) recorded: core-1.6.0.module -> holds
+  (c) resolved instead: releaseRuntimeClasspath 1.9.0; debugRuntimeClasspath 1.9.0; debugUnitTestRuntimeClasspath 1.9.0 -> holds
+  (d) pub: core-1.6.0.module equal -> holds
+androidx.core:core-ktx:1.1.0
+  (a) asked for by androidx.activity:activity-ktx:1.5.1, androidx.fragment:fragment-ktx:1.3.6 -> holds
+  (b) recorded: core-ktx-1.1.0.pom -> holds
+  (c) resolved instead: releaseRuntimeClasspath 1.9.0; debugRuntimeClasspath 1.9.0; debugUnitTestRuntimeClasspath 1.9.0 -> holds
+  (d) pub: core-ktx-1.1.0.pom equal -> holds
+androidx.savedstate:savedstate-ktx:1.2.0
+  (a) asked for by androidx.activity:activity-ktx:1.5.1 -> holds
+  (b) recorded: savedstate-ktx-1.2.0.module -> holds
+  (c) resolved instead: releaseRuntimeClasspath 1.2.1; debugRuntimeClasspath 1.2.1; debugUnitTestRuntimeClasspath 1.2.1 -> holds
+  (d) pub: savedstate-ktx-1.2.0.module equal -> holds
+ruling-246=good
