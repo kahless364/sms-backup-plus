@@ -1,6 +1,6 @@
 ---
 type: bug
-status: in-progress
+status: done
 sprint: '026'
 artifact_type: bug
 severity: high
@@ -32,8 +32,9 @@ id: BUG-048
 title: One failed opening of the credential store blocks manual, incoming and broadcast backups and every restore for good; a password left readable by an interrupted migration is never removed
 domain: build
 origin: code-review
-updated_at: '2026-12-27T15:43:24.139Z'
-current_build_phase: validation
+updated_at: '2026-12-27T15:44:36.118Z'
+resolution: done
+updated_date: 2026-12-27
 ---
 
 # BUG-048: One Failed Opening of the Credential Store Blocks Backups and Restores for Good; a Password Left Readable by an Interrupted Migration Is Never Removed
@@ -267,8 +268,17 @@ The check for the marker was put in front of everything, tidying up included. Th
 2. Security review S-1 to S-4 go to BUG-042 at the close. **Corrects ruling 258 (5):** "SC-1 to SC-3" there are the plan's numbers. This record's own SC-1 (signing out leaves a readable entry) and SC-3 (the library can write its own keys unencrypted when the credentials file is first created) had no owner by that; both go to BUG-042.
 3. The cure rests on tests with a double. No failed opening of the real key store has been seen or made.
 
+**Orchestrator, closing note, 2026-12-27.** Built (`c76e4d18`, `2934a847`, `9099daef`), reviewed (code: PASS, five Low; security: PASS, four Low, all older), checked on the virtual device with Android 16 and validated (QA: PASS, 14 of 14 criteria; 1254 tests, 0 failures, 2 skipped; 30 of 30 faults caught). The close-out of CR-029 is applied; no note of open code is left. **Not shown by anybody:** the cure with the real key store; the tests use a double of the opening.
+
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
+
+- **Plan gates** (`BUG-048/plan-review.md`, `contract-verification.md`, `expert-depth-check.md`): two FAILs at the first round (one untrue contract sentence of CR-028; the encryption error would have stayed on the screen), PASS at the second (rulings 258 to 260). The depth check ran 1000 starts in random order: the automatic backups were registered after each.
+- **Build** (`BUG-048/implementation-log.md`): 32 Gradle runs, none repeated; 19 of 29 new tests red before the change; 1254 tests, 0 failures, 2 skipped; all coverage floors held; lint green.
+- **Code review:** L-1 to L-5 to BUG-042 (ruling 261). **Security review:** S-1 to S-4 to BUG-042; S-1 weighs most.
+- **Device** (`BUG-048/evidence/device-emulator.txt`): the update, two cold starts and one message; both files untouched, the registrations kept their ids at the cold starts.
+- **QA** (`BUG-048/qa-results.md`): PASS; own run of 13 classes, one own fault caught.
+- **Change records:** CR-028 (before the plan), CR-029 (after the plan gates; closed out here).
 
 ## Notes
 

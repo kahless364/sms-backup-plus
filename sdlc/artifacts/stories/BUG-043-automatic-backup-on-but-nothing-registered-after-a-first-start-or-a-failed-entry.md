@@ -300,3 +300,7 @@ Switching the backup of the call log on or off does not send the settings event 
 - That a worker-factory error in 2.9.1 ends the process; only the missing catch was read.
 - When exactly WorkManager opens its database in a new process, and so whether the tidying comes before the registration of the same start.
 - Whether any phone of the owner has ever been in one of these states.
+
+### Addendum of 2026-12-27 (from the close of BUG-048)
+
+One more way into the state of item 1, very narrow: the start that lifts the mark of an unavailable store ends (the process is killed) after the mark has gone and before WorkManager has stored the new registrations. If the entries were cancelled in the same start by an app update, none is registered until the next settings change, app update or, for the regular backup only, restart (CNTR-MODERNIZATION-003, "After it has gone").

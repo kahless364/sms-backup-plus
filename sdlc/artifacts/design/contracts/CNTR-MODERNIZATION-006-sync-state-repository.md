@@ -9,6 +9,7 @@ change_records:
   - CR-018
   - CR-020
   - CR-025
+  - CR-029
 id: CNTR-MODERNIZATION-006
 title: ''
 domain: modernization
@@ -44,7 +45,7 @@ DES-005's worker-publish story. It is binding on both producer and consumer side
 
 | Side | Role | Components (verified against source / design) |
 |------|------|-----------------------------------------------|
-| **Producer** | Publishes sync state and events into the repository | The backup/restore **engine**: `BackupWorker`/`RestoreWorker` (`CoroutineWorker`, DES-MODERNIZATION-005) once MU-005 lands; pre-MU-005 the `SmsBackupService`/`SmsRestoreService` (and their `BackupTask`/`RestoreTask`) routing through the Step-1 facade. From non-coroutine contexts, one-shot events are published by the screens (`Dialogs`, `StatusPreference`, `MainActivity`, the settings fragments, the sign-in flow) and by one receiver, `PackageReplacedReceiver` (`AutoBackupSettingsChanged`); no other receiver publishes one (CR-018). |
+| **Producer** | Publishes sync state and events into the repository | The backup/restore **engine**: `BackupWorker`/`RestoreWorker` (`CoroutineWorker`, DES-MODERNIZATION-005) once MU-005 lands; pre-MU-005 the `SmsBackupService`/`SmsRestoreService` (and their `BackupTask`/`RestoreTask`) routing through the Step-1 facade. From non-coroutine contexts, one-shot events are published by the screens (`Dialogs`, `StatusPreference`, `MainActivity`, the settings fragments, the sign-in flow) and by one receiver, `PackageReplacedReceiver` (`AutoBackupSettingsChanged`); no other receiver publishes one (CR-018). A **state** is published in the code by two components (CR-029; BUG-048). `MainViewModel` publishes the states of the backups, Skips and restores that the screen starts, read from WorkManager's record of the run, an error if none was started, and the encryption error when the main screen opens while the credential store is marked as unavailable (CNTR-MODERNIZATION-003). The app's start (`CredentialStoreStart`), when that mark has gone, replaces the encryption error, and no other state, with an idle one: a `BackupState` with `INITIAL` and the type `MANUAL`. Not `BackupState()`: its type `UNKNOWN` counts as a background type, and the status row passes over a `BackupState` of such a type unless it is an error, so the error would stay on the screen. The workers, which this row names first as the design meant it, publish neither a state nor an event here: they report to WorkManager, and `MainViewModel` maps the report. |
 | **Consumer** | Collects state/events lifecycle-aware | The **presentation layer**: `MainViewModel` (`@HiltViewModel`), `StatusPreference`, `Dialogs`, and the `App`-relocated settings collector. Injected via Hilt per DES-MODERNIZATION-008 (`@Singleton`); held as a manual singleton in migration Steps 1–2 until MU-007 lands. |
 
 The repository is **application-scoped (`@Singleton`)**. There is exactly one instance per
@@ -270,7 +271,7 @@ sealed class SyncEvent {
 
 ## Versioning
 
-- **Current version:** v1 (amended in place by CR-020, 2026-12-24: the additive value `WAITING_BACKUP`; and by CR-025, 2026-12-26: what the error state of a backup that the mail server refused carries, under Error Handling; no type, field, signature or value changes; ruling 222 (4))
+- **Current version:** v1 (amended in place by CR-020, 2026-12-24: the additive value `WAITING_BACKUP`; and by CR-025, 2026-12-26: what the error state of a backup that the mail server refused carries, under Error Handling; and by CR-029, at the close of BUG-048: who publishes a state, in the producer row; no type, field, signature or value changes; ruling 222 (4))
 - **Breaking change policy.** The following are breaking and require a new contract version
   and coordinated producer+consumer migration:
   - Changing `state` from `StateFlow<SyncState>` to a non-sticky flow (would silently drop
@@ -465,5 +466,6 @@ deleting it. Carried-payload facts (`State`/`BackupState`/`RestoreState`/`SmsSyn
 `CancelEvent`, `PerformAction`, `MissingPermissionsEvent`) were read in full this session and
 are exact; `WAITING_BACKUP` was added later by CR-020.
 
-*Draft — not finalized. Body authored against verified source and DES-MODERNIZATION-007;
-frontmatter left Artifact-Librarian-owned and unmodified.*
+*Body authored against verified source and DES-MODERNIZATION-007; frontmatter left Artifact-Librarian-owned
+and unmodified. This contract is approved, as its frontmatter says; the words "Draft — not finalized" that
+stood here were wrong (CR-029, ruling 259).*

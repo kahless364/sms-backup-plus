@@ -269,3 +269,9 @@ Offered to the story that takes this bug; not counted as items.
 
 - Item 13's described behaviour beyond the key store.
 - Comments that the searches of U-071 did not reach: `k9mail-vendored/`, resources and XML under `app/src/main`, text inside code strings (plan, A11.9).
+
+### Addendum of 2026-12-27 (from the close of BUG-048; rulings 258 and 260)
+
+- **`InMemorySecretStore`** (test double) follows the rules of before CR-028: it may let an old value win and does not tidy up. The contract says that these rules do not bind it. If it is brought into line, its tests change with it.
+- **`CredentialStoreStartTest`:** the assertion that the gate is signalled after the start looks for the log text "migration gate signalled" and goes blind if that text is reworded. One control line cures it (`sdlc/artifacts/build/sprints/sprint-026/BUG-048/expert-depth-check.md`, C-5).
+- **The status row has no key,** so Android never keeps its saved picture (story U-018), and a text about a missing permission is lost at every rotation. Small; found by reading (`contract-verification.md` there, C-6).

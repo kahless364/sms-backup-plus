@@ -4226,3 +4226,19 @@ Recorder: Orchestrator.
 Rulings in this record: 255 to 257.
 
 Recorder: Orchestrator.
+
+---
+
+### Record 113 — 2026-12-27 (BUG-048 closed; CR-028 and CR-029; rulings 258 to 261)
+
+**BUG-048 is built, reviewed, checked and closed** (`c76e4d18` to `9099daef`): a start that can open the credential store takes the mark of an earlier failure away, registers the automatic backups again, takes the error off the screen and removes a password that an interrupted migration left readable, if the store holds it. 1254 tests, 0 failures, 2 skipped. **Nobody has seen the cure with the real key store.**
+
+**Ruling 258:** after the first round of the plan gates: the idle state is published with the type `MANUAL`, because the status row drops `BackupState()`; the tests on order and threads are added. **Ruling 259:** on CR-029. **Ruling 260:** the plan is built as the gates read it. **Ruling 261:** the nine Low findings go to BUG-042; two scope concerns of the bug record that ruling 258 had left without an owner go there too.
+
+**Learned:** CR-028 was applied without a review of its own and held one untrue sentence. From now on a change record with new behaviour is reviewed before it is applied.
+
+**For the product owner:** (1) if "Encryption error" ever shows, end the app and open it again, or restart the phone; entering the password again does not help, though the screen says so (BUG-042); (2) a notification when backups are blocked (recommended, with BUG-042); (3) still open from Record 112: the overall limit for a restore after a lost connection, needed before U-090 is planned.
+
+Rulings in this record: 258 to 261.
+
+Recorder: Orchestrator.

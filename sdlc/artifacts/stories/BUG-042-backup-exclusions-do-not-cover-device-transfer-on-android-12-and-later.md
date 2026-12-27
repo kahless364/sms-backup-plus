@@ -224,3 +224,15 @@ Item 1: Android 12 split the backup rules in two and stopped applying the old de
 - Whether Android restores the app's data before its first start in every case.
 - Files that libraries or the web view write themselves.
 - Whether the owner has ever used a transfer.
+
+### Addendum of 2026-12-27 (from the close of BUG-048; rulings 258, 260 and 261)
+
+BUG-048 has cured the block after a **passing** failure of the key store: the next start that opens the store lifts it. Item 2 here (a file that can **never** be read again) is as it was. To this record come:
+
+1. **The library's own keys can be written unencrypted (security review S-1; read in the compiled library, not reproduced; the one that weighs most).** If the key store fails at the moment at which the credentials file is first created (`EncryptedPrefsSecretStore.java:115-121`), the library goes on without it and stores its keys readable in the same file. The store then opens at every start and counts as sound. **It needs a criterion of its own:** the app notices this and does not take such a file for an encrypted one.
+2. **A readable leftover that stays is not reported, and signing out does not remove it** (S-2; SC-1 of BUG-048). `SecretStore.clear()` throws while such an entry stands in the file, because the library decrypts the name of every entry (read); nothing calls it today, but whoever clears the file for item 2 must remove the readable entries first, or the file itself.
+3. **Two narrow cases of an old secret in place of a new one** (S-3): a password typed in the instant of the migration; an old refresh token beside a new sign-in that brought none.
+4. **`credentials.xml.bak`,** the copy that Android keeps during a write, is not in the backup exclusions (S-4); `credentials_meta.xml` is not either (harmless: the mark goes at the first start that opens the store).
+5. **Untrue texts:** `strings.xml:85` advises to enter the credentials again, which does not lift the block: ending the app and opening it does. Seven log lines of `WorkManagerScheduler.kt` and one of the store say "credentials in plaintext" also after a finished migration. The log line of `CredentialStoreStart.kt:60` is also written when nothing is registered. Comments: `EncryptedPrefsSecretStore.java:28-31`, `:329-331` and the order of its numbered steps; `CredentialMigrationGate.java:32`.
+6. **An exception of the migration is kept in the `Future` and never logged** (`App.java:212-227`; code review L-4).
+7. **For the product owner:** a notification when backups are blocked (BUG-048, Q-1; recommended, together with item 2).

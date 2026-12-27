@@ -452,3 +452,12 @@ On copies of the three documents outside every repository, once as in the workin
 The orchestrator read the 17 edits against the gate reports and the code and ran the script (`check`, `apply`, `applied`: `bad 0`); the blobs are those of the table. The second round of the contract verification of BUG-048 is the review of this record.
 
 **Ruling 259 (orchestrator), on "For you to rule":** (1) the note "Draft — not finalized" at the end of CNTR-MODERNIZATION-006 is corrected at the close too, by hand after `close`, as this record says; (2) that story U-054 changed a post-condition which CNTR-MODERNIZATION-005 calls prohibited is recorded and stays: the sender of a broadcast is the owner's own, and a refused backup is the safe side.
+
+## Close-out (2026-12-27, at the close of BUG-048)
+
+The code is committed (`c76e4d18`) and AC-1 to AC-9 are met (QA: PASS). The class is named `CredentialStoreStart` and publishes `INITIAL` with the type `MANUAL` (read). `close` and `closed` each ended in `bad 0`; blobs as in the table (`14d0a899…`, `c3b95acf…`). Then by hand in CNTR-MODERNIZATION-006, with the words of the contract verification: S-6 (the sentence on the workers in the producer row) and S-7 (the last note; ruling 259). No note of open code is left. This also closes CR-028.
+
+- **Root Cause Category:** A sentence that joined two rules ("all this holds also if …") and was true for one of them only
+- **Prevention Recommendation:** A change record that states new behaviour gets a review of its own before it is applied, or its first gate is run before the plan is finished
+- **Closed By:** Orchestrator
+- **Date Closed:** 2026-12-27

@@ -17,11 +17,6 @@ producer: ''
 
 # CNTR-MODERNIZATION-003: SecretStore Credential Port
 
-> **Code not yet at this text (CR-028).** Until BUG-048 is in: (1) a start that finds the
-> migration marker returns at once, so the mark and the readable leftovers stay; (2) a start
-> without the marker lets an old value replace the one in the store; (3) no start registers the
-> automatic backups again or takes the encryption error off the screen.
-
 ## Overview
 
 This contract specifies the **`SecretStore` port** — the in-process interface boundary
@@ -322,8 +317,8 @@ Crash-safety (informative; matches DES-004 table):
 
 ## Notes
 
-Body authored against live source (`AuthPreferences.java`, `backup_descriptor.xml` re-read this session); on-disk key strings and the private `getCredentials()` seam verified. Frontmatter is Artifact-Librarian-owned and was left unmodified — this contract is **not finalized** (still `draft`).
+Body authored against live source (`AuthPreferences.java`, `backup_descriptor.xml` re-read this session); on-disk key strings and the private `getCredentials()` seam verified. Frontmatter is Artifact-Librarian-owned and was left unmodified. This contract is approved, as its frontmatter has said since its first commit (2026-06-02); the words "not finalized" that stood here were wrong (CR-029).
 
-Amended 2026-12-27 by CR-028 (v1, in place, no version step). New: "The mark of an unavailable store", with `isEncryptionDegraded()`, which the code has had since stories U-040 and U-054. Changed: a start that finds the migration marker tidies up; a value in the store wins over an old one; a readable leftover stays if the store does not hold its secret. Corrected: the encrypted store does not overwrite the old entries. BUG-048 brings the code to this text.
+Amended 2026-12-27 by CR-028 (v1, in place, no version step). New: "The mark of an unavailable store", with `isEncryptionDegraded()`, which the code has had since stories U-040 and U-054. Changed: a start that finds the migration marker tidies up; a value in the store wins over an old one; a readable leftover stays if the store does not hold its secret. Corrected: the encrypted store does not overwrite the old entries. BUG-048 brought the code to this text; it is done.
 
 Amended 2026-12-27 by CR-029 (v1, in place, no version step), after the plan gates of BUG-048. Corrected: a settings event in the start at which the mark goes gives the registrations new ids. Made precise: a leftover that the store does not hold stays only beside the marker; the app's start reads the mark too; three rules do not bind the test double; a mark can come from another phone, and one can be left after step 4.

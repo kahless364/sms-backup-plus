@@ -26,7 +26,7 @@ Met: sprint 025 is complete at `7c0f15c2`, U-073 its last item.
 
 | Story ID | Title | Platforms | Dev Agent | Model | Assigned To | Depends On | Status | Priority |
 |----------|-------|-----------|-----------|-------|-------------|------------|--------|----------|
-| BUG-048 | One failed opening of the credential store blocks manual, incoming and broadcast backups and every restore for good; a password left readable by an interrupted migration is never removed | - | developer | sonnet | (unassigned) | U-073 (order) | in-progress | high |
+| BUG-048 | One failed opening of the credential store blocks manual, incoming and broadcast backups and every restore for good; a password left readable by an interrupted migration is never removed | - | developer | sonnet | (unassigned) | U-073 (order) | done | high |
 | U-090 | A restore examines every message and ends with its true result | - | developer | sonnet | (unassigned) | BUG-048 (order) | planned | high |
 | U-091 | A restore ends with a notification of its result, and the SMS role goes back as soon as the restore has really ended | - | developer | sonnet | (unassigned) | U-090, BUG-048 (order) | planned | medium |
 | U-092 | At its start the app plans a backup for messages not yet backed up | - | developer | sonnet | (unassigned) | BUG-048, U-090, U-091 (order) | planned | medium |
