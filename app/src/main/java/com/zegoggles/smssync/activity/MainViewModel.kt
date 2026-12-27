@@ -124,7 +124,7 @@ class MainViewModel @Inject constructor(
      * U-054 (SE-002): If [SecretStore.isEncryptionDegraded] returns true, the backup is NOT
      * enqueued. Instead a [BackupState] with [SmsSyncState.ERROR] and an
      * [EncryptionDegradedException] is emitted so the UI shows the persistent warning. This
-     * preserves the BUG-008 retry path: the next successful migration clears the flag, after
+     * preserves the BUG-008 retry path: the next start that opens the store clears the flag, after
      * which [scheduler.scheduleManual] will enqueue normally.
      */
     fun startBackup(backupType: BackupType) {

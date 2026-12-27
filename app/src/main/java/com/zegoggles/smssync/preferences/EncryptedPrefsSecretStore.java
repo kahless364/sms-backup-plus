@@ -52,15 +52,15 @@ public class EncryptedPrefsSecretStore implements SecretStore {
     /**
      * Degraded-security flag key — written in PLAINTEXT SharedPreferences (not the encrypted
      * store) when the encrypted store cannot be opened due to a Keystore failure during
-     * migrateFromPlaintext(). Persisted in the default shared-preferences file so it survives
-     * app restarts and is readable without the encrypted store.
-     *
-     * A later successful migration run MUST clear this flag after writing MIGRATION_COMPLETE_KEY.
+     * migrateFromPlaintext(). It stands in a file of its own ({@code credentials_meta}), so it survives
+     * app restarts and is readable without the encrypted store. Key and file must not change, or a
+     * mark that is already on a phone is not found (CNTR-MODERNIZATION-003, "The mark of an
+     * unavailable store").
      *
      * U-040 (BUG-008): replaces silent WARN-only behavior on Keystore failure. The flag:
-     *  1. Is set when getEncrypted() throws in migrateFromPlaintext().
-     *  2. Is NOT set on a successful migration (or on idempotency short-circuit).
-     *  3. Is cleared on successful migration completion (step 3 commit succeeded).
+     *  1. Is set when getEncrypted() throws in migrateFromPlaintext(), also long after the migration.
+     *  2. Is NOT set by a start that opens the store.
+     *  3. Is cleared by the next start that opens the store, with or without a migration (BUG-048).
      *  4. Can be read externally via isEncryptionDegraded() to gate backup or surface UI.
      *  5. Never triggers MIGRATION_COMPLETE_KEY being written — so a later launch retries
      *     migration automatically once the Keystore recovers.
@@ -197,7 +197,8 @@ public class EncryptedPrefsSecretStore implements SecretStore {
      * §Validation Rules §One-time migration semantics:
      *
      * 1. If the {@code __secretstore_migration_complete__} marker is present in the encrypted
-     *    store, return immediately (idempotent short-circuit).
+     *    store, migrate nothing and only tidy up: remove the readable entries whose secret the
+     *    store holds, and the mark of an unavailable store (BUG-048).
      * 2. Read the three legacy plaintext values from a raw (non-encrypted) SharedPreferences
      *    handle over the "credentials" file into local variables — BEFORE constructing the
      *    EncryptedSharedPreferences over the same file (Option-A ordering invariant).
@@ -209,27 +210,13 @@ public class EncryptedPrefsSecretStore implements SecretStore {
      * {@code backup_descriptor.xml} requires no change (the existing exclude rule matches).
      * The ordering risk is mitigated by reading the raw plaintext handle BEFORE calling
      * {@link #getEncrypted()}, which opens EncryptedSharedPreferences over the same file.
-     * By the time EncryptedSharedPreferences is created, the plaintext entries have already
-     * been buffered in memory and the commit in step 3 overwrites them with ciphertext.
+     * The library encrypts the names too, so the readable entries stand beside the encrypted
+     * ones until step 4 removes them; the commit in step 3 does not overwrite them.
      *
      * Contract: CNTR-MODERNIZATION-003 §Migration entry point
      */
     @Override
     public void migrateFromPlaintext() {
-        // Step 1: idempotent short-circuit. We must check the encrypted store first.
-        // However, to avoid the Option-A ordering problem (encrypted store created over
-        // plaintext file), we check via a quick raw-prefs probe for the marker first,
-        // then fall through to a full encrypted-store check if no marker found.
-        //
-        // Primary idempotency check: use a raw SharedPreferences handle to look for the
-        // migration marker (the marker key is encrypted-at-rest, so a raw handle won't
-        // find it — but the encrypted store check below covers that case).
-        // The fast-path idempotency check uses the encrypted store (already initialized
-        // on subsequent launches after migration is complete).
-        if (encrypted != null && encrypted.contains(MIGRATION_COMPLETE_KEY)) {
-            return;
-        }
-
         // Step 2: Read legacy plaintext values into memory using a raw SharedPreferences
         // handle BEFORE opening EncryptedSharedPreferences over the same file.
         // This is the critical Option-A ordering step: we buffer the plaintext first,
@@ -255,26 +242,32 @@ public class EncryptedPrefsSecretStore implements SecretStore {
             // rather than silently swallowing the error. The plaintext credentials remain on disk
             // (safer than clearing them with no encrypted backup). MIGRATION_COMPLETE_KEY is NOT
             // written, so the next app launch will retry migrateFromPlaintext() automatically
-            // once the Keystore recovers. The degraded flag gates backup and enables future UI.
+            // once the Keystore recovers. The degraded flag gates backup and shows the error. It is
+            // set also if the migration was complete long before (BUG-048).
             Log.w(TAG, "EncryptedPrefsSecretStore.migrateFromPlaintext(): encrypted store "
                     + "unavailable (Keystore failure), skipping migration. "
                     + "Credentials remain in plaintext. Will retry on next launch. Cause: " + e.getMessage());
-            setEncryptionDegraded(true);
+            if (!isEncryptionDegraded()) {
+                setEncryptionDegraded(true);
+            }
             return;
         }
 
-        // Step 1 (deferred): encrypted store is now open — do the definitive idempotency check.
+        // Step 1: the encrypted store is open. With the marker there, only tidy up (BUG-048).
         if (enc.contains(MIGRATION_COMPLETE_KEY)) {
+            removeOldEntriesHeldByTheStore(legacy);
+            removeTheMark();
             return;
         }
 
         // Step 3: Write each present value to the encrypted store, then write the marker,
-        // then commit synchronously (the durability barrier).
+        // then commit synchronously (the durability barrier). A value the store already holds
+        // wins: nothing writes the readable entries any more, so it is never the older one.
         // Safety invariant: plaintext is NEVER cleared until this commit returns successfully.
         SharedPreferences.Editor editor = enc.edit();
-        if (pw != null) editor.putString("login_password", pw);
-        if (at != null) editor.putString("oauth2_token", at);
-        if (rt != null) editor.putString("oauth2_refresh_token", rt);
+        if (pw != null && get("login_password") == null) editor.putString("login_password", pw);
+        if (at != null && get("oauth2_token") == null) editor.putString("oauth2_token", at);
+        if (rt != null && get("oauth2_refresh_token") == null) editor.putString("oauth2_refresh_token", rt);
         editor.putString(MIGRATION_COMPLETE_KEY, "1");
         editor.commit();  // synchronous durability barrier — MUST be commit(), not apply()
 
@@ -285,23 +278,50 @@ public class EncryptedPrefsSecretStore implements SecretStore {
               .remove("oauth2_refresh_token")
               .commit();
 
-        // U-040 (BUG-008): Migration succeeded — clear the degraded-security flag if it was
-        // previously set (e.g., Keystore was unavailable on a prior launch but has now recovered).
-        setEncryptionDegraded(false);
+        // U-040 (BUG-008): the store opened — remove the mark that an earlier start has set.
+        removeTheMark();
 
         Log.i(TAG, "EncryptedPrefsSecretStore: plaintext-to-encrypted credential migration complete.");
     }
 
     /**
-     * Returns {@code true} if the Keystore/EncryptedSharedPreferences store was unavailable
-     * during the last migration attempt, leaving credentials in plaintext (U-040 / BUG-008).
+     * BUG-048: removes the readable entries that an interrupted migration has left, each only if the
+     * store returns a value for it. One whose secret the store lacks or cannot decrypt stays: it can be
+     * the only copy.
+     */
+    private void removeOldEntriesHeldByTheStore(SharedPreferences legacy) {
+        SharedPreferences.Editor editor = legacy.edit();
+        int removed = 0;
+        for (String name : new String[] {"login_password", "oauth2_token", "oauth2_refresh_token"}) {
+            if (legacy.contains(name) && get(name) != null) {
+                editor.remove(name);
+                removed++;
+            }
+        }
+        if (removed > 0) {
+            editor.commit();
+            Log.i(TAG, "EncryptedPrefsSecretStore: removed " + removed
+                    + " readable credential entries left by an interrupted migration");
+        }
+    }
+
+    /** BUG-048: a start has opened the store. Writes nothing if the mark is not set. */
+    private void removeTheMark() {
+        if (isEncryptionDegraded()) {
+            setEncryptionDegraded(false);
+            Log.i(TAG, "EncryptedPrefsSecretStore: the credential store opens again; backups are no longer refused");
+        }
+    }
+
+    /**
+     * Returns {@code true} if the last start of the app could not open the credential store
+     * (U-040 / BUG-008, BUG-048).
      *
      * <p>This flag is:
      * <ul>
      *   <li>Set ({@code true}) when {@link #getEncrypted()} throws during
      *       {@link #migrateFromPlaintext()}, indicating a Keystore failure.</li>
-     *   <li>Cleared ({@code false}) after a successful migration completes (the Keystore
-     *       has recovered and credentials are now encrypted).</li>
+     *   <li>Cleared ({@code false}) by the next start that opens the store (BUG-048).</li>
      *   <li>Persisted in plaintext SharedPreferences so it survives restarts and is
      *       readable without requiring the encrypted store to be open.</li>
      * </ul>
@@ -310,8 +330,7 @@ public class EncryptedPrefsSecretStore implements SecretStore {
      * returning {@code false}. Future UI layers may surface a user-visible warning when it
      * returns {@code true}.
      *
-     * @return {@code true} iff the last migration attempt failed due to Keystore unavailability
-     *         and credentials may still be in plaintext.
+     * @return {@code true} iff the last start could not open the store.
      */
     @Override
     public boolean isEncryptionDegraded() {
@@ -324,8 +343,8 @@ public class EncryptedPrefsSecretStore implements SecretStore {
      * Writes or clears the degraded-security flag in plaintext SharedPreferences.
      *
      * Uses a separate file ({@code credentials_meta}) rather than the default prefs file so
-     * the flag does not pollute the app's main SharedPreferences namespace and is excluded
-     * from backups by the same file-level exclusion policy applied to {@code credentials.xml}.
+     * the flag does not pollute the app's main SharedPreferences namespace. Android's backup does
+     * not leave this file out (BUG-042); on a new phone the first start that opens the store clears it.
      *
      * Not exposed publicly — only called by {@link #migrateFromPlaintext()}.
      */

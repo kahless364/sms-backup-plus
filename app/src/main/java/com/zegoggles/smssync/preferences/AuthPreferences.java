@@ -361,7 +361,7 @@ public class AuthPreferences {
         // after the early-return would silently leave OAuth2 users' plaintext tokens
         // un-migrated, causing all OAuth2 users to be logged out after upgrading.
         // The call is idempotent: guarded by the __secretstore_migration_complete__
-        // marker so subsequent launches are no-ops (CNTR-MODERNIZATION-003 §Migration).
+        // marker so subsequent launches only tidy up (CNTR-MODERNIZATION-003 §Migration).
         secretStore.migrateFromPlaintext();
 
         if (useXOAuth()) {

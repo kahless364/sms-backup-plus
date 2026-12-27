@@ -48,7 +48,7 @@ import static com.zegoggles.smssync.App.TAG;
  *       all writes performed by {@code migrateFromPlaintext()} are visible to the credential
  *       reader after the gate releases (JMM §17.4.5).</li>
  *   <li>On a second launch (migration already complete), {@code migrateFromPlaintext()}
- *       hits the idempotency short-circuit immediately and returns. The background task
+ *       migrates nothing and only tidies up (BUG-048). The background task
  *       still calls {@code signalComplete()}, so the gate releases immediately without
  *       blocking any consumer thread.</li>
  *   <li>{@link #awaitIfNeeded()} checks {@link #migrationComplete} (a volatile boolean set
@@ -116,7 +116,7 @@ public final class CredentialMigrationGate {
     /**
      * Signals that migration has completed. Must be called by the background migration
      * task after {@link SecretStore#migrateFromPlaintext()} returns (whether it performed
-     * the full migration or hit the idempotency short-circuit).
+     * the full migration or only tidied up).
      *
      * Safe to call multiple times — {@code CountDownLatch.countDown()} below zero is a no-op.
      */

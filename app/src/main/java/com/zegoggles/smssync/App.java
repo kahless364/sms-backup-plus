@@ -42,6 +42,7 @@ import com.fsck.k9.mail.K9MailLib;
 import com.zegoggles.smssync.compat.GooglePlayServices;
 import com.zegoggles.smssync.preferences.CredentialMigrationGate;
 import com.zegoggles.smssync.preferences.Preferences;
+import com.zegoggles.smssync.preferences.SecretStore;
 import com.zegoggles.smssync.receiver.BootReceiver;
 import com.zegoggles.smssync.scheduler.BackupScheduler;
 import com.zegoggles.smssync.service.BackupFailureNotice;
@@ -49,6 +50,7 @@ import com.zegoggles.smssync.service.state.SyncStateRepository;
 import dagger.hilt.android.HiltAndroidApp;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 import javax.inject.Inject;
 
 import static android.content.pm.PackageManager.COMPONENT_ENABLED_STATE_DISABLED;
@@ -140,6 +142,12 @@ public class App extends Application implements Configuration.Provider {
      */
     @Inject BackupScheduler scheduler;
 
+    /** BUG-048: only the mark "the store could not be opened" is read through it here ({@link CredentialStoreStart}). */
+    @Inject SecretStore secretStore;
+
+    /** The credential migration of this start, which runs on a thread of its own; a test waits for its end. */
+    Future<?> credentialMigration;
+
     @NonNull
     public static BackupScheduler getScheduler(@NonNull Context context) {
         return ((App) context.getApplicationContext()).scheduler;
@@ -191,22 +199,23 @@ public class App extends Application implements Configuration.Provider {
         // signalComplete() is the guaranteed ordering; no consumer can see a null latch
         // because prepare() happens-before submit() on the same thread).
         //
-        // IC-1: Migration still fires on every App.onCreate() until the
-        // MIGRATION_COMPLETE_KEY marker is present (EncryptedPrefsSecretStore idempotency
-        // short-circuit). After migration, the background task completes quickly and the
-        // gate is signalled before any BackupWorker credential read occurs.
+        // IC-1: this runs at every App.onCreate(). Once the MIGRATION_COMPLETE_KEY marker is
+        // present nothing is migrated: the start only removes leftovers and the mark of an
+        // unavailable store. If the mark has gone, one step on the main thread registers the
+        // automatic backups again (BUG-048; CredentialStoreStart).
         //
         // See CredentialMigrationGate for the full race-safety argument.
-        final Preferences capturedPreferences = preferences;
+        final CredentialStoreStart credentialStoreStart = new CredentialStoreStart(
+            secretStore, preferences, scheduler, syncStateRepository, ContextCompat.getMainExecutor(this));
         CredentialMigrationGate.prepare();
         final ExecutorService migrationExecutor = Executors.newSingleThreadExecutor();
-        migrationExecutor.submit(new Runnable() {
+        credentialMigration = migrationExecutor.submit(new Runnable() {
             @Override
             public void run() {
                 try {
-                    // Both commit() calls inside migrateFromPlaintext() run here,
+                    // Every commit() inside migrateFromPlaintext() runs here,
                     // on a background I/O thread — NOT the main thread (AC-3).
-                    capturedPreferences.migrate();
+                    credentialStoreStart.run();
                 } finally {
                     // Signal the gate regardless of success/failure so credential
                     // consumers are never permanently blocked.

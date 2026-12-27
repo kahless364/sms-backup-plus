@@ -1,0 +1,5 @@
+BUILD FAILED in 55s
+gradle-exit=1
+com.zegoggles.smssync.preferences.CredentialMarkAndLeftoversTest cases=12 failed=8 as planned
+com.zegoggles.smssync.CredentialStoreStartTest cases=17 failed=11 as planned
+RESULT F-0 matches
