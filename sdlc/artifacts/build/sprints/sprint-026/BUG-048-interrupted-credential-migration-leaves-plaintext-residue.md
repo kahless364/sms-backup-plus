@@ -1,6 +1,6 @@
 ---
 type: bug
-status: planned
+status: in-progress
 sprint: '026'
 artifact_type: bug
 severity: high
@@ -32,7 +32,8 @@ id: BUG-048
 title: One failed opening of the credential store blocks manual, incoming and broadcast backups and every restore for good; a password left readable by an interrupted migration is never removed
 domain: build
 origin: code-review
-updated_at: '2026-12-27T13:22:49.945Z'
+updated_at: '2026-12-27T14:50:57.193Z'
+current_build_phase: implementation
 ---
 
 # BUG-048: One Failed Opening of the Credential Store Blocks Backups and Restores for Good; a Password Left Readable by an Interrupted Migration Is Never Removed
@@ -245,6 +246,20 @@ The check for the marker was put in front of everything, tidying up included. Th
 - **SC-1:** a readable old entry whose secret the store does not hold stays, because it can be the only copy; REQ-MODERNIZATION-004 has a dated note.
 - **At the close:** the close-out edits of CR-028; the last note of CNTR-MODERNIZATION-003 ("still `draft`"); one clause in CNTR-MODERNIZATION-006 (the view model and the app's start publish or replace the encryption error).
 - **Q-1 (a notification that backups are blocked)** is not built here; it is named to the product owner at the close.
+
+**Ruling 258 (orchestrator), 2026-12-27, after the plan gates (plan review PASS; contract verification FAIL on a contract sentence; expert depth FAIL on M-1).**
+
+1. **M-1 is right** (checked at `StatusPreference.java:236`): the step publishes the idle state with the type `MANUAL`, because the status row drops every state of a background type but an error, and `BackupState()` is of type `UNKNOWN`. The filter of the row stays. AC-3 is tested on the real row.
+2. **Taken into the plan:** depth check S-1, S-2, C-1 (its test), C-4 (the figure); plan review S-1 (the same as the depth check's S-1 for the tokens), C-1, C-2, C-3; contract verification C-2, C-3. All faults run again.
+3. **Not tested, accepted:** X5 (`apply()` in place of `commit()`; one repetition at the next start at most) and X8 (the gate signalled before the start) unless one assertion does it without a sleep.
+4. **B-1 and the Shoulds of the contract verification** go into CR-029, before the code.
+5. **Scope concerns:** SC-1 and SC-2 to BUG-042; SC-3 to BUG-038, and the contract says that the double is not bound (CR-029). Depth check C-3 (a sign-in without a refresh token counts as "not held") to BUG-042 as an addendum at the close.
+
+**Ruling 260 (orchestrator), 2026-12-27, after the second round of the plan gates (all PASS; plan blob `c59398e3…`).** The plan is built as it stands.
+
+1. Contract verification S-6 and S-7: into the correction by hand of CNTR-MODERNIZATION-006 at the close (after CR-029's `close` and `closed`). C-4 (`clear()` throws beside a readable old entry): to BUG-042 at the close.
+2. Contract verification C-6 (the status row has no key, so its saved picture is never kept, and a text about a missing permission is lost at every rotation already today): R7 is no new risk. No code or test depends on it; it goes to the list of small points at the close.
+3. Depth check C-5 (the assertion on the gate goes blind if the log text is reworded; one control line cures it): to BUG-038 at the close, so that the text the gates have read is the text that is built.
 
 ## Review Findings
 <!-- Summarized from workspace artifacts -->
