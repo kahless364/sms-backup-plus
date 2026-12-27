@@ -4242,3 +4242,25 @@ Recorder: Orchestrator.
 Rulings in this record: 258 to 261.
 
 Recorder: Orchestrator.
+
+---
+
+### Record 114 — 2026-12-27 (the owner's limit for a restore; pause)
+
+**Decided by the product owner (ruling 262):** a restore without progress for about 10 minutes ends as incomplete, the SMS role goes back, and the owner is told. It replaces "keep trying" (Record 111, item 2). Both authors have written it into their stories: U-090 (AC-16 to AC-19: the time of the last progress, an end in place of a retry, a call that hangs, a slow but healthy restore) and U-091 (AC-16 to AC-18, IC-5, IC-6: while no worker runs, an inexact alarm that needs no permission). Read and reckoned, not run.
+
+**Where the work stands:** sprint 026, item 1 (BUG-048) is done and pushed. No agent, build or emulator is running. U-090 to U-093 are `planned`; no change record, plan or code exists for them.
+
+**To do on resuming, in this order:**
+
+1. **Rule on the open points (the orchestrator's proposals):**
+   - U-090, Scope Concern 6: the renewal of the Google login has no time-out and can hang past the limit. Proposal: add the time-out in U-090; the backup uses the same code, so CNTR-MODERNIZATION-004, Rule 9, limit (9), changes with it.
+   - U-091, SC-6: the story is too big for one build. Proposal: accept the cut. U-091 keeps the hand-back, the result, the limit and the closing of connections; a new story takes the MMS sentence and count and the showing of a running restore (AC-7, AC-8, AC-14).
+2. **Bring the two stories into line on the clock.** U-090 now measures by the time since the phone's start and sets the time anew after a restart of the phone, with one function that U-091 is to use; U-091 was written before that, so its AC-16 (k) (a time in the future counts as run out) and its remark that the time must survive a restart are to be checked against U-090, AC-16 and IC-4.
+3. The change record for U-090 (CR-030), **reviewed before it is applied** (Record 113), then the plan, its gates and the build.
+
+**To name to the product owner at U-090's close:** an answer that brings the list of messages further also counts as progress (U-090, D-10), so that a healthy restore of a very large folder is not ended.
+
+Rulings in this record: 262.
+
+Recorder: Orchestrator.

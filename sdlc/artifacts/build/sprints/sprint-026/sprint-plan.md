@@ -85,7 +85,7 @@ None within a wave: each wave holds one item (`metadata.file_overlap_flags` is `
 - **Serial, one checkout.** One Gradle at a time; each item is committed before the next starts.
 - **Device checks** are run by the orchestrator only, on `Pixel_9_Pro` (Android 16), after the reviews. No system setting is changed and no password is typed.
 - **Trial app (U-093):** the product owner allows the shrunk release build with an id of its own to be installed on `Pixel_9_Pro`; it is removed afterwards (Record 111). Nothing goes on the owner's phone in this sprint; which build does, and with which key, is put to the owner when DC-7 has passed.
-- **Open to the product owner, not blocking:** an overall limit for the time a restore may hold the SMS role after a lost connection (proposed: about 10 minutes without progress; ruling 257). Until there is an answer U-091 is built without it. It is needed before U-090 is planned (Record 112).
+- **Decided by the product owner on 2026-12-27 (ruling 262):** a restore without progress for about 10 minutes ends as incomplete and gives the SMS role back (U-090, U-091).
 - **Working assumptions** of the items stand and are named to the owner at each close (ruling 254).
 - **Lint:** U-093's AC-4 may be taken forward by a ruling if lint turns red earlier only because a tool has a new release.
 - **Outside this sprint:** BUG-043; the rest of BUG-058 (only its AC-1 is in U-091; what a lost connection does to a restore is in U-090); BUG-042, item 2 (the way out when the store can never be opened again); targetSdk 37; the newer mail library.
