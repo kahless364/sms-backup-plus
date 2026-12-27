@@ -1,0 +1,105 @@
+U-073, device step (plan section 9), 2026-12-26, run by the orchestrator
+AVD Pixel_9_Pro, Android 16 (API 36). Build before: the APK that story U-089 left (WorkManager 2.9.1), SHA-256
+33e63189d47e0fbdba5c7ed8bdc8e09d111fb2fe61b523997519f19b4a9163bd. Build after: end-app-debug.apk of eb9c3eda, SHA-256
+1508aa41001149507a89df29ca1d17270d5118ef62467a3b19bb4e7ad3c1d9e1. Lines are the app's own and WorkManager's for the app's process;
+thread numbers are left out, work ids are cut to eight characters. Database readings were taken twice and agreed.
+
+== Step 1. Before: 1.6 GB free on /data; versionCode 1602; SMS role: the Messages app; incoming schedule 1 min, regular schedule 2 h; user_version=20; jobs old=2 new=0.
+
+== Step 2, first try: not conclusive, by the tester's doing
+The app had been closed with "am kill". Android records that as "USER REQUESTED"; WorkManager (2.9.1 here, the same code in 2.12.0) takes
+such an exit for a forced stop and registers all jobs anew at the next start of the process. That start was the content trigger's own: the
+trigger's run was cancelled with it (stop_reason=1) and no backup was planned. Nothing was installed. The message was backed up by hand
+(backedUp=1), and the step began again with the app left by the Home key. See "Beside the plan" in IC8-emulator.txt.
+
+== Step 2. The update over a waiting backup (IC-3 first part, IC-5; ruling 241 (5)): PASS
+Before, INCOMING waiting:
+  ENTRY name=REGULAR id8=d623a9e3 state=ENQUEUED periodic=yes period_count=2 generation=2 run_attempts=0 last_enqueue_ms=1798342940587 stop_reason=-256 worker=BackupWorker
+  ENTRY name=MANUAL id8=b7e7c50c state=SUCCEEDED periodic=no period_count=0 generation=0 run_attempts=1 last_enqueue_ms=1798344689241 stop_reason=-256 worker=BackupWorker
+  ENTRY name=INCOMING id8=4702751a state=ENQUEUED periodic=no period_count=0 generation=0 run_attempts=0 last_enqueue_ms=1798344724330 stop_reason=-256 worker=BackupWorker
+  ENTRY name=CONTENT_TRIGGER id8=d4b2320e state=ENQUEUED periodic=yes period_count=3 generation=0 run_attempts=0 last_enqueue_ms=1798344724335 stop_reason=-256 worker=BackupTriggerWorker
+  SUMMARY user_version=20 entries=4
+  jobs old=3 new=0
+Installed 22:12:09 (5 s after the enqueue): Success. versionCode 1602, lastUpdateTime 22:12:09. After, the app not opened:
+  ENTRY name=MANUAL id8=b7e7c50c state=SUCCEEDED periodic=no period_count=0 generation=0 run_attempts=1 last_enqueue_ms=1798344689241 stop_reason=-256 worker=BackupWorker
+  ENTRY name=INCOMING id8=4702751a state=ENQUEUED periodic=no period_count=0 generation=0 run_attempts=0 last_enqueue_ms=1798344724330 stop_reason=-256 worker=BackupWorker
+  ENTRY name=REGULAR id8=6d3f270b state=RUNNING periodic=yes period_count=0 generation=0 run_attempts=1 last_enqueue_ms=1798344730572 stop_reason=-256 worker=BackupWorker
+  ENTRY name=CONTENT_TRIGGER id8=ef009fec state=ENQUEUED periodic=yes period_count=0 generation=0 run_attempts=0 last_enqueue_ms=1798344730590 stop_reason=-256 worker=BackupTriggerWorker
+  SUMMARY user_version=24 entries=4
+  jobs old=0 new=3
+  12-26 22:12:04.329 D SMSBackup+: BackupTriggerWorker.doWork: content-URI trigger fired; enqueueing delayed incoming backup with initialDelay=60s
+  12-26 22:12:04.330 D SMSBackup+: WorkManagerScheduler.scheduleIncoming: enqueued INCOMING with delay=60s, network=CONNECTED
+  12-26 22:12:04.335 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=d4b2320e ]
+  12-26 22:12:10.468 D SMSBackup+: now installed version: 1602
+  12-26 22:12:10.473 D SMSBackup+: WorkManagerScheduler.cancelRegular: cancelled REGULAR
+  12-26 22:12:10.473 D SMSBackup+: WorkManagerScheduler.cancelAll: cancelled REGULAR + CONTENT_TRIGGER
+  12-26 22:12:10.487 D SMSBackup+: WorkManagerScheduler.scheduleRegular: registered REGULAR (UPDATE) with interval=7200s, firstRunDelay=0s, network=CONNECTED
+  12-26 22:12:10.488 D SMSBackup+: WorkManagerScheduler.scheduleContentTrigger: enqueued CONTENT_TRIGGER
+  12-26 22:12:10.589 D WM-SystemJobService: onStartJob for WorkGenerationalId(workSpecId=6d3f270b, generation=0)
+  12-26 22:12:10.619 D SMSBackup+: BackupWorker.doWork: starting backup, type=REGULAR, attempt=0
+  12-26 22:12:10.685 I SMSBackup+: BackupWorker: starting backup (1 messages)
+  12-26 22:12:14.278 I SMSBackup+: BackupWorker: backup complete, backedUp=1
+  12-26 22:12:14.285 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=6d3f270b, class=com.zegoggles.smssync.service.BackupWorker ]
+  12-26 22:13:28.693 D WM-SystemJobService: onStartJob for WorkGenerationalId(workSpecId=4702751a, generation=0)
+  12-26 22:13:28.700 D SMSBackup+: BackupWorker.doWork: starting backup, type=INCOMING, attempt=0
+  12-26 22:13:28.715 I SMSBackup+: BackupWorker: nothing to backup
+  12-26 22:13:28.720 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=4702751a, class=com.zegoggles.smssync.service.BackupWorker ]
+  (watermark advanced: 1 times)
+  Sum of backedUp since the message: 1. INCOMING has the id of before the update and ended SUCCEEDED. bad=0.
+A second message, the app still closed (the trigger in its new place; also step 5):
+  12-26 22:14:10.491 D WM-SystemJobService: onStartJob for WorkGenerationalId(workSpecId=ef009fec, generation=0)
+  12-26 22:14:10.498 D SMSBackup+: BackupTriggerWorker.doWork: content-URI trigger fired; enqueueing delayed incoming backup with initialDelay=60s
+  12-26 22:14:10.499 D SMSBackup+: WorkManagerScheduler.scheduleIncoming: enqueued INCOMING with delay=60s, network=CONNECTED
+  12-26 22:14:10.508 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=ef009fec, class=com.zegoggles.smssync.worker.BackupTriggerWorker ]
+  12-26 22:15:36.156 D WM-SystemJobService: onStartJob for WorkGenerationalId(workSpecId=d9c1b1da, generation=0)
+  12-26 22:15:36.164 D SMSBackup+: BackupWorker.doWork: starting backup, type=INCOMING, attempt=0
+  12-26 22:15:36.173 I SMSBackup+: BackupWorker: starting backup (1 messages)
+  12-26 22:15:39.747 I SMSBackup+: BackupWorker: backup complete, backedUp=1
+  12-26 22:15:39.753 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=d9c1b1da, class=com.zegoggles.smssync.service.BackupWorker ]
+  (watermark advanced: 1 times)
+  bad=0.
+
+== Step 3. Screens (IC-4): PASS, with two things not opened
+Main screen, IMAP settings, Backup settings, Auto backup settings, Advanced settings, Restore settings: each opens, shows the values noted
+before, needs one Back; no title under the status bar, the last entry of each list is on the screen. Text dialogs "Server address",
+"Username", "Gmail label / IMAP folder": the keyboard comes up, Cancel keeps the value. "Items per backup" All, 200, left, read back 200,
+put back to All, read back All. Settings after the step equal those before it. bad=0.
+Not opened: "Call log settings" (greyed while the call log is off; switching it on needs a permission that this device has not granted);
+the password dialog (the owner's only). Not looked at: colours and icon of the status row.
+
+== Step 4. A manual backup (IC-5, IC-6): PASS
+  12-26 22:20:57.336 D SMSBackup+: WorkManagerScheduler.scheduleManual: enqueued MANUAL with Constraints.NONE
+  12-26 22:20:57.350 D WM-SystemJobService: onStartJob for WorkGenerationalId(workSpecId=ee7e4420, generation=0)
+  12-26 22:20:57.366 I WM-Processor: Moving WorkSpec (ee7e4420) to the foreground
+  12-26 22:20:57.372 D SMSBackup+: BackupWorker.doWork: starting backup, type=MANUAL, attempt=0
+  12-26 22:20:57.397 I SMSBackup+: BackupWorker: starting backup (1 messages)
+  12-26 22:21:01.947 I SMSBackup+: BackupWorker: backup complete, backedUp=1
+  12-26 22:21:01.959 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=ee7e4420, class=com.zegoggles.smssync.service.BackupWorker ]
+  12-26 22:21:01.996 D WM-SystemJobService: onStopJob for WorkGenerationalId(workSpecId=ee7e4420, generation=0)
+  (watermark advanced: 1 times)
+  Screen: "Done", "Successfully backed up 1 item." While it ran: SystemForegroundService isForeground=true, id 1, type 0x1, with its
+  notification. auth_failed=0; bad=0. The old build's credentials were read.
+
+== Step 5. A scheduled backup (IC-6): PASS, seen in step 2 (REGULAR at 22:12:10, INCOMING at 22:13:28 and 22:15:36) and later ones.
+
+== Step 7. Restore (IC-3, IC-6): the restore does its work; it reports a failure that is known (BUG-018, BUG-040)
+Set for the step and put back after it: 100 items per restore, call log off. 299 messages on the phone; one test message deleted: 298.
+Denied ("Cancel" in Android's question): no restore started, the role stays with the Messages app. PASS.
+Granted: the app holds the role while it restores (READ_SMS and RECEIVE_SMS granted, the latter by the role); foreground service id 2.
+  12-26 22:49:40.332 D SMSBackup+: WorkManagerScheduler.scheduleRestore: enqueued RestoreWorker for RESTORE
+  12-26 22:49:40.350 D WM-SystemJobService: onStartJob for WorkGenerationalId(workSpecId=1fb34cf9, generation=0)
+  12-26 22:49:40.363 I WM-Processor: Moving WorkSpec (1fb34cf9) to the foreground
+  12-26 22:49:40.366 D SMSBackup+: RestoreWorker.doWork: starting restore, attempt=0
+  12-26 22:49:54.592 D SMSBackup+: RestoreWorker: updating threads
+  12-26 22:49:54.595 E SMSBackup+: RestoreWorker: unrecoverable error
+  12-26 22:49:54.595 E SMSBackup+: java.lang.IllegalArgumentException: Unknown URL
+  12-26 22:49:54.607 I WM-WorkerWrapper: Worker result FAILURE for Work [ id=1fb34cf9, class=com.zegoggles.smssync.service.RestoreWorker ]
+  12-26 22:49:54.613 D WM-SystemJobService: onStopJob for WorkGenerationalId(workSpecId=1fb34cf9, generation=0)
+  299 messages after it: the deleted one is back, once; nothing else was inserted. The role is back with the Messages app; Android ended
+  the app's process at that moment ("permissions revoked"). bad=0.
+  The failure is BUG-018 to the letter: the last step deletes "content://sms/conversations/-1", which Android 16 refuses ("Unknown URL").
+  It was recorded with the libraries of before this story. The end of the process at the hand-back is BUG-040.
+
+== What WorkManager writes to the log (security review)
+590 WM- lines of the app's processes in the logs of steps 2 to 7, searched for the account, the server, the sender's number and the
+texts of the messages: none. "Could not create" or "Could not instantiate": none.

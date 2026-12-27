@@ -106,8 +106,8 @@ pipeline: ''
 domain: modernization
 requirement_source: authored
 alignment_audit: passed
-updated_at: '2026-12-27T00:52:32.715Z'
-current_build_phase: implementation
+updated_at: '2026-12-27T07:03:16.545Z'
+current_build_phase: validation
 ---
 
 # U-073: Raise the Runtime Libraries to Latest Stable, One Family at a Time
@@ -524,6 +524,18 @@ Alignment audit: iteration 1 FAIL (four points where the criteria had not taken 
 **Orchestrator note, 2026-12-26: CR-027 is implemented before increment W; ruling 249.** CNTR-MODERNIZATION-004 (version 9, in place, blob `79de615e`) has limits (10) and (11) of Rule 9; CNTR-MODERNIZATION-007 (version 5, in place, blob `f5470a3e`) has two sentences to match.
 
 **Ruling 249 (orchestrator):** two sentences of DES-MODERNIZATION-005 of the same kind (`:395`, `:532`), found by the record's author, are corrected at the story's close with those of DES-MODERNIZATION-014: they describe Rule 9 and point to it, and no step of the build rests on them.
+
+**Orchestrator note, 2026-12-26, after increment W (`eb9c3eda`), both reviews (PASS, four Low findings each) and the device step but for its last part: rulings 250 and 251.** Evidence: `evidence/IC3-to-IC6-emulator.txt`, `evidence/IC7-emulator.txt`; `evidence/IC8-emulator.txt` follows when the regular backup after the restart has run.
+
+**Ruling 250 (orchestrator), on the device step:**
+
+1. **The restore (IC-3) passes for this story.** The deleted message came back once, nothing else was inserted, the role went to the app and back. The run ends as a failure because its last step deletes `content://sms/conversations/-1`, which Android 16 refuses: that is BUG-018, recorded on the old libraries with the same message from the same line; that Android ends the app at the hand-back is BUG-040. The plan's pass line ("`RestoreWorker: finished`", "Done") had not taken these two records into account. Nothing is repaired here.
+2. **IC-7 passes in its three cases.** For (c) the state `ENQUEUED` was not caught by a copy and is concluded from the attempt count (ruling 241 (2)); X-6 of CR-018 says so.
+3. **Not opened, and not made up for:** the call-log screen (it needs a permission that the device has not granted) and the password dialog (the owner's only). The status row's colours and icon were not looked at.
+4. **BUG-062 is raised** (low, medium priority): after the app is swiped away, WorkManager takes the exit for a forced stop, and the start of the process that follows cancels the content trigger that caused it. Seen on 2.9.1 (after `am kill`) and on 2.12.0 (after a swipe); not this story's doing.
+5. **The reviews' Low findings:** code L-1 to L-3 and security S-3 and S-4 go to BUG-039; L-4 (the log's row for W) is filled in at the close; S-1 and S-2 are sentences of the contract (ruling 251).
+
+**Ruling 251 (orchestrator), on the close of CR-027:** besides Part 2's list, limit (1) of the notification bullet in CNTR-MODERNIZATION-004 names two cases that are not reported: a run that WorkManager 2.12.0 stops because the network is blocked (security S-1), and a worker that cannot be created (S-2). X-6 of CR-018 is applied with the wording of ruling 250 (2). The contract's rule on the content trigger points to BUG-062 where it would otherwise promise that every new message starts a backup.
 
 ## Review Findings
 <!-- Summarized from workspace artifacts -->

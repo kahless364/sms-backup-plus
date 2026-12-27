@@ -1,0 +1,55 @@
+U-073, device step (plan section 9), 2026-12-26, run by the orchestrator
+AVD Pixel_9_Pro, Android 16 (API 36). Build before: the APK that story U-089 left (WorkManager 2.9.1), SHA-256
+33e63189d47e0fbdba5c7ed8bdc8e09d111fb2fe61b523997519f19b4a9163bd. Build after: end-app-debug.apk of eb9c3eda, SHA-256
+1508aa41001149507a89df29ca1d17270d5118ef62467a3b19bb4e7ad3c1d9e1. Lines are the app's own and WorkManager's for the app's process;
+thread numbers are left out, work ids are cut to eight characters. Database readings were taken twice and agreed.
+
+== Step 8. Restart (IC-8), the app not opened after it
+Before (two copies agree):
+  ENTRY name=REGULAR id8=1400fa31 state=ENQUEUED periodic=yes period_count=1 generation=0 run_attempts=0 last_enqueue_ms=1798345690463 stop_reason=-256 worker=BackupWorker
+sync, 10 s, reboot 23:56:01, booted 23:56:33. Two minutes after the boot:
+  ENTRY name=REGULAR id8=1400fa31 state=ENQUEUED periodic=yes period_count=1 generation=1 run_attempts=0 last_enqueue_ms=1798345690463 stop_reason=-256 worker=BackupWorker
+  SUMMARY user_version=24 entries=5
+First part: PASS. The same id, period_count, run_attempts and last_enqueue_ms, so the same next time; generation one higher; one entry.
+  12-26 23:57:11.975 D WM-ForceStopRunnable: The default process name was not specified.
+  12-26 23:57:11.981 D WM-ForceStopRunnable: Performing cleanup operations.
+  12-26 23:57:12.074 I SMSBackup+: bootup
+  12-26 23:57:12.120 D WM-SystemJobScheduler: Reconciling jobs
+  12-26 23:57:12.281 D SMSBackup+: WorkManagerScheduler.scheduleBootup: registered REGULAR (UPDATE) with interval=7200s, firstRunDelay=60s, network=CONNECTED
+  12-26 23:57:12.287 D WM-ForceStopRunnable: Found unfinished work, scheduling it.
+  12-26 23:57:12.328 D WM-SystemJobScheduler: Scheduling work ID 1400fa31 (com.zegoggles.smssync.service.BackupWorker), Job ID 195
+  12-26 23:57:12.339 D WM-SystemJobScheduler: Scheduling work ID f29c0388 (com.zegoggles.smssync.worker.BackupTriggerWorker), Job ID 202
+  12-26 23:57:12.429 D WM-SystemJobScheduler: Cancelling work ID 1400fa31, Job ID 195
+  12-26 23:57:12.507 D WM-SystemJobScheduler: Scheduling work ID 1400fa31 (com.zegoggles.smssync.service.BackupWorker), Job ID 203
+  12-27 00:30:31.171 D WM-SystemJobService: onStartJob for WorkGenerationalId(workSpecId=1400fa31, generation=1)
+  12-27 00:30:31.220 D SMSBackup+: BackupWorker.doWork: starting backup, type=REGULAR, attempt=0
+  12-27 00:30:31.335 I SMSBackup+: BackupWorker: starting backup (2 messages)
+  12-27 00:30:38.186 I SMSBackup+: BackupWorker: backup complete, backedUp=2
+  12-27 00:30:38.200 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=1400fa31, class=com.zegoggles.smssync.service.BackupWorker ]
+  12-27 00:30:38.213 D WM-SystemJobScheduler: Scheduling work ID 1400fa31 (com.zegoggles.smssync.service.BackupWorker), Job ID 203
+After the run:
+  ENTRY name=REGULAR id8=1400fa31 state=ENQUEUED periodic=yes period_count=2 generation=1 run_attempts=0 last_enqueue_ms=1798353038200 stop_reason=-256 worker=BackupWorker
+Second part: PASS. Due 00:28:10, started 00:30:31 by itself; backedUp=2 (the two messages of the step below); no "Moving WorkSpec ... to the
+foreground"; bad=0. (b) A refused foreground request: not conclusive, none happened.
+
+== Beside the plan: a message after the app was swiped away (BUG-062)
+22:51:38 the app swiped away in the recents list: Android's exit record says reason=10 (USER REQUESTED) subreason=22 (REMOVE TASK).
+22:59:30 one message. The trigger's job was ready from 23:01 on and was not started by Android for more than 50 minutes (idle emulator, no
+process of the app; cause not known). 23:49:35 a second message changed nothing. 23:54:06 the ready job run by "cmd jobscheduler run":
+  12-26 23:54:06.439 D WM-ForceStopRunnable: The default process name was not specified.
+  12-26 23:54:06.440 D WM-ForceStopRunnable: Performing cleanup operations.
+  12-26 23:54:06.459 D WM-SystemJobService: onStartJob for WorkGenerationalId(workSpecId=f29c0388, generation=0)
+  12-26 23:54:06.472 D WM-ForceStopRunnable: Application was force-stopped, rescheduling.
+  12-26 23:54:06.474 D WM-SystemJobService: onStopJob for WorkGenerationalId(workSpecId=f29c0388, generation=0)
+  12-26 23:54:06.494 D WM-SystemJobScheduler: Scheduling work ID 1400fa31 (com.zegoggles.smssync.service.BackupWorker), Job ID 195
+  12-26 23:54:06.498 D WM-SystemJobScheduler: Scheduling work ID f29c0388 (com.zegoggles.smssync.worker.BackupTriggerWorker), Job ID 199
+  12-26 23:54:06.514 D WM-StopWorkRunnable: StopWorkRunnable for f29c0388; Processor.stopWork = true, reason: 1
+  12-26 23:54:06.516 D WM-WorkerWrapper: Status for f29c0388 is ENQUEUED; not doing any work and rescheduling for later execution
+  12-26 23:54:06.527 D WM-SystemJobScheduler: Cancelling work ID f29c0388, Job ID 199
+  12-26 23:54:06.538 D WM-SystemJobScheduler: Scheduling work ID f29c0388 (com.zegoggles.smssync.worker.BackupTriggerWorker), Job ID 202
+The trigger's worker did not run and no INCOMING was planned. Both messages were backed up by the regular backup after the restart.
+With WorkManager 2.9.1, after "am kill" (reason=10, subreason=24), the first message of step 2 was passed over in the same way.
+
+== Step 9. After
+Settings equal those before the check, but for the app's own marks of what is backed up. SMS role: the Messages app. The 89 test messages of
+this check deleted from the phone in the Messages app; their copies in the mail folder stay. The new build stays installed.

@@ -1,0 +1,125 @@
+U-073, device step (plan section 9), 2026-12-26, run by the orchestrator
+AVD Pixel_9_Pro, Android 16 (API 36). Build before: the APK that story U-089 left (WorkManager 2.9.1), SHA-256
+33e63189d47e0fbdba5c7ed8bdc8e09d111fb2fe61b523997519f19b4a9163bd. Build after: end-app-debug.apk of eb9c3eda, SHA-256
+1508aa41001149507a89df29ca1d17270d5118ef62467a3b19bb4e7ad3c1d9e1. Lines are the app's own and WorkManager's for the app's process;
+thread numbers are left out, work ids are cut to eight characters. Database readings were taken twice and agreed.
+
+== Step 6. Before (a) and (b) the incoming schedule was set to one hour, before (c) back to one minute.
+
+(a) Stop on the screen: PASS (second try; at the first the tester's tap came late and the backup of 15 messages ended by itself)
+  ENTRY name=REGULAR id8=bccb40c5 state=ENQUEUED periodic=yes period_count=1 generation=0 run_attempts=0 last_enqueue_ms=1798345348982 stop_reason=-256 worker=BackupWorker
+  ENTRY name=INCOMING id8=f92ad412 state=ENQUEUED periodic=no period_count=0 generation=0 run_attempts=0 last_enqueue_ms=1798345485164 stop_reason=-256 worker=BackupWorker
+  ENTRY name=CONTENT_TRIGGER id8=b93786a6 state=ENQUEUED periodic=yes period_count=1 generation=0 run_attempts=0 last_enqueue_ms=1798345485169 stop_reason=-256 worker=BackupTriggerWorker
+  ENTRY name=MANUAL id8=80b0de86 state=CANCELLED periodic=no period_count=0 generation=0 run_attempts=1 last_enqueue_ms=1798345540177 stop_reason=1 worker=BackupWorker
+  SUMMARY user_version=24 entries=4
+  12-26 22:25:40.175 D SMSBackup+: WorkManagerScheduler.scheduleManual: enqueued MANUAL with Constraints.NONE
+  12-26 22:25:40.195 D WM-SystemJobService: onStartJob for WorkGenerationalId(workSpecId=80b0de86, generation=0)
+  12-26 22:25:40.197 I WM-Processor: Moving WorkSpec (80b0de86) to the foreground
+  12-26 22:25:40.202 D SMSBackup+: BackupWorker.doWork: starting backup, type=MANUAL, attempt=0
+  12-26 22:25:40.223 I SMSBackup+: BackupWorker: starting backup (15 messages)
+  12-26 22:25:44.908 D SMSBackup+: WorkManagerCancelCollector: Cancel received, cancelling MANUAL
+  12-26 22:25:44.915 D WM-StopWorkRunnable: StopWorkRunnable for 80b0de86; Processor.stopWork = false, reason: -512
+  12-26 22:25:44.928 D WM-SystemJobService: onStopJob for WorkGenerationalId(workSpecId=80b0de86, generation=0)
+  12-26 22:25:44.929 I WM-WorkerWrapper: Work [ id=80b0de86, class=com.zegoggles.smssync.service.BackupWorker ] was cancelled
+  12-26 22:25:44.931 D WM-WorkerWrapper: Status for 80b0de86 is CANCELLED ; not doing any work
+  12-26 22:25:44.931 D WM-StopWorkRunnable: StopWorkRunnable for 80b0de86; Processor.stopWork = false, reason: 1
+  12-26 22:25:45.343 I SMSBackup+: BackupWorker: run cancelled
+  (watermark advanced: 2 times)
+  Screen: "Canceled". bad=0.
+
+(b) A second manual backup replaces the running one: PASS
+The second one was started with the main screen's extra (BUG-035, open; its fix will take this way away).
+Before / after / at the end:
+  ENTRY name=REGULAR id8=bccb40c5 state=ENQUEUED periodic=yes period_count=1 generation=0 run_attempts=0 last_enqueue_ms=1798345348982 stop_reason=-256 worker=BackupWorker
+  ENTRY name=INCOMING id8=f92ad412 state=ENQUEUED periodic=no period_count=0 generation=0 run_attempts=0 last_enqueue_ms=1798345485164 stop_reason=-256 worker=BackupWorker
+  ENTRY name=CONTENT_TRIGGER id8=b93786a6 state=ENQUEUED periodic=yes period_count=1 generation=0 run_attempts=0 last_enqueue_ms=1798345485169 stop_reason=-256 worker=BackupTriggerWorker
+  ENTRY name=MANUAL id8=9af3cef9 state=RUNNING periodic=no period_count=0 generation=0 run_attempts=1 last_enqueue_ms=1798345578526 stop_reason=-256 worker=BackupWorker
+  SUMMARY user_version=24 entries=4
+  ENTRY name=REGULAR id8=bccb40c5 state=ENQUEUED periodic=yes period_count=1 generation=0 run_attempts=0 last_enqueue_ms=1798345348982 stop_reason=-256 worker=BackupWorker
+  ENTRY name=INCOMING id8=f92ad412 state=ENQUEUED periodic=no period_count=0 generation=0 run_attempts=0 last_enqueue_ms=1798345485164 stop_reason=-256 worker=BackupWorker
+  ENTRY name=CONTENT_TRIGGER id8=b93786a6 state=ENQUEUED periodic=yes period_count=1 generation=0 run_attempts=0 last_enqueue_ms=1798345485169 stop_reason=-256 worker=BackupTriggerWorker
+  ENTRY name=MANUAL id8=f7d127bc state=RUNNING periodic=no period_count=0 generation=0 run_attempts=1 last_enqueue_ms=1798345591879 stop_reason=-256 worker=BackupWorker
+  SUMMARY user_version=24 entries=4
+  ENTRY name=REGULAR id8=bccb40c5 state=ENQUEUED periodic=yes period_count=1 generation=0 run_attempts=0 last_enqueue_ms=1798345348982 stop_reason=-256 worker=BackupWorker
+  ENTRY name=INCOMING id8=f92ad412 state=ENQUEUED periodic=no period_count=0 generation=0 run_attempts=0 last_enqueue_ms=1798345485164 stop_reason=-256 worker=BackupWorker
+  ENTRY name=CONTENT_TRIGGER id8=b93786a6 state=ENQUEUED periodic=yes period_count=1 generation=0 run_attempts=0 last_enqueue_ms=1798345485169 stop_reason=-256 worker=BackupTriggerWorker
+  ENTRY name=MANUAL id8=f7d127bc state=SUCCEEDED periodic=no period_count=0 generation=0 run_attempts=1 last_enqueue_ms=1798345591879 stop_reason=-256 worker=BackupWorker
+  SUMMARY user_version=24 entries=4
+  12-26 22:26:18.525 D SMSBackup+: WorkManagerScheduler.scheduleManual: enqueued MANUAL with Constraints.NONE
+  12-26 22:26:18.543 D WM-SystemJobService: onStartJob for WorkGenerationalId(workSpecId=9af3cef9, generation=0)
+  12-26 22:26:18.544 I WM-Processor: Moving WorkSpec (9af3cef9) to the foreground
+  12-26 22:26:18.549 D SMSBackup+: BackupWorker.doWork: starting backup, type=MANUAL, attempt=0
+  12-26 22:26:18.571 I SMSBackup+: BackupWorker: starting backup (28 messages)
+  12-26 22:26:31.396 V SMSBackup+: requesting permissions [android.permission.READ_SMS]
+  12-26 22:26:31.877 D SMSBackup+: WorkManagerScheduler.scheduleManual: enqueued MANUAL with Constraints.NONE
+  12-26 22:26:31.903 D WM-StopWorkRunnable: StopWorkRunnable for 9af3cef9; Processor.stopWork = false, reason: -512
+  12-26 22:26:31.917 D WM-SystemJobService: onStopJob for WorkGenerationalId(workSpecId=9af3cef9, generation=0)
+  12-26 22:26:31.918 D WM-SystemJobService: onStartJob for WorkGenerationalId(workSpecId=f7d127bc, generation=0)
+  12-26 22:26:31.922 I WM-WorkerWrapper: Work [ id=9af3cef9, class=com.zegoggles.smssync.service.BackupWorker ] was cancelled
+  12-26 22:26:31.923 D WM-WorkerWrapper: Status for 9af3cef9 is null ; not doing any work
+  12-26 22:26:31.923 D WM-StopWorkRunnable: StopWorkRunnable for 9af3cef9; Processor.stopWork = false, reason: 1
+  12-26 22:26:31.936 I WM-Processor: Moving WorkSpec (f7d127bc) to the foreground
+  12-26 22:26:31.941 D SMSBackup+: BackupWorker.doWork: starting backup, type=MANUAL, attempt=0
+  12-26 22:26:31.941 I SMSBackup+: BackupWorker: waiting for another backup to finish (type=MANUAL)
+  12-26 22:26:32.011 I SMSBackup+: BackupWorker: run cancelled
+  12-26 22:26:32.033 I SMSBackup+: BackupWorker: starting backup (20 messages)
+  12-26 22:26:51.216 I SMSBackup+: BackupWorker: backup complete, backedUp=20
+  12-26 22:26:51.225 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=f7d127bc, class=com.zegoggles.smssync.service.BackupWorker ]
+  12-26 22:26:51.231 D WM-SystemJobService: onStopJob for WorkGenerationalId(workSpecId=f7d127bc, generation=0)
+  (watermark advanced: 28 times)
+  28 messages: 8 by the first run, 20 by the second. bad=0.
+
+Beside the plan (code review, L-1): Back closed the second main screen; one "Stop" on the screen below:
+  12-26 22:27:35.126 D SMSBackup+: WorkManagerScheduler.scheduleManual: enqueued MANUAL with Constraints.NONE
+  12-26 22:27:35.142 I WM-Processor: Moving WorkSpec (86135736) to the foreground
+  12-26 22:27:35.144 D WM-SystemJobService: onStartJob for WorkGenerationalId(workSpecId=86135736, generation=0)
+  12-26 22:27:35.145 D SMSBackup+: BackupWorker.doWork: starting backup, type=MANUAL, attempt=0
+  12-26 22:27:35.170 I SMSBackup+: BackupWorker: starting backup (8 messages)
+  12-26 22:27:38.440 D SMSBackup+: WorkManagerCancelCollector: Cancel received, cancelling MANUAL
+  12-26 22:27:38.446 D WM-StopWorkRunnable: StopWorkRunnable for 86135736; Processor.stopWork = false, reason: -512
+  12-26 22:27:38.459 D WM-SystemJobService: onStopJob for WorkGenerationalId(workSpecId=86135736, generation=0)
+  12-26 22:27:38.459 I WM-WorkerWrapper: Work [ id=86135736, class=com.zegoggles.smssync.service.BackupWorker ] was cancelled
+  12-26 22:27:38.461 D WM-WorkerWrapper: Status for 86135736 is CANCELLED ; not doing any work
+  12-26 22:27:38.461 D WM-StopWorkRunnable: StopWorkRunnable for 86135736; Processor.stopWork = false, reason: 1
+  12-26 22:27:39.279 I SMSBackup+: BackupWorker: run cancelled
+  (watermark advanced: 2 times)
+  "Cancel received" once. 8 messages: 2 by this run, 6 by the next one.
+
+(c) Android stops a running automatic backup: PASS by ruling 241 (2) (second try)
+First try: not conclusive. The run had been started by WorkManager's own timer in the app, not by Android's job scheduler, and the number of
+the job was read wrongly ("No matching executing jobs found"); 15 messages were backed up without a stop.
+Second try, the app in the background: "cmd jobscheduler timeout" -> "Stopping job".
+At once after the stop / at the end:
+  ENTRY name=MANUAL id8=86135736 state=CANCELLED periodic=no period_count=0 generation=0 run_attempts=1 last_enqueue_ms=1798345655127 stop_reason=1 worker=BackupWorker
+  ENTRY name=REGULAR id8=1400fa31 state=ENQUEUED periodic=yes period_count=1 generation=0 run_attempts=0 last_enqueue_ms=1798345690463 stop_reason=-256 worker=BackupWorker
+  ENTRY name=INCOMING id8=bc0c13ca state=RUNNING periodic=no period_count=0 generation=0 run_attempts=2 last_enqueue_ms=1798346652896 stop_reason=-256 worker=BackupWorker
+  ENTRY name=CONTENT_TRIGGER id8=f29c0388 state=ENQUEUED periodic=yes period_count=2 generation=0 run_attempts=0 last_enqueue_ms=1798346652909 stop_reason=-256 worker=BackupTriggerWorker
+  SUMMARY user_version=24 entries=4
+  ENTRY name=MANUAL id8=86135736 state=CANCELLED periodic=no period_count=0 generation=0 run_attempts=1 last_enqueue_ms=1798345655127 stop_reason=1 worker=BackupWorker
+  ENTRY name=REGULAR id8=1400fa31 state=ENQUEUED periodic=yes period_count=1 generation=0 run_attempts=0 last_enqueue_ms=1798345690463 stop_reason=-256 worker=BackupWorker
+  ENTRY name=INCOMING id8=bc0c13ca state=SUCCEEDED periodic=no period_count=0 generation=0 run_attempts=2 last_enqueue_ms=1798346652896 stop_reason=-256 worker=BackupWorker
+  ENTRY name=CONTENT_TRIGGER id8=f29c0388 state=ENQUEUED periodic=yes period_count=2 generation=0 run_attempts=0 last_enqueue_ms=1798346652909 stop_reason=-256 worker=BackupTriggerWorker
+  SUMMARY user_version=24 entries=4
+  12-26 22:44:12.885 D WM-SystemJobService: onStartJob for WorkGenerationalId(workSpecId=f29c0388, generation=0)
+  12-26 22:44:12.893 D SMSBackup+: BackupTriggerWorker.doWork: content-URI trigger fired; enqueueing delayed incoming backup with initialDelay=60s
+  12-26 22:44:12.895 D SMSBackup+: WorkManagerScheduler.scheduleIncoming: enqueued INCOMING with delay=60s, network=CONNECTED
+  12-26 22:44:12.909 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=f29c0388, class=com.zegoggles.smssync.worker.BackupTriggerWorker ]
+  12-26 22:44:12.916 D WM-SystemJobService: onStopJob for WorkGenerationalId(workSpecId=f29c0388, generation=0)
+  12-26 22:45:57.904 D WM-SystemJobService: onStartJob for WorkGenerationalId(workSpecId=bc0c13ca, generation=0)
+  12-26 22:45:57.910 D SMSBackup+: BackupWorker.doWork: starting backup, type=INCOMING, attempt=0
+  12-26 22:45:57.927 I SMSBackup+: BackupWorker: starting backup (15 messages)
+  12-26 22:46:02.031 D WM-SystemJobService: onStopJob for WorkGenerationalId(workSpecId=bc0c13ca, generation=0)
+  12-26 22:46:02.032 D WM-StopWorkRunnable: StopWorkRunnable for bc0c13ca; Processor.stopWork = true, reason: 3
+  12-26 22:46:02.033 I WM-WorkerWrapper: Work [ id=bc0c13ca, class=com.zegoggles.smssync.service.BackupWorker ] was cancelled
+  12-26 22:46:02.034 D WM-WorkerWrapper: Status for bc0c13ca is RUNNING; not doing any work and rescheduling for later execution
+  12-26 22:46:02.042 D WM-SystemJobService: onStartJob for WorkGenerationalId(workSpecId=bc0c13ca, generation=0)
+  12-26 22:46:02.046 D SMSBackup+: BackupWorker.doWork: starting backup, type=INCOMING, attempt=1
+  12-26 22:46:02.046 I SMSBackup+: BackupWorker: waiting for another backup to finish (type=INCOMING)
+  12-26 22:46:02.580 I SMSBackup+: BackupWorker: run cancelled
+  12-26 22:46:02.600 I SMSBackup+: BackupWorker: starting backup (13 messages)
+  12-26 22:46:16.091 I SMSBackup+: BackupWorker: backup complete, backedUp=13
+  12-26 22:46:16.098 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=bc0c13ca, class=com.zegoggles.smssync.service.BackupWorker ]
+  (watermark advanced: 15 times)
+  The same id before and after, run_attempts 1 to 2, "run cancelled", a new start with attempt=1 within 13 ms. No FAILED, no CANCELLED, no
+  line of priority E. The state ENQUEUED between the two was not caught by a copy: it is concluded from the attempt count. 15 messages: 2 by
+  the stopped run, 13 by the next. bad=0.

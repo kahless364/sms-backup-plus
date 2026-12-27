@@ -744,3 +744,494 @@ Applied by the orchestrator on 2026-12-26, after two rounds of the author and on
 **Evidence:** the script of this record, taken out after its approval and run from a folder outside the repository: `check`, `apply` and `applied` end in `bad 0`; the blobs after `apply` (`git hash-object`, LF form) are `79de615ef832ce7d708305b6fe06e4aab470b325` and `f5470a3e2a51b4c6186a255139851bc5437ccad8`, those of the table. Both contracts are still `approved`.
 
 **Open after this commit:** Part 2 (at the story's close, by an addition with exact texts, the two places of DES-MODERNIZATION-005 among them: ruling 249) and the removal of the mark K-9.
+
+---
+
+## Addition for the close of story U-073 (2026-12-27)
+
+WorkManager 2.12.0 is committed (`eb9c3eda`), both reviews are PASS, and the device step is done but for its last part. **This addition writes Part 2 as exact old and new texts:** 27 edits (E-1 to E-27) and Z-1 in three documents. Rulings 241 (2) and 249 to 251 bind it. **Z-2 is replaced by E-1**, which holds its sentence and says what the close completed. The text of the record above is unchanged.
+
+"Read here" = read by this addition's author in the source of `work-runtime` 2.12.0 (local Gradle cache). "The evidence" is the folder `evidence/` of the story. The second part of IC-8 (the regular backup after the restart) had not ended when this was written; **no sentence rests on it.**
+
+### The rows of Part 2, their conditions, and the edits
+
+| Row | Condition | Met? | Edit |
+|---|---|---|---|
+| 1. A failure's data | W committed with 2.12.0 | **Yes:** `git grep` on `eb9c3eda` finds `androidx.work:work…:2.12.0` twice in `app/build.gradle` and 2.9.1 not at all. Read here: `setFailed` stores the output, `resetPeriodic` stores none (`WorkerWrapper.kt:497`, `:536`) | E-3 |
+| 2. The probe of the data class | As 1 | **Yes.** Run by CV: 75, 292, 692 and 692 bytes; the limit is the same | E-4 |
+| 3. "the story's reading of 2.9.1" | As 1 | **Yes.** Read here: `resetPeriodic` sets the attempt count to 0 and records no failure | E-6 |
+| 4. Three places in the notification bullet | As 1, and the resolved `androidx.core` | **Yes.** `W-releaseRuntimeClasspath.txt`: `core` 1.13.1. The formula: read here (`WorkSpec.kt:411`), held equal by CV (row 43). Equal retries: read here. The stopped run's result: CV (row 36). The two questions and the public version's time in 1.13.1: CV, pass 2, 1.1 | E-8, E-9, E-10 |
+| 5. Limit (1): a worker that cannot be created; a start that is held up. **Ruling 251** adds the blocked network | As 1 | **Yes.** Worker: read here (`WorkerWrapper.kt:301-309`), run in the plan's probe (2.6). Blocked network: read here, run by DC (S-2 there); see "Two facts" below | E-7 |
+| 6. X-6 of CR-018 | IC-7 passed in all three cases | **Yes** (`IC7-emulator.txt`; ruling 250 (2)); (c) by ruling 241 (2) | E-11 |
+| 7. DES-014, D1, second table; A12 | The evidence of L and W | **Yes.** `core` is 1.9.0 up to L0 and 1.13.1 in the records of L and W. **A12 needs its note:** its evidence quotes 1.12.0; its statement holds (read here: `minCompileSdk` in the AARs of `W-releaseRuntimeClasspath.txt`, at most 35, that of `work-runtime`) | E-17, E-14 |
+| 8. DES-014, D10, row WorkManager | None | — (the notes of 2.10.0-alpha03: read by CV) | E-18 |
+| 9. DES-014: A16, D10 "Database", D19, risk 4, PO-3 | Step W.3 confirmed it | **Yes.** `W-library.txt`: version 24 and the fallback. On the device the database went from version 20 to 24 (`IC3-to-IC6-emulator.txt`, step 2). **A rollback was run outside the build only** (DC, C-2). Risk 4's manifest entry is unchanged (security review, section 2) | E-15, E-20, E-21, E-22, E-23 |
+| 10. DES-014: A20, D10 F-1 | The six mutations caught at W | **Yes** (`mutation-log.md`, W-M-1a to W-M-3b) | E-16, E-19 |
+| 11. The mark K-9 and its pointer | Z-1: as 1. Z-2: the story is done | Z-1 **yes.** The pointer: **when the story's `status` is `done`;** the orchestrator closes both in one commit | Z-1, E-1 |
+| Scope Concern 4, **ruling 249:** DES-005 `:395`, `:532` | At the close | **Yes** | E-25, E-26 |
+| **Ruling 251:** the content trigger's rule | If the rule promises more than is so | **Yes.** INV-4: a content change "MUST trigger backup, on every supported level". Rule 5 promises nothing of the kind (it forbids a backup on the raw change) and is left | E-2 |
+| Each document's own way | — | `CR-027` in `change_records`, a dated note; the contract has its entry from Part 1 and gets no version step | E-1, E-12, E-13, E-24, E-27 |
+
+**No row is without an edit.**
+
+**One edit is in no list: E-5.** The bullet on refusals counts among what was "run by nobody" that a stop by the system raises the attempt count. IC-7 (c) observed it (`run_attempts` 1 to 2), so the clause goes; the bullet of E-11 says it. Without E-5 the contract would contradict itself.
+
+**Two facts are narrower than the lists had them.**
+
+- **The blocked network** stops only a run that WorkManager itself started in the process, and on Android 11 and later (read here: `GreedyScheduler.java:245-252` stops what it has started; `WorkConstraintsTracker.kt`, the callback for API 30 and later). That is also the case that DC ran. For a run that Android's job scheduler started, the constraint is Android's. E-7 says it so.
+- **`setProgress` waits only while the progress is not stored yet.** `await()` returns at once for a finished future, without looking for a cancellation (read here, `concurrent-futures-ktx` 1.1.0). So A20's statement holds for the wait, and is no promise that every cancelled worker stops there. Nothing rests on it any more: since BUG-022 the loops ask the job itself. E-16 says so.
+
+### The edits
+
+As in the first part: apply by the text; the last line end before a closing fence is not part of the text.
+
+**E-1. [CNTR-004] Changelog, the part for WorkManager 2.12.0: the pointer to the mark goes; what the close completed (in place of Z-2)**
+Old:
+~~~text
+Not in the code until increment W of story U-073 is committed (the note of open code, K-9).
+~~~
+New:
+~~~text
+Story U-073 brought WorkManager 2.12.0 into the code; it is done. **Completed at its close (2026-12-27; CR-027, its addition; rulings 241 and 249 to 251); no version step.** Error Handling: the states after a cancel, a `REPLACE` and a stop by the system were observed on a device; limit (1) of "One notification after a day of failed automatic backups" names three more cases that are not reported; the sentences that name a library version say what holds for the new one. INV-4 points to a known gap (BUG-062); what it asks for does not change.
+~~~
+
+**E-2. [CNTR-004] INV-4, the clause: the known gap**
+Old:
+~~~text
+it does NOT back up on the raw change. |
+~~~
+New:
+~~~text
+it does NOT back up on the raw change. Known gap: the first change after the app was swiped away can pass without a backup, until a further change or another backup (seen on an emulator with Android 16; BUG-062). |
+~~~
+
+**E-3. [CNTR-004] "A message the mail server refuses": the data of a failure**
+Old:
+~~~text
+the second by the security review of story U-088).
+~~~
+New:
+~~~text
+the second by the security review of story U-088; both again in the source of 2.12.0 for story U-073).
+~~~
+
+**E-4. [CNTR-004] The same bullet: the probe of the data class**
+Old:
+~~~text
+is reckoned from the encoding, not run. Read or derived,
+~~~
+New:
+~~~text
+is reckoned from the encoding, not run. With 2.12.0 the four cases took at most 692 bytes, against the same limit (run outside the app by the contract verification of story U-073). Read or derived,
+~~~
+
+**E-5. [CNTR-004] The same bullet: what nobody has run**
+Old:
+~~~text
+of limit (2), that a stop by the system raises the attempt count; the limits (3) to (7); two clauses
+~~~
+New:
+~~~text
+the limits (3) to (7); two clauses
+~~~
+
+**E-6. [CNTR-004] The same bullet: periodic work**
+Old:
+~~~text
+(the story's reading of 2.9.1)
+~~~
+New:
+~~~text
+(the story's reading of 2.9.1; the same in 2.12.0, read for story U-073)
+~~~
+
+**E-7. [CNTR-004] "One notification after a day of failed automatic backups", limit (1)**
+Old:
+~~~text
+the app force-stopped, the encryption gate), and neither are attempts that Android stops before they end or that hang in a call that nothing ends (Rule 9, its accepted limits): they begin
+~~~
+New:
+~~~text
+the app force-stopped, the encryption gate; with WorkManager 2.12.0 also a worker that cannot be created, of which only WorkManager's lines in the log tell, and a start that blocked calls hold up: Rule 9, limit (11)), and neither are attempts that Android stops before they end or that hang in a call that nothing ends (Rule 9, its accepted limits), nor a running backup that WorkManager 2.12.0 has started itself and stops, on Android 11 and later, because Android blocks the network for the app (this and the worker: read in 2.12.0 and run in probes outside the app, not observed on a device): they begin
+~~~
+
+**E-8. [CNTR-004] The same bullet, limit (3): the reckoning**
+Old:
+~~~text
+with WorkManager 2.9.1's own reckoning, outside the app;
+~~~
+New:
+~~~text
+with WorkManager 2.9.1's own reckoning, outside the app, and its formula is the same in 2.12.0, read for story U-073;
+~~~
+
+**E-9. [CNTR-004] The same bullet: what the planner read**
+Old:
+~~~text
+how the two questions are asked, and that the public version has a time of its own.
+~~~
+New:
+~~~text
+how the two questions are asked, and that the public version has a time of its own; for story U-073 the first was read again in WorkManager 2.12.0 and the others in androidx.core 1.13.1, which the app has since then, with the same result.
+~~~
+
+**E-10. [CNTR-004] The same bullet, last sentence**
+Old:
+~~~text
+was read in 2.9.1 for earlier stories, not again.
+~~~
+New:
+~~~text
+was read in 2.9.1 for earlier stories and in 2.12.0 for story U-073.
+~~~
+
+**E-11. [CNTR-004] "A cancel and a system stop end differently", last sentence (CR-018's X-6, in the wording of rulings 241 (2) and 250 (2))**
+Old:
+~~~text
+These states are read in the library, not observed on a device; story U-073 observes them.
+~~~
+New:
+~~~text
+These states were read in the library and observed on a device (story U-073: WorkManager 2.12.0, an emulator with Android 16): after "Stop" on the screen `CANCELLED`; after a `REPLACE` the new work alone under the name; after a stop by the system the same work running again as its second attempt, and in no case `FAILED`. That the stopped work was `ENQUEUED` in between is concluded from the attempt count and was not read there. The stop was the job scheduler's time limit, called up by hand; a lost constraint and the quota were not observed.
+~~~
+
+**E-12. [DES-014] Frontmatter, `change_records`**
+Old:
+~~~text
+  - CR-023
+type: ''
+~~~
+New:
+~~~text
+  - CR-023
+  - CR-027
+type: ''
+~~~
+
+**E-13. [DES-014] The notes at the head**
+Old:
+~~~text
+> the sprint are expected to change that contract again.
+~~~
+New:
+~~~text
+> the sprint are expected to change that contract again.
+
+> Note added 2026-12-27 by CR-027, at the close of story U-073, which is S4 (no decision of this design
+> changes). CNTR-MODERNIZATION-004 is at v9. A16 and A20 are answered: going back from WorkManager 2.12.0
+> needs no app-data clear and no password. Dated notes stand at A12, A16, A20, in the second table of D1,
+> at three places of D10, in D19, at risk 4 and at PO-3. The validation and audit tables are history and
+> are not edited.
+~~~
+
+**E-14. [DES-014] A12**
+Old:
+~~~text
+Moot anyway: S3 (compileSdk 37) precedes S4 |
+~~~
+New:
+~~~text
+Moot anyway: S3 (compileSdk 37) precedes S4. Note 2026-12-27 (CR-027): the app resolves 1.13.1 (D1, second table). The statement holds: no AAR of the release runtime classpath states more than 35 (read in their metadata) |
+~~~
+
+**E-15. [DES-014] A16**
+Old:
+~~~text
+can open a database that 2.12.0 has migrated | unknown | Not verified, by the audit either. S4 planning reads WorkManager's database migration and downgrade settings before PO-3's cost is stated. Until then rollback is described as possibly needing an app-data clear (D19) |
+~~~
+New:
+~~~text
+can open a database that 2.12.0 has migrated | unknown; answered by S4 | Not verified, by the audit either. S4 planning reads WorkManager's database migration and downgrade settings before PO-3's cost is stated. Until then rollback is described as possibly needing an app-data clear (D19). **Note 2026-12-27 (CR-027): yes, by emptying it.** The database has version 20 in 2.9.1 and 24 in 2.12.0; 2.9.1 is built to drop and remake its tables at a downgrade (read in its class files). Run outside the build by the depth check of story U-073, without a crash; not run on a device |
+~~~
+
+**E-16. [DES-014] A20**
+Old:
+~~~text
+at which a cancelled worker stops | not verifiable here | The library source is not in this repository. The loops call it on every pass (`BackupWorker.kt:361`, `RestoreWorker.kt:321`, `:406`). F-1's bound rests on it (D10; BUG-022) |
+~~~
+New:
+~~~text
+at which a cancelled worker stops | not verifiable here; read by S4 | The library source is not in this repository. The loops call it on every pass (`BackupWorker.kt:361`, `RestoreWorker.kt:321`, `:406`). F-1's bound rests on it (D10; BUG-022). **Note 2026-12-27 (CR-027):** read in the source of 2.12.0: it awaits a future, and that wait can be cancelled; if the progress is already stored, it returns at once without a check. Nothing rests on it since BUG-022: the loops ask the job itself, and the six faults that take that check away or make it ask the old way are caught on 2.12.0 (story U-073) |
+~~~
+
+**E-17. [DES-014] D1, second table, `androidx.core:core`**
+Old:
+~~~text
+| `androidx.core:core` | 1.12.0 | WorkManager 2.12.0 (research §2.3) |
+~~~
+New:
+~~~text
+| `androidx.core:core` | 1.12.0. Note 2026-12-27 (CR-027): resolved is 1.13.1, from increment L of S4 on | WorkManager 2.12.0 (research §2.3). 1.13.1 comes with Lifecycle 2.11.1, through `savedstate` 1.4.0 (story U-073, the records of the release classpath at L and W) |
+~~~
+
+**E-18. [DES-014] D10, row WorkManager**
+Old:
+~~~text
+`InitializationProvider`, `ForegroundInfo` or content-URI triggers |
+~~~
+New:
+~~~text
+`InitializationProvider`, `ForegroundInfo` or content-URI triggers. Note 2026-12-27 (CR-027): not so for foreground workers. The notes of 2.10.0-alpha03 name a fix for those of the type "data sync" that time out; what it means for this app is limit (10) of CNTR-MODERNIZATION-004's Rule 9 |
+~~~
+
+**E-19. [DES-014] D10, F-1**
+Old:
+~~~text
+that WorkManager's `setProgress` suspension is cancellable (A20). The
+  library source is not in the repository.
+~~~
+New:
+~~~text
+that WorkManager's `setProgress` suspension is cancellable (A20). The
+  library source is not in the repository. Note 2026-12-27 (CR-027): read by S4; the answer is in A20.
+~~~
+
+**E-20. [DES-014] D10, "Database"**
+Old:
+~~~text
+has migrated is unknown (A16). Rollback is covered in D19.
+~~~
+New:
+~~~text
+has migrated is unknown (A16). Rollback is covered in D19. Note 2026-12-27 (CR-027): it can, by
+emptying it (A16).
+~~~
+
+**E-21. [DES-014] D19, row S4**
+Old:
+~~~text
+PO-3 states the cost as it is then known: "possible", or "certain", or "none" |
+~~~
+New:
+~~~text
+PO-3 states the cost as it is then known: "possible", or "certain", or "none". **Note 2026-12-27 (CR-027): it is "none"** (A16). 2.9.1 empties WorkManager's own database: what waits or retries there is lost, and an interrupted restore is not resumed. The app registers its automatic backups again after the install; its settings, records and credentials are in other files (read; not run on a device) |
+~~~
+
+**E-22. [DES-014] Risk 4**
+Old:
+~~~text
+the database rollback may be irreversible on a device (unverified, A16) |
+~~~
+New:
+~~~text
+the database rollback may be irreversible on a device (unverified, A16). Note 2026-12-27 (CR-027): the manifest entry is the same, the foreground behaviour did change (CNTR-MODERNIZATION-004, Rule 9, limit (10)), and a rollback needs no app-data clear (A16) |
+~~~
+
+**E-23. [DES-014] PO-3**
+Old:
+~~~text
+     be needed. Whether it is needed is checked before this question is put (A16).
+~~~
+New:
+~~~text
+     be needed. Whether it is needed is checked before this question is put (A16).
+     Note 2026-12-27 (CR-027): checked by reading and by a run outside the build; it is not needed.
+~~~
+
+**E-24. [DES-005] Frontmatter, `change_records`**
+Old:
+~~~text
+  - CR-026
+type: ''
+~~~
+New:
+~~~text
+  - CR-026
+  - CR-027
+type: ''
+~~~
+
+**E-25. [DES-005] Design Validation, "One backup at a time" (ruling 249)**
+Old:
+~~~text
+A restore and a Skip do not wait, and no backup waits for them.
+~~~
+New:
+~~~text
+For a turn a restore and a Skip do not wait, and no backup waits for them.
+~~~
+
+**E-26. [DES-005] Risks, the row on a blocked call (ruling 249)**
+Old:
+~~~text
+The later backups are delayed, not lost. What stays open is held by bug records: BUG-056
+~~~
+New:
+~~~text
+The later backups are delayed, not lost. Note 2026-12-27 (CR-027): Rule 9 has eleven accepted limits; this row does not name (10), what can stop a run in the foreground, and (11): with WorkManager 2.12.0, on a phone with two cores, two blocked calls can hold up the cancel itself, and the 5 s count from when it is carried out. What stays open is held by bug records: BUG-056
+~~~
+
+**E-27. [DES-005] Notes**
+Old:
+~~~text
+Story U-089 brought the code there; it is done. No operation of the scheduler port and no constraint or policy of this design changes by it.
+~~~
+New:
+~~~text
+Story U-089 brought the code there; it is done. No operation of the scheduler port and no constraint or policy of this design changes by it.
+
+Amended 2026-12-27 by CR-027 (CNTR-MODERNIZATION-004 v9, amended in place), at the close of story U-073, which brought WorkManager 2.12.0: the validation row on one backup at a time speaks of the turn alone, and the risk row on a blocked call says that Rule 9 has eleven accepted limits. No operation of the scheduler port and no constraint or policy of this design changes by it.
+~~~
+
+### The script
+
+Standard library only. It reads E-1 to E-27, and Z-1 from Part 2, out of this record. **It is the second Python fence of the record;** save it as `cr027close.py` in a folder outside every repository and run it from there. `check` writes nothing. `apply` writes all three documents or none. `applied` reads them back.
+
+~~~python
+"""CR-027, addition for the close of story U-073. Usage, from a folder outside every repository:
+   python -I -X utf8 -B cr027close.py <root> check|apply|applied [record]
+check:   blobs before; each old text stands once; the edits in memory, both ways round; blobs after. Writes nothing.
+apply:   the same; writes all three documents, or none if anything is bad.   applied: reads them back."""
+import hashlib, os, re, sys
+here = os.path.abspath(os.getcwd())
+while True:
+    if os.path.exists(os.path.join(here, '.git')): sys.exit('stop: the current directory is inside a repository')
+    if os.path.dirname(here) == here: break
+    here = os.path.dirname(here)
+if len(sys.argv) < 3 or sys.argv[2] not in ('check', 'apply', 'applied'): sys.exit(__doc__)
+root, mode = sys.argv[1], sys.argv[2]
+REC = 'sdlc/artifacts/build/change-records/CR-027-cntr-004-rule-9-with-workmanager-2-12-0-in-u-073.md'
+DESIGN = 'sdlc/artifacts/design/'
+# document -> path, blob before, blob after (LF form, as Git stores it)
+DOCS = {
+    'CNTR-004': (DESIGN + 'contracts/CNTR-MODERNIZATION-004-backup-scheduler.md',
+                 '79de615ef832ce7d708305b6fe06e4aab470b325', '2a1267f66aad8ed93552a554ce5b91c4b38eadcf'),
+    'DES-014': (DESIGN + 'modernization/DES-MODERNIZATION-014-toolchain-runtime-libraries-platform-level-design.md',
+                'fed55ddae217f9977a76087c46c80fb65584169d', 'f8199e6f3e98f319a5bd3e22b6d1994f6a3252e0'),
+    'DES-005': (DESIGN + 'modernization/DES-MODERNIZATION-005-workmanager-scheduler-design.md',
+                'f6af35672b0888f4441b2c8c27b9f6218be0ceb8', '4b7c0951e499ffa001c151f070ed2edaed4b7f5e')}
+NAMES = ['Z-1'] + ['E-%d' % i for i in range(1, 28)]
+# document, text -> how often it stands before and after
+COUNT = [
+    ('CNTR-004', 'Code not yet at this text', 1, 0),                  # the marks of open code
+    ('CNTR-004', 'until increment W of story U-073 is committed', 2, 0),
+    ('CNTR-004', 'the note of open code', 1, 0),
+    ('CNTR-004', 'K-9', 2, 0),
+    ('CNTR-004', 'story U-073 observes them', 1, 0),                  # CR-018, X-6
+    ('CNTR-004', 'BUG-062', 0, 2),
+    ('CNTR-004', '- **Current version:** v9 ', 1, 1),
+    ('CNTR-004', '\nstatus: approved\n', 1, 1),
+    ('DES-014', '2026-12-27', 0, 11),                                 # the note at the head and ten dated notes
+    ('DES-014', '\n  - CR-027\n', 0, 1),
+    ('DES-014', '\nstatus: approved\n', 1, 1),
+    ('DES-005', '\n  - CR-027\n', 0, 1),
+    ('DES-005', '2026-12-27', 0, 2),
+    ('DES-005', '\nstatus: approved\n', 1, 1)]
+bad = 0
+def raw(p):
+    with open(p, 'rb') as f: return f.read().decode('utf8')
+def lf(t): return t.replace('\r\n', '\n')
+def blob(t): b = lf(t).encode('utf8'); return hashlib.sha1(b'blob %d\0' % len(b) + b).hexdigest()
+def test(ok, *what):
+    global bad
+    bad += not ok
+    print('ok ' if ok else 'BAD', *what)
+def do(docs, edits, show):
+    first, docs = {k: lf(t) for k, t in docs.items()}, dict(docs)
+    for i, k, o, n in edits:
+        t = docs[k]
+        s, b, was = first[k].count(o), lf(t).count(o), lf(t).count(n)
+        m = re.search('\r?\n'.join(re.escape(l) for l in o.split('\n')), t)
+        if m:
+            j = t.find('\n', m.start())
+            t = docs[k] = t[:m.start()] + n.replace('\n', '\r\n' if j > 0 and t[j - 1] == '\r' else '\n') + t[m.end():]
+        a = lf(t).count(o), lf(t).count(n)
+        good = s == b == 1 and was == o.count(n) and a == (n.count(o), 1)
+        if show or not good: test(good, i, k, 'old at start %d, before %d; new before %d; old after %d, new after %d' % ((s, b, was) + a))
+    return docs
+def state(docs, after):
+    for k, t in docs.items():
+        test(blob(t) == DOCS[k][1 + after], k, ('before', 'after')[after], 'blob', blob(t))
+        test(t.count('\r\n') in (0, t.count('\n')), k, 'one kind of line end:', 'CRLF' if '\r\n' in t else 'LF')
+    for k, s, *n in COUNT:
+        c = lf(docs[k]).count(s)
+        test(c == n[after], k, ('before', 'after')[after], 'count %d of %r' % (c, s))
+def store(docs):
+    """Each new text goes to a file beside its document; the documents are replaced only when all are written.
+    If a replacement fails, those already replaced are put back from what was read before."""
+    global bad
+    before, done, failed = {}, [], None
+    try:
+        for k in docs:
+            with open(paths[k], 'r+b') as f: before[k] = f.read()    # fails here if the document cannot be written
+            with open(paths[k] + '.cr027-new', 'wb') as f: f.write(docs[k].encode('utf8'))
+        for k in docs:
+            os.replace(paths[k] + '.cr027-new', paths[k])
+            done.append(k)
+    except OSError as e:
+        failed, back = e, []
+        for k in done:
+            try:
+                with open(paths[k], 'wb') as f: f.write(before[k])
+                back.append(k)
+            except OSError: pass
+        bad += 1
+        print('BAD writing failed (%s). Replaced before: %s; put back: %s' % (type(e).__name__, ' '.join(done) or 'none', ' '.join(back) or 'none'))
+        if len(back) < len(done): print('    Restore the documents from Git and run again.')
+    finally:
+        for k in docs:
+            if os.path.exists(paths[k] + '.cr027-new'): os.remove(paths[k] + '.cr027-new')
+    if not failed:
+        for k in docs: print('written:', k, blob(docs[k]))
+rec = lf(raw(sys.argv[3] if len(sys.argv) > 3 else os.path.join(root, REC)))
+paths = {k: os.path.join(root, d[0]) for k, d in DOCS.items()}
+edits = re.findall(r'^\*\*(E-\d+|Z-1)\. \[([A-Z]+-\d+)\][^\n]*\*\*\nOld:\n~~~text\n(.*?)\n~~~\nNew:\n~~~text\n(.*?)\n~~~$', rec, re.M | re.S)
+test([e[0] for e in edits] == NAMES and all(e[1] in DOCS for e in edits), '%d edits found in the record' % len(edits))
+if bad: sys.exit(1)
+docs = {k: raw(p) for k, p in paths.items()}
+if mode == 'applied':
+    for i, k, o, n in edits: test((lf(docs[k]).count(o), lf(docs[k]).count(n)) == (n.count(o), 1), i, k, 'old text gone or kept as meant, new text once')
+    state(docs, 1)
+else:
+    state(docs, 0)
+    out = do(docs, edits, True)
+    test(do(docs, edits[::-1], False) == out, 'reverse order gives the same texts')
+    state(out, 1)
+    if mode == 'apply' and not bad: store(out)
+print('mode', mode, 'edits', len(edits), 'bad', bad)
+sys.exit(1 if bad else 0)
+~~~
+
+**To apply:** `python -I -X utf8 -B cr027close.py <repository root> apply`, when the story is done. The first part's `close` is not run: its Z-1 is in this script and its Z-2 is replaced. After `apply`, the first script's `applied` no longer agrees, as intended.
+
+### The blobs
+
+`git hash-object <path>`, LF form. CNTR-MODERNIZATION-007 is not touched.
+
+| Document | Before (`eb9c3eda`) | After `apply` |
+|---|---|---|
+| CNTR-MODERNIZATION-004 | `79de615ef832ce7d708305b6fe06e4aab470b325` | `2a1267f66aad8ed93552a554ce5b91c4b38eadcf` |
+| DES-MODERNIZATION-014 | `fed55ddae217f9977a76087c46c80fb65584169d` | `f8199e6f3e98f319a5bd3e22b6d1994f6a3252e0` |
+| DES-MODERNIZATION-005 | `f6af35672b0888f4441b2c8c27b9f6218be0ceb8` | `4b7c0951e499ffa001c151f070ed2edaed4b7f5e` |
+
+### The runs
+
+On fresh copies of the three documents from `eb9c3eda`, once with CRLF and once with LF, outside every repository; and `check` on the repository, which writes nothing.
+
+| Call | Result |
+|---|---|
+| `check`, on both copies and on the repository | `mode check edits 28 bad 0` |
+| `apply`, on both copies | `written:` three times, with the blobs of the table; `mode apply edits 28 bad 0`; line ends kept; `git hash-object --no-filters` agrees on the LF copy |
+| `applied` | `mode applied edits 28 bad 0` |
+| `check` and `apply` a second time | exit 1, `bad 73`, nothing written |
+| `apply` with the third document read-only | exit 1, `Replaced before: none; put back: none`; the copies unchanged, no file left beside them |
+| `apply` with the second replacement made to fail | exit 1, `Replaced before: CNTR-004; put back: CNTR-004`; the copies unchanged |
+| The first part's `applied`, with this longer record, on the repository | `mode applied edits 15 close-out 2 bad 0`: the addition does not disturb it |
+
+### What stays as it is, and why
+
+| Place | Why |
+|---|---|
+| CNTR-004: "(Read in WorkManager 2.9.1 and 2.12.0.)"; limits (10) and (11); the changelog entries v5 to v9 and the notes of the earlier records, with "ten" in v7; the figures 79, 298, 698 and 696 | Written for both versions; or history; or what was run with 2.9.1 |
+| CNTR-004, Rule 5, and "the content trigger sees incoming and sent messages" | They promise no backup; INV-4 does, and has the pointer |
+| CNTR-004, Dependencies, and DES-005: "WorkManager 2.9.x+" | The floor of then; still true |
+| DES-014: the "today" column of D1, the rows SF-3 and N-9 and the row on unverifiable items in the audit tables, "Error handling" with A13 to A16 | A snapshot and the audit's history; the note at the head says so |
+| CR-018 with X-6; the research of 2026-11-21; REQ-MODERNIZATION-005 and -016; EPIC-MODERNIZATION-006 | Records and snapshots |
+| `WorkerForeground.kt:31` and the four comments that name 2.9.1 | Code; follow-ups (the plan's section 10; code review, O-1) |
+
+### Not verified in this addition
+
+1. **On a device:** a worker that cannot be created, the blocked network, a stop by quota or a lost constraint, the two limits (10) and (11), a rollback.
+2. **Taken from the gates and not repeated:** the bytes with 2.12.0; `androidx.core` 1.13.1; the emptied database; the notes of 2.10.0-alpha03; everything about 2.9.1's class files. For the surrogate pairs with 2.9.1 CV found 698 bytes where the contract has 696, from the earlier probe; the figure stays as run.
+3. **BUG-062** was taken from its record; that WorkManager reads such an exit as a forced stop was read here in 2.12.0 (`ForceStopRunnable.java:222-256`).
+4. **Not read or searched again:** requirements and code. The contract was searched for "nobody", "not observed" and the stops by the system; that search found E-5.
