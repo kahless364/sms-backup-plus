@@ -1,0 +1,7 @@
+    1 LintBaseline Hint
+NOTE LintBaseline: 51 errors were filtered out because they are listed in the baseline file, lint-baseline.xml
+TOTAL issues=1 ids=1
+baseline-entries 51
+Lint found no new issues (and 51 errors filtered by baseline lint-baseline.xml)
+findings 0 -> 0
+lint-exit=0

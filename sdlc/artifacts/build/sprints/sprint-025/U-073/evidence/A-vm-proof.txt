@@ -1,0 +1,13 @@
+components before 996 after 998
+configuration block unchanged: True
+removed-or-altered entries: 0
+added entries: 3
+added components: 2
+  group androidx.annotation: 2
+vm-proof-exit=0
+also-trust=0
+added 2, forecast 2, both 2
+comps-exit=0
+new-components=2 unread-new=0
+components=998 poms-read=716 poms-not-in-cache=282 missing=0
+cold-meta-exit=0

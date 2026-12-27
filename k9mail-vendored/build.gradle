@@ -111,5 +111,5 @@ dependencies {
     implementation 'com.beetstra.jutf7:jutf7:1.0.0'
     // Original: compile "com.android.support:support-annotations:${androidSupportLibraryVersion}"
     // Replaced with AndroidX equivalent (same annotations API, migrated in AGP 8 uplift).
-    api 'androidx.annotation:annotation:1.7.1'
+    api 'androidx.annotation:annotation:1.11.0'
 }

@@ -1,0 +1,24 @@
+# ruling 243 (1)
+proof good
+# the change
+--- a/app/build.gradle
++++ b/app/build.gradle
+-    implementation 'androidx.annotation:annotation:1.1.0'
++    implementation 'androidx.annotation:annotation:1.11.0'
+--- a/k9mail-vendored/build.gradle
++++ b/k9mail-vendored/build.gradle
+-    api 'androidx.annotation:annotation:1.7.1'
++    api 'androidx.annotation:annotation:1.11.0'
+# failed tasks of the writer pass
+0
+# files of this library in the verification file, by version
+1.11.0 annotation annotation-1.11.0.module
+1.11.0 annotation-jvm annotation-jvm-1.11.0.jar
+1.11.0 annotation-jvm annotation-jvm-1.11.0.module
+1.7.1 annotation annotation-1.7.1.module
+1.7.1 annotation-jvm annotation-jvm-1.7.1.jar
+1.7.1 annotation-jvm annotation-jvm-1.7.1.module
+1.8.1 annotation annotation-1.8.1.module
+1.8.1 annotation annotation-metadata-1.8.1.jar
+1.8.1 annotation-jvm annotation-jvm-1.8.1.jar
+1.8.1 annotation-jvm annotation-jvm-1.8.1.module

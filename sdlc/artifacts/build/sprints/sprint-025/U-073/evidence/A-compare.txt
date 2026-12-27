@@ -1,0 +1,115 @@
+#### A against R
+== merged manifest debug
+elements 117 -> 117  [as forecast]
+manifest-exit=0
+== packaged manifest debug
+rows that differ 0 by number, 0 by name
+elements 117 -> 117  [as forecast]
+packaged-exit=0
+== APK entries debug
++ META-INF/androidx/annotation/annotation/LICENSE.txt  [as forecast]
+entries 537 -> 538, res/ 438 -> 438
+entries-exit=0
+== merged manifest release
+elements 117 -> 117  [as forecast]
+manifest-exit=0
+== packaged manifest release
+rows that differ 0 by number, 0 by name
+elements 117 -> 117  [as forecast]
+packaged-exit=0
+== APK entries release
++ META-INF/androidx/annotation/annotation/LICENSE.txt  [as forecast]
+entries 517 -> 518, res/ 438 -> 438
+entries-exit=0
+== releaseRuntimeClasspath
+MOVED androidx.annotation:annotation 1.8.1 -> 1.11.0  [as forecast]
+MOVED androidx.annotation:annotation-jvm 1.8.1 -> 1.11.0  [as forecast]
+coordinates 83 -> 83
+coords-exit=0
+== debugRuntimeClasspath
+MOVED androidx.annotation:annotation 1.8.1 -> 1.11.0  [as forecast]
+MOVED androidx.annotation:annotation-jvm 1.8.1 -> 1.11.0  [as forecast]
+coordinates 83 -> 83
+coords-exit=0
+== debugUnitTestRuntimeClasspath
+MOVED androidx.annotation:annotation 1.8.1 -> 1.11.0  [as forecast]
+MOVED androidx.annotation:annotation-jvm 1.8.1 -> 1.11.0  [as forecast]
+coordinates 133 -> 133
+coords-exit=0
+== R8 kept names
+kept names 135 -> 135: 0 new, 0 gone, forecast 0 and 0  [as forecast]
+kept-exit=0
+== R8 configuration
+CHANGED jar-rules:lib/META-INF/proguard/androidx-annotations.pro 
+  - -keepclassmembers,allowobfuscation class * {  [as forecast]
+  + -keepclassmembers,allowobfuscation,allowshrinking class * {  [as forecast]
+  + @androidx.annotation.DoNotInline <fields>;  [as forecast]
+rules-exit=0
+== mapping of the app and the mail library
+classes 520 -> 520; another short name: 27
+names-exit=0
+== coverage
+coverage-not-accepted=0
+cov-diff-exit=0
+
+VERDICT as-forecast=16 not-forecast=0 stop=0 broken=0 parts=12/12
+verdict-exit=0
+#### A against I0
+== merged manifest debug
+elements 117 -> 117
+manifest-exit=0
+== packaged manifest debug
+rows that differ 0 by number, 0 by name
+elements 117 -> 117
+packaged-exit=0
+== APK entries debug
++ META-INF/androidx/annotation/annotation/LICENSE.txt
+entries 537 -> 538, res/ 438 -> 438
+entries-exit=0
+== merged manifest release
+elements 117 -> 117
+manifest-exit=0
+== packaged manifest release
+rows that differ 0 by number, 0 by name
+elements 117 -> 117
+packaged-exit=0
+== APK entries release
++ META-INF/androidx/annotation/annotation/LICENSE.txt
+entries 517 -> 518, res/ 438 -> 438
+entries-exit=0
+== releaseRuntimeClasspath
+MOVED androidx.annotation:annotation 1.8.1 -> 1.11.0
+MOVED androidx.annotation:annotation-jvm 1.8.1 -> 1.11.0
+MOVED androidx.core:core-role 1.0.0-beta01 -> 1.1.0
+coordinates 83 -> 83
+coords-exit=0
+== debugRuntimeClasspath
+MOVED androidx.annotation:annotation 1.8.1 -> 1.11.0
+MOVED androidx.annotation:annotation-jvm 1.8.1 -> 1.11.0
+MOVED androidx.core:core-role 1.0.0-beta01 -> 1.1.0
+coordinates 83 -> 83
+coords-exit=0
+== debugUnitTestRuntimeClasspath
+MOVED androidx.annotation:annotation 1.8.1 -> 1.11.0
+MOVED androidx.annotation:annotation-jvm 1.8.1 -> 1.11.0
+MOVED androidx.core:core-role 1.0.0-beta01 -> 1.1.0
+coordinates 133 -> 133
+coords-exit=0
+== R8 kept names
+kept names 135 -> 135: 0 new, 0 gone, forecast 0 and 0
+kept-exit=0
+== R8 configuration
+CHANGED jar-rules:lib/META-INF/proguard/androidx-annotations.pro 
+  - -keepclassmembers,allowobfuscation class * {
+  + -keepclassmembers,allowobfuscation,allowshrinking class * {
+  + @androidx.annotation.DoNotInline <fields>;
+rules-exit=0
+== mapping of the app and the mail library
+classes 520 -> 520; another short name: 27
+names-exit=0
+== coverage
+coverage-not-accepted=0
+cov-diff-exit=0
+
+VERDICT as-forecast=0 not-forecast=0 stop=0 broken=0 parts=12/12
+verdict-exit=0

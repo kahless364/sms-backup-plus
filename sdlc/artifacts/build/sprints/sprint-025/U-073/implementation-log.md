@@ -3,8 +3,8 @@ artifact_type: implementation-log
 story_id: "U-073"
 verdict: ""                        # empty until session 3 has ended: the build is not complete
 agent: "Developer"
-timestamp: "2026-12-27T01:46:50Z"
-files_changed: 2
+timestamp: "2026-12-27T01:57:25Z"
+files_changed: 3
 files_created: 0
 tests_added: 0
 tests_passing: 1218
@@ -15,8 +15,8 @@ tests_passing: 1218
 ## Hand-Over (kept current; read this first)
 
 <!-- HANDOVER -->
-- **Session 1 of 3 goes on:** I0 and R are done; R is committed together with this line. Next: A, then P.
-- **To take it up:** plan section 7.0, "After an interruption", with `resume73 R`.
+- **Session 1 of 3 goes on:** I0, R and A are done; A is committed together with this line. Next: P.
+- **To take it up:** plan section 7.0, "After an interruption", with `resume73 A`.
 <!-- /HANDOVER -->
 - **The plan** is `sdlc/artifacts/build/sprints/sprint-025/U-073/plan.md`, blob
   `3c4d8c615a96b12dc12a35c55c7af13c36adb1d0` (Amendments A1, A2 and A3). Rulings 239 to 245 stand in the story.
@@ -131,6 +131,39 @@ the release APK's hash differs").
 **Must hold.** AC-3: the search for pre-release names finds three comment lines and no dependency. AC-5: no source file is
 changed; `MainActivityRestoreTest` passes with its five tests, unmodified (`E/R-beside.txt`). No repeat, no row fired.
 
+## A — annotation 1.11.0 in both modules (runs 8 to 10; AC-6)
+
+**The edit** (`u edit A`): one line in each of two files, `app/build.gradle` (1.1.0, blob now `c7578e97…`) and
+`k9mail-vendored/build.gradle` (1.7.1, blob now `bbe105fd…`), as the plan states (`E/A-beside.txt`).
+
+| Step | Result | Evidence |
+|---|---|---|
+| Writer pass | `BUILD SUCCESSFUL in 3m 53s`, `exit=0`, no failed task | `E/A-beside.txt`, `E/A-lint.txt` |
+| Proof | configuration block unchanged, 0 entries removed or altered, 3 added; `vm-proof-exit=0`, `also-trust=0`. Ruling 243 (1): `proof good` | `E/A-vm-proof.txt`, `E/A-beside.txt` |
+| Components | 996 to 998. Added 2, forecast 2, both 2: `annotation` and `annotation-jvm` 1.11.0. `missing=0`, `unread-new=0` | `E/A-vm-proof.txt`, `E/A-vm-added.txt` |
+| Published checksums | `PUBLISHED files=3 equal=3 DIFFERENT=0 not-published=0 no-cached-file=0 not-asked=0`, last line `COMPLETE` | `E/A-published.txt` |
+| Lint | no new issue, 51 filtered, as at I0 | `E/A-lint.txt` |
+| `wm`, the enforced debug build | `exit=0`; 10 warnings, 9 kinds, 8 assignments; nothing new | `E/A-gradle-warnings.txt` |
+| Gates | `BUILD SUCCESSFUL in 3m 6s`, `exit=0`; `files=121 tests=1220 failures=0 errors=0 skipped=2`; `ac23-exit=0`; 18 floors hold | `E/A-gates.txt`, `E/A-cases.txt`, `E/A-coverage.txt` |
+| Compilers' warnings | 33 (2, 29, 2), none for `coroutineContext`; `ctx-exit=0`, `kwarn-exit=0`; none new | `E/A-warnings.txt` |
+
+**Files: three, where the plan's estimate said four.** The writer recorded what a build asks for: the module file of
+`annotation`, the module file and the jar of `annotation-jvm`. The verification file holds 1.7.1 in the same three and 1.8.1
+with a fourth, a metadata jar (`E/A-beside.txt`). `pub` compared every added file, and the enforced runs missed none.
+
+**The three records against R** (`E/A-compare.txt`): `VERDICT as-forecast=16 not-forecast=0 stop=0 broken=0 parts=12/12`;
+against I0 `broken=0 parts=12/12`.
+
+- **Manifests:** no difference. The invariants stand (`E/A-apk.txt`).
+- **Classpaths:** `annotation` and `annotation-jvm` 1.8.1 to 1.11.0 on all three (3.1).
+- **APK entries:** one new licence file, `META-INF/androidx/annotation/annotation/LICENSE.txt`, in both APKs (3.4).
+- **R8:** the section `androidx-annotations.pro` changes in the three forecast lines (the rule for `@DoNotInline`, 3.5); 135
+  names kept. In the mapping 27 classes have another short name, which is chance and only counted.
+- **Coverage:** no difference.
+
+**Must hold.** AC-6: both modules compile, the vendored one at its Java 8 level included; no javac warning under `-Werror`;
+the majors are 61, 61 and 52 as before (`E/A-apk.txt`). No repeat, no row fired.
+
 ## Records Made Once
 
 ### AC-2: the versions re-resolved on 2026-12-26 (plan, section 1)
@@ -220,4 +253,5 @@ the build and the comparisons named here show it.
 
 | Increment | Commit | Files outside this folder |
 |---|---|---|
-| R | (named after the commit is made) | `app/build.gradle`, `gradle/verification-metadata.xml` |
+| R | `c1e9ec6a630a2ffa21a0aa81226599955b2e6133` | `app/build.gradle`, `gradle/verification-metadata.xml` |
+| A | (named after the commit is made) | `app/build.gradle`, `k9mail-vendored/build.gradle`, `gradle/verification-metadata.xml` |

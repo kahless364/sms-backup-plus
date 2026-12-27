@@ -131,7 +131,7 @@ dependencies {
     implementation project(':k9mail-vendored')
     // U-017: firebase-jobdispatcher:0.8.6 removed (Gate G3 — AC-7).
     // WorkManagerScheduler (work-runtime-ktx:2.9.1 below) is now the sole scheduler.
-    implementation 'androidx.annotation:annotation:1.1.0'
+    implementation 'androidx.annotation:annotation:1.11.0'
     implementation 'androidx.preference:preference:1.1.0'
     implementation 'androidx.core:core-role:1.1.0'
     // U-011: EncryptedSharedPreferences adapter for SecretStore port (CNTR-MODERNIZATION-003).

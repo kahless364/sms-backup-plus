@@ -1,0 +1,4 @@
+androidx.annotation:annotation:1.11.0	annotation-1.11.0.module	ac8410bea7adaabc9e71285f0627c9cb929c5addd00cfc6d0ebd421dc2da1ee0	google	sha256	equal
+androidx.annotation:annotation-jvm:1.11.0	annotation-jvm-1.11.0.jar	a83b827cc17fd6b41c7bf5e7a2a2b40a0895b00b3e30fdfdb820b49dc7b667f3	google	sha256	equal
+androidx.annotation:annotation-jvm:1.11.0	annotation-jvm-1.11.0.module	0c8a86f2a8e20120cc13544f101047f42284de1f1dd7ca26c90056901de4c2da	google	sha256	equal
+COMPLETE	vm=98547179feb275dd65e3022a11af8175236b3c39	files=3
