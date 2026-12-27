@@ -130,7 +130,7 @@ dependencies {
     // branch HEAD). Path C (vendor) selected per ADR-009-A — see k9mail-vendored/NOTICE.
     implementation project(':k9mail-vendored')
     // U-017: firebase-jobdispatcher:0.8.6 removed (Gate G3 — AC-7).
-    // WorkManagerScheduler (work-runtime-ktx:2.9.1 below) is now the sole scheduler.
+    // WorkManagerScheduler (work-runtime-ktx:2.12.0 below) is now the sole scheduler.
     implementation 'androidx.annotation:annotation:1.11.0'
     implementation 'androidx.preference:preference:1.2.1'
     implementation 'androidx.core:core-role:1.1.0'
@@ -150,10 +150,10 @@ dependencies {
     testImplementation 'org.jetbrains.kotlinx:kotlinx-coroutines-test:1.11.0'
 
     // U-014: WorkManager adapter (CNTR-MODERNIZATION-004, INV-1..4)
-    // 2.9.1 is compatible with compileSdk 35 + minSdk 24 (AGP/SDK uplift from U-003; minSdk 24 from U-068).
+    // 2.12.0 is compatible with compileSdk 37 + minSdk 24 (its AAR asks for compileSdk 35 or newer and minSdk 24; minSdk 24 from U-068, compileSdk 37 from U-072).
     // work-testing is testImplementation only (WorkManagerTestInitHelper + SynchronousExecutor).
-    implementation 'androidx.work:work-runtime-ktx:2.9.1'
-    testImplementation 'androidx.work:work-testing:2.9.1'
+    implementation 'androidx.work:work-runtime-ktx:2.12.0'
+    testImplementation 'androidx.work:work-testing:2.12.0'
 
     // U-005: Toolchain uplift (AC-1 through AC-4 / REQ-MODERNIZATION-003 AC-7)
     testImplementation 'junit:junit:4.13.2'

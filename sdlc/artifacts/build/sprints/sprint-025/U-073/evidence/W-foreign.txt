@@ -1,0 +1,28 @@
+# W: ruling 246 (2), the four conditions for each added component that the forecast does not name. Read from the module files and POMs in the local Gradle cache; no Gradle run
+## files recorded for each added component
+androidx.annotation:annotation-experimental:1.4.1 annotation-experimental-1.4.1.aar annotation-experimental-1.4.1.module
+androidx.concurrent:concurrent-futures-ktx:1.1.0 concurrent-futures-ktx-1.1.0.jar concurrent-futures-ktx-1.1.0.module
+androidx.core:core:1.12.0 core-1.12.0.aar core-1.12.0.module
+androidx.core:core-ktx:1.12.0 core-ktx-1.12.0.module
+androidx.room:room-common:2.7.0 room-common-2.7.0.module
+androidx.room:room-common-jvm:2.7.0 room-common-jvm-2.7.0.jar room-common-jvm-2.7.0.module
+androidx.room:room-runtime:2.7.0 room-runtime-2.7.0.module
+androidx.room:room-runtime-android:2.7.0 room-runtime-android-2.7.0.module room-runtime-release.aar
+androidx.sqlite:sqlite:2.5.0 sqlite-2.5.0.module
+androidx.sqlite:sqlite-android:2.5.0 sqlite-android-2.5.0.module sqlite-release.aar
+androidx.sqlite:sqlite-framework:2.5.0 sqlite-framework-2.5.0.module
+androidx.sqlite:sqlite-framework-android:2.5.0 sqlite-framework-android-2.5.0.module sqlite-framework-release.aar
+androidx.tracing:tracing:1.2.0 tracing-1.2.0.aar tracing-1.2.0.module
+androidx.tracing:tracing-ktx:1.2.0 tracing-ktx-1.2.0.aar tracing-ktx-1.2.0.module
+androidx.work:work-runtime:2.12.0 work-runtime-2.12.0.aar work-runtime-2.12.0.module
+androidx.work:work-runtime-ktx:2.12.0 work-runtime-ktx-2.12.0.aar work-runtime-ktx-2.12.0.module
+androidx.work:work-testing:2.12.0 work-testing-2.12.0.aar work-testing-2.12.0.module
+## components listed before that have got another file
+grown-end
+## the components that are not of the forecast: 1
+androidx.core:core-ktx:1.12.0
+  (a) asked for by androidx.core:core:1.12.0 (module constraint, pom managed) -> holds
+  (b) recorded: core-ktx-1.12.0.module -> holds
+  (c) resolved instead: releaseRuntimeClasspath 1.13.1; debugRuntimeClasspath 1.13.1; debugUnitTestRuntimeClasspath 1.13.1 -> holds
+  (d) pub: core-ktx-1.12.0.module equal -> holds
+ruling-246=good

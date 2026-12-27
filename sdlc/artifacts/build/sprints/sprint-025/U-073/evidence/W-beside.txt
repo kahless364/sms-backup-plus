@@ -1,0 +1,118 @@
+# the opening check of session 3 (resume73 L, CR-027)
+porcelain-end
+index-end
+keep-end
+state-exit=0
+tools=ok
+work jacoco.xml ok
+work mapping.txt ok
+work res-debug.txt ok
+work res-release.txt ok
+work run ok
+work jacoco.xml gives the committed record ok
+busy-end
+status: implemented
+old-limit-10 0 limit-11 1
+# ruling 243 (1)
+proof good
+# the change against HEAD
+--- a/app/build.gradle
++++ b/app/build.gradle
+-    // WorkManagerScheduler (work-runtime-ktx:2.9.1 below) is now the sole scheduler.
++    // WorkManagerScheduler (work-runtime-ktx:2.12.0 below) is now the sole scheduler.
+-    // 2.9.1 is compatible with compileSdk 35 + minSdk 24 (AGP/SDK uplift from U-003; minSdk 24 from U-068).
++    // 2.12.0 is compatible with compileSdk 37 + minSdk 24 (its AAR asks for compileSdk 35 or newer and minSdk 24; minSdk 24 from U-068, compileSdk 37 from U-072).
+-    implementation 'androidx.work:work-runtime-ktx:2.9.1'
+-    testImplementation 'androidx.work:work-testing:2.9.1'
++    implementation 'androidx.work:work-runtime-ktx:2.12.0'
++    testImplementation 'androidx.work:work-testing:2.12.0'
+--- a/app/src/main/AndroidManifest.xml
++++ b/app/src/main/AndroidManifest.xml
+-            Verified: work-runtime-ktx:2.9.1 uses InitializationProvider (not the older
++            Verified: work-runtime-ktx:2.12.0 uses InitializationProvider (not the older
+# failed tasks of the writer pass
+0
+> Task :app:minifyReleaseWithR8
+> Task :app:testDebugUnitTest
+BUILD SUCCESSFUL in 3m 12s
+exit=0
+# blobs
+state 990bc839e256 bbe105fd1d71 b869f668d9ac
+990bc839e25688303dfd5e0bfbfd999cd97a1a66
+b869f668d9ac7ecf7756443bfd7424ba7c13ed34
+20ca42466b83c3b31a2511d944218c76b8f320e8
+56d7025f59a51abd2cf9c625ec1e9302b10d5be8
+ok  990bc839e25688303dfd5e0bfbfd999cd97a1a66 app/build.gradle
+ok  bbe105fd1d713bba8688f1edf844f4e310860fd2 k9mail-vendored/build.gradle
+ok  20ca42466b83c3b31a2511d944218c76b8f320e8 app/src/main/AndroidManifest.xml
+ok  9e641fd55340929d11064ebe0d0ea1538ca44d52 app/src/test/java/com/zegoggles/smssync/activity/MainViewModelTest.kt
+ok  1e210b04a27696862efbe773d723b06958df57c2 app/src/main/java/com/zegoggles/smssync/service/BackupWorker.kt
+ok  b5b89f3789c4f2fb08d4bf072045d66cb4dc213e app/src/main/java/com/zegoggles/smssync/service/RestoreWorker.kt
+ok  e1c812f49a0c8a32a30edd9e1b3b3a42b952c74f app/src/main/java/com/zegoggles/smssync/activity/MainActivityFlowHelper.kt
+ok  352de240704597caf7ea55f7667bda053d0708e8 app/src/main/java/com/zegoggles/smssync/scheduler/WorkManagerScheduler.kt
+state-exit=0
+# existing test files that differ from HEAD
+test-end
+# AC-11 (b): coroutines and Lifecycle on the three classpaths of the W gates, versions counted
+releaseRuntimeClasspath coroutines 4 1.11.0 lifecycle 15 2.11.1
+debugRuntimeClasspath coroutines 4 1.11.0 lifecycle 15 2.11.1
+debugUnitTestRuntimeClasspath coroutines 6 1.11.0 lifecycle 15 2.11.1
+# AC-11 (g): the app's own configuration of WorkManager
+38:import androidx.hilt.work.HiltWorkerFactory;
+79: * U-024: App implements Configuration.Provider so WorkManager uses HiltWorkerFactory
+83: * the HiltWorkerFactory. WorkManager is initialized explicitly in onCreate() via
+84: * WorkManager.initialize(this, getWorkManagerConfiguration()) after Hilt injection.
+86: * IC-1 (DES-MODERNIZATION-008): HiltWorkerFactory must be a field-injected member,
+123:     * U-024: HiltWorkerFactory injected by Hilt (field injection only — @HiltAndroidApp
+129:     * is called (ensured by calling WorkManager.initialize() inside onCreate() after
+132:    @Inject HiltWorkerFactory hiltWorkerFactory;
+155:     * WorkManager.initialize(this, getWorkManagerConfiguration()) is called below.
+157:     * AC-3 (DES-MODERNIZATION-008): HiltWorkerFactory is the sole WorkerFactory in
+164:                .setWorkerFactory(hiltWorkerFactory)
+221:        // HiltWorkerFactory is registered. Auto-initialization is disabled in
+228:        // WorkManager.initialize() throws IllegalStateException if called twice, we guard
+234:                androidx.work.WorkManager.initialize(this, getWorkManagerConfiguration());
+243:            Log.d(TAG, "hiltWorkerFactory is null — skipping WorkManager.initialize() (test environment without Hilt)");
+# W-1 against W-0 (git diff --no-index)
+merged-debug.xml exit=0
+merged-release.xml exit=0
+packaged-debug.txt exit=0
+packaged-release.txt exit=0
+# the debug APK handed over
+1508aa41001149507a89df29ca1d17270d5118ef62467a3b19bb4e7ad3c1d9e1
+debug entries=594 so=0 dex=23 so=0 sha256=1508aa41001149507a89df29ca1d17270d5118ef62467a3b19bb4e7ad3c1d9e1
+# the check of the Kotlin warnings on the logs of the three faults that ask the old way: it sees them
+M-1a
+kotlin-warnings=1 coroutineContext-in-the-workers=1
+STOP a Kotlin warning names coroutineContext in a worker
+ctx-exit=1
+M-2a
+kotlin-warnings=1 coroutineContext-in-the-workers=1
+STOP a Kotlin warning names coroutineContext in a worker
+ctx-exit=1
+M-3a
+kotlin-warnings=1 coroutineContext-in-the-workers=1
+STOP a Kotlin warning names coroutineContext in a worker
+ctx-exit=1
+# the faults
+SET BackupWorkerCancelledRunTest=7/7 BackupWorkerLoopCancellationTest=1/2 CancelBeforeUploadTest=1/1 RestoreWorkerCheckpointTest=20/20 RestoreWorkerIntegrationTest=19/19 RestoreWorkerRetryCapTest=8/8
+RESULT M-1a cases=57 failed=1 skipped=0 matches
+SET BackupWorkerCancelledRunTest=7/7 BackupWorkerLoopCancellationTest=1/2 CancelBeforeUploadTest=1/1 RestoreWorkerCheckpointTest=20/20 RestoreWorkerIntegrationTest=19/19 RestoreWorkerRetryCapTest=8/8
+RESULT M-1b cases=57 failed=1 skipped=0 matches
+SET BackupWorkerCancelledRunTest=7/7 BackupWorkerLoopCancellationTest=2/2 CancelBeforeUploadTest=1/1 RestoreWorkerCheckpointTest=20/20 RestoreWorkerIntegrationTest=17/19 RestoreWorkerRetryCapTest=7/8
+RESULT M-2a cases=57 failed=3 skipped=0 matches
+SET BackupWorkerCancelledRunTest=7/7 BackupWorkerLoopCancellationTest=2/2 CancelBeforeUploadTest=1/1 RestoreWorkerCheckpointTest=20/20 RestoreWorkerIntegrationTest=17/19 RestoreWorkerRetryCapTest=7/8
+RESULT M-2b cases=57 failed=3 skipped=0 matches
+SET BackupWorkerCancelledRunTest=7/7 BackupWorkerLoopCancellationTest=2/2 CancelBeforeUploadTest=1/1 RestoreWorkerCheckpointTest=17/20 RestoreWorkerIntegrationTest=19/19 RestoreWorkerRetryCapTest=8/8
+RESULT M-3a cases=57 failed=3 skipped=0 matches
+SET BackupWorkerCancelledRunTest=7/7 BackupWorkerLoopCancellationTest=2/2 CancelBeforeUploadTest=1/1 RestoreWorkerCheckpointTest=17/20 RestoreWorkerIntegrationTest=19/19 RestoreWorkerRetryCapTest=8/8
+RESULT M-3b cases=57 failed=3 skipped=0 matches
+SET AutoBackupOffOrderTest=0/3
+RESULT M-A31 cases=3 failed=3 skipped=0 matches
+# the old version still named in comments of the app and its tests
+app/src/main/java/com/zegoggles/smssync/scheduler/WorkManagerScheduler.kt:359:WorkManager 2.9.1
+app/src/main/java/com/zegoggles/smssync/service/WorkerCancellation.kt:43:WorkManager (2.9.1
+app/src/test/java/com/zegoggles/smssync/service/BackupWorkerLoopCancellationTest.kt:38:WorkManager 2.9.1
+app/src/test/java/com/zegoggles/smssync/service/WorkManagerSchedulerRegularBootTest.kt:52:WorkManager 2.9.1
+app/src/test/java/com/zegoggles/smssync/service/WorkManagerSchedulerRegularBootTest.kt:240:WorkManager 2.9.1
+app/src/test/java/com/zegoggles/smssync/worker/BackupTriggerWorkerTest.kt:412:WorkManager 2.9.1

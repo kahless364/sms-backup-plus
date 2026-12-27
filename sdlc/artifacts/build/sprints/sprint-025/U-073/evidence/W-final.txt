@@ -1,0 +1,64 @@
+5b386646 CR-027 (implemented, first part): CNTR-MODERNIZATION-004, Rule 9, states before story U-073 takes in WorkManager 2.12.0 that Android's time limit for a foreground service stops a run in the foreground, which starts again at once (limit (10)), and that on a phone with two cores two blocked calls can hold up a cancel (limit (11)); CNTR-MODERNIZATION-007 in two sentences; rulings 246 to 249 in the story's notes; Record 108
+58e6df6c U-073 L: Lifecycle 2.6.2 to 2.11.1; the empty super call that its lint check names is removed
+f5f84e67 U-073 L0: a test that the main screen collects nothing while it is stopped; the BUG-005 test through public API
+10ceff70 U-073 C: coroutines 1.7.3 to 1.11.0 (core, android, test); the six mutations of U-067 run again
+3dbf0fdb U-073 P: preference 1.1.0 to 1.2.1
+b49d5f67 U-073 A: annotation 1.11.0 in the app and in the vendored mail module
+c1e9ec6a U-073 R: core-role 1.0.0-beta01 to 1.1.0, the last pre-release leaves; baseline and tools of the story
+app/build.gradle
+app/src/main/AndroidManifest.xml
+app/src/main/java/com/zegoggles/smssync/activity/MainViewModel.kt
+app/src/test/java/com/zegoggles/smssync/activity/MainActivityFlowCollectionStopTest.kt
+app/src/test/java/com/zegoggles/smssync/activity/MainViewModelTest.kt
+gradle/verification-metadata.xml
+k9mail-vendored/build.gradle
+--- a/app/build.gradle
++++ b/app/build.gradle
+-    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.3'
+-    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3'
++    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0'
++    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0'
+-    implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.6.2'
+-    implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.6.2'
++    implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.11.1'
++    implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.11.1'
+-    // WorkManagerScheduler (work-runtime-ktx:2.9.1 below) is now the sole scheduler.
+-    implementation 'androidx.annotation:annotation:1.1.0'
+-    implementation 'androidx.preference:preference:1.1.0'
+-    implementation 'androidx.core:core-role:1.0.0-beta01'
++    // WorkManagerScheduler (work-runtime-ktx:2.12.0 below) is now the sole scheduler.
++    implementation 'androidx.annotation:annotation:1.11.0'
++    implementation 'androidx.preference:preference:1.2.1'
++    implementation 'androidx.core:core-role:1.1.0'
+-    testImplementation 'org.jetbrains.kotlinx:kotlinx-coroutines-test:1.7.3'
++    testImplementation 'org.jetbrains.kotlinx:kotlinx-coroutines-test:1.11.0'
+-    // 2.9.1 is compatible with compileSdk 35 + minSdk 24 (AGP/SDK uplift from U-003; minSdk 24 from U-068).
++    // 2.12.0 is compatible with compileSdk 37 + minSdk 24 (its AAR asks for compileSdk 35 or newer and minSdk 24; minSdk 24 from U-068, compileSdk 37 from U-072).
+-    implementation 'androidx.work:work-runtime-ktx:2.9.1'
+-    testImplementation 'androidx.work:work-testing:2.9.1'
++    implementation 'androidx.work:work-runtime-ktx:2.12.0'
++    testImplementation 'androidx.work:work-testing:2.12.0'
+--- a/app/src/main/AndroidManifest.xml
++++ b/app/src/main/AndroidManifest.xml
+-            Verified: work-runtime-ktx:2.9.1 uses InitializationProvider (not the older
++            Verified: work-runtime-ktx:2.12.0 uses InitializationProvider (not the older
+--- a/k9mail-vendored/build.gradle
++++ b/k9mail-vendored/build.gradle
+-    api 'androidx.annotation:annotation:1.7.1'
++    api 'androidx.annotation:annotation:1.11.0'
+app/build.gradle:138:    // U-055 (SE-003/BT-004): upgraded from 1.1.0-alpha06 to 1.1.0 stable.
+app/build.gradle:140:    // and is the first non-alpha/non-beta release of the 1.1.x line that exposes the
+app/build.gradle:144:    // EncryptedSharedPreferences.create() API surface is identical between 1.1.0-alpha06 and
+0
+R components before 995 after 996
+components=996 poms-read=714 poms-not-in-cache=282 missing=0
+A components before 996 after 998
+components=998 poms-read=716 poms-not-in-cache=282 missing=0
+P components before 998 after 1012
+components=1012 poms-read=730 poms-not-in-cache=282 missing=0
+C components before 1012 after 1018
+components=1018 poms-read=736 poms-not-in-cache=282 missing=0
+L components before 1018 after 1048
+components=1048 poms-read=766 poms-not-in-cache=282 missing=0
+W components before 1048 after 1065
+components=1065 poms-read=783 poms-not-in-cache=282 missing=0

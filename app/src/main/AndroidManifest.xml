@@ -216,7 +216,7 @@
             Per androidx.hilt:hilt-work documentation: when using Configuration.Provider,
             the auto-initializer must be disabled or WorkManager ignores the custom factory.
 
-            Verified: work-runtime-ktx:2.9.1 uses InitializationProvider (not the older
+            Verified: work-runtime-ktx:2.12.0 uses InitializationProvider (not the older
             standalone WorkManagerInitializer ContentProvider). The authority is
             ${applicationId}.androidx-startup per WorkManager 2.6+ convention.
         -->

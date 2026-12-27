@@ -1,0 +1,8 @@
+BUILD FAILED in 42s
+exit=1
+as-expected RestoreWorkerIntegrationTest#doWork_imapRestore_cancelledDuringSecondImport_endsCancelledWithoutErrorLine com.google.common.truth.AssertionErrorWithFacts: doWork() ends by throwing a CancellationException expected instance of: CancellationException but was : null doWork() ends by throwing a CancellationException expected instance of: CancellationException but was 
+as-expected RestoreWorkerIntegrationTest#doWork_imapRestore_cancelledDuringSecondImport_stopsAtNextPass com.google.common.truth.Platform$ComparisonFailureWithFacts: expected: 2 but was : 4 expected: 2 but was : 4 at com.zegoggles.smssync.service.RestoreWorkerIntegrationTest$doWork_imapRestore_cancelledDuringSecondImport_stopsAtNextPass$1.invokeSuspend(RestoreWor
+as-expected RestoreWorkerRetryCapTest#cancelledRun_atAttempt4_endsCancelled com.google.common.truth.Platform$ComparisonFailureWithFacts: end of the run at attempt 4 expected: cancelled but was : success end of the run at attempt 4 expected: cancelled but was : success at com.zegoggles.smssync.service.RestoreWorkerRetryCapTest$cancelle
+SET BackupWorkerCancelledRunTest=7/7 BackupWorkerLoopCancellationTest=2/2 CancelBeforeUploadTest=1/1 RestoreWorkerCheckpointTest=20/20 RestoreWorkerIntegrationTest=17/19 RestoreWorkerRetryCapTest=7/8
+RESULT M-2b cases=57 failed=3 skipped=0 matches
+judge-exit=0

@@ -1,0 +1,8 @@
+BUILD FAILED in 42s
+exit=1
+as-expected RestoreWorkerCheckpointTest#executeRestoreWithValues_cancelledAfterThirdInsert_endsCancelledWithoutErrorLine com.google.common.truth.AssertionErrorWithFacts: executeRestoreWithValues ends by throwing a CancellationException expected instance of: CancellationException but was : null executeRestoreWithValues ends by throwing a CancellationException expected instance of
+as-expected RestoreWorkerCheckpointTest#executeRestoreWithValues_cancelledAfterThirdInsert_stopsAtNextPass com.google.common.truth.Platform$ComparisonFailureWithFacts: expected: 3 but was : 5 expected: 3 but was : 5 at com.zegoggles.smssync.service.RestoreWorkerCheckpointTest$executeRestoreWithValues_cancelledAfterThirdInsert_stopsAtNextPass$1.invokeSuspend(Restore
+as-expected RestoreWorkerCheckpointTest#executeRestoreWithValues_cancelledBeforeFirstPass_insertsNothing com.google.common.truth.Platform$ComparisonFailureWithFacts: expected: 0 but was : 5 expected: 0 but was : 5 at com.zegoggles.smssync.service.RestoreWorkerCheckpointTest$executeRestoreWithValues_cancelledBeforeFirstPass_insertsNothing$1.invokeSuspend(RestoreWo
+SET BackupWorkerCancelledRunTest=7/7 BackupWorkerLoopCancellationTest=2/2 CancelBeforeUploadTest=1/1 RestoreWorkerCheckpointTest=17/20 RestoreWorkerIntegrationTest=19/19 RestoreWorkerRetryCapTest=8/8
+RESULT M-3b cases=57 failed=3 skipped=0 matches
+judge-exit=0

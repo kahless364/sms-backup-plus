@@ -1,0 +1,20 @@
+components before 1048 after 1065
+configuration block unchanged: True
+removed-or-altered entries: 0
+added entries: 29
+added components: 17
+  group androidx.annotation: 1
+  group androidx.concurrent: 1
+  group androidx.core: 2
+  group androidx.room: 4
+  group androidx.sqlite: 4
+  group androidx.tracing: 2
+  group androidx.work: 3
+vm-proof-exit=0
+also-trust=0
+OTHER androidx.core:core-ktx:1.12.0 (same group as a raised library)
+added 17, forecast 16, both 16
+comps-exit=0
+new-components=17 unread-new=0
+components=1065 poms-read=783 poms-not-in-cache=282 missing=0
+cold-meta-exit=0

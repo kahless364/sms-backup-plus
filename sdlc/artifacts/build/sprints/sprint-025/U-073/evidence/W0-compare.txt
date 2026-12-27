@@ -1,0 +1,778 @@
+#### W0 against L
+== merged manifest debug
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy]  [as forecast]
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy]/intent-filter  [as forecast]
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy]/intent-filter/action[android.intent.action.ACTION_POWER_CONNECTED]  [as forecast]
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy]/intent-filter/action[android.intent.action.ACTION_POWER_DISCONNECTED]  [as forecast]
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy]  [as forecast]
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy]/intent-filter  [as forecast]
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy]/intent-filter/action[android.intent.action.BATTERY_LOW]  [as forecast]
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy]/intent-filter/action[android.intent.action.BATTERY_OKAY]  [as forecast]
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy]  [as forecast]
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy]/intent-filter  [as forecast]
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy]/intent-filter/action[android.net.conn.CONNECTIVITY_CHANGE]  [as forecast]
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy]  [as forecast]
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy]/intent-filter  [as forecast]
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy]/intent-filter/action[android.intent.action.DEVICE_STORAGE_LOW]  [as forecast]
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy]/intent-filter/action[android.intent.action.DEVICE_STORAGE_OK]  [as forecast]
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver]  [as forecast]
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver]/intent-filter  [as forecast]
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver]/intent-filter/action[androidx.work.impl.background.systemalarm.UpdateProxies]  [as forecast]
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.RescheduleReceiver]/intent-filter/action[android.intent.action.TIMEZONE_CHANGED]  [as forecast]
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.RescheduleReceiver]/intent-filter/action[android.intent.action.TIME_SET]  [as forecast]
+GONE /manifest/application[com.zegoggles.smssync.App]/service[androidx.work.impl.background.systemalarm.SystemAlarmService]  [as forecast]
+elements 119 -> 98  [as forecast]
+manifest-exit=0
+== packaged manifest debug
+rows that differ 21 by number, 21 by name
+- application/receiver {"directBootAware": "false", "enabled": "@bool/enable_system_alarm_service_default", "exported": "false", "name": "\"androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver\""}  [as forecast]
+- application/receiver {"directBootAware": "false", "enabled": "false", "exported": "false", "name": "\"androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy\""}  [as forecast]
+- application/receiver {"directBootAware": "false", "enabled": "false", "exported": "false", "name": "\"androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy\""}  [as forecast]
+- application/receiver {"directBootAware": "false", "enabled": "false", "exported": "false", "name": "\"androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy\""}  [as forecast]
+- application/receiver {"directBootAware": "false", "enabled": "false", "exported": "false", "name": "\"androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy\""}  [as forecast]
+- application/service {"directBootAware": "false", "enabled": "@bool/enable_system_alarm_service_default", "exported": "false", "name": "\"androidx.work.impl.background.systemalarm.SystemAlarmService\""}  [as forecast]
+- intent-filter/action {"name": "\"android.intent.action.ACTION_POWER_CONNECTED\""}  [as forecast]
+- intent-filter/action {"name": "\"android.intent.action.ACTION_POWER_DISCONNECTED\""}  [as forecast]
+- intent-filter/action {"name": "\"android.intent.action.BATTERY_LOW\""}  [as forecast]
+- intent-filter/action {"name": "\"android.intent.action.BATTERY_OKAY\""}  [as forecast]
+- intent-filter/action {"name": "\"android.intent.action.DEVICE_STORAGE_LOW\""}  [as forecast]
+- intent-filter/action {"name": "\"android.intent.action.DEVICE_STORAGE_OK\""}  [as forecast]
+- intent-filter/action {"name": "\"android.intent.action.TIMEZONE_CHANGED\""}  [as forecast]
+- intent-filter/action {"name": "\"android.intent.action.TIME_SET\""}  [as forecast]
+- intent-filter/action {"name": "\"android.net.conn.CONNECTIVITY_CHANGE\""}  [as forecast]
+- intent-filter/action {"name": "\"androidx.work.impl.background.systemalarm.UpdateProxies\""}  [as forecast]
+- receiver/intent-filter {}  [as forecast]
+- receiver/intent-filter {}  [as forecast]
+- receiver/intent-filter {}  [as forecast]
+- receiver/intent-filter {}  [as forecast]
+- receiver/intent-filter {}  [as forecast]
+elements 119 -> 98  [as forecast]
+packaged-exit=0
+== APK entries debug
+- META-INF/androidx.room_room-ktx.version  [as forecast]
++ META-INF/androidx.tracing_tracing-ktx.version  [as forecast]
++ META-INF/androidx/room/room-common/LICENSE.txt  [as forecast]
+entries 593 -> 594, res/ 483 -> 483
+entries-exit=0
+== merged manifest release
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy]  [as forecast]
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy]/intent-filter  [as forecast]
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy]/intent-filter/action[android.intent.action.ACTION_POWER_CONNECTED]  [as forecast]
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy]/intent-filter/action[android.intent.action.ACTION_POWER_DISCONNECTED]  [as forecast]
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy]  [as forecast]
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy]/intent-filter  [as forecast]
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy]/intent-filter/action[android.intent.action.BATTERY_LOW]  [as forecast]
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy]/intent-filter/action[android.intent.action.BATTERY_OKAY]  [as forecast]
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy]  [as forecast]
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy]/intent-filter  [as forecast]
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy]/intent-filter/action[android.net.conn.CONNECTIVITY_CHANGE]  [as forecast]
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy]  [as forecast]
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy]/intent-filter  [as forecast]
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy]/intent-filter/action[android.intent.action.DEVICE_STORAGE_LOW]  [as forecast]
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy]/intent-filter/action[android.intent.action.DEVICE_STORAGE_OK]  [as forecast]
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver]  [as forecast]
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver]/intent-filter  [as forecast]
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver]/intent-filter/action[androidx.work.impl.background.systemalarm.UpdateProxies]  [as forecast]
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.RescheduleReceiver]/intent-filter/action[android.intent.action.TIMEZONE_CHANGED]  [as forecast]
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.RescheduleReceiver]/intent-filter/action[android.intent.action.TIME_SET]  [as forecast]
+GONE /manifest/application[com.zegoggles.smssync.App]/service[androidx.work.impl.background.systemalarm.SystemAlarmService]  [as forecast]
+elements 119 -> 98  [as forecast]
+manifest-exit=0
+== packaged manifest release
+rows that differ 21 by number, 21 by name
+- application/receiver {"directBootAware": "false", "enabled": "@bool/enable_system_alarm_service_default", "exported": "false", "name": "\"androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver\""}  [as forecast]
+- application/receiver {"directBootAware": "false", "enabled": "false", "exported": "false", "name": "\"androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy\""}  [as forecast]
+- application/receiver {"directBootAware": "false", "enabled": "false", "exported": "false", "name": "\"androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy\""}  [as forecast]
+- application/receiver {"directBootAware": "false", "enabled": "false", "exported": "false", "name": "\"androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy\""}  [as forecast]
+- application/receiver {"directBootAware": "false", "enabled": "false", "exported": "false", "name": "\"androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy\""}  [as forecast]
+- application/service {"directBootAware": "false", "enabled": "@bool/enable_system_alarm_service_default", "exported": "false", "name": "\"androidx.work.impl.background.systemalarm.SystemAlarmService\""}  [as forecast]
+- intent-filter/action {"name": "\"android.intent.action.ACTION_POWER_CONNECTED\""}  [as forecast]
+- intent-filter/action {"name": "\"android.intent.action.ACTION_POWER_DISCONNECTED\""}  [as forecast]
+- intent-filter/action {"name": "\"android.intent.action.BATTERY_LOW\""}  [as forecast]
+- intent-filter/action {"name": "\"android.intent.action.BATTERY_OKAY\""}  [as forecast]
+- intent-filter/action {"name": "\"android.intent.action.DEVICE_STORAGE_LOW\""}  [as forecast]
+- intent-filter/action {"name": "\"android.intent.action.DEVICE_STORAGE_OK\""}  [as forecast]
+- intent-filter/action {"name": "\"android.intent.action.TIMEZONE_CHANGED\""}  [as forecast]
+- intent-filter/action {"name": "\"android.intent.action.TIME_SET\""}  [as forecast]
+- intent-filter/action {"name": "\"android.net.conn.CONNECTIVITY_CHANGE\""}  [as forecast]
+- intent-filter/action {"name": "\"androidx.work.impl.background.systemalarm.UpdateProxies\""}  [as forecast]
+- receiver/intent-filter {}  [as forecast]
+- receiver/intent-filter {}  [as forecast]
+- receiver/intent-filter {}  [as forecast]
+- receiver/intent-filter {}  [as forecast]
+- receiver/intent-filter {}  [as forecast]
+elements 119 -> 98  [as forecast]
+packaged-exit=0
+== APK entries release
+- META-INF/androidx.room_room-ktx.version  [as forecast]
+- META-INF/services/g40 (service file, its name is R8's)  [as forecast]
+- META-INF/services/ji (service file, its name is R8's)  [as forecast]
++ META-INF/androidx.tracing_tracing-ktx.version  [as forecast]
++ META-INF/androidx/room/room-common/LICENSE.txt  [as forecast]
++ META-INF/services/j70 (service file, its name is R8's)  [as forecast]
++ META-INF/services/oj (service file, its name is R8's)  [as forecast]
+entries 573 -> 574, res/ 483 -> 483
+entries-exit=0
+== releaseRuntimeClasspath
+MOVED androidx.annotation:annotation-experimental 1.4.0 -> 1.4.1  [as forecast]
+ADDED androidx.concurrent:concurrent-futures-ktx - -> 1.1.0  [as forecast]
+MOVED androidx.room:room-common 2.5.0 -> 2.7.0  [as forecast]
+ADDED androidx.room:room-common-jvm - -> 2.7.0  [as forecast]
+GONE androidx.room:room-ktx 2.5.0 -> -  [as forecast]
+MOVED androidx.room:room-runtime 2.5.0 -> 2.7.0  [as forecast]
+ADDED androidx.room:room-runtime-android - -> 2.7.0  [as forecast]
+MOVED androidx.sqlite:sqlite 2.3.0 -> 2.5.0  [as forecast]
+ADDED androidx.sqlite:sqlite-android - -> 2.5.0  [as forecast]
+MOVED androidx.sqlite:sqlite-framework 2.3.0 -> 2.5.0  [as forecast]
+ADDED androidx.sqlite:sqlite-framework-android - -> 2.5.0  [as forecast]
+MOVED androidx.tracing:tracing 1.0.0 -> 1.2.0  [as forecast]
+ADDED androidx.tracing:tracing-ktx - -> 1.2.0  [as forecast]
+MOVED androidx.work:work-runtime 2.9.1 -> 2.12.0  [as forecast]
+MOVED androidx.work:work-runtime-ktx 2.9.1 -> 2.12.0  [as forecast]
+GONE org.jetbrains.kotlin:kotlin-stdlib-jdk7 1.8.0 -> -  [as forecast]
+GONE org.jetbrains.kotlin:kotlin-stdlib-jdk8 1.8.0 -> -  [as forecast]
+coordinates 99 -> 102
+coords-exit=0
+== debugRuntimeClasspath
+MOVED androidx.annotation:annotation-experimental 1.4.0 -> 1.4.1  [as forecast]
+ADDED androidx.concurrent:concurrent-futures-ktx - -> 1.1.0  [as forecast]
+MOVED androidx.room:room-common 2.5.0 -> 2.7.0  [as forecast]
+ADDED androidx.room:room-common-jvm - -> 2.7.0  [as forecast]
+GONE androidx.room:room-ktx 2.5.0 -> -  [as forecast]
+MOVED androidx.room:room-runtime 2.5.0 -> 2.7.0  [as forecast]
+ADDED androidx.room:room-runtime-android - -> 2.7.0  [as forecast]
+MOVED androidx.sqlite:sqlite 2.3.0 -> 2.5.0  [as forecast]
+ADDED androidx.sqlite:sqlite-android - -> 2.5.0  [as forecast]
+MOVED androidx.sqlite:sqlite-framework 2.3.0 -> 2.5.0  [as forecast]
+ADDED androidx.sqlite:sqlite-framework-android - -> 2.5.0  [as forecast]
+MOVED androidx.tracing:tracing 1.0.0 -> 1.2.0  [as forecast]
+ADDED androidx.tracing:tracing-ktx - -> 1.2.0  [as forecast]
+MOVED androidx.work:work-runtime 2.9.1 -> 2.12.0  [as forecast]
+MOVED androidx.work:work-runtime-ktx 2.9.1 -> 2.12.0  [as forecast]
+GONE org.jetbrains.kotlin:kotlin-stdlib-jdk7 1.8.0 -> -  [as forecast]
+GONE org.jetbrains.kotlin:kotlin-stdlib-jdk8 1.8.0 -> -  [as forecast]
+coordinates 99 -> 102
+coords-exit=0
+== debugUnitTestRuntimeClasspath
+MOVED androidx.annotation:annotation-experimental 1.4.0 -> 1.4.1  [as forecast]
+ADDED androidx.concurrent:concurrent-futures-ktx - -> 1.1.0  [as forecast]
+MOVED androidx.room:room-common 2.5.0 -> 2.7.0  [as forecast]
+ADDED androidx.room:room-common-jvm - -> 2.7.0  [as forecast]
+GONE androidx.room:room-ktx 2.5.0 -> -  [as forecast]
+MOVED androidx.room:room-runtime 2.5.0 -> 2.7.0  [as forecast]
+ADDED androidx.room:room-runtime-android - -> 2.7.0  [as forecast]
+MOVED androidx.sqlite:sqlite 2.3.0 -> 2.5.0  [as forecast]
+ADDED androidx.sqlite:sqlite-android - -> 2.5.0  [as forecast]
+MOVED androidx.sqlite:sqlite-framework 2.3.0 -> 2.5.0  [as forecast]
+ADDED androidx.sqlite:sqlite-framework-android - -> 2.5.0  [as forecast]
+MOVED androidx.tracing:tracing 1.1.0 -> 1.2.0  [as forecast]
+ADDED androidx.tracing:tracing-ktx - -> 1.2.0  [as forecast]
+MOVED androidx.work:work-runtime 2.9.1 -> 2.12.0  [as forecast]
+MOVED androidx.work:work-runtime-ktx 2.9.1 -> 2.12.0  [as forecast]
+MOVED androidx.work:work-testing 2.9.1 -> 2.12.0  [as forecast]
+GONE org.jetbrains.kotlin:kotlin-stdlib-jdk7 1.8.0 -> -  [as forecast]
+GONE org.jetbrains.kotlin:kotlin-stdlib-jdk8 1.8.0 -> -  [as forecast]
+coordinates 149 -> 152
+coords-exit=0
+== R8 kept names
+- androidx.work.ArrayCreatingInputMerger  [as forecast]
+- androidx.work.impl.background.systemalarm.ConstraintProxy  [as forecast]
+- androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy  [as forecast]
+- androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy  [as forecast]
+- androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy  [as forecast]
+- androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy  [as forecast]
+- androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver  [as forecast]
+- androidx.work.impl.background.systemalarm.SystemAlarmService  [as forecast]
+- androidx.work.impl.workers.CombineContinuationsWorker  [as forecast]
+kept names 105 -> 96: 0 new, 9 gone, forecast 0 and 9  [as forecast]
+kept-exit=0
+== R8 configuration
+CHANGED aapt:aapt_rules.txt 
+  - -keep class androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy { <init>(); }  [as forecast]
+  - -keep class androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy { <init>(); }  [as forecast]
+  - -keep class androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy { <init>(); }  [as forecast]
+  - -keep class androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy { <init>(); }  [as forecast]
+  - -keep class androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver { <init>(); }  [as forecast]
+  - -keep class androidx.work.impl.background.systemalarm.SystemAlarmService { <init>(); }  [as forecast]
+CHANGED lib:room-runtime/proguard.txt 
+  - -keep class * extends androidx.room.RoomDatabase  [as forecast]
+  + -keep class * extends androidx.room.RoomDatabase { void <init>(); }  [as forecast]
+  + -dontwarn androidx.lifecycle.LiveData  [as forecast]
+NEW lib:sqlite-android/proguard.txt (1 comment lines)
+  section new  [NOT-FORECAST]
+NEW lib:sqlite-framework-android/proguard.txt (1 comment lines)
+  section new  [NOT-FORECAST]
+NEW lib:tracing/proguard.txt 
+FORECAST-NOT-SEEN lib:tracing/proguard.txt + -keepclassmembernames,allowobfuscation,allowshrinking class androidx.tracing.TraceApi* {   [NOT-FORECAST]
+FORECAST-NOT-SEEN lib:tracing/proguard.txt + <methods>;   [NOT-FORECAST]
+FORECAST-NOT-SEEN lib:tracing/proguard.txt + }   [NOT-FORECAST]
+CHANGED lib:work-runtime/proguard.txt (8 comment lines)
+  - -keep class * extends androidx.work.Worker  [as forecast]
+  - -keep class * extends androidx.work.InputMerger  [as forecast]
+  - -keep public class * extends androidx.work.ListenableWorker {  [as forecast]
+  + -keepnames class * extends androidx.work.ListenableWorker  [as forecast]
+  + -keepclassmembers public class * extends androidx.work.ListenableWorker {  [as forecast]
+  + -keepnames class * extends androidx.work.InputMerger  [as forecast]
+  + -keepclassmembers class * extends androidx.work.InputMerger { void <init>(); }  [as forecast]
+rules-exit=0
+== mapping of the app and the mail library
+classes 520 -> 520; another short name: 430
+names-exit=0
+== coverage
+coverage-not-accepted=0
+cov-diff-exit=0
+
+VERDICT as-forecast=176 not-forecast=5 stop=0 broken=0 parts=12/12
+    section new  [NOT-FORECAST]
+    section new  [NOT-FORECAST]
+  FORECAST-NOT-SEEN lib:tracing/proguard.txt + -keepclassmembernames,allowobfuscation,allowshrinking class androidx.tracing.TraceApi* {   [NOT-FORECAST]
+  FORECAST-NOT-SEEN lib:tracing/proguard.txt + <methods>;   [NOT-FORECAST]
+  FORECAST-NOT-SEEN lib:tracing/proguard.txt + }   [NOT-FORECAST]
+verdict-exit=0
+#### W0 against I0
+== merged manifest debug
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy]
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy]/intent-filter
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy]/intent-filter/action[android.intent.action.ACTION_POWER_CONNECTED]
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy]/intent-filter/action[android.intent.action.ACTION_POWER_DISCONNECTED]
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy]
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy]/intent-filter
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy]/intent-filter/action[android.intent.action.BATTERY_LOW]
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy]/intent-filter/action[android.intent.action.BATTERY_OKAY]
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy]
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy]/intent-filter
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy]/intent-filter/action[android.net.conn.CONNECTIVITY_CHANGE]
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy]
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy]/intent-filter
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy]/intent-filter/action[android.intent.action.DEVICE_STORAGE_LOW]
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy]/intent-filter/action[android.intent.action.DEVICE_STORAGE_OK]
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver]
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver]/intent-filter
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver]/intent-filter/action[androidx.work.impl.background.systemalarm.UpdateProxies]
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.RescheduleReceiver]/intent-filter/action[android.intent.action.TIMEZONE_CHANGED]
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.RescheduleReceiver]/intent-filter/action[android.intent.action.TIME_SET]
+GONE /manifest/application[com.zegoggles.smssync.App]/service[androidx.work.impl.background.systemalarm.SystemAlarmService]
+ADDED /manifest/application[com.zegoggles.smssync.App]/uses-library[androidx.window.extensions] {'name': 'androidx.window.extensions', 'required': 'false'}
+ADDED /manifest/application[com.zegoggles.smssync.App]/uses-library[androidx.window.sidecar] {'name': 'androidx.window.sidecar', 'required': 'false'}
+elements 117 -> 98
+manifest-exit=0
+== packaged manifest debug
+rows that differ 22 by number, 21 by name
+- application/receiver {"directBootAware": "false", "enabled": "@bool/enable_system_alarm_service_default", "exported": "false", "name": "\"androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver\""}
+- application/receiver {"directBootAware": "false", "enabled": "false", "exported": "false", "name": "\"androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy\""}
+- application/receiver {"directBootAware": "false", "enabled": "false", "exported": "false", "name": "\"androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy\""}
+- application/receiver {"directBootAware": "false", "enabled": "false", "exported": "false", "name": "\"androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy\""}
+- application/receiver {"directBootAware": "false", "enabled": "false", "exported": "false", "name": "\"androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy\""}
+- application/service {"directBootAware": "false", "enabled": "@bool/enable_system_alarm_service_default", "exported": "false", "name": "\"androidx.work.impl.background.systemalarm.SystemAlarmService\""}
+- intent-filter/action {"name": "\"android.intent.action.ACTION_POWER_CONNECTED\""}
+- intent-filter/action {"name": "\"android.intent.action.ACTION_POWER_DISCONNECTED\""}
+- intent-filter/action {"name": "\"android.intent.action.BATTERY_LOW\""}
+- intent-filter/action {"name": "\"android.intent.action.BATTERY_OKAY\""}
+- intent-filter/action {"name": "\"android.intent.action.DEVICE_STORAGE_LOW\""}
+- intent-filter/action {"name": "\"android.intent.action.DEVICE_STORAGE_OK\""}
+- intent-filter/action {"name": "\"android.intent.action.TIMEZONE_CHANGED\""}
+- intent-filter/action {"name": "\"android.intent.action.TIME_SET\""}
+- intent-filter/action {"name": "\"android.net.conn.CONNECTIVITY_CHANGE\""}
+- intent-filter/action {"name": "\"androidx.work.impl.background.systemalarm.UpdateProxies\""}
+- receiver/intent-filter {}
+- receiver/intent-filter {}
+- receiver/intent-filter {}
+- receiver/intent-filter {}
+- receiver/intent-filter {}
++ application/uses-library {"name": "\"androidx.window.extensions\"", "required": "false"}
++ application/uses-library {"name": "\"androidx.window.sidecar\"", "required": "false"}
+elements 117 -> 98
+packaged-exit=0
+== APK entries debug
+- META-INF/androidx.room_room-ktx.version
++ META-INF/androidx.activity_activity-ktx.version
++ META-INF/androidx.core_core-viewtree.version
++ META-INF/androidx.fragment_fragment-ktx.version
++ META-INF/androidx.lifecycle_lifecycle-livedata-core-ktx.version
++ META-INF/androidx.savedstate_savedstate-ktx.version
++ META-INF/androidx.tracing_tracing-ktx.version
++ META-INF/androidx.transition_transition.version
++ META-INF/androidx.window_window.version
++ META-INF/androidx/annotation/annotation/LICENSE.txt
++ META-INF/androidx/collection/collection-ktx/LICENSE.txt
++ META-INF/androidx/collection/collection/LICENSE.txt
++ META-INF/androidx/lifecycle/lifecycle-common/LICENSE.txt
++ META-INF/androidx/room/room-common/LICENSE.txt
++ res/drawable-anydpi-v21/ic_call_answer.xml
++ res/drawable-anydpi-v21/ic_call_answer_low.xml
++ res/drawable-anydpi-v21/ic_call_answer_video.xml
++ res/drawable-anydpi-v21/ic_call_answer_video_low.xml
++ res/drawable-anydpi-v21/ic_call_decline.xml
++ res/drawable-anydpi-v21/ic_call_decline_low.xml
++ res/drawable-hdpi-v4/ic_call_answer.png
++ res/drawable-hdpi-v4/ic_call_answer_low.png
++ res/drawable-hdpi-v4/ic_call_answer_video.png
++ res/drawable-hdpi-v4/ic_call_answer_video_low.png
++ res/drawable-hdpi-v4/ic_call_decline.png
++ res/drawable-hdpi-v4/ic_call_decline_low.png
++ res/drawable-hdpi-v4/notification_oversize_large_icon_bg.png
++ res/drawable-ldpi-v4/ic_call_answer.png
++ res/drawable-ldpi-v4/ic_call_answer_low.png
++ res/drawable-ldpi-v4/ic_call_answer_video.png
++ res/drawable-ldpi-v4/ic_call_answer_video_low.png
++ res/drawable-ldpi-v4/ic_call_decline.png
++ res/drawable-ldpi-v4/ic_call_decline_low.png
++ res/drawable-mdpi-v4/ic_call_answer.png
++ res/drawable-mdpi-v4/ic_call_answer_low.png
++ res/drawable-mdpi-v4/ic_call_answer_video.png
++ res/drawable-mdpi-v4/ic_call_answer_video_low.png
++ res/drawable-mdpi-v4/ic_call_decline.png
++ res/drawable-mdpi-v4/ic_call_decline_low.png
++ res/drawable-xhdpi-v4/ic_call_answer.png
++ res/drawable-xhdpi-v4/ic_call_answer_low.png
++ res/drawable-xhdpi-v4/ic_call_answer_video.png
++ res/drawable-xhdpi-v4/ic_call_answer_video_low.png
++ res/drawable-xhdpi-v4/ic_call_decline.png
++ res/drawable-xhdpi-v4/ic_call_decline_low.png
++ res/drawable-xxhdpi-v4/ic_call_answer.png
++ res/drawable-xxhdpi-v4/ic_call_answer_low.png
++ res/drawable-xxhdpi-v4/ic_call_answer_video.png
++ res/drawable-xxhdpi-v4/ic_call_answer_video_low.png
++ res/drawable-xxhdpi-v4/ic_call_decline.png
++ res/drawable-xxhdpi-v4/ic_call_decline_low.png
++ res/drawable-xxxhdpi-v4/ic_call_answer.png
++ res/drawable-xxxhdpi-v4/ic_call_answer_low.png
++ res/drawable-xxxhdpi-v4/ic_call_answer_video.png
++ res/drawable-xxxhdpi-v4/ic_call_answer_video_low.png
++ res/drawable-xxxhdpi-v4/ic_call_decline.png
++ res/drawable-xxxhdpi-v4/ic_call_decline_low.png
++ res/layout/ime_base_split_test_activity.xml
++ res/layout/ime_secondary_split_test_activity.xml
+entries 537 -> 594, res/ 438 -> 483
+entries-exit=0
+== merged manifest release
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy]
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy]/intent-filter
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy]/intent-filter/action[android.intent.action.ACTION_POWER_CONNECTED]
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy]/intent-filter/action[android.intent.action.ACTION_POWER_DISCONNECTED]
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy]
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy]/intent-filter
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy]/intent-filter/action[android.intent.action.BATTERY_LOW]
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy]/intent-filter/action[android.intent.action.BATTERY_OKAY]
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy]
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy]/intent-filter
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy]/intent-filter/action[android.net.conn.CONNECTIVITY_CHANGE]
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy]
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy]/intent-filter
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy]/intent-filter/action[android.intent.action.DEVICE_STORAGE_LOW]
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy]/intent-filter/action[android.intent.action.DEVICE_STORAGE_OK]
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver]
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver]/intent-filter
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver]/intent-filter/action[androidx.work.impl.background.systemalarm.UpdateProxies]
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.RescheduleReceiver]/intent-filter/action[android.intent.action.TIMEZONE_CHANGED]
+GONE /manifest/application[com.zegoggles.smssync.App]/receiver[androidx.work.impl.background.systemalarm.RescheduleReceiver]/intent-filter/action[android.intent.action.TIME_SET]
+GONE /manifest/application[com.zegoggles.smssync.App]/service[androidx.work.impl.background.systemalarm.SystemAlarmService]
+ADDED /manifest/application[com.zegoggles.smssync.App]/uses-library[androidx.window.extensions] {'name': 'androidx.window.extensions', 'required': 'false'}
+ADDED /manifest/application[com.zegoggles.smssync.App]/uses-library[androidx.window.sidecar] {'name': 'androidx.window.sidecar', 'required': 'false'}
+elements 117 -> 98
+manifest-exit=0
+== packaged manifest release
+rows that differ 22 by number, 21 by name
+- application/receiver {"directBootAware": "false", "enabled": "@bool/enable_system_alarm_service_default", "exported": "false", "name": "\"androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver\""}
+- application/receiver {"directBootAware": "false", "enabled": "false", "exported": "false", "name": "\"androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy\""}
+- application/receiver {"directBootAware": "false", "enabled": "false", "exported": "false", "name": "\"androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy\""}
+- application/receiver {"directBootAware": "false", "enabled": "false", "exported": "false", "name": "\"androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy\""}
+- application/receiver {"directBootAware": "false", "enabled": "false", "exported": "false", "name": "\"androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy\""}
+- application/service {"directBootAware": "false", "enabled": "@bool/enable_system_alarm_service_default", "exported": "false", "name": "\"androidx.work.impl.background.systemalarm.SystemAlarmService\""}
+- intent-filter/action {"name": "\"android.intent.action.ACTION_POWER_CONNECTED\""}
+- intent-filter/action {"name": "\"android.intent.action.ACTION_POWER_DISCONNECTED\""}
+- intent-filter/action {"name": "\"android.intent.action.BATTERY_LOW\""}
+- intent-filter/action {"name": "\"android.intent.action.BATTERY_OKAY\""}
+- intent-filter/action {"name": "\"android.intent.action.DEVICE_STORAGE_LOW\""}
+- intent-filter/action {"name": "\"android.intent.action.DEVICE_STORAGE_OK\""}
+- intent-filter/action {"name": "\"android.intent.action.TIMEZONE_CHANGED\""}
+- intent-filter/action {"name": "\"android.intent.action.TIME_SET\""}
+- intent-filter/action {"name": "\"android.net.conn.CONNECTIVITY_CHANGE\""}
+- intent-filter/action {"name": "\"androidx.work.impl.background.systemalarm.UpdateProxies\""}
+- receiver/intent-filter {}
+- receiver/intent-filter {}
+- receiver/intent-filter {}
+- receiver/intent-filter {}
+- receiver/intent-filter {}
++ application/uses-library {"name": "\"androidx.window.extensions\"", "required": "false"}
++ application/uses-library {"name": "\"androidx.window.sidecar\"", "required": "false"}
+elements 117 -> 98
+packaged-exit=0
+== APK entries release
+- META-INF/androidx.room_room-ktx.version
+- META-INF/services/xh (service file, its name is R8's)
+- META-INF/services/z20 (service file, its name is R8's)
++ META-INF/androidx.activity_activity-ktx.version
++ META-INF/androidx.core_core-viewtree.version
++ META-INF/androidx.fragment_fragment-ktx.version
++ META-INF/androidx.lifecycle_lifecycle-livedata-core-ktx.version
++ META-INF/androidx.savedstate_savedstate-ktx.version
++ META-INF/androidx.tracing_tracing-ktx.version
++ META-INF/androidx.transition_transition.version
++ META-INF/androidx.window_window.version
++ META-INF/androidx/annotation/annotation/LICENSE.txt
++ META-INF/androidx/collection/collection-ktx/LICENSE.txt
++ META-INF/androidx/collection/collection/LICENSE.txt
++ META-INF/androidx/lifecycle/lifecycle-common/LICENSE.txt
++ META-INF/androidx/room/room-common/LICENSE.txt
++ META-INF/services/j70 (service file, its name is R8's)
++ META-INF/services/oj (service file, its name is R8's)
+res/ files 438 -> 483
+entries 517 -> 574, res/ 438 -> 483
+entries-exit=0
+== releaseRuntimeClasspath
+ADDED androidx.activity:activity-ktx - -> 1.5.1
+MOVED androidx.annotation:annotation 1.8.1 -> 1.11.0
+MOVED androidx.annotation:annotation-experimental 1.3.1 -> 1.4.1
+MOVED androidx.annotation:annotation-jvm 1.8.1 -> 1.11.0
+MOVED androidx.collection:collection 1.4.2 -> 1.5.0
+MOVED androidx.collection:collection-jvm 1.4.2 -> 1.5.0
+ADDED androidx.collection:collection-ktx - -> 1.5.0
+ADDED androidx.concurrent:concurrent-futures-ktx - -> 1.1.0
+MOVED androidx.core:core 1.9.0 -> 1.13.1
+MOVED androidx.core:core-ktx 1.9.0 -> 1.13.1
+MOVED androidx.core:core-role 1.0.0-beta01 -> 1.1.0
+ADDED androidx.core:core-viewtree - -> 1.0.0
+MOVED androidx.customview:customview 1.0.0 -> 1.1.0
+ADDED androidx.fragment:fragment-ktx - -> 1.3.6
+MOVED androidx.lifecycle:lifecycle-common 2.6.2 -> 2.11.1
+ADDED androidx.lifecycle:lifecycle-common-jvm - -> 2.11.1
+MOVED androidx.lifecycle:lifecycle-livedata 2.6.2 -> 2.11.1
+MOVED androidx.lifecycle:lifecycle-livedata-core 2.6.2 -> 2.11.1
+ADDED androidx.lifecycle:lifecycle-livedata-core-ktx - -> 2.11.1
+MOVED androidx.lifecycle:lifecycle-runtime 2.6.2 -> 2.11.1
+ADDED androidx.lifecycle:lifecycle-runtime-android - -> 2.11.1
+MOVED androidx.lifecycle:lifecycle-runtime-ktx 2.6.2 -> 2.11.1
+ADDED androidx.lifecycle:lifecycle-runtime-ktx-android - -> 2.11.1
+MOVED androidx.lifecycle:lifecycle-service 2.6.2 -> 2.11.1
+MOVED androidx.lifecycle:lifecycle-viewmodel 2.6.2 -> 2.11.1
+ADDED androidx.lifecycle:lifecycle-viewmodel-android - -> 2.11.1
+MOVED androidx.lifecycle:lifecycle-viewmodel-ktx 2.6.2 -> 2.11.1
+MOVED androidx.lifecycle:lifecycle-viewmodel-savedstate 2.6.2 -> 2.11.1
+ADDED androidx.lifecycle:lifecycle-viewmodel-savedstate-android - -> 2.11.1
+MOVED androidx.preference:preference 1.1.0 -> 1.2.1
+MOVED androidx.profileinstaller:profileinstaller 1.3.0 -> 1.4.0
+MOVED androidx.room:room-common 2.5.0 -> 2.7.0
+ADDED androidx.room:room-common-jvm - -> 2.7.0
+GONE androidx.room:room-ktx 2.5.0 -> -
+MOVED androidx.room:room-runtime 2.5.0 -> 2.7.0
+ADDED androidx.room:room-runtime-android - -> 2.7.0
+MOVED androidx.savedstate:savedstate 1.2.1 -> 1.4.0
+ADDED androidx.savedstate:savedstate-android - -> 1.4.0
+ADDED androidx.savedstate:savedstate-ktx - -> 1.4.0
+MOVED androidx.slidingpanelayout:slidingpanelayout 1.0.0 -> 1.2.0
+MOVED androidx.sqlite:sqlite 2.3.0 -> 2.5.0
+ADDED androidx.sqlite:sqlite-android - -> 2.5.0
+MOVED androidx.sqlite:sqlite-framework 2.3.0 -> 2.5.0
+ADDED androidx.sqlite:sqlite-framework-android - -> 2.5.0
+MOVED androidx.tracing:tracing 1.0.0 -> 1.2.0
+ADDED androidx.tracing:tracing-ktx - -> 1.2.0
+ADDED androidx.transition:transition - -> 1.4.1
+ADDED androidx.window:window - -> 1.0.0
+MOVED androidx.work:work-runtime 2.9.1 -> 2.12.0
+MOVED androidx.work:work-runtime-ktx 2.9.1 -> 2.12.0
+GONE org.jetbrains.kotlin:kotlin-stdlib-common 2.4.21 -> -
+GONE org.jetbrains.kotlin:kotlin-stdlib-jdk7 1.8.20 -> -
+GONE org.jetbrains.kotlin:kotlin-stdlib-jdk8 1.8.20 -> -
+MOVED org.jetbrains.kotlinx:kotlinx-coroutines-android 1.7.3 -> 1.11.0
+MOVED org.jetbrains.kotlinx:kotlinx-coroutines-bom 1.7.3 -> 1.11.0
+MOVED org.jetbrains.kotlinx:kotlinx-coroutines-core 1.7.3 -> 1.11.0
+MOVED org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm 1.7.3 -> 1.11.0
+ADDED org.jetbrains.kotlinx:kotlinx-serialization-bom - -> 1.7.3
+ADDED org.jetbrains.kotlinx:kotlinx-serialization-core - -> 1.7.3
+ADDED org.jetbrains.kotlinx:kotlinx-serialization-core-jvm - -> 1.7.3
+coordinates 83 -> 102
+coords-exit=0
+== debugRuntimeClasspath
+ADDED androidx.activity:activity-ktx - -> 1.5.1
+MOVED androidx.annotation:annotation 1.8.1 -> 1.11.0
+MOVED androidx.annotation:annotation-experimental 1.3.1 -> 1.4.1
+MOVED androidx.annotation:annotation-jvm 1.8.1 -> 1.11.0
+MOVED androidx.collection:collection 1.4.2 -> 1.5.0
+MOVED androidx.collection:collection-jvm 1.4.2 -> 1.5.0
+ADDED androidx.collection:collection-ktx - -> 1.5.0
+ADDED androidx.concurrent:concurrent-futures-ktx - -> 1.1.0
+MOVED androidx.core:core 1.9.0 -> 1.13.1
+MOVED androidx.core:core-ktx 1.9.0 -> 1.13.1
+MOVED androidx.core:core-role 1.0.0-beta01 -> 1.1.0
+ADDED androidx.core:core-viewtree - -> 1.0.0
+MOVED androidx.customview:customview 1.0.0 -> 1.1.0
+ADDED androidx.fragment:fragment-ktx - -> 1.3.6
+MOVED androidx.lifecycle:lifecycle-common 2.6.2 -> 2.11.1
+ADDED androidx.lifecycle:lifecycle-common-jvm - -> 2.11.1
+MOVED androidx.lifecycle:lifecycle-livedata 2.6.2 -> 2.11.1
+MOVED androidx.lifecycle:lifecycle-livedata-core 2.6.2 -> 2.11.1
+ADDED androidx.lifecycle:lifecycle-livedata-core-ktx - -> 2.11.1
+MOVED androidx.lifecycle:lifecycle-runtime 2.6.2 -> 2.11.1
+ADDED androidx.lifecycle:lifecycle-runtime-android - -> 2.11.1
+MOVED androidx.lifecycle:lifecycle-runtime-ktx 2.6.2 -> 2.11.1
+ADDED androidx.lifecycle:lifecycle-runtime-ktx-android - -> 2.11.1
+MOVED androidx.lifecycle:lifecycle-service 2.6.2 -> 2.11.1
+MOVED androidx.lifecycle:lifecycle-viewmodel 2.6.2 -> 2.11.1
+ADDED androidx.lifecycle:lifecycle-viewmodel-android - -> 2.11.1
+MOVED androidx.lifecycle:lifecycle-viewmodel-ktx 2.6.2 -> 2.11.1
+MOVED androidx.lifecycle:lifecycle-viewmodel-savedstate 2.6.2 -> 2.11.1
+ADDED androidx.lifecycle:lifecycle-viewmodel-savedstate-android - -> 2.11.1
+MOVED androidx.preference:preference 1.1.0 -> 1.2.1
+MOVED androidx.profileinstaller:profileinstaller 1.3.0 -> 1.4.0
+MOVED androidx.room:room-common 2.5.0 -> 2.7.0
+ADDED androidx.room:room-common-jvm - -> 2.7.0
+GONE androidx.room:room-ktx 2.5.0 -> -
+MOVED androidx.room:room-runtime 2.5.0 -> 2.7.0
+ADDED androidx.room:room-runtime-android - -> 2.7.0
+MOVED androidx.savedstate:savedstate 1.2.1 -> 1.4.0
+ADDED androidx.savedstate:savedstate-android - -> 1.4.0
+ADDED androidx.savedstate:savedstate-ktx - -> 1.4.0
+MOVED androidx.slidingpanelayout:slidingpanelayout 1.0.0 -> 1.2.0
+MOVED androidx.sqlite:sqlite 2.3.0 -> 2.5.0
+ADDED androidx.sqlite:sqlite-android - -> 2.5.0
+MOVED androidx.sqlite:sqlite-framework 2.3.0 -> 2.5.0
+ADDED androidx.sqlite:sqlite-framework-android - -> 2.5.0
+MOVED androidx.tracing:tracing 1.0.0 -> 1.2.0
+ADDED androidx.tracing:tracing-ktx - -> 1.2.0
+ADDED androidx.transition:transition - -> 1.4.1
+ADDED androidx.window:window - -> 1.0.0
+MOVED androidx.work:work-runtime 2.9.1 -> 2.12.0
+MOVED androidx.work:work-runtime-ktx 2.9.1 -> 2.12.0
+GONE org.jetbrains.kotlin:kotlin-stdlib-common 2.4.21 -> -
+GONE org.jetbrains.kotlin:kotlin-stdlib-jdk7 1.8.20 -> -
+GONE org.jetbrains.kotlin:kotlin-stdlib-jdk8 1.8.20 -> -
+MOVED org.jetbrains.kotlinx:kotlinx-coroutines-android 1.7.3 -> 1.11.0
+MOVED org.jetbrains.kotlinx:kotlinx-coroutines-bom 1.7.3 -> 1.11.0
+MOVED org.jetbrains.kotlinx:kotlinx-coroutines-core 1.7.3 -> 1.11.0
+MOVED org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm 1.7.3 -> 1.11.0
+ADDED org.jetbrains.kotlinx:kotlinx-serialization-bom - -> 1.7.3
+ADDED org.jetbrains.kotlinx:kotlinx-serialization-core - -> 1.7.3
+ADDED org.jetbrains.kotlinx:kotlinx-serialization-core-jvm - -> 1.7.3
+coordinates 83 -> 102
+coords-exit=0
+== debugUnitTestRuntimeClasspath
+ADDED androidx.activity:activity-ktx - -> 1.5.1
+MOVED androidx.annotation:annotation 1.8.1 -> 1.11.0
+MOVED androidx.annotation:annotation-experimental 1.3.1 -> 1.4.1
+MOVED androidx.annotation:annotation-jvm 1.8.1 -> 1.11.0
+MOVED androidx.collection:collection 1.4.2 -> 1.5.0
+MOVED androidx.collection:collection-jvm 1.4.2 -> 1.5.0
+ADDED androidx.collection:collection-ktx - -> 1.5.0
+ADDED androidx.concurrent:concurrent-futures-ktx - -> 1.1.0
+MOVED androidx.core:core 1.9.0 -> 1.13.1
+MOVED androidx.core:core-ktx 1.9.0 -> 1.13.1
+MOVED androidx.core:core-role 1.0.0-beta01 -> 1.1.0
+ADDED androidx.core:core-viewtree - -> 1.0.0
+MOVED androidx.customview:customview 1.0.0 -> 1.1.0
+ADDED androidx.fragment:fragment-ktx - -> 1.3.6
+MOVED androidx.lifecycle:lifecycle-common 2.6.2 -> 2.11.1
+ADDED androidx.lifecycle:lifecycle-common-jvm - -> 2.11.1
+MOVED androidx.lifecycle:lifecycle-livedata 2.6.2 -> 2.11.1
+MOVED androidx.lifecycle:lifecycle-livedata-core 2.6.2 -> 2.11.1
+ADDED androidx.lifecycle:lifecycle-livedata-core-ktx - -> 2.11.1
+MOVED androidx.lifecycle:lifecycle-runtime 2.6.2 -> 2.11.1
+ADDED androidx.lifecycle:lifecycle-runtime-android - -> 2.11.1
+MOVED androidx.lifecycle:lifecycle-runtime-ktx 2.6.2 -> 2.11.1
+ADDED androidx.lifecycle:lifecycle-runtime-ktx-android - -> 2.11.1
+MOVED androidx.lifecycle:lifecycle-service 2.6.2 -> 2.11.1
+MOVED androidx.lifecycle:lifecycle-viewmodel 2.6.2 -> 2.11.1
+ADDED androidx.lifecycle:lifecycle-viewmodel-android - -> 2.11.1
+MOVED androidx.lifecycle:lifecycle-viewmodel-ktx 2.6.2 -> 2.11.1
+MOVED androidx.lifecycle:lifecycle-viewmodel-savedstate 2.6.2 -> 2.11.1
+ADDED androidx.lifecycle:lifecycle-viewmodel-savedstate-android - -> 2.11.1
+MOVED androidx.preference:preference 1.1.0 -> 1.2.1
+MOVED androidx.profileinstaller:profileinstaller 1.3.0 -> 1.4.0
+MOVED androidx.room:room-common 2.5.0 -> 2.7.0
+ADDED androidx.room:room-common-jvm - -> 2.7.0
+GONE androidx.room:room-ktx 2.5.0 -> -
+MOVED androidx.room:room-runtime 2.5.0 -> 2.7.0
+ADDED androidx.room:room-runtime-android - -> 2.7.0
+MOVED androidx.savedstate:savedstate 1.2.1 -> 1.4.0
+ADDED androidx.savedstate:savedstate-android - -> 1.4.0
+ADDED androidx.savedstate:savedstate-ktx - -> 1.4.0
+MOVED androidx.slidingpanelayout:slidingpanelayout 1.0.0 -> 1.2.0
+MOVED androidx.sqlite:sqlite 2.3.0 -> 2.5.0
+ADDED androidx.sqlite:sqlite-android - -> 2.5.0
+MOVED androidx.sqlite:sqlite-framework 2.3.0 -> 2.5.0
+ADDED androidx.sqlite:sqlite-framework-android - -> 2.5.0
+MOVED androidx.tracing:tracing 1.1.0 -> 1.2.0
+ADDED androidx.tracing:tracing-ktx - -> 1.2.0
+ADDED androidx.transition:transition - -> 1.4.1
+ADDED androidx.window:window - -> 1.0.0
+MOVED androidx.work:work-runtime 2.9.1 -> 2.12.0
+MOVED androidx.work:work-runtime-ktx 2.9.1 -> 2.12.0
+MOVED androidx.work:work-testing 2.9.1 -> 2.12.0
+GONE org.jetbrains.kotlin:kotlin-stdlib-common 2.4.21 -> -
+GONE org.jetbrains.kotlin:kotlin-stdlib-jdk7 1.8.20 -> -
+GONE org.jetbrains.kotlin:kotlin-stdlib-jdk8 1.8.20 -> -
+MOVED org.jetbrains.kotlinx:kotlinx-coroutines-android 1.7.3 -> 1.11.0
+MOVED org.jetbrains.kotlinx:kotlinx-coroutines-bom 1.7.3 -> 1.11.0
+MOVED org.jetbrains.kotlinx:kotlinx-coroutines-core 1.7.3 -> 1.11.0
+MOVED org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm 1.7.3 -> 1.11.0
+MOVED org.jetbrains.kotlinx:kotlinx-coroutines-test 1.7.3 -> 1.11.0
+MOVED org.jetbrains.kotlinx:kotlinx-coroutines-test-jvm 1.7.3 -> 1.11.0
+ADDED org.jetbrains.kotlinx:kotlinx-serialization-bom - -> 1.7.3
+ADDED org.jetbrains.kotlinx:kotlinx-serialization-core - -> 1.7.3
+ADDED org.jetbrains.kotlinx:kotlinx-serialization-core-jvm - -> 1.7.3
+coordinates 133 -> 152
+coords-exit=0
+== R8 kept names
+- androidx.activity.ComponentActivity
+- androidx.activity.ComponentActivity$3
+- androidx.activity.ComponentActivity$4
+- androidx.activity.ComponentActivity$5
+- androidx.activity.ImmLeaksCleaner
+- androidx.activity.OnBackPressedDispatcher
+- androidx.activity.OnBackPressedDispatcher$LifecycleOnBackPressedCancellable
+- androidx.activity.result.ActivityResultRegistry$1
+- androidx.fragment.app.Fragment
+- androidx.fragment.app.Fragment$6
+- androidx.fragment.app.FragmentManager$6
+- androidx.lifecycle.CompositeGeneratedAdaptersObserver
+- androidx.lifecycle.DefaultLifecycleObserverAdapter
+- androidx.lifecycle.LegacySavedStateHandleController
+- androidx.lifecycle.LegacySavedStateHandleController$tryToAddRecreator$1
+- androidx.lifecycle.LifecycleCoroutineScopeImpl
+- androidx.lifecycle.LiveData
+- androidx.lifecycle.LiveData$LifecycleBoundObserver
+- androidx.lifecycle.ReflectiveGenericLifecycleObserver
+- androidx.lifecycle.RepeatOnLifecycleKt
+- androidx.lifecycle.RepeatOnLifecycleKt$repeatOnLifecycle$3
+- androidx.lifecycle.RepeatOnLifecycleKt$repeatOnLifecycle$3$1
+- androidx.lifecycle.RepeatOnLifecycleKt$repeatOnLifecycle$3$1$1$1
+- androidx.lifecycle.SavedStateHandleAttacher
+- androidx.lifecycle.SavedStateHandleController
+- androidx.lifecycle.SingleGeneratedAdapterObserver
+- androidx.lifecycle.WithLifecycleStateKt$suspendWithStateAtLeastUnchecked$2$observer$1
+- androidx.savedstate.Recreator
+- androidx.work.ArrayCreatingInputMerger
+- androidx.work.impl.background.systemalarm.ConstraintProxy
+- androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy
+- androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy
+- androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy
+- androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy
+- androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver
+- androidx.work.impl.background.systemalarm.SystemAlarmService
+- androidx.work.impl.workers.CombineContinuationsWorker
+- dagger.hilt.android.internal.managers.ViewComponentManager$FragmentContextWrapper
+- dagger.hilt.android.internal.managers.ViewComponentManager$FragmentContextWrapper$1
+kept names 135 -> 96: 0 new, 39 gone, forecast 0 and 0
+kept-exit=0
+== R8 configuration
+CHANGED aapt:aapt_rules.txt 
+  - -keep class androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy { <init>(); }
+  - -keep class androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy { <init>(); }
+  - -keep class androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy { <init>(); }
+  - -keep class androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy { <init>(); }
+  - -keep class androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver { <init>(); }
+  - -keep class androidx.work.impl.background.systemalarm.SystemAlarmService { <init>(); }
+CHANGED jar-rules:lib/META-INF/com.android.tools/r8/coroutines.pro (3 comment lines)
+  + }
+  + }
+  + -keepclassmembers class kotlinx.coroutines.flow.ReadonlySharedFlow {
+  + kotlinx.coroutines.Job job;
+  + kotlinx.coroutines.Job job;
+  + -keepclassmembers class kotlinx.coroutines.flow.ReadonlyStateFlow {
+NEW jar-rules:lib/META-INF/com.android.tools/r8/kotlinx-serialization-common.pro (12 comment lines)
+  section new
+  + -if @kotlinx.serialization.Serializable class **
+  + -keepclassmembers class <1> {
+  + -keepclassmembers class <1> {
+  + static <1>$Companion Companion;
+  + }
+  + }
+  + }
+  + }
+  + }
+  + }
+  + -if @kotlinx.serialization.Serializable class ** {
+  + -if @kotlinx.serialization.Serializable class ** {
+  + static **$* *;
+  + -keepclassmembers class <2>$<3> {
+  + kotlinx.serialization.KSerializer serializer(...);
+  + kotlinx.serialization.KSerializer serializer(...);
+  + public static ** INSTANCE;
+  + public static <1> INSTANCE;
+  + -keepattributes RuntimeVisibleAnnotations,AnnotationDefault
+  + -dontnote kotlinx.serialization.**
+  + -dontwarn kotlinx.serialization.internal.ClassValueReferences
+  + -keepclassmembers public class **$$serializer {
+  + private ** descriptor;
+NEW jar-rules:lib/META-INF/com.android.tools/r8/kotlinx-serialization-r8.pro (9 comment lines)
+  section new
+  + -if @kotlinx.serialization.Serializable class **
+  + -keep, allowshrinking, allowoptimization, allowobfuscation, allowaccessmodification class <1>
+CHANGED jar-rules:lib/META-INF/proguard/androidx-annotations.pro 
+  - -keepclassmembers,allowobfuscation class * {
+  + -keepclassmembers,allowobfuscation,allowshrinking class * {
+  + @androidx.annotation.DoNotInline <fields>;
+NEW jar-rules:lib/META-INF/proguard/androidx-collection-collection-ktx.pro (1 comment lines)
+  section new
+NEW lib:core-viewtree/proguard.txt (1 comment lines)
+  section new
+CHANGED lib:lifecycle-runtime/proguard.txt (2 comment lines)
+  - -keep !interface * implements androidx.lifecycle.LifecycleObserver {
+  + -keepclasseswithmembers,allowobfuscation public class androidx.lifecycle.ReportFragment {
+  + public <init>();
+CHANGED lib:room-runtime/proguard.txt 
+  - -keep class * extends androidx.room.RoomDatabase
+  + -keep class * extends androidx.room.RoomDatabase { void <init>(); }
+  + -dontwarn androidx.lifecycle.LiveData
+NEW lib:savedstate-ktx/proguard.txt (1 comment lines)
+  section new
+NEW lib:sqlite-android/proguard.txt (1 comment lines)
+  section new
+NEW lib:sqlite-framework-android/proguard.txt (1 comment lines)
+  section new
+NEW lib:transition/proguard.txt (14 comment lines)
+  section new
+  + -keepclassmembers class androidx.transition.ChangeBounds$* extends android.animation.AnimatorListenerAdapter {
+  + androidx.transition.ChangeBounds$ViewBounds mViewBounds;
+  + }
+NEW lib:window/proguard.txt (16 comment lines)
+  section new
+  + -if class androidx.window.layout.SidecarCompat {
+  + public setExtensionCallback(androidx.window.layout.ExtensionInterfaceCompat$ExtensionCallbackInterface);
+  + }
+  + }
+  + -keep class androidx.window.layout.SidecarCompat$TranslatingCallback,
+  + androidx.window.layout.SidecarCompat$DistinctSidecarElementCallback {
+  + public onDeviceStateChanged(androidx.window.sidecar.SidecarDeviceState);
+  + public onWindowLayoutChanged(android.os.IBinder, androidx.window.sidecar.SidecarWindowLayoutInfo);
+CHANGED lib:work-runtime/proguard.txt (8 comment lines)
+  - -keep class * extends androidx.work.Worker
+  - -keep class * extends androidx.work.InputMerger
+  - -keep public class * extends androidx.work.ListenableWorker {
+  + -keepnames class * extends androidx.work.ListenableWorker
+  + -keepclassmembers public class * extends androidx.work.ListenableWorker {
+  + -keepnames class * extends androidx.work.InputMerger
+  + -keepclassmembers class * extends androidx.work.InputMerger { void <init>(); }
+rules-exit=0
+== mapping of the app and the mail library
+classes 520 -> 520; another short name: 430
+names-exit=0
+== coverage
+ROSE com/zegoggles/smssync/activity/MainActivityFlowHelper 0/3 -> 3/3
+ROSE com/zegoggles/smssync/activity/MainActivityFlowHelper$startCollection$1 0/2 -> 2/2
+ROSE com/zegoggles/smssync/activity/MainActivityFlowHelper$startCollection$1$1 0/1 -> 1/1
+ROSE com/zegoggles/smssync/activity/MainActivityFlowHelper$startCollection$1$1$1 0/4 -> 3/4
+ROSE com/zegoggles/smssync/activity/MainActivityFlowHelper$startCollection$2 0/2 -> 2/2
+ROSE com/zegoggles/smssync/activity/MainActivityFlowHelper$startCollection$2$1 0/1 -> 1/1
+ROSE com/zegoggles/smssync/activity/MainActivityFlowHelper$startCollection$2$1$1 0/2 -> 2/2
+TOTAL com/zegoggles/smssync/activity/MainViewModel 108/122 -> 107/121
+LINE-GAINED com/zegoggles/smssync/activity/MainActivityFlowHelper.kt:22
+LINE-GAINED com/zegoggles/smssync/activity/MainActivityFlowHelper.kt:23
+LINE-GAINED com/zegoggles/smssync/activity/MainActivityFlowHelper.kt:24
+LINE-GAINED com/zegoggles/smssync/activity/MainActivityFlowHelper.kt:25
+LINE-GAINED com/zegoggles/smssync/activity/MainActivityFlowHelper.kt:26
+LINE-GAINED com/zegoggles/smssync/activity/MainActivityFlowHelper.kt:30
+LINE-GAINED com/zegoggles/smssync/activity/MainActivityFlowHelper.kt:32
+LINE-GAINED com/zegoggles/smssync/activity/MainActivityFlowHelper.kt:35
+LINE-GAINED com/zegoggles/smssync/activity/MainActivityFlowHelper.kt:36
+LINE-GAINED com/zegoggles/smssync/activity/MainActivityFlowHelper.kt:37
+LINE-GAINED com/zegoggles/smssync/activity/MainActivityFlowHelper.kt:38
+LINE-GAINED com/zegoggles/smssync/activity/MainActivityFlowHelper.kt:39
+LINE-GAINED com/zegoggles/smssync/activity/MainActivityFlowHelper.kt:41
+LINE-GAINED com/zegoggles/smssync/activity/MainActivityFlowHelper.kt:42
+LINE-GONE com/zegoggles/smssync/activity/MainViewModel.kt:371
+coverage-not-accepted=2
+cov-diff-exit=1
+
+VERDICT as-forecast=0 not-forecast=0 stop=0 broken=0 parts=12/12
+verdict-exit=0

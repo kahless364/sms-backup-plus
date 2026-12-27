@@ -1,0 +1,10 @@
+    1 LintBaseline Hint
+    1 LintBaselineFixed Hint
+NOTE LintBaseline: 50 errors were filtered out because they are listed in the baseline file, lint-baseline.xml
+NOTE LintBaselineFixed: 1 errors/warnings were listed in the baseline file (lint-baseline.xml) but not found in the project; perhaps they have been fixed? Another possible explanation is that lint recently stopped analyzing (and including results from) dependent projects by default. You can turn this back on with `android.lintOptions.checkDependencies=true`. Unmatched issue types: ObsoleteLintCustomCheck
+TOTAL issues=2 ids=2
+baseline-entries 51
+1 errors/warnings were listed in the baseline file (<repo>\app\lint-baseline.xml) but not found in the project; perhaps they have been fixed?
+Lint found no new issues (and 50 errors filtered by baseline lint-baseline.xml)
+findings 0 -> 0
+lint-exit=0

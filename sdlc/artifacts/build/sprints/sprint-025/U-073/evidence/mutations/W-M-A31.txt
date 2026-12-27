@@ -1,0 +1,8 @@
+BUILD FAILED in 38s
+exit=1
+as-expected AutoBackupOffOrderTest#cancelBeforeTheStart_theWorkerNeverRuns com.google.common.truth.Platform$ComparisonFailureWithFacts: the entry whose cancel came first expected: CANCELLED but was : RUNNING the entry whose cancel came first expected: CANCELLED but was : RUNNING at com.zegoggles.smssync.service.AutoBackupOffOrderTest
+as-expected AutoBackupOffOrderTest#startBeforeTheReading_isLeft_andFinishes com.google.common.truth.Platform$ComparisonFailureWithFacts: the entry that ran before the reading expected: RUNNING, worker stopped: false but was : CANCELLED, worker stopped: true the entry that ran before the reading expected: RUNNING, worker stopped: false
+as-expected AutoBackupOffOrderTest#startBetweenTheReadingAndTheCancel_isStopped com.google.common.truth.Platform$ComparisonFailureWithFacts: the entry after its cancel expected: CANCELLED, worker stopped: true but was : RUNNING, worker stopped: false the entry after its cancel expected: CANCELLED, worker stopped: true but was : RUNNING, w
+SET AutoBackupOffOrderTest=0/3
+RESULT M-A31 cases=3 failed=3 skipped=0 matches
+judge-exit=0

@@ -1,0 +1,22 @@
+## the lines [NOT-FORECAST] of W0 against L: 5
+   section new  [NOT-FORECAST]
+   section new  [NOT-FORECAST]
+   FORECAST-NOT-SEEN lib:tracing/proguard.txt + -keepclassmembernames,allowobfuscation,allowshrinking class androidx.tracing.TraceApi* {   [NOT-FORECAST]
+   FORECAST-NOT-SEEN lib:tracing/proguard.txt + <methods>;   [NOT-FORECAST]
+   FORECAST-NOT-SEEN lib:tracing/proguard.txt + }   [NOT-FORECAST]
+## 1. two new sections that the forecast does not name
+lib:sqlite-android/proguard.txt
+   rules 0; text: '# Intentionally empty proguard rules to indicate this library is safe to shrink'
+   file proguard.txt of androidx.sqlite:sqlite-android:2.5.0, the same text: True; its sum is in the verification file: True; a coordinate of the forecast, on the release classpath: True
+lib:sqlite-framework-android/proguard.txt
+   rules 0; text: '# Intentionally empty proguard rules to indicate this library is safe to shrink'
+   file proguard.txt of androidx.sqlite:sqlite-framework-android:2.5.0, the same text: True; its sum is in the verification file: True; a coordinate of the forecast, on the release classpath: True
+## 2. three lines of a section "tracing" that were forecast and are not there
+androidx.tracing:tracing:1.2.0, AAR 6faa90390d1fdbf0adb9a99bf99de67b94c6c6f35aea9510593a9d17973736a2 in the verification file
+   its files: public.txt, META-INF/com/android/build/gradle/aar-metadata.properties, AndroidManifest.xml, classes.jar, R.txt, res/values/values.xml
+   files with rules for R8, in the AAR or in its classes.jar: 0
+   the version on the release classpath: ['androidx.tracing:tracing:1.2.0']
+   section in the configuration of W0: False ; of L: False
+   the version before, 1.0.0: files with rules for R8 in its AAR: 0
+   so the published library brings no rules; the forecast had taken them from the sources of the release
+judged=all causes found

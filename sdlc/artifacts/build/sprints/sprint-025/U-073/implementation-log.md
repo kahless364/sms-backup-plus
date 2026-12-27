@@ -1,13 +1,13 @@
 ---
 artifact_type: implementation-log
 story_id: "U-073"
-verdict: ""                        # empty until session 3 has ended: the build is not complete
+verdict: "PASS"
 agent: "Developer"
-timestamp: "2026-12-27T02:51:10Z"
-files_changed: 5
-files_created: 1
-tests_added: 2
-tests_passing: 1220
+timestamp: "2026-12-27T03:39:01Z"
+files_changed: 6
+files_created: 2
+tests_added: 5
+tests_passing: 1223
 ---
 
 # Implementation Log: U-073
@@ -15,16 +15,13 @@ tests_passing: 1220
 ## Hand-Over (kept current; read this first)
 
 <!-- HANDOVER -->
-- **Sessions 1 and 2 of 3 are complete:** I0, R, A, P, C, L0 and L. L is committed together with this line.
-- **Next: session 3 (W).** It opens with `resume73 L` and the check for CR-027, which the orchestrator commits first (plan,
-  section 7). The raw logs, `jacoco.xml`, `mapping.txt` and the resource tables of I0 and L lie in the work folder and are needed
-  there.
-- **For W, ruling 246 (2) as widened by ruling 247 (2):** a component marked `(FOREIGN)` or `OTHER` is no stop if its four
-  conditions are shown in an evidence file like `E/L-foreign.txt`. The asker may also be a component that the file held before, and
-  the request a constraint. `commit73` does not look at the mark.
+- **All three sessions are complete:** I0, R, A, P, C, L0, L and W. W is committed together with this line; no finding is open.
+- **Next, by the orchestrator:** the reviews, then the device step (plan, section 9). The debug APK for it lies in the work folder as
+  `end-app-debug.apk`, SHA-256 `1508aa41001149507a89df29ca1d17270d5118ef62467a3b19bb4e7ad3c1d9e1` (`E/W-beside.txt`).
+- What is left for later stands under "Follow-Ups"; what no test or run shows, under "What Is Not Shown".
 <!-- /HANDOVER -->
 - **The plan** is `sdlc/artifacts/build/sprints/sprint-025/U-073/plan.md`, blob
-  `3c4d8c615a96b12dc12a35c55c7af13c36adb1d0` (Amendments A1, A2 and A3). Rulings 239 to 247 stand in the story.
+  `3c4d8c615a96b12dc12a35c55c7af13c36adb1d0` (Amendments A1, A2 and A3). Rulings 239 to 249 stand in the story.
 - **`START` = `504ea552c09f27db4d8b9b429ee7cd5d11cd760c`** (`evidence/I0-start.txt`), the commit of Amendment A3. Run 1 was made
   on `82694214a3b1b261e8bc051c6dc5e3b82b34be5f` (`evidence/I0-run1-start.txt`); between the two only the plan and the story have
   changed.
@@ -374,6 +371,126 @@ names it as a constraint, and `security-crypto` 1.1.0 still asks for `collection
 differs from HEAD. (b) The search finds `MainActivityFlowHelper.kt`, `MainViewModel.kt`, `OAuth2WebAuthFlowHelper.kt` and a comment in
 `MainActivity.java`, and no observer.
 
+## W — WorkManager and work-testing 2.9.1 to 2.12.0 (runs 31 to 44; AC-11, AC-12, AC-20, AC-24)
+
+**Opening check** (`E/W-beside.txt`): `resume73 L` clean, `tools=ok`; CR-027 is `implemented` and committed (`5b386646`);
+`old-limit-10 0 limit-11 1`.
+
+### AC-24, first on 2.9.1 (run 31), then unmodified on 2.12.0
+
+New: `app/src/test/java/com/zegoggles/smssync/service/RecordedWorkStateTest.kt`, three tests, written from the plan's F-2 by `u tests`,
+blob `56d7025f…`; the same blob in both runs (`E/AC24-cancel-replace.txt`):
+
+| Case | 2.9.1 | 2.12.0 |
+|---|---|---|
+| Probe: the foreground request of a manual backup runs through WorkManager's own code | `state RUNNING` | `state RUNNING` |
+| (i) cancelled in its upload | `state at the cancel CANCELLED, after the run CANCELLED` | the same |
+| (ii) replaced in its upload | `old entry gone, new entry SUCCEEDED, window lines 0` | the same |
+
+Three tests, none failed, on both. No error line of the app was written, and the known window (an `IllegalStateException` during a
+`REPLACE`) did not occur in these runs.
+
+### The raise
+
+**The edit** (`u edit W`): two version lines and two comments of `app/build.gradle`, blob `990bc839…`, as the plan states. The second
+comment is corrected in both numbers it gives (ruling 239 (6)).
+
+| Step | Result | Evidence |
+|---|---|---|
+| Writer pass | `BUILD SUCCESSFUL in 3m 12s`, `exit=0`, no failed task. It held the unit tests, R8 and lint as well | `E/W-beside.txt`, `E/W-writer-lint.txt` |
+| Proof | configuration block unchanged, 0 entries removed or altered, 29 added; `vm-proof-exit=0`, `also-trust=0`. Ruling 243 (1): `proof good` | `E/W-vm-proof.txt`, `E/W-beside.txt` |
+| Components | 1048 to 1065. Added 17, forecast 16, both 16; no `FORECAST-NOT-SEEN`; `missing=0`, `unread-new=0`. One `OTHER`, below | `E/W-vm-proof.txt`, `E/W-vm-added.txt` |
+| Published checksums | `PUBLISHED files=29 equal=29 DIFFERENT=0 not-published=0 no-cached-file=0 not-asked=0`, last line `COMPLETE` | `E/W-published.txt` |
+| `wm`, the enforced debug build | `exit=0`; 10 warnings, 9 kinds, 8 assignments; nothing new. The record serves W0 and W | `E/W-gradle-warnings.txt` |
+| Gates, the manifest's comment untouched (W0) | `BUILD SUCCESSFUL in 2m 54s`, `exit=0`; `files=123 tests=1225 failures=0 errors=0 skipped=2`; `ac23-exit=0`; 18 floors hold | `E/W0-gates.txt`, `E/W0-cases.txt`, `E/W0-coverage.txt` |
+| Compilers' warnings | 37 (4, 29, 4), none for `coroutineContext`; `ctx-exit=0`, `kwarn-exit=0`. New are the two of the plan's 3.6, in both variants: `MainViewModel.kt:206` and `:230`, "Elvis operator (?:) always returns the left operand of non-nullable type 'WorkInfo'". Debt; the code is not changed. No new javac line | `E/W0-warnings.txt` |
+
+**The component outside the forecast: `androidx.core:core-ktx:1.12.0`,** marked "same group as a raised library". The four conditions
+of ruling 246 (2) hold (`E/W-foreign.txt`, `ruling-246=good`): (a) `core` 1.12.0, a component of the forecast, names it as a
+constraint; (b) one module file, no jar and no AAR; (c) the three classpaths hold 1.13.1; (d) `equal` in `pub`.
+
+### The three records against L
+
+`E/W0-compare.txt`: `VERDICT as-forecast=176 not-forecast=5 stop=0 broken=0 parts=12/12`; against I0 `broken=0 parts=12/12`.
+
+- **Manifests (3.3):** 119 to 98 elements, debug and release, merged and packaged alike. Gone are the six components the plan names
+  (`SystemAlarmService`, `ConstraintProxyUpdateReceiver`, the four `ConstraintProxy$…` receivers) with their filters, and the actions
+  `TIME_SET` and `TIMEZONE_CHANGED` of `RescheduleReceiver`. They are WorkManager's own, which 2.12.0 no longer declares; no sentence
+  of a contract rests on them (plan, 2.6). No permission and no provider differs. The invariants stand: `SystemForegroundService`
+  with `dataSync`, no `InitializationProvider`, the exported `BACKUP` receiver (`E/W0-apk.txt`).
+- **Classpaths (3.1):** as forecast, line by line; 102, 102 and 152 coordinates. **Coroutines stay at 1.11.0 and Lifecycle at 2.11.1**
+  on all three (AC-11 (b), `E/W-beside.txt`).
+- **APK entries (3.4):** the marker of `tracing-ktx` and the licence file of `room-common` are new, the marker of `room-ktx` is gone.
+  483 files under `res/`, as at L (ruling 248 (4)). In the release two service files have other short names, which R8 gives.
+- **R8 (3.5):** 105 to 96 names kept, the nine forecast ones gone, none of the app's names lost. The sections of `work-runtime`,
+  `room-runtime` and `aapt_rules.txt` change as forecast. 430 classes have another short name, only counted.
+- **Coverage:** no difference.
+
+**The 5 lines that were not forecast, judged by 3.7** (`E/W-judged.txt`, `judged=all causes found`):
+
+| Lines | What | Cause | Judgment |
+|---|---|---|---|
+| 2 | R8: new sections of `sqlite-android` and `sqlite-framework-android` | libraries of the forecast. Each section is one comment line, "Intentionally empty proguard rules …", the same text as in the library, and no rule | recorded, no stop |
+| 3 | `FORECAST-NOT-SEEN`: three lines of a section `tracing` | the published AAR of `tracing` 1.2.0 holds no rules file, so there is no such section. 1.0.0 had none either | recorded, no stop |
+
+### W.3: read in the artifact that the build has resolved (`E/W-library.txt`)
+
+The AAR of `work-runtime` 2.12.0; its SHA-256 is the one in the verification file.
+
+- **Its manifest declares `androidx.startup.InitializationProvider`** with `androidx.work.WorkManagerInitializer`. This backs the word
+  "Verified" in the comment of `AndroidManifest.xml`.
+- **AC-20:** the database has version 24, and it is built with `fallbackToDestructiveMigration`. The table below stands.
+
+What the hand-overs ask to be read again in the new versions stands with its sources in the plan, 2.4 (coroutines), 2.5 (Lifecycle) and
+2.6 (WorkManager). It was not read a second time here; the tests that rest on it ran three times on 2.12.0 (below).
+
+### The stop rule (F-1; AC-11 (e))
+
+**The cancellation tests pass unmodified:** no existing test file differs from HEAD (`E/W-beside.txt`). **No Kotlin warning names
+`coroutineContext` in a worker;** the same check finds one on each of the three logs of the faults that ask the old way.
+
+| Id | Expected to fail | Seen | Result |
+|---|---|---|---|
+| M-1a, M-1b | the one test of increment C | the same, with its message | `cases=57 failed=1 skipped=0 matches`, both |
+| M-2a, M-2b | the three tests of increment C | the same, with their messages | `cases=57 failed=3 skipped=0 matches`, both |
+| M-3a, M-3b | the three tests of increment C | the same, with their messages | `cases=57 failed=3 skipped=0 matches`, both |
+| M-A31 (U-083; ruling 239 (7)) | the three tests of `AutoBackupOffOrderTest` | the same, each at its claim | `cases=3 failed=3 skipped=0 matches` |
+
+Names and messages: `E/mutations/W-M-….txt`; begin and restore: `E/mutation-log.md`. **M-1b and its like, which take the check out, are
+still caught, so 2.12.0's `setProgress` and `setForeground` do not hide a missing check in these tests.** Every fault was taken out in
+the same call (`git diff -- app/src/main has 0 lines`).
+
+**`W-again`, the 32 classes on library internals a second time** (hand-over of U-076, R-5): `cases=377 failed=0 skipped=0`
+(`E/W-again.txt`).
+
+### The comment, capture W-1, and lint
+
+`u edit W-comment` changes one line of `AndroidManifest.xml` (`:219`; blob `20ca4246…`). Then `gates W`: `BUILD SUCCESSFUL in 2m 52s`,
+`exit=0`; the same 1225 tests, 0 failed, 2 skipped; 18 floors hold (`E/W-gates.txt`, `E/W-cases.txt`, `E/W-coverage.txt`).
+
+- **W-1 is identical to W-0 in all four manifests:** `exit=0` four times (`E/W-beside.txt`). So the edit stays.
+- **W against W0** (`E/W-compare.txt`): `VERDICT as-forecast=5 not-forecast=0 stop=0 broken=0 parts=12/12`; nothing differs. Both APKs have
+  the same SHA-256 in the two captures (`E/W0-apk.txt`, `E/W-apk.txt`).
+- **Lint, online:** `exit=0`, no new issue, 50 filtered, one entry unmatched (`ObsoleteLintCustomCheck`), as at L (`E/W-lint.txt`).
+
+No repeat, no row fired as a stop.
+
+## End of the Story against `START` (`E/W-final.txt`, `E/AC23-tests.txt`)
+
+- **AC-15:** 1220 tests at `START`, 1225 at the end (counted over the working tree before W's commit). Added, five:
+  the two of `MainActivityFlowCollectionStopTest` (L0); `manualBackup_asksForTheForeground_andReachesItsUpload`,
+  `cancelledInItsUpload_isRecordedAsCancelled` and `replacedInItsUpload_isGone_andTheNewRequestDoesTheRest` (W). Removed: none. Gradle
+  reports the same total. Skipped 2 throughout, `@Ignore` 2 throughout.
+- **AC-22:** changed outside this folder are `app/build.gradle` (12 lines), `k9mail-vendored/build.gradle` (1), one comment line of
+  `AndroidManifest.xml`, the verification file (additions only), `MainViewModel.kt` (ruling 247), `MainViewModelTest.kt` (ruling 240) and
+  the two new test files. The two lint files, the R8 rules, the wrapper, the root build files and the workflows: 0 lines. The commit
+  of CR-027 lies between L and W; it is the orchestrator's.
+- **AC-3:** three comment lines name a pre-release, no dependency. **AC-2:** each family stands at one version, the one re-resolved.
+- **AC-14:** 995 components at `START`, 1065 at the end: 1, 2, 14, 6, 30 and 17 more.
+- **AC-16, AC-18:** no line of a JaCoCo rule, of `-Werror` or of `-Xlint` differs. Coverage against I0 differs only where L0 and L say.
+- **AC-17, against I0:** `so=0`, majors 61, 61, 52, `SwitchingProvider` 18 and 18 (the count that U-087 asked for at start and end); 520
+  classes of the app and the mail library before and after, none gone and none new.
+
 ## Records Made Once
 
 ### AC-2: the versions re-resolved on 2026-12-26 (plan, section 1)
@@ -413,13 +530,13 @@ this log carries the record, the developer did not ask the listings again.
 | Who registers the backups again | the app, in `PackageReplacedReceiver`, if auto backup is on |
 
 **Rollback cost of S4 on a device: none.** Read by the planner and run by the depth check outside the build, not on a
-device. It is confirmed at W in the artifact that the build resolves (step W.3).
+device. Confirmed at W in the artifact that the build resolves: version 24, and the fallback is there (`E/W-library.txt`).
 
 ### Shared threads (SC-4)
 
 In WorkManager 2.12.0 the library's own tasks share `Dispatchers.Default` with the workers. On a device with two processor
 cores two blocked runs can hold up a cancel (run by the depth check outside the build). No change here (ruling 240 (4));
-CR-027 states it as a limit of the contract before session 3.
+CR-027 states it as a limit of the contract (Rule 9, limit (11)).
 
 ### Forced changes
 
@@ -430,19 +547,21 @@ CR-027 states it as a limit of the contract before session 3.
 
 ### Capabilities Inventory
 
-This story replaces no code of the app: up to L only version lines of two build files change, and one call without effect goes
+This story replaces no code of the app: only version lines and comments change, and one call without effect goes
 (forced changes). What must survive is
 the story's section "Existing Behavior to Preserve", shown at each increment by the whole suite, the manifest invariants
 and the R8 comparison.
 
 ### Integration Path
 
-No new production code. The two new test classes come at L0 (made) and W and are run by `:app:testDebugUnitTest`.
+No new production code. The two new test classes, made at L0 and W, are run by `:app:testDebugUnitTest` (`E/W-cases.txt`).
 
 ### Contract Adherence
 
 The story lists no `integration_contracts`; its one production change is the call named under the forced changes. The invariant of CNTR-MODERNIZATION-005 (the
-exported `BACKUP` receiver) is the `bbr` figure in each `apk.txt`; the scheduler contract's tests run at every increment.
+exported `BACKUP` receiver) is the `bbr` figure in each `apk.txt`; the scheduler contract's tests run at every increment. That of
+CNTR-MODERNIZATION-004, Rule 9 and its error handling for a cancelled and a replaced run, is now also seen in what WorkManager
+records: `RecordedWorkStateTest.kt:94` (cancelled) and `:111` (replaced).
 
 ## Runtime Claims
 
@@ -465,12 +584,36 @@ the build and the comparisons named here show it.
   set to collect from `CREATED` on, the test has to fail. Not covered: a real activity, which is the device step.
 - **Probe command + raw output:** `gates L0` and `gates L`: `tests=1222 failures=0` each; the fault on 2.6.2 only: `inj M-L0`: `RESULT M-L0 cases=2 failed=1 skipped=0 matches`.
 
+- **Claim:** on WorkManager 2.12.0 a cancelled backup or restore still stops at the next pass of its loop, and a missing check is still seen.
+- **Class:** crash/interrupt resilience
+- **Probe design:** the tests and mutations of increment C, on the raised library. Not covered: Android's own stop, which is the
+  device step.
+- **Probe command + raw output:** `gates W0` and `gates W`: `tests=1225 failures=0` each; `inj M-1a W-M-1a` to `inj M-3b W-M-3b`:
+  `RESULT … matches` six times (`E/mutations/W-M-….txt`).
+
+- **Claim:** WorkManager records a backup cancelled in its upload as `CANCELLED`, a replaced one is gone, the new request does the rest,
+  and the app writes no error line (2.9.1 and 2.12.0).
+- **Class:** concurrency/races
+- **Probe design:** the real scheduler, WorkManager and worker, on threads of their own. The first transport stands still in
+  `appendMessages` until the test opens it, so the cancel or the `REPLACE` always lands inside the upload. The replaced run is let go only
+  after the new one has written that it waits. Not covered: Android's job scheduler, and a stop by the system (IC-7).
+- **Probe command + raw output:** `AC24-291`, `gates W0`, `W-again` and `gates W`: three tests, 0 failed, each time; the states in
+  `E/AC24-cancel-replace.txt`.
+
+- **Claim:** the tests that rest on WorkManager's internals pass on 2.12.0 more than once (U-076, R-5).
+- **Class:** concurrency/races
+- **Probe design:** each of the 32 classes ran in three runs, twice in the whole suite and once by themselves. Three passes make a rare
+  failure less likely and do not rule it out.
+- **Probe command + raw output:** `W-again`: `RESULT suite cases=377 failed=0 skipped=0 matches`; `ac23-exit=0` at W0 and W.
+
 ## What Is Not Shown
 
-- A network that Android blocks for the app will stop a running automatic backup from W on, and it starts again later.
+- A network that Android blocks for the app now stops a running automatic backup, and it starts again later (plan, 2.6). No test
+  covers it.
 - No test asserts anything about the block of `MainActivityFlowHelper` that collects the state: the test of L0 runs its lines and
   asserts the events.
-- The behaviour after Android's six-hour limit for a foreground service.
+- The behaviour after Android's six-hour limit for a foreground service (CNTR-MODERNIZATION-004, Rule 9, limit (10)).
+- WorkManager's move of an existing database and of its jobs on a device (IC-6 to IC-8, section 9).
 - A device with two processor cores.
 - The shrunk release build was never started on a device, and the new versions were not checked against a live list of known
   vulnerabilities (ruling 245 (3)).
@@ -485,6 +628,18 @@ the build and the comparisons named here show it.
 | L, run 28 | lint only, as `L-r2`, after the edit of ruling 247 (1) | D7 | Stop: the new lint error `EmptySuperCall`, caused by the raise; cured by ruling 247 |
 | L, run 28 | none | D6 | `collection-ktx` 1.3.0: condition (a) of ruling 246 (2) did not hold as written; accepted by ruling 247 (2) |
 
+Session 3 had no repeat and no stop. Two rows were asked and gave none: D6 for `core-ktx` 1.12.0 (rulings 246 (2) and 247 (2)) and
+D8 for the five lines of W (recorded by 3.7).
+
+## Follow-Ups (nothing of it is built here)
+
+- **Comments that name WorkManager 2.9.1** in five files of the app and its tests (`E/W-beside.txt`, last block); two of them name 2.12.0
+  beside it. AC-22 allows none of these edits. The one in `WorkManagerScheduler.kt:359` still holds for 2.12.0: a failed enqueue only fails the operation (read in
+  `EnqueueRunnable.kt` and `Operation.kt` of its sources).
+- **Two Kotlin warnings,** `MainViewModel.kt:206` and `:230`: `?: return@collect` can go, because the list's elements are no longer nullable.
+- The unmatched entry `ObsoleteLintCustomCheck` in `app/lint-baseline.xml` (BUG-039).
+- The release candidates and Gradle 9.9.4 (AC-2), and the hand-overs that ruling 245 (2) sends to BUG-039.
+
 ## Commits
 
 | Increment | Commit | Files outside this folder |
@@ -494,4 +649,29 @@ the build and the comparisons named here show it.
 | P | `3dbf0fdb70d43a351beafd9c2e4189ea4bd70069` | `app/build.gradle`, `gradle/verification-metadata.xml` |
 | C | `10ceff70f247495a4762af7df74b789c9ffda735` | `app/build.gradle`, `gradle/verification-metadata.xml` |
 | L0 | `f5f84e67594bfd7b140d82ab7b3ac9a7a198b8ef` | the two test files `activity/MainActivityFlowCollectionStopTest.kt` and `activity/MainViewModelTest.kt` |
-| L | (named after the commit is made) | `app/build.gradle`, `app/src/main/java/com/zegoggles/smssync/activity/MainViewModel.kt`, `gradle/verification-metadata.xml` |
+| L | `58e6df6c1783d06e5b26056c5b410c9cf979c87b` | `app/build.gradle`, `app/src/main/java/com/zegoggles/smssync/activity/MainViewModel.kt`, `gradle/verification-metadata.xml` |
+| W | (named after the commit is made) | `app/build.gradle`, `app/src/main/AndroidManifest.xml`, `gradle/verification-metadata.xml`, `app/src/test/java/com/zegoggles/smssync/service/RecordedWorkStateTest.kt` |
+
+## Phase Completion Report
+---
+story_id: "U-073"
+phase: "implementation"
+verdict: "PASS"
+artifact_path: "sdlc/artifacts/build/sprints/sprint-025/U-073/implementation-log.md"
+story_status: "in-progress"
+current_build_phase: "code-review"
+files_changed:
+  - "app/build.gradle"
+  - "app/src/main/AndroidManifest.xml"
+  - "app/src/main/java/com/zegoggles/smssync/activity/MainViewModel.kt"
+  - "app/src/test/java/com/zegoggles/smssync/activity/MainActivityFlowCollectionStopTest.kt"
+  - "app/src/test/java/com/zegoggles/smssync/activity/MainViewModelTest.kt"
+  - "app/src/test/java/com/zegoggles/smssync/service/RecordedWorkStateTest.kt"
+  - "gradle/verification-metadata.xml"
+  - "k9mail-vendored/build.gradle"
+  - "sdlc/artifacts/build/sprints/sprint-025/U-073/evidence/"
+  - "sdlc/artifacts/build/sprints/sprint-025/U-073/implementation-log.md"
+tests_run: 1225
+tests_passed: 1223
+errors: []
+---

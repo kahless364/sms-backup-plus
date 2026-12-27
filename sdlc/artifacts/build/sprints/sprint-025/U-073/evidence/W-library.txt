@@ -1,0 +1,16 @@
+work-runtime-2.12.0.aar sha256 a967c776d2c2ff9a7a541679d2fb51cefdc78d4010fcf68f3fdd4c57c29e89dc
+uses-sdk {'minSdkVersion': '24'}
+uses-permission {'name': 'android.permission.WAKE_LOCK'}
+uses-permission {'name': 'android.permission.ACCESS_NETWORK_STATE'}
+uses-permission {'name': 'android.permission.RECEIVE_BOOT_COMPLETED'}
+uses-permission {'name': 'android.permission.FOREGROUND_SERVICE'}
+provider {'name': 'androidx.startup.InitializationProvider', 'authorities': '${applicationId}.androidx-startup', 'exported': 'false'}
+meta-data {'name': 'androidx.work.WorkManagerInitializer', 'value': 'androidx.startup'}
+service {'name': 'androidx.work.impl.background.systemjob.SystemJobService', 'directBootAware': 'false', 'enabled': '@bool/enable_system_job_service_default', 'exported': 'true', 'permission': 'android.permission.BIND_JOB_SERVICE'}
+service {'name': 'androidx.work.impl.foreground.SystemForegroundService', 'directBootAware': 'false', 'enabled': '@bool/enable_system_foreground_service_default', 'exported': 'false'}
+receiver {'name': 'androidx.work.impl.utils.ForceStopRunnable$BroadcastReceiver', 'directBootAware': 'false', 'enabled': 'true', 'exported': 'false'}
+receiver {'name': 'androidx.work.impl.background.systemalarm.RescheduleReceiver', 'directBootAware': 'false', 'enabled': 'false', 'exported': 'false'}
+receiver {'name': 'androidx.work.impl.diagnostics.DiagnosticsReceiver', 'directBootAware': 'false', 'enabled': 'true', 'exported': 'true', 'permission': 'android.permission.DUMP'}
+aar-exit=0
+fallbackToDestructiveMigration:(Z)
+         6: bipush        24
