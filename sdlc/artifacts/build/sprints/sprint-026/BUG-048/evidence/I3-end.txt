@@ -1,0 +1,28 @@
+End checks of I3 at 2934a847; the commit of I1 is c76e4d18
+same=0
+@Test count: 1254
+ app/src/main/java/com/zegoggles/smssync/App.java   |  25 +-
+ .../com/zegoggles/smssync/CredentialStoreStart.kt  |  62 ++++
+ .../zegoggles/smssync/activity/MainViewModel.kt    |   2 +-
+ .../smssync/preferences/AuthPreferences.java       |   2 +-
+ .../preferences/CredentialMigrationGate.java       |   4 +-
+ .../preferences/EncryptedPrefsSecretStore.java     | 103 +++---
+ .../zegoggles/smssync/preferences/SecretStore.java |  14 +-
+ .../zegoggles/smssync/CredentialStoreStartTest.kt  | 371 +++++++++++++++++++++
+ .../smssync/preferences/CredentialFiles.kt         |  88 +++++
+ .../preferences/CredentialMarkAndLeftoversTest.kt  | 181 ++++++++++
+ 10 files changed, 791 insertions(+), 61 deletions(-)
+credentialStoreStart.run():
+app/src/main/java/com/zegoggles/smssync/App.java:218:                    credentialStoreStart.run();
+AutoBackupSettingsChanged in CredentialStoreStart.kt: none
+emitState(:
+app/src/main/java/com/zegoggles/smssync/CredentialStoreStart.kt:52:            repository.emitState(BackupState(SmsSyncState.INITIAL, 0, 0, BackupType.MANUAL, null, null))
+app/src/main/java/com/zegoggles/smssync/activity/MainViewModel.kt:110:            repository.emitState(
+app/src/main/java/com/zegoggles/smssync/activity/MainViewModel.kt:134:            repository.emitState(
+app/src/main/java/com/zegoggles/smssync/activity/MainViewModel.kt:152:            repository.emitState(BackupState(SmsSyncState.ERROR, 0, 0, backupType, null,
+app/src/main/java/com/zegoggles/smssync/activity/MainViewModel.kt:170:            repository.emitState(
+app/src/main/java/com/zegoggles/smssync/activity/MainViewModel.kt:190:            repository.emitState(RestoreState(SmsSyncState.ERROR, 0, 0, 0, 0, null,
+app/src/main/java/com/zegoggles/smssync/activity/MainViewModel.kt:209:                        repository.emitState(newState)
+app/src/main/java/com/zegoggles/smssync/activity/MainViewModel.kt:233:                        repository.emitState(newState)
+app/src/main/java/com/zegoggles/smssync/service/state/FlowSyncStateRepository.kt:52:    override fun emitState(newState: SyncState) {
+app/src/main/java/com/zegoggles/smssync/service/state/SyncStateRepository.kt:38:    fun emitState(newState: SyncState)
