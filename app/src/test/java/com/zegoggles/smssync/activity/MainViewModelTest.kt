@@ -9,6 +9,9 @@ import com.zegoggles.smssync.service.state.RestoreState
 import com.zegoggles.smssync.service.state.SmsSyncState
 import com.zegoggles.smssync.service.state.SyncEvent
 import com.zegoggles.smssync.service.state.SyncStateRepository
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.ViewModelStore
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.isActive
@@ -163,12 +166,16 @@ class MainViewModelTest {
         // viewModelScope must be active before clear.
         assertThat(viewModel.viewModelScope.isActive).isTrue()
 
-        // Simulate ViewModel destruction. ViewModel.clear() is the package-private method
-        // that ViewModelStore calls to tear down each ViewModel; it calls onCleared() and
-        // cancels the viewModelScope. Call via reflection to avoid access restrictions.
-        val clearMethod = androidx.lifecycle.ViewModel::class.java.getDeclaredMethod("clear")
-        clearMethod.isAccessible = true
-        clearMethod.invoke(viewModel)
+        // End the ViewModel as its activity does: the store that holds it is cleared. That calls onCleared()
+        // and cancels the viewModelScope. (U-073: until Lifecycle 2.6.2 this test called ViewModel.clear() by
+        // reflection; the method has another name in Lifecycle 2.11.1. The store and the provider are public.)
+        val store = ViewModelStore()
+        val held = ViewModelProvider(store, object : ViewModelProvider.Factory {
+            @Suppress("UNCHECKED_CAST")
+            override fun <T : ViewModel> create(modelClass: Class<T>): T = viewModel as T
+        })[MainViewModel::class.java]
+        assertThat(held).isSameInstanceAs(viewModel)
+        store.clear()
 
         // After clear(), viewModelScope is cancelled — all background coroutines
         // (backup/restore observers, cancel collectors) are terminated.

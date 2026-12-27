@@ -1,0 +1,6 @@
+BUILD FAILED in 30s
+exit=1
+as-expected MainViewModelTest#onCleared cancels viewModelScope preventing observer leak (BUG-005) com.google.common.truth.AssertionErrorWithFacts: expected to be false expected to be false at com.zegoggles.smssync.activity.MainViewModelTest.onCleared cancels viewModelScope preventing observer leak (BUG-005)(MainViewModelTest.kt:183)
+SET MainViewModelTest=9/10
+RESULT M-VM cases=10 failed=1 skipped=0 matches
+judge-exit=0

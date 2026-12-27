@@ -3,11 +3,11 @@ artifact_type: implementation-log
 story_id: "U-073"
 verdict: ""                        # empty until session 3 has ended: the build is not complete
 agent: "Developer"
-timestamp: "2026-12-27T02:26:18Z"
-files_changed: 3
-files_created: 0
-tests_added: 0
-tests_passing: 1218
+timestamp: "2026-12-27T02:33:59Z"
+files_changed: 4
+files_created: 1
+tests_added: 2
+tests_passing: 1220
 ---
 
 # Implementation Log: U-073
@@ -17,7 +17,8 @@ tests_passing: 1218
 <!-- HANDOVER -->
 - **Session 1 of 3 is complete:** I0, R, A and P. **Session 2 (C, L0, L) is under way;** it opened with `resume73 P`, every line
   as expected.
-- **C is complete** and is committed together with this line. **Next: L0** (plan, section 7: `u tests`, `u edit L0`, `wm L0 C`, …).
+- **C and L0 are complete;** L0 is committed together with this line. **Next: L** (the pattern of plan, section 7, with `K=L`,
+  `PREV=L0`).
 - **For C, L and W, ruling 246 (2):** a component marked `(FOREIGN)` or `OTHER` is no stop if its four conditions are shown in an
   evidence file like `E/P-foreign.txt`; `commit73` does not look at the mark.
 <!-- /HANDOVER -->
@@ -277,6 +278,35 @@ and restore in `E/mutation-log.md`):
 Every fault was taken out in the same call (`restored … ok`, `git diff -- app/src/main has 0 lines`). As the plan says of M-1: it
 proves the first check in the loop and says nothing of the second. No repeat, no row fired.
 
+## L0 — the test of AC-9 and SC-1, no version change (runs 23 to 27; AC-9, AC-13)
+
+Lifecycle is still 2.6.2. No dependency changes, so there is no writer pass and no `pub`; `gradle/verification-metadata.xml` is
+HEAD's (`E/L0-beside.txt`).
+
+- **New:** `app/src/test/java/com/zegoggles/smssync/activity/MainActivityFlowCollectionStopTest.kt`, two tests, written from the
+  plan's F-1 by `u tests`, blob `bc4f459b…`.
+- **SC-1 (ruling 240 (1)):** in `MainViewModelTest.kt` the BUG-005 test ends its ViewModel through the public `ViewModelProvider`
+  and `ViewModelStore.clear()`, no more through the private `ViewModel.clear()`; its two assertions are unchanged, one is new (the
+  store holds this ViewModel). Written by `u edit L0`, blob `9e641fd5…`. No other test file changes.
+
+| Step | Result | Evidence |
+|---|---|---|
+| `wm` | `exit=0`; 10 warnings, 9 kinds, 8 assignments; nothing new | `E/L0-gradle-warnings.txt` |
+| Gates | `BUILD SUCCESSFUL in 2m 54s`, `exit=0`; `files=122 tests=1222 failures=0 errors=0 skipped=2`; `ac23-exit=0`; 18 floors hold | `E/L0-gates.txt`, `E/L0-cases.txt`, `E/L0-coverage.txt` |
+| Compilers' warnings | 33 (2, 29, 2), none for `coroutineContext`; `ctx-exit=0`, `kwarn-exit=0`; none new | `E/L0-warnings.txt` |
+| **Fault M-L0:** the events block collects from `CREATED` on | `events_reachTheScreenOnlyWhileItIsStarted` fails at "(2) events that reached the screen until after it was stopped"; `cases=2 failed=1 skipped=0 matches` | `E/mutations/M-L0.txt` |
+| **Fault M-VM:** the store is not cleared | the BUG-005 test fails, "expected to be false"; `cases=10 failed=1 skipped=0 matches` | `E/mutations/M-VM.txt` |
+| Lint, online | no new issue, 51 filtered, as at I0 | `E/L0-lint.txt` |
+
+**So both tests are seen passing and failing on Lifecycle 2.6.2, before it moves.** Both faults were taken out in the same call.
+
+**The three records against C** (`E/L0-compare.txt`): `VERDICT as-forecast=5 not-forecast=0 stop=0 broken=0 parts=12/12`; against I0
+`broken=0 parts=12/12`. No manifest, coordinate, APK entry, rule, kept name or short name differs. **Coverage** only rises: the
+seven classes of `MainActivityFlowHelper` are run for the first time, 14 lines. The lines that collect the state are among them;
+the test asserts nothing about them.
+
+No repeat, no row fired.
+
 ## Records Made Once
 
 ### AC-2: the versions re-resolved on 2026-12-26 (plan, section 1)
@@ -326,7 +356,7 @@ CR-027 states it as a limit of the contract before session 3.
 
 ### Forced changes
 
-None so far. SC-1's edit of `MainViewModelTest.kt` belongs to L0 (session 2).
+One: SC-1's edit of the BUG-005 test in `MainViewModelTest.kt`, made at L0 (ruling 240 (1)). No production code.
 
 ### Capabilities Inventory
 
@@ -336,7 +366,7 @@ and the R8 comparison.
 
 ### Integration Path
 
-No new production code. The two new test classes come at L0 and W and are run by `:app:testDebugUnitTest`.
+No new production code. The two new test classes come at L0 (made) and W and are run by `:app:testDebugUnitTest`.
 
 ### Contract Adherence
 
@@ -357,10 +387,18 @@ the build and the comparisons named here show it.
   tests=19 failed=0`, `RestoreWorkerCheckpointTest tests=20 failed=0` (`E/C-cases.txt`); `inj M-1a` to `inj M-3b`: `RESULT …
   matches` six times (`E/mutations/`).
 
+- **Claim:** the main screen takes no event while it is stopped, and its collection ends with the screen (Lifecycle 2.6.2, L0).
+- **Class:** timing/expiry
+- **Probe design:** the test moves a real `LifecycleRegistry` of a mocked `MainActivity` through its states and emits an event in
+  each; events are not repeated for a new collector, so one that was emitted while nothing collected stays away. With the block
+  set to collect from `CREATED` on, the test has to fail. Not covered: a real activity, which is the device step.
+- **Probe command + raw output:** `gates L0`: `tests=1222 failures=0`; `inj M-L0`: `RESULT M-L0 cases=2 failed=1 skipped=0 matches`.
+
 ## What Is Not Shown
 
 - A network that Android blocks for the app will stop a running automatic backup from W on, and it starts again later.
-- No test covers the block of `MainActivityFlowHelper` that collects the state (the test of L0 covers the events).
+- No test asserts anything about the block of `MainActivityFlowHelper` that collects the state: the test of L0 runs its lines and
+  asserts the events.
 - The behaviour after Android's six-hour limit for a foreground service.
 - A device with two processor cores.
 - The shrunk release build was never started on a device, and the new versions were not checked against a live list of known
@@ -381,4 +419,5 @@ the build and the comparisons named here show it.
 | R | `c1e9ec6a630a2ffa21a0aa81226599955b2e6133` | `app/build.gradle`, `gradle/verification-metadata.xml` |
 | A | `b49d5f6744dfd5c628b3533007938f335d4109fc` | `app/build.gradle`, `k9mail-vendored/build.gradle`, `gradle/verification-metadata.xml` |
 | P | `3dbf0fdb70d43a351beafd9c2e4189ea4bd70069` | `app/build.gradle`, `gradle/verification-metadata.xml` |
-| C | (named after the commit is made) | `app/build.gradle`, `gradle/verification-metadata.xml` |
+| C | `10ceff70f247495a4762af7df74b789c9ffda735` | `app/build.gradle`, `gradle/verification-metadata.xml` |
+| L0 | (named after the commit is made) | the two test files `activity/MainActivityFlowCollectionStopTest.kt` and `activity/MainViewModelTest.kt` |

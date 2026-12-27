@@ -40,3 +40,17 @@
 - M-3b: SET BackupWorkerCancelledRunTest=7/7 BackupWorkerLoopCancellationTest=2/2 CancelBeforeUploadTest=1/1 RestoreWorkerCheckpointTest=17/20 RestoreWorkerIntegrationTest=19/19 RestoreWorkerRetryCapTest=8/8
 - M-3b: RESULT M-3b cases=57 failed=3 skipped=0 matches
 - M-3b: git diff -- app/src/main has 0 lines
+### M-L0 APPLYING 2026-12-27T02:31:28Z
+- file: app/src/main/java/com/zegoggles/smssync/activity/MainActivityFlowHelper.kt; blob before: e1c812f49a0c8a32a30edd9e1b3b3a42b952c74f
+- blob with the fault: e265b7593bd023e0713170999c6d6b6b962f23dc; expected to fail: MainActivityFlowCollectionStopTest#events_reachTheScreenOnlyWhileItIsStarted
+- restored: 2026-12-27T02:32:00Z blob e1c812f49a0c8a32a30edd9e1b3b3a42b952c74f ok
+- M-L0: SET MainActivityFlowCollectionStopTest=1/2
+- M-L0: RESULT M-L0 cases=2 failed=1 skipped=0 matches
+- M-L0: git diff -- app/src/main has 0 lines
+### M-VM APPLYING 2026-12-27T02:32:05Z
+- file: app/src/test/java/com/zegoggles/smssync/activity/MainViewModelTest.kt; blob before: 9e641fd55340929d11064ebe0d0ea1538ca44d52
+- blob with the fault: 698c84685fdc55dff7449e0d0aeb6701ee206b75; expected to fail: MainViewModelTest#onCleared cancels viewModelScope preventing observer leak (BUG-005)
+- restored: 2026-12-27T02:32:39Z blob 9e641fd55340929d11064ebe0d0ea1538ca44d52 ok
+- M-VM: SET MainViewModelTest=9/10
+- M-VM: RESULT M-VM cases=10 failed=1 skipped=0 matches
+- M-VM: git diff -- app/src/main has 0 lines

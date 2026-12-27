@@ -1,0 +1,244 @@
+#### L0 against C
+== merged manifest debug
+elements 119 -> 119  [as forecast]
+manifest-exit=0
+== packaged manifest debug
+rows that differ 0 by number, 0 by name
+elements 119 -> 119  [as forecast]
+packaged-exit=0
+== APK entries debug
+entries 544 -> 544, res/ 438 -> 438
+entries-exit=0
+== merged manifest release
+elements 119 -> 119  [as forecast]
+manifest-exit=0
+== packaged manifest release
+rows that differ 0 by number, 0 by name
+elements 119 -> 119  [as forecast]
+packaged-exit=0
+== APK entries release
+entries 524 -> 524, res/ 438 -> 438
+entries-exit=0
+== releaseRuntimeClasspath
+coordinates 89 -> 89
+coords-exit=0
+== debugRuntimeClasspath
+coordinates 89 -> 89
+coords-exit=0
+== debugUnitTestRuntimeClasspath
+coordinates 139 -> 139
+coords-exit=0
+== R8 kept names
+kept names 135 -> 135: 0 new, 0 gone, forecast 0 and 0  [as forecast]
+kept-exit=0
+== R8 configuration
+rules-exit=0
+== mapping of the app and the mail library
+classes 520 -> 520; another short name: 0
+names-exit=0
+== coverage
+ROSE com/zegoggles/smssync/activity/MainActivityFlowHelper 0/3 -> 3/3
+ROSE com/zegoggles/smssync/activity/MainActivityFlowHelper$startCollection$1 0/2 -> 2/2
+ROSE com/zegoggles/smssync/activity/MainActivityFlowHelper$startCollection$1$1 0/1 -> 1/1
+ROSE com/zegoggles/smssync/activity/MainActivityFlowHelper$startCollection$1$1$1 0/4 -> 3/4
+ROSE com/zegoggles/smssync/activity/MainActivityFlowHelper$startCollection$2 0/2 -> 2/2
+ROSE com/zegoggles/smssync/activity/MainActivityFlowHelper$startCollection$2$1 0/1 -> 1/1
+ROSE com/zegoggles/smssync/activity/MainActivityFlowHelper$startCollection$2$1$1 0/2 -> 2/2
+LINE-GAINED com/zegoggles/smssync/activity/MainActivityFlowHelper.kt:22
+LINE-GAINED com/zegoggles/smssync/activity/MainActivityFlowHelper.kt:23
+LINE-GAINED com/zegoggles/smssync/activity/MainActivityFlowHelper.kt:24
+LINE-GAINED com/zegoggles/smssync/activity/MainActivityFlowHelper.kt:25
+LINE-GAINED com/zegoggles/smssync/activity/MainActivityFlowHelper.kt:26
+LINE-GAINED com/zegoggles/smssync/activity/MainActivityFlowHelper.kt:30
+LINE-GAINED com/zegoggles/smssync/activity/MainActivityFlowHelper.kt:32
+LINE-GAINED com/zegoggles/smssync/activity/MainActivityFlowHelper.kt:35
+LINE-GAINED com/zegoggles/smssync/activity/MainActivityFlowHelper.kt:36
+LINE-GAINED com/zegoggles/smssync/activity/MainActivityFlowHelper.kt:37
+LINE-GAINED com/zegoggles/smssync/activity/MainActivityFlowHelper.kt:38
+LINE-GAINED com/zegoggles/smssync/activity/MainActivityFlowHelper.kt:39
+LINE-GAINED com/zegoggles/smssync/activity/MainActivityFlowHelper.kt:41
+LINE-GAINED com/zegoggles/smssync/activity/MainActivityFlowHelper.kt:42
+coverage-not-accepted=0
+cov-diff-exit=0
+
+VERDICT as-forecast=5 not-forecast=0 stop=0 broken=0 parts=12/12
+verdict-exit=0
+#### L0 against I0
+== merged manifest debug
+ADDED /manifest/application[com.zegoggles.smssync.App]/uses-library[androidx.window.extensions] {'name': 'androidx.window.extensions', 'required': 'false'}
+ADDED /manifest/application[com.zegoggles.smssync.App]/uses-library[androidx.window.sidecar] {'name': 'androidx.window.sidecar', 'required': 'false'}
+elements 117 -> 119
+manifest-exit=0
+== packaged manifest debug
+rows that differ 1 by number, 0 by name
++ application/uses-library {"name": "\"androidx.window.extensions\"", "required": "false"}
++ application/uses-library {"name": "\"androidx.window.sidecar\"", "required": "false"}
+elements 117 -> 119
+packaged-exit=0
+== APK entries debug
++ META-INF/androidx.activity_activity-ktx.version
++ META-INF/androidx.fragment_fragment-ktx.version
++ META-INF/androidx.lifecycle_lifecycle-livedata-core-ktx.version
++ META-INF/androidx.savedstate_savedstate-ktx.version
++ META-INF/androidx.transition_transition.version
++ META-INF/androidx.window_window.version
++ META-INF/androidx/annotation/annotation/LICENSE.txt
+entries 537 -> 544, res/ 438 -> 438
+entries-exit=0
+== merged manifest release
+ADDED /manifest/application[com.zegoggles.smssync.App]/uses-library[androidx.window.extensions] {'name': 'androidx.window.extensions', 'required': 'false'}
+ADDED /manifest/application[com.zegoggles.smssync.App]/uses-library[androidx.window.sidecar] {'name': 'androidx.window.sidecar', 'required': 'false'}
+elements 117 -> 119
+manifest-exit=0
+== packaged manifest release
+rows that differ 1 by number, 0 by name
++ application/uses-library {"name": "\"androidx.window.extensions\"", "required": "false"}
++ application/uses-library {"name": "\"androidx.window.sidecar\"", "required": "false"}
+elements 117 -> 119
+packaged-exit=0
+== APK entries release
+- META-INF/services/xh (service file, its name is R8's)
+- META-INF/services/z20 (service file, its name is R8's)
++ META-INF/androidx.activity_activity-ktx.version
++ META-INF/androidx.fragment_fragment-ktx.version
++ META-INF/androidx.lifecycle_lifecycle-livedata-core-ktx.version
++ META-INF/androidx.savedstate_savedstate-ktx.version
++ META-INF/androidx.transition_transition.version
++ META-INF/androidx.window_window.version
++ META-INF/androidx/annotation/annotation/LICENSE.txt
++ META-INF/services/di (service file, its name is R8's)
++ META-INF/services/h30 (service file, its name is R8's)
+entries 517 -> 524, res/ 438 -> 438
+entries-exit=0
+== releaseRuntimeClasspath
+ADDED androidx.activity:activity-ktx - -> 1.5.1
+MOVED androidx.annotation:annotation 1.8.1 -> 1.11.0
+MOVED androidx.annotation:annotation-jvm 1.8.1 -> 1.11.0
+ADDED androidx.collection:collection-ktx - -> 1.4.2
+MOVED androidx.core:core-role 1.0.0-beta01 -> 1.1.0
+MOVED androidx.customview:customview 1.0.0 -> 1.1.0
+ADDED androidx.fragment:fragment-ktx - -> 1.3.6
+ADDED androidx.lifecycle:lifecycle-livedata-core-ktx - -> 2.6.2
+MOVED androidx.preference:preference 1.1.0 -> 1.2.1
+ADDED androidx.savedstate:savedstate-ktx - -> 1.2.1
+MOVED androidx.slidingpanelayout:slidingpanelayout 1.0.0 -> 1.2.0
+ADDED androidx.transition:transition - -> 1.4.1
+ADDED androidx.window:window - -> 1.0.0
+GONE org.jetbrains.kotlin:kotlin-stdlib-common 2.4.21 -> -
+MOVED org.jetbrains.kotlin:kotlin-stdlib-jdk7 1.8.20 -> 1.8.0
+MOVED org.jetbrains.kotlin:kotlin-stdlib-jdk8 1.8.20 -> 1.8.0
+MOVED org.jetbrains.kotlinx:kotlinx-coroutines-android 1.7.3 -> 1.11.0
+MOVED org.jetbrains.kotlinx:kotlinx-coroutines-bom 1.7.3 -> 1.11.0
+MOVED org.jetbrains.kotlinx:kotlinx-coroutines-core 1.7.3 -> 1.11.0
+MOVED org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm 1.7.3 -> 1.11.0
+coordinates 83 -> 89
+coords-exit=0
+== debugRuntimeClasspath
+ADDED androidx.activity:activity-ktx - -> 1.5.1
+MOVED androidx.annotation:annotation 1.8.1 -> 1.11.0
+MOVED androidx.annotation:annotation-jvm 1.8.1 -> 1.11.0
+ADDED androidx.collection:collection-ktx - -> 1.4.2
+MOVED androidx.core:core-role 1.0.0-beta01 -> 1.1.0
+MOVED androidx.customview:customview 1.0.0 -> 1.1.0
+ADDED androidx.fragment:fragment-ktx - -> 1.3.6
+ADDED androidx.lifecycle:lifecycle-livedata-core-ktx - -> 2.6.2
+MOVED androidx.preference:preference 1.1.0 -> 1.2.1
+ADDED androidx.savedstate:savedstate-ktx - -> 1.2.1
+MOVED androidx.slidingpanelayout:slidingpanelayout 1.0.0 -> 1.2.0
+ADDED androidx.transition:transition - -> 1.4.1
+ADDED androidx.window:window - -> 1.0.0
+GONE org.jetbrains.kotlin:kotlin-stdlib-common 2.4.21 -> -
+MOVED org.jetbrains.kotlin:kotlin-stdlib-jdk7 1.8.20 -> 1.8.0
+MOVED org.jetbrains.kotlin:kotlin-stdlib-jdk8 1.8.20 -> 1.8.0
+MOVED org.jetbrains.kotlinx:kotlinx-coroutines-android 1.7.3 -> 1.11.0
+MOVED org.jetbrains.kotlinx:kotlinx-coroutines-bom 1.7.3 -> 1.11.0
+MOVED org.jetbrains.kotlinx:kotlinx-coroutines-core 1.7.3 -> 1.11.0
+MOVED org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm 1.7.3 -> 1.11.0
+coordinates 83 -> 89
+coords-exit=0
+== debugUnitTestRuntimeClasspath
+ADDED androidx.activity:activity-ktx - -> 1.5.1
+MOVED androidx.annotation:annotation 1.8.1 -> 1.11.0
+MOVED androidx.annotation:annotation-jvm 1.8.1 -> 1.11.0
+ADDED androidx.collection:collection-ktx - -> 1.4.2
+MOVED androidx.core:core-role 1.0.0-beta01 -> 1.1.0
+MOVED androidx.customview:customview 1.0.0 -> 1.1.0
+ADDED androidx.fragment:fragment-ktx - -> 1.3.6
+ADDED androidx.lifecycle:lifecycle-livedata-core-ktx - -> 2.6.2
+MOVED androidx.preference:preference 1.1.0 -> 1.2.1
+ADDED androidx.savedstate:savedstate-ktx - -> 1.2.1
+MOVED androidx.slidingpanelayout:slidingpanelayout 1.0.0 -> 1.2.0
+ADDED androidx.transition:transition - -> 1.4.1
+ADDED androidx.window:window - -> 1.0.0
+GONE org.jetbrains.kotlin:kotlin-stdlib-common 2.4.21 -> -
+MOVED org.jetbrains.kotlin:kotlin-stdlib-jdk7 1.8.20 -> 1.8.0
+MOVED org.jetbrains.kotlin:kotlin-stdlib-jdk8 1.8.20 -> 1.8.0
+MOVED org.jetbrains.kotlinx:kotlinx-coroutines-android 1.7.3 -> 1.11.0
+MOVED org.jetbrains.kotlinx:kotlinx-coroutines-bom 1.7.3 -> 1.11.0
+MOVED org.jetbrains.kotlinx:kotlinx-coroutines-core 1.7.3 -> 1.11.0
+MOVED org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm 1.7.3 -> 1.11.0
+MOVED org.jetbrains.kotlinx:kotlinx-coroutines-test 1.7.3 -> 1.11.0
+MOVED org.jetbrains.kotlinx:kotlinx-coroutines-test-jvm 1.7.3 -> 1.11.0
+coordinates 133 -> 139
+coords-exit=0
+== R8 kept names
+kept names 135 -> 135: 0 new, 0 gone, forecast 0 and 0
+kept-exit=0
+== R8 configuration
+CHANGED jar-rules:lib/META-INF/com.android.tools/r8/coroutines.pro (3 comment lines)
+  + }
+  + }
+  + -keepclassmembers class kotlinx.coroutines.flow.ReadonlySharedFlow {
+  + kotlinx.coroutines.Job job;
+  + kotlinx.coroutines.Job job;
+  + -keepclassmembers class kotlinx.coroutines.flow.ReadonlyStateFlow {
+CHANGED jar-rules:lib/META-INF/proguard/androidx-annotations.pro 
+  - -keepclassmembers,allowobfuscation class * {
+  + -keepclassmembers,allowobfuscation,allowshrinking class * {
+  + @androidx.annotation.DoNotInline <fields>;
+NEW lib:transition/proguard.txt (14 comment lines)
+  section new
+  + -keepclassmembers class androidx.transition.ChangeBounds$* extends android.animation.AnimatorListenerAdapter {
+  + androidx.transition.ChangeBounds$ViewBounds mViewBounds;
+  + }
+NEW lib:window/proguard.txt (16 comment lines)
+  section new
+  + -if class androidx.window.layout.SidecarCompat {
+  + public setExtensionCallback(androidx.window.layout.ExtensionInterfaceCompat$ExtensionCallbackInterface);
+  + }
+  + }
+  + -keep class androidx.window.layout.SidecarCompat$TranslatingCallback,
+  + androidx.window.layout.SidecarCompat$DistinctSidecarElementCallback {
+  + public onDeviceStateChanged(androidx.window.sidecar.SidecarDeviceState);
+  + public onWindowLayoutChanged(android.os.IBinder, androidx.window.sidecar.SidecarWindowLayoutInfo);
+rules-exit=0
+== mapping of the app and the mail library
+classes 520 -> 520; another short name: 420
+names-exit=0
+== coverage
+ROSE com/zegoggles/smssync/activity/MainActivityFlowHelper 0/3 -> 3/3
+ROSE com/zegoggles/smssync/activity/MainActivityFlowHelper$startCollection$1 0/2 -> 2/2
+ROSE com/zegoggles/smssync/activity/MainActivityFlowHelper$startCollection$1$1 0/1 -> 1/1
+ROSE com/zegoggles/smssync/activity/MainActivityFlowHelper$startCollection$1$1$1 0/4 -> 3/4
+ROSE com/zegoggles/smssync/activity/MainActivityFlowHelper$startCollection$2 0/2 -> 2/2
+ROSE com/zegoggles/smssync/activity/MainActivityFlowHelper$startCollection$2$1 0/1 -> 1/1
+ROSE com/zegoggles/smssync/activity/MainActivityFlowHelper$startCollection$2$1$1 0/2 -> 2/2
+LINE-GAINED com/zegoggles/smssync/activity/MainActivityFlowHelper.kt:22
+LINE-GAINED com/zegoggles/smssync/activity/MainActivityFlowHelper.kt:23
+LINE-GAINED com/zegoggles/smssync/activity/MainActivityFlowHelper.kt:24
+LINE-GAINED com/zegoggles/smssync/activity/MainActivityFlowHelper.kt:25
+LINE-GAINED com/zegoggles/smssync/activity/MainActivityFlowHelper.kt:26
+LINE-GAINED com/zegoggles/smssync/activity/MainActivityFlowHelper.kt:30
+LINE-GAINED com/zegoggles/smssync/activity/MainActivityFlowHelper.kt:32
+LINE-GAINED com/zegoggles/smssync/activity/MainActivityFlowHelper.kt:35
+LINE-GAINED com/zegoggles/smssync/activity/MainActivityFlowHelper.kt:36
+LINE-GAINED com/zegoggles/smssync/activity/MainActivityFlowHelper.kt:37
+LINE-GAINED com/zegoggles/smssync/activity/MainActivityFlowHelper.kt:38
+LINE-GAINED com/zegoggles/smssync/activity/MainActivityFlowHelper.kt:39
+LINE-GAINED com/zegoggles/smssync/activity/MainActivityFlowHelper.kt:41
+LINE-GAINED com/zegoggles/smssync/activity/MainActivityFlowHelper.kt:42
+coverage-not-accepted=0
+cov-diff-exit=0
+
+VERDICT as-forecast=0 not-forecast=0 stop=0 broken=0 parts=12/12
+verdict-exit=0

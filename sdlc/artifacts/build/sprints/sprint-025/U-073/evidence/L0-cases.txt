@@ -1,0 +1,36 @@
+files=122 tests=1222 failures=0 errors=0 skipped=2
+count 1222
+ignore 2
+U-067, U-074: service.BackupWorkerLoopCancellationTest tests=2 failed=0 skipped=0
+U-067, U-074: service.RestoreWorkerIntegrationTest tests=19 failed=0 skipped=0
+U-067, U-074: service.RestoreWorkerCheckpointTest tests=20 failed=0 skipped=0
+U-067, U-074: service.BackupWorkerCancelledRunTest tests=7 failed=0 skipped=0
+U-067, U-074: service.WorkManagerCancelCollectorTest tests=2 failed=0 skipped=0
+U-069: worker.BackupTriggerWorkerTest tests=15 failed=0 skipped=0
+U-014, U-068: service.WorkManagerSchedulerTest tests=25 failed=0 skipped=0
+U-075: service.BackupWorkerForegroundTest tests=12 failed=0 skipped=0
+U-075: service.RestoreWorkerForegroundTest tests=5 failed=0 skipped=0
+U-076: service.WorkManagerSchedulerRegularBootTest tests=32 failed=0 skipped=0
+U-081: service.BackupWorkerRetryCapTest tests=11 failed=0 skipped=0
+U-081: service.RestoreWorkerRetryCapTest tests=8 failed=0 skipped=0
+U-083: service.AutoBackupOffSwitchTest tests=13 failed=0 skipped=0
+U-083: service.AutoBackupOffRunTest tests=20 failed=0 skipped=0
+U-083: AppSettingsEventTest tests=4 failed=0 skipped=0
+U-083: service.RegularRegistrationTest tests=9 failed=0 skipped=0
+U-083: service.AutoBackupOffOrderTest tests=3 failed=0 skipped=0
+U-086: service.BackupsWaitTest tests=30 failed=0 skipped=0
+U-086: activity.WaitingBackupScreenTest tests=2 failed=0 skipped=0
+BUG-045: activity.FinishedRunScreenTest tests=9 failed=0 skipped=0
+BUG-049, BUG-057: mail.transport.HungConnectionTest tests=10 failed=0 skipped=0
+BUG-049, BUG-057: service.CancelBeforeUploadTest tests=1 failed=0 skipped=0
+U-088: mail.transport.RefusedKindsTest tests=12 failed=0 skipped=0
+U-088: mail.transport.RefusalTextTest tests=10 failed=0 skipped=0
+U-088: service.RefusedBackupResultTest tests=20 failed=0 skipped=0
+U-088: activity.RefusedBackupScreenTest tests=5 failed=0 skipped=0
+U-089: service.BackupFailureCountTest tests=36 failed=0 skipped=0
+U-089: service.BackupFailureNotificationTest tests=18 failed=0 skipped=0
+U-089: FailureNoticeSwitchOffTest tests=2 failed=0 skipped=0
+BUG-005: activity.MainViewModelTest tests=10 failed=0 skipped=0
+U-073: activity.MainActivityFlowCollectionStopTest tests=2 failed=0 skipped=0
+U-073: service.RecordedWorkStateTest tests=0 failed=0 skipped=0
+ac23-exit=0

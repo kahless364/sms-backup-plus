@@ -1,0 +1,14 @@
+# test files of this increment against HEAD
+ M app/src/test/java/com/zegoggles/smssync/activity/MainViewModelTest.kt
+?? app/src/test/java/com/zegoggles/smssync/activity/MainActivityFlowCollectionStopTest.kt
+# blobs
+bc4f459be6f5d6c65ba093f2839251c3c2740ab2
+9e641fd55340929d11064ebe0d0ea1538ca44d52
+# the verification file against HEAD
+vm-end
+# the assertions of the BUG-005 test, removed and added lines with assertThat
++        assertThat(held).isSameInstanceAs(viewModel)
+# Lifecycle still
+L0-debugRuntimeClasspath.txt:androidx.lifecycle:lifecycle-runtime:2.6.2
+L0-debugUnitTestRuntimeClasspath.txt:androidx.lifecycle:lifecycle-runtime:2.6.2
+L0-releaseRuntimeClasspath.txt:androidx.lifecycle:lifecycle-runtime:2.6.2

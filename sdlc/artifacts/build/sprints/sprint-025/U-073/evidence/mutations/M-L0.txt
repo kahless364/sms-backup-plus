@@ -1,0 +1,6 @@
+BUILD FAILED in 27s
+exit=1
+as-expected MainActivityFlowCollectionStopTest#events_reachTheScreenOnlyWhileItIsStarted com.google.common.truth.AssertionErrorWithFacts: (2) events that reached the screen until after it was stopped value of : received() unexpected (1): com.zegoggles.smssync.service.state.SyncEvent$AccountAdded@6cae2e3e --- expected : [com.zegoggles.smssync.servi
+SET MainActivityFlowCollectionStopTest=1/2
+RESULT M-L0 cases=2 failed=1 skipped=0 matches
+judge-exit=0

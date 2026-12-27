@@ -1,0 +1,10 @@
+debug entries=544 so=0 dex=23 so=0 sha256=2c6afac4b06077927b9e7a9e785b5d0bf4d14df3ff2e62da0b6c971b997a81bc
+release entries=524 so=0 dex=1 so=0 sha256=4fbb44765d7be9decc2fe664d87ea3b0ebf875bb086f186c4c4f484aef2f424d
+majorversion:61 majorversion:61 majorversion:52
+SwitchingProvider 18 18
+releaseRuntimeClasspath TOTAL 90 MULTI 0
+debugRuntimeClasspath TOTAL 90 MULTI 0
+debugUnitTestRuntimeClasspath TOTAL 141 MULTI 0
+INV debug fgs=1/1 init=0/0 bbr=1/1 min=1 target=1
+INV release fgs=1/1 init=0/0 bbr=1/1 min=1 target=1
+state 4b59370fa205 bbe105fd1d71 1b636ff68ebe
